@@ -33,111 +33,6 @@ async function wgs84Envelope(
   return result.rows[0]!.geometry;
 }
 
-async function seedZoningLayer(
-  pool: Pool,
-  tenant: TenantFixture,
-): Promise<{ layerId: string; jobId: string }> {
-  return withTenantTransaction(
-    pool,
-    { tenantId: tenant.tenantId, actorId: tenant.userId },
-    async (client) => {
-      const layer = await client.query<{ id: string }>(
-        `INSERT INTO layers (tenant_id, slug, name, category, created_by)
-         VALUES ($1, 'zoning', 'Municipal zoning', 'territorial', $2)
-         RETURNING id`,
-        [tenant.tenantId, tenant.userId],
-      );
-      const layerId = layer.rows[0]!.id;
-      const job = await client.query<{ id: string }>(
-        `INSERT INTO import_jobs
-           (tenant_id, layer_id, source_name, spool_path, checksum_sha256,
-            bytes, created_by, status)
-         VALUES ($1, $2, 'zoning.geojson', '/dev/null', 'fixture', 0, $3, 'completed')
-         RETURNING id`,
-        [tenant.tenantId, layerId, tenant.userId],
-      );
-      return { layerId, jobId: job.rows[0]!.id };
-    },
-  );
-}
-
-async function seedProjectedFeature(
-  pool: Pool,
-  tenant: TenantFixture,
-  layerId: string,
-  jobId: string,
-  geometry:
-    | { kind: "envelope"; bounds: [number, number, number, number] }
-    | { kind: "point"; x: number; y: number },
-  properties: Record<string, unknown>,
-): Promise<void> {
-  await withTenantTransaction(
-    pool,
-    { tenantId: tenant.tenantId, actorId: tenant.userId },
-    async (client) => {
-      if (geometry.kind === "envelope") {
-        const [xmin, ymin, xmax, ymax] = geometry.bounds;
-        await client.query(
-          `INSERT INTO layer_features
-             (tenant_id, layer_id, import_job_id, geometry, properties)
-           VALUES ($1, $2, $3,
-                   ST_Transform(ST_SetSRID(ST_MakeEnvelope($4, $5, $6, $7, 3763), 3763), 4326),
-                   $8)`,
-          [tenant.tenantId, layerId, jobId, xmin, ymin, xmax, ymax, properties],
-        );
-      } else {
-        await client.query(
-          `INSERT INTO layer_features
-             (tenant_id, layer_id, import_job_id, geometry, properties)
-           VALUES ($1, $2, $3,
-                   ST_Transform(ST_SetSRID(ST_MakePoint($4, $5), 3763), 4326),
-                   $6)`,
-          [tenant.tenantId, layerId, jobId, geometry.x, geometry.y, properties],
-        );
-      }
-    },
-  );
-}
-
-async function seedRisk(
-  pool: Pool,
-  tenant: TenantFixture,
-  input: {
-    name: string;
-    status: "draft" | "published" | "archived";
-    bounds: [number, number, number, number];
-    probability?: number;
-    severity?: number;
-    exposure?: number;
-  },
-): Promise<string> {
-  return withTenantTransaction(
-    pool,
-    { tenantId: tenant.tenantId, actorId: tenant.userId },
-    async (client) => {
-      const result = await client.query<{ id: string }>(
-        `INSERT INTO risks
-           (tenant_id, name, category, probability, severity, exposure, status, geometry, created_by)
-         VALUES ($1, $2, 'flood', $3, $4, $5, $6,
-                 ST_Transform(ST_SetSRID(ST_MakeEnvelope($7, $8, $9, $10, 3763), 3763), 4326),
-                 $11)
-         RETURNING id`,
-        [
-          tenant.tenantId,
-          input.name,
-          input.probability ?? 3,
-          input.severity ?? 4,
-          input.exposure ?? 3,
-          input.status,
-          ...input.bounds,
-          tenant.userId,
-        ],
-      );
-      return result.rows[0]!.id;
-    },
-  );
-}
-
 describe.skipIf(!integrationEnabled)("territorial assessments", () => {
   let test: GeospatialTestApp;
   let beta: TenantFixture;
@@ -182,7 +77,7 @@ describe.skipIf(!integrationEnabled)("territorial assessments", () => {
       headers: auth(token),
       payload: body,
     });
-    expect(response.statusCode).toBe(201);
+    expect(response.statusCode).toBe(202);
     return response.json() as Record<string, unknown>;
   }
 
@@ -199,119 +94,94 @@ describe.skipIf(!integrationEnabled)("territorial assessments", () => {
     );
   }
 
-  it("computes EPSG:3763 metrics, layer overlaps and risk overlaps", async () => {
-    const { layerId, jobId } = await seedZoningLayer(test.built.pool, test.alpha);
-    // Left half: 50 m x 100 m = 5 000 m² (50 % of the polygon).
-    await seedProjectedFeature(
-      test.built.pool,
-      test.alpha,
-      layerId,
-      jobId,
-      {
-        kind: "envelope",
-        bounds: [
-          SQUARE_3763.xmin,
-          SQUARE_3763.ymin,
-          SQUARE_3763.xmin + 50,
-          SQUARE_3763.ymax,
-        ],
-      },
-      { name: "Urban core" },
+  async function assessmentCount(): Promise<number> {
+    const result = await test.built.pool.query(
+      "SELECT id FROM territorial_assessments",
     );
-    // A point feature inside has zero areal overlap and must not appear.
-    await seedProjectedFeature(
-      test.built.pool,
-      test.alpha,
-      layerId,
-      jobId,
-      { kind: "point", x: -40000, y: 164650 },
-      { name: "Bench" },
-    );
-    await seedRisk(test.built.pool, test.alpha, {
-      name: "Flood zone",
-      status: "published",
-      bounds: [
-        SQUARE_3763.xmin,
-        SQUARE_3763.ymin,
-        SQUARE_3763.xmax,
-        SQUARE_3763.ymax,
-      ],
-    });
-    await seedRisk(test.built.pool, test.alpha, {
-      name: "Retired flood zone",
-      status: "archived",
-      bounds: [
-        SQUARE_3763.xmin,
-        SQUARE_3763.ymin,
-        SQUARE_3763.xmax,
-        SQUARE_3763.ymax,
-      ],
-    });
-    // Another tenant's risk covering the same location must never leak in.
-    await seedRisk(test.built.pool, beta, {
-      name: "Beta flood zone",
-      status: "published",
-      bounds: [
-        SQUARE_3763.xmin,
-        SQUARE_3763.ymin,
-        SQUARE_3763.xmax,
-        SQUARE_3763.ymax,
-      ],
-    });
+    return result.rowCount ?? 0;
+  }
 
+  /** Simulates the worker's terminal success so review can be exercised. */
+  async function completeAnalysis(id: string): Promise<number> {
+    return withTenantTransaction(
+      test.built.pool,
+      { tenantId: test.alpha.tenantId, actorId: test.alpha.userId },
+      async (client) => {
+        const result = await client.query<{ version: number }>(
+          `UPDATE territorial_assessments
+           SET area_m2 = 10000,
+               centroid_easting = -40000, centroid_northing = 164650,
+               centroid_lon = -8.61, centroid_lat = 41.15,
+               analysis = '{"analysisVersion":1,"layerIntersections":[],"riskIntersections":[]}'::jsonb,
+               analysis_status = 'completed', status = 'completed',
+               analysis_completed_at = now(), version = version + 1
+           WHERE id = $1 RETURNING version`,
+          [id],
+        );
+        return result.rows[0]!.version;
+      },
+    );
+  }
+
+  it("returns 202 and persists the queued request with its durable event", async () => {
     const created = await createAssessment();
     expect(created.reference).toMatch(/^TA-\d{4}-[0-9A-F]{8}$/);
-    expect(created.status).toBe("completed");
-    expect(created.version).toBe(1);
-    expect(created.areaM2).toBeCloseTo(10000, 1);
-    expect(created.areaHa).toBeCloseTo(1, 3);
-    expect(created.layerIntersectionCount).toBe(1);
-    expect(created.riskIntersectionCount).toBe(1);
-    expect(created.centroid).toMatchObject({
-      easting: expect.closeTo(-40000, 0),
-      northing: expect.closeTo(164650, 0),
+    expect(created).toMatchObject({
+      analysisStatus: "queued",
+      analysisError: null,
+      status: null,
+      areaM2: null,
+      layerIntersectionCount: null,
     });
-    expect((created.centroid as { lon: number }).lon).toBeCloseTo(-8.61, 2);
-    expect((created.centroid as { lat: number }).lat).toBeCloseTo(41.15, 2);
-
-    const analysis = created.analysis as {
-      analysisVersion: number;
-      layerIntersections: Array<Record<string, unknown>>;
-      riskIntersections: Array<Record<string, unknown>>;
-    };
-    expect(analysis.analysisVersion).toBe(1);
-    expect(analysis.layerIntersections).toHaveLength(1);
-    expect(analysis.layerIntersections[0]).toMatchObject({
-      layerSlug: "zoning",
-      layerName: "Municipal zoning",
-      layerCategory: "territorial",
-      label: "Urban core",
-    });
-    expect(analysis.layerIntersections[0]!.areaM2).toBeCloseTo(5000, 1);
-    expect(analysis.layerIntersections[0]!.percent).toBeCloseTo(50, 1);
-
-    expect(analysis.riskIntersections).toHaveLength(1);
-    expect(analysis.riskIntersections[0]).toMatchObject({
-      name: "Flood zone",
-      category: "flood",
-      riskLevel: "high", // 3 x 4 x 3 = 36
-    });
-    expect(analysis.riskIntersections[0]!.areaM2).toBeCloseTo(10000, 1);
-    expect(analysis.riskIntersections[0]!.percent).toBeCloseTo(100, 1);
 
     const events = await outboxEvents(test.alpha);
     expect(events.map((event) => event.event_type)).toEqual([
-      "geospatial.territorial-assessment.created",
+      "geospatial.territorial-assessment.analysis.requested",
     ]);
     expect(events[0]!.payload).toMatchObject({
       tenantId: test.alpha.tenantId,
-      eventType: "geospatial.territorial-assessment.created",
+      eventType: "geospatial.territorial-assessment.analysis.requested",
       aggregate: { type: "territorial_assessment", id: created.id, version: 1 },
-      data: { status: "completed" },
+      data: { assessmentId: created.id, generation: 1 },
     });
+
+    const stored = await withTenantTransaction(
+      test.built.pool,
+      { tenantId: test.alpha.tenantId, actorId: test.alpha.userId },
+      async (client) => {
+        const result = await client.query<{
+          analysis: unknown;
+          area_m2: number | null;
+          analysis_status: string;
+        }>(
+          "SELECT analysis, area_m2, analysis_status FROM territorial_assessments WHERE id = $1",
+          [created.id],
+        );
+        return result.rows[0]!;
+      },
+    );
+    // The API validated the polygon but never ran the overlap analysis.
+    expect(stored.analysis).toBeNull();
+    expect(stored.area_m2).toBeNull();
+    expect(stored.analysis_status).toBe("queued");
+
+    const detail = await test.built.app.inject({
+      method: "GET",
+      url: `/territorial-assessments/${created.id}`,
+      headers: auth(alphaToken),
+    });
+    expect(detail.statusCode).toBe(200);
+    expect(detail.json()).toMatchObject({
+      id: created.id,
+      analysisStatus: "queued",
+      status: null,
+      analysis: null,
+      centroid: null,
+    });
+    expect((detail.json() as { geometry: unknown }).geometry).toBeTruthy();
   });
 
-  it("rejects self-intersecting, tiny and non-areal polygons", async () => {
+  it("rejects self-intersecting, tiny and non-areal polygons without persisting", async () => {
     const bowtie = {
       type: "Polygon",
       coordinates: [
@@ -362,24 +232,13 @@ describe.skipIf(!integrationEnabled)("territorial assessments", () => {
       },
     });
     expect(point.statusCode).toBe(400);
+
+    expect(await assessmentCount()).toBe(0);
+    expect(await outboxEvents(test.alpha)).toHaveLength(0);
   });
 
-  it("lists summaries, serves detail and isolates tenants", async () => {
+  it("lists summaries and isolates tenants across detail, review and retry", async () => {
     const created = await createAssessment();
-    const detail = await test.built.app.inject({
-      method: "GET",
-      url: `/territorial-assessments/${created.id}`,
-      headers: auth(alphaToken),
-    });
-    expect(detail.statusCode).toBe(200);
-    expect(detail.json()).toMatchObject({
-      id: created.id,
-      title: "Riverside site analysis",
-      notes: null,
-    });
-    expect((detail.json() as { geometry: unknown }).geometry).toBeTruthy();
-    expect((detail.json() as { analysis: unknown }).analysis).toBeTruthy();
-
     const list = await test.built.app.inject({
       method: "GET",
       url: "/territorial-assessments",
@@ -399,53 +258,75 @@ describe.skipIf(!integrationEnabled)("territorial assessments", () => {
     });
     expect((betaList.json() as { items: unknown[] }).items).toHaveLength(0);
 
-    const betaDetail = await test.built.app.inject({
-      method: "GET",
-      url: `/territorial-assessments/${created.id}`,
-      headers: auth(betaToken),
-    });
-    expect(betaDetail.statusCode).toBe(404);
-
-    const betaUpdate = await test.built.app.inject({
-      method: "PATCH",
-      url: `/territorial-assessments/${created.id}`,
-      headers: auth(betaToken),
-      payload: { status: "reviewed", expectedVersion: 1 },
-    });
-    expect(betaUpdate.statusCode).toBe(404);
+    for (const request of [
+      { method: "GET" as const, url: `/territorial-assessments/${created.id}` },
+      {
+        method: "PATCH" as const,
+        url: `/territorial-assessments/${created.id}`,
+        payload: { notes: "cross tenant", expectedVersion: 1 },
+      },
+      {
+        method: "POST" as const,
+        url: `/territorial-assessments/${created.id}/retry`,
+        payload: { expectedVersion: 1 },
+      },
+    ]) {
+      const response = await test.built.app.inject({
+        ...request,
+        headers: auth(betaToken),
+      });
+      expect(response.statusCode).toBe(404);
+    }
   });
 
-  it("enforces the review workflow and optimistic concurrency", async () => {
+  it("keeps review gated on a completed analysis and preserves transitions", async () => {
     const created = await createAssessment();
     const id = created.id as string;
 
+    const early = await test.built.app.inject({
+      method: "PATCH",
+      url: `/territorial-assessments/${id}`,
+      headers: auth(alphaToken),
+      payload: { status: "reviewed", expectedVersion: 1 },
+    });
+    expect(early.statusCode).toBe(409);
+
+    const completedVersion = await completeAnalysis(id);
     const reviewed = await test.built.app.inject({
       method: "PATCH",
       url: `/territorial-assessments/${id}`,
       headers: auth(alphaToken),
-      payload: { status: "reviewed", notes: "Checked against zoning plan", expectedVersion: 1 },
+      payload: {
+        status: "reviewed",
+        notes: "Checked against zoning plan",
+        expectedVersion: completedVersion,
+      },
     });
     expect(reviewed.statusCode).toBe(200);
     expect(reviewed.json()).toMatchObject({
       status: "reviewed",
+      analysisStatus: "completed",
       notes: "Checked against zoning plan",
-      version: 2,
     });
+    const reviewedVersion = (reviewed.json() as { version: number }).version;
 
     const archived = await test.built.app.inject({
       method: "PATCH",
       url: `/territorial-assessments/${id}`,
       headers: auth(alphaToken),
-      payload: { status: "archived", expectedVersion: 2 },
+      payload: { status: "archived", expectedVersion: reviewedVersion },
     });
     expect(archived.statusCode).toBe(200);
-    expect(archived.json()).toMatchObject({ status: "archived", version: 3 });
+    expect(archived.json()).toMatchObject({ status: "archived" });
 
     const reopen = await test.built.app.inject({
       method: "PATCH",
       url: `/territorial-assessments/${id}`,
       headers: auth(alphaToken),
-      payload: { status: "reviewed", expectedVersion: 3 },
+      payload: {
+        status: "reviewed",
+        expectedVersion: (archived.json() as { version: number }).version,
+      },
     });
     expect(reopen.statusCode).toBe(409);
 
@@ -453,16 +334,9 @@ describe.skipIf(!integrationEnabled)("territorial assessments", () => {
       method: "PATCH",
       url: `/territorial-assessments/${id}`,
       headers: auth(alphaToken),
-      payload: { notes: "Stale write", expectedVersion: 2 },
+      payload: { notes: "Stale write", expectedVersion: reviewedVersion },
     });
     expect(stale.statusCode).toBe(409);
-
-    const events = await outboxEvents(test.alpha);
-    expect(events.map((event) => event.event_type)).toEqual([
-      "geospatial.territorial-assessment.created",
-      "geospatial.territorial-assessment.updated",
-      "geospatial.territorial-assessment.updated",
-    ]);
   });
 
   it("allows viewers to read but not write", async () => {
@@ -492,9 +366,74 @@ describe.skipIf(!integrationEnabled)("territorial assessments", () => {
       method: "PATCH",
       url: `/territorial-assessments/${created.id}`,
       headers: auth(viewerToken),
-      payload: { status: "reviewed", expectedVersion: 1 },
+      payload: { notes: "viewer", expectedVersion: 1 },
     });
     expect(update.statusCode).toBe(403);
+
+    const retry = await test.built.app.inject({
+      method: "POST",
+      url: `/territorial-assessments/${created.id}/retry`,
+      headers: auth(viewerToken),
+      payload: { expectedVersion: 1 },
+    });
+    expect(retry.statusCode).toBe(403);
+  });
+
+  it("retries only failed analyses under a new generation", async () => {
+    const created = await createAssessment();
+    const id = created.id as string;
+
+    const notFailed = await test.built.app.inject({
+      method: "POST",
+      url: `/territorial-assessments/${id}/retry`,
+      headers: auth(alphaToken),
+      payload: { expectedVersion: 1 },
+    });
+    expect(notFailed.statusCode).toBe(409);
+
+    await withTenantTransaction(
+      test.built.pool,
+      { tenantId: test.alpha.tenantId, actorId: test.alpha.userId },
+      async (client) => {
+        await client.query(
+          `UPDATE territorial_assessments
+           SET analysis_status = 'failed', analysis_error = 'Analysis timed out'
+           WHERE id = $1`,
+          [id],
+        );
+      },
+    );
+
+    const retried = await test.built.app.inject({
+      method: "POST",
+      url: `/territorial-assessments/${id}/retry`,
+      headers: auth(alphaToken),
+      payload: { expectedVersion: 1 },
+    });
+    expect(retried.statusCode).toBe(202);
+    expect(retried.json()).toMatchObject({
+      analysisStatus: "queued",
+      analysisError: null,
+      version: 2,
+    });
+
+    const events = await outboxEvents(test.alpha);
+    expect(events.map((event) => event.event_type)).toEqual([
+      "geospatial.territorial-assessment.analysis.requested",
+      "geospatial.territorial-assessment.analysis.requested",
+    ]);
+    expect(events[1]!.payload).toMatchObject({
+      aggregate: { id, version: 2 },
+      data: { assessmentId: id, generation: 2 },
+    });
+
+    const staleRetry = await test.built.app.inject({
+      method: "POST",
+      url: `/territorial-assessments/${id}/retry`,
+      headers: auth(alphaToken),
+      payload: { expectedVersion: 1 },
+    });
+    expect(staleRetry.statusCode).toBe(409);
   });
 
   it("isolates rows with row-level security", async () => {
@@ -507,7 +446,9 @@ describe.skipIf(!integrationEnabled)("territorial assessments", () => {
 
     const client = await test.built.pool.connect();
     try {
-      const withoutContext = await client.query("SELECT id FROM territorial_assessments");
+      const withoutContext = await client.query(
+        "SELECT id FROM territorial_assessments",
+      );
       expect(withoutContext.rowCount).toBe(0);
 
       await client.query("BEGIN");
@@ -522,18 +463,12 @@ describe.skipIf(!integrationEnabled)("territorial assessments", () => {
       await expect(
         client.query(
           `INSERT INTO territorial_assessments
-             (tenant_id, reference, title, area_m2,
-              centroid_easting, centroid_northing, centroid_lon, centroid_lat,
-              geometry, analysis, created_by)
-           VALUES ($1, 'TA-2026-CROSS', 'Cross tenant', 100, 0, 0, 0, 0,
-                   ST_SetSRID(ST_GeomFromGeoJSON($2::json), 4326),
-                   '{"analysisVersion":1,"layerIntersections":[],"riskIntersections":[]}'::jsonb,
-                   $3)`,
-          [
-            beta.tenantId,
-            JSON.stringify(square),
-            beta.userId,
-          ],
+             (tenant_id, reference, title, geometry, created_by,
+              analysis_status)
+           VALUES ($1, 'TA-2026-CROSS', 'Cross tenant',
+                   ST_SetSRID(ST_GeomFromGeoJSON($2::json), 4326), $3,
+                   'queued')`,
+          [beta.tenantId, JSON.stringify(square), beta.userId],
         ),
       ).rejects.toThrow(/row-level security/);
       await client.query("ROLLBACK");
@@ -541,7 +476,9 @@ describe.skipIf(!integrationEnabled)("territorial assessments", () => {
       client.release();
     }
 
-    const afterPool = await test.built.pool.query("SELECT id FROM territorial_assessments");
+    const afterPool = await test.built.pool.query(
+      "SELECT id FROM territorial_assessments",
+    );
     expect(afterPool.rowCount).toBe(0);
     expect(betaRows.id).not.toBe(alphaId);
   });

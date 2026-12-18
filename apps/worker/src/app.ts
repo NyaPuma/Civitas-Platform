@@ -18,6 +18,10 @@ import {
 import { startOutboxRelay } from "./outbox-relay.ts";
 import { projectEvent } from "./audit-consumer.ts";
 import { startImportConsumerLoop } from "./geospatial-import.ts";
+import {
+  createTerritorialAnalysisMetrics,
+  startTerritorialAnalysisLoop,
+} from "./territorial-analysis.ts";
 import { auditQuerySchema, listAuditEvents } from "./audit-read.ts";
 
 export interface WorkerAppOptions {
@@ -77,10 +81,10 @@ export async function buildWorkerApp(
   const redis = await connectRedis(options.redisUrl ?? config.redisUrl);
   if (!redis) throw new Error("Worker requires Redis for realtime fan-out");
   const nc = await connectNats(options.natsUrl ?? config.natsUrl);
-  const { js, auditConsumer, importConsumer } =
+  const { js, auditConsumer, importConsumer, territorialConsumer } =
     await ensureEventInfrastructure(nc);
 
-  const { app } = await createServiceApp({
+  const { app, metrics } = await createServiceApp({
     service: "worker",
     trustProxy: config.trustProxy,
     logLevel: options.logLevel,
@@ -97,6 +101,12 @@ export async function buildWorkerApp(
         name: "nats",
         check: async () => {
           if (nc.isClosed()) throw new Error("NATS connection is closed");
+        },
+      },
+      {
+        name: "territorial-consumer",
+        check: async () => {
+          await territorialConsumer.info();
         },
       },
       {
@@ -153,6 +163,16 @@ export async function buildWorkerApp(
     consumer: importConsumer,
     deps: { geospatialPool, publishRealtime, logger: app.log },
   });
+  const territorialLoop = startTerritorialAnalysisLoop({
+    js,
+    consumer: territorialConsumer,
+    deps: {
+      geospatialPool,
+      publishRealtime,
+      logger: app.log,
+      metrics: createTerritorialAnalysisMetrics(metrics),
+    },
+  });
 
   app.addHook("onClose", async () => {
     await auditRelay.stop();
@@ -160,6 +180,7 @@ export async function buildWorkerApp(
     await documentsRelay.stop();
     await auditLoop.stop();
     await importLoop.stop();
+    await territorialLoop.stop();
     await nc.drain();
     if (redis.isOpen) await redis.quit();
     await auditPool.end();
