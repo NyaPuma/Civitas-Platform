@@ -3,6 +3,8 @@ import type {
   Layer,
   ListLayersResponse,
   ListPublicSupportPointsResponse,
+  ListSupportPointsResponse,
+  SupportPoint,
 } from "@civitas/contracts";
 import { geospatialUrl } from "./env.ts";
 
@@ -38,5 +40,21 @@ export async function fetchPublicSupportPoints(): Promise<ListPublicSupportPoint
     return (await response.json()) as ListPublicSupportPointsResponse;
   } catch {
     return { tenantName: "", items: [] };
+  }
+}
+
+export async function fetchSupportPoints(
+  accessToken: string,
+): Promise<SupportPoint[]> {
+  try {
+    const response = await fetch(`${geospatialUrl()}/support-points`, {
+      headers: { authorization: `Bearer ${accessToken}` },
+      cache: "no-store",
+      signal: AbortSignal.timeout(2_000),
+    });
+    if (!response.ok) return [];
+    return ((await response.json()) as ListSupportPointsResponse).items;
+  } catch {
+    return [];
   }
 }
