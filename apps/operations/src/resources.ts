@@ -9,7 +9,7 @@ import type {
 } from "@civitas/contracts";
 import type { TenantContext } from "@civitas/tenancy";
 import { ConflictError, NotFoundError } from "@civitas/service-kit";
-import { decodeCursor, encodeCursor } from "./pagination.ts";
+import { decodeCursor, encodeCursor } from "@civitas/service-kit";
 import { buildResourceEvent } from "./events.ts";
 
 const RESOURCE_COLUMNS = `id, name, kind, category, status, quantity, location,

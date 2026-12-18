@@ -1,6 +1,10 @@
 import { z } from "zod";
-import { BadRequestError } from "@civitas/service-kit";
+import { BadRequestError } from "./errors.ts";
 
+/**
+ * Opaque keyset cursor shared by paginated APIs. `createdAt` is the sort
+ * timestamp of the owning table (e.g. created_at or recorded_at).
+ */
 const cursorSchema = z.object({
   createdAt: z.string().datetime(),
   id: z.string().uuid(),

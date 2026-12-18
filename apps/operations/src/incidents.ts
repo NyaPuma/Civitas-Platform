@@ -16,7 +16,7 @@ import {
   NotFoundError,
 } from "@civitas/service-kit";
 import { buildIncidentEvent } from "./events.ts";
-import { decodeCursor, encodeCursor } from "./pagination.ts";
+import { decodeCursor, encodeCursor } from "@civitas/service-kit";
 
 export interface RequestContext extends TenantContext {
   correlationId: string;

@@ -98,9 +98,14 @@ export default async function HomePage() {
                 </Link>
               ) : null}
               {session.permissions.includes("admin:manage") ? (
-                <Link className="button ghost" href="/settings">
-                  Settings
-                </Link>
+                <>
+                  <Link className="button ghost" href="/settings">
+                    Settings
+                  </Link>
+                  <Link className="button ghost" href="/audit">
+                    Audit
+                  </Link>
+                </>
               ) : null}
               {session.platformAdmin ? (
                 <Link className="button ghost" href="/platform">

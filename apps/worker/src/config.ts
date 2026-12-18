@@ -11,6 +11,7 @@ export interface WorkerConfig {
   natsUrl: string;
   trustProxy: boolean;
   relayIntervalMs: number;
+  publicKeyBase64: string;
 }
 
 export function loadWorkerConfig(): WorkerConfig {
@@ -25,5 +26,6 @@ export function loadWorkerConfig(): WorkerConfig {
     natsUrl: requireEnv("NATS_URL"),
     trustProxy: envBool("TRUST_PROXY", false),
     relayIntervalMs: envInt("OUTBOX_RELAY_INTERVAL_MS", 500),
+    publicKeyBase64: requireEnv("AUTH_PUBLIC_KEY_BASE64"),
   };
 }

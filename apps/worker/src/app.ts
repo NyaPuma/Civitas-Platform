@@ -1,6 +1,11 @@
 import type { FastifyInstance } from "fastify";
 import { createPool, type Pool } from "@civitas/db";
-import { connectRedis, createServiceApp } from "@civitas/service-kit";
+import {
+  connectRedis,
+  createServiceApp,
+  createTokenVerifier,
+  requirePrincipal,
+} from "@civitas/service-kit";
 import { realtimeChannel } from "@civitas/tenancy";
 import type { RealtimeNotification } from "@civitas/contracts";
 import type { WorkerConfig } from "./config.ts";
@@ -13,6 +18,7 @@ import {
 import { startOutboxRelay } from "./outbox-relay.ts";
 import { projectEvent } from "./audit-consumer.ts";
 import { startImportConsumerLoop } from "./geospatial-import.ts";
+import { auditQuerySchema, listAuditEvents } from "./audit-read.ts";
 
 export interface WorkerAppOptions {
   config: WorkerConfig;
@@ -65,6 +71,9 @@ export async function buildWorkerApp(
     applicationName: "civitas-worker-documents-relay",
     max: 3,
   });
+  const verifyToken = await createTokenVerifier({
+    publicKeyBase64: config.publicKeyBase64,
+  });
   const redis = await connectRedis(options.redisUrl ?? config.redisUrl);
   if (!redis) throw new Error("Worker requires Redis for realtime fan-out");
   const nc = await connectNats(options.natsUrl ?? config.natsUrl);
@@ -105,6 +114,16 @@ export async function buildWorkerApp(
   ) => {
     await redis.publish(realtimeChannel(tenantId), JSON.stringify(notification));
   };
+
+  app.get("/audit-events", async (request, reply) => {
+    const context = await requirePrincipal(
+      request,
+      verifyToken,
+      "admin:manage",
+    );
+    const query = auditQuerySchema.parse(request.query);
+    return reply.code(200).send(await listAuditEvents(auditPool, context, query));
+  });
 
   const auditRelay = startOutboxRelay({
     relayPool,
