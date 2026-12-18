@@ -1,0 +1,127 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+import type { TenantProfile } from "@civitas/contracts";
+
+export interface TenantProfileFormProps {
+  initialProfile: TenantProfile;
+  canEdit: boolean;
+}
+
+export function TenantProfileForm({
+  initialProfile,
+  canEdit,
+}: TenantProfileFormProps) {
+  const [profile, setProfile] = useState<TenantProfile>(initialProfile);
+  const [message, setMessage] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
+
+  async function save(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setPending(true);
+    setError(null);
+    setMessage(null);
+    const data = new FormData(event.currentTarget);
+    const value = (name: string) => {
+      const raw = String(data.get(name) ?? "").trim();
+      return raw === "" ? null : raw;
+    };
+    try {
+      const response = await fetch("/api/tenant/profile", {
+        method: "PUT",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          emergencyPhone: value("emergencyPhone"),
+          email: value("email"),
+          address: value("address"),
+          website: value("website"),
+          notes: value("notes"),
+        }),
+      });
+      if (!response.ok) {
+        const body = (await response.json().catch(() => null)) as {
+          error?: { message?: string };
+        } | null;
+        setError(body?.error?.message ?? "Could not save the profile");
+        return;
+      }
+      setProfile((await response.json()) as TenantProfile);
+      setMessage("Profile saved.");
+    } catch {
+      setError("Network error. Try again.");
+    } finally {
+      setPending(false);
+    }
+  }
+
+  return (
+    <form className="form" onSubmit={save}>
+      <div className="row-form">
+        <label className="field grow">
+          <span>Emergency phone</span>
+          <input
+            name="emergencyPhone"
+            defaultValue={profile.emergencyPhone ?? ""}
+            maxLength={40}
+            disabled={!canEdit}
+          />
+        </label>
+        <label className="field grow">
+          <span>Public email</span>
+          <input
+            name="email"
+            type="email"
+            defaultValue={profile.email ?? ""}
+            maxLength={320}
+            disabled={!canEdit}
+          />
+        </label>
+      </div>
+      <div className="row-form">
+        <label className="field grow">
+          <span>Address</span>
+          <input
+            name="address"
+            defaultValue={profile.address ?? ""}
+            maxLength={300}
+            disabled={!canEdit}
+          />
+        </label>
+        <label className="field grow">
+          <span>Website</span>
+          <input
+            name="website"
+            type="url"
+            defaultValue={profile.website ?? ""}
+            maxLength={300}
+            disabled={!canEdit}
+          />
+        </label>
+      </div>
+      <label className="field">
+        <span>Internal notes (never public)</span>
+        <textarea
+          name="notes"
+          rows={3}
+          defaultValue={profile.notes ?? ""}
+          maxLength={2000}
+          disabled={!canEdit}
+        />
+      </label>
+      {error ? (
+        <p className="alert" role="alert">
+          {error}
+        </p>
+      ) : null}
+      {message ? <p className="muted">{message}</p> : null}
+      {canEdit ? (
+        <button className="button" type="submit" disabled={pending}>
+          {pending ? "Saving…" : "Save profile"}
+        </button>
+      ) : (
+        <p className="muted">Only tenant administrators can change these details.</p>
+      )}
+    </form>
+  );
+}

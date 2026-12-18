@@ -2,6 +2,7 @@ import Link from "next/link";
 import { realtimePort } from "@/lib/env";
 import { fetchIncidents } from "@/lib/operations";
 import { fetchPublicDocuments, fetchPublicNotices } from "@/lib/content";
+import { fetchPublicTenantInfo } from "@/lib/identity";
 import { canWrite, getAccessToken, getSession } from "@/lib/session";
 import { resolveTenant } from "@/lib/tenant";
 import { OperationalFeed } from "@/components/operational-feed";
@@ -47,6 +48,7 @@ export default async function HomePage() {
   const incidents = session && token ? await fetchIncidents(token) : [];
   const publicNotices = await fetchPublicNotices();
   const publicDocuments = await fetchPublicDocuments();
+  const tenantInfo = await fetchPublicTenantInfo();
 
   return (
     <main className="shell">
@@ -54,6 +56,15 @@ export default async function HomePage() {
         <div>
           <p className="eyebrow">Municipal operations</p>
           <h1>{tenant.name}</h1>
+          {tenantInfo?.emergencyPhone || tenantInfo?.email ? (
+            <p className="muted">
+              {tenantInfo.emergencyPhone
+                ? `Emergency: ${tenantInfo.emergencyPhone}`
+                : ""}
+              {tenantInfo.emergencyPhone && tenantInfo.email ? " · " : ""}
+              {tenantInfo.email ?? ""}
+            </p>
+          ) : null}
         </div>
         <nav className="masthead-actions">
           <Link className="button ghost" href="/support-points">
@@ -81,6 +92,11 @@ export default async function HomePage() {
               {session.permissions.includes("admin:manage") ? (
                 <Link className="button ghost" href="/team">
                   Team
+                </Link>
+              ) : null}
+              {session.permissions.includes("admin:manage") ? (
+                <Link className="button ghost" href="/settings">
+                  Settings
                 </Link>
               ) : null}
               {session.platformAdmin ? (

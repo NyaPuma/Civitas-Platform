@@ -15,6 +15,7 @@ import { registerAuthRoutes } from "./routes/auth.ts";
 import { registerPlatformRoutes } from "./routes/platform.ts";
 import { registerInternalRoutes } from "./routes/internal.ts";
 import { registerMemberRoutes } from "./routes/members.ts";
+import { registerTenantProfileRoutes } from "./routes/tenant-profile.ts";
 
 export interface IdentityAppOptions {
   config: IdentityConfig;
@@ -95,8 +96,13 @@ export async function buildIdentityApp(
         }
       : undefined,
   });
-  registerInternalRoutes(app, { registry });
+  registerInternalRoutes(app, {
+    registry,
+    pool,
+    trustProxy: config.trustProxy,
+  });
   registerMemberRoutes(app, { pool, verifyToken });
+  registerTenantProfileRoutes(app, { pool, verifyToken });
 
   return {
     app,

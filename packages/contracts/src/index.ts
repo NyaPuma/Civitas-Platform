@@ -8,4 +8,5 @@ export * from "./events.ts";
 export * from "./realtime.ts";
 export * from "./content.ts";
 export * from "./documents.ts";
+export * from "./tenant-profile.ts";
 export * from "./geo.ts";
