@@ -33,7 +33,7 @@ consumers).
 ```bash
 npm install
 npm run keys:generate   # .env + development Ed25519 key pair
-npm run infra:up        # postgres, redis, nats via Docker Compose
+npm run infra:up        # postgres, redis, nats and object storage via Docker Compose
 npm run db:migrate
 npm run db:seed
 npm run dev
@@ -51,15 +51,22 @@ npm run compose:up      # docker compose --profile apps up -d --build --wait
 ## Quality gates
 
 ```bash
-npm run typecheck
-npm run lint
-npm test        # unit and integration tests (integration needs infra + .env)
+npm run check   # typecheck + lint + unit/integration tests
 npm run build
+npm run e2e -w @civitas/web   # browser tests: infra up, seed applied, stack running
 ```
+
+`npm test` runs the Vitest suites of every workspace, including integration
+tests that need the Docker infrastructure and `.env`. Playwright tests live in
+`apps/web/e2e/` and are never collected by Vitest.
 
 Security boundaries are tested explicitly: RLS isolation as the restricted
 database role, cross-tenant API access, socket subscription authorization
 and idempotent event processing.
+
+Contribution and repository policy (required checks, branch protection,
+dependency updates, security reporting) is documented in
+[docs/operations/repository-governance.md](docs/operations/repository-governance.md).
 
 ## Principles
 
