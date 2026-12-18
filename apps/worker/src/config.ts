@@ -1,0 +1,23 @@
+import { envBool, envInt, requireEnv } from "@civitas/service-kit";
+
+export interface WorkerConfig {
+  port: number;
+  auditDatabaseUrl: string;
+  relayDatabaseUrl: string;
+  redisUrl: string;
+  natsUrl: string;
+  trustProxy: boolean;
+  relayIntervalMs: number;
+}
+
+export function loadWorkerConfig(): WorkerConfig {
+  return {
+    port: envInt("PORT", 4004),
+    auditDatabaseUrl: requireEnv("AUDIT_DATABASE_URL"),
+    relayDatabaseUrl: requireEnv("RELAY_DATABASE_URL"),
+    redisUrl: requireEnv("REDIS_URL"),
+    natsUrl: requireEnv("NATS_URL"),
+    trustProxy: envBool("TRUST_PROXY", false),
+    relayIntervalMs: envInt("OUTBOX_RELAY_INTERVAL_MS", 1000),
+  };
+}

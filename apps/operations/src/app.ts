@@ -1,0 +1,49 @@
+import type { FastifyInstance } from "fastify";
+import { createPool, type Pool } from "@civitas/db";
+import {
+  createServiceApp,
+  createTokenVerifier,
+  type TokenVerifier,
+} from "@civitas/service-kit";
+import type { OperationsConfig } from "./config.ts";
+import { registerIncidentRoutes } from "./routes/incidents.ts";
+
+export interface OperationsAppOptions {
+  config: OperationsConfig;
+  databaseUrl?: string;
+  logLevel?: string;
+}
+
+export interface OperationsApp {
+  app: FastifyInstance;
+  pool: Pool;
+  verifyToken: TokenVerifier;
+}
+
+export async function buildOperationsApp(
+  options: OperationsAppOptions,
+): Promise<OperationsApp> {
+  const { config } = options;
+  const pool = createPool({
+    connectionString: options.databaseUrl ?? config.databaseUrl,
+    applicationName: "civitas-operations",
+  });
+  const verifyToken = await createTokenVerifier({
+    publicKeyBase64: config.publicKeyBase64,
+  });
+  const { app } = await createServiceApp({
+    service: "operations",
+    trustProxy: config.trustProxy,
+    logLevel: options.logLevel,
+    readinessChecks: [
+      { name: "postgres", check: async () => void (await pool.query("SELECT 1")) },
+    ],
+    onShutdown: [
+      async () => {
+        await pool.end();
+      },
+    ],
+  });
+  registerIncidentRoutes(app, { pool, verifyToken });
+  return { app, pool, verifyToken };
+}

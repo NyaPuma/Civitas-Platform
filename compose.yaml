@@ -1,0 +1,188 @@
+name: civitas
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-civitas_dev_only}
+      CIVITAS_DB_PASSWORD: ${CIVITAS_DB_PASSWORD:-civitas_dev_only}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+      - ./infra/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  redis:
+    image: redis:8-alpine
+    command: ["redis-server", "--appendonly", "no", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  nats:
+    image: nats:2.11-alpine
+    command: ["-js", "-sd", "/data", "-m", "8222"]
+    ports:
+      - "127.0.0.1:4222:4222"
+      - "127.0.0.1:8222:8222"
+    volumes:
+      - nats-data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8222/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  identity:
+    profiles: ["apps"]
+    build:
+      context: .
+      dockerfile: infra/docker/service.Dockerfile
+      args:
+        APP: identity
+    environment:
+      NODE_ENV: production
+      PORT: "4001"
+      IDENTITY_DATABASE_URL: postgres://civitas_app:${CIVITAS_DB_PASSWORD:-civitas_dev_only}@postgres:5432/civitas_identity
+      REDIS_URL: redis://redis:6379
+      AUTH_PRIVATE_KEY_BASE64: ${AUTH_PRIVATE_KEY_BASE64:?Run npm run keys:generate}
+      AUTH_PUBLIC_KEY_BASE64: ${AUTH_PUBLIC_KEY_BASE64:?Run npm run keys:generate}
+      ACCESS_TOKEN_TTL_SECONDS: "900"
+      REFRESH_TOKEN_TTL_SECONDS: "43200"
+      TRUST_PROXY: "true"
+      WEB_ALLOWED_ORIGINS: ${WEB_ALLOWED_ORIGINS:-http://localhost:3000,http://*.localhost:3000}
+    ports:
+      - "127.0.0.1:4001:4001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:4001/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+
+  operations:
+    profiles: ["apps"]
+    build:
+      context: .
+      dockerfile: infra/docker/service.Dockerfile
+      args:
+        APP: operations
+    environment:
+      NODE_ENV: production
+      PORT: "4002"
+      OPERATIONS_DATABASE_URL: postgres://civitas_app:${CIVITAS_DB_PASSWORD:-civitas_dev_only}@postgres:5432/civitas_operations
+      AUTH_PUBLIC_KEY_BASE64: ${AUTH_PUBLIC_KEY_BASE64:?Run npm run keys:generate}
+      TRUST_PROXY: "true"
+    ports:
+      - "127.0.0.1:4002:4002"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:4002/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+
+  realtime:
+    profiles: ["apps"]
+    build:
+      context: .
+      dockerfile: infra/docker/service.Dockerfile
+      args:
+        APP: realtime
+    environment:
+      NODE_ENV: production
+      PORT: "4003"
+      REDIS_URL: redis://redis:6379
+      AUTH_PUBLIC_KEY_BASE64: ${AUTH_PUBLIC_KEY_BASE64:?Run npm run keys:generate}
+      IDENTITY_URL: http://identity:4001
+      REALTIME_ALLOWED_ORIGINS: ${REALTIME_ALLOWED_ORIGINS:-http://localhost:3000,http://*.localhost:3000}
+      TRUST_PROXY: "true"
+    ports:
+      - "127.0.0.1:4003:4003"
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:4003/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+
+  worker:
+    profiles: ["apps"]
+    build:
+      context: .
+      dockerfile: infra/docker/service.Dockerfile
+      args:
+        APP: worker
+    environment:
+      NODE_ENV: production
+      PORT: "4004"
+      AUDIT_DATABASE_URL: postgres://civitas_app:${CIVITAS_DB_PASSWORD:-civitas_dev_only}@postgres:5432/civitas_audit
+      RELAY_DATABASE_URL: postgres://civitas_relay:${CIVITAS_DB_PASSWORD:-civitas_dev_only}@postgres:5432/civitas_operations
+      REDIS_URL: redis://redis:6379
+      NATS_URL: nats://nats:4222
+    ports:
+      - "127.0.0.1:4004:4004"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      nats:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:4004/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+
+  web:
+    profiles: ["apps"]
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      IDENTITY_URL: http://identity:4001
+      OPERATIONS_URL: http://operations:4002
+      REALTIME_PORT: "4003"
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      identity:
+        condition: service_healthy
+      operations:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 15s
+
+volumes:
+  postgres-data:
+  nats-data:

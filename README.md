@@ -1,1 +1,69 @@
-# Civitas-Platform
+# Civitas
+
+Multi-tenant municipal operations platform: public information portal,
+operational backoffice, live WebSocket updates and independently deployable
+services.
+
+## Architecture at a glance
+
+| Deployable | Responsibility | Port |
+|---|---|---|
+| `apps/web` | Next.js App Router portal and thin BFF | 3000 |
+| `apps/identity` | Identity and tenant registry, sessions, provisioning | 4001 |
+| `apps/operations` | Operational domain API (incidents, outbox) | 4002 |
+| `apps/realtime` | Authenticated WebSocket gateway, tenant rooms | 4003 |
+| `apps/worker` | Outbox relay, durable consumers, audit projection | 4004 |
+
+Shared packages: `@civitas/contracts` (versioned schemas), `@civitas/tenancy`
+(tenant context and rooms), `@civitas/db` (pool, RLS transactions,
+migrations), `@civitas/service-kit` (HTTP runtime, auth, health, metrics),
+`@civitas/observability` (logs, trace context, metrics) and
+`@civitas/testing`.
+
+Infrastructure: PostgreSQL (one database per service, Row-Level Security for
+tenant-owned tables), Redis (cache and ephemeral realtime fan-out) and NATS
+JetStream (durable events, outbox + idempotent consumers).
+
+## Getting started
+
+```bash
+npm install
+npm run keys:generate   # .env + development Ed25519 key pair
+npm run infra:up        # postgres, redis, nats via Docker Compose
+npm run db:migrate
+npm run db:seed
+npm run dev
+```
+
+Then open `http://riverton.localhost:3000` and sign in with
+`admin@riverton.test` / `dev-only-admin-password` (development fixtures).
+
+Run everything in containers instead:
+
+```bash
+npm run compose:up      # docker compose --profile apps up -d --build --wait
+```
+
+## Quality gates
+
+```bash
+npm run typecheck
+npm run lint
+npm test        # unit and integration tests (integration needs infra + .env)
+npm run build
+```
+
+Security boundaries are tested explicitly: RLS isolation as the restricted
+database role, cross-tenant API access, socket subscription authorization
+and idempotent event processing.
+
+## Principles
+
+- Tenant identity is resolved server-side and enforced by the database, not
+  by the UI.
+- Each service owns its data; cross-context flows use versioned events.
+- Realtime messages are hints to refetch, never the source of truth.
+- No default tenant, no client-chosen tenant, no silent global scope.
+
+Development fixtures and the default passwords are for local use only and
+must never be deployed to production.

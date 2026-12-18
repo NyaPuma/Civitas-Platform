@@ -1,0 +1,73 @@
+import type { FastifyInstance } from "fastify";
+import { z } from "zod";
+import type { Pool } from "@civitas/db";
+import type { TokenVerifier } from "@civitas/service-kit";
+import {
+  createIncidentRequestSchema,
+  listIncidentsQuerySchema,
+  updateIncidentRequestSchema,
+} from "@civitas/contracts";
+import {
+  createIncident,
+  getIncident,
+  listIncidents,
+  updateIncident,
+} from "../incidents.ts";
+import { requirePrincipal } from "../principal.ts";
+
+const idParamsSchema = z.object({ id: z.string().uuid() });
+
+export interface IncidentRouteDeps {
+  pool: Pool;
+  verifyToken: TokenVerifier;
+}
+
+export function registerIncidentRoutes(
+  app: FastifyInstance,
+  deps: IncidentRouteDeps,
+): void {
+  app.get("/incidents", async (request, reply) => {
+    const context = await requirePrincipal(
+      request,
+      deps.verifyToken,
+      "incidents:read",
+    );
+    const query = listIncidentsQuerySchema.parse(request.query);
+    const result = await listIncidents(deps.pool, context, query);
+    return reply.code(200).send(result);
+  });
+
+  app.get("/incidents/:id", async (request, reply) => {
+    const context = await requirePrincipal(
+      request,
+      deps.verifyToken,
+      "incidents:read",
+    );
+    const { id } = idParamsSchema.parse(request.params);
+    const incident = await getIncident(deps.pool, context, id);
+    return reply.code(200).send(incident);
+  });
+
+  app.post("/incidents", async (request, reply) => {
+    const context = await requirePrincipal(
+      request,
+      deps.verifyToken,
+      "incidents:write",
+    );
+    const body = createIncidentRequestSchema.parse(request.body);
+    const incident = await createIncident(deps.pool, context, body);
+    return reply.code(201).send(incident);
+  });
+
+  app.patch("/incidents/:id", async (request, reply) => {
+    const context = await requirePrincipal(
+      request,
+      deps.verifyToken,
+      "incidents:write",
+    );
+    const { id } = idParamsSchema.parse(request.params);
+    const body = updateIncidentRequestSchema.parse(request.body);
+    const incident = await updateIncident(deps.pool, context, id, body);
+    return reply.code(200).send(incident);
+  });
+}

@@ -1,0 +1,13 @@
+import { describe, expect, it } from "vitest";
+import { realtimeTopicFor } from "../../src/audit-consumer.ts";
+
+describe("realtime topic mapping", () => {
+  it("maps operational events to the operational feed", () => {
+    expect(realtimeTopicFor("operations.incident.created")).toBe("operational-feed");
+    expect(realtimeTopicFor("operations.incident.updated")).toBe("operational-feed");
+  });
+
+  it("maps other events to the admin topic", () => {
+    expect(realtimeTopicFor("unknown.event")).toBe("admin");
+  });
+});

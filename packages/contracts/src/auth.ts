@@ -1,0 +1,58 @@
+import { z } from "zod";
+import { ROLES } from "./roles.ts";
+
+export const loginRequestSchema = z.object({
+  email: z.string().trim().email().max(320),
+  password: z.string().min(1).max(200),
+});
+export type LoginRequest = z.infer<typeof loginRequestSchema>;
+
+export const sessionUserSchema = z.object({
+  id: z.string().uuid(),
+  email: z.string().email(),
+  displayName: z.string(),
+  tenantId: z.string().uuid(),
+  tenantSlug: z.string(),
+  tenantName: z.string(),
+  role: z.enum(ROLES),
+  permissions: z.array(z.string()),
+});
+export type SessionUser = z.infer<typeof sessionUserSchema>;
+
+export const accessTokenClaimsSchema = z.object({
+  sub: z.string().uuid(),
+  tid: z.string().uuid(),
+  sid: z.string().uuid(),
+  role: z.enum(ROLES),
+  perms: z.array(z.string()),
+  iss: z.string(),
+  aud: z.string(),
+  iat: z.number(),
+  exp: z.number(),
+});
+export type AccessTokenClaims = z.infer<typeof accessTokenClaimsSchema>;
+
+export const provisionTenantRequestSchema = z.object({
+  name: z.string().trim().min(2).max(120),
+  slug: z
+    .string()
+    .trim()
+    .min(2)
+    .max(63)
+    .regex(/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/),
+  domain: z.string().trim().toLowerCase().min(3).max(253),
+  adminEmail: z.string().trim().email().max(320),
+  adminDisplayName: z.string().trim().min(1).max(120),
+  adminPassword: z.string().min(12).max(200),
+});
+export type ProvisionTenantRequest = z.infer<typeof provisionTenantRequestSchema>;
+
+export const provisionTenantResponseSchema = z.object({
+  tenantId: z.string().uuid(),
+  slug: z.string(),
+  domain: z.string(),
+  adminUserId: z.string().uuid(),
+});
+export type ProvisionTenantResponse = z.infer<
+  typeof provisionTenantResponseSchema
+>;

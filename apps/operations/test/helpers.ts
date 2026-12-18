@@ -1,0 +1,91 @@
+import path from "node:path";
+import { randomUUID } from "node:crypto";
+import pg from "pg";
+import { runMigrations, withTenantTransaction } from "@civitas/db";
+import { createTestKeys, type TestKeys } from "@civitas/testing";
+import { buildOperationsApp, type OperationsApp } from "../src/app.ts";
+
+export const databaseUrl = process.env.TEST_OPERATIONS_DATABASE_URL;
+export const migrationUrl = process.env.TEST_OPERATIONS_MIGRATION_URL;
+export const relayUrl = process.env.TEST_RELAY_DATABASE_URL;
+export const integrationEnabled = Boolean(databaseUrl && migrationUrl);
+
+export async function migrateOperationsTestDatabase(): Promise<void> {
+  await runMigrations({
+    connectionString: migrationUrl!,
+    migrationsDir: path.resolve(import.meta.dirname, "../migrations"),
+  });
+}
+
+export async function resetOperationsTestDatabase(): Promise<void> {
+  const client = new pg.Client({ connectionString: migrationUrl });
+  await client.connect();
+  try {
+    await client.query("TRUNCATE TABLE incidents, outbox");
+  } finally {
+    await client.end();
+  }
+}
+
+export interface OperationsTestApp {
+  built: OperationsApp;
+  keys: TestKeys;
+}
+
+export async function createOperationsTestApp(): Promise<OperationsTestApp> {
+  const keys = await createTestKeys();
+  const built = await buildOperationsApp({
+    config: {
+      port: 0,
+      databaseUrl: databaseUrl!,
+      publicKeyBase64: keys.publicKeyBase64,
+      trustProxy: true,
+    },
+    logLevel: "silent",
+  });
+  return { built, keys };
+}
+
+export interface TenantFixture {
+  tenantId: string;
+  userId: string;
+}
+
+export function newTenantFixture(): TenantFixture {
+  return { tenantId: randomUUID(), userId: randomUUID() };
+}
+
+export async function seedIncident(
+  pool: OperationsApp["pool"],
+  tenant: TenantFixture,
+  title: string,
+): Promise<string> {
+  return withTenantTransaction(
+    pool,
+    { tenantId: tenant.tenantId, actorId: tenant.userId },
+    async (client) => {
+      const result = await client.query<{ id: string }>(
+        `INSERT INTO incidents (tenant_id, title, type, severity, created_by)
+         VALUES ($1, $2, 'fire', 'medium', $3) RETURNING id`,
+        [tenant.tenantId, title, tenant.userId],
+      );
+      return result.rows[0]!.id;
+    },
+  );
+}
+
+export async function tokenFor(
+  keys: TestKeys,
+  tenant: TenantFixture,
+  permissions: string[] = ["incidents:read", "incidents:write", "admin:manage"],
+  role: "tenant_admin" | "operator" | "viewer" = "tenant_admin",
+): Promise<string> {
+  const signed = await keys.signer({
+    userId: tenant.userId,
+    tenantId: tenant.tenantId,
+    sessionId: randomUUID(),
+    role,
+    permissions,
+  });
+  return signed.token;
+}

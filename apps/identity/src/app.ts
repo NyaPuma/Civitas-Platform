@@ -1,0 +1,89 @@
+import type { FastifyInstance } from "fastify";
+import { createPool, type Pool } from "@civitas/db";
+import {
+  connectRedis,
+  createAccessTokenSigner,
+  createServiceApp,
+  createTokenVerifier,
+  type AccessTokenSigner,
+  type TokenVerifier,
+} from "@civitas/service-kit";
+import type { IdentityConfig } from "./config.ts";
+import { TenantRegistry, type RedisClient } from "./tenant-registry.ts";
+import { registerAuthRoutes } from "./routes/auth.ts";
+import { registerPlatformRoutes } from "./routes/platform.ts";
+import { registerInternalRoutes } from "./routes/internal.ts";
+
+export interface IdentityAppOptions {
+  config: IdentityConfig;
+  databaseUrl?: string;
+  redisUrl?: string | null;
+  logLevel?: string;
+}
+
+export interface IdentityApp {
+  app: FastifyInstance;
+  pool: Pool;
+  redis: RedisClient | null;
+  registry: TenantRegistry;
+  signAccessToken: AccessTokenSigner;
+  verifyToken: TokenVerifier;
+}
+
+export async function buildIdentityApp(
+  options: IdentityAppOptions,
+): Promise<IdentityApp> {
+  const { config } = options;
+  const pool = createPool({
+    connectionString: options.databaseUrl ?? config.databaseUrl,
+    applicationName: "civitas-identity",
+  });
+  const redis =
+    options.redisUrl === null
+      ? null
+      : await connectRedis(options.redisUrl ?? config.redisUrl);
+  const registry = new TenantRegistry(pool, redis);
+  const signAccessToken = await createAccessTokenSigner(
+    config.privateKeyBase64,
+    config.accessTtlSeconds,
+  );
+  const verifyToken = await createTokenVerifier({
+    publicKeyBase64: config.publicKeyBase64,
+  });
+
+  const { app } = await createServiceApp({
+    service: "identity",
+    trustProxy: config.trustProxy,
+    logLevel: options.logLevel,
+    readinessChecks: [
+      { name: "postgres", check: async () => void (await pool.query("SELECT 1")) },
+    ],
+    onShutdown: [
+      async () => {
+        await pool.end();
+      },
+      async () => {
+        if (redis?.isOpen) await redis.quit();
+      },
+    ],
+  });
+
+  registerAuthRoutes(app, {
+    pool,
+    registry,
+    signAccessToken,
+    verifyToken,
+    config,
+  });
+  registerPlatformRoutes(app, { pool, verifyToken });
+  registerInternalRoutes(app, { registry });
+
+  return {
+    app,
+    pool,
+    redis,
+    registry,
+    signAccessToken,
+    verifyToken,
+  };
+}
