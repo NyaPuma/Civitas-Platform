@@ -26,7 +26,8 @@ describe.skipIf(!integrationEnabled)("tenant HTTP quota", () => {
     const alphaToken = await tokenFor(test.keys, alpha);
     const betaToken = await tokenFor(test.keys, beta);
 
-    for (let index = 0; index < 3; index += 1) {
+    // Capacity is max(5, limit/6) -> five requests for a limit of 3/min.
+    for (let index = 0; index < 5; index += 1) {
       const response = await test.built.app.inject({
         method: "GET",
         url: "/incidents",

@@ -21,8 +21,10 @@ export interface TenantQuotaOptions {
 const IDLE_SWEEP_MS = 120_000;
 
 export function createTenantQuota(options: TenantQuotaOptions): TenantQuota {
-  const capacity = Math.max(1, options.limitPerMinute);
-  const refillPerMs = capacity / 60_000;
+  // Burst capacity is ~10 seconds of budget (minimum 5) so sustained abuse is
+  // throttled quickly instead of being allowed a full minute's burst.
+  const capacity = Math.max(5, Math.ceil(options.limitPerMinute / 6));
+  const refillPerMs = options.limitPerMinute / 60_000;
   const now = options.now ?? (() => Date.now());
   const buckets = new Map<string, Bucket>();
   let lastSweep = now();
