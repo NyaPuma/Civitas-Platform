@@ -78,6 +78,11 @@ export default async function HomePage() {
               <Link className="button ghost" href="/map">
                 Operational map
               </Link>
+              {session.permissions.includes("territorial:read") ? (
+                <Link className="button ghost" href="/territorial">
+                  Territorial
+                </Link>
+              ) : null}
               <Link className="button ghost" href="/resources">
                 Resources
               </Link>

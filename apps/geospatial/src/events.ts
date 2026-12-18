@@ -24,6 +24,35 @@ export function buildImportRequestedEvent(input: {
   };
 }
 
+export function buildTerritorialAssessmentEvent(input: {
+  eventType: Extract<
+    EventType,
+    `geospatial.territorial-assessment.${string}`
+  >;
+  tenantId: string;
+  actorId: string;
+  assessment: { id: string; status: string; version: number };
+  correlationId: string;
+}): EventEnvelope {
+  const trace = currentTrace();
+  return {
+    eventId: randomUUID(),
+    eventType: input.eventType,
+    schemaVersion: 1,
+    tenantId: input.tenantId,
+    actor: { type: "user", id: input.actorId },
+    aggregate: {
+      type: "territorial_assessment",
+      id: input.assessment.id,
+      version: input.assessment.version,
+    },
+    occurredAt: new Date().toISOString(),
+    correlationId: input.correlationId,
+    ...(trace ? { traceparent: formatTraceparent(trace) } : {}),
+    data: { status: input.assessment.status },
+  };
+}
+
 export function buildSupportPointEvent(input: {
   eventType: Extract<EventType, `geospatial.support-point.${string}`>;
   tenantId: string;

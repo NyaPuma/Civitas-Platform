@@ -7,6 +7,7 @@ export const REALTIME_TOPICS = [
   "support-points",
   "documents",
   "resources",
+  "territorial",
   "admin",
 ] as const;
 export type RealtimeTopic = (typeof REALTIME_TOPICS)[number];
@@ -17,6 +18,7 @@ export const TOPIC_PERMISSIONS: Record<RealtimeTopic, Permission> = {
   "support-points": "support-points:read",
   documents: "documents:read",
   resources: "resources:read",
+  territorial: "territorial:read",
   admin: "admin:manage",
 };
 

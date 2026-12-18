@@ -21,6 +21,9 @@ export function realtimeTopicFor(eventType: string): RealtimeTopic {
   if (eventType.startsWith("operations.incident.")) return "operational-feed";
   if (eventType.startsWith("operations.resource.")) return "resources";
   if (eventType.startsWith("geospatial.support-point.")) return "support-points";
+  if (eventType.startsWith("geospatial.territorial-assessment.")) {
+    return "territorial";
+  }
   if (eventType.startsWith("geospatial.")) return "geospatial-layers";
   if (eventType.startsWith("documents.")) return "documents";
   return "admin";

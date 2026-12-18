@@ -28,4 +28,13 @@ describe("realtime topic mapping", () => {
       "geospatial-layers",
     );
   });
+
+  it("maps territorial assessment events to the territorial topic", () => {
+    expect(
+      realtimeTopicFor("geospatial.territorial-assessment.created"),
+    ).toBe("territorial");
+    expect(
+      realtimeTopicFor("geospatial.territorial-assessment.updated"),
+    ).toBe("territorial");
+  });
 });

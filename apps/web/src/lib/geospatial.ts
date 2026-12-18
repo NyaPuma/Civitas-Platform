@@ -6,8 +6,10 @@ import type {
   ListPublicSupportPointsResponse,
   ListRisksResponse,
   ListSupportPointsResponse,
+  ListTerritorialAssessmentsResponse,
   Risk,
   SupportPoint,
+  TerritorialAssessmentSummary,
 } from "@civitas/contracts";
 import { geospatialUrl } from "./env.ts";
 
@@ -76,6 +78,22 @@ export async function fetchPublicRisks(): Promise<ListPublicRisksResponse> {
     return (await response.json()) as ListPublicRisksResponse;
   } catch {
     return { tenantName: "", items: [] };
+  }
+}
+
+export async function fetchTerritorialAssessments(
+  accessToken: string,
+): Promise<TerritorialAssessmentSummary[]> {
+  try {
+    const response = await fetch(`${geospatialUrl()}/territorial-assessments`, {
+      headers: { authorization: `Bearer ${accessToken}` },
+      cache: "no-store",
+      signal: AbortSignal.timeout(2_000),
+    });
+    if (!response.ok) return [];
+    return ((await response.json()) as ListTerritorialAssessmentsResponse).items;
+  } catch {
+    return [];
   }
 }
 

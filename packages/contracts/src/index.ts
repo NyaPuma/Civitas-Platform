@@ -12,3 +12,4 @@ export * from "./tenant-profile.ts";
 export * from "./audit.ts";
 export * from "./risks.ts";
 export * from "./geo.ts";
+export * from "./territorial.ts";

@@ -10,6 +10,8 @@ export const EVENT_TYPES = [
   "geospatial.layer.import.requested",
   "geospatial.support-point.created",
   "geospatial.support-point.updated",
+  "geospatial.territorial-assessment.created",
+  "geospatial.territorial-assessment.updated",
   "documents.document.uploaded",
   "documents.document.deleted",
   "documents.document.updated",
