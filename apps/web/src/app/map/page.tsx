@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { MapExplorer } from "@/components/map-explorer";
-import { realtimePort } from "@/lib/env";
+import { basemapConfig, realtimePort } from "@/lib/env";
 import { fetchLayers, fetchSupportPoints } from "@/lib/geospatial";
 import { getAccessToken, getSession } from "@/lib/session";
 import { resolveTenant } from "@/lib/tenant";
@@ -63,6 +63,7 @@ export default async function MapPage() {
         <MapExplorer
           initialLayers={layers}
           supportPoints={supportPoints}
+          basemap={basemapConfig()}
           realtimePort={realtimePort()}
         />
       </section>

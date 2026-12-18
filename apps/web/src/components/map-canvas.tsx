@@ -7,6 +7,7 @@ import {
   SUPPORT_COLORS,
   supportPointsToFeatureCollection,
 } from "@/lib/support-points-map";
+import type { BasemapConfig } from "@/lib/env.ts";
 
 export interface Viewport {
   bbox: [number, number, number, number];
@@ -23,12 +24,14 @@ const COLORS: Record<string, string> = {
 export interface MapCanvasProps {
   layer: Layer | null;
   supportPoints: SupportPoint[];
+  basemap: BasemapConfig | null;
   onViewportChange: (viewport: Viewport) => void;
 }
 
 export interface MapCanvasProps {
   layer: Layer | null;
   supportPoints: SupportPoint[];
+  basemap: BasemapConfig | null;
   onViewportChange: (viewport: Viewport) => void;
 }
 
@@ -39,6 +42,7 @@ export interface MapCanvasProps {
 export function MapCanvas({
   layer,
   supportPoints,
+  basemap,
   onViewportChange,
 }: MapCanvasProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -62,12 +66,16 @@ export function MapCanvas({
         style: {
           version: 8,
           sources: {
-            basemap: {
-              type: "raster",
-              tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
-              tileSize: 256,
-              attribution: "© OpenStreetMap contributors",
-            },
+            ...(basemap
+              ? {
+                  basemap: {
+                    type: "raster" as const,
+                    tiles: [basemap.tilesUrl],
+                    tileSize: 256,
+                    attribution: basemap.attribution,
+                  },
+                }
+              : {}),
             "layer-data": {
               type: "vector",
               tiles: [
@@ -82,7 +90,14 @@ export function MapCanvas({
             },
           },
           layers: [
-            { id: "basemap", type: "raster", source: "basemap" },
+            {
+              id: "background",
+              type: "background",
+              paint: { "background-color": "#eef4ef" },
+            },
+            ...(basemap
+              ? [{ id: "basemap", type: "raster" as const, source: "basemap" }]
+              : []),
             {
               id: "layer-fill",
               type: "fill",

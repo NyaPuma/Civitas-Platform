@@ -28,3 +28,22 @@ export function documentsUrl(): string {
 export function realtimePort(): string | null {
   return process.env.REALTIME_PORT ?? process.env.NEXT_PUBLIC_REALTIME_PORT ?? "4003";
 }
+
+export interface BasemapConfig {
+  tilesUrl: string;
+  attribution: string;
+  maxZoom?: number;
+}
+
+/**
+ * Optional raster basemap. When unset the map renders tenant data on a plain
+ * background with no external tile dependency.
+ */
+export function basemapConfig(): BasemapConfig | null {
+  const tilesUrl = process.env.BASEMAP_TILES_URL;
+  if (!tilesUrl) return null;
+  return {
+    tilesUrl,
+    attribution: process.env.BASEMAP_ATTRIBUTION ?? "",
+  };
+}

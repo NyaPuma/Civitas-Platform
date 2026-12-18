@@ -7,6 +7,7 @@ import type {
   SupportPoint,
 } from "@civitas/contracts";
 import { useRealtime } from "@/lib/use-realtime";
+import type { BasemapConfig } from "@/lib/env.ts";
 import { supportPointColor } from "@/lib/support-points-map";
 import { MapCanvas, type Viewport } from "./map-canvas";
 
@@ -20,12 +21,14 @@ interface MapFeature {
 export interface MapExplorerProps {
   initialLayers: Layer[];
   supportPoints: SupportPoint[];
+  basemap: BasemapConfig | null;
   realtimePort: string | null;
 }
 
 export function MapExplorer({
   initialLayers,
   supportPoints,
+  basemap,
   realtimePort,
 }: MapExplorerProps) {
   const [layers, setLayers] = useState<Layer[]>(initialLayers);
@@ -157,6 +160,7 @@ export function MapExplorer({
         key={selectedLayer?.id ?? "none"}
         layer={selectedLayer ?? null}
         supportPoints={supportPointsState}
+        basemap={basemap}
         onViewportChange={onViewportChange}
       />
 
