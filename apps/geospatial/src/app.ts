@@ -3,6 +3,7 @@ import { createPool, type Pool } from "@civitas/db";
 import {
   connectRedis,
   createServiceApp,
+  createTenantBulkhead,
   createTenantQuota,
   createTokenVerifier,
   type TokenVerifier,
@@ -85,7 +86,11 @@ export async function buildGeospatialApp(
   );
 
   const tileCache = new TileCache(redis, metrics);
-  registerLayerRoutes(app, { pool, verifyToken, tileCache });
+  const bulkhead = createTenantBulkhead({
+    maxPerTenant: config.tenantConcurrencyLimit,
+    maxQueuedPerTenant: config.tenantQueueLimit,
+  });
+  registerLayerRoutes(app, { pool, verifyToken, tileCache, bulkhead });
   registerImportRoutes(app, {
     pool,
     verifyToken,

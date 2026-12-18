@@ -11,6 +11,8 @@ export interface GeospatialConfig {
   maxImportBytes: number;
   trustProxy: boolean;
   rateLimitPerMinute: number;
+  tenantConcurrencyLimit: number;
+  tenantQueueLimit: number;
 }
 
 export function loadGeospatialConfig(): GeospatialConfig {
@@ -24,5 +26,7 @@ export function loadGeospatialConfig(): GeospatialConfig {
     maxImportBytes: envInt("MAX_IMPORT_BYTES", 50 * 1024 * 1024),
     trustProxy: envBool("TRUST_PROXY", false),
     rateLimitPerMinute: envInt("RATE_LIMIT_HTTP_PER_MINUTE", 600),
+    tenantConcurrencyLimit: envInt("TENANT_CONCURRENCY_LIMIT", 2),
+    tenantQueueLimit: envInt("TENANT_QUEUE_LIMIT", 20),
   };
 }

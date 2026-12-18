@@ -17,6 +17,7 @@ import {
   viewportFeatures,
 } from "../layers.ts";
 import type { TileCache } from "../tile-cache.ts";
+import type { TenantBulkhead } from "@civitas/service-kit";
 
 const idParamsSchema = z.object({ id: z.string().uuid() });
 const tileParamsSchema = z.object({
@@ -30,6 +31,7 @@ export interface LayerRouteDeps {
   pool: Pool;
   verifyToken: TokenVerifier;
   tileCache: TileCache;
+  bulkhead: TenantBulkhead;
 }
 
 export function registerLayerRoutes(
@@ -76,7 +78,11 @@ export function registerLayerRoutes(
     const query = viewportQuerySchema.parse(request.query);
     return reply
       .code(200)
-      .send(await viewportFeatures(deps.pool, context, id, query));
+      .send(
+        await deps.bulkhead.run(context.tenantId, () =>
+          viewportFeatures(deps.pool, context, id, query),
+        ),
+      );
   });
 
   app.get("/layers/:id/tiles/:z/:x/:y", async (request, reply) => {
@@ -86,14 +92,8 @@ export function registerLayerRoutes(
       "layers:read",
     );
     const { id, z, x, y } = tileParamsSchema.parse(request.params);
-    const tile = await layerTile(
-      deps.pool,
-      context,
-      id,
-      z,
-      x,
-      y,
-      deps.tileCache,
+    const tile = await deps.bulkhead.run(context.tenantId, () =>
+      layerTile(deps.pool, context, id, z, x, y, deps.tileCache),
     );
     return reply
       .code(200)

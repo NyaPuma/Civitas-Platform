@@ -50,6 +50,8 @@ export async function createGeospatialTestApp(): Promise<GeospatialTestApp> {
       maxImportBytes: 4096,
       trustProxy: true,
       rateLimitPerMinute: 600,
+      tenantConcurrencyLimit: 2,
+      tenantQueueLimit: 20,
     },
     logLevel: process.env.TEST_LOG_LEVEL ?? "silent",
   });
