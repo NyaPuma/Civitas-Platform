@@ -5,101 +5,137 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: read
+
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   quality:
+    name: quality
     runs-on: ubuntu-latest
-    services:
-      postgres:
-        image: postgis/postgis:18-3.6
-        env:
-          POSTGRES_PASSWORD: civitas_dev_only
-        ports: ["5432:5432"]
-        options: >-
-          --health-cmd "pg_isready -U postgres"
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 20
-      redis:
-        image: redis:8-alpine
-        ports: ["6379:6379"]
-        options: >-
-          --health-cmd "redis-cli ping"
-          --health-interval 5s
-          --health-timeout 3s
-          --health-retries 10
-    env:
-      CIVITAS_DB_PASSWORD: civitas_dev_only
-      PGPASSWORD: civitas_dev_only
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
-      - name: Create roles, databases and privileges
-        run: psql -h localhost -U postgres -f infra/postgres/init/01-roles-and-databases.sql
-      - run: cp .env.example .env
-      - run: npm run keys:generate
-      - run: npm run db:migrate
-      - run: npm run db:seed
-      - run: npm run typecheck
-      - run: npm run lint
-      - run: npm test
-      - run: npm run build
+      - name: Install dependencies
+        run: npm ci
+      - name: Prepare environment
+        run: |
+          cp .env.example .env
+          npm run keys:generate
+      - name: Start infrastructure
+        # The PostgreSQL init scripts create the service roles and databases
+        # (infra/postgres/init/01-roles-and-databases.sql).
+        run: docker compose up -d --wait postgres redis object-storage
+      - name: Verify object storage readiness
+        run: curl -fsS http://127.0.0.1:8333/status > /dev/null
+      - name: Apply database migrations
+        run: npm run db:migrate
+      - name: Seed development fixtures
+        run: npm run db:seed
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Lint
+        run: npm run lint
+      - name: Unit and integration tests
+        run: npm test
+      - name: Production build
+        env:
+          # .env.example sets NODE_ENV=development; the build must not inherit it.
+          NODE_ENV: production
+        run: npm run build
+      - name: Stop infrastructure
+        if: always()
+        run: docker compose down
 
   e2e:
+    name: e2e
     runs-on: ubuntu-latest
     needs: quality
-    services:
-      postgres:
-        image: postgis/postgis:18-3.6
-        env:
-          POSTGRES_PASSWORD: civitas_dev_only
-        ports: ["5432:5432"]
-        options: >-
-          --health-cmd "pg_isready -U postgres"
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 20
-      redis:
-        image: redis:8-alpine
-        ports: ["6379:6379"]
-        options: >-
-          --health-cmd "redis-cli ping"
-          --health-interval 5s
-          --health-timeout 3s
-          --health-retries 10
-    env:
-      CIVITAS_DB_PASSWORD: civitas_dev_only
-      PGPASSWORD: civitas_dev_only
+    timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
-      - name: Start NATS with JetStream
-        run: docker run -d --name nats -p 4222:4222 nats:2.11-alpine -js
-      - name: Create roles, databases and privileges
-        run: psql -h localhost -U postgres -f infra/postgres/init/01-roles-and-databases.sql
-      - run: cp .env.example .env
-      - run: npm run keys:generate
-      - run: npm run db:migrate
-      - run: npm run db:seed
-      - run: npx playwright install --with-deps chromium
-      - name: Start the application stack
+      - name: Install dependencies
+        run: npm ci
+      - name: Prepare environment
         run: |
-          npm run dev > /tmp/civitas-dev.log 2>&1 &
-          for port in 3000 4001 4005 4004; do
-            timeout 120 bash -c "until (echo > /dev/tcp/127.0.0.1/$port) 2>/dev/null; do sleep 1; done"
+          cp .env.example .env
+          npm run keys:generate
+          # Browsers resolve *.localhost themselves, the OS resolver may not,
+          # and the Node-side test fixture talks to the tenant subdomains.
+          echo "127.0.0.1 riverton.localhost northport.localhost" | sudo tee -a /etc/hosts
+      - name: Start infrastructure
+        run: docker compose up -d --wait postgres redis nats object-storage
+      - name: Verify object storage readiness
+        run: curl -fsS http://127.0.0.1:8333/status > /dev/null
+      - name: Apply database migrations
+        run: npm run db:migrate
+      - name: Seed development fixtures
+        run: npm run db:seed
+      - name: Build the web application
+        env:
+          NODE_ENV: production
+        run: npm run build -w @civitas/web
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Start backend services
+        run: npm run dev:services > /tmp/civitas-services.log 2>&1 &
+      - name: Start web application
+        env:
+          NODE_ENV: production
+        run: npm run start -w @civitas/web > /tmp/civitas-web.log 2>&1 &
+      - name: Wait for service health
+        run: |
+          urls=(
+            http://riverton.localhost:3000/login
+            http://127.0.0.1:4001/health
+            http://127.0.0.1:4002/health
+            http://127.0.0.1:4003/health
+            http://127.0.0.1:4004/health
+            http://127.0.0.1:4005/health
+            http://127.0.0.1:4006/health
+            http://127.0.0.1:4007/health
+          )
+          for url in "${urls[@]}"; do
+            echo "Waiting for $url"
+            timeout 180 bash -c "until curl -fsS '$url' > /dev/null 2>&1; do sleep 1; done" || {
+              echo "$url did not become ready"
+              exit 1
+            }
           done
-      - run: npm run e2e -w @civitas/web
-      - name: Show stack logs on failure
+      - name: Run Playwright
+        run: npm run e2e -w @civitas/web
+      - name: Upload Playwright artifacts on failure
         if: failure()
-        run: tail -200 /tmp/civitas-dev.log
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-results
+          path: |
+            apps/web/test-results
+            apps/web/playwright-report
+          retention-days: 7
+          if-no-files-found: ignore
+      - name: Show application logs on failure
+        if: failure()
+        run: |
+          echo "== backend services =="
+          tail -n 300 /tmp/civitas-services.log || true
+          echo "== web =="
+          tail -n 300 /tmp/civitas-web.log || true
+      - name: Stop infrastructure
+        if: always()
+        run: docker compose down

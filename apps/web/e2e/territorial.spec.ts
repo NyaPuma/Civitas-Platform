@@ -117,23 +117,53 @@ test.describe("territorial analysis lifecycle", () => {
     await db?.end();
   });
 
-  test("submits, processes, reviews and reconciles in a second tab", async ({ page, context }) => {
+  async function openTerritorial(page: Page) {
     await uiLogin(page, "admin@riverton.test", "riverton.localhost");
     await page.getByRole("link", { name: "Territorial" }).click();
-
     const map = page.getByRole("application", {
       name: /Interactive map for drawing/,
     });
     await expect(map).toBeVisible();
-    const box = await map.boundingBox();
-    if (!box) throw new Error("map has no box");
-    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
-    await page.mouse.click(box.x + box.width / 2 + 30, box.y + box.height / 2 + 20);
-    await page.mouse.click(box.x + box.width / 2 - 20, box.y + box.height / 2 + 30);
+    // MapLibre attaches its click handler asynchronously and only accepts
+    // interaction after "load"; clicks before that are silently dropped.
+    // The first dev-mode compile of the map chunk can take a while.
+    await expect(map).toHaveAttribute("data-map-ready", "true", {
+      timeout: 60_000,
+    });
+    return map;
+  }
+
+  test("draws a polygon on the map and edits the draft", async ({ page }) => {
+    const map = await openTerritorial(page);
+    const canvas = map.locator("canvas");
+    await expect(canvas).toBeVisible();
+    const box = await canvas.boundingBox();
+    if (!box) throw new Error("map canvas has no box");
+    const click = (dx: number, dy: number) =>
+      page.mouse.click(
+        box.x + box.width / 2 + dx,
+        box.y + box.height / 2 + dy,
+      );
+
+    await click(0, 0);
+    await expect(page.getByText("1 point(s) placed")).toBeVisible();
+    await click(30, 20);
+    await expect(page.getByText("2 point(s) placed")).toBeVisible();
+    await click(-20, 30);
     await expect(page.getByText("3 point(s) placed")).toBeVisible();
+
     await page.getByRole("button", { name: "Undo point" }).click();
     await expect(page.getByText("2 point(s) placed")).toBeVisible();
     await page.getByRole("button", { name: "Clear draft" }).click();
+    await expect(
+      page.getByText(
+        "Click the map to place polygon points, or paste GeoJSON below.",
+      ),
+    ).toBeVisible();
+  });
+
+  test("submits, processes, reviews and reconciles in a second tab", async ({ page, context }) => {
+    await openTerritorial(page);
 
     await page.getByText("Paste GeoJSON geometry").click();
     await page
@@ -157,8 +187,10 @@ test.describe("territorial analysis lifecycle", () => {
     await expect(page.getByRole("button", { name: "Mark reviewed" })).toBeVisible();
     const detail = page.locator("section.card").last();
     await expect(detail.getByText("E -40,000 · N 164,650")).toBeVisible();
-    await expect(detail.locator("table").first().getByText("Urban core")).toBeVisible();
-    await expect(detail.locator("table").first().getByText("50.00%")).toBeVisible();
+    const layerTable = detail.locator("table").first();
+    await expect(
+      layerTable.getByRole("row", { name: /Urban core/ }),
+    ).toContainText("50.00%");
     await expect(detail.locator("table").nth(1).getByText(RISK_NAME)).toBeVisible();
 
     const reference = (await detail.locator("p.eyebrow").innerText()).trim();

@@ -20,7 +20,7 @@ services:
       start_period: 10s
 
   redis:
-    image: redis:8-alpine
+    image: redis:8.12-alpine
     command: ["redis-server", "--appendonly", "no", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
     ports:
       - "127.0.0.1:6379:6379"
@@ -31,7 +31,7 @@ services:
       retries: 10
 
   nats:
-    image: nats:2.11-alpine
+    image: nats:2.11.17-alpine
     command: ["-js", "-sd", "/data", "-m", "8222"]
     ports:
       - "127.0.0.1:4222:4222"
@@ -45,13 +45,18 @@ services:
       retries: 10
 
   object-storage:
-    image: chrislusf/seaweedfs:latest
+    image: chrislusf/seaweedfs:4.58
     command: ["server", "-s3", "-dir=/data"]
     ports:
       - "127.0.0.1:8333:8333"
       - "127.0.0.1:9333:9333"
     volumes:
       - object-data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:8333/status"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
 
   identity:
     profiles: ["apps"]
