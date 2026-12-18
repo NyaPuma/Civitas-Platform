@@ -50,6 +50,7 @@ export async function buildGeospatialApp(
   const tenantQuota = createQuotaBackend({
     redis,
     limitPerMinute: config.rateLimitPerMinute,
+    scope: "geospatial",
   });
   const { app, metrics } = await createServiceApp({
     service: "geospatial",

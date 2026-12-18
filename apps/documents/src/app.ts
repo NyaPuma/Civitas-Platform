@@ -3,7 +3,8 @@ import { HeadBucketCommand } from "@aws-sdk/client-s3";
 import { createPool, type Pool } from "@civitas/db";
 import {
   createServiceApp,
-  createTenantQuota,
+  connectRedis,
+  createQuotaBackend,
   createTokenVerifier,
   type TokenVerifier,
 } from "@civitas/service-kit";
@@ -38,8 +39,11 @@ export async function buildDocumentsApp(
   const storage = createStorage(config.storage);
   await ensureBucket(storage);
 
-  const tenantQuota = createTenantQuota({
+  const redis = await connectRedis(config.redisUrl);
+  const tenantQuota = createQuotaBackend({
+    redis,
     limitPerMinute: config.rateLimitPerMinute,
+    scope: "documents",
   });
   const { app } = await createServiceApp({
     service: "documents",

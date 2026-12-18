@@ -42,7 +42,9 @@ export interface ContentTestApp {
   beta: TenantFixture;
 }
 
-export async function createContentTestApp(): Promise<ContentTestApp> {
+export async function createContentTestApp(
+  options: { rateLimitPerMinute?: number } = {},
+): Promise<ContentTestApp> {
   const keys = await createTestKeys();
   const alpha = newTenantFixture();
   const beta = newTenantFixture();
@@ -53,7 +55,8 @@ export async function createContentTestApp(): Promise<ContentTestApp> {
       publicKeyBase64: keys.publicKeyBase64,
       identityUrl: "http://127.0.0.1:1",
       trustProxy: true,
-      rateLimitPerMinute: 600,
+      rateLimitPerMinute: options.rateLimitPerMinute ?? 600,
+      redisUrl: process.env.REDIS_URL ?? "redis://127.0.0.1:6379",
     },
     resolveTenant: async (host) => {
       if (host === "alpha.test") {

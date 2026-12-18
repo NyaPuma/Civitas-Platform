@@ -38,6 +38,7 @@ export async function buildOperationsApp(
   const tenantQuota = createQuotaBackend({
     redis,
     limitPerMinute: config.rateLimitPerMinute,
+    scope: "operations",
   });
   const { app } = await createServiceApp({
     service: "operations",

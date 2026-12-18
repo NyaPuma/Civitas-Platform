@@ -147,11 +147,14 @@ export function createRedisTenantQuota(
 export function createQuotaBackend(options: {
   redis: RedisClient | null;
   limitPerMinute: number;
+  /** Service scope for the shared Redis bucket (e.g. "content"). */
+  scope?: string;
 }): QuotaBackend {
   if (options.redis) {
     return createRedisTenantQuota({
       redis: options.redis,
       limitPerMinute: options.limitPerMinute,
+      ...(options.scope ? { keyPrefix: `rl:${options.scope}` } : {}),
     });
   }
   return createTenantQuota({ limitPerMinute: options.limitPerMinute });

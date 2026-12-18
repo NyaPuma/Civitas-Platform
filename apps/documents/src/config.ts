@@ -16,6 +16,7 @@ export interface DocumentsConfig {
   publicKeyBase64: string;
   trustProxy: boolean;
   rateLimitPerMinute: number;
+  redisUrl: string;
   maxDocumentBytes: number;
   signedUrlTtlSeconds: number;
   storage: StorageConfig;
@@ -29,6 +30,7 @@ export function loadDocumentsConfig(): DocumentsConfig {
     publicKeyBase64: requireEnv("AUTH_PUBLIC_KEY_BASE64"),
     trustProxy: envBool("TRUST_PROXY", false),
     rateLimitPerMinute: envInt("RATE_LIMIT_HTTP_PER_MINUTE", 600),
+    redisUrl: env("REDIS_URL", "redis://127.0.0.1:6379"),
     maxDocumentBytes: envInt("MAX_DOCUMENT_BYTES", 25 * 1024 * 1024),
     signedUrlTtlSeconds: envInt("SIGNED_URL_TTL_SECONDS", 300),
     storage: {

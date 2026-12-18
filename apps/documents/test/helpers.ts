@@ -43,7 +43,9 @@ export interface DocumentsTestApp {
   keys: TestKeys;
 }
 
-export async function createDocumentsTestApp(): Promise<DocumentsTestApp> {
+export async function createDocumentsTestApp(
+  options: { rateLimitPerMinute?: number } = {},
+): Promise<DocumentsTestApp> {
   const keys = await createTestKeys();
   const built = await buildDocumentsApp({
     config: {
@@ -51,7 +53,8 @@ export async function createDocumentsTestApp(): Promise<DocumentsTestApp> {
       databaseUrl: databaseUrl!,
       publicKeyBase64: keys.publicKeyBase64,
       trustProxy: true,
-      rateLimitPerMinute: 600,
+      rateLimitPerMinute: options.rateLimitPerMinute ?? 600,
+      redisUrl: process.env.REDIS_URL ?? "redis://127.0.0.1:6379",
       maxDocumentBytes: 1024,
       signedUrlTtlSeconds: 60,
       storage: {

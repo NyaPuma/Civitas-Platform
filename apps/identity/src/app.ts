@@ -55,6 +55,7 @@ export async function buildIdentityApp(
   const tenantQuota = createQuotaBackend({
     redis,
     limitPerMinute: config.rateLimitPerMinute,
+    scope: "identity",
   });
 
   const { app } = await createServiceApp({

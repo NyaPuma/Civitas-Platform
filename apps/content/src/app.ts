@@ -2,7 +2,8 @@ import type { FastifyInstance } from "fastify";
 import { createPool, type Pool } from "@civitas/db";
 import {
   createServiceApp,
-  createTenantQuota,
+  connectRedis,
+  createQuotaBackend,
   createTokenVerifier,
   type TokenVerifier,
 } from "@civitas/service-kit";
@@ -35,8 +36,11 @@ export async function buildContentApp(
   const verifyToken = await createTokenVerifier({
     publicKeyBase64: config.publicKeyBase64,
   });
-  const tenantQuota = createTenantQuota({
+  const redis = await connectRedis(config.redisUrl);
+  const tenantQuota = createQuotaBackend({
+    redis,
     limitPerMinute: config.rateLimitPerMinute,
+    scope: "content",
   });
   const { app } = await createServiceApp({
     service: "content",
@@ -49,10 +53,23 @@ export async function buildContentApp(
         name: "postgres",
         check: async () => void (await pool.query("SELECT 1")),
       },
+      ...(redis
+        ? [
+            {
+              name: "redis",
+              check: async () => {
+                await redis.ping();
+              },
+            },
+          ]
+        : []),
     ],
     onShutdown: [
       async () => {
         await pool.end();
+      },
+      async () => {
+        if (redis?.isOpen) await redis.quit();
       },
     ],
   });
