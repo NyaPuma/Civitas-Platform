@@ -11,6 +11,7 @@ import {
 import {
   createIncident,
   getIncident,
+  getIncidentHistory,
   listIncidents,
   updateIncident,
 } from "../incidents.ts";
@@ -54,6 +55,18 @@ export function registerIncidentRoutes(
       id,
     );
     return reply.code(200).send(incident);
+  });
+
+  app.get("/incidents/:id/history", async (request, reply) => {
+    const context = await requirePrincipal(
+      request,
+      deps.verifyToken,
+      "incidents:read",
+    );
+    const { id } = idParamsSchema.parse(request.params);
+    return reply
+      .code(200)
+      .send({ items: await getIncidentHistory(deps.pool, context, id) });
   });
 
   app.post("/incidents", async (request, reply) => {

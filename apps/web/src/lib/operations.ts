@@ -1,5 +1,7 @@
 import type {
   Incident,
+  IncidentHistoryEntry,
+  IncidentHistoryResponse,
   ListIncidentsResponse,
   ListResourcesResponse,
   Resource,
@@ -39,6 +41,40 @@ export async function fetchResources(
     if (!response.ok) return [];
     const body = (await response.json()) as ListResourcesResponse;
     return body.items;
+  } catch {
+    return [];
+  }
+}
+
+export async function fetchIncident(
+  accessToken: string,
+  id: string,
+): Promise<Incident | null> {
+  try {
+    const response = await fetch(`${operationsUrl()}/incidents/${id}`, {
+      headers: { authorization: `Bearer ${accessToken}` },
+      cache: "no-store",
+      signal: AbortSignal.timeout(2_000),
+    });
+    if (!response.ok) return null;
+    return (await response.json()) as Incident;
+  } catch {
+    return null;
+  }
+}
+
+export async function fetchIncidentHistory(
+  accessToken: string,
+  id: string,
+): Promise<IncidentHistoryEntry[]> {
+  try {
+    const response = await fetch(`${operationsUrl()}/incidents/${id}/history`, {
+      headers: { authorization: `Bearer ${accessToken}` },
+      cache: "no-store",
+      signal: AbortSignal.timeout(2_000),
+    });
+    if (!response.ok) return [];
+    return ((await response.json()) as IncidentHistoryResponse).items;
   } catch {
     return [];
   }

@@ -53,6 +53,24 @@ export const listIncidentsQuerySchema = z.object({
 });
 export type ListIncidentsQuery = z.infer<typeof listIncidentsQuerySchema>;
 
+export const incidentHistoryEntrySchema = z.object({
+  id: z.string().uuid(),
+  incidentId: z.string().uuid(),
+  action: z.enum(["created", "status_changed"]),
+  fromStatus: z.enum(INCIDENT_STATUSES).nullable(),
+  toStatus: z.enum(INCIDENT_STATUSES).nullable(),
+  actorUserId: z.string().uuid(),
+  occurredAt: z.string(),
+});
+export type IncidentHistoryEntry = z.infer<typeof incidentHistoryEntrySchema>;
+
+export const incidentHistoryResponseSchema = z.object({
+  items: z.array(incidentHistoryEntrySchema),
+});
+export type IncidentHistoryResponse = z.infer<
+  typeof incidentHistoryResponseSchema
+>;
+
 export const listIncidentsResponseSchema = z.object({
   items: z.array(incidentSchema),
   nextCursor: z.string().nullable(),

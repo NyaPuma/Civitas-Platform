@@ -2,6 +2,7 @@ import type { Pool } from "@civitas/db";
 import { withTenantTransaction } from "@civitas/db";
 import type {
   CreateIncidentRequest,
+  IncidentHistoryEntry,
   Incident,
   ListIncidentsQuery,
   ListIncidentsResponse,
@@ -150,6 +151,12 @@ export async function createIncident(
       const row = result.rows[0];
       if (!row) throw new Error("Incident insert returned no row");
       const incident = mapIncident(row);
+      await client.query(
+        `INSERT INTO incident_history
+           (tenant_id, incident_id, action, to_status, actor_user_id)
+         VALUES ($1, $2, 'created', $3, $4)`,
+        [context.tenantId, incident.id, incident.status, context.userId],
+      );
       const event = buildIncidentEvent({
         eventType: "operations.incident.created",
         tenantId: context.tenantId,
@@ -176,8 +183,8 @@ export async function updateIncident(
     pool,
     { tenantId: context.tenantId, actorId: context.userId },
     async (client) => {
-      const existing = await client.query<{ version: number }>(
-        "SELECT version FROM incidents WHERE id = $1 AND tenant_id = $2",
+      const existing = await client.query<{ version: number; status: Incident["status"] }>(
+        "SELECT version, status FROM incidents WHERE id = $1 AND tenant_id = $2",
         [id, context.tenantId],
       );
       const current = existing.rows[0];
@@ -195,6 +202,12 @@ export async function updateIncident(
       const row = result.rows[0];
       if (!row) throw new ConflictError("Incident was modified by another request");
       const incident = mapIncident(row);
+      await client.query(
+        `INSERT INTO incident_history
+           (tenant_id, incident_id, action, from_status, to_status, actor_user_id)
+         VALUES ($1, $2, 'status_changed', $3, $4, $5)`,
+        [context.tenantId, incident.id, current.status, incident.status, context.userId],
+      );
       const event = buildIncidentEvent({
         eventType: "operations.incident.updated",
         tenantId: context.tenantId,
@@ -208,6 +221,49 @@ export async function updateIncident(
         [context.tenantId, event.eventType, event],
       );
       return incident;
+    },
+  );
+}
+
+export async function getIncidentHistory(
+  pool: Pool,
+  context: TenantContext,
+  id: string,
+): Promise<IncidentHistoryEntry[]> {
+  return withTenantTransaction(
+    pool,
+    { tenantId: context.tenantId, actorId: context.userId },
+    async (client) => {
+      const incident = await client.query(
+        "SELECT id FROM incidents WHERE id = $1 AND tenant_id = $2",
+        [id, context.tenantId],
+      );
+      if (!incident.rows[0]) throw new NotFoundError("Incident not found");
+      const result = await client.query<{
+        id: string;
+        incident_id: string;
+        action: IncidentHistoryEntry["action"];
+        from_status: IncidentHistoryEntry["fromStatus"];
+        to_status: IncidentHistoryEntry["toStatus"];
+        actor_user_id: string;
+        occurred_at: Date;
+      }>(
+        `SELECT id, incident_id, action, from_status, to_status,
+                actor_user_id, occurred_at
+         FROM incident_history
+         WHERE tenant_id = $1 AND incident_id = $2
+         ORDER BY occurred_at ASC, id ASC`,
+        [context.tenantId, id],
+      );
+      return result.rows.map((row) => ({
+        id: row.id,
+        incidentId: row.incident_id,
+        action: row.action,
+        fromStatus: row.from_status,
+        toStatus: row.to_status,
+        actorUserId: row.actor_user_id,
+        occurredAt: row.occurred_at.toISOString(),
+      }));
     },
   );
 }

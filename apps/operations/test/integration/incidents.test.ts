@@ -171,6 +171,47 @@ describe.skipIf(!integrationEnabled)("operations incidents", () => {
     expect(new Set(ids).size).toBe(3);
   });
 
+  it("records creation and status changes in a tenant-scoped history", async () => {
+    const created = (await createIncident(alphaToken, "History incident")).json() as {
+      id: string;
+    };
+    await test.built.app.inject({
+      method: "PATCH",
+      url: `/incidents/${created.id}`,
+      headers: { authorization: `Bearer ${alphaToken}` },
+      payload: { status: "active", expectedVersion: 1 },
+    });
+    const history = await test.built.app.inject({
+      method: "GET",
+      url: `/incidents/${created.id}/history`,
+      headers: { authorization: `Bearer ${alphaToken}` },
+    });
+    expect(history.statusCode).toBe(200);
+    const items = (
+      history.json() as {
+        items: Array<{ action: string; fromStatus: string | null; toStatus: string }>;
+      }
+    ).items;
+    expect(items).toHaveLength(2);
+    expect(items[0]).toMatchObject({
+      action: "created",
+      fromStatus: null,
+      toStatus: "reported",
+    });
+    expect(items[1]).toMatchObject({
+      action: "status_changed",
+      fromStatus: "reported",
+      toStatus: "active",
+    });
+    const betaToken = await tokenFor(test.keys, beta, ["incidents:read"], "viewer");
+    const crossTenant = await test.built.app.inject({
+      method: "GET",
+      url: `/incidents/${created.id}/history`,
+      headers: { authorization: `Bearer ${betaToken}` },
+    });
+    expect(crossTenant.statusCode).toBe(404);
+  });
+
   it("rejects an invalid cursor", async () => {
     const response = await test.built.app.inject({
       method: "GET",

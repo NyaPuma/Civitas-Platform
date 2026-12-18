@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useState, type FormEvent } from "react";
 import type {
   Incident,
@@ -158,7 +159,9 @@ export function OperationalFeed({
                 <span className={`severity severity-${incident.severity}`}>
                   {incident.severity}
                 </span>
-                <strong>{incident.title}</strong>
+                <Link href={`/incidents/${incident.id}`}>
+                  <strong>{incident.title}</strong>
+                </Link>
                 <span className="muted">
                   {incident.type.replace("_", " ")}
                   {incident.location ? ` · ${incident.location}` : ""}

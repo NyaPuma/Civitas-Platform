@@ -506,3 +506,20 @@ p {
   height: 0.7rem;
   width: 0.7rem;
 }
+
+.timeline {
+  display: grid;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+}
+
+.timeline-entry {
+  align-items: center;
+  border-left: 3px solid var(--accent);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  padding: 0.35rem 0.75rem;
+}
