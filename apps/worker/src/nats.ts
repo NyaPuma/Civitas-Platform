@@ -127,8 +127,8 @@ export function startAuditConsumerLoop(options: {
     while (!stopped) {
       try {
         const messages = await options.consumer.fetch({
-          max_messages: 10,
-          expires: 2_000,
+          max_messages: 50,
+          expires: 1_000,
         });
         for await (const message of messages) {
           if (message.info.deliveryCount > 5) {

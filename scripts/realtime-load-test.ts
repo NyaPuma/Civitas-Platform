@@ -1,0 +1,178 @@
+/**
+ * WebSocket fan-out load test: many tenant sockets receiving live events.
+ * Requires infra + seeded data + all services running.
+ * Usage: npm run load:realtime
+ */
+import { WebSocket } from "ws";
+
+const IDENTITY = process.env.IDENTITY_URL ?? "http://127.0.0.1:4001";
+const OPERATIONS = process.env.OPERATIONS_URL ?? "http://127.0.0.1:4002";
+const REALTIME_PORT = process.env.REALTIME_PORT ?? "4003";
+const SOCKETS = Number(process.env.WS_SOCKETS ?? 100);
+const EVENTS = Number(process.env.WS_EVENTS ?? 20);
+const PASSWORD = process.env.SEED_ADMIN_PASSWORD;
+if (!PASSWORD) throw new Error("SEED_ADMIN_PASSWORD is required (see .env.example)");
+
+interface Session {
+  accessToken: string;
+  tenantId: string;
+}
+
+async function login(host: string, email: string): Promise<Session> {
+  const response = await fetch(`${IDENTITY}/auth/login`, {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-forwarded-host": host },
+    body: JSON.stringify({ email, password: PASSWORD }),
+  });
+  if (!response.ok) throw new Error(`login failed: ${response.status}`);
+  const cookies = response.headers.getSetCookie();
+  const access = cookies
+    .map((cookie) => cookie.split(";")[0] ?? "")
+    .find((pair) => pair.startsWith("civitas_access="));
+  if (!access) throw new Error("no access cookie");
+  const body = (await response.json()) as { tenantId: string };
+  return { accessToken: access.slice("civitas_access=".length), tenantId: body.tenantId };
+}
+
+interface Client {
+  ws: WebSocket;
+  next: (timeoutMs?: number) => Promise<Record<string, unknown>>;
+}
+
+function connectRealtime(host: string, session: Session): Promise<Client> {
+  return new Promise((resolve, reject) => {
+    const ws = new WebSocket(`ws://127.0.0.1:${REALTIME_PORT}/realtime`, {
+      headers: {
+        host: `${host}:${REALTIME_PORT}`,
+        origin: `http://${host}:3000`,
+        cookie: `civitas_access=${session.accessToken}`,
+      },
+    });
+    const queue: Array<Record<string, unknown>> = [];
+    const waiters: Array<{
+      resolve: (message: Record<string, unknown>) => void;
+      reject: (error: Error) => void;
+      timer: ReturnType<typeof setTimeout>;
+    }> = [];
+    ws.on("message", (data) => {
+      const message = JSON.parse(data.toString()) as Record<string, unknown>;
+      const waiter = waiters.shift();
+      if (waiter) {
+        clearTimeout(waiter.timer);
+        waiter.resolve(message);
+      } else {
+        queue.push(message);
+      }
+    });
+    ws.once("open", () => {
+      resolve({
+        ws,
+        next: (timeoutMs = 10_000) => {
+          const queued = queue.shift();
+          if (queued) return Promise.resolve(queued);
+          return new Promise((resolveNext, rejectNext) => {
+            const waiter = {
+              resolve: resolveNext,
+              reject: rejectNext,
+              timer: setTimeout(() => {
+                const index = waiters.indexOf(waiter);
+                if (index >= 0) waiters.splice(index, 1);
+                rejectNext(new Error("timed out waiting for realtime message"));
+              }, timeoutMs),
+            };
+            waiters.push(waiter);
+          });
+        },
+      });
+    });
+    ws.once("error", reject);
+  });
+}
+
+function percentile(sorted: number[], p: number): number {
+  if (sorted.length === 0) return 0;
+  return sorted[Math.min(sorted.length - 1, Math.floor(p * sorted.length))] ?? 0;
+}
+
+const session = await login("riverton.localhost", "admin@riverton.test");
+console.log(
+  `Realtime load test: ${SOCKETS} sockets, ${EVENTS} events, tenant ${session.tenantId}`,
+);
+
+const clients: Client[] = [];
+const connectStarted = performance.now();
+for (let index = 0; index < SOCKETS; index += 1) {
+  const client = await connectRealtime("riverton.localhost", session);
+  await client.next(); // ready
+  client.ws.send(JSON.stringify({ type: "subscribe", topic: "operational-feed" }));
+  await client.next(); // subscribed
+  clients.push(client);
+}
+const connectMs = performance.now() - connectStarted;
+console.log(
+  `Connected and subscribed ${SOCKETS} sockets in ${connectMs.toFixed(0)} ms (${(SOCKETS / (connectMs / 1000)).toFixed(1)} sockets/s)`,
+);
+
+const sentAt = new Map<string, number>();
+for (let index = 0; index < EVENTS; index += 1) {
+  const response = await fetch(`${OPERATIONS}/incidents`, {
+    method: "POST",
+    headers: {
+      authorization: `Bearer ${session.accessToken}`,
+      "content-type": "application/json",
+    },
+    body: JSON.stringify({
+      title: `Fan-out event ${index}`,
+      type: "fire",
+      severity: "low",
+    }),
+  });
+  if (!response.ok) throw new Error(`incident create failed: ${response.status}`);
+  const incident = (await response.json()) as { id: string };
+  sentAt.set(incident.id, Date.now());
+  await new Promise((resolve) => setTimeout(resolve, 150));
+}
+
+const latencies: number[] = [];
+const perEvent = new Map<string, number[]>();
+let missing = 0;
+const expectedPerSocket = sentAt.size;
+await Promise.all(
+  clients.map(async (client) => {
+    const seen = new Set<string>();
+    const deadline = Date.now() + 20_000;
+    while (seen.size < expectedPerSocket && Date.now() < deadline) {
+      try {
+        const message = await client.next(deadline - Date.now());
+        const resourceId = String(message.resourceId ?? "");
+        if (message.type === "event" && sentAt.has(resourceId) && !seen.has(resourceId)) {
+          seen.add(resourceId);
+          const latency = Date.now() - sentAt.get(resourceId)!;
+          latencies.push(latency);
+          const list = perEvent.get(resourceId) ?? [];
+          list.push(latency);
+          perEvent.set(resourceId, list);
+        }
+      } catch {
+        break;
+      }
+    }
+    missing += expectedPerSocket - seen.size;
+  }),
+);
+
+for (const client of clients) client.ws.close();
+
+latencies.sort((a, b) => a - b);
+const expected = SOCKETS * EVENTS;
+console.log(
+  `Deliveries: ${latencies.length}/${expected} received, ${missing} missing, errors ${expected - latencies.length - missing}`,
+);
+console.log(
+  `Delivery latency: p50=${percentile(latencies, 0.5)}ms p95=${percentile(latencies, 0.95)}ms p99=${percentile(latencies, 0.99)}ms max=${latencies[latencies.length - 1] ?? 0}ms`,
+);
+const byIndex = [...sentAt.keys()].map((id, index) => {
+  const list = (perEvent.get(id) ?? []).sort((a, b) => a - b);
+  return `${index + 1}:${list.length ? percentile(list, 0.5) : -1}ms`;
+});
+console.log(`Median latency by event order: ${byIndex.join(" ")}`);

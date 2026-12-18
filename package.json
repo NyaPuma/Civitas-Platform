@@ -27,7 +27,8 @@
     "tenant:provision": "node --env-file=.env --import tsx scripts/provision-tenant.ts",
     "load:test": "node --env-file=.env --import tsx scripts/load-test.ts",
     "keys:generate": "tsx scripts/generate-dev-keys.ts",
-    "check": "npm run typecheck && npm run lint && npm test"
+    "check": "npm run typecheck && npm run lint && npm test",
+    "load:realtime": "node --env-file=.env --import tsx scripts/realtime-load-test.ts"
   },
   "devDependencies": {
     "@types/node": "26.6.12",

@@ -22,6 +22,6 @@ export function loadWorkerConfig(): WorkerConfig {
     redisUrl: requireEnv("REDIS_URL"),
     natsUrl: requireEnv("NATS_URL"),
     trustProxy: envBool("TRUST_PROXY", false),
-    relayIntervalMs: envInt("OUTBOX_RELAY_INTERVAL_MS", 1000),
+    relayIntervalMs: envInt("OUTBOX_RELAY_INTERVAL_MS", 500),
   };
 }
