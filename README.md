@@ -15,6 +15,7 @@ services.
 | `apps/worker` | Outbox relay, durable consumers, audit and GIS import projection | 4004 |
 | `apps/geospatial` | Tenant-scoped layers, features, viewport queries, vector tiles, imports | 4005 |
 | `apps/content` | Public content bounded context: municipal notices, public read projection | 4006 |
+| `apps/documents` | Document and media metadata, streamed uploads, scoped signed URLs | 4007 |
 
 Shared packages: `@civitas/contracts` (versioned schemas), `@civitas/tenancy`
 (tenant context and rooms), `@civitas/db` (pool, RLS transactions,

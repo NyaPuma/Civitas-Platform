@@ -14,11 +14,13 @@ CREATE DATABASE civitas_operations OWNER civitas_migrator;
 CREATE DATABASE civitas_audit OWNER civitas_migrator;
 CREATE DATABASE civitas_geospatial OWNER civitas_migrator;
 CREATE DATABASE civitas_content OWNER civitas_migrator;
+CREATE DATABASE civitas_documents OWNER civitas_migrator;
 CREATE DATABASE civitas_identity_test OWNER civitas_migrator;
 CREATE DATABASE civitas_operations_test OWNER civitas_migrator;
 CREATE DATABASE civitas_audit_test OWNER civitas_migrator;
 CREATE DATABASE civitas_geospatial_test OWNER civitas_migrator;
 CREATE DATABASE civitas_content_test OWNER civitas_migrator;
+CREATE DATABASE civitas_documents_test OWNER civitas_migrator;
 
 \connect civitas_identity
 REVOKE ALL ON SCHEMA public FROM PUBLIC;
@@ -114,6 +116,24 @@ ALTER DEFAULT PRIVILEGES FOR ROLE civitas_migrator IN SCHEMA public
 \connect civitas_content_test
 REVOKE ALL ON SCHEMA public FROM PUBLIC;
 GRANT CONNECT ON DATABASE civitas_content_test TO civitas_app;
+GRANT USAGE ON SCHEMA public TO civitas_app;
+ALTER DEFAULT PRIVILEGES FOR ROLE civitas_migrator IN SCHEMA public
+  GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO civitas_app;
+ALTER DEFAULT PRIVILEGES FOR ROLE civitas_migrator IN SCHEMA public
+  GRANT USAGE, SELECT ON SEQUENCES TO civitas_app;
+
+\connect civitas_documents
+REVOKE ALL ON SCHEMA public FROM PUBLIC;
+GRANT CONNECT ON DATABASE civitas_documents TO civitas_app;
+GRANT USAGE ON SCHEMA public TO civitas_app;
+ALTER DEFAULT PRIVILEGES FOR ROLE civitas_migrator IN SCHEMA public
+  GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO civitas_app;
+ALTER DEFAULT PRIVILEGES FOR ROLE civitas_migrator IN SCHEMA public
+  GRANT USAGE, SELECT ON SEQUENCES TO civitas_app;
+
+\connect civitas_documents_test
+REVOKE ALL ON SCHEMA public FROM PUBLIC;
+GRANT CONNECT ON DATABASE civitas_documents_test TO civitas_app;
 GRANT USAGE ON SCHEMA public TO civitas_app;
 ALTER DEFAULT PRIVILEGES FOR ROLE civitas_migrator IN SCHEMA public
   GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO civitas_app;

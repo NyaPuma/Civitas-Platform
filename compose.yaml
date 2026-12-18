@@ -44,6 +44,15 @@ services:
       timeout: 3s
       retries: 10
 
+  object-storage:
+    image: chrislusf/seaweedfs:latest
+    command: ["server", "-s3", "-dir=/data"]
+    ports:
+      - "127.0.0.1:8333:8333"
+      - "127.0.0.1:9333:9333"
+    volumes:
+      - object-data:/data
+
   identity:
     profiles: ["apps"]
     build:
@@ -217,6 +226,40 @@ services:
       retries: 10
       start_period: 10s
 
+  documents:
+    profiles: ["apps"]
+    build:
+      context: .
+      dockerfile: infra/docker/service.Dockerfile
+      args:
+        APP: documents
+    environment:
+      NODE_ENV: production
+      PORT: "4007"
+      DOCUMENTS_DATABASE_URL: postgres://civitas_app:${CIVITAS_DB_PASSWORD:-civitas_dev_only}@postgres:5432/civitas_documents
+      AUTH_PUBLIC_KEY_BASE64: ${AUTH_PUBLIC_KEY_BASE64:?Run npm run keys:generate}
+      S3_ENDPOINT: http://object-storage:8333
+      S3_REGION: us-east-1
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-civitas}
+      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-civitas_dev_only}
+      S3_BUCKET: civitas-documents
+      S3_FORCE_PATH_STYLE: "true"
+      MAX_DOCUMENT_BYTES: "26214400"
+      TRUST_PROXY: "true"
+    ports:
+      - "127.0.0.1:4007:4007"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      object-storage:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:4007/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+
   web:
     profiles: ["apps"]
     build:
@@ -229,6 +272,7 @@ services:
       OPERATIONS_URL: http://operations:4002
       GEOSPATIAL_URL: http://geospatial:4005
       CONTENT_URL: http://content:4006
+      DOCUMENTS_URL: http://documents:4007
       REALTIME_PORT: "4003"
     ports:
       - "127.0.0.1:3000:3000"
@@ -250,3 +294,4 @@ volumes:
   postgres-data:
   nats-data:
   uploads-data:
+  object-data:

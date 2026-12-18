@@ -1,10 +1,12 @@
 import { headers } from "next/headers";
 import type {
+  Document,
+  ListDocumentsResponse,
   ListNoticesResponse,
   ListPublicNoticesResponse,
   Notice,
 } from "@civitas/contracts";
-import { contentUrl } from "./env.ts";
+import { contentUrl, documentsUrl } from "./env.ts";
 
 /**
  * Public read path: no credential. The tenant is resolved by the content
@@ -36,6 +38,22 @@ export async function fetchNotices(accessToken: string): Promise<Notice[]> {
     });
     if (!response.ok) return [];
     return ((await response.json()) as ListNoticesResponse).items;
+  } catch {
+    return [];
+  }
+}
+
+export async function fetchDocuments(
+  accessToken: string,
+): Promise<Document[]> {
+  try {
+    const response = await fetch(`${documentsUrl()}/documents`, {
+      headers: { authorization: `Bearer ${accessToken}` },
+      cache: "no-store",
+      signal: AbortSignal.timeout(2_000),
+    });
+    if (!response.ok) return [];
+    return ((await response.json()) as ListDocumentsResponse).items;
   } catch {
     return [];
   }

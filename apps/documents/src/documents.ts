@@ -1,0 +1,128 @@
+import type { Pool } from "@civitas/db";
+import { withTenantTransaction } from "@civitas/db";
+import type {
+  Document,
+  DocumentCategory,
+} from "@civitas/contracts";
+import type { TenantContext } from "@civitas/tenancy";
+import { NotFoundError } from "@civitas/service-kit";
+
+const COLUMNS = `id, title, category, filename, content_type, size_bytes,
+                 checksum_sha256, object_key, created_at`;
+
+interface DocumentRow {
+  id: string;
+  title: string;
+  category: DocumentCategory;
+  filename: string;
+  content_type: string;
+  size_bytes: string;
+  checksum_sha256: string;
+  object_key: string;
+  created_at: Date;
+}
+
+function mapDocument(row: DocumentRow): Document {
+  return {
+    id: row.id,
+    title: row.title,
+    category: row.category,
+    filename: row.filename,
+    contentType: row.content_type,
+    sizeBytes: Number(row.size_bytes),
+    checksumSha256: row.checksum_sha256,
+    createdAt: row.created_at.toISOString(),
+  };
+}
+
+function tenantScope(context: TenantContext) {
+  return { tenantId: context.tenantId, actorId: context.userId };
+}
+
+export async function listDocuments(
+  pool: Pool,
+  context: TenantContext,
+): Promise<Document[]> {
+  return withTenantTransaction(pool, tenantScope(context), async (client) => {
+    const result = await client.query<DocumentRow>(
+      `SELECT ${COLUMNS} FROM documents
+       WHERE tenant_id = $1
+       ORDER BY created_at DESC, id DESC
+       LIMIT 200`,
+      [context.tenantId],
+    );
+    return result.rows.map(mapDocument);
+  });
+}
+
+export async function insertDocument(
+  pool: Pool,
+  context: TenantContext,
+  input: {
+    title: string;
+    category: DocumentCategory;
+    filename: string;
+    contentType: string;
+    sizeBytes: number;
+    checksumSha256: string;
+    objectKey: string;
+  },
+): Promise<Document> {
+  return withTenantTransaction(pool, tenantScope(context), async (client) => {
+    const result = await client.query<DocumentRow>(
+      `INSERT INTO documents
+         (tenant_id, title, category, filename, content_type, size_bytes,
+          checksum_sha256, object_key, uploaded_by)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+       RETURNING ${COLUMNS}`,
+      [
+        context.tenantId,
+        input.title,
+        input.category,
+        input.filename,
+        input.contentType,
+        input.sizeBytes,
+        input.checksumSha256,
+        input.objectKey,
+        context.userId,
+      ],
+    );
+    const row = result.rows[0];
+    if (!row) throw new Error("Document insert returned no row");
+    return mapDocument(row);
+  });
+}
+
+export async function getDocumentObject(
+  pool: Pool,
+  context: TenantContext,
+  documentId: string,
+): Promise<{ id: string; objectKey: string }> {
+  return withTenantTransaction(pool, tenantScope(context), async (client) => {
+    const result = await client.query<{ id: string; object_key: string }>(
+      "SELECT id, object_key FROM documents WHERE id = $1 AND tenant_id = $2",
+      [documentId, context.tenantId],
+    );
+    const row = result.rows[0];
+    if (!row) throw new NotFoundError("Document not found");
+    return { id: row.id, objectKey: row.object_key };
+  });
+}
+
+export async function deleteDocumentRecord(
+  pool: Pool,
+  context: TenantContext,
+  documentId: string,
+): Promise<{ objectKey: string }> {
+  return withTenantTransaction(pool, tenantScope(context), async (client) => {
+    const result = await client.query<{ object_key: string }>(
+      `DELETE FROM documents
+       WHERE id = $1 AND tenant_id = $2
+       RETURNING object_key`,
+      [documentId, context.tenantId],
+    );
+    const row = result.rows[0];
+    if (!row) throw new NotFoundError("Document not found");
+    return { objectKey: row.object_key };
+  });
+}

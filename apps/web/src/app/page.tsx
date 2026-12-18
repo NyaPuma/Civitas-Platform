@@ -66,6 +66,9 @@ export default async function HomePage() {
               <Link className="button ghost" href="/notices">
                 Notices
               </Link>
+              <Link className="button ghost" href="/documents">
+                Documents
+              </Link>
               {session.permissions.includes("admin:manage") ? (
                 <Link className="button ghost" href="/team">
                   Team

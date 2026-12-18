@@ -6,4 +6,5 @@ export * from "./resources.ts";
 export * from "./events.ts";
 export * from "./realtime.ts";
 export * from "./content.ts";
+export * from "./documents.ts";
 export * from "./geo.ts";

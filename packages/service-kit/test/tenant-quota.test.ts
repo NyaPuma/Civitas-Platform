@@ -21,7 +21,7 @@ describe("tenant quota", () => {
   });
 
   it("refills over time", () => {
-    const clock = 0;
+    let clock = 0;
     const quota = createTenantQuota({ limitPerMinute: 60, now: () => clock });
     expect(quota.consume("tenant-a").allowed).toBe(true);
     expect(quota.consume("tenant-a").allowed).toBe(true);
@@ -33,7 +33,7 @@ describe("tenant quota", () => {
   });
 
   it("evicts idle tenant buckets", () => {
-    const clock = 0;
+    let clock = 0;
     const quota = createTenantQuota({ limitPerMinute: 1, now: () => clock });
     for (let index = 0; index < 100; index += 1) {
       quota.consume(`tenant-${index}`);

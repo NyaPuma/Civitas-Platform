@@ -48,6 +48,8 @@ export async function tenantToken(
       "resources:write",
       "content:read",
       "content:write",
+      "documents:read",
+      "documents:write",
       "admin:manage",
     ],
   });
