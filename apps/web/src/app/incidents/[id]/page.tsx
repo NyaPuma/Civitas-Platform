@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { IncidentStatusControls } from "@/components/incident-status-controls";
 import { fetchIncident, fetchIncidentHistory } from "@/lib/operations";
 import { getAccessToken, getSession } from "@/lib/session";
 import { resolveTenant } from "@/lib/tenant";
@@ -74,6 +75,10 @@ export default async function IncidentPage({
           Reported {dateFormat.format(new Date(incident.occurredAt))} UTC ·
           version {incident.version}
         </p>
+
+        {session.permissions.includes("incidents:write") ? (
+          <IncidentStatusControls incident={incident} />
+        ) : null}
 
         <h3>History</h3>
         <ol className="timeline">
