@@ -44,10 +44,18 @@ repository. The intended policy for `main` is:
 - Include administrators in the restrictions (no bypass).
 - Do **not** enable the `Lock branch` setting.
 
-No mandatory code-owner or independent-reviewer approval is configured while
-the project has a single maintainer. The policy must be applied in
-**Settings → Branches** (or with the GitHub API) by a repository administrator;
-having this document in the repository does not protect the branch by itself.
+Because administrators are included in the restrictions and the project has a
+single maintainer, the approving-review count must be 0 (or an independent
+reviewer must exist); otherwise the maintainer cannot merge. Code-owner review
+is not required.
+
+As observed on 2026-12-18, `main` has partial protection: a pull request with
+one approving review is required, and force pushes and deletions are blocked.
+Status checks, linear history, conversation resolution and administrator
+enforcement are **not** configured yet. These remaining settings must be
+applied by a repository administrator in **Settings → Branches** (or with the
+GitHub API); having this document in the repository does not protect the
+branch by itself.
 
 ## Test commands
 
