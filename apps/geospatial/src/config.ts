@@ -5,6 +5,7 @@ import { env, envBool, envInt, requireEnv } from "@civitas/service-kit";
 export interface GeospatialConfig {
   port: number;
   databaseUrl: string;
+  redisUrl: string;
   publicKeyBase64: string;
   uploadDir: string;
   maxImportBytes: number;
@@ -15,6 +16,7 @@ export function loadGeospatialConfig(): GeospatialConfig {
   return {
     port: envInt("PORT", 4005),
     databaseUrl: requireEnv("GEOSPATIAL_DATABASE_URL"),
+    redisUrl: env("REDIS_URL", "redis://127.0.0.1:6379"),
     publicKeyBase64: requireEnv("AUTH_PUBLIC_KEY_BASE64"),
     // Shared with the worker: must be an absolute path in every deployment.
     uploadDir: env("UPLOAD_DIR", path.join(tmpdir(), "civitas-uploads")),

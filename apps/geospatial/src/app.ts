@@ -1,6 +1,7 @@
 import type { FastifyInstance } from "fastify";
 import { createPool, type Pool } from "@civitas/db";
 import {
+  connectRedis,
   createServiceApp,
   createTokenVerifier,
   type TokenVerifier,
@@ -8,11 +9,13 @@ import {
 import type { GeospatialConfig } from "./config.ts";
 import { registerLayerRoutes } from "./routes/layers.ts";
 import { registerImportRoutes } from "./routes/imports.ts";
+import { TileCache } from "./tile-cache.ts";
 
 export interface GeospatialAppOptions {
   config: GeospatialConfig;
   databaseUrl?: string;
   uploadDir?: string;
+  redisUrl?: string | null;
   logLevel?: string;
 }
 
@@ -20,6 +23,7 @@ export interface GeospatialApp {
   app: FastifyInstance;
   pool: Pool;
   verifyToken: TokenVerifier;
+  tileCache: TileCache;
 }
 
 export async function buildGeospatialApp(
@@ -33,7 +37,11 @@ export async function buildGeospatialApp(
   const verifyToken = await createTokenVerifier({
     publicKeyBase64: config.publicKeyBase64,
   });
-  const { app } = await createServiceApp({
+  const redis =
+    options.redisUrl === null
+      ? null
+      : await connectRedis(options.redisUrl ?? config.redisUrl);
+  const { app, metrics } = await createServiceApp({
     service: "geospatial",
     trustProxy: config.trustProxy,
     logLevel: options.logLevel,
@@ -42,10 +50,23 @@ export async function buildGeospatialApp(
         name: "postgres",
         check: async () => void (await pool.query("SELECT 1")),
       },
+      ...(redis
+        ? [
+            {
+              name: "redis",
+              check: async () => {
+                await redis.ping();
+              },
+            },
+          ]
+        : []),
     ],
     onShutdown: [
       async () => {
         await pool.end();
+      },
+      async () => {
+        if (redis?.isOpen) await redis.quit();
       },
     ],
   });
@@ -57,7 +78,8 @@ export async function buildGeospatialApp(
     },
   );
 
-  registerLayerRoutes(app, { pool, verifyToken });
+  const tileCache = new TileCache(redis, metrics);
+  registerLayerRoutes(app, { pool, verifyToken, tileCache });
   registerImportRoutes(app, {
     pool,
     verifyToken,
@@ -67,5 +89,5 @@ export async function buildGeospatialApp(
     },
   });
 
-  return { app, pool, verifyToken };
+  return { app, pool, verifyToken, tileCache };
 }

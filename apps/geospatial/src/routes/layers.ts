@@ -16,6 +16,7 @@ import {
   listLayers,
   viewportFeatures,
 } from "../layers.ts";
+import type { TileCache } from "../tile-cache.ts";
 
 const idParamsSchema = z.object({ id: z.string().uuid() });
 const tileParamsSchema = z.object({
@@ -28,6 +29,7 @@ const tileParamsSchema = z.object({
 export interface LayerRouteDeps {
   pool: Pool;
   verifyToken: TokenVerifier;
+  tileCache: TileCache;
 }
 
 export function registerLayerRoutes(
@@ -84,7 +86,15 @@ export function registerLayerRoutes(
       "layers:read",
     );
     const { id, z, x, y } = tileParamsSchema.parse(request.params);
-    const tile = await layerTile(deps.pool, context, id, z, x, y);
+    const tile = await layerTile(
+      deps.pool,
+      context,
+      id,
+      z,
+      x,
+      y,
+      deps.tileCache,
+    );
     return reply
       .code(200)
       .type("application/vnd.mapbox-vector-tile")

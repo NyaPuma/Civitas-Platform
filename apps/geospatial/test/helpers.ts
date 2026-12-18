@@ -44,6 +44,7 @@ export async function createGeospatialTestApp(): Promise<GeospatialTestApp> {
     config: {
       port: 0,
       databaseUrl: databaseUrl!,
+      redisUrl: process.env.REDIS_URL ?? "redis://127.0.0.1:6379",
       publicKeyBase64: keys.publicKeyBase64,
       uploadDir,
       maxImportBytes: 4096,

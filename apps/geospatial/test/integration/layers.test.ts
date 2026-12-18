@@ -136,6 +136,18 @@ describe.skipIf(!integrationEnabled)("geospatial layers", () => {
     );
     expect(tile.rawPayload.length).toBeGreaterThan(0);
 
+    const before = test.built.tileCache.stats();
+    const repeat = await test.built.app.inject({
+      method: "GET",
+      url: `/layers/${layer.id}/tiles/0/0/0`,
+      headers: auth(alphaToken),
+    });
+    const after = test.built.tileCache.stats();
+    expect(repeat.statusCode).toBe(200);
+    expect(repeat.rawPayload.equals(tile.rawPayload)).toBe(true);
+    expect(after.misses - before.misses).toBe(0);
+    expect(after.hits - before.hits).toBe(1);
+
     const crossTenant = await test.built.app.inject({
       method: "GET",
       url: `/layers/${layer.id}/tiles/0/0/0`,

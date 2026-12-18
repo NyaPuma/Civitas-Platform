@@ -11,6 +11,7 @@ import {
   NotFoundError,
 } from "@civitas/service-kit";
 import { isValidTile, simplifyTolerance } from "./geo.ts";
+import type { TileCache } from "./tile-cache.ts";
 
 const LAYER_COLUMNS = `id, slug, name, category, description, geometry_type,
                        feature_count, bbox_xmin, bbox_ymin, bbox_xmax, bbox_ymax, version,
@@ -204,31 +205,45 @@ export async function layerTile(
   z: number,
   x: number,
   y: number,
+  cache: TileCache,
 ): Promise<Buffer> {
   if (!isValidTile(z, x, y)) throw new NotFoundError("Tile not found");
-  return withTenantTransaction(pool, tenantScope(context), async (client) => {
-    const layer = await client.query(
-      "SELECT id FROM layers WHERE id = $1 AND tenant_id = $2",
-      [layerId, context.tenantId],
-    );
-    if (!layer.rows[0]) throw new NotFoundError("Layer not found");
-    const result = await client.query<{ mvt: Buffer }>(
-      `WITH bounds AS (SELECT ST_TileEnvelope($3, $4, $5) AS geom)
-       SELECT COALESCE(ST_AsMVT(t.*, 'layer', 4096, 'geom'), ''::bytea) AS mvt
-       FROM (
-         SELECT ST_AsMVTGeom(
-                  ST_Transform(f.geometry, 3857),
-                  bounds.geom, 4096, 64, true
-                ) AS geom,
-                f.id::text AS id
-         FROM layer_features f, bounds
-         WHERE f.tenant_id = $1
-           AND f.layer_id = $2
-           AND f.geometry && ST_Transform(bounds.geom, 4326)
-         LIMIT 20000
-       ) t`,
-      [context.tenantId, layerId, z, x, y],
-    );
-    return result.rows[0]?.mvt ?? Buffer.alloc(0);
-  });
+  // Layer version is part of the cache key: an import bumps it and old tiles
+  // become unreachable without explicit invalidation.
+  const version = await withTenantTransaction(
+    pool,
+    tenantScope(context),
+    async (client) => {
+      const layer = await client.query<{ version: number }>(
+        "SELECT version FROM layers WHERE id = $1 AND tenant_id = $2",
+        [layerId, context.tenantId],
+      );
+      const row = layer.rows[0];
+      if (!row) throw new NotFoundError("Layer not found");
+      return row.version;
+    },
+  );
+  const cacheKey = `t:${context.tenantId}:tile:${layerId}:${z}:${x}:${y}:v${version}`;
+  return cache.get(cacheKey, () =>
+    withTenantTransaction(pool, tenantScope(context), async (client) => {
+      const result = await client.query<{ mvt: Buffer }>(
+        `WITH bounds AS (SELECT ST_TileEnvelope($3, $4, $5) AS geom)
+         SELECT COALESCE(ST_AsMVT(t.*, 'layer', 4096, 'geom'), ''::bytea) AS mvt
+         FROM (
+           SELECT ST_AsMVTGeom(
+                    ST_Transform(f.geometry, 3857),
+                    bounds.geom, 4096, 64, true
+                  ) AS geom,
+                  f.id::text AS id
+           FROM layer_features f, bounds
+           WHERE f.tenant_id = $1
+             AND f.layer_id = $2
+             AND f.geometry && ST_Transform(bounds.geom, 4326)
+           LIMIT 20000
+         ) t`,
+        [context.tenantId, layerId, z, x, y],
+      );
+      return result.rows[0]?.mvt ?? Buffer.alloc(0);
+    }),
+  );
 }

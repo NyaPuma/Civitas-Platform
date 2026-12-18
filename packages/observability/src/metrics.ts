@@ -59,6 +59,12 @@ export class Counter extends MetricBase {
     this.values.set(key, (this.values.get(key) ?? 0) + value);
   }
 
+  value(): number {
+    let total = 0;
+    for (const value of this.values.values()) total += value;
+    return total;
+  }
+
   render(): string[] {
     const lines = [`# HELP ${this.name} ${this.help}`, `# TYPE ${this.name} counter`];
     for (const [key, value] of this.values) {
