@@ -6,6 +6,7 @@ import {
 } from "./geo.ts";
 import { RISK_CATEGORIES, RISK_LEVELS } from "./risks.ts";
 
+/** Review lifecycle. Only meaningful once analysis has completed. */
 export const TERRITORIAL_ASSESSMENT_STATUSES = [
   "completed",
   "reviewed",
@@ -14,8 +15,20 @@ export const TERRITORIAL_ASSESSMENT_STATUSES = [
 export type TerritorialAssessmentStatus =
   (typeof TERRITORIAL_ASSESSMENT_STATUSES)[number];
 
+/** Analysis processing state, kept separate from the review lifecycle. */
+export const TERRITORIAL_ANALYSIS_STATUSES = [
+  "queued",
+  "processing",
+  "completed",
+  "failed",
+] as const;
+export type TerritorialAnalysisStatus =
+  (typeof TERRITORIAL_ANALYSIS_STATUSES)[number];
+
 export const TERRITORIAL_MAX_VERTICES = 2000;
 export const TERRITORIAL_ANALYSIS_VERSION = 1;
+export const TERRITORIAL_LAYER_INTERSECTION_LIMIT = 200;
+export const TERRITORIAL_RISK_INTERSECTION_LIMIT = 100;
 
 function countPositions(value: unknown): number {
   if (!Array.isArray(value)) return 0;
@@ -77,6 +90,13 @@ export type UpdateTerritorialAssessmentRequest = z.infer<
   typeof updateTerritorialAssessmentRequestSchema
 >;
 
+export const retryTerritorialAssessmentRequestSchema = z.object({
+  expectedVersion: z.number().int().positive(),
+});
+export type RetryTerritorialAssessmentRequest = z.infer<
+  typeof retryTerritorialAssessmentRequestSchema
+>;
+
 export const territorialLayerIntersectionSchema = z.object({
   layerId: z.string().uuid(),
   layerSlug: z.string(),
@@ -103,11 +123,27 @@ export type TerritorialRiskIntersection = z.infer<
   typeof territorialRiskIntersectionSchema
 >;
 
+/**
+ * Explicit truncation metadata. Absent on snapshots produced before limits
+ * were reported; consumers must treat that as "not reported", never as
+ * "complete".
+ */
+export const territorialAnalysisLimitsSchema = z.object({
+  layerLimit: z.number().int().positive(),
+  riskLimit: z.number().int().positive(),
+  layerTruncated: z.boolean(),
+  riskTruncated: z.boolean(),
+});
+export type TerritorialAnalysisLimits = z.infer<
+  typeof territorialAnalysisLimitsSchema
+>;
+
 /** Point-in-time snapshot of the spatial analysis; bump with the version. */
 export const territorialAnalysisSchema = z.object({
   analysisVersion: z.literal(TERRITORIAL_ANALYSIS_VERSION),
   layerIntersections: z.array(territorialLayerIntersectionSchema),
   riskIntersections: z.array(territorialRiskIntersectionSchema),
+  limits: territorialAnalysisLimitsSchema.optional(),
 });
 export type TerritorialAnalysis = z.infer<typeof territorialAnalysisSchema>;
 
@@ -125,11 +161,15 @@ export const territorialAssessmentSummarySchema = z.object({
   id: z.string().uuid(),
   reference: z.string(),
   title: z.string(),
-  status: z.enum(TERRITORIAL_ASSESSMENT_STATUSES),
-  areaM2: z.number().nonnegative(),
-  areaHa: z.number().nonnegative(),
-  layerIntersectionCount: z.number().int().nonnegative(),
-  riskIntersectionCount: z.number().int().nonnegative(),
+  analysisStatus: z.enum(TERRITORIAL_ANALYSIS_STATUSES),
+  /** Bounded, user-safe failure summary; never a stack trace. */
+  analysisError: z.string().nullable(),
+  /** Review state; null until the analysis has completed. */
+  status: z.enum(TERRITORIAL_ASSESSMENT_STATUSES).nullable(),
+  areaM2: z.number().nonnegative().nullable(),
+  areaHa: z.number().nonnegative().nullable(),
+  layerIntersectionCount: z.number().int().nonnegative().nullable(),
+  riskIntersectionCount: z.number().int().nonnegative().nullable(),
   version: z.number().int().positive(),
   createdAt: z.string(),
   updatedAt: z.string(),
@@ -141,9 +181,9 @@ export type TerritorialAssessmentSummary = z.infer<
 export const territorialAssessmentSchema =
   territorialAssessmentSummarySchema.extend({
     notes: z.string().nullable(),
-    centroid: territorialCentroidSchema,
+    centroid: territorialCentroidSchema.nullable(),
     geometry: geoJsonGeometrySchema,
-    analysis: territorialAnalysisSchema,
+    analysis: territorialAnalysisSchema.nullable(),
   });
 export type TerritorialAssessment = z.infer<typeof territorialAssessmentSchema>;
 

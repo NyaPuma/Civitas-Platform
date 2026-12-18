@@ -25,6 +25,8 @@ import { projectEvent } from "./audit-consumer.ts";
 
 const AUDIT_DURABLE = "audit-projection";
 const IMPORT_DURABLE = "geospatial-imports";
+const TERRITORIAL_DURABLE = "territorial-analysis";
+const TERRITORIAL_ANALYSIS_SUBJECT = `${EVENT_SUBJECT_PREFIX}.geospatial.territorial-assessment.analysis.requested`;
 const STREAM_MAX_AGE_NS = nanos(7 * 24 * 60 * 60 * 1000);
 
 export async function connectNats(url: string): Promise<NatsConnection> {
@@ -39,7 +41,12 @@ export async function connectNats(url: string): Promise<NatsConnection> {
 async function ensureConsumer(
   jsm: JetStreamManager,
   name: string,
-  options: { filterSubject: string; ackWaitMs: number; maxAckPending?: number },
+  options: {
+    filterSubject: string;
+    ackWaitMs: number;
+    maxAckPending?: number;
+    maxDeliver?: number;
+  },
 ): Promise<void> {
   try {
     await jsm.consumers.info(EVENT_STREAM, name);
@@ -47,7 +54,7 @@ async function ensureConsumer(
     await jsm.consumers.add(EVENT_STREAM, {
       durable_name: name,
       ack_policy: AckPolicy.Explicit,
-      max_deliver: 5,
+      max_deliver: options.maxDeliver ?? 5,
       ack_wait: nanos(options.ackWaitMs),
       filter_subject: options.filterSubject,
       deliver_policy: DeliverPolicy.All,
@@ -62,6 +69,7 @@ export interface EventInfrastructure {
   js: JetStreamClient;
   auditConsumer: Consumer;
   importConsumer: Consumer;
+  territorialConsumer: Consumer;
 }
 
 export async function ensureEventInfrastructure(
@@ -89,11 +97,22 @@ export async function ensureEventInfrastructure(
     ackWaitMs: 300_000,
     maxAckPending: 1,
   });
+  // Dedicated identity and exact subject filter: territorial analyses never
+  // flow through the import consumer, which ignores non-import events.
+  await ensureConsumer(jsm, TERRITORIAL_DURABLE, {
+    filterSubject: TERRITORIAL_ANALYSIS_SUBJECT,
+    ackWaitMs: 60_000,
+    maxAckPending: 1,
+  });
   const js = nc.jetstream();
   return {
     js,
     auditConsumer: await js.consumers.get(EVENT_STREAM, AUDIT_DURABLE),
     importConsumer: await js.consumers.get(EVENT_STREAM, IMPORT_DURABLE),
+    territorialConsumer: await js.consumers.get(
+      EVENT_STREAM,
+      TERRITORIAL_DURABLE,
+    ),
   };
 }
 

@@ -16,6 +16,11 @@ import type {
   TerritorialAssessmentSummary,
 } from "@civitas/contracts";
 import { useRealtime } from "@/lib/use-realtime";
+import {
+  ANALYSIS_POLL_INTERVAL_MS,
+  analysisPhaseLabel,
+  hasPendingAnalysis,
+} from "@/lib/territorial-lifecycle";
 import type { BasemapConfig } from "@/lib/env.ts";
 
 type Position = [number, number];
@@ -275,6 +280,19 @@ export function TerritorialWorkspace({
     },
   });
 
+  // Realtime can drop events; poll only while something is pending and stop
+  // as soon as every visible assessment is terminal.
+  const analysisPending = hasPendingAnalysis(assessments, selected);
+  useEffect(() => {
+    if (!analysisPending) return;
+    const timer = setInterval(() => {
+      void refreshList();
+      const id = selectedIdRef.current;
+      if (id) void loadDetail(id);
+    }, ANALYSIS_POLL_INTERVAL_MS);
+    return () => clearInterval(timer);
+  }, [analysisPending, refreshList, loadDetail]);
+
   function finishPolygon(): GeoJsonGeometry | null {
     if (vertices.length < 3) {
       setError("Add at least three points on the map to close a polygon.");
@@ -358,14 +376,15 @@ export function TerritorialWorkspace({
         );
         return;
       }
-      const created = (await response.json()) as TerritorialAssessment;
-      setSelected(created);
-      setNotesDraft(created.notes ?? "");
+      // 202: the request is durable but the analysis runs in the worker. Keep
+      // the draft only until the server has accepted it.
+      const created = (await response.json()) as TerritorialAssessmentSummary;
       setGeometry(null);
       setVertices([]);
       setGeojsonText("");
       form.reset();
       await refreshList();
+      await loadDetail(created.id);
     } catch {
       setError("Network error. Try again.");
     } finally {
@@ -412,8 +431,41 @@ export function TerritorialWorkspace({
     }
   }
 
+  async function retryAssessment(): Promise<void> {
+    if (!selected) return;
+    setError(null);
+    setPending(true);
+    try {
+      const response = await fetch(
+        `/api/territorial-assessments/${selected.id}/retry`,
+        {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ expectedVersion: selected.version }),
+        },
+      );
+      if (!response.ok) {
+        setError(
+          errorMessage(
+            await response.json().catch(() => null),
+            "Could not retry the analysis",
+          ),
+        );
+        return;
+      }
+      await refreshList();
+      await loadDetail(selected.id);
+    } catch {
+      setError("Network error. Try again.");
+    } finally {
+      setPending(false);
+    }
+  }
+
   const draftGeometry =
     geometry ?? (vertices.length >= 3 ? polygonFromVertices(vertices) : null);
+  const detailAnalysis = selected?.analysis ?? null;
+  const detailCentroid = selected?.centroid ?? null;
 
   return (
     <div className="stack">
@@ -536,7 +588,7 @@ export function TerritorialWorkspace({
           </label>
           <div>
             <button className="button" type="submit" disabled={pending}>
-              {pending ? "Analysing…" : "Run site analysis"}
+              {pending ? "Submitting…" : "Submit for analysis"}
             </button>
           </div>
         </form>
@@ -568,14 +620,15 @@ export function TerritorialWorkspace({
                   {assessment.reference}
                 </button>
                 <strong>{assessment.title}</strong>
-                <span className={`badge status-${assessment.status === "completed" ? "active" : assessment.status === "reviewed" ? "resolved" : "available"}`}>
-                  {assessment.status}
+                <span className="badge">
+                  {assessment.status ??
+                    analysisPhaseLabel(assessment.analysisStatus)}
                 </span>
                 <span className="feature-props">
-                  {assessment.areaM2.toLocaleString("en-GB")} m² (
-                  {assessment.areaHa.toLocaleString("en-GB")} ha) ·{" "}
-                  {assessment.layerIntersectionCount} layer overlap(s) ·{" "}
-                  {assessment.riskIntersectionCount} risk overlap(s) ·{" "}
+                  {assessment.analysisStatus === "completed" &&
+                  assessment.areaM2 !== null
+                    ? `${assessment.areaM2.toLocaleString("en-GB")} m² (${assessment.areaHa?.toLocaleString("en-GB")} ha) · ${assessment.layerIntersectionCount} layer overlap(s) · ${assessment.riskIntersectionCount} risk overlap(s) · `
+                    : `${analysisPhaseLabel(assessment.analysisStatus)} · `}
                   {assessment.createdAt.slice(0, 10)}
                 </span>
               </li>
@@ -591,31 +644,67 @@ export function TerritorialWorkspace({
               <p className="eyebrow">{selected.reference}</p>
               <h2 id="assessment-detail-heading">{selected.title}</h2>
             </div>
-            <span className="badge">{selected.status}</span>
+            <span className="badge">
+              {selected.status ?? analysisPhaseLabel(selected.analysisStatus)}
+            </span>
           </div>
 
+          {detailAnalysis === null ? (
+            <div className="stack" role="status" aria-live="polite">
+              <p>
+                {selected.analysisStatus === "queued"
+                  ? "Queued for analysis. The worker will process this assessment shortly."
+                  : selected.analysisStatus === "processing"
+                    ? "Analysis in progress. Results appear automatically when it finishes."
+                    : "The analysis failed."}
+              </p>
+              {selected.analysisError ? (
+                <p className="alert" role="alert">
+                  {selected.analysisError}
+                </p>
+              ) : null}
+              {selected.analysisStatus === "failed" && canWrite ? (
+                <div>
+                  <button
+                    className="button"
+                    type="button"
+                    disabled={pending}
+                    onClick={() => void retryAssessment()}
+                  >
+                    Retry analysis
+                  </button>
+                </div>
+              ) : null}
+              <p className="muted">Version {selected.version}</p>
+            </div>
+          ) : (
+            <>
           <dl className="resource-list">
             <div className="resource-item">
               <dt>Area</dt>
               <dd>
-                {selected.areaM2.toLocaleString("en-GB")} m² ·{" "}
-                {selected.areaHa.toLocaleString("en-GB")} ha
+                {selected.areaM2?.toLocaleString("en-GB") ?? "–"} m² ·{" "}
+                {selected.areaHa?.toLocaleString("en-GB") ?? "–"} ha
               </dd>
             </div>
-            <div className="resource-item">
-              <dt>Centroid (EPSG:3763)</dt>
-              <dd>
-                E {selected.centroid.easting.toLocaleString("en-GB")} · N{" "}
-                {selected.centroid.northing.toLocaleString("en-GB")}
-              </dd>
-            </div>
-            <div className="resource-item">
-              <dt>WGS84 centroid</dt>
-              <dd>
-                {selected.centroid.lat.toFixed(5)},{" "}
-                {selected.centroid.lon.toFixed(5)}
-              </dd>
-            </div>
+            {detailCentroid ? (
+              <>
+                <div className="resource-item">
+                  <dt>Centroid (EPSG:3763)</dt>
+                  <dd>
+                    E {detailCentroid.easting.toLocaleString("en-GB")} · N{" "}
+                    {detailCentroid.northing.toLocaleString("en-GB")}
+                  </dd>
+                </div>
+                <div className="resource-item">
+                  <dt>WGS84 centroid</dt>
+                  <dd>
+                    {detailCentroid.lat.toFixed(5)},{" "}
+                    {detailCentroid.lon.toFixed(5)}
+                  </dd>
+                </div>
+              </>
+            ) : null}
           </dl>
 
           {selected.notes ? (
@@ -624,7 +713,13 @@ export function TerritorialWorkspace({
 
           <section aria-labelledby="layer-overlaps-heading">
             <h3 id="layer-overlaps-heading">Layer overlaps</h3>
-            {selected.analysis.layerIntersections.length === 0 ? (
+            {detailAnalysis.limits?.layerTruncated ? (
+              <p className="alert">
+                Only the first {detailAnalysis.limits.layerLimit} overlapping
+                features are listed; this result is truncated.
+              </p>
+            ) : null}
+            {detailAnalysis.layerIntersections.length === 0 ? (
               <p className="muted">
                 The polygon does not overlap any polygon layer features.
               </p>
@@ -649,7 +744,7 @@ export function TerritorialWorkspace({
                     </tr>
                   </thead>
                   <tbody>
-                    {selected.analysis.layerIntersections.map((hit) => (
+                    {detailAnalysis.layerIntersections.map((hit) => (
                       <tr key={`${hit.layerId}:${hit.featureId}`}>
                         <td>
                           {hit.layerName}{" "}
@@ -668,7 +763,13 @@ export function TerritorialWorkspace({
 
           <section aria-labelledby="risk-overlaps-heading">
             <h3 id="risk-overlaps-heading">Risk overlaps</h3>
-            {selected.analysis.riskIntersections.length === 0 ? (
+            {detailAnalysis.limits?.riskTruncated ? (
+              <p className="alert">
+                Only the first {detailAnalysis.limits.riskLimit} overlapping
+                risks are listed; this result is truncated.
+              </p>
+            ) : null}
+            {detailAnalysis.riskIntersections.length === 0 ? (
               <p className="muted">
                 The polygon does not overlap any active risks.
               </p>
@@ -694,7 +795,7 @@ export function TerritorialWorkspace({
                     </tr>
                   </thead>
                   <tbody>
-                    {selected.analysis.riskIntersections.map((hit) => (
+                    {detailAnalysis.riskIntersections.map((hit) => (
                       <tr key={hit.riskId}>
                         <td>{hit.name}</td>
                         <td>{hit.category}</td>
@@ -714,8 +815,10 @@ export function TerritorialWorkspace({
               </div>
             )}
           </section>
+            </>
+          )}
 
-          {canWrite ? (
+          {canWrite && detailAnalysis !== null ? (
             <div className="stack">
               <div className="row-form">
                 {selected.status === "completed" ? (
@@ -730,7 +833,7 @@ export function TerritorialWorkspace({
                     Mark reviewed
                   </button>
                 ) : null}
-                {selected.status !== "archived" ? (
+                {selected.status !== null && selected.status !== "archived" ? (
                   <button
                     className="button ghost"
                     type="button"

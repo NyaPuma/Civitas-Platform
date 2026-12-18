@@ -31,7 +31,8 @@ export function buildTerritorialAssessmentEvent(input: {
   >;
   tenantId: string;
   actorId: string;
-  assessment: { id: string; status: string; version: number };
+  assessment: { id: string; version: number };
+  data: Record<string, unknown>;
   correlationId: string;
 }): EventEnvelope {
   const trace = currentTrace();
@@ -49,7 +50,7 @@ export function buildTerritorialAssessmentEvent(input: {
     occurredAt: new Date().toISOString(),
     correlationId: input.correlationId,
     ...(trace ? { traceparent: formatTraceparent(trace) } : {}),
-    data: { status: input.assessment.status },
+    data: input.data,
   };
 }
 

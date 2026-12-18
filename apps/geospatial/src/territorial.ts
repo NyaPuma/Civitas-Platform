@@ -3,21 +3,15 @@ import type { Pool, PoolClient } from "@civitas/db";
 import { withTenantTransaction } from "@civitas/db";
 import type {
   CreateTerritorialAssessmentRequest,
-  TerritorialAnalysis,
+  GeoJsonGeometry,
+  RetryTerritorialAssessmentRequest,
   TerritorialAssessment,
   TerritorialAssessmentStatus,
   TerritorialAssessmentSummary,
   TerritorialCentroid,
-  TerritorialLayerIntersection,
-  TerritorialRiskIntersection,
   UpdateTerritorialAssessmentRequest,
-  GeoJsonGeometry,
 } from "@civitas/contracts";
-import {
-  TERRITORIAL_ANALYSIS_VERSION,
-  riskLevelFor,
-  territorialAnalysisSchema,
-} from "@civitas/contracts";
+import { territorialAnalysisSchema } from "@civitas/contracts";
 import type { TenantContext } from "@civitas/tenancy";
 import {
   BadRequestError,
@@ -30,9 +24,12 @@ export interface TerritorialContext extends TenantContext {
   correlationId: string;
 }
 
-const SUMMARY_COLUMNS = `id, reference, title, status, area_m2,
-  jsonb_array_length(analysis->'layerIntersections') AS layer_count,
-  jsonb_array_length(analysis->'riskIntersections') AS risk_count,
+const SUMMARY_COLUMNS = `id, reference, title, analysis_status, analysis_error,
+  status, area_m2,
+  CASE WHEN analysis IS NULL THEN NULL
+       ELSE jsonb_array_length(analysis->'layerIntersections') END AS layer_count,
+  CASE WHEN analysis IS NULL THEN NULL
+       ELSE jsonb_array_length(analysis->'riskIntersections') END AS risk_count,
   version, created_at, updated_at`;
 
 const DETAIL_COLUMNS = `${SUMMARY_COLUMNS}, notes,
@@ -52,10 +49,12 @@ interface SummaryRow {
   id: string;
   reference: string;
   title: string;
-  status: TerritorialAssessmentStatus;
-  area_m2: number;
-  layer_count: number;
-  risk_count: number;
+  analysis_status: TerritorialAssessmentSummary["analysisStatus"];
+  analysis_error: string | null;
+  status: TerritorialAssessmentStatus | null;
+  area_m2: number | null;
+  layer_count: number | null;
+  risk_count: number | null;
   version: number;
   created_at: Date;
   updated_at: Date;
@@ -63,10 +62,10 @@ interface SummaryRow {
 
 interface DetailRow extends SummaryRow {
   notes: string | null;
-  centroid_easting: number;
-  centroid_northing: number;
-  centroid_lon: number;
-  centroid_lat: number;
+  centroid_easting: number | null;
+  centroid_northing: number | null;
+  centroid_lon: number | null;
+  centroid_lat: number | null;
   geometry: GeoJsonGeometry;
   analysis: unknown;
 }
@@ -76,10 +75,6 @@ interface MetricsRow {
   reason: string | null;
   geometry_type: string;
   area_m2: number;
-  easting: number;
-  northing: number;
-  lon: number;
-  lat: number;
 }
 
 function round2(value: number): number {
@@ -90,18 +85,16 @@ function round4(value: number): number {
   return Math.round(value * 10000) / 10000;
 }
 
-function percentOf(area: number, total: number): number {
-  return Math.min(100, Math.max(0, round2((area / total) * 100)));
-}
-
 function mapSummary(row: SummaryRow): TerritorialAssessmentSummary {
   return {
     id: row.id,
     reference: row.reference,
     title: row.title,
+    analysisStatus: row.analysis_status,
+    analysisError: row.analysis_error,
     status: row.status,
-    areaM2: round2(row.area_m2),
-    areaHa: round4(row.area_m2 / 10000),
+    areaM2: row.area_m2 === null ? null : round2(row.area_m2),
+    areaHa: row.area_m2 === null ? null : round4(row.area_m2 / 10000),
     layerIntersectionCount: row.layer_count,
     riskIntersectionCount: row.risk_count,
     version: row.version,
@@ -111,18 +104,24 @@ function mapSummary(row: SummaryRow): TerritorialAssessmentSummary {
 }
 
 function mapDetail(row: DetailRow): TerritorialAssessment {
-  const centroid: TerritorialCentroid = {
-    easting: round2(row.centroid_easting),
-    northing: round2(row.centroid_northing),
-    lon: row.centroid_lon,
-    lat: row.centroid_lat,
-  };
+  const centroid: TerritorialCentroid | null =
+    row.centroid_easting === null
+      ? null
+      : {
+          easting: round2(row.centroid_easting),
+          northing: round2(row.centroid_northing!),
+          lon: row.centroid_lon!,
+          lat: row.centroid_lat!,
+        };
   return {
     ...mapSummary(row),
     notes: row.notes,
     centroid,
     geometry: row.geometry,
-    analysis: territorialAnalysisSchema.parse(row.analysis),
+    analysis:
+      row.analysis === null
+        ? null
+        : territorialAnalysisSchema.parse(row.analysis),
   };
 }
 
@@ -131,17 +130,13 @@ function tenantScope(context: TenantContext) {
 }
 
 /**
- * Validates the polygon in PostGIS and returns metric area and centroid in
- * EPSG:3763 (official municipal projection), deriving the WGS84 centroid from
- * the projected one so both references describe the same point.
+ * Cheap validation of the submitted polygon in PostGIS: areal type, validity
+ * and a minimum metric area. The expensive overlap analysis runs in the worker.
  */
-async function measureGeometry(
+async function assertValidGeometry(
   client: PoolClient,
   geometry: GeoJsonGeometry,
-): Promise<{
-  areaM2: number;
-  centroid: TerritorialCentroid;
-}> {
+): Promise<void> {
   let result;
   try {
     result = await client.query<MetricsRow>(
@@ -149,11 +144,7 @@ async function measureGeometry(
        SELECT ST_IsValid(g) AS valid,
               ST_IsValidReason(g) AS reason,
               GeometryType(g) AS geometry_type,
-              ST_Area(ST_Transform(g, 3763)) AS area_m2,
-              ST_X(ST_Transform(ST_Centroid(ST_Transform(g, 3763)), 3763)) AS easting,
-              ST_Y(ST_Transform(ST_Centroid(ST_Transform(g, 3763)), 3763)) AS northing,
-              ST_X(ST_Transform(ST_Centroid(ST_Transform(g, 3763)), 4326)) AS lon,
-              ST_Y(ST_Transform(ST_Centroid(ST_Transform(g, 3763)), 4326)) AS lat
+              ST_Area(ST_Transform(g, 3763)) AS area_m2
        FROM input`,
       [JSON.stringify(geometry)],
     );
@@ -162,7 +153,10 @@ async function measureGeometry(
   }
   const metrics = result.rows[0];
   if (!metrics) throw new BadRequestError("Invalid polygon geometry");
-  if (metrics.geometry_type !== "POLYGON" && metrics.geometry_type !== "MULTIPOLYGON") {
+  if (
+    metrics.geometry_type !== "POLYGON" &&
+    metrics.geometry_type !== "MULTIPOLYGON"
+  ) {
     throw new BadRequestError(
       "Territorial assessments require a Polygon or MultiPolygon",
     );
@@ -175,135 +169,17 @@ async function measureGeometry(
   if (!Number.isFinite(metrics.area_m2) || metrics.area_m2 < 1) {
     throw new BadRequestError("Polygon must cover at least 1 m²");
   }
-  return {
-    areaM2: metrics.area_m2,
-    centroid: {
-      easting: metrics.easting,
-      northing: metrics.northing,
-      lon: metrics.lon,
-      lat: metrics.lat,
-    },
-  };
-}
-
-interface IntersectionRow {
-  feature_id: string;
-  layer_id: string;
-  layer_slug: string;
-  layer_name: string;
-  layer_category: TerritorialLayerIntersection["layerCategory"];
-  label: string | null;
-  area_m2: number;
-}
-
-async function layerIntersections(
-  client: PoolClient,
-  tenantId: string,
-  geometry: GeoJsonGeometry,
-  totalAreaM2: number,
-): Promise<TerritorialLayerIntersection[]> {
-  // Imported feature geometry is not topology-checked at import time; repair
-  // only bbox candidates before intersecting so one bad feature cannot fail
-  // the whole analysis.
-  const result = await client.query<IntersectionRow>(
-    `WITH input AS (SELECT ST_SetSRID(ST_GeomFromGeoJSON($2::json), 4326) AS g),
-     candidates AS MATERIALIZED (
-       SELECT f.id AS feature_id, l.id AS layer_id, l.slug AS layer_slug,
-              l.name AS layer_name, l.category AS layer_category,
-              COALESCE(NULLIF(f.properties->>'name', ''), NULLIF(f.properties->>'label', ''), f.source_feature_id) AS label,
-              CASE WHEN ST_IsValid(f.geometry) THEN f.geometry ELSE ST_MakeValid(f.geometry) END AS fg
-       FROM input
-       JOIN layer_features f
-         ON f.tenant_id = $1 AND f.geometry && input.g
-       JOIN layers l
-         ON l.tenant_id = $1 AND l.id = f.layer_id
-       WHERE GeometryType(f.geometry) IN ('POLYGON', 'MULTIPOLYGON')
-     ),
-     hits AS MATERIALIZED (
-       SELECT c.*, ST_Intersection(c.fg, input.g) AS geom
-       FROM candidates c CROSS JOIN input
-       WHERE ST_Intersects(c.fg, input.g)
-     )
-     SELECT feature_id, layer_id, layer_slug, layer_name, layer_category, label,
-            ROUND(ST_Area(ST_Transform(geom, 3763))::numeric, 2)::float8 AS area_m2
-     FROM hits
-     WHERE ST_Dimension(geom) = 2 AND NOT ST_IsEmpty(geom)
-     ORDER BY area_m2 DESC, feature_id ASC
-     LIMIT 200`,
-    [tenantId, JSON.stringify(geometry)],
-  );
-  return result.rows
-    .filter((row) => row.area_m2 > 0)
-    .map((row) => ({
-      layerId: row.layer_id,
-      layerSlug: row.layer_slug,
-      layerName: row.layer_name,
-      layerCategory: row.layer_category,
-      featureId: row.feature_id,
-      label: row.label,
-      areaM2: round2(row.area_m2),
-      percent: percentOf(row.area_m2, totalAreaM2),
-    }));
-}
-
-interface RiskIntersectionRow {
-  id: string;
-  name: string;
-  category: TerritorialRiskIntersection["category"];
-  probability: number;
-  severity: number;
-  exposure: number;
-  area_m2: number;
-}
-
-async function riskIntersections(
-  client: PoolClient,
-  tenantId: string,
-  geometry: GeoJsonGeometry,
-  totalAreaM2: number,
-): Promise<TerritorialRiskIntersection[]> {
-  const result = await client.query<RiskIntersectionRow>(
-    `WITH input AS (SELECT ST_SetSRID(ST_GeomFromGeoJSON($2::json), 4326) AS g),
-     candidates AS MATERIALIZED (
-       SELECT r.id, r.name, r.category, r.probability, r.severity, r.exposure,
-              CASE WHEN ST_IsValid(r.geometry) THEN r.geometry ELSE ST_MakeValid(r.geometry) END AS fg
-       FROM input
-       JOIN risks r
-         ON r.tenant_id = $1 AND r.geometry && input.g
-       WHERE r.status <> 'archived'
-         AND GeometryType(r.geometry) IN ('POLYGON', 'MULTIPOLYGON')
-     ),
-     hits AS MATERIALIZED (
-       SELECT c.*, ST_Intersection(c.fg, input.g) AS geom
-       FROM candidates c CROSS JOIN input
-       WHERE ST_Intersects(c.fg, input.g)
-     )
-     SELECT id, name, category, probability, severity, exposure,
-            ROUND(ST_Area(ST_Transform(geom, 3763))::numeric, 2)::float8 AS area_m2
-     FROM hits
-     WHERE ST_Dimension(geom) = 2 AND NOT ST_IsEmpty(geom)
-     ORDER BY area_m2 DESC, id ASC
-     LIMIT 100`,
-    [tenantId, JSON.stringify(geometry)],
-  );
-  return result.rows
-    .filter((row) => row.area_m2 > 0)
-    .map((row) => ({
-      riskId: row.id,
-      name: row.name,
-      category: row.category,
-      riskLevel: riskLevelFor(row.probability, row.severity, row.exposure),
-      areaM2: round2(row.area_m2),
-      percent: percentOf(row.area_m2, totalAreaM2),
-    }));
 }
 
 async function writeEvent(
   client: PoolClient,
   input: {
-    eventType: "geospatial.territorial-assessment.created" | "geospatial.territorial-assessment.updated";
+    eventType:
+      | "geospatial.territorial-assessment.analysis.requested"
+      | "geospatial.territorial-assessment.updated";
     context: TerritorialContext;
-    assessment: { id: string; status: string; version: number };
+    assessment: { id: string; version: number };
+    data: Record<string, unknown>;
   },
 ): Promise<void> {
   const event = buildTerritorialAssessmentEvent({
@@ -311,6 +187,7 @@ async function writeEvent(
     tenantId: input.context.tenantId,
     actorId: input.context.userId,
     assessment: input.assessment,
+    data: input.data,
     correlationId: input.context.correlationId,
   });
   await client.query(
@@ -352,64 +229,107 @@ export async function getTerritorialAssessment(
   });
 }
 
+/**
+ * Stage A: persists the request (queued, no analysis) and the durable
+ * analysis event in one tenant transaction. The worker performs the PostGIS
+ * analysis. Returns the summary so the caller can answer 202.
+ */
 export async function createTerritorialAssessment(
   pool: Pool,
   context: TerritorialContext,
   input: CreateTerritorialAssessmentRequest,
-): Promise<TerritorialAssessment> {
+): Promise<TerritorialAssessmentSummary> {
   const id = randomUUID();
   const reference = `TA-${new Date().getUTCFullYear()}-${id.slice(0, 8).toUpperCase()}`;
   return withTenantTransaction(pool, tenantScope(context), async (client) => {
-    const { areaM2, centroid } = await measureGeometry(client, input.geometry);
-    const analysis: TerritorialAnalysis = territorialAnalysisSchema.parse({
-      analysisVersion: TERRITORIAL_ANALYSIS_VERSION,
-      layerIntersections: await layerIntersections(
-        client,
-        context.tenantId,
-        input.geometry,
-        areaM2,
-      ),
-      riskIntersections: await riskIntersections(
-        client,
-        context.tenantId,
-        input.geometry,
-        areaM2,
-      ),
-    });
-    await client.query(
+    await assertValidGeometry(client, input.geometry);
+    const inserted = await client.query<SummaryRow>(
       `INSERT INTO territorial_assessments
-         (id, tenant_id, reference, title, notes, area_m2,
-          centroid_easting, centroid_northing, centroid_lon, centroid_lat,
-          geometry, analysis, created_by)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10,
-               ST_SetSRID(ST_GeomFromGeoJSON($11::json), 4326), $12, $13)`,
+         (id, tenant_id, reference, title, notes, geometry, analysis_status,
+          created_by)
+       VALUES ($1, $2, $3, $4, $5, ST_SetSRID(ST_GeomFromGeoJSON($6::json), 4326),
+               'queued', $7)
+       RETURNING ${SUMMARY_COLUMNS}`,
       [
         id,
         context.tenantId,
         reference,
         input.title,
         input.notes ?? null,
-        areaM2,
-        centroid.easting,
-        centroid.northing,
-        centroid.lon,
-        centroid.lat,
         JSON.stringify(input.geometry),
-        analysis,
         context.userId,
       ],
     );
     await writeEvent(client, {
-      eventType: "geospatial.territorial-assessment.created",
+      eventType: "geospatial.territorial-assessment.analysis.requested",
       context,
-      assessment: { id, status: "completed", version: 1 },
+      assessment: { id, version: 1 },
+      data: { assessmentId: id, generation: 1 },
     });
-    const saved = await client.query<DetailRow>(
-      `SELECT ${DETAIL_COLUMNS} FROM territorial_assessments
-       WHERE id = $1 AND tenant_id = $2`,
+    return mapSummary(inserted.rows[0]!);
+  });
+}
+
+/** Requeues a failed analysis under a new generation. */
+export async function retryTerritorialAssessment(
+  pool: Pool,
+  context: TerritorialContext,
+  id: string,
+  input: RetryTerritorialAssessmentRequest,
+): Promise<TerritorialAssessmentSummary> {
+  return withTenantTransaction(pool, tenantScope(context), async (client) => {
+    const existing = await client.query<{
+      analysis_status: string;
+      analysis_generation: number;
+      version: number;
+    }>(
+      `SELECT analysis_status, analysis_generation, version
+       FROM territorial_assessments
+       WHERE id = $1 AND tenant_id = $2 FOR UPDATE`,
       [id, context.tenantId],
     );
-    return mapDetail(saved.rows[0]!);
+    const current = existing.rows[0];
+    if (!current) throw new NotFoundError("Territorial assessment not found");
+    if (current.version !== input.expectedVersion) {
+      throw new ConflictError(
+        "Territorial assessment was modified by another request",
+      );
+    }
+    if (current.analysis_status !== "failed") {
+      throw new ConflictError("Only a failed analysis can be retried");
+    }
+    const updated = await client.query<SummaryRow>(
+      `UPDATE territorial_assessments
+       SET analysis_status = 'queued',
+           analysis_queued_at = now(),
+           analysis_generation = analysis_generation + 1,
+           analysis_attempts = 0,
+           analysis_error = NULL,
+           analysis_lease_until = NULL,
+           analysis_started_at = NULL,
+           analysis_completed_at = NULL,
+           version = version + 1,
+           updated_at = now()
+       WHERE id = $1 AND tenant_id = $2 AND version = $3
+       RETURNING ${SUMMARY_COLUMNS}`,
+      [id, context.tenantId, input.expectedVersion],
+    );
+    const row = updated.rows[0];
+    if (!row) {
+      throw new ConflictError(
+        "Territorial assessment was modified by another request",
+      );
+    }
+    await writeEvent(client, {
+      eventType: "geospatial.territorial-assessment.analysis.requested",
+      context,
+      assessment: { id, version: row.version },
+      data: {
+        assessmentId: id,
+        generation: current.analysis_generation + 1,
+      },
+    });
+    return mapSummary(row);
   });
 }
 
@@ -421,11 +341,14 @@ export async function updateTerritorialAssessment(
 ): Promise<TerritorialAssessment> {
   return withTenantTransaction(pool, tenantScope(context), async (client) => {
     const existing = await client.query<{
-      status: TerritorialAssessmentStatus;
+      status: TerritorialAssessmentStatus | null;
+      analysis_status: string;
+      analysis_generation: number;
       version: number;
       notes: string | null;
     }>(
-      "SELECT status, version, notes FROM territorial_assessments WHERE id = $1 AND tenant_id = $2",
+      `SELECT status, analysis_status, analysis_generation, version, notes
+       FROM territorial_assessments WHERE id = $1 AND tenant_id = $2`,
       [id, context.tenantId],
     );
     const current = existing.rows[0];
@@ -435,13 +358,17 @@ export async function updateTerritorialAssessment(
         "Territorial assessment was modified by another request",
       );
     }
-    if (
-      input.status !== undefined &&
-      !ALLOWED_TRANSITIONS[current.status].includes(input.status)
-    ) {
-      throw new ConflictError(
-        `Cannot move a territorial assessment from ${current.status} to ${input.status}`,
-      );
+    if (input.status !== undefined) {
+      if (current.analysis_status !== "completed" || current.status === null) {
+        throw new ConflictError(
+          "Analysis must complete before the assessment can be reviewed",
+        );
+      }
+      if (!ALLOWED_TRANSITIONS[current.status].includes(input.status)) {
+        throw new ConflictError(
+          `Cannot move a territorial assessment from ${current.status} to ${input.status}`,
+        );
+      }
     }
     const nextStatus = input.status ?? current.status;
     const nextNotes =
@@ -462,7 +389,12 @@ export async function updateTerritorialAssessment(
     await writeEvent(client, {
       eventType: "geospatial.territorial-assessment.updated",
       context,
-      assessment: { id, status: row.status, version: row.version },
+      assessment: { id, version: row.version },
+      data: {
+        status: row.status,
+        analysisStatus: row.analysis_status,
+        generation: current.analysis_generation,
+      },
     });
     return mapDetail(row);
   });

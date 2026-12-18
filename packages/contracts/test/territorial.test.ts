@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 import {
   TERRITORIAL_MAX_VERTICES,
   createTerritorialAssessmentRequestSchema,
+  retryTerritorialAssessmentRequestSchema,
+  territorialAnalysisSchema,
+  territorialAssessmentSummarySchema,
   updateTerritorialAssessmentRequestSchema,
 } from "../src/territorial.ts";
 
@@ -78,5 +81,56 @@ describe("territorial assessment contract", () => {
         expectedVersion: 1,
       }).success,
     ).toBe(true);
+  });
+
+  it("requires a version to retry a failed analysis", () => {
+    expect(
+      retryTerritorialAssessmentRequestSchema.safeParse({}).success,
+    ).toBe(false);
+    expect(
+      retryTerritorialAssessmentRequestSchema.safeParse({ expectedVersion: 3 })
+        .success,
+    ).toBe(true);
+  });
+
+  it("describes queued assessments without analysis values", () => {
+    const queued = territorialAssessmentSummarySchema.parse({
+      id: crypto.randomUUID(),
+      reference: "TA-2026-ABCDEF12",
+      title: "Queued site",
+      analysisStatus: "queued",
+      analysisError: null,
+      status: null,
+      areaM2: null,
+      areaHa: null,
+      layerIntersectionCount: null,
+      riskIntersectionCount: null,
+      version: 1,
+      createdAt: "2026-12-18T00:00:00.000Z",
+      updatedAt: "2026-12-18T00:00:00.000Z",
+    });
+    expect(queued.status).toBeNull();
+    expect(queued.areaM2).toBeNull();
+  });
+
+  it("parses both legacy snapshots and snapshots with limit metadata", () => {
+    const legacy = territorialAnalysisSchema.parse({
+      analysisVersion: 1,
+      layerIntersections: [],
+      riskIntersections: [],
+    });
+    expect(legacy.limits).toBeUndefined();
+    const bounded = territorialAnalysisSchema.parse({
+      analysisVersion: 1,
+      layerIntersections: [],
+      riskIntersections: [],
+      limits: {
+        layerLimit: 200,
+        riskLimit: 100,
+        layerTruncated: true,
+        riskTruncated: false,
+      },
+    });
+    expect(bounded.limits?.layerTruncated).toBe(true);
   });
 });

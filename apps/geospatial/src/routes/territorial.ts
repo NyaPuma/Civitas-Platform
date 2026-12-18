@@ -7,12 +7,14 @@ import {
 } from "@civitas/service-kit";
 import {
   createTerritorialAssessmentRequestSchema,
+  retryTerritorialAssessmentRequestSchema,
   updateTerritorialAssessmentRequestSchema,
 } from "@civitas/contracts";
 import {
   createTerritorialAssessment,
   getTerritorialAssessment,
   listTerritorialAssessments,
+  retryTerritorialAssessment,
   updateTerritorialAssessment,
 } from "../territorial.ts";
 
@@ -57,10 +59,28 @@ export function registerTerritorialRoutes(
       "territorial:write",
     );
     const body = createTerritorialAssessmentRequestSchema.parse(request.body);
-    return reply.code(201).send(
+    return reply.code(202).send(
       await createTerritorialAssessment(
         deps.pool,
         { ...context, correlationId: request.id },
+        body,
+      ),
+    );
+  });
+
+  app.post("/territorial-assessments/:id/retry", async (request, reply) => {
+    const context = await requirePrincipal(
+      request,
+      deps.verifyToken,
+      "territorial:write",
+    );
+    const { id } = idParamsSchema.parse(request.params);
+    const body = retryTerritorialAssessmentRequestSchema.parse(request.body);
+    return reply.code(202).send(
+      await retryTerritorialAssessment(
+        deps.pool,
+        { ...context, correlationId: request.id },
+        id,
         body,
       ),
     );
