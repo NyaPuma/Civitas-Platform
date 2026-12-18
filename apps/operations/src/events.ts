@@ -24,6 +24,7 @@ export interface IncidentEventInput {
   incident: Incident;
   correlationId: string;
   changedFields?: string[];
+  resourceId?: string;
 }
 
 export function buildIncidentEvent(input: IncidentEventInput): EventEnvelope {
@@ -46,6 +47,7 @@ export function buildIncidentEvent(input: IncidentEventInput): EventEnvelope {
       status: input.incident.status,
       severity: input.incident.severity,
       ...(input.changedFields ? { changedFields: input.changedFields } : {}),
+      ...(input.resourceId ? { resourceId: input.resourceId } : {}),
     },
   };
 }

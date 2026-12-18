@@ -21,7 +21,7 @@ export async function resetOperationsTestDatabase(): Promise<void> {
   const client = new pg.Client({ connectionString: migrationUrl });
   await client.connect();
   try {
-    await client.query("TRUNCATE TABLE incidents, incident_history, resources, outbox");
+    await client.query("TRUNCATE TABLE incidents, incident_history, incident_resources, resources, outbox");
   } finally {
     await client.end();
   }

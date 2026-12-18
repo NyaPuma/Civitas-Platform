@@ -1,8 +1,10 @@
 import type { Pool } from "@civitas/db";
 import { withTenantTransaction } from "@civitas/db";
 import type {
+  AssignResourceRequest,
   CreateIncidentRequest,
   IncidentHistoryEntry,
+  IncidentResourceAssignment,
   Incident,
   ListIncidentsQuery,
   ListIncidentsResponse,
@@ -192,6 +194,9 @@ export async function updateIncident(
       if (current.version !== input.expectedVersion) {
         throw new ConflictError("Incident was modified by another request");
       }
+      if (current.status === input.status) {
+        throw new ConflictError("Incident status is unchanged");
+      }
       const result = await client.query<IncidentRow>(
         `UPDATE incidents
          SET status = $3, version = version + 1, updated_at = now()
@@ -264,6 +269,233 @@ export async function getIncidentHistory(
         actorUserId: row.actor_user_id,
         occurredAt: row.occurred_at.toISOString(),
       }));
+    },
+  );
+}
+
+interface AssignmentRow {
+  id: string;
+  resource_id: string;
+  resource_name: string;
+  resource_kind: string;
+  resource_status: string;
+  assigned_at: Date;
+}
+
+function mapAssignment(row: AssignmentRow): IncidentResourceAssignment {
+  return {
+    id: row.id,
+    resourceId: row.resource_id,
+    resourceName: row.resource_name,
+    resourceKind: row.resource_kind,
+    resourceStatus: row.resource_status,
+    assignedAt: row.assigned_at.toISOString(),
+  };
+}
+
+const ASSIGNMENT_SELECT = `SELECT ir.id, ir.resource_id, r.name AS resource_name,
+                                  r.kind AS resource_kind, r.status AS resource_status,
+                                  ir.assigned_at
+                           FROM incident_resources ir
+                           JOIN resources r
+                             ON r.id = ir.resource_id AND r.tenant_id = ir.tenant_id`;
+
+export async function listAssignments(
+  pool: Pool,
+  context: TenantContext,
+  incidentId: string,
+): Promise<IncidentResourceAssignment[]> {
+  return withTenantTransaction(
+    pool,
+    { tenantId: context.tenantId, actorId: context.userId },
+    async (client) => {
+      const incident = await client.query(
+        "SELECT id FROM incidents WHERE id = $1 AND tenant_id = $2",
+        [incidentId, context.tenantId],
+      );
+      if (!incident.rows[0]) throw new NotFoundError("Incident not found");
+      const result = await client.query<AssignmentRow>(
+        `${ASSIGNMENT_SELECT}
+         WHERE ir.tenant_id = $1 AND ir.incident_id = $2
+         ORDER BY ir.assigned_at ASC, ir.id ASC`,
+        [context.tenantId, incidentId],
+      );
+      return result.rows.map(mapAssignment);
+    },
+  );
+}
+
+export interface AssignmentResult {
+  incident: Incident;
+  assignment: IncidentResourceAssignment;
+}
+
+export async function assignResource(
+  pool: Pool,
+  context: RequestContext,
+  incidentId: string,
+  input: AssignResourceRequest,
+): Promise<AssignmentResult> {
+  return withTenantTransaction(
+    pool,
+    { tenantId: context.tenantId, actorId: context.userId },
+    async (client) => {
+      const locked = await client.query<{ version: number }>(
+        "SELECT version FROM incidents WHERE id = $1 AND tenant_id = $2 FOR UPDATE",
+        [incidentId, context.tenantId],
+      );
+      const current = locked.rows[0];
+      if (!current) throw new NotFoundError("Incident not found");
+      if (current.version !== input.expectedIncidentVersion) {
+        throw new ConflictError("Incident was modified by another request");
+      }
+      const resource = await client.query<{
+        id: string;
+        name: string;
+        kind: string;
+        status: string;
+      }>(
+        "SELECT id, name, kind, status FROM resources WHERE id = $1 AND tenant_id = $2",
+        [input.resourceId, context.tenantId],
+      );
+      const found = resource.rows[0];
+      if (!found) throw new NotFoundError("Resource not found");
+      if (found.status === "out_of_service") {
+        throw new ConflictError("Resource is out of service");
+      }
+      const inserted = await client.query<{ id: string; assigned_at: Date }>(
+        `INSERT INTO incident_resources
+           (tenant_id, incident_id, resource_id, assigned_by)
+         VALUES ($1, $2, $3, $4)
+         ON CONFLICT (tenant_id, incident_id, resource_id) DO NOTHING
+         RETURNING id, assigned_at`,
+        [context.tenantId, incidentId, input.resourceId, context.userId],
+      );
+      const assignment = inserted.rows[0];
+      if (!assignment) {
+        throw new ConflictError("Resource is already assigned to this incident");
+      }
+      await client.query(
+        `UPDATE resources
+         SET status = 'assigned', version = version + 1, updated_at = now()
+         WHERE id = $1 AND tenant_id = $2 AND status = 'available'`,
+        [input.resourceId, context.tenantId],
+      );
+      const updated = await client.query<IncidentRow>(
+        `UPDATE incidents
+         SET version = version + 1, updated_at = now()
+         WHERE id = $1 AND tenant_id = $2
+         RETURNING ${COLUMNS}`,
+        [incidentId, context.tenantId],
+      );
+      const incident = mapIncident(updated.rows[0]!);
+      await client.query(
+        `INSERT INTO incident_history
+           (tenant_id, incident_id, action, from_status, to_status,
+            actor_user_id, details)
+         VALUES ($1, $2, 'resource_assigned', $3, $3, $4, $5)`,
+        [
+          context.tenantId,
+          incidentId,
+          incident.status,
+          context.userId,
+          { resourceId: found.id, resourceName: found.name },
+        ],
+      );
+      const event = buildIncidentEvent({
+        eventType: "operations.incident.resource_assigned",
+        tenantId: context.tenantId,
+        actorId: context.userId,
+        incident,
+        correlationId: context.correlationId,
+        resourceId: found.id,
+      });
+      await client.query(
+        "INSERT INTO outbox (tenant_id, event_type, payload) VALUES ($1, $2, $3)",
+        [context.tenantId, event.eventType, event],
+      );
+      return {
+        incident,
+        assignment: {
+          id: assignment.id,
+          resourceId: found.id,
+          resourceName: found.name,
+          resourceKind: found.kind,
+          resourceStatus: "assigned",
+          assignedAt: assignment.assigned_at.toISOString(),
+        },
+      };
+    },
+  );
+}
+
+export async function removeResourceAssignment(
+  pool: Pool,
+  context: RequestContext,
+  incidentId: string,
+  resourceId: string,
+  expectedIncidentVersion: number,
+): Promise<Incident> {
+  return withTenantTransaction(
+    pool,
+    { tenantId: context.tenantId, actorId: context.userId },
+    async (client) => {
+      const locked = await client.query<{ version: number }>(
+        "SELECT version FROM incidents WHERE id = $1 AND tenant_id = $2 FOR UPDATE",
+        [incidentId, context.tenantId],
+      );
+      const current = locked.rows[0];
+      if (!current) throw new NotFoundError("Incident not found");
+      if (current.version !== expectedIncidentVersion) {
+        throw new ConflictError("Incident was modified by another request");
+      }
+      const removed = await client.query<{ id: string }>(
+        `DELETE FROM incident_resources
+         WHERE tenant_id = $1 AND incident_id = $2 AND resource_id = $3
+         RETURNING id`,
+        [context.tenantId, incidentId, resourceId],
+      );
+      if (!removed.rows[0]) throw new NotFoundError("Assignment not found");
+      await client.query(
+        `UPDATE resources
+         SET status = 'available', version = version + 1, updated_at = now()
+         WHERE id = $1 AND tenant_id = $2 AND status = 'assigned'`,
+        [resourceId, context.tenantId],
+      );
+      const updated = await client.query<IncidentRow>(
+        `UPDATE incidents
+         SET version = version + 1, updated_at = now()
+         WHERE id = $1 AND tenant_id = $2
+         RETURNING ${COLUMNS}`,
+        [incidentId, context.tenantId],
+      );
+      const incident = mapIncident(updated.rows[0]!);
+      await client.query(
+        `INSERT INTO incident_history
+           (tenant_id, incident_id, action, from_status, to_status,
+            actor_user_id, details)
+         VALUES ($1, $2, 'resource_removed', $3, $3, $4, $5)`,
+        [
+          context.tenantId,
+          incidentId,
+          incident.status,
+          context.userId,
+          { resourceId },
+        ],
+      );
+      const event = buildIncidentEvent({
+        eventType: "operations.incident.resource_removed",
+        tenantId: context.tenantId,
+        actorId: context.userId,
+        incident,
+        correlationId: context.correlationId,
+        resourceId,
+      });
+      await client.query(
+        "INSERT INTO outbox (tenant_id, event_type, payload) VALUES ($1, $2, $3)",
+        [context.tenantId, event.eventType, event],
+      );
+      return incident;
     },
   );
 }

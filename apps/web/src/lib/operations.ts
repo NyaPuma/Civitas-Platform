@@ -2,6 +2,8 @@ import type {
   Incident,
   IncidentHistoryEntry,
   IncidentHistoryResponse,
+  IncidentResourceAssignment,
+  ListAssignmentsResponse,
   ListIncidentsResponse,
   ListResourcesResponse,
   Resource,
@@ -75,6 +77,26 @@ export async function fetchIncidentHistory(
     });
     if (!response.ok) return [];
     return ((await response.json()) as IncidentHistoryResponse).items;
+  } catch {
+    return [];
+  }
+}
+
+export async function fetchAssignments(
+  accessToken: string,
+  incidentId: string,
+): Promise<IncidentResourceAssignment[]> {
+  try {
+    const response = await fetch(
+      `${operationsUrl()}/incidents/${incidentId}/assignments`,
+      {
+        headers: { authorization: `Bearer ${accessToken}` },
+        cache: "no-store",
+        signal: AbortSignal.timeout(2_000),
+      },
+    );
+    if (!response.ok) return [];
+    return ((await response.json()) as ListAssignmentsResponse).items;
   } catch {
     return [];
   }

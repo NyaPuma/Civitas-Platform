@@ -5,6 +5,8 @@ export const EVENT_TYPES = [
   "operations.incident.updated",
   "operations.resource.created",
   "operations.resource.updated",
+  "operations.incident.resource_assigned",
+  "operations.incident.resource_removed",
   "geospatial.layer.import.requested",
   "geospatial.support-point.created",
   "geospatial.support-point.updated",

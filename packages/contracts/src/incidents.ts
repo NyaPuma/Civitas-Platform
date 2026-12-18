@@ -56,7 +56,12 @@ export type ListIncidentsQuery = z.infer<typeof listIncidentsQuerySchema>;
 export const incidentHistoryEntrySchema = z.object({
   id: z.string().uuid(),
   incidentId: z.string().uuid(),
-  action: z.enum(["created", "status_changed"]),
+  action: z.enum([
+    "created",
+    "status_changed",
+    "resource_assigned",
+    "resource_removed",
+  ]),
   fromStatus: z.enum(INCIDENT_STATUSES).nullable(),
   toStatus: z.enum(INCIDENT_STATUSES).nullable(),
   actorUserId: z.string().uuid(),
@@ -69,6 +74,31 @@ export const incidentHistoryResponseSchema = z.object({
 });
 export type IncidentHistoryResponse = z.infer<
   typeof incidentHistoryResponseSchema
+>;
+
+export const assignResourceRequestSchema = z.object({
+  resourceId: z.string().uuid(),
+  expectedIncidentVersion: z.number().int().positive(),
+});
+export type AssignResourceRequest = z.infer<typeof assignResourceRequestSchema>;
+
+export const incidentResourceAssignmentSchema = z.object({
+  id: z.string().uuid(),
+  resourceId: z.string().uuid(),
+  resourceName: z.string(),
+  resourceKind: z.string(),
+  resourceStatus: z.string(),
+  assignedAt: z.string(),
+});
+export type IncidentResourceAssignment = z.infer<
+  typeof incidentResourceAssignmentSchema
+>;
+
+export const listAssignmentsResponseSchema = z.object({
+  items: z.array(incidentResourceAssignmentSchema),
+});
+export type ListAssignmentsResponse = z.infer<
+  typeof listAssignmentsResponseSchema
 >;
 
 export const listIncidentsResponseSchema = z.object({

@@ -1,7 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { IncidentStatusControls } from "@/components/incident-status-controls";
-import { fetchIncident, fetchIncidentHistory } from "@/lib/operations";
+import { IncidentAssignments } from "@/components/incident-assignments";
+import {
+  fetchAssignments,
+  fetchIncident,
+  fetchIncidentHistory,
+  fetchResources,
+} from "@/lib/operations";
 import { getAccessToken, getSession } from "@/lib/session";
 import { resolveTenant } from "@/lib/tenant";
 
@@ -38,6 +44,8 @@ export default async function IncidentPage({
   const incident = await fetchIncident(token, id);
   if (!incident) notFound();
   const history = await fetchIncidentHistory(token, id);
+  const assignments = await fetchAssignments(token, id);
+  const resources = await fetchResources(token);
 
   return (
     <main className="shell">
@@ -79,6 +87,14 @@ export default async function IncidentPage({
         {session.permissions.includes("incidents:write") ? (
           <IncidentStatusControls incident={incident} />
         ) : null}
+
+        <IncidentAssignments
+          incidentId={incident.id}
+          incidentVersion={incident.version}
+          assignments={assignments}
+          resources={resources}
+          canWrite={session.permissions.includes("incidents:write")}
+        />
 
         <h3>History</h3>
         <ol className="timeline">
