@@ -1,12 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useState, type FormEvent } from "react";
 import type {
   Incident,
   IncidentSeverity,
   IncidentType,
   ListIncidentsResponse,
 } from "@civitas/contracts";
+import { useRealtime } from "@/lib/use-realtime";
 
 const TYPES: IncidentType[] = [
   "fire",
@@ -40,12 +41,8 @@ export function OperationalFeed({
   canWrite,
 }: OperationalFeedProps) {
   const [incidents, setIncidents] = useState<Incident[]>(initialIncidents);
-  const [connection, setConnection] = useState<"connecting" | "live" | "offline">(
-    "connecting",
-  );
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
-  const attempts = useRef(0);
 
   const refresh = useCallback(async () => {
     const response = await fetch("/api/incidents", { cache: "no-store" });
@@ -54,67 +51,11 @@ export function OperationalFeed({
     setIncidents(body.items);
   }, []);
 
-  useEffect(() => {
-    let disposed = false;
-    let retryTimer: ReturnType<typeof setTimeout> | null = null;
-    let socket: WebSocket | null = null;
-
-    const connect = () => {
-      if (disposed) return;
-      const protocol = window.location.protocol === "https:" ? "wss" : "ws";
-      const url = realtimePort
-        ? `${protocol}://${window.location.hostname}:${realtimePort}/realtime`
-        : `${protocol}://${window.location.host}/realtime`;
-      socket = new WebSocket(url);
-      setConnection("connecting");
-
-      socket.onopen = () => {
-        attempts.current = 0;
-        setConnection("live");
-        socket?.send(
-          JSON.stringify({ type: "subscribe", topic: "operational-feed" }),
-        );
-        // Reconcile anything missed while disconnected.
-        void refresh();
-      };
-
-      socket.onmessage = (raw) => {
-        try {
-          const message = JSON.parse(String(raw.data)) as { type?: string };
-          if (message.type === "event") void refresh();
-          if (message.type === "session-expired") socket?.close();
-        } catch {
-          // Ignore malformed frames; the server is authoritative.
-        }
-      };
-
-      socket.onclose = (event) => {
-        setConnection("offline");
-        socket = null;
-        if (disposed) return;
-        if (event.code === 4401) {
-          void fetch("/api/auth/refresh", { method: "POST" }).then(
-            (response) => {
-              if (response.ok) connect();
-            },
-          );
-          return;
-        }
-        const delay = Math.min(30_000, 500 * 2 ** attempts.current);
-        attempts.current += 1;
-        retryTimer = setTimeout(connect, delay);
-      };
-
-      socket.onerror = () => socket?.close();
-    };
-
-    connect();
-    return () => {
-      disposed = true;
-      if (retryTimer) clearTimeout(retryTimer);
-      socket?.close();
-    };
-  }, [realtimePort, refresh]);
+  const connection = useRealtime({
+    port: realtimePort,
+    topic: "operational-feed",
+    onEvent: () => void refresh(),
+  });
 
   async function createIncident(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

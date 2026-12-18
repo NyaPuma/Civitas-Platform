@@ -1,11 +1,16 @@
 import { z } from "zod";
 import type { Permission } from "./roles.ts";
 
-export const REALTIME_TOPICS = ["operational-feed", "admin"] as const;
+export const REALTIME_TOPICS = [
+  "operational-feed",
+  "geospatial-layers",
+  "admin",
+] as const;
 export type RealtimeTopic = (typeof REALTIME_TOPICS)[number];
 
 export const TOPIC_PERMISSIONS: Record<RealtimeTopic, Permission> = {
   "operational-feed": "incidents:read",
+  "geospatial-layers": "layers:read",
   admin: "admin:manage",
 };
 

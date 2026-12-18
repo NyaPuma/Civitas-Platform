@@ -1,4 +1,5 @@
 import { generateKeyPairSync } from "node:crypto";
+import type { Role } from "@civitas/contracts";
 import {
   createAccessTokenSigner,
   type AccessTokenSigner,
@@ -21,4 +22,30 @@ export async function createTestKeys(): Promise<TestKeys> {
     publicKeyBase64,
     signer: await createAccessTokenSigner(privateKeyBase64, 900),
   };
+}
+
+export async function tenantToken(
+  keys: TestKeys,
+  input: {
+    tenantId: string;
+    userId: string;
+    permissions?: string[];
+    role?: Role;
+  },
+): Promise<string> {
+  const signed = await keys.signer({
+    userId: input.userId,
+    tenantId: input.tenantId,
+    sessionId: globalThis.crypto.randomUUID(),
+    role: input.role ?? "tenant_admin",
+    permissions: input.permissions ?? [
+      "incidents:read",
+      "incidents:write",
+      "layers:read",
+      "layers:write",
+      "layers:import",
+      "admin:manage",
+    ],
+  });
+  return signed.token;
 }

@@ -2,6 +2,7 @@ import type { FastifyInstance } from "fastify";
 import { createPool, type Pool } from "@civitas/db";
 import { connectRedis, createServiceApp } from "@civitas/service-kit";
 import { realtimeChannel } from "@civitas/tenancy";
+import type { RealtimeNotification } from "@civitas/contracts";
 import type { WorkerConfig } from "./config.ts";
 import {
   connectNats,
@@ -11,11 +12,14 @@ import {
 } from "./nats.ts";
 import { startOutboxRelay } from "./outbox-relay.ts";
 import { projectEvent } from "./audit-consumer.ts";
+import { startImportConsumerLoop } from "./geospatial-import.ts";
 
 export interface WorkerAppOptions {
   config: WorkerConfig;
   auditDatabaseUrl?: string;
   relayDatabaseUrl?: string;
+  geospatialDatabaseUrl?: string;
+  geospatialRelayDatabaseUrl?: string;
   redisUrl?: string;
   natsUrl?: string;
   logLevel?: string;
@@ -25,6 +29,7 @@ export interface WorkerApp {
   app: FastifyInstance;
   auditPool: Pool;
   relayPool: Pool;
+  geospatialPool: Pool;
 }
 
 export async function buildWorkerApp(
@@ -41,10 +46,23 @@ export async function buildWorkerApp(
     applicationName: "civitas-worker-relay",
     max: 3,
   });
+  const geospatialPool = createPool({
+    connectionString:
+      options.geospatialDatabaseUrl ?? config.geospatialDatabaseUrl,
+    applicationName: "civitas-worker-geospatial",
+    max: 10,
+  });
+  const geospatialRelayPool = createPool({
+    connectionString:
+      options.geospatialRelayDatabaseUrl ?? config.geospatialRelayDatabaseUrl,
+    applicationName: "civitas-worker-geospatial-relay",
+    max: 3,
+  });
   const redis = await connectRedis(options.redisUrl ?? config.redisUrl);
   if (!redis) throw new Error("Worker requires Redis for realtime fan-out");
   const nc = await connectNats(options.natsUrl ?? config.natsUrl);
-  const { js, consumer } = await ensureEventInfrastructure(nc);
+  const { js, auditConsumer, importConsumer } =
+    await ensureEventInfrastructure(nc);
 
   const { app } = await createServiceApp({
     service: "worker",
@@ -54,6 +72,10 @@ export async function buildWorkerApp(
       {
         name: "postgres",
         check: async () => void (await auditPool.query("SELECT 1")),
+      },
+      {
+        name: "geospatial-postgres",
+        check: async () => void (await geospatialPool.query("SELECT 1")),
       },
       {
         name: "nats",
@@ -70,37 +92,50 @@ export async function buildWorkerApp(
     ],
   });
 
-  const relay = startOutboxRelay({
+  const publishRealtime = async (
+    tenantId: string,
+    notification: RealtimeNotification,
+  ) => {
+    await redis.publish(realtimeChannel(tenantId), JSON.stringify(notification));
+  };
+
+  const auditRelay = startOutboxRelay({
     relayPool,
     publish: (event) => publishEvent(js, event),
     logger: app.log,
     intervalMs: config.relayIntervalMs,
   });
-  const consumerLoop = startAuditConsumerLoop({
+  const geospatialRelay = startOutboxRelay({
+    relayPool: geospatialRelayPool,
+    publish: (event) => publishEvent(js, event),
+    logger: app.log,
+    intervalMs: config.relayIntervalMs,
+  });
+  const auditLoop = startAuditConsumerLoop({
     js,
-    consumer,
-    deps: {
-      auditPool,
-      publishRealtime: async (tenantId, notification) => {
-        await redis.publish(
-          realtimeChannel(tenantId),
-          JSON.stringify(notification),
-        );
-      },
-      logger: app.log,
-    },
+    consumer: auditConsumer,
+    deps: { auditPool, publishRealtime, logger: app.log },
+  });
+  const importLoop = startImportConsumerLoop({
+    js,
+    consumer: importConsumer,
+    deps: { geospatialPool, publishRealtime, logger: app.log },
   });
 
   app.addHook("onClose", async () => {
-    await relay.stop();
-    await consumerLoop.stop();
+    await auditRelay.stop();
+    await geospatialRelay.stop();
+    await auditLoop.stop();
+    await importLoop.stop();
     await nc.drain();
     if (redis.isOpen) await redis.quit();
     await auditPool.end();
     await relayPool.end();
+    await geospatialPool.end();
+    await geospatialRelayPool.end();
   });
 
-  return { app, auditPool, relayPool };
+  return { app, auditPool, relayPool, geospatialPool };
 }
 
 export { projectEvent };

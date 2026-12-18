@@ -4,14 +4,30 @@ export type Role = (typeof ROLES)[number];
 export const PERMISSIONS = [
   "incidents:read",
   "incidents:write",
+  "layers:read",
+  "layers:write",
+  "layers:import",
   "admin:manage",
 ] as const;
 export type Permission = (typeof PERMISSIONS)[number];
 
 const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
-  tenant_admin: ["incidents:read", "incidents:write", "admin:manage"],
-  operator: ["incidents:read", "incidents:write"],
-  viewer: ["incidents:read"],
+  tenant_admin: [
+    "incidents:read",
+    "incidents:write",
+    "layers:read",
+    "layers:write",
+    "layers:import",
+    "admin:manage",
+  ],
+  operator: [
+    "incidents:read",
+    "incidents:write",
+    "layers:read",
+    "layers:write",
+    "layers:import",
+  ],
+  viewer: ["incidents:read", "layers:read"],
 };
 
 export function permissionsForRole(role: Role): readonly Permission[] {

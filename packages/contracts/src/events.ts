@@ -3,6 +3,7 @@ import { z } from "zod";
 export const EVENT_TYPES = [
   "operations.incident.created",
   "operations.incident.updated",
+  "geospatial.layer.import.requested",
 ] as const;
 export type EventType = (typeof EVENT_TYPES)[number];
 

@@ -3,3 +3,4 @@ export * from "./auth.ts";
 export * from "./incidents.ts";
 export * from "./events.ts";
 export * from "./realtime.ts";
+export * from "./geo.ts";

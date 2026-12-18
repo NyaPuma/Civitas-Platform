@@ -314,3 +314,100 @@ p {
     flex-direction: column;
   }
 }
+
+.masthead-actions {
+  align-items: center;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.map-toolbar {
+  align-items: end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.map-zoom {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.map-zoom .button {
+  min-width: 2.2rem;
+  padding: 0.4rem 0.6rem;
+}
+
+.map-frame {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.map-canvas {
+  background: #eef4ef;
+  color: var(--accent);
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.map-canvas circle {
+  fill: currentColor;
+}
+
+.map-canvas polyline {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+}
+
+.map-canvas path {
+  fill: currentColor;
+  fill-opacity: 0.25;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.map-risk {
+  color: #9a4a12;
+}
+
+.map-territorial {
+  color: #2f5d8a;
+}
+
+.map-reference {
+  color: #5b6b61;
+}
+
+.map-scale {
+  fill: var(--muted);
+  font-size: 11px;
+}
+
+.feature-list {
+  display: grid;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0.5rem 0 0;
+  max-height: 18rem;
+  overflow: auto;
+  padding: 0;
+}
+
+.feature-item {
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.4rem 0.6rem;
+}
+
+.feature-props {
+  color: var(--ink);
+  font-size: 0.88rem;
+  overflow-wrap: anywhere;
+}

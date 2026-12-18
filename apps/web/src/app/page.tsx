@@ -52,11 +52,16 @@ export default async function HomePage() {
         </div>
         <nav className="masthead-actions">
           {session ? (
-            <form action="/api/auth/logout" method="post">
-              <button className="button ghost" type="submit">
-                Sign out
-              </button>
-            </form>
+            <>
+              <Link className="button ghost" href="/map">
+                Operational map
+              </Link>
+              <form action="/api/auth/logout" method="post">
+                <button className="button ghost" type="submit">
+                  Sign out
+                </button>
+              </form>
+            </>
           ) : (
             <Link className="button" href="/login">
               Sign in

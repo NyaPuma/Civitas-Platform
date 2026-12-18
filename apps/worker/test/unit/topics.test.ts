@@ -10,4 +10,10 @@ describe("realtime topic mapping", () => {
   it("maps other events to the admin topic", () => {
     expect(realtimeTopicFor("unknown.event")).toBe("admin");
   });
+
+  it("maps geospatial events to the layer topic", () => {
+    expect(realtimeTopicFor("geospatial.layer.import.requested")).toBe(
+      "geospatial-layers",
+    );
+  });
 });

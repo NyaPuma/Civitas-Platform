@@ -2,7 +2,7 @@ import path from "node:path";
 import { randomUUID } from "node:crypto";
 import pg from "pg";
 import { runMigrations, withTenantTransaction } from "@civitas/db";
-import { createTestKeys, type TestKeys } from "@civitas/testing";
+import { createTestKeys, tenantToken, type TestKeys } from "@civitas/testing";
 import { buildOperationsApp, type OperationsApp } from "../src/app.ts";
 
 export const databaseUrl = process.env.TEST_OPERATIONS_DATABASE_URL;
@@ -80,12 +80,10 @@ export async function tokenFor(
   permissions: string[] = ["incidents:read", "incidents:write", "admin:manage"],
   role: "tenant_admin" | "operator" | "viewer" = "tenant_admin",
 ): Promise<string> {
-  const signed = await keys.signer({
-    userId: tenant.userId,
+  return tenantToken(keys, {
     tenantId: tenant.tenantId,
-    sessionId: randomUUID(),
-    role,
+    userId: tenant.userId,
     permissions,
+    role,
   });
-  return signed.token;
 }

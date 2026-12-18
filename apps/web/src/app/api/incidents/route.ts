@@ -1,7 +1,8 @@
+import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { operationsUrl } from "@/lib/env";
 import { ACCESS_COOKIE } from "@/lib/session";
-import { cookies } from "next/headers";
+import { upstreamJson } from "@/lib/upstream";
 
 async function accessToken(): Promise<string | null> {
   const store = await cookies();
@@ -15,34 +16,10 @@ function unauthorized(): NextResponse {
   );
 }
 
-async function proxyToOperations(
-  path: string,
-  init: RequestInit,
-): Promise<NextResponse> {
-  let upstream: Response;
-  try {
-    upstream = await fetch(`${operationsUrl()}${path}`, {
-      ...init,
-      cache: "no-store",
-    });
-  } catch {
-    return NextResponse.json(
-      { error: { code: "upstream_unavailable", message: "Operations service unavailable" } },
-      { status: 503 },
-    );
-  }
-  return new NextResponse(await upstream.text(), {
-    status: upstream.status,
-    headers: {
-      "content-type": upstream.headers.get("content-type") ?? "application/json",
-    },
-  });
-}
-
 export async function GET(): Promise<NextResponse> {
   const token = await accessToken();
   if (!token) return unauthorized();
-  return proxyToOperations("/incidents?limit=50", {
+  return upstreamJson(`${operationsUrl()}/incidents?limit=50`, {
     headers: { authorization: `Bearer ${token}` },
   });
 }
@@ -50,13 +27,12 @@ export async function GET(): Promise<NextResponse> {
 export async function POST(request: Request): Promise<NextResponse> {
   const token = await accessToken();
   if (!token) return unauthorized();
-  const body = await request.text();
-  return proxyToOperations("/incidents", {
+  return upstreamJson(`${operationsUrl()}/incidents`, {
     method: "POST",
     headers: {
       authorization: `Bearer ${token}`,
       "content-type": "application/json",
     },
-    body,
+    body: await request.text(),
   });
 }

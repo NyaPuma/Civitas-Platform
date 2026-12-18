@@ -2,6 +2,7 @@ import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import type { Pool } from "@civitas/db";
 import type { TokenVerifier } from "@civitas/service-kit";
+import { requirePrincipal } from "@civitas/service-kit";
 import {
   createIncidentRequestSchema,
   listIncidentsQuerySchema,
@@ -13,7 +14,6 @@ import {
   listIncidents,
   updateIncident,
 } from "../incidents.ts";
-import { requirePrincipal } from "../principal.ts";
 
 const idParamsSchema = z.object({ id: z.string().uuid() });
 
@@ -33,7 +33,11 @@ export function registerIncidentRoutes(
       "incidents:read",
     );
     const query = listIncidentsQuerySchema.parse(request.query);
-    const result = await listIncidents(deps.pool, context, query);
+    const result = await listIncidents(
+      deps.pool,
+      { ...context, correlationId: request.id },
+      query,
+    );
     return reply.code(200).send(result);
   });
 
@@ -44,7 +48,11 @@ export function registerIncidentRoutes(
       "incidents:read",
     );
     const { id } = idParamsSchema.parse(request.params);
-    const incident = await getIncident(deps.pool, context, id);
+    const incident = await getIncident(
+      deps.pool,
+      { ...context, correlationId: request.id },
+      id,
+    );
     return reply.code(200).send(incident);
   });
 
@@ -55,7 +63,11 @@ export function registerIncidentRoutes(
       "incidents:write",
     );
     const body = createIncidentRequestSchema.parse(request.body);
-    const incident = await createIncident(deps.pool, context, body);
+    const incident = await createIncident(
+      deps.pool,
+      { ...context, correlationId: request.id },
+      body,
+    );
     return reply.code(201).send(incident);
   });
 
@@ -67,7 +79,12 @@ export function registerIncidentRoutes(
     );
     const { id } = idParamsSchema.parse(request.params);
     const body = updateIncidentRequestSchema.parse(request.body);
-    const incident = await updateIncident(deps.pool, context, id, body);
+    const incident = await updateIncident(
+      deps.pool,
+      { ...context, correlationId: request.id },
+      id,
+      body,
+    );
     return reply.code(200).send(incident);
   });
 }

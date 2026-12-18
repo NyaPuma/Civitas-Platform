@@ -8,6 +8,7 @@ import {
   nanos,
   type Consumer,
   type JetStreamClient,
+  type JetStreamManager,
   type NatsConnection,
 } from "nats";
 import type { EventEnvelope } from "@civitas/contracts";
@@ -20,7 +21,8 @@ import {
 import type { AuditConsumerDeps } from "./audit-consumer.ts";
 import { projectEvent } from "./audit-consumer.ts";
 
-const DURABLE_CONSUMER = "audit-projection";
+const AUDIT_DURABLE = "audit-projection";
+const IMPORT_DURABLE = "geospatial-imports";
 const STREAM_MAX_AGE_NS = nanos(7 * 24 * 60 * 60 * 1000);
 
 export async function connectNats(url: string): Promise<NatsConnection> {
@@ -32,9 +34,37 @@ export async function connectNats(url: string): Promise<NatsConnection> {
   });
 }
 
+async function ensureConsumer(
+  jsm: JetStreamManager,
+  name: string,
+  options: { filterSubject: string; ackWaitMs: number; maxAckPending?: number },
+): Promise<void> {
+  try {
+    await jsm.consumers.info(EVENT_STREAM, name);
+  } catch {
+    await jsm.consumers.add(EVENT_STREAM, {
+      durable_name: name,
+      ack_policy: AckPolicy.Explicit,
+      max_deliver: 5,
+      ack_wait: nanos(options.ackWaitMs),
+      filter_subject: options.filterSubject,
+      deliver_policy: DeliverPolicy.All,
+      ...(options.maxAckPending === undefined
+        ? {}
+        : { max_ack_pending: options.maxAckPending }),
+    });
+  }
+}
+
+export interface EventInfrastructure {
+  js: JetStreamClient;
+  auditConsumer: Consumer;
+  importConsumer: Consumer;
+}
+
 export async function ensureEventInfrastructure(
   nc: NatsConnection,
-): Promise<{ js: JetStreamClient; consumer: Consumer }> {
+): Promise<EventInfrastructure> {
   const jsm = await nc.jetstreamManager();
   try {
     await jsm.streams.info(EVENT_STREAM);
@@ -48,21 +78,21 @@ export async function ensureEventInfrastructure(
       discard: DiscardPolicy.Old,
     });
   }
-  try {
-    await jsm.consumers.info(EVENT_STREAM, DURABLE_CONSUMER);
-  } catch {
-    await jsm.consumers.add(EVENT_STREAM, {
-      durable_name: DURABLE_CONSUMER,
-      ack_policy: AckPolicy.Explicit,
-      max_deliver: 5,
-      ack_wait: nanos(30_000),
-      filter_subject: `${EVENT_SUBJECT_PREFIX}.>`,
-      deliver_policy: DeliverPolicy.All,
-    });
-  }
+  await ensureConsumer(jsm, AUDIT_DURABLE, {
+    filterSubject: `${EVENT_SUBJECT_PREFIX}.>`,
+    ackWaitMs: 30_000,
+  });
+  await ensureConsumer(jsm, IMPORT_DURABLE, {
+    filterSubject: `${EVENT_SUBJECT_PREFIX}.geospatial.>`,
+    ackWaitMs: 300_000,
+    maxAckPending: 1,
+  });
   const js = nc.jetstream();
-  const consumer = await js.consumers.get(EVENT_STREAM, DURABLE_CONSUMER);
-  return { js, consumer };
+  return {
+    js,
+    auditConsumer: await js.consumers.get(EVENT_STREAM, AUDIT_DURABLE),
+    importConsumer: await js.consumers.get(EVENT_STREAM, IMPORT_DURABLE),
+  };
 }
 
 export async function publishEvent(

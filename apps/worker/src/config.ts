@@ -4,6 +4,8 @@ export interface WorkerConfig {
   port: number;
   auditDatabaseUrl: string;
   relayDatabaseUrl: string;
+  geospatialDatabaseUrl: string;
+  geospatialRelayDatabaseUrl: string;
   redisUrl: string;
   natsUrl: string;
   trustProxy: boolean;
@@ -15,6 +17,8 @@ export function loadWorkerConfig(): WorkerConfig {
     port: envInt("PORT", 4004),
     auditDatabaseUrl: requireEnv("AUDIT_DATABASE_URL"),
     relayDatabaseUrl: requireEnv("RELAY_DATABASE_URL"),
+    geospatialDatabaseUrl: requireEnv("GEOSPATIAL_DATABASE_URL"),
+    geospatialRelayDatabaseUrl: requireEnv("GEOSPATIAL_RELAY_DATABASE_URL"),
     redisUrl: requireEnv("REDIS_URL"),
     natsUrl: requireEnv("NATS_URL"),
     trustProxy: envBool("TRUST_PROXY", false),

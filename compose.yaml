@@ -2,7 +2,7 @@ name: civitas
 
 services:
   postgres:
-    image: postgres:18-alpine
+    image: postgis/postgis:18-3.6
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-civitas_dev_only}
@@ -140,8 +140,12 @@ services:
       PORT: "4004"
       AUDIT_DATABASE_URL: postgres://civitas_app:${CIVITAS_DB_PASSWORD:-civitas_dev_only}@postgres:5432/civitas_audit
       RELAY_DATABASE_URL: postgres://civitas_relay:${CIVITAS_DB_PASSWORD:-civitas_dev_only}@postgres:5432/civitas_operations
+      GEOSPATIAL_DATABASE_URL: postgres://civitas_app:${CIVITAS_DB_PASSWORD:-civitas_dev_only}@postgres:5432/civitas_geospatial
+      GEOSPATIAL_RELAY_DATABASE_URL: postgres://civitas_relay:${CIVITAS_DB_PASSWORD:-civitas_dev_only}@postgres:5432/civitas_geospatial
       REDIS_URL: redis://redis:6379
       NATS_URL: nats://nats:4222
+    volumes:
+      - uploads-data:/data/uploads
     ports:
       - "127.0.0.1:4004:4004"
     depends_on:
@@ -158,6 +162,35 @@ services:
       retries: 10
       start_period: 10s
 
+  geospatial:
+    profiles: ["apps"]
+    build:
+      context: .
+      dockerfile: infra/docker/service.Dockerfile
+      args:
+        APP: geospatial
+    environment:
+      NODE_ENV: production
+      PORT: "4005"
+      GEOSPATIAL_DATABASE_URL: postgres://civitas_app:${CIVITAS_DB_PASSWORD:-civitas_dev_only}@postgres:5432/civitas_geospatial
+      AUTH_PUBLIC_KEY_BASE64: ${AUTH_PUBLIC_KEY_BASE64:?Run npm run keys:generate}
+      UPLOAD_DIR: /data/uploads
+      MAX_IMPORT_BYTES: "52428800"
+      TRUST_PROXY: "true"
+    volumes:
+      - uploads-data:/data/uploads
+    ports:
+      - "127.0.0.1:4005:4005"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:4005/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+
   web:
     profiles: ["apps"]
     build:
@@ -168,6 +201,7 @@ services:
       PORT: "3000"
       IDENTITY_URL: http://identity:4001
       OPERATIONS_URL: http://operations:4002
+      GEOSPATIAL_URL: http://geospatial:4005
       REALTIME_PORT: "4003"
     ports:
       - "127.0.0.1:3000:3000"
@@ -175,6 +209,8 @@ services:
       identity:
         condition: service_healthy
       operations:
+        condition: service_healthy
+      geospatial:
         condition: service_healthy
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/health"]
@@ -186,3 +222,4 @@ services:
 volumes:
   postgres-data:
   nats-data:
+  uploads-data:

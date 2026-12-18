@@ -3,9 +3,11 @@ import Fastify, { type FastifyInstance } from "fastify";
 import { ZodError } from "zod";
 import {
   MetricsRegistry,
-  continueOrStartTrace,
+  initTelemetry,
   loggerOptions,
   runWithTrace,
+  shutdownTelemetry,
+  startServerSpan,
 } from "@civitas/observability";
 import { TenantContextError } from "@civitas/tenancy";
 import { AppError } from "./errors.ts";
@@ -63,13 +65,23 @@ export async function createServiceApp(
     "HTTP request duration in seconds",
   );
 
+  initTelemetry({ serviceName: options.service });
+
+  const requestFinishers = new WeakMap<object, (statusCode: number) => void>();
+
   app.addHook("onRequest", (request, reply, done) => {
-    const trace = continueOrStartTrace(request.headers.traceparent as string | undefined);
-    reply.header("x-trace-id", trace.traceId);
-    runWithTrace(trace, done);
+    const { traceContext, finish } = startServerSpan(
+      `${request.method} ${request.routeOptions?.url ?? request.url.split("?")[0]}`,
+      request.headers,
+      { "http.method": request.method, "http.target": request.url.split("?")[0] ?? "/" },
+    );
+    requestFinishers.set(request, finish);
+    reply.header("x-trace-id", traceContext.traceId);
+    runWithTrace(traceContext, done);
   });
 
   app.addHook("onResponse", (request, reply, done) => {
+    requestFinishers.get(request)?.(reply.statusCode);
     const route = request.routeOptions?.url ?? "unmatched";
     const method = request.method;
     const status = reply.statusCode;
@@ -147,6 +159,15 @@ export async function createServiceApp(
         },
       });
     }
+    const frameworkStatus = (error as { statusCode?: unknown }).statusCode;
+    if (typeof frameworkStatus === "number" && frameworkStatus < 500) {
+      return reply.code(frameworkStatus).send({
+        error: {
+          code: (error as { code?: string }).code ?? "bad_request",
+          message: (error as Error).message,
+        },
+      });
+    }
     request.log.error({ err: error }, "unhandled request error");
     return reply
       .code(500)
@@ -157,6 +178,7 @@ export async function createServiceApp(
     for (const shutdown of options.onShutdown ?? []) {
       await shutdown();
     }
+    await shutdownTelemetry();
   });
 
   return { app, metrics };
