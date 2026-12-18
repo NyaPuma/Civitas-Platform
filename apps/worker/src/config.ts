@@ -6,6 +6,7 @@ export interface WorkerConfig {
   relayDatabaseUrl: string;
   geospatialDatabaseUrl: string;
   geospatialRelayDatabaseUrl: string;
+  geospatialSchedulerDatabaseUrl: string;
   documentsRelayDatabaseUrl: string;
   redisUrl: string;
   natsUrl: string;
@@ -21,6 +22,9 @@ export function loadWorkerConfig(): WorkerConfig {
     relayDatabaseUrl: requireEnv("RELAY_DATABASE_URL"),
     geospatialDatabaseUrl: requireEnv("GEOSPATIAL_DATABASE_URL"),
     geospatialRelayDatabaseUrl: requireEnv("GEOSPATIAL_RELAY_DATABASE_URL"),
+    geospatialSchedulerDatabaseUrl: requireEnv(
+      "GEOSPATIAL_SCHEDULER_DATABASE_URL",
+    ),
     documentsRelayDatabaseUrl: requireEnv("DOCUMENTS_RELAY_DATABASE_URL"),
     redisUrl: requireEnv("REDIS_URL"),
     natsUrl: requireEnv("NATS_URL"),

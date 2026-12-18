@@ -8,6 +8,8 @@ CREATE ROLE civitas_app LOGIN PASSWORD :'db_password'
   NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS;
 CREATE ROLE civitas_relay LOGIN PASSWORD :'db_password'
   NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS;
+CREATE ROLE civitas_scheduler LOGIN PASSWORD :'db_password'
+  NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS;
 
 CREATE DATABASE civitas_identity OWNER civitas_migrator;
 CREATE DATABASE civitas_operations OWNER civitas_migrator;
@@ -85,8 +87,10 @@ CREATE EXTENSION IF NOT EXISTS postgis;
 REVOKE ALL ON SCHEMA public FROM PUBLIC;
 GRANT CONNECT ON DATABASE civitas_geospatial TO civitas_app;
 GRANT CONNECT ON DATABASE civitas_geospatial TO civitas_relay;
+GRANT CONNECT ON DATABASE civitas_geospatial TO civitas_scheduler;
 GRANT USAGE ON SCHEMA public TO civitas_app;
 GRANT USAGE ON SCHEMA public TO civitas_relay;
+GRANT USAGE ON SCHEMA public TO civitas_scheduler;
 ALTER DEFAULT PRIVILEGES FOR ROLE civitas_migrator IN SCHEMA public
   GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO civitas_app;
 ALTER DEFAULT PRIVILEGES FOR ROLE civitas_migrator IN SCHEMA public
@@ -97,8 +101,10 @@ CREATE EXTENSION IF NOT EXISTS postgis;
 REVOKE ALL ON SCHEMA public FROM PUBLIC;
 GRANT CONNECT ON DATABASE civitas_geospatial_test TO civitas_app;
 GRANT CONNECT ON DATABASE civitas_geospatial_test TO civitas_relay;
+GRANT CONNECT ON DATABASE civitas_geospatial_test TO civitas_scheduler;
 GRANT USAGE ON SCHEMA public TO civitas_app;
 GRANT USAGE ON SCHEMA public TO civitas_relay;
+GRANT USAGE ON SCHEMA public TO civitas_scheduler;
 ALTER DEFAULT PRIVILEGES FOR ROLE civitas_migrator IN SCHEMA public
   GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO civitas_app;
 ALTER DEFAULT PRIVILEGES FOR ROLE civitas_migrator IN SCHEMA public

@@ -165,6 +165,20 @@ describe.skipIf(!integrationEnabled)("territorial assessments", () => {
     expect(stored.area_m2).toBeNull();
     expect(stored.analysis_status).toBe("queued");
 
+    // The scheduler queue row is committed with the request.
+    const queue = await withTenantTransaction(
+      test.built.pool,
+      { tenantId: test.alpha.tenantId, actorId: test.alpha.userId },
+      async (client) =>
+        (
+          await client.query<{ generation: number; lease_until: Date | null }>(
+            "SELECT generation, lease_until FROM territorial_analysis_queue WHERE assessment_id = $1",
+            [created.id],
+          )
+        ).rows[0],
+    );
+    expect(queue).toEqual({ generation: 1, lease_until: null });
+
     const detail = await test.built.app.inject({
       method: "GET",
       url: `/territorial-assessments/${created.id}`,
@@ -426,6 +440,18 @@ describe.skipIf(!integrationEnabled)("territorial assessments", () => {
       aggregate: { id, version: 2 },
       data: { assessmentId: id, generation: 2 },
     });
+    const queueGeneration = await withTenantTransaction(
+      test.built.pool,
+      { tenantId: test.alpha.tenantId, actorId: test.alpha.userId },
+      async (client) =>
+        (
+          await client.query<{ generation: number }>(
+            "SELECT generation FROM territorial_analysis_queue WHERE assessment_id = $1",
+            [id],
+          )
+        ).rows[0]?.generation,
+    );
+    expect(queueGeneration).toBe(2);
 
     const staleRetry = await test.built.app.inject({
       method: "POST",

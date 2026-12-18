@@ -260,6 +260,14 @@ export async function createTerritorialAssessment(
         context.userId,
       ],
     );
+    // The scheduler queue is written in the same transaction as the request,
+    // so a durable job always exists for a persisted assessment.
+    await client.query(
+      `INSERT INTO territorial_analysis_queue
+         (assessment_id, tenant_id, generation, correlation_id, enqueued_at)
+       VALUES ($1, $2, 1, $3, now())`,
+      [id, context.tenantId, context.correlationId],
+    );
     await writeEvent(client, {
       eventType: "geospatial.territorial-assessment.analysis.requested",
       context,
@@ -320,6 +328,24 @@ export async function retryTerritorialAssessment(
         "Territorial assessment was modified by another request",
       );
     }
+    await client.query(
+      `INSERT INTO territorial_analysis_queue
+         (assessment_id, tenant_id, generation, correlation_id, enqueued_at)
+       VALUES ($1, $2, $3, $4, now())
+       ON CONFLICT (assessment_id) DO UPDATE
+       SET generation = EXCLUDED.generation,
+           correlation_id = EXCLUDED.correlation_id,
+           enqueued_at = EXCLUDED.enqueued_at,
+           lease_token = NULL, lease_owner = NULL, lease_until = NULL,
+           attempts = 0, next_attempt_at = now(), last_error = NULL,
+           updated_at = now()`,
+      [
+        id,
+        context.tenantId,
+        current.analysis_generation + 1,
+        context.correlationId,
+      ],
+    );
     await writeEvent(client, {
       eventType: "geospatial.territorial-assessment.analysis.requested",
       context,

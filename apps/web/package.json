@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run --passWithNoTests",
     "predev": "node ../../scripts/copy-maplibre-worker.mjs",
-    "prebuild": "node ../../scripts/copy-maplibre-worker.mjs"
+    "prebuild": "node ../../scripts/copy-maplibre-worker.mjs",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "@civitas/contracts": "0.1.0",

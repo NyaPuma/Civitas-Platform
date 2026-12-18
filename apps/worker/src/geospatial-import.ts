@@ -354,17 +354,25 @@ export function startImportConsumerLoop(options: {
         });
         for await (const message of messages) {
           if (message.info.deliveryCount > 5) {
-            await publishDeadLetter(
-              options.js,
-              message.subject,
-              message.data,
-            ).catch((error: unknown) => {
+            try {
+              await publishDeadLetter(
+                options.js,
+                message.subject,
+                message.data,
+                {
+                  deliveryCount: message.info.deliveryCount,
+                  reason: "import delivery limit exceeded",
+                },
+              );
+              message.ack();
+            } catch (error) {
+              // Never acknowledge a message that was not dead-lettered.
               options.deps.logger.error(
                 { err: error, subject: message.subject },
-                "dead-letter publish failed",
+                "dead-letter publish failed; retrying",
               );
-            });
-            message.ack();
+              message.nak(5_000);
+            }
             continue;
           }
           try {

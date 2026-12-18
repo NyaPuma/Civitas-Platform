@@ -12,7 +12,7 @@ services.
 | `apps/identity` | Identity and tenant registry, sessions, provisioning | 4001 |
 | `apps/operations` | Operational domain API (incidents, outbox) | 4002 |
 | `apps/realtime` | Authenticated WebSocket gateway, tenant rooms | 4003 |
-| `apps/worker` | Outbox relay, durable consumers, audit and GIS import projection | 4004 |
+| `apps/worker` | Outbox relay, durable consumers, audit projection, GIS import, tenant-fair territorial analysis scheduling and recovery | 4004 |
 | `apps/geospatial` | Tenant-scoped layers, features, viewport queries, vector tiles, imports | 4005 |
 | `apps/content` | Public content bounded context: municipal notices, public read projection | 4006 |
 | `apps/documents` | Document and media metadata, streamed uploads, scoped signed URLs | 4007 |

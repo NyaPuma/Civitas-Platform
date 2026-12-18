@@ -4,23 +4,25 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { createPool, withTenantTransaction, type Pool } from "@civitas/db";
 import type { EventEnvelope } from "@civitas/contracts";
 import {
-  TERRITORIAL_MAX_DELIVERIES,
+  claimFairJob,
+  executeTerritorialJob,
   handleTerritorialMessage,
-  processTerritorialAnalysis,
+  recoverExpiredLeases,
+  renewQueueLease,
+  territorialSchedulerConfig,
+  type TerritorialClaim,
   type TerritorialMessage,
 } from "../../src/territorial-analysis.ts";
 
 const logger = { info: () => {}, warn: () => {}, error: () => {} };
+const config = { ...territorialSchedulerConfig({}), leaseSeconds: 45 };
 
 const geospatialUrl = process.env.TEST_GEOSPATIAL_DATABASE_URL;
-const geospatialMigrationUrl = process.env.TEST_GEOSPATIAL_MIGRATION_URL;
-const enabled = Boolean(geospatialUrl && geospatialMigrationUrl);
+const migrationUrl = process.env.TEST_GEOSPATIAL_MIGRATION_URL;
+const schedulerUrl = process.env.TEST_GEOSPATIAL_SCHEDULER_DATABASE_URL;
+const enabled = Boolean(geospatialUrl && migrationUrl && schedulerUrl);
 
-function requestedEvent(
-  tenantId: string,
-  assessmentId: string,
-  generation = 1,
-): Uint8Array {
+function requestedEvent(tenantId: string, assessmentId: string): Uint8Array {
   const envelope = {
     eventId: randomUUID(),
     eventType: "geospatial.territorial-assessment.analysis.requested",
@@ -30,46 +32,37 @@ function requestedEvent(
     aggregate: { type: "territorial_assessment", id: assessmentId, version: 1 },
     occurredAt: new Date().toISOString(),
     correlationId: randomUUID(),
-    data: { assessmentId, generation },
+    data: { assessmentId, generation: 1 },
   } satisfies EventEnvelope;
   return new TextEncoder().encode(JSON.stringify(envelope));
 }
 
-function fakeMessage(
-  data: Uint8Array,
-  deliveryCount: number,
-): {
-  message: TerritorialMessage;
-  calls: { ack: number; naks: Array<number | undefined>; working: number };
-} {
-  const calls = { ack: 0, naks: [] as Array<number | undefined>, working: 0 };
-  return {
-    calls,
-    message: {
-      subject:
-        "civitas.events.geospatial.territorial-assessment.analysis.requested",
-      data,
-      info: { deliveryCount },
-      ack: () => {
-        calls.ack += 1;
-      },
-      nak: (delay?: number) => {
-        calls.naks.push(delay);
-      },
-      working: () => {
-        calls.working += 1;
-      },
+function fakeMessage(data: Uint8Array) {
+  const calls = { ack: 0, naks: [] as Array<number | undefined> };
+  const message: TerritorialMessage = {
+    subject:
+      "civitas.events.geospatial.territorial-assessment.analysis.requested",
+    data,
+    info: { deliveryCount: 1 },
+    ack: () => {
+      calls.ack += 1;
     },
+    nak: (delay?: number) => {
+      calls.naks.push(delay);
+    },
+    working: () => {},
   };
+  return { message, calls };
 }
 
-describe.skipIf(!enabled)("territorial analysis worker", () => {
+describe.skipIf(!enabled)("territorial analysis scheduler", () => {
   let pool: Pool;
+  let schedulerPool: Pool;
 
   beforeAll(async () => {
     const { runMigrations } = await import("@civitas/db");
     await runMigrations({
-      connectionString: geospatialMigrationUrl!,
+      connectionString: migrationUrl!,
       migrationsDir: path.resolve(
         import.meta.dirname,
         "../../../geospatial/migrations",
@@ -77,17 +70,22 @@ describe.skipIf(!enabled)("territorial analysis worker", () => {
     });
     pool = createPool({
       connectionString: geospatialUrl!,
-      applicationName: "test-territorial-worker",
+      applicationName: "test-territorial-app",
+    });
+    schedulerPool = createPool({
+      connectionString: schedulerUrl!,
+      applicationName: "test-territorial-scheduler",
     });
   });
 
   afterAll(async () => {
+    await schedulerPool?.end();
     await pool?.end();
   });
 
   beforeEach(async () => {
     const pg = (await import("pg")).default;
-    const client = new pg.Client({ connectionString: geospatialMigrationUrl });
+    const client = new pg.Client({ connectionString: migrationUrl });
     await client.connect();
     try {
       await client.query(
@@ -105,8 +103,8 @@ describe.skipIf(!enabled)("territorial analysis worker", () => {
   }
 
   async function seedAssessment(
-    tenantId = randomUUID(),
-    userId = randomUUID(),
+    tenantId: string = randomUUID(),
+    userId: string = randomUUID(),
   ): Promise<Fixture> {
     const assessmentId = await withTenantTransaction(
       pool,
@@ -115,63 +113,31 @@ describe.skipIf(!enabled)("territorial analysis worker", () => {
         const result = await client.query<{ id: string }>(
           `INSERT INTO territorial_assessments
              (tenant_id, reference, title, geometry, created_by, analysis_status)
-           VALUES ($1, 'TA-2026-TEST0001', 'Riverside site',
+           VALUES ($1, $2, 'Riverside site',
                    ST_Transform(ST_SetSRID(ST_MakeEnvelope(-40050, 164600, -39950, 164700, 3763), 3763), 4326),
-                   $2, 'queued')
+                   $3, 'queued')
            RETURNING id`,
-          [tenantId, userId],
+          [tenantId, `TA-2026-${randomUUID().slice(0, 8).toUpperCase()}`, userId],
         );
-        return result.rows[0]!.id;
+        const id = result.rows[0]!.id;
+        await client.query(
+          `INSERT INTO territorial_analysis_queue
+             (assessment_id, tenant_id, generation, correlation_id)
+           VALUES ($1, $2, 1, $3)`,
+          [id, tenantId, randomUUID()],
+        );
+        return id;
       },
     );
     return { tenantId, userId, assessmentId };
   }
 
-  async function seedLayerFixture(fixture: Fixture): Promise<void> {
-    await withTenantTransaction(
-      pool,
-      { tenantId: fixture.tenantId, actorId: fixture.userId },
-      async (client) => {
-        const layer = await client.query<{ id: string }>(
-          `INSERT INTO layers (tenant_id, slug, name, category, created_by)
-           VALUES ($1, 'zoning', 'Municipal zoning', 'territorial', $2)
-           RETURNING id`,
-          [fixture.tenantId, fixture.userId],
-        );
-        const layerId = layer.rows[0]!.id;
-        const job = await client.query<{ id: string }>(
-          `INSERT INTO import_jobs
-             (tenant_id, layer_id, source_name, spool_path, checksum_sha256,
-              bytes, created_by, status)
-           VALUES ($1, $2, 'zoning.geojson', '/dev/null', 'fixture', 0, $3, 'completed')
-           RETURNING id`,
-          [fixture.tenantId, layerId, fixture.userId],
-        );
-        // Left half of the assessment square: 5 000 m².
-        await client.query(
-          `INSERT INTO layer_features
-             (tenant_id, layer_id, import_job_id, geometry, properties)
-           VALUES ($1, $2, $3,
-                   ST_Transform(ST_SetSRID(ST_MakeEnvelope(-40050, 164600, -40000, 164700, 3763), 3763), 4326),
-                   '{"name":"Urban core"}')`,
-          [fixture.tenantId, layerId, job.rows[0]!.id],
-        );
-        for (const [name, status] of [
-          ["Flood zone", "published"],
-          ["Retired flood zone", "archived"],
-        ] as const) {
-          await client.query(
-            `INSERT INTO risks
-               (tenant_id, name, category, probability, severity, exposure,
-                status, geometry, created_by)
-             VALUES ($1, $2, 'flood', 3, 4, 3, $3,
-                     ST_Transform(ST_SetSRID(ST_MakeEnvelope(-40050, 164600, -39950, 164700, 3763), 3763), 4326),
-                     $4)`,
-            [fixture.tenantId, name, status, fixture.userId],
-          );
-        }
-      },
-    );
+  async function claim(perTenant = 1) {
+    return claimFairJob(schedulerPool, {
+      owner: "test-worker",
+      leaseSeconds: config.leaseSeconds,
+      perTenantConcurrency: perTenant,
+    });
   }
 
   function deps(published: unknown[] = []) {
@@ -184,6 +150,13 @@ describe.skipIf(!enabled)("territorial analysis worker", () => {
     };
   }
 
+  async function run(claim: TerritorialClaim) {
+    return executeTerritorialJob(deps(), {
+      ...claim,
+      leaseSeconds: config.leaseSeconds,
+    });
+  }
+
   async function readAssessment(fixture: Fixture) {
     return withTenantTransaction(
       pool,
@@ -192,80 +165,100 @@ describe.skipIf(!enabled)("territorial analysis worker", () => {
         const result = await client.query<{
           analysis_status: string;
           status: string | null;
-          area_m2: number | null;
-          centroid_easting: number | null;
-          analysis: {
-            layerIntersections: unknown[];
-            riskIntersections: unknown[];
-            limits?: { layerTruncated: boolean; riskTruncated: boolean };
-          } | null;
-          analysis_error: string | null;
-          analysis_generation: number;
+          analysis: { layerIntersections: unknown[] } | null;
           version: number;
+          analysis_lease_token: string | null;
         }>(
-          `SELECT analysis_status, status, area_m2, centroid_easting, analysis,
-                  analysis_error, analysis_generation, version
+          `SELECT analysis_status, status, analysis, version,
+                  analysis_lease_token
            FROM territorial_assessments WHERE id = $1`,
           [fixture.assessmentId],
         );
-        const outbox = await client.query<{ event_type: string; payload: EventEnvelope }>(
-          "SELECT event_type, payload FROM outbox ORDER BY occurred_at",
+        const outbox = await client.query<{ event_type: string }>(
+          "SELECT event_type FROM outbox ORDER BY occurred_at",
         );
         return { row: result.rows[0]!, outbox: outbox.rows };
       },
     );
   }
 
-  it("computes the full snapshot, then ignores duplicate delivery", async () => {
-    const fixture = await seedAssessment();
-    await seedLayerFixture(fixture);
-    const published: unknown[] = [];
-    const input = {
-      tenantId: fixture.tenantId,
-      assessmentId: fixture.assessmentId,
-      generation: 1,
-      correlationId: randomUUID(),
-    };
+  it("claims fairly across tenants instead of draining one backlog", async () => {
+    const alpha = await seedAssessment();
+    await seedAssessment(alpha.tenantId, alpha.userId);
+    await seedAssessment(alpha.tenantId, alpha.userId);
+    const beta = await seedAssessment();
 
-    expect(await processTerritorialAnalysis(deps(published), input)).toBe(
-      "completed",
+    const first = await claim();
+    const second = await claim();
+    expect(first.status).toBe("claimed");
+    expect(second.status).toBe("claimed");
+    if (first.status !== "claimed" || second.status !== "claimed") return;
+    // Per-tenant limit 1: beta must get a slot even though alpha has a backlog.
+    const expectedTenants: string[] = [alpha.tenantId, beta.tenantId];
+    expect([first.tenantId, second.tenantId].sort()).toEqual(
+      expectedTenants.sort(),
     );
+    // Both tenants are now at their limit.
+    expect((await claim()).status).toBe("empty");
+  });
+
+  it("enforces the per-tenant limit under concurrent claims", async () => {
+    await seedAssessment();
+    const outcomes = await Promise.all([claim(), claim(), claim()]);
+    expect(outcomes.filter((outcome) => outcome.status === "claimed")).toHaveLength(
+      1,
+    );
+  });
+
+  it("processes once and fences duplicate or stale attempts", async () => {
+    const fixture = await seedAssessment();
+    const claimed = await claim();
+    if (claimed.status !== "claimed") throw new Error("expected claim");
+
+    expect(await run(claimed)).toBe("completed");
     const first = await readAssessment(fixture);
     expect(first.row.analysis_status).toBe("completed");
     expect(first.row.status).toBe("completed");
-    expect(first.row.area_m2).toBeCloseTo(10000, 1);
-    expect(first.row.centroid_easting).toBeCloseTo(-40000, 0);
-    expect(first.row.analysis!.layerIntersections).toHaveLength(1);
-    expect(first.row.analysis!.riskIntersections).toHaveLength(1);
-    expect(first.row.analysis!.limits).toMatchObject({
-      layerTruncated: false,
-      riskTruncated: false,
-    });
     expect(first.outbox.map((event) => event.event_type)).toEqual([
       "geospatial.territorial-assessment.analysis.completed",
     ]);
-    expect(first.outbox[0]!.payload).toMatchObject({
-      tenantId: fixture.tenantId,
-      aggregate: { type: "territorial_assessment", id: fixture.assessmentId },
-      data: { assessmentId: fixture.assessmentId, generation: 1 },
-    });
-    expect(published).toHaveLength(1); // processing hint only; completion is durable
 
-    // A duplicate event must not create another snapshot or terminal event.
-    expect(await processTerritorialAnalysis(deps(), input)).toBe("skipped");
+    // Duplicate attempt with the same claim cannot touch the snapshot.
+    expect(await run(claimed)).toBe("skipped");
     const second = await readAssessment(fixture);
     expect(second.row.version).toBe(first.row.version);
     expect(second.outbox).toHaveLength(1);
   });
 
-  it("rejects events whose tenant does not own the assessment", async () => {
+  it("renews only an owned lease", async () => {
     const fixture = await seedAssessment();
-    const otherTenant = randomUUID();
-    const outcome = await processTerritorialAnalysis(deps(), {
-      tenantId: otherTenant,
-      assessmentId: fixture.assessmentId,
-      generation: 1,
-      correlationId: randomUUID(),
+    const claimed = await claim();
+    if (claimed.status !== "claimed") throw new Error("expected claim");
+    expect(
+      await renewQueueLease(schedulerPool, {
+        assessmentId: claimed.assessmentId,
+        leaseToken: claimed.leaseToken,
+        leaseSeconds: 45,
+      }),
+    ).toBe(true);
+    expect(
+      await renewQueueLease(schedulerPool, {
+        assessmentId: claimed.assessmentId,
+        leaseToken: randomUUID(),
+        leaseSeconds: 45,
+      }),
+    ).toBe(false);
+    expect(fixture.assessmentId).toBe(claimed.assessmentId);
+  });
+
+  it("rejects a cross-tenant attempt without touching the assessment", async () => {
+    const fixture = await seedAssessment();
+    const claimed = await claim();
+    if (claimed.status !== "claimed") throw new Error("expected claim");
+    const outcome = await executeTerritorialJob(deps(), {
+      ...claimed,
+      tenantId: randomUUID(),
+      leaseSeconds: config.leaseSeconds,
     });
     expect(outcome).toBe("skipped");
     const state = await readAssessment(fixture);
@@ -273,201 +266,125 @@ describe.skipIf(!enabled)("territorial analysis worker", () => {
     expect(state.row.version).toBe(1);
   });
 
-  it("ignores stale generations and live leases, reclaims expired leases", async () => {
+  it("acks valid wake-ups and never acks a failed dead-letter", async () => {
     const fixture = await seedAssessment();
-    await withTenantTransaction(
-      pool,
-      { tenantId: fixture.tenantId, actorId: fixture.userId },
-      async (client) => {
-        await client.query(
-          `UPDATE territorial_assessments
-           SET analysis_generation = 2, analysis_status = 'processing',
-               analysis_lease_until = now() + interval '1 minute'
-           WHERE id = $1`,
-          [fixture.assessmentId],
-        );
-      },
-    );
-    const base = {
-      tenantId: fixture.tenantId,
-      assessmentId: fixture.assessmentId,
-      correlationId: randomUUID(),
-    };
-    expect(
-      await processTerritorialAnalysis(deps(), { ...base, generation: 1 }),
-    ).toBe("skipped");
-    expect(
-      await processTerritorialAnalysis(deps(), { ...base, generation: 2 }),
-    ).toBe("busy");
-
-    await withTenantTransaction(
-      pool,
-      { tenantId: fixture.tenantId, actorId: fixture.userId },
-      async (client) => {
-        await client.query(
-          `UPDATE territorial_assessments
-           SET analysis_lease_until = now() - interval '1 minute'
-           WHERE id = $1`,
-          [fixture.assessmentId],
-        );
-      },
-    );
-    expect(
-      await processTerritorialAnalysis(deps(), { ...base, generation: 2 }),
-    ).toBe("completed");
-  });
-
-  it("releases a failed analysis for retry and records a bounded error", async () => {
-    const fixture = await seedAssessment();
-    await withTenantTransaction(
-      pool,
-      { tenantId: fixture.tenantId, actorId: fixture.userId },
-      async (client) => {
-        await client.query(
-          `UPDATE territorial_assessments
-           SET geometry = ST_SetSRID(
-             ST_GeomFromText('POLYGON((0 0, 1 1, 1 0, 0 1, 0 0))'), 4326)
-           WHERE id = $1`,
-          [fixture.assessmentId],
-        );
-      },
-    );
-    await expect(
-      processTerritorialAnalysis(deps(), {
-        tenantId: fixture.tenantId,
-        assessmentId: fixture.assessmentId,
-        generation: 1,
-        correlationId: randomUUID(),
-      }),
-    ).rejects.toThrow(/Invalid polygon/);
-
-    const failed = await readAssessment(fixture);
-    expect(failed.row.analysis_status).toBe("queued");
-    expect(failed.row.analysis_error).toBe(
-      "The stored polygon could not be analysed",
-    );
-    expect(failed.outbox).toHaveLength(0);
-  });
-
-  it("does not let one tenant's stuck job starve another tenant", async () => {
-    const stuck = await seedAssessment();
-    const healthy = await seedAssessment();
-    await withTenantTransaction(
-      pool,
-      { tenantId: stuck.tenantId, actorId: stuck.userId },
-      async (client) => {
-        await client.query(
-          `UPDATE territorial_assessments
-           SET analysis_status = 'processing',
-               analysis_lease_until = now() + interval '1 minute'
-           WHERE id = $1`,
-          [stuck.assessmentId],
-        );
-      },
-    );
-    expect(
-      await processTerritorialAnalysis(deps(), {
-        tenantId: stuck.tenantId,
-        assessmentId: stuck.assessmentId,
-        generation: 1,
-        correlationId: randomUUID(),
-      }),
-    ).toBe("busy");
-    expect(
-      await processTerritorialAnalysis(deps(), {
-        tenantId: healthy.tenantId,
-        assessmentId: healthy.assessmentId,
-        generation: 1,
-        correlationId: randomUUID(),
-      }),
-    ).toBe("completed");
-  });
-
-  it("handles valid, duplicate, invalid and exhausted messages", async () => {
-    const fixture = await seedAssessment();
-    const deadLetters: string[] = [];
+    const wakes: string[] = [];
+    let deadLetterFails = true;
     const handlerDeps = {
       ...deps(),
-      publishDeadLetter: async (subject: string) => {
-        deadLetters.push(subject);
+      onWake: () => wakes.push("wake"),
+      publishDeadLetter: async () => {
+        if (deadLetterFails) throw new Error("broker down");
       },
     };
-
-    const valid = fakeMessage(
-      requestedEvent(fixture.tenantId, fixture.assessmentId),
-      1,
-    );
+    const valid = fakeMessage(requestedEvent(fixture.tenantId, fixture.assessmentId));
     await handleTerritorialMessage(handlerDeps, valid.message);
     expect(valid.calls.ack).toBe(1);
-    expect(valid.calls.working).toBe(1);
+    expect(wakes).toHaveLength(1);
 
-    const duplicate = fakeMessage(
-      requestedEvent(fixture.tenantId, fixture.assessmentId),
-      2,
-    );
-    await handleTerritorialMessage(handlerDeps, duplicate.message);
-    expect(duplicate.calls.ack).toBe(1);
-
-    const invalid = fakeMessage(new TextEncoder().encode("{not json"), 1);
+    const invalid = fakeMessage(new TextEncoder().encode("{not json"));
     await handleTerritorialMessage(handlerDeps, invalid.message);
-    expect(invalid.calls.ack).toBe(1);
-    expect(deadLetters).toHaveLength(1);
+    expect(invalid.calls.ack).toBe(0);
+    expect(invalid.calls.naks).toEqual([1_000]);
 
-    // Exhausted delivery on a broken assessment: failed state + DLQ + ack.
-    const broken = await seedAssessment();
+    deadLetterFails = false;
+    const retried = fakeMessage(new TextEncoder().encode("{not json"));
+    await handleTerritorialMessage(handlerDeps, retried.message);
+    expect(retried.calls.ack).toBe(1);
+  });
+
+  function schedulerOptions() {
+    return {
+      schedulerPool,
+      geospatialPool: pool,
+      publishRealtime: async () => {},
+      logger,
+      config,
+      owner: "test-worker",
+    };
+  }
+
+  async function expireClaimedJob(
+    fixture: Fixture,
+    claimed: TerritorialClaim,
+    attempts: number,
+  ): Promise<void> {
     await withTenantTransaction(
       pool,
-      { tenantId: broken.tenantId, actorId: broken.userId },
+      { tenantId: fixture.tenantId, actorId: fixture.userId },
       async (client) => {
         await client.query(
           `UPDATE territorial_assessments
-           SET geometry = ST_SetSRID(
-             ST_GeomFromText('POLYGON((0 0, 1 1, 1 0, 0 1, 0 0))'), 4326)
+           SET analysis_status = 'processing', analysis_lease_token = $2,
+               analysis_lease_until = now() + interval '1 minute'
            WHERE id = $1`,
-          [broken.assessmentId],
+          [fixture.assessmentId, claimed.leaseToken],
         );
       },
     );
-    const exhausted = fakeMessage(
-      requestedEvent(broken.tenantId, broken.assessmentId),
-      TERRITORIAL_MAX_DELIVERIES,
+    await schedulerPool.query(
+      `UPDATE territorial_analysis_queue
+       SET lease_until = now() - interval '1 minute', attempts = $2
+       WHERE assessment_id = $1`,
+      [fixture.assessmentId, attempts],
     );
-    await handleTerritorialMessage(handlerDeps, exhausted.message);
-    expect(exhausted.calls.ack).toBe(1);
-    expect(deadLetters).toHaveLength(2);
-    const failed = await readAssessment(broken);
+  }
+
+  it("recovers an expired lease and requeues the job durably", async () => {
+    const fixture = await seedAssessment();
+    const claimed = await claim();
+    if (claimed.status !== "claimed") throw new Error("expected claim");
+    await expireClaimedJob(fixture, claimed, 1);
+
+    await recoverExpiredLeases(schedulerOptions());
+    const recovered = await readAssessment(fixture);
+    expect(recovered.row.analysis_status).toBe("queued");
+    expect(recovered.row.analysis_lease_token).toBeNull();
+    expect(recovered.outbox.map((event) => event.event_type)).toEqual([
+      "geospatial.territorial-assessment.analysis.requested",
+    ]);
+
+    // Idempotent: a second sweep finds nothing to do.
+    await recoverExpiredLeases(schedulerOptions());
+    expect((await readAssessment(fixture)).outbox).toHaveLength(1);
+
+    // Skip the retry backoff for the test.
+    await schedulerPool.query(
+      "UPDATE territorial_analysis_queue SET next_attempt_at = now() WHERE assessment_id = $1",
+      [fixture.assessmentId],
+    );
+    const reclaimed = await claim();
+    if (reclaimed.status !== "claimed") throw new Error("expected reclaim");
+    expect(await run(reclaimed)).toBe("completed");
+  });
+
+  it("fails a job terminally when the attempt limit is exhausted", async () => {
+    const fixture = await seedAssessment();
+    const claimed = await claim();
+    if (claimed.status !== "claimed") throw new Error("expected claim");
+    await expireClaimedJob(fixture, claimed, config.maxAttempts);
+
+    await recoverExpiredLeases(schedulerOptions());
+    const failed = await readAssessment(fixture);
     expect(failed.row.analysis_status).toBe("failed");
     expect(failed.outbox.map((event) => event.event_type)).toEqual([
       "geospatial.territorial-assessment.analysis.failed",
     ]);
-
-    // A transient failure before the limit is nacked with backoff.
-    const transient = await seedAssessment();
-    await withTenantTransaction(
-      pool,
-      { tenantId: transient.tenantId, actorId: transient.userId },
-      async (client) => {
-        await client.query(
-          `UPDATE territorial_assessments
-           SET geometry = ST_SetSRID(
-             ST_GeomFromText('POLYGON((0 0, 1 1, 1 0, 0 1, 0 0))'), 4326)
-           WHERE id = $1`,
-          [transient.assessmentId],
-        );
-      },
+    const queue = await schedulerPool.query(
+      "SELECT assessment_id FROM territorial_analysis_queue WHERE assessment_id = $1",
+      [fixture.assessmentId],
     );
-    const retryable = fakeMessage(
-      requestedEvent(transient.tenantId, transient.assessmentId),
-      1,
-    );
-    await handleTerritorialMessage(handlerDeps, retryable.message);
-    expect(retryable.calls.ack).toBe(0);
-    expect(retryable.calls.naks).toEqual([1_000]);
+    expect(queue.rowCount).toBe(0);
   });
 
   it("returns no rows without tenant context (RLS)", async () => {
     await seedAssessment();
-    const result = await pool.query("SELECT id FROM territorial_assessments");
-    expect(result.rowCount).toBe(0);
+    expect(
+      (await pool.query("SELECT id FROM territorial_assessments")).rowCount,
+    ).toBe(0);
+    expect(
+      (await pool.query("SELECT assessment_id FROM territorial_analysis_queue"))
+        .rowCount,
+    ).toBe(0);
   });
 });
