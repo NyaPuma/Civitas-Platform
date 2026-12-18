@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import {
   AckPolicy,
   DeliverPolicy,
@@ -5,6 +6,7 @@ import {
   RetentionPolicy,
   StorageType,
   connect,
+  headers as natsHeaders,
   nanos,
   type Consumer,
   type ConsumerMessages,
@@ -18,6 +20,7 @@ import {
   DEAD_LETTER_PREFIX,
   EVENT_STREAM,
   EVENT_SUBJECT_PREFIX,
+  eventEnvelopeSchema,
   eventSubject,
 } from "@civitas/contracts";
 import type { AuditConsumerDeps } from "./audit-consumer.ts";
@@ -126,12 +129,56 @@ export async function publishEvent(
   });
 }
 
+export interface DeadLetterMetadata {
+  deliveryCount: number;
+  reason: string;
+}
+
+/** Header values must stay ASCII, bounded and free of payload contents. */
+function safeHeader(value: string): string {
+  return value.replace(/[^\x20-\x7E]/g, "?").slice(0, 200);
+}
+
+/**
+ * Publishes the raw message to the DLQ with diagnostic metadata. The
+ * deterministic message id makes duplicate publication safe under JetStream
+ * deduplication. Callers must only ack the original after this resolves.
+ */
 export async function publishDeadLetter(
   js: JetStreamClient,
   originalSubject: string,
   raw: Uint8Array,
+  metadata: DeadLetterMetadata,
 ): Promise<void> {
-  await js.publish(`${DEAD_LETTER_PREFIX}.${originalSubject}`, raw);
+  let eventId: string | undefined;
+  let tenantId: string | undefined;
+  let aggregateId: string | undefined;
+  try {
+    const event = eventEnvelopeSchema.safeParse(
+      JSON.parse(new TextDecoder().decode(raw)),
+    );
+    if (event.success) {
+      eventId = event.data.eventId;
+      tenantId = event.data.tenantId;
+      aggregateId = event.data.aggregate.id;
+    }
+  } catch {
+    // Malformed payloads still get a deterministic content-based id.
+  }
+  const messageId = eventId
+    ? `dlq-${eventId}`
+    : `dlq-${createHash("sha256").update(raw).digest("hex")}`;
+  const headers = natsHeaders();
+  headers.set("X-Original-Subject", originalSubject);
+  headers.set("X-Delivery-Count", String(metadata.deliveryCount));
+  headers.set("X-Failure-Reason", safeHeader(metadata.reason));
+  if (tenantId) headers.set("X-Tenant-Id", tenantId);
+  if (aggregateId) headers.set("X-Aggregate-Id", aggregateId);
+  headers.set("X-Failed-At", new Date().toISOString());
+  await js.publish(`${DEAD_LETTER_PREFIX}.${originalSubject}`, raw, {
+    headers,
+    msgID: messageId,
+  });
 }
 
 export interface AuditLoopHandle {
@@ -148,15 +195,20 @@ export function startAuditConsumerLoop(options: {
 
   const handle = async (message: JsMsg): Promise<void> => {
     if (message.info.deliveryCount > 5) {
-      await publishDeadLetter(options.js, message.subject, message.data).catch(
-        (error: unknown) => {
-          options.deps.logger.error(
-            { err: error, subject: message.subject },
-            "dead-letter publish failed",
-          );
-        },
-      );
-      message.ack();
+      try {
+        await publishDeadLetter(options.js, message.subject, message.data, {
+          deliveryCount: message.info.deliveryCount,
+          reason: "audit delivery limit exceeded",
+        });
+        message.ack();
+      } catch (error) {
+        // Keep the message instead of silently dropping it.
+        options.deps.logger.error(
+          { err: error, subject: message.subject },
+          "dead-letter publish failed; retrying",
+        );
+        message.nak(5_000);
+      }
       return;
     }
     try {

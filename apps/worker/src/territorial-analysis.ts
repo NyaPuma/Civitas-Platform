@@ -16,14 +16,37 @@ import {
   type TerritorialLayerIntersection,
   type TerritorialRiskIntersection,
 } from "@civitas/contracts";
-import type { Counter, Histogram, MetricsRegistry } from "@civitas/observability";
+import type {
+  Counter,
+  Gauge,
+  Histogram,
+  MetricsRegistry,
+} from "@civitas/observability";
 import type { Consumer, JetStreamClient } from "nats";
 import type { WorkerLogger } from "./outbox-relay.ts";
-import { publishDeadLetter } from "./nats.ts";
+import { publishDeadLetter, type DeadLetterMetadata } from "./nats.ts";
 
-/** Lease must stay below the consumer ack_wait so a crash is recoverable. */
-export const TERRITORIAL_ANALYSIS_LEASE_SECONDS = 45;
+/** JetStream is a wake-up: the DB queue owns delivery and recovery. */
 export const TERRITORIAL_MAX_DELIVERIES = 5;
+export const TERRITORIAL_LEASE_SECONDS = 45;
+export const TERRITORIAL_LEASE_RENEW_MS = 15_000;
+export const TERRITORIAL_MAX_ATTEMPTS = 5;
+export const TERRITORIAL_GLOBAL_CONCURRENCY = 4;
+export const TERRITORIAL_PER_TENANT_CONCURRENCY = 1;
+export const TERRITORIAL_TICK_MS = 1_000;
+export const TERRITORIAL_RECOVERY_INTERVAL_MS = 30_000;
+export const TERRITORIAL_RETRY_BASE_MS = 2_000;
+
+export interface TerritorialSchedulerConfig {
+  globalConcurrency: number;
+  perTenantConcurrency: number;
+  leaseSeconds: number;
+  leaseRenewMs: number;
+  maxAttempts: number;
+  retryBaseMs: number;
+  tickMs: number;
+  recoveryIntervalMs: number;
+}
 
 const ANALYSIS_REQUESTED =
   "geospatial.territorial-assessment.analysis.requested";
@@ -36,8 +59,21 @@ const analysisEventDataSchema = z.object({
 export interface TerritorialAnalysisMetrics {
   jobs: Counter;
   duration: Histogram;
+  queueWait: Histogram;
+  leaseRenewals: Counter;
+  recoveries: Counter;
+  retries: Counter;
+  deadLetterFailures: Counter;
+  queued: Gauge;
+  processing: Gauge;
+  activeTenants: Gauge;
+  oldestQueuedSeconds: Gauge;
 }
 
+/**
+ * No tenant or assessment identifiers are used as labels: they are unbounded.
+ * Per-tenant activity is exposed as aggregate counts only.
+ */
 export function createTerritorialAnalysisMetrics(
   registry: MetricsRegistry,
 ): TerritorialAnalysisMetrics {
@@ -49,6 +85,42 @@ export function createTerritorialAnalysisMetrics(
     duration: registry.histogram(
       "territorial_analysis_duration_seconds",
       "Time spent analysing a territorial assessment",
+    ),
+    queueWait: registry.histogram(
+      "territorial_analysis_queue_wait_seconds",
+      "Time from enqueue to processing start",
+    ),
+    leaseRenewals: registry.counter(
+      "territorial_analysis_lease_renewals_total",
+      "Lease renewal outcomes",
+    ),
+    recoveries: registry.counter(
+      "territorial_analysis_recoveries_total",
+      "Expired-lease recovery outcomes",
+    ),
+    retries: registry.counter(
+      "territorial_analysis_retries_total",
+      "Transient analysis failures released for retry",
+    ),
+    deadLetterFailures: registry.counter(
+      "territorial_analysis_dead_letter_failures_total",
+      "Dead-letter publications that failed and were not acked",
+    ),
+    queued: registry.gauge(
+      "territorial_analysis_queued_jobs",
+      "Assessments waiting in the scheduler queue",
+    ),
+    processing: registry.gauge(
+      "territorial_analysis_processing_jobs",
+      "Assessments with a live processing lease",
+    ),
+    activeTenants: registry.gauge(
+      "territorial_analysis_active_tenants",
+      "Tenants with at least one assessment processing",
+    ),
+    oldestQueuedSeconds: registry.gauge(
+      "territorial_analysis_oldest_queued_seconds",
+      "Age of the oldest queued assessment",
     ),
   };
 }
@@ -79,6 +151,7 @@ function boundedErrorSummary(error: unknown): string {
 
 function buildAnalysisEvent(input: {
   eventType:
+    | "geospatial.territorial-assessment.analysis.requested"
     | "geospatial.territorial-assessment.analysis.completed"
     | "geospatial.territorial-assessment.analysis.failed";
   tenantId: string;
@@ -114,79 +187,157 @@ async function insertOutbox(client: PoolClient, event: EventEnvelope): Promise<v
   );
 }
 
+export interface TerritorialClaim {
+  assessmentId: string;
+  tenantId: string;
+  generation: number;
+  leaseToken: string;
+  attempts: number;
+  queuedAt: Date;
+  correlationId: string;
+}
+
 export type ClaimOutcome =
-  | { status: "claimed"; geometry: GeoJsonGeometry; version: number; queuedAt: Date }
-  | { status: "skipped"; reason: "not_found" | "terminal" | "stale_generation" }
-  | { status: "busy"; retryInMs: number };
+  | ({ status: "claimed" } & TerritorialClaim)
+  | { status: "empty" };
+
+export interface ClaimOptions {
+  owner: string;
+  leaseSeconds: number;
+  perTenantConcurrency: number;
+}
 
 /**
- * Claims the job with a row lock and a bounded lease. Expired leases from a
- * crashed worker are reclaimed; a live lease is reported as busy.
+ * Fair claim from the authoritative queue. Candidate tenants are ordered by
+ * active job count, then by oldest queued work, so a tenant with a large
+ * backlog cannot monopolize capacity. A per-tenant advisory lock serializes
+ * the concurrency re-check across worker replicas.
  */
-export async function claimTerritorialAnalysis(
-  pool: Pool,
-  input: { tenantId: string; assessmentId: string; generation: number },
+export async function claimFairJob(
+  schedulerPool: Pool,
+  options: ClaimOptions,
 ): Promise<ClaimOutcome> {
-  return withTenantTransaction(pool, systemScope(input.tenantId), async (client) => {
-    const found = await client.query<{
-      analysis_status: string;
-      analysis_generation: number;
-      lease_remaining_ms: number | null;
-    }>(
-      `SELECT analysis_status, analysis_generation,
-              GREATEST(0, EXTRACT(EPOCH FROM (analysis_lease_until - now())) * 1000)::int
-                AS lease_remaining_ms
-       FROM territorial_assessments
-       WHERE id = $1 AND tenant_id = $2
-       FOR UPDATE`,
-      [input.assessmentId, input.tenantId],
+  const client = await schedulerPool.connect();
+  try {
+    await client.query("BEGIN");
+    const candidate = await client.query<{ tenant_id: string }>(
+      `WITH active AS (
+         SELECT tenant_id, count(*)::int AS active
+         FROM territorial_analysis_queue
+         WHERE lease_until > now()
+         GROUP BY tenant_id
+       )
+       SELECT q.tenant_id
+       FROM territorial_analysis_queue q
+       LEFT JOIN active a ON a.tenant_id = q.tenant_id
+       WHERE q.lease_until IS NULL AND q.next_attempt_at <= now()
+         AND coalesce(a.active, 0) < $1
+       GROUP BY q.tenant_id, a.active
+       ORDER BY coalesce(a.active, 0) ASC, min(q.enqueued_at) ASC, q.tenant_id ASC
+       LIMIT 1`,
+      [options.perTenantConcurrency],
     );
-    const row = found.rows[0];
-    if (!row) return { status: "skipped", reason: "not_found" } as const;
-    if (row.analysis_generation !== input.generation) {
-      return { status: "skipped", reason: "stale_generation" } as const;
+    const tenantId = candidate.rows[0]?.tenant_id;
+    if (!tenantId) {
+      await client.query("COMMIT");
+      return { status: "empty" };
     }
-    if (row.analysis_status === "completed" || row.analysis_status === "failed") {
-      return { status: "skipped", reason: "terminal" } as const;
+    await client.query("SELECT pg_advisory_xact_lock(hashtext($1), 0)", [
+      tenantId,
+    ]);
+    const active = await client.query<{ active: number }>(
+      `SELECT count(*)::int AS active FROM territorial_analysis_queue
+       WHERE tenant_id = $1 AND lease_until > now()`,
+      [tenantId],
+    );
+    if ((active.rows[0]?.active ?? 0) >= options.perTenantConcurrency) {
+      await client.query("COMMIT");
+      return { status: "empty" };
     }
-    if (
-      row.analysis_status === "processing" &&
-      (row.lease_remaining_ms ?? 0) > 0
-    ) {
-      return {
-        status: "busy",
-        retryInMs: Math.min(row.lease_remaining_ms!, 30_000),
-      } as const;
-    }
+    const leaseToken = randomUUID();
     const claimed = await client.query<{
-      geometry: GeoJsonGeometry;
-      version: number;
-      analysis_queued_at: Date;
+      assessment_id: string;
+      tenant_id: string;
+      generation: number;
+      attempts: number;
+      enqueued_at: Date;
+      correlation_id: string;
     }>(
-      `UPDATE territorial_assessments
-       SET analysis_status = 'processing',
-           analysis_lease_until = now() + make_interval(secs => $3),
-           analysis_started_at = now(),
-           analysis_attempts = analysis_attempts + 1,
-           version = version + 1,
-           updated_at = now()
-       WHERE id = $1 AND tenant_id = $2
-       RETURNING ST_AsGeoJSON(geometry)::json AS geometry, version,
-                 analysis_queued_at`,
-      [
-        input.assessmentId,
-        input.tenantId,
-        TERRITORIAL_ANALYSIS_LEASE_SECONDS,
-      ],
+      `UPDATE territorial_analysis_queue q
+       SET lease_token = $2, lease_owner = $3,
+           lease_until = now() + make_interval(secs => $4),
+           attempts = q.attempts + 1, updated_at = now()
+       WHERE q.assessment_id = (
+         SELECT assessment_id FROM territorial_analysis_queue
+         WHERE tenant_id = $1 AND lease_until IS NULL
+           AND next_attempt_at <= now()
+         ORDER BY enqueued_at ASC, assessment_id ASC
+         LIMIT 1
+         FOR UPDATE SKIP LOCKED
+       )
+       RETURNING q.assessment_id, q.tenant_id, q.generation, q.attempts,
+                 q.enqueued_at, q.correlation_id`,
+      [tenantId, leaseToken, options.owner, options.leaseSeconds],
     );
-    const claimedRow = claimed.rows[0]!;
+    await client.query("COMMIT");
+    const row = claimed.rows[0];
+    if (!row) return { status: "empty" };
     return {
       status: "claimed",
-      geometry: claimedRow.geometry,
-      version: claimedRow.version,
-      queuedAt: claimedRow.analysis_queued_at,
-    } as const;
-  });
+      assessmentId: row.assessment_id,
+      tenantId: row.tenant_id,
+      generation: row.generation,
+      leaseToken,
+      attempts: row.attempts,
+      queuedAt: row.enqueued_at,
+      correlationId: row.correlation_id,
+    };
+  } catch (error) {
+    await client.query("ROLLBACK").catch(() => undefined);
+    throw error;
+  } finally {
+    client.release();
+  }
+}
+
+/** Extends the queue lease; false means ownership was lost. */
+export async function renewQueueLease(
+  schedulerPool: Pool,
+  input: { assessmentId: string; leaseToken: string; leaseSeconds: number },
+): Promise<boolean> {
+  const result = await schedulerPool.query(
+    `UPDATE territorial_analysis_queue
+     SET lease_until = now() + make_interval(secs => $3), updated_at = now()
+     WHERE assessment_id = $1 AND lease_token = $2`,
+    [input.assessmentId, input.leaseToken, input.leaseSeconds],
+  );
+  return (result.rowCount ?? 0) === 1;
+}
+
+/** Clears an owned queue lease for retry (or after shutdown). */
+export async function releaseQueueLease(
+  schedulerPool: Pool,
+  input: {
+    assessmentId: string;
+    leaseToken: string;
+    retryInMs: number;
+    error?: string;
+  },
+): Promise<boolean> {
+  const result = await schedulerPool.query(
+    `UPDATE territorial_analysis_queue
+     SET lease_token = NULL, lease_owner = NULL, lease_until = NULL,
+         next_attempt_at = now() + make_interval(secs => $3),
+         last_error = $4, updated_at = now()
+     WHERE assessment_id = $1 AND lease_token = $2`,
+    [
+      input.assessmentId,
+      input.leaseToken,
+      Math.max(0, input.retryInMs) / 1000,
+      input.error?.slice(0, 500) ?? null,
+    ],
+  );
+  return (result.rowCount ?? 0) === 1;
 }
 
 interface MetricsRow {
@@ -420,6 +571,7 @@ export async function completeTerritorialAnalysis(
     tenantId: string;
     assessmentId: string;
     generation: number;
+    leaseToken: string;
     correlationId: string;
     traceparent?: string;
     result: AnalysisResult;
@@ -442,6 +594,7 @@ export async function completeTerritorialAnalysis(
              updated_at = now()
          WHERE id = $1 AND tenant_id = $2 AND analysis_generation = $9
            AND analysis_status = 'processing'
+           AND analysis_lease_token = $10
          RETURNING status, version`,
         [
           input.assessmentId,
@@ -453,10 +606,17 @@ export async function completeTerritorialAnalysis(
           input.result.centroid.lat,
           input.result.analysis,
           input.generation,
+          input.leaseToken,
         ],
       );
       const row = updated.rows[0];
       if (!row) return null;
+      // The durable job is finished; remove it from the scheduler queue.
+      await client.query(
+        `DELETE FROM territorial_analysis_queue
+         WHERE assessment_id = $1 AND lease_token = $2`,
+        [input.assessmentId, input.leaseToken],
+      );
       await insertOutbox(
         client,
         buildAnalysisEvent({
@@ -482,6 +642,7 @@ export async function releaseTerritorialAnalysis(
     tenantId: string;
     assessmentId: string;
     generation: number;
+    leaseToken: string;
     error: unknown;
   },
 ): Promise<void> {
@@ -492,15 +653,16 @@ export async function releaseTerritorialAnalysis(
       await client.query(
         `UPDATE territorial_assessments
          SET analysis_status = 'queued', analysis_queued_at = now(),
-             analysis_lease_until = NULL, analysis_error = $4,
-             version = version + 1, updated_at = now()
+             analysis_lease_token = NULL, analysis_lease_until = NULL,
+             analysis_error = $4, version = version + 1, updated_at = now()
          WHERE id = $1 AND tenant_id = $2 AND analysis_generation = $3
-           AND analysis_status = 'processing'`,
+           AND analysis_status = 'processing' AND analysis_lease_token = $5`,
         [
           input.assessmentId,
           input.tenantId,
           input.generation,
           boundedErrorSummary(input.error),
+          input.leaseToken,
         ],
       );
     },
@@ -514,6 +676,7 @@ export async function failTerritorialAnalysis(
     tenantId: string;
     assessmentId: string;
     generation: number;
+    leaseToken: string;
     correlationId: string;
     traceparent?: string;
     error: unknown;
@@ -525,20 +688,28 @@ export async function failTerritorialAnalysis(
     async (client) => {
       const updated = await client.query<{ version: number }>(
         `UPDATE territorial_assessments
-         SET analysis_status = 'failed', analysis_lease_until = NULL,
-             analysis_error = $4, version = version + 1, updated_at = now()
+         SET analysis_status = 'failed', analysis_lease_token = NULL,
+             analysis_lease_until = NULL, analysis_error = $4,
+             version = version + 1, updated_at = now()
          WHERE id = $1 AND tenant_id = $2 AND analysis_generation = $3
            AND analysis_status IN ('queued', 'processing')
+           AND (analysis_lease_token IS NULL OR analysis_lease_token = $5)
          RETURNING version`,
         [
           input.assessmentId,
           input.tenantId,
           input.generation,
           boundedErrorSummary(input.error),
+          input.leaseToken,
         ],
       );
       const row = updated.rows[0];
       if (!row) return false;
+      await client.query(
+        `DELETE FROM territorial_analysis_queue
+         WHERE assessment_id = $1`,
+        [input.assessmentId],
+      );
       await insertOutbox(
         client,
         buildAnalysisEvent({
@@ -579,27 +750,80 @@ async function publishProcessing(
   });
 }
 
-export async function processTerritorialAnalysis(
-  deps: TerritorialAnalysisDeps,
+/**
+ * Takes over the assessment row for this lease attempt. Expired leases from a
+ * crashed worker are reclaimable; a live lease or generation mismatch yields
+ * no row and the attempt is skipped.
+ */
+async function prepareAssessmentClaim(
+  pool: Pool,
   input: {
     tenantId: string;
     assessmentId: string;
     generation: number;
+    leaseToken: string;
+    leaseSeconds: number;
+  },
+): Promise<{ geometry: GeoJsonGeometry; version: number; queuedAt: Date } | null> {
+  return withTenantTransaction(
+    pool,
+    systemScope(input.tenantId),
+    async (client) => {
+      const result = await client.query<{
+        geometry: GeoJsonGeometry;
+        version: number;
+        analysis_queued_at: Date;
+      }>(
+        `UPDATE territorial_assessments
+         SET analysis_status = 'processing',
+             analysis_lease_token = $3,
+             analysis_lease_until = now() + make_interval(secs => $4),
+             analysis_started_at = coalesce(analysis_started_at, now()),
+             analysis_attempts = analysis_attempts + 1,
+             version = version + 1, updated_at = now()
+         WHERE id = $1 AND tenant_id = $2 AND analysis_generation = $5
+           AND (analysis_status = 'queued'
+                OR (analysis_status = 'processing'
+                    AND analysis_lease_until < now()))
+         RETURNING ST_AsGeoJSON(geometry)::json AS geometry, version,
+                   analysis_queued_at`,
+        [
+          input.assessmentId,
+          input.tenantId,
+          input.leaseToken,
+          input.leaseSeconds,
+          input.generation,
+        ],
+      );
+      const row = result.rows[0];
+      return row
+        ? {
+            geometry: row.geometry,
+            version: row.version,
+            queuedAt: row.analysis_queued_at,
+          }
+        : null;
+    },
+  );
+}
+
+export async function executeTerritorialJob(
+  deps: TerritorialAnalysisDeps,
+  input: TerritorialClaim & {
     correlationId: string;
     traceparent?: string;
+    leaseSeconds: number;
   },
-): Promise<"completed" | "skipped" | "busy"> {
-  const claim = await claimTerritorialAnalysis(deps.geospatialPool, input);
-  if (claim.status === "busy") return "busy";
-  if (claim.status === "skipped") {
+): Promise<"completed" | "skipped"> {
+  const claim = await prepareAssessmentClaim(deps.geospatialPool, input);
+  if (!claim) {
     deps.logger.info(
       {
         assessmentId: input.assessmentId,
         tenantId: input.tenantId,
         generation: input.generation,
-        reason: claim.reason,
       },
-      "territorial analysis skipped",
+      "territorial analysis skipped: job no longer owned",
     );
     return "skipped";
   }
@@ -671,6 +895,7 @@ export async function processTerritorialAnalysis(
       tenantId: input.tenantId,
       assessmentId: input.assessmentId,
       generation: input.generation,
+      leaseToken: input.leaseToken,
       error,
     }).catch((releaseError: unknown) => {
       deps.logger.error(
@@ -716,7 +941,12 @@ export function decodeTerritorialEvent(data: Uint8Array): DecodedEvent {
 
 export async function handleTerritorialMessage(
   deps: TerritorialAnalysisDeps & {
-    publishDeadLetter: (subject: string, raw: Uint8Array) => Promise<void>;
+    publishDeadLetter: (
+      subject: string,
+      raw: Uint8Array,
+      metadata: DeadLetterMetadata,
+    ) => Promise<void>;
+    onWake: () => void;
   },
   message: TerritorialMessage,
 ): Promise<void> {
@@ -726,87 +956,343 @@ export async function handleTerritorialMessage(
       { subject: message.subject, reason: decoded.reason },
       "invalid territorial event; dead-lettering",
     );
-    await deps
-      .publishDeadLetter(message.subject, message.data)
-      .catch((error: unknown) => {
-        deps.logger.error(
-          { err: error, subject: message.subject },
-          "dead-letter publish failed",
-        );
+    try {
+      await deps.publishDeadLetter(message.subject, message.data, {
+        deliveryCount: message.info.deliveryCount,
+        reason: decoded.reason,
       });
-    message.ack();
-    return;
-  }
-
-  const { event, data } = decoded;
-  if (message.info.deliveryCount > TERRITORIAL_MAX_DELIVERIES) {
-    await failTerritorialAnalysis(deps, {
-      tenantId: event.tenantId,
-      assessmentId: data.assessmentId,
-      generation: data.generation,
-      correlationId: event.correlationId,
-      error: new Error("Delivery attempts exhausted"),
-    }).catch((error: unknown) => {
-      deps.logger.error(
-        { err: error, assessmentId: data.assessmentId },
-        "failed to record territorial analysis failure",
-      );
-    });
-    await deps
-      .publishDeadLetter(message.subject, message.data)
-      .catch((error: unknown) => {
-        deps.logger.error(
-          { err: error, subject: message.subject },
-          "dead-letter publish failed",
-        );
-      });
-    message.ack();
-    return;
-  }
-
-  message.working();
-  try {
-    const outcome = await processTerritorialAnalysis(deps, {
-      tenantId: event.tenantId,
-      assessmentId: data.assessmentId,
-      generation: data.generation,
-      correlationId: event.correlationId,
-      traceparent: event.traceparent,
-    });
-    if (outcome === "busy") {
-      message.nak(30_000);
-      return;
-    }
-    message.ack();
-  } catch (error) {
-    if (message.info.deliveryCount >= TERRITORIAL_MAX_DELIVERIES) {
-      await failTerritorialAnalysis(deps, {
-        tenantId: event.tenantId,
-        assessmentId: data.assessmentId,
-        generation: data.generation,
-        correlationId: event.correlationId,
-        traceparent: event.traceparent,
-        error,
-      }).catch((failure: unknown) => {
-        deps.logger.error(
-          { err: failure, assessmentId: data.assessmentId },
-          "failed to record territorial analysis failure",
-        );
-      });
-      await deps
-        .publishDeadLetter(message.subject, message.data)
-        .catch((deadLetter: unknown) => {
-          deps.logger.error(
-            { err: deadLetter, subject: message.subject },
-            "dead-letter publish failed",
-          );
-        });
       message.ack();
-      return;
+    } catch (error) {
+      // Never acknowledge what was not dead-lettered.
+      deps.metrics?.deadLetterFailures.inc();
+      deps.logger.error(
+        { err: error, subject: message.subject },
+        "dead-letter publish failed; message retained for retry",
+      );
+      message.nak(backoffFor(message.info.deliveryCount));
     }
-    const delay = Math.min(30_000, 1_000 * 2 ** (message.info.deliveryCount - 1));
-    message.nak(delay);
+    return;
   }
+  // The database queue is authoritative; the durable message is only a
+  // wake-up, so it is safe to acknowledge it before the job finishes.
+  deps.onWake();
+  message.ack();
+}
+
+function backoffFor(deliveryCount: number): number {
+  return Math.min(30_000, 1_000 * 2 ** Math.max(0, deliveryCount - 1));
+}
+
+export interface TerritorialSchedulerOptions {
+  schedulerPool: Pool;
+  geospatialPool: Pool;
+  publishRealtime: (
+    tenantId: string,
+    notification: RealtimeNotification,
+  ) => Promise<void>;
+  logger: WorkerLogger;
+  metrics?: TerritorialAnalysisMetrics;
+  config: TerritorialSchedulerConfig;
+  owner: string;
+}
+
+export interface TerritorialSchedulerHandle {
+  wake: () => void;
+  start: () => void;
+  stop: () => Promise<void>;
+  activeCount: () => number;
+}
+
+interface ActiveJob {
+  claim: TerritorialClaim;
+  leaseLost: boolean;
+  renewTimer: ReturnType<typeof setInterval> | null;
+  promise: Promise<void>;
+}
+
+function secondsFromMs(ms: number): number {
+  return Math.max(0, ms) / 1000;
+}
+
+async function renewAssessmentLease(
+  pool: Pool,
+  input: {
+    tenantId: string;
+    assessmentId: string;
+    leaseToken: string;
+    leaseSeconds: number;
+  },
+): Promise<boolean> {
+  return withTenantTransaction(pool, systemScope(input.tenantId), async (client) => {
+    const result = await client.query(
+      `UPDATE territorial_assessments
+       SET analysis_lease_until = now() + make_interval(secs => $4),
+           updated_at = now()
+       WHERE id = $1 AND tenant_id = $2 AND analysis_lease_token = $3
+         AND analysis_status = 'processing'`,
+      [
+        input.assessmentId,
+        input.tenantId,
+        input.leaseToken,
+        input.leaseSeconds,
+      ],
+    );
+    return (result.rowCount ?? 0) === 1;
+  });
+}
+
+async function updateQueueMetrics(
+  options: TerritorialSchedulerOptions,
+): Promise<void> {
+  if (!options.metrics) return;
+  const result = await options.schedulerPool.query<{
+    queued: number;
+    processing: number;
+    tenants: number;
+    oldest_seconds: number;
+  }>(
+    `SELECT count(*) FILTER (WHERE lease_until IS NULL AND next_attempt_at <= now())::int AS queued,
+            count(*) FILTER (WHERE lease_until > now())::int AS processing,
+            count(DISTINCT tenant_id) FILTER (WHERE lease_until > now())::int AS tenants,
+            coalesce(extract(epoch FROM now() - min(enqueued_at)
+              FILTER (WHERE lease_until IS NULL)), 0)::float8 AS oldest_seconds
+     FROM territorial_analysis_queue`,
+  );
+  const row = result.rows[0];
+  if (!row) return;
+  options.metrics.queued.set(row.queued);
+  options.metrics.processing.set(row.processing);
+  options.metrics.activeTenants.set(row.tenants);
+  options.metrics.oldestQueuedSeconds.set(row.oldest_seconds);
+}
+
+/**
+ * DB-authoritative scheduler. Each replica claims fair work into its own
+ * bounded in-memory set, renews leases while the analysis runs, recovers
+ * expired leases, and relies on JetStream only as a wake-up.
+ */
+export function startTerritorialScheduler(
+  options: TerritorialSchedulerOptions,
+): TerritorialSchedulerHandle {
+  const active = new Map<string, ActiveJob>();
+  let stopped = false;
+  let tickTimer: ReturnType<typeof setInterval> | null = null;
+  let recoveryTimer: ReturnType<typeof setInterval> | null = null;
+  let ticking = false;
+  let recovering = false;
+
+  const renew = async (job: ActiveJob): Promise<void> => {
+    if (job.leaseLost || stopped) return;
+    try {
+      const [queueOk, assessmentOk] = await Promise.all([
+        renewQueueLease(options.schedulerPool, {
+          assessmentId: job.claim.assessmentId,
+          leaseToken: job.claim.leaseToken,
+          leaseSeconds: options.config.leaseSeconds,
+        }),
+        renewAssessmentLease(options.geospatialPool, {
+          tenantId: job.claim.tenantId,
+          assessmentId: job.claim.assessmentId,
+          leaseToken: job.claim.leaseToken,
+          leaseSeconds: options.config.leaseSeconds,
+        }),
+      ]);
+      if (!queueOk || !assessmentOk) {
+        job.leaseLost = true;
+        if (job.renewTimer) clearInterval(job.renewTimer);
+        job.renewTimer = null;
+        options.metrics?.leaseRenewals.inc({ outcome: "lost" });
+        options.logger.warn(
+          {
+            assessmentId: job.claim.assessmentId,
+            tenantId: job.claim.tenantId,
+          },
+          "territorial lease lost; the result will be discarded",
+        );
+        return;
+      }
+      options.metrics?.leaseRenewals.inc({ outcome: "renewed" });
+    } catch (error) {
+      // Transient database error: keep renewing until the lease expires.
+      options.logger.warn(
+        { err: error, assessmentId: job.claim.assessmentId },
+        "territorial lease renewal failed",
+      );
+    }
+  };
+
+  const launch = (claim: TerritorialClaim): void => {
+    const job: ActiveJob = {
+      claim,
+      leaseLost: false,
+      renewTimer: null,
+      promise: Promise.resolve(),
+    };
+    active.set(claim.assessmentId, job);
+    job.promise = (async () => {
+      job.renewTimer = setInterval(
+        () => void renew(job),
+        options.config.leaseRenewMs,
+      );
+      try {
+        await executeTerritorialJob(options, {
+          ...claim,
+          leaseSeconds: options.config.leaseSeconds,
+        });
+      } catch (error) {
+        if (job.leaseLost) return;
+        try {
+          if (claim.attempts >= options.config.maxAttempts) {
+            await failTerritorialAnalysis(options, {
+              tenantId: claim.tenantId,
+              assessmentId: claim.assessmentId,
+              generation: claim.generation,
+              leaseToken: claim.leaseToken,
+              correlationId: claim.correlationId,
+              error,
+            });
+            options.metrics?.jobs.inc({ outcome: "failed" });
+          } else {
+            const backoff =
+              options.config.retryBaseMs * 2 ** Math.max(0, claim.attempts - 1);
+            await releaseQueueLease(options.schedulerPool, {
+              assessmentId: claim.assessmentId,
+              leaseToken: claim.leaseToken,
+              retryInMs: backoff,
+              error: boundedErrorSummary(error),
+            });
+            options.metrics?.retries.inc();
+          }
+        } catch (bookkeepingError) {
+          options.logger.error(
+            { err: bookkeepingError, assessmentId: claim.assessmentId },
+            "territorial retry bookkeeping failed; recovery will requeue",
+          );
+        }
+      } finally {
+        if (job.renewTimer) clearInterval(job.renewTimer);
+        active.delete(claim.assessmentId);
+        wake();
+      }
+    })();
+  };
+
+  const tick = async (): Promise<void> => {
+    if (stopped || ticking) return;
+    ticking = true;
+    try {
+      while (!stopped && active.size < options.config.globalConcurrency) {
+        const claim = await claimFairJob(options.schedulerPool, {
+          owner: options.owner,
+          leaseSeconds: options.config.leaseSeconds,
+          perTenantConcurrency: options.config.perTenantConcurrency,
+        });
+        if (claim.status === "empty") break;
+        launch(claim);
+      }
+      await updateQueueMetrics(options);
+    } catch (error) {
+      options.logger.error({ err: error }, "territorial scheduler tick failed");
+    } finally {
+      ticking = false;
+    }
+  };
+
+  const wake = (): void => {
+    void tick();
+  };
+
+  const recover = async (): Promise<void> => {
+    if (stopped || recovering) return;
+    recovering = true;
+    try {
+      await recoverExpiredLeases(options);
+    } finally {
+      recovering = false;
+    }
+  };
+  return {
+    wake,
+    start: () => {
+      tickTimer = setInterval(() => void tick(), options.config.tickMs);
+      recoveryTimer = setInterval(
+        () => void recover(),
+        options.config.recoveryIntervalMs,
+      );
+      void recover();
+      void tick();
+    },
+    stop: async () => {
+      stopped = true;
+      if (tickTimer) clearInterval(tickTimer);
+      if (recoveryTimer) clearInterval(recoveryTimer);
+      const jobs = [...active.values()];
+      for (const job of jobs) {
+        if (job.renewTimer) clearInterval(job.renewTimer);
+        await Promise.allSettled([
+          releaseQueueLease(options.schedulerPool, {
+            assessmentId: job.claim.assessmentId,
+            leaseToken: job.claim.leaseToken,
+            retryInMs: 0,
+            error: "Worker shutdown",
+          }),
+          releaseTerritorialAnalysis(options, {
+            tenantId: job.claim.tenantId,
+            assessmentId: job.claim.assessmentId,
+            generation: job.claim.generation,
+            leaseToken: job.claim.leaseToken,
+            error: new Error("Worker shutdown"),
+          }),
+        ]);
+      }
+      await Promise.race([
+        Promise.allSettled(jobs.map((job) => job.promise)),
+        new Promise((resolve) => setTimeout(resolve, 5_000)),
+      ]);
+    },
+    activeCount: () => active.size,
+  };
+}
+
+async function requeueExpiredAssessment(
+  options: TerritorialSchedulerOptions,
+  input: {
+    tenantId: string;
+    assessmentId: string;
+    generation: number;
+    correlationId: string;
+  },
+): Promise<void> {
+  await withTenantTransaction(
+    options.geospatialPool,
+    systemScope(input.tenantId),
+    async (client) => {
+      const updated = await client.query<{ version: number }>(
+        `UPDATE territorial_assessments
+         SET analysis_status = 'queued', analysis_lease_token = NULL,
+             analysis_lease_until = NULL,
+             analysis_error = 'Recovered after processing lease expiry',
+             version = version + 1, updated_at = now()
+         WHERE id = $1 AND tenant_id = $2
+           AND analysis_generation = $3
+           AND analysis_status = 'processing'
+         RETURNING version`,
+        [input.assessmentId, input.tenantId, input.generation],
+      );
+      const row = updated.rows[0];
+      if (!row) return;
+      const event = buildAnalysisEvent({
+        eventType: "geospatial.territorial-assessment.analysis.requested",
+        tenantId: input.tenantId,
+        assessmentId: input.assessmentId,
+        version: row.version,
+        generation: input.generation,
+        correlationId: input.correlationId,
+        data: { recovered: true },
+      });
+      await insertOutbox(client, event);
+    },
+  );
 }
 
 export interface TerritorialLoopHandle {
@@ -814,21 +1300,22 @@ export interface TerritorialLoopHandle {
 }
 
 /**
- * Dedicated pull consumer loop: one message at a time bounds worker and
- * database concurrency, and JetStream redelivery provides fairness across
- * tenants without an unbounded queue consumer.
+ * Wake-up consumer: validates the durable event, nudges the scheduler, and
+ * acknowledges. A lost message is harmless because the queue is reconciled
+ * by the scheduler tick and recovery sweep.
  */
-export function startTerritorialAnalysisLoop(options: {
+export function startTerritorialWakeConsumer(options: {
   js: JetStreamClient;
   consumer: Consumer;
   deps: TerritorialAnalysisDeps;
+  onWake: () => void;
 }): TerritorialLoopHandle {
   let stopped = false;
   const running = (async () => {
     while (!stopped) {
       try {
         const messages = await options.consumer.fetch({
-          max_messages: 1,
+          max_messages: 4,
           expires: 2_000,
         });
         for await (const message of messages) {
@@ -836,8 +1323,9 @@ export function startTerritorialAnalysisLoop(options: {
           await handleTerritorialMessage(
             {
               ...options.deps,
-              publishDeadLetter: (subject, raw) =>
-                publishDeadLetter(options.js, subject, raw),
+              onWake: options.onWake,
+              publishDeadLetter: (subject, raw, metadata) =>
+                publishDeadLetter(options.js, subject, raw, metadata),
             },
             message,
           );
@@ -846,7 +1334,7 @@ export function startTerritorialAnalysisLoop(options: {
         if (stopped) return;
         options.deps.logger.error(
           { err: error },
-          "territorial consumer fetch failed",
+          "territorial wake consumer fetch failed",
         );
         await new Promise((resolve) => setTimeout(resolve, 1_000));
       }
@@ -862,4 +1350,108 @@ export function startTerritorialAnalysisLoop(options: {
       ]);
     },
   };
+}
+
+export function territorialSchedulerConfig(
+  env: NodeJS.ProcessEnv = process.env,
+): TerritorialSchedulerConfig {
+  const int = (name: string, fallback: number): number => {
+    const value = Number(env[name]);
+    return Number.isInteger(value) && value > 0 ? value : fallback;
+  };
+  return {
+    globalConcurrency: int(
+      "TERRITORIAL_GLOBAL_CONCURRENCY",
+      TERRITORIAL_GLOBAL_CONCURRENCY,
+    ),
+    perTenantConcurrency: int(
+      "TERRITORIAL_PER_TENANT_CONCURRENCY",
+      TERRITORIAL_PER_TENANT_CONCURRENCY,
+    ),
+    leaseSeconds: int("TERRITORIAL_LEASE_SECONDS", TERRITORIAL_LEASE_SECONDS),
+    leaseRenewMs: int("TERRITORIAL_LEASE_RENEW_MS", TERRITORIAL_LEASE_RENEW_MS),
+    maxAttempts: int("TERRITORIAL_MAX_ATTEMPTS", TERRITORIAL_MAX_ATTEMPTS),
+    retryBaseMs: int("TERRITORIAL_RETRY_BASE_MS", TERRITORIAL_RETRY_BASE_MS),
+    tickMs: int("TERRITORIAL_TICK_MS", TERRITORIAL_TICK_MS),
+    recoveryIntervalMs: int(
+      "TERRITORIAL_RECOVERY_INTERVAL_MS",
+      TERRITORIAL_RECOVERY_INTERVAL_MS,
+    ),
+  };
+}
+
+/**
+ * Requeues or terminally fails jobs whose processing lease expired, writing
+ * the durable event required for a new delivery. Safe to run concurrently:
+ * the lease-token update elects one recoverer per row.
+ */
+export async function recoverExpiredLeases(
+  options: TerritorialSchedulerOptions,
+): Promise<void> {
+    const expired = await options.schedulerPool.query<{
+      assessment_id: string;
+      tenant_id: string;
+      generation: number;
+      attempts: number;
+      lease_token: string;
+      correlation_id: string;
+    }>(
+      `SELECT assessment_id, tenant_id, generation, attempts, lease_token,
+              correlation_id
+       FROM territorial_analysis_queue
+       WHERE lease_until < now()
+       ORDER BY lease_until ASC
+       LIMIT 20`,
+    );
+    for (const row of expired.rows) {
+      const terminal = row.attempts >= options.config.maxAttempts;
+      const backoff = terminal
+        ? 0
+        : options.config.retryBaseMs * 2 ** Math.max(0, row.attempts - 1);
+      const cleared = await options.schedulerPool.query(
+        `UPDATE territorial_analysis_queue
+         SET lease_token = NULL, lease_owner = NULL, lease_until = NULL,
+             next_attempt_at = now() + make_interval(secs => $3),
+             last_error = 'Processing lease expired', updated_at = now()
+         WHERE assessment_id = $1 AND lease_token = $2
+           AND lease_until < now()`,
+        [row.assessment_id, row.lease_token, secondsFromMs(backoff)],
+      );
+      if ((cleared.rowCount ?? 0) !== 1) continue;
+      try {
+        if (terminal) {
+          await failTerritorialAnalysis(options, {
+            tenantId: row.tenant_id,
+            assessmentId: row.assessment_id,
+            generation: row.generation,
+            leaseToken: row.lease_token,
+            correlationId: row.correlation_id,
+            error: new Error("Processing lease expired"),
+          });
+          options.metrics?.recoveries.inc({ outcome: "failed" });
+        } else {
+          await requeueExpiredAssessment(options, {
+            tenantId: row.tenant_id,
+            assessmentId: row.assessment_id,
+            generation: row.generation,
+            correlationId: row.correlation_id,
+          });
+          options.metrics?.recoveries.inc({ outcome: "requeued" });
+        }
+        options.logger.warn(
+          {
+            assessmentId: row.assessment_id,
+            tenantId: row.tenant_id,
+            generation: row.generation,
+            terminal,
+          },
+          "recovered expired territorial lease",
+        );
+      } catch (error) {
+        options.logger.error(
+          { err: error, assessmentId: row.assessment_id },
+          "territorial recovery failed; will retry",
+        );
+      }
+    }
 }

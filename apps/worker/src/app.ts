@@ -15,12 +15,16 @@ import {
   publishEvent,
   startAuditConsumerLoop,
 } from "./nats.ts";
+import { randomUUID } from "node:crypto";
+import { hostname } from "node:os";
 import { startOutboxRelay } from "./outbox-relay.ts";
 import { projectEvent } from "./audit-consumer.ts";
 import { startImportConsumerLoop } from "./geospatial-import.ts";
 import {
   createTerritorialAnalysisMetrics,
-  startTerritorialAnalysisLoop,
+  startTerritorialScheduler,
+  startTerritorialWakeConsumer,
+  territorialSchedulerConfig,
 } from "./territorial-analysis.ts";
 import { auditQuerySchema, listAuditEvents } from "./audit-read.ts";
 
@@ -30,6 +34,7 @@ export interface WorkerAppOptions {
   relayDatabaseUrl?: string;
   geospatialDatabaseUrl?: string;
   geospatialRelayDatabaseUrl?: string;
+  geospatialSchedulerDatabaseUrl?: string;
   documentsRelayDatabaseUrl?: string;
   redisUrl?: string;
   natsUrl?: string;
@@ -75,6 +80,13 @@ export async function buildWorkerApp(
     applicationName: "civitas-worker-documents-relay",
     max: 3,
   });
+  const schedulerPool = createPool({
+    connectionString:
+      options.geospatialSchedulerDatabaseUrl ??
+      config.geospatialSchedulerDatabaseUrl,
+    applicationName: "civitas-worker-territorial-scheduler",
+    max: 4,
+  });
   const verifyToken = await createTokenVerifier({
     publicKeyBase64: config.publicKeyBase64,
   });
@@ -107,6 +119,14 @@ export async function buildWorkerApp(
         name: "territorial-consumer",
         check: async () => {
           await territorialConsumer.info();
+        },
+      },
+      {
+        name: "territorial-scheduler",
+        check: async () => {
+          await schedulerPool.query(
+            "SELECT count(*) FROM territorial_analysis_queue",
+          );
         },
       },
       {
@@ -163,15 +183,27 @@ export async function buildWorkerApp(
     consumer: importConsumer,
     deps: { geospatialPool, publishRealtime, logger: app.log },
   });
-  const territorialLoop = startTerritorialAnalysisLoop({
+  const territorialMetrics = createTerritorialAnalysisMetrics(metrics);
+  const territorialScheduler = startTerritorialScheduler({
+    schedulerPool,
+    geospatialPool,
+    publishRealtime,
+    logger: app.log,
+    metrics: territorialMetrics,
+    config: territorialSchedulerConfig(),
+    owner: `worker-${hostname()}-${process.pid}-${randomUUID().slice(0, 8)}`,
+  });
+  territorialScheduler.start();
+  const territorialLoop = startTerritorialWakeConsumer({
     js,
     consumer: territorialConsumer,
     deps: {
       geospatialPool,
       publishRealtime,
       logger: app.log,
-      metrics: createTerritorialAnalysisMetrics(metrics),
+      metrics: territorialMetrics,
     },
+    onWake: territorialScheduler.wake,
   });
 
   app.addHook("onClose", async () => {
@@ -181,6 +213,7 @@ export async function buildWorkerApp(
     await auditLoop.stop();
     await importLoop.stop();
     await territorialLoop.stop();
+    await territorialScheduler.stop();
     await nc.drain();
     if (redis.isOpen) await redis.quit();
     await auditPool.end();
@@ -188,6 +221,7 @@ export async function buildWorkerApp(
     await geospatialPool.end();
     await geospatialRelayPool.end();
     await documentsRelayPool.end();
+    await schedulerPool.end();
   });
 
   return { app, auditPool, relayPool, geospatialPool };

@@ -33,6 +33,7 @@
     "load:fairness": "node --env-file=.env --import tsx scripts/fairness-test.ts"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@types/node": "26.6.12",
     "@types/pg": "8.23.1",
     "@types/ws": "8.18.2",
