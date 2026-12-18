@@ -1,4 +1,9 @@
-import type { Layer, ListLayersResponse } from "@civitas/contracts";
+import { headers } from "next/headers";
+import type {
+  Layer,
+  ListLayersResponse,
+  ListPublicSupportPointsResponse,
+} from "@civitas/contracts";
 import { geospatialUrl } from "./env.ts";
 
 export async function fetchLayers(accessToken: string): Promise<Layer[]> {
@@ -12,5 +17,26 @@ export async function fetchLayers(accessToken: string): Promise<Layer[]> {
     return ((await response.json()) as ListLayersResponse).items;
   } catch {
     return [];
+  }
+}
+
+/**
+ * Public read path: no credential. The tenant is resolved by the geospatial
+ * service from the forwarded host; only active points are returned.
+ */
+export async function fetchPublicSupportPoints(): Promise<ListPublicSupportPointsResponse> {
+  const requestHeaders = await headers();
+  const host =
+    requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "";
+  try {
+    const response = await fetch(`${geospatialUrl()}/public/support-points`, {
+      headers: { "x-forwarded-host": host },
+      cache: "no-store",
+      signal: AbortSignal.timeout(2_000),
+    });
+    if (!response.ok) return { tenantName: "", items: [] };
+    return (await response.json()) as ListPublicSupportPointsResponse;
+  } catch {
+    return { tenantName: "", items: [] };
   }
 }

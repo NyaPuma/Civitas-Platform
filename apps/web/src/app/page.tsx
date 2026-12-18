@@ -55,6 +55,9 @@ export default async function HomePage() {
           <h1>{tenant.name}</h1>
         </div>
         <nav className="masthead-actions">
+          <Link className="button ghost" href="/support-points">
+            Support points
+          </Link>
           {session ? (
             <>
               <Link className="button ghost" href="/map">

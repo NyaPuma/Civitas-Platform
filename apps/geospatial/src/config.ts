@@ -13,6 +13,7 @@ export interface GeospatialConfig {
   rateLimitPerMinute: number;
   tenantConcurrencyLimit: number;
   tenantQueueLimit: number;
+  identityUrl: string;
 }
 
 export function loadGeospatialConfig(): GeospatialConfig {
@@ -28,5 +29,6 @@ export function loadGeospatialConfig(): GeospatialConfig {
     rateLimitPerMinute: envInt("RATE_LIMIT_HTTP_PER_MINUTE", 600),
     tenantConcurrencyLimit: envInt("TENANT_CONCURRENCY_LIMIT", 2),
     tenantQueueLimit: envInt("TENANT_QUEUE_LIMIT", 20),
+    identityUrl: env("IDENTITY_URL", "http://127.0.0.1:4001"),
   };
 }

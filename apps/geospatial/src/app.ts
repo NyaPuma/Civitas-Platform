@@ -9,7 +9,10 @@ import {
   type TokenVerifier,
 } from "@civitas/service-kit";
 import type { GeospatialConfig } from "./config.ts";
+import { createHostResolver, type TenantResolver } from "@civitas/tenancy";
 import { registerLayerRoutes } from "./routes/layers.ts";
+import { registerPublicRoutes } from "./routes/public.ts";
+import { registerSupportPointRoutes } from "./routes/support-points.ts";
 import { registerImportRoutes } from "./routes/imports.ts";
 import { TileCache } from "./tile-cache.ts";
 
@@ -18,6 +21,7 @@ export interface GeospatialAppOptions {
   databaseUrl?: string;
   uploadDir?: string;
   redisUrl?: string | null;
+  resolveTenant?: TenantResolver;
   logLevel?: string;
 }
 
@@ -92,6 +96,13 @@ export async function buildGeospatialApp(
     maxQueuedPerTenant: config.tenantQueueLimit,
   });
   registerLayerRoutes(app, { pool, verifyToken, tileCache, bulkhead });
+  registerSupportPointRoutes(app, { pool, verifyToken });
+  registerPublicRoutes(app, {
+    pool,
+    resolveTenant:
+      options.resolveTenant ?? createHostResolver(config.identityUrl),
+    trustProxy: config.trustProxy,
+  });
   registerImportRoutes(app, {
     pool,
     verifyToken,

@@ -1,0 +1,160 @@
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import {
+  createGeospatialTestApp,
+  integrationEnabled,
+  migrateGeospatialTestDatabase,
+  newTenantFixture,
+  resetGeospatialTestDatabase,
+  tokenFor,
+  type GeospatialTestApp,
+  type TenantFixture,
+} from "../helpers.ts";
+
+describe.skipIf(!integrationEnabled)("support points", () => {
+  let test: GeospatialTestApp;
+  let beta: TenantFixture;
+  let alphaToken: string;
+  let betaToken: string;
+
+  beforeAll(async () => {
+    await migrateGeospatialTestDatabase();
+    test = await createGeospatialTestApp();
+    beta = newTenantFixture();
+    alphaToken = await tokenFor(test.keys, test.alpha);
+    betaToken = await tokenFor(test.keys, beta);
+  });
+
+  afterAll(async () => {
+    await test?.built.app.close();
+  });
+
+  beforeEach(async () => {
+    await resetGeospatialTestDatabase();
+  });
+
+  const auth = (token: string) => ({ authorization: `Bearer ${token}` });
+
+  async function createPoint(
+    token = alphaToken,
+    body: Record<string, unknown> = {
+      name: "Riverside shelter",
+      kind: "shelter",
+      capacity: 120,
+      contact: "555-0100",
+      lon: -8.6,
+      lat: 41.2,
+    },
+  ): Promise<{ id: string; version: number; active: boolean }> {
+    const response = await test.built.app.inject({
+      method: "POST",
+      url: "/support-points",
+      headers: auth(token),
+      payload: body,
+    });
+    expect(response.statusCode).toBe(201);
+    return response.json() as { id: string; version: number; active: boolean };
+  }
+
+  it("creates and lists support points for the owning tenant only", async () => {
+    await createPoint();
+    const own = await test.built.app.inject({
+      method: "GET",
+      url: "/support-points",
+      headers: auth(alphaToken),
+    });
+    const items = (own.json() as { items: Array<{ name: string; lon: number }> }).items;
+    expect(items.map((item) => item.name)).toEqual(["Riverside shelter"]);
+    expect(items[0]?.lon).toBeCloseTo(-8.6);
+    const other = await test.built.app.inject({
+      method: "GET",
+      url: "/support-points",
+      headers: auth(betaToken),
+    });
+    expect((other.json() as { items: unknown[] }).items).toHaveLength(0);
+  });
+
+  it("updates activation with optimistic concurrency", async () => {
+    const point = await createPoint();
+    const deactivated = await test.built.app.inject({
+      method: "PATCH",
+      url: `/support-points/${point.id}`,
+      headers: auth(alphaToken),
+      payload: { active: false, expectedVersion: 1 },
+    });
+    expect(deactivated.statusCode).toBe(200);
+    expect((deactivated.json() as { active: boolean }).active).toBe(false);
+    const stale = await test.built.app.inject({
+      method: "PATCH",
+      url: `/support-points/${point.id}`,
+      headers: auth(alphaToken),
+      payload: { active: true, expectedVersion: 1 },
+    });
+    expect(stale.statusCode).toBe(409);
+  });
+
+  it("rejects cross-tenant updates", async () => {
+    const point = await createPoint();
+    const response = await test.built.app.inject({
+      method: "PATCH",
+      url: `/support-points/${point.id}`,
+      headers: auth(betaToken),
+      payload: { active: false, expectedVersion: 1 },
+    });
+    expect(response.statusCode).toBe(404);
+  });
+
+  it("rejects writes from a read-only role", async () => {
+    const viewerToken = await tokenFor(
+      test.keys,
+      test.alpha,
+      ["support-points:read"],
+      "viewer",
+    );
+    const response = await test.built.app.inject({
+      method: "POST",
+      url: "/support-points",
+      headers: auth(viewerToken),
+      payload: { name: "Viewer point", kind: "other", lon: 0, lat: 0 },
+    });
+    expect(response.statusCode).toBe(403);
+  });
+
+  it("public endpoint exposes active points without contacts", async () => {
+    await createPoint();
+    const hidden = await createPoint(alphaToken, {
+      name: "Old shelter",
+      kind: "shelter",
+      lon: -8.5,
+      lat: 41.1,
+    });
+    await test.built.app.inject({
+      method: "PATCH",
+      url: `/support-points/${hidden.id}`,
+      headers: auth(alphaToken),
+      payload: { active: false, expectedVersion: 1 },
+    });
+    const response = await test.built.app.inject({
+      method: "GET",
+      url: "/public/support-points",
+      headers: { host: "alpha.test" },
+    });
+    expect(response.statusCode).toBe(200);
+    const body = response.json() as {
+      tenantName: string;
+      items: Array<{ name: string }>;
+    };
+    expect(body.tenantName).toBe("Alpha");
+    expect(body.items.map((item) => item.name)).toEqual(["Riverside shelter"]);
+    expect(response.body).not.toContain("555-0100");
+    expect(response.body).not.toContain("Old shelter");
+  });
+
+  it("public endpoint fails closed for an unknown host", async () => {
+    const response = await test.built.app.inject({
+      method: "GET",
+      url: "/public/support-points",
+      headers: { host: "unknown.test" },
+    });
+    expect(response.statusCode).toBe(404);
+  });
+});

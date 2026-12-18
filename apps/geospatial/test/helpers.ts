@@ -24,7 +24,7 @@ export async function resetGeospatialTestDatabase(): Promise<void> {
   await client.connect();
   try {
     await client.query(
-      "TRUNCATE TABLE layers, import_jobs, layer_features, outbox CASCADE",
+      "TRUNCATE TABLE layers, import_jobs, layer_features, outbox, support_points CASCADE",
     );
   } finally {
     await client.end();
@@ -35,10 +35,12 @@ export interface GeospatialTestApp {
   built: GeospatialApp;
   keys: TestKeys;
   uploadDir: string;
+  alpha: TenantFixture;
 }
 
 export async function createGeospatialTestApp(): Promise<GeospatialTestApp> {
   const keys = await createTestKeys();
+  const alpha = newTenantFixture();
   const uploadDir = await mkdtemp(path.join(tmpdir(), "civitas-uploads-"));
   const built = await buildGeospatialApp({
     config: {
@@ -52,10 +54,15 @@ export async function createGeospatialTestApp(): Promise<GeospatialTestApp> {
       rateLimitPerMinute: 600,
       tenantConcurrencyLimit: 2,
       tenantQueueLimit: 20,
+      identityUrl: "http://127.0.0.1:1",
     },
+    resolveTenant: async (host) =>
+      host === "alpha.test"
+        ? { tenantId: alpha.tenantId, status: "active", slug: "alpha", name: "Alpha" }
+        : null,
     logLevel: process.env.TEST_LOG_LEVEL ?? "silent",
   });
-  return { built, keys, uploadDir };
+  return { built, keys, uploadDir, alpha };
 }
 
 export interface TenantFixture {
@@ -147,6 +154,8 @@ export async function tokenFor(
     "layers:read",
     "layers:write",
     "layers:import",
+    "support-points:read",
+    "support-points:write",
   ],
   role: "tenant_admin" | "operator" | "viewer" = "tenant_admin",
 ): Promise<string> {
