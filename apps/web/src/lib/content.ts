@@ -1,5 +1,9 @@
 import { headers } from "next/headers";
-import type { ListPublicNoticesResponse } from "@civitas/contracts";
+import type {
+  ListNoticesResponse,
+  ListPublicNoticesResponse,
+  Notice,
+} from "@civitas/contracts";
 import { contentUrl } from "./env.ts";
 
 /**
@@ -20,5 +24,19 @@ export async function fetchPublicNotices(): Promise<ListPublicNoticesResponse> {
     return (await response.json()) as ListPublicNoticesResponse;
   } catch {
     return { tenantName: "", items: [] };
+  }
+}
+
+export async function fetchNotices(accessToken: string): Promise<Notice[]> {
+  try {
+    const response = await fetch(`${contentUrl()}/notices`, {
+      headers: { authorization: `Bearer ${accessToken}` },
+      cache: "no-store",
+      signal: AbortSignal.timeout(2_000),
+    });
+    if (!response.ok) return [];
+    return ((await response.json()) as ListNoticesResponse).items;
+  } catch {
+    return [];
   }
 }

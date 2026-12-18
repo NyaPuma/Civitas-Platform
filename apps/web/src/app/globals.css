@@ -465,3 +465,19 @@ p {
   background: #fbe1e2;
   color: var(--danger);
 }
+
+.field textarea {
+  background: #fbfcfb;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  font: inherit;
+  padding: 0.55rem 0.65rem;
+  resize: vertical;
+}
+
+.field textarea:focus-visible {
+  border-color: var(--accent);
+  outline: 2px solid #b9d8c8;
+  outline-offset: 1px;
+}
