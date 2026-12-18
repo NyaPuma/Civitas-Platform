@@ -1,9 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import type { Layer, SupportPoint } from "@civitas/contracts";
+import type {
+  Layer,
+  ListSupportPointsResponse,
+  SupportPoint,
+} from "@civitas/contracts";
 import { useRealtime } from "@/lib/use-realtime";
-import { MapCanvas, supportPointColor, type Viewport } from "./map-canvas";
+import { supportPointColor } from "@/lib/support-points-map";
+import { MapCanvas, type Viewport } from "./map-canvas";
 
 interface MapFeature {
   type: "Feature";
@@ -24,6 +29,8 @@ export function MapExplorer({
   realtimePort,
 }: MapExplorerProps) {
   const [layers, setLayers] = useState<Layer[]>(initialLayers);
+  const [supportPointsState, setSupportPointsState] =
+    useState<SupportPoint[]>(supportPoints);
   const [selectedLayerId, setSelectedLayerId] = useState<string | null>(
     initialLayers[0]?.id ?? null,
   );
@@ -88,6 +95,18 @@ export function MapExplorer({
     setLayers(body.items);
   }, []);
 
+  const refreshSupportPoints = useCallback(async () => {
+    const response = await fetch("/api/support-points", { cache: "no-store" });
+    if (!response.ok) return;
+    const body = (await response.json()) as ListSupportPointsResponse;
+    setSupportPointsState(body.items);
+  }, []);
+
+  const refreshAll = useCallback(async () => {
+    await Promise.all([refreshLayers(), refreshSupportPoints()]);
+    await loadFeatures();
+  }, [loadFeatures, refreshLayers, refreshSupportPoints]);
+
   const connection = useRealtime({
     port: realtimePort,
     topic: "geospatial-layers",
@@ -114,25 +133,30 @@ export function MapExplorer({
             ))}
           </select>
         </label>
-        <div className="feed-status">
-          <span
-            className={`dot ${connection === "live" ? "dot-live" : connection === "connecting" ? "dot-pending" : "dot-offline"}`}
-            aria-hidden="true"
-          />
-          <span className="muted">
-            {connection === "live"
-              ? "Live layer updates"
-              : connection === "connecting"
-                ? "Connecting…"
-                : "Offline - reconnecting"}
-          </span>
+        <div className="masthead-actions">
+          <div className="feed-status">
+            <span
+              className={`dot ${connection === "live" ? "dot-live" : connection === "connecting" ? "dot-pending" : "dot-offline"}`}
+              aria-hidden="true"
+            />
+            <span className="muted">
+              {connection === "live"
+                ? "Live layer updates"
+                : connection === "connecting"
+                  ? "Connecting…"
+                  : "Offline - reconnecting"}
+            </span>
+          </div>
+          <button className="button ghost" type="button" onClick={() => void refreshAll()}>
+            Refresh data
+          </button>
         </div>
       </div>
 
       <MapCanvas
         key={selectedLayer?.id ?? "none"}
         layer={selectedLayer ?? null}
-        supportPoints={supportPoints}
+        supportPoints={supportPointsState}
         onViewportChange={onViewportChange}
       />
 
@@ -174,12 +198,12 @@ export function MapExplorer({
 
       <section aria-labelledby="support-points-heading">
         <h3 id="support-points-heading">Support points</h3>
-        {supportPoints.length === 0 ? (
+        {supportPointsState.length === 0 ? (
           <p className="muted">No support points registered.</p>
         ) : (
           <>
             <ul className="legend">
-              {[...new Set(supportPoints.map((point) => point.kind))].map((kind) => (
+              {[...new Set(supportPointsState.map((point) => point.kind))].map((kind) => (
                 <li key={kind} className="legend-item">
                   <span
                     className="legend-swatch"
@@ -191,7 +215,7 @@ export function MapExplorer({
               ))}
             </ul>
             <ul className="feature-list">
-              {supportPoints.map((point) => (
+              {supportPointsState.map((point) => (
                 <li key={point.id} className="feature-item">
                   <span className="badge">{point.kind.replace("_", " ")}</span>
                   <strong>{point.name}</strong>

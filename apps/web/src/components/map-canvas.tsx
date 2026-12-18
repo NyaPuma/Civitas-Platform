@@ -1,8 +1,12 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { Map as MapLibreMap } from "maplibre-gl";
+import type { GeoJSONSource, Map as MapLibreMap } from "maplibre-gl";
 import type { Layer, SupportPoint } from "@civitas/contracts";
+import {
+  SUPPORT_COLORS,
+  supportPointsToFeatureCollection,
+} from "@/lib/support-points-map";
 
 export interface Viewport {
   bbox: [number, number, number, number];
@@ -22,20 +26,10 @@ export interface MapCanvasProps {
   onViewportChange: (viewport: Viewport) => void;
 }
 
-const SUPPORT_COLORS = {
-  shelter: "#1d6b4f",
-  meeting_point: "#2f5d8a",
-  health_facility: "#a4262c",
-  fire_station: "#9a4a12",
-  police_station: "#4a3b8a",
-  other: "#5b6b61",
-} as const;
-
-export function supportPointColor(kind: string): string {
-  return (
-    (SUPPORT_COLORS as Record<string, string | undefined>)[kind] ??
-    SUPPORT_COLORS.other
-  );
+export interface MapCanvasProps {
+  layer: Layer | null;
+  supportPoints: SupportPoint[];
+  onViewportChange: (viewport: Viewport) => void;
 }
 
 /**
@@ -48,6 +42,7 @@ export function MapCanvas({
   onViewportChange,
 }: MapCanvasProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const mapRef = useRef<MapLibreMap | null>(null);
 
   useEffect(() => {
     const currentLayer = layer;
@@ -83,14 +78,7 @@ export function MapCanvas({
             },
             "support-points": {
               type: "geojson",
-              data: {
-                type: "FeatureCollection",
-                features: supportPoints.map((point) => ({
-                  type: "Feature",
-                  properties: { kind: point.kind, name: point.name },
-                  geometry: { type: "Point", coordinates: [point.lon, point.lat] },
-                })),
-              },
+              data: supportPointsToFeatureCollection(supportPoints),
             },
           },
           layers: [
@@ -158,6 +146,7 @@ export function MapCanvas({
         attributionControl: { compact: true },
       });
       map = instance;
+      mapRef.current = instance;
       instance.addControl(new maplibregl.NavigationControl(), "top-left");
       instance.addControl(new maplibregl.ScaleControl(), "bottom-left");
       const report = () => {
@@ -180,8 +169,18 @@ export function MapCanvas({
       disposed = true;
       map?.remove();
       map = null;
+      mapRef.current = null;
     };
   }, [layer, onViewportChange]);
+
+  // The map is created once per layer; push new support-point data into the
+  // existing GeoJSON source instead of recreating the map.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    const source = map.getSource("support-points") as GeoJSONSource | undefined;
+    source?.setData(supportPointsToFeatureCollection(supportPoints));
+  }, [supportPoints]);
 
   if (!layer) {
     return (
