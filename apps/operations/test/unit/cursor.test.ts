@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { BadRequestError } from "@civitas/service-kit";
-import { decodeCursor, encodeCursor } from "../../src/incidents.ts";
+import { decodeCursor, encodeCursor } from "../../src/pagination.ts";
 
 describe("pagination cursor", () => {
   it("round-trips", () => {

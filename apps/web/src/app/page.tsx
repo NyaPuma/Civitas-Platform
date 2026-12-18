@@ -56,6 +56,9 @@ export default async function HomePage() {
               <Link className="button ghost" href="/map">
                 Operational map
               </Link>
+              <Link className="button ghost" href="/resources">
+                Resources
+              </Link>
               <form action="/api/auth/logout" method="post">
                 <button className="button ghost" type="submit">
                   Sign out

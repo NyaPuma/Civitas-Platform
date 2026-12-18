@@ -19,6 +19,7 @@ export interface AuditConsumerDeps {
 
 export function realtimeTopicFor(eventType: string): RealtimeTopic {
   if (eventType.startsWith("operations.incident.")) return "operational-feed";
+  if (eventType.startsWith("operations.resource.")) return "resources";
   if (eventType.startsWith("geospatial.")) return "geospatial-layers";
   return "admin";
 }

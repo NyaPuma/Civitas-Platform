@@ -7,6 +7,7 @@ import {
 } from "@civitas/service-kit";
 import type { OperationsConfig } from "./config.ts";
 import { registerIncidentRoutes } from "./routes/incidents.ts";
+import { registerResourceRoutes } from "./routes/resources.ts";
 
 export interface OperationsAppOptions {
   config: OperationsConfig;
@@ -45,5 +46,6 @@ export async function buildOperationsApp(
     ],
   });
   registerIncidentRoutes(app, { pool, verifyToken });
+  registerResourceRoutes(app, { pool, verifyToken });
   return { app, pool, verifyToken };
 }

@@ -21,7 +21,7 @@ export async function resetOperationsTestDatabase(): Promise<void> {
   const client = new pg.Client({ connectionString: migrationUrl });
   await client.connect();
   try {
-    await client.query("TRUNCATE TABLE incidents, outbox");
+    await client.query("TRUNCATE TABLE incidents, resources, outbox");
   } finally {
     await client.end();
   }
@@ -77,7 +77,13 @@ export async function seedIncident(
 export async function tokenFor(
   keys: TestKeys,
   tenant: TenantFixture,
-  permissions: string[] = ["incidents:read", "incidents:write", "admin:manage"],
+  permissions: string[] = [
+    "incidents:read",
+    "incidents:write",
+    "resources:read",
+    "resources:write",
+    "admin:manage",
+  ],
   role: "tenant_admin" | "operator" | "viewer" = "tenant_admin",
 ): Promise<string> {
   return tenantToken(keys, {

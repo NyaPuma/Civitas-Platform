@@ -373,3 +373,59 @@ p {
   font-size: 0.88rem;
   overflow-wrap: anywhere;
 }
+
+.resource-list {
+  display: grid;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.resource-item {
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  padding: 0.6rem 0.9rem;
+}
+
+.resource-main {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.inline-field select {
+  background: #fbfcfb;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  padding: 0.35rem 0.5rem;
+}
+
+.sr-only {
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+.status-available {
+  background: #e8f2ec;
+}
+
+.status-assigned {
+  background: #fdf3dd;
+}
+
+.status-out_of_service {
+  background: #fbe1e2;
+}

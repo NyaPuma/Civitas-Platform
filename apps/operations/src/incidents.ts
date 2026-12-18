@@ -1,4 +1,3 @@
-import { z } from "zod";
 import type { Pool } from "@civitas/db";
 import { withTenantTransaction } from "@civitas/db";
 import type {
@@ -10,11 +9,11 @@ import type {
 } from "@civitas/contracts";
 import type { TenantContext } from "@civitas/tenancy";
 import {
-  BadRequestError,
   ConflictError,
   NotFoundError,
 } from "@civitas/service-kit";
 import { buildIncidentEvent } from "./events.ts";
+import { decodeCursor, encodeCursor } from "./pagination.ts";
 
 export interface RequestContext extends TenantContext {
   correlationId: string;
@@ -48,24 +47,6 @@ function mapIncident(row: IncidentRow): Incident {
     createdAt: row.created_at.toISOString(),
     updatedAt: row.updated_at.toISOString(),
   };
-}
-
-const cursorSchema = z.object({
-  createdAt: z.string().datetime(),
-  id: z.string().uuid(),
-});
-
-export function encodeCursor(value: { createdAt: string; id: string }): string {
-  return Buffer.from(JSON.stringify(value)).toString("base64url");
-}
-
-export function decodeCursor(raw: string): { createdAt: string; id: string } {
-  try {
-    const parsed = JSON.parse(Buffer.from(raw, "base64url").toString("utf8"));
-    return cursorSchema.parse(parsed);
-  } catch {
-    throw new BadRequestError("Invalid pagination cursor");
-  }
 }
 
 const COLUMNS = `id, title, description, type, severity, status, location,
