@@ -16,6 +16,13 @@ describe("realtime topic mapping", () => {
     expect(realtimeTopicFor("operations.resource.updated")).toBe("resources");
   });
 
+  it("maps support-point and document events to their rooms", () => {
+    expect(realtimeTopicFor("geospatial.support-point.created")).toBe("support-points");
+    expect(realtimeTopicFor("geospatial.support-point.updated")).toBe("support-points");
+    expect(realtimeTopicFor("documents.document.uploaded")).toBe("documents");
+    expect(realtimeTopicFor("documents.document.deleted")).toBe("documents");
+  });
+
   it("maps geospatial events to the layer topic", () => {
     expect(realtimeTopicFor("geospatial.layer.import.requested")).toBe(
       "geospatial-layers",

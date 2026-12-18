@@ -114,14 +114,18 @@ export function registerDocumentRoutes(
         throw error;
       }
       try {
-        const document = await insertDocument(deps.pool, context, {
-          ...metadata,
-          filename,
-          contentType,
-          sizeBytes: size,
-          checksumSha256: checksum.digest("hex"),
-          objectKey,
-        });
+        const document = await insertDocument(
+          deps.pool,
+          { ...context, correlationId: request.id },
+          {
+            ...metadata,
+            filename,
+            contentType,
+            sizeBytes: size,
+            checksumSha256: checksum.digest("hex"),
+            objectKey,
+          },
+        );
         return reply.code(201).send(document);
       } catch (error) {
         await deleteObject(deps.storage, objectKey).catch(() => undefined);
@@ -169,7 +173,11 @@ export function registerDocumentRoutes(
       "documents:write",
     );
     const { id } = idParamsSchema.parse(request.params);
-    const { objectKey } = await deleteDocumentRecord(deps.pool, context, id);
+    const { objectKey } = await deleteDocumentRecord(
+      deps.pool,
+      { ...context, correlationId: request.id },
+      id,
+    );
     await deleteObject(deps.storage, objectKey).catch((error: unknown) => {
       request.log.warn(
         { err: error, objectKey },

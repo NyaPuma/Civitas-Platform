@@ -1,4 +1,6 @@
 import { createHash } from "node:crypto";
+import { withTenantTransaction } from "@civitas/db";
+import { eventEnvelopeSchema } from "@civitas/contracts";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import {
   createDocumentsTestApp,
@@ -145,6 +147,36 @@ describe.skipIf(!integrationEnabled)("documents and media", () => {
     );
     const response = await upload("read only", {}, viewerToken);
     expect(response.statusCode).toBe(403);
+  });
+
+  it("emits outbox events for uploads and deletes", async () => {
+    const uploaded = await upload("event document");
+    const id = (uploaded.json() as { id: string }).id;
+    await test.built.app.inject({
+      method: "DELETE",
+      url: `/documents/${id}`,
+      headers: auth(alphaToken),
+    });
+    const events = await withTenantTransaction(
+      test.built.pool,
+      { tenantId: alpha.tenantId, actorId: alpha.userId },
+      async (client) =>
+        (
+          await client.query<{ payload: unknown }>(
+            "SELECT payload FROM outbox ORDER BY occurred_at",
+          )
+        ).rows,
+    );
+    const envelopes = events.map((event) =>
+      eventEnvelopeSchema.parse(event.payload),
+    );
+    expect(envelopes.map((envelope) => envelope.eventType)).toEqual([
+      "documents.document.uploaded",
+      "documents.document.deleted",
+    ]);
+    expect(
+      envelopes.every((envelope) => envelope.tenantId === alpha.tenantId),
+    ).toBe(true);
   });
 
   it("deletes the metadata and the stored object", async () => {

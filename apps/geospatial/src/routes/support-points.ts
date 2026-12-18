@@ -43,7 +43,11 @@ export function registerSupportPointRoutes(
     const body = createSupportPointRequestSchema.parse(request.body);
     return reply
       .code(201)
-      .send(await createSupportPoint(deps.pool, context, body));
+      .send(await createSupportPoint(
+        deps.pool,
+        { ...context, correlationId: request.id },
+        body,
+      ));
   });
 
   app.patch("/support-points/:id", async (request, reply) => {
@@ -56,6 +60,11 @@ export function registerSupportPointRoutes(
     const body = updateSupportPointRequestSchema.parse(request.body);
     return reply
       .code(200)
-      .send(await updateSupportPoint(deps.pool, context, id, body));
+      .send(await updateSupportPoint(
+        deps.pool,
+        { ...context, correlationId: request.id },
+        id,
+        body,
+      ));
   });
 }

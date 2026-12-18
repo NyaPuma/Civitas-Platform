@@ -32,7 +32,7 @@ export async function resetDocumentsTestDatabase(): Promise<void> {
   const client = new pg.Client({ connectionString: migrationUrl });
   await client.connect();
   try {
-    await client.query("TRUNCATE TABLE documents");
+    await client.query("TRUNCATE TABLE documents, outbox");
   } finally {
     await client.end();
   }

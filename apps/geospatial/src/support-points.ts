@@ -8,6 +8,7 @@ import type {
 } from "@civitas/contracts";
 import type { TenantContext } from "@civitas/tenancy";
 import { ConflictError, NotFoundError } from "@civitas/service-kit";
+import { buildSupportPointEvent } from "./events.ts";
 
 const COLUMNS = `id, name, kind, address, contact, capacity, active,
                  ST_X(geometry) AS lon, ST_Y(geometry) AS lat, version,
@@ -45,6 +46,10 @@ function mapSupportPoint(row: SupportPointRow): SupportPoint {
   };
 }
 
+export interface SupportPointContext extends TenantContext {
+  correlationId: string;
+}
+
 function tenantScope(context: TenantContext) {
   return { tenantId: context.tenantId, actorId: context.userId };
 }
@@ -67,7 +72,7 @@ export async function listSupportPoints(
 
 export async function createSupportPoint(
   pool: Pool,
-  context: TenantContext,
+  context: SupportPointContext,
   input: CreateSupportPointRequest,
 ): Promise<SupportPoint> {
   return withTenantTransaction(pool, tenantScope(context), async (client) => {
@@ -91,13 +96,25 @@ export async function createSupportPoint(
     );
     const row = result.rows[0];
     if (!row) throw new Error("Support point insert returned no row");
-    return mapSupportPoint(row);
+    const supportPoint = mapSupportPoint(row);
+    const event = buildSupportPointEvent({
+      eventType: "geospatial.support-point.created",
+      tenantId: context.tenantId,
+      actorId: context.userId,
+      supportPoint,
+      correlationId: context.correlationId,
+    });
+    await client.query(
+      "INSERT INTO outbox (tenant_id, event_type, payload) VALUES ($1, $2, $3)",
+      [context.tenantId, event.eventType, event],
+    );
+    return supportPoint;
   });
 }
 
 export async function updateSupportPoint(
   pool: Pool,
-  context: TenantContext,
+  context: SupportPointContext,
   id: string,
   input: UpdateSupportPointRequest,
 ): Promise<SupportPoint> {
@@ -132,7 +149,19 @@ export async function updateSupportPoint(
     );
     const row = result.rows[0];
     if (!row) throw new ConflictError("Support point was modified by another request");
-    return mapSupportPoint(row);
+    const supportPoint = mapSupportPoint(row);
+    const event = buildSupportPointEvent({
+      eventType: "geospatial.support-point.updated",
+      tenantId: context.tenantId,
+      actorId: context.userId,
+      supportPoint,
+      correlationId: context.correlationId,
+    });
+    await client.query(
+      "INSERT INTO outbox (tenant_id, event_type, payload) VALUES ($1, $2, $3)",
+      [context.tenantId, event.eventType, event],
+    );
+    return supportPoint;
   });
 }
 

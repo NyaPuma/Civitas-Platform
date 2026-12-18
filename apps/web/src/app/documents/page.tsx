@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { DocumentBoard } from "@/components/document-board";
 import { fetchDocuments } from "@/lib/content";
+import { realtimePort } from "@/lib/env";
 import { getAccessToken, getSession } from "@/lib/session";
 import { resolveTenant } from "@/lib/tenant";
 
@@ -64,6 +65,7 @@ export default async function DocumentsPage() {
         </div>
         <DocumentBoard
           initialDocuments={documents}
+          realtimePort={realtimePort()}
           canWrite={session.permissions.includes("documents:write")}
         />
       </section>

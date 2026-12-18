@@ -1,4 +1,6 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { withTenantTransaction } from "@civitas/db";
+import { eventEnvelopeSchema } from "@civitas/contracts";
 import {
   createGeospatialTestApp,
   integrationEnabled,
@@ -147,6 +149,37 @@ describe.skipIf(!integrationEnabled)("support points", () => {
     expect(body.items.map((item) => item.name)).toEqual(["Riverside shelter"]);
     expect(response.body).not.toContain("555-0100");
     expect(response.body).not.toContain("Old shelter");
+  });
+
+  it("emits outbox events for created and updated support points", async () => {
+    const point = await createPoint();
+    await test.built.app.inject({
+      method: "PATCH",
+      url: `/support-points/${point.id}`,
+      headers: auth(alphaToken),
+      payload: { active: false, expectedVersion: 1 },
+    });
+    const events = await withTenantTransaction(
+      test.built.pool,
+      { tenantId: test.alpha.tenantId, actorId: test.alpha.userId },
+      async (client) =>
+        (
+          await client.query<{ payload: unknown }>(
+            "SELECT payload FROM outbox WHERE event_type LIKE 'geospatial.support-point.%' ORDER BY occurred_at",
+          )
+        ).rows,
+    );
+    expect(events).toHaveLength(2);
+    const envelopes = events.map((event) =>
+      eventEnvelopeSchema.parse(event.payload),
+    );
+    expect(envelopes.map((envelope) => envelope.eventType)).toEqual([
+      "geospatial.support-point.created",
+      "geospatial.support-point.updated",
+    ]);
+    expect(
+      envelopes.every((envelope) => envelope.tenantId === test.alpha.tenantId),
+    ).toBe(true);
   });
 
   it("public endpoint fails closed for an unknown host", async () => {

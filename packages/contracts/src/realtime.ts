@@ -4,6 +4,8 @@ import type { Permission } from "./roles.ts";
 export const REALTIME_TOPICS = [
   "operational-feed",
   "geospatial-layers",
+  "support-points",
+  "documents",
   "resources",
   "admin",
 ] as const;
@@ -12,6 +14,8 @@ export type RealtimeTopic = (typeof REALTIME_TOPICS)[number];
 export const TOPIC_PERMISSIONS: Record<RealtimeTopic, Permission> = {
   "operational-feed": "incidents:read",
   "geospatial-layers": "layers:read",
+  "support-points": "support-points:read",
+  documents: "documents:read",
   resources: "resources:read",
   admin: "admin:manage",
 };

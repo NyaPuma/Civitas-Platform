@@ -2,6 +2,7 @@
 
 import { useCallback, useState, type FormEvent } from "react";
 import type { Document, ListDocumentsResponse } from "@civitas/contracts";
+import { useRealtime } from "@/lib/use-realtime";
 
 const CATEGORIES: Document["category"][] = [
   "notice",
@@ -26,16 +27,24 @@ function formatBytes(bytes: number): string {
 
 export interface DocumentBoardProps {
   initialDocuments: Document[];
+  realtimePort: string | null;
   canWrite: boolean;
 }
 
 export function DocumentBoard({
   initialDocuments,
+  realtimePort,
   canWrite,
 }: DocumentBoardProps) {
   const [documents, setDocuments] = useState<Document[]>(initialDocuments);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
+
+  useRealtime({
+    port: realtimePort,
+    topic: "documents",
+    onEvent: () => void refresh(),
+  });
 
   const refresh = useCallback(async () => {
     const response = await fetch("/api/documents", { cache: "no-store" });

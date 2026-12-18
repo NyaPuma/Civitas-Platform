@@ -6,6 +6,7 @@ import type {
 } from "@civitas/contracts";
 import type { TenantContext } from "@civitas/tenancy";
 import { NotFoundError } from "@civitas/service-kit";
+import { buildDocumentEvent } from "./events.ts";
 
 const COLUMNS = `id, title, category, filename, content_type, size_bytes,
                  checksum_sha256, object_key, created_at`;
@@ -35,6 +36,10 @@ function mapDocument(row: DocumentRow): Document {
   };
 }
 
+export interface DocumentContext extends TenantContext {
+  correlationId: string;
+}
+
 function tenantScope(context: TenantContext) {
   return { tenantId: context.tenantId, actorId: context.userId };
 }
@@ -57,7 +62,7 @@ export async function listDocuments(
 
 export async function insertDocument(
   pool: Pool,
-  context: TenantContext,
+  context: DocumentContext,
   input: {
     title: string;
     category: DocumentCategory;
@@ -89,7 +94,23 @@ export async function insertDocument(
     );
     const row = result.rows[0];
     if (!row) throw new Error("Document insert returned no row");
-    return mapDocument(row);
+    const document = mapDocument(row);
+    const event = buildDocumentEvent({
+      eventType: "documents.document.uploaded",
+      tenantId: context.tenantId,
+      actorId: context.userId,
+      document: {
+        id: document.id,
+        category: document.category,
+        sizeBytes: document.sizeBytes,
+      },
+      correlationId: context.correlationId,
+    });
+    await client.query(
+      "INSERT INTO outbox (tenant_id, event_type, payload) VALUES ($1, $2, $3)",
+      [context.tenantId, event.eventType, event],
+    );
+    return document;
   });
 }
 
@@ -111,7 +132,7 @@ export async function getDocumentObject(
 
 export async function deleteDocumentRecord(
   pool: Pool,
-  context: TenantContext,
+  context: DocumentContext,
   documentId: string,
 ): Promise<{ objectKey: string }> {
   return withTenantTransaction(pool, tenantScope(context), async (client) => {
@@ -123,6 +144,17 @@ export async function deleteDocumentRecord(
     );
     const row = result.rows[0];
     if (!row) throw new NotFoundError("Document not found");
+    const event = buildDocumentEvent({
+      eventType: "documents.document.deleted",
+      tenantId: context.tenantId,
+      actorId: context.userId,
+      document: { id: documentId, category: "unknown" },
+      correlationId: context.correlationId,
+    });
+    await client.query(
+      "INSERT INTO outbox (tenant_id, event_type, payload) VALUES ($1, $2, $3)",
+      [context.tenantId, event.eventType, event],
+    );
     return { objectKey: row.object_key };
   });
 }

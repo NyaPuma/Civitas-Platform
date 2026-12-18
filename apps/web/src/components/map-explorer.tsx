@@ -119,6 +119,12 @@ export function MapExplorer({
     },
   });
 
+  useRealtime({
+    port: realtimePort,
+    topic: "support-points",
+    onEvent: () => void refreshSupportPoints(),
+  });
+
   return (
     <div className="stack">
       <div className="map-toolbar">
