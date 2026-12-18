@@ -2,7 +2,8 @@ import type { FastifyInstance } from "fastify";
 import { createPool, type Pool } from "@civitas/db";
 import {
   createServiceApp,
-  createTenantQuota,
+  connectRedis,
+  createQuotaBackend,
   createTokenVerifier,
   type TokenVerifier,
 } from "@civitas/service-kit";
@@ -33,7 +34,9 @@ export async function buildOperationsApp(
   const verifyToken = await createTokenVerifier({
     publicKeyBase64: config.publicKeyBase64,
   });
-  const tenantQuota = createTenantQuota({
+  const redis = await connectRedis(config.redisUrl);
+  const tenantQuota = createQuotaBackend({
+    redis,
     limitPerMinute: config.rateLimitPerMinute,
   });
   const { app } = await createServiceApp({

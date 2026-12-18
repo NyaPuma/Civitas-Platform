@@ -4,7 +4,7 @@ import {
   connectRedis,
   createServiceApp,
   createTenantBulkhead,
-  createTenantQuota,
+  createQuotaBackend,
   createTokenVerifier,
   type TokenVerifier,
 } from "@civitas/service-kit";
@@ -43,7 +43,8 @@ export async function buildGeospatialApp(
     options.redisUrl === null
       ? null
       : await connectRedis(options.redisUrl ?? config.redisUrl);
-  const tenantQuota = createTenantQuota({
+  const tenantQuota = createQuotaBackend({
+    redis,
     limitPerMinute: config.rateLimitPerMinute,
   });
   const { app, metrics } = await createServiceApp({

@@ -46,6 +46,7 @@ export async function createIdentityTestApp(): Promise<IdentityTestApp> {
     refreshTtlSeconds: 43_200,
     trustProxy: true,
     webAllowedOrigins: ["http://*.test:3000", "http://localhost:3000"],
+    rateLimitPerMinute: 600,
   };
   const built = await buildIdentityApp({ config, redisUrl: null });
   return { built, keys };

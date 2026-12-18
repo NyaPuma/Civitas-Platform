@@ -3,6 +3,7 @@ import { createPool, type Pool } from "@civitas/db";
 import {
   connectRedis,
   createAccessTokenSigner,
+  createQuotaBackend,
   createServiceApp,
   createTokenVerifier,
   type AccessTokenSigner,
@@ -51,11 +52,17 @@ export async function buildIdentityApp(
   const verifyToken = await createTokenVerifier({
     publicKeyBase64: config.publicKeyBase64,
   });
+  const tenantQuota = createQuotaBackend({
+    redis,
+    limitPerMinute: config.rateLimitPerMinute,
+  });
 
   const { app } = await createServiceApp({
     service: "identity",
     trustProxy: config.trustProxy,
     logLevel: options.logLevel,
+    tenantQuota,
+    verifyToken,
     readinessChecks: [
       { name: "postgres", check: async () => void (await pool.query("SELECT 1")) },
     ],

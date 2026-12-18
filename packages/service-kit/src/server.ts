@@ -11,7 +11,7 @@ import {
 } from "@civitas/observability";
 import { TenantContextError } from "@civitas/tenancy";
 import { AppError, RateLimitError } from "./errors.ts";
-import type { TenantQuota } from "./tenant-quota.ts";
+import type { QuotaBackend } from "./tenant-quota.ts";
 import type { TokenVerifier } from "./auth.ts";
 import { bearerToken } from "./auth.ts";
 
@@ -29,7 +29,7 @@ export interface ServiceAppOptions {
   readinessChecks?: ReadinessCheck[];
   onShutdown?: Array<() => Promise<void>>;
   /** Enables per-tenant request quotas on routes carrying a bearer token. */
-  tenantQuota?: TenantQuota;
+  tenantQuota?: QuotaBackend;
   verifyToken?: TokenVerifier;
 }
 
@@ -109,7 +109,7 @@ export async function createServiceApp(
       if (!token) return; // public or unauthenticated route: the handler decides
       try {
         const claims = await verifyToken(token);
-        const result = quota.consume(claims.tid);
+        const result = await quota.consume(claims.tid);
         if (!result.allowed) throw new RateLimitError(result.retryAfterSeconds);
       } catch (error) {
         // Invalid credentials are the handler's 401, not a quota decision.
