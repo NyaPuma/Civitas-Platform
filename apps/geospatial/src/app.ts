@@ -3,6 +3,7 @@ import { createPool, type Pool } from "@civitas/db";
 import {
   connectRedis,
   createServiceApp,
+  createTenantQuota,
   createTokenVerifier,
   type TokenVerifier,
 } from "@civitas/service-kit";
@@ -41,10 +42,15 @@ export async function buildGeospatialApp(
     options.redisUrl === null
       ? null
       : await connectRedis(options.redisUrl ?? config.redisUrl);
+  const tenantQuota = createTenantQuota({
+    limitPerMinute: config.rateLimitPerMinute,
+  });
   const { app, metrics } = await createServiceApp({
     service: "geospatial",
     trustProxy: config.trustProxy,
     logLevel: options.logLevel,
+    tenantQuota,
+    verifyToken,
     readinessChecks: [
       {
         name: "postgres",

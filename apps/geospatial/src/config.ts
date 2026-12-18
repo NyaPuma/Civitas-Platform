@@ -10,6 +10,7 @@ export interface GeospatialConfig {
   uploadDir: string;
   maxImportBytes: number;
   trustProxy: boolean;
+  rateLimitPerMinute: number;
 }
 
 export function loadGeospatialConfig(): GeospatialConfig {
@@ -22,5 +23,6 @@ export function loadGeospatialConfig(): GeospatialConfig {
     uploadDir: env("UPLOAD_DIR", path.join(tmpdir(), "civitas-uploads")),
     maxImportBytes: envInt("MAX_IMPORT_BYTES", 50 * 1024 * 1024),
     trustProxy: envBool("TRUST_PROXY", false),
+    rateLimitPerMinute: envInt("RATE_LIMIT_HTTP_PER_MINUTE", 600),
   };
 }

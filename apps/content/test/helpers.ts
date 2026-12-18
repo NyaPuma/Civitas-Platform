@@ -53,6 +53,7 @@ export async function createContentTestApp(): Promise<ContentTestApp> {
       publicKeyBase64: keys.publicKeyBase64,
       identityUrl: "http://127.0.0.1:1",
       trustProxy: true,
+      rateLimitPerMinute: 600,
     },
     resolveTenant: async (host) => {
       if (host === "alpha.test") {

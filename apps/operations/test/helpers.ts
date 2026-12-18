@@ -32,7 +32,9 @@ export interface OperationsTestApp {
   keys: TestKeys;
 }
 
-export async function createOperationsTestApp(): Promise<OperationsTestApp> {
+export async function createOperationsTestApp(
+  options: { rateLimitPerMinute?: number } = {},
+): Promise<OperationsTestApp> {
   const keys = await createTestKeys();
   const built = await buildOperationsApp({
     config: {
@@ -40,6 +42,7 @@ export async function createOperationsTestApp(): Promise<OperationsTestApp> {
       databaseUrl: databaseUrl!,
       publicKeyBase64: keys.publicKeyBase64,
       trustProxy: true,
+      rateLimitPerMinute: options.rateLimitPerMinute ?? 600,
     },
     logLevel: "silent",
   });

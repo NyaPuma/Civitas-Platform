@@ -5,3 +5,4 @@ export * from "./principal.ts";
 export * from "./password.ts";
 export * from "./server.ts";
 export * from "./redis.ts";
+export * from "./tenant-quota.ts";

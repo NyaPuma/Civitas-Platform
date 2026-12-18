@@ -5,6 +5,7 @@ export interface OperationsConfig {
   databaseUrl: string;
   publicKeyBase64: string;
   trustProxy: boolean;
+  rateLimitPerMinute: number;
 }
 
 export function loadOperationsConfig(): OperationsConfig {
@@ -13,5 +14,6 @@ export function loadOperationsConfig(): OperationsConfig {
     databaseUrl: requireEnv("OPERATIONS_DATABASE_URL"),
     publicKeyBase64: requireEnv("AUTH_PUBLIC_KEY_BASE64"),
     trustProxy: envBool("TRUST_PROXY", false),
+    rateLimitPerMinute: envInt("RATE_LIMIT_HTTP_PER_MINUTE", 600),
   };
 }

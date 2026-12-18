@@ -2,6 +2,7 @@ import type { FastifyInstance } from "fastify";
 import { createPool, type Pool } from "@civitas/db";
 import {
   createServiceApp,
+  createTenantQuota,
   createTokenVerifier,
   type TokenVerifier,
 } from "@civitas/service-kit";
@@ -32,10 +33,15 @@ export async function buildOperationsApp(
   const verifyToken = await createTokenVerifier({
     publicKeyBase64: config.publicKeyBase64,
   });
+  const tenantQuota = createTenantQuota({
+    limitPerMinute: config.rateLimitPerMinute,
+  });
   const { app } = await createServiceApp({
     service: "operations",
     trustProxy: config.trustProxy,
     logLevel: options.logLevel,
+    tenantQuota,
+    verifyToken,
     readinessChecks: [
       { name: "postgres", check: async () => void (await pool.query("SELECT 1")) },
     ],

@@ -10,7 +10,10 @@ import {
   startServerSpan,
 } from "@civitas/observability";
 import { TenantContextError } from "@civitas/tenancy";
-import { AppError } from "./errors.ts";
+import { AppError, RateLimitError } from "./errors.ts";
+import type { TenantQuota } from "./tenant-quota.ts";
+import type { TokenVerifier } from "./auth.ts";
+import { bearerToken } from "./auth.ts";
 
 export interface ReadinessCheck {
   name: string;
@@ -25,6 +28,9 @@ export interface ServiceAppOptions {
   bodyLimitBytes?: number;
   readinessChecks?: ReadinessCheck[];
   onShutdown?: Array<() => Promise<void>>;
+  /** Enables per-tenant request quotas on routes carrying a bearer token. */
+  tenantQuota?: TenantQuota;
+  verifyToken?: TokenVerifier;
 }
 
 export interface ServiceApp {
@@ -95,6 +101,23 @@ export async function createServiceApp(
     done();
   });
 
+  if (options.tenantQuota && options.verifyToken) {
+    const quota = options.tenantQuota;
+    const verifyToken = options.verifyToken;
+    app.addHook("preHandler", async (request) => {
+      const token = bearerToken(request.headers.authorization);
+      if (!token) return; // public or unauthenticated route: the handler decides
+      try {
+        const claims = await verifyToken(token);
+        const result = quota.consume(claims.tid);
+        if (!result.allowed) throw new RateLimitError(result.retryAfterSeconds);
+      } catch (error) {
+        // Invalid credentials are the handler's 401, not a quota decision.
+        if (error instanceof RateLimitError) throw error;
+      }
+    });
+  }
+
   app.get("/health", async () => ({
     status: "ok",
     service: options.service,
@@ -151,6 +174,9 @@ export async function createServiceApp(
       });
     }
     if (error instanceof AppError) {
+      if (error instanceof RateLimitError) {
+        reply.header("retry-after", String(error.retryAfterSeconds));
+      }
       return reply.code(error.statusCode).send({
         error: {
           code: error.code,

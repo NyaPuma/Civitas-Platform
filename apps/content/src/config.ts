@@ -6,6 +6,7 @@ export interface ContentConfig {
   publicKeyBase64: string;
   identityUrl: string;
   trustProxy: boolean;
+  rateLimitPerMinute: number;
 }
 
 export function loadContentConfig(): ContentConfig {
@@ -15,5 +16,6 @@ export function loadContentConfig(): ContentConfig {
     publicKeyBase64: requireEnv("AUTH_PUBLIC_KEY_BASE64"),
     identityUrl: requireEnv("IDENTITY_URL"),
     trustProxy: envBool("TRUST_PROXY", false),
+    rateLimitPerMinute: envInt("RATE_LIMIT_HTTP_PER_MINUTE", 600),
   };
 }

@@ -45,3 +45,9 @@ export class PayloadTooLargeError extends AppError {
     super("payload_too_large", 413, message);
   }
 }
+
+export class RateLimitError extends AppError {
+  constructor(readonly retryAfterSeconds: number) {
+    super("rate_limited", 429, "Too many requests", { retryAfterSeconds });
+  }
+}
