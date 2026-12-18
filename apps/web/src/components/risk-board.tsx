@@ -1,0 +1,182 @@
+"use client";
+
+import { useCallback, useState, type FormEvent } from "react";
+import type { ListRisksResponse, Risk } from "@civitas/contracts";
+
+const CATEGORIES: Risk["category"][] = [
+  "flood",
+  "wildfire",
+  "earthquake",
+  "landslide",
+  "industrial",
+  "coastal",
+  "other",
+];
+
+const FACTORS = [1, 2, 3, 4, 5];
+
+export interface RiskBoardProps {
+  initialRisks: Risk[];
+  canWrite: boolean;
+}
+
+export function RiskBoard({ initialRisks, canWrite }: RiskBoardProps) {
+  const [risks, setRisks] = useState<Risk[]>(initialRisks);
+  const [error, setError] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
+
+  const refresh = useCallback(async () => {
+    const response = await fetch("/api/risks", { cache: "no-store" });
+    if (!response.ok) return;
+    const body = (await response.json()) as ListRisksResponse;
+    setRisks(body.items);
+  }, []);
+
+  async function createRisk(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setPending(true);
+    setError(null);
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    try {
+      const response = await fetch("/api/risks", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          name: data.get("name"),
+          category: data.get("category"),
+          mitigation: data.get("mitigation") || undefined,
+          probability: Number(data.get("probability")),
+          severity: Number(data.get("severity")),
+          exposure: Number(data.get("exposure")),
+          geometry: {
+            type: "Point",
+            coordinates: [Number(data.get("lon")), Number(data.get("lat"))],
+          },
+        }),
+      });
+      if (!response.ok) {
+        const body = (await response.json().catch(() => null)) as {
+          error?: { message?: string };
+        } | null;
+        setError(body?.error?.message ?? "Could not create the risk");
+        return;
+      }
+      form.reset();
+      await refresh();
+    } catch {
+      setError("Network error. Try again.");
+    } finally {
+      setPending(false);
+    }
+  }
+
+  async function transition(risk: Risk, status: "published" | "archived") {
+    setError(null);
+    const response = await fetch(`/api/risks/${risk.id}`, {
+      method: "PATCH",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ status, expectedVersion: risk.version }),
+    });
+    if (!response.ok) {
+      const body = (await response.json().catch(() => null)) as {
+        error?: { message?: string };
+      } | null;
+      setError(body?.error?.message ?? "Could not update the risk");
+    }
+    await refresh();
+  }
+
+  return (
+    <div className="stack">
+      {canWrite ? (
+        <form className="form" onSubmit={createRisk}>
+          <div className="row-form">
+            <label className="field grow">
+              <span>Risk name</span>
+              <input name="name" required minLength={3} maxLength={160} />
+            </label>
+            <label className="field">
+              <span>Category</span>
+              <select name="category" defaultValue="flood">
+                {CATEGORIES.map((category) => (
+                  <option key={category} value={category}>
+                    {category}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {(["probability", "severity", "exposure"] as const).map((factor) => (
+              <label key={factor} className="field">
+                <span>{factor}</span>
+                <select name={factor} defaultValue="3">
+                  {FACTORS.map((value) => (
+                    <option key={value} value={value}>
+                      {value}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ))}
+            <label className="field">
+              <span>Longitude</span>
+              <input name="lon" type="number" step="any" required defaultValue={-8.6} />
+            </label>
+            <label className="field">
+              <span>Latitude</span>
+              <input name="lat" type="number" step="any" required defaultValue={41.2} />
+            </label>
+          </div>
+          <label className="field">
+            <span>Mitigation</span>
+            <input name="mitigation" maxLength={5000} />
+          </label>
+          <button className="button" type="submit" disabled={pending}>
+            {pending ? "Saving…" : "Create risk"}
+          </button>
+        </form>
+      ) : null}
+
+      {error ? (
+        <p className="alert" role="alert">
+          {error}
+        </p>
+      ) : null}
+
+      {risks.length === 0 ? (
+        <p className="muted">No risks registered for this municipality.</p>
+      ) : (
+        <ul className="notice-list">
+          {risks.map((risk) => (
+            <li key={risk.id} className="notice">
+              <div className="incident-main">
+                <span className={`severity severity-${risk.riskLevel === "critical" ? "danger" : risk.riskLevel === "high" ? "warning" : "info"}`}>
+                  {risk.riskLevel}
+                </span>
+                <strong>{risk.name}</strong>
+                <span className="badge">{risk.category}</span>
+                <span className="badge">{risk.status}</span>
+                <span className="muted">{risk.geometryType}</span>
+              </div>
+              {risk.mitigation ? <p>{risk.mitigation}</p> : null}
+              {canWrite ? (
+                <div className="incident-meta">
+                  {risk.status !== "published" ? (
+                    <button className="button" type="button" onClick={() => void transition(risk, "published")}>
+                      Publish
+                    </button>
+                  ) : null}
+                  {risk.status !== "archived" ? (
+                    <button className="button ghost" type="button" onClick={() => void transition(risk, "archived")}>
+                      Archive
+                    </button>
+                  ) : null}
+                </div>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}

@@ -52,6 +52,8 @@ export async function tenantToken(
       "documents:write",
       "support-points:read",
       "support-points:write",
+      "risks:read",
+      "risks:write",
       "admin:manage",
     ],
   });

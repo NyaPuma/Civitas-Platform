@@ -87,13 +87,16 @@ export const createLayerRequestSchema = z.object({
 });
 export type CreateLayerRequest = z.infer<typeof createLayerRequestSchema>;
 
+export const geoJsonGeometrySchema = z.object({
+  type: z.enum(GEOMETRY_TYPES),
+  coordinates: z.array(z.unknown()),
+});
+export type GeoJsonGeometry = z.infer<typeof geoJsonGeometrySchema>;
+
 export const geoJsonFeatureSchema = z.object({
   type: z.literal("Feature"),
   id: z.union([z.string().max(200), z.number()]).optional(),
-  geometry: z.object({
-    type: z.enum(GEOMETRY_TYPES),
-    coordinates: z.array(z.unknown()),
-  }),
+  geometry: geoJsonGeometrySchema,
   properties: z.record(z.string(), z.unknown()).nullish(),
 });
 export type GeoJsonFeature = z.infer<typeof geoJsonFeatureSchema>;

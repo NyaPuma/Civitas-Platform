@@ -2,8 +2,11 @@ import { headers } from "next/headers";
 import type {
   Layer,
   ListLayersResponse,
+  ListPublicRisksResponse,
   ListPublicSupportPointsResponse,
+  ListRisksResponse,
   ListSupportPointsResponse,
+  Risk,
   SupportPoint,
 } from "@civitas/contracts";
 import { geospatialUrl } from "./env.ts";
@@ -54,6 +57,37 @@ export async function fetchSupportPoints(
     });
     if (!response.ok) return [];
     return ((await response.json()) as ListSupportPointsResponse).items;
+  } catch {
+    return [];
+  }
+}
+
+export async function fetchPublicRisks(): Promise<ListPublicRisksResponse> {
+  const requestHeaders = await headers();
+  const host =
+    requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "";
+  try {
+    const response = await fetch(`${geospatialUrl()}/public/risks`, {
+      headers: { "x-forwarded-host": host },
+      cache: "no-store",
+      signal: AbortSignal.timeout(2_000),
+    });
+    if (!response.ok) return { tenantName: "", items: [] };
+    return (await response.json()) as ListPublicRisksResponse;
+  } catch {
+    return { tenantName: "", items: [] };
+  }
+}
+
+export async function fetchRisks(accessToken: string): Promise<Risk[]> {
+  try {
+    const response = await fetch(`${geospatialUrl()}/risks`, {
+      headers: { authorization: `Bearer ${accessToken}` },
+      cache: "no-store",
+      signal: AbortSignal.timeout(2_000),
+    });
+    if (!response.ok) return [];
+    return ((await response.json()) as ListRisksResponse).items;
   } catch {
     return [];
   }

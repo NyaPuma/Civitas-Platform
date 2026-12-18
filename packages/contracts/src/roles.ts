@@ -15,6 +15,8 @@ export const PERMISSIONS = [
   "documents:write",
   "support-points:read",
   "support-points:write",
+  "risks:read",
+  "risks:write",
   "admin:manage",
 ] as const;
 export type Permission = (typeof PERMISSIONS)[number];
@@ -34,6 +36,8 @@ const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
     "documents:write",
     "support-points:read",
     "support-points:write",
+    "risks:read",
+    "risks:write",
     "admin:manage",
   ],
   operator: [
@@ -50,8 +54,10 @@ const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
     "documents:write",
     "support-points:read",
     "support-points:write",
+    "risks:read",
+    "risks:write",
   ],
-  viewer: ["incidents:read", "layers:read", "resources:read", "content:read", "documents:read", "support-points:read"],
+  viewer: ["incidents:read", "layers:read", "resources:read", "content:read", "documents:read", "support-points:read", "risks:read"],
 };
 
 export function permissionsForRole(role: Role): readonly Permission[] {

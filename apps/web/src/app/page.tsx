@@ -70,6 +70,9 @@ export default async function HomePage() {
           <Link className="button ghost" href="/support-points">
             Support points
           </Link>
+          <Link className="button ghost" href="/risks">
+            Risks
+          </Link>
           {session ? (
             <>
               <Link className="button ghost" href="/map">

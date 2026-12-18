@@ -9,4 +9,5 @@ export * from "./realtime.ts";
 export * from "./content.ts";
 export * from "./documents.ts";
 export * from "./tenant-profile.ts";
+export * from "./risks.ts";
 export * from "./geo.ts";
