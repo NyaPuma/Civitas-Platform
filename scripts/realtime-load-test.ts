@@ -7,7 +7,10 @@ import { WebSocket } from "ws";
 
 const IDENTITY = process.env.IDENTITY_URL ?? "http://127.0.0.1:4001";
 const OPERATIONS = process.env.OPERATIONS_URL ?? "http://127.0.0.1:4002";
-const REALTIME_PORT = process.env.REALTIME_PORT ?? "4003";
+const REALTIME_PORTS = (process.env.REALTIME_PORTS ?? process.env.REALTIME_PORT ?? "4003")
+  .split(",")
+  .map((port) => port.trim())
+  .filter(Boolean);
 const SOCKETS = Number(process.env.WS_SOCKETS ?? 100);
 const EVENTS = Number(process.env.WS_EVENTS ?? 20);
 const PASSWORD = process.env.SEED_ADMIN_PASSWORD;
@@ -36,14 +39,19 @@ async function login(host: string, email: string): Promise<Session> {
 
 interface Client {
   ws: WebSocket;
+  port: string;
   next: (timeoutMs?: number) => Promise<Record<string, unknown>>;
 }
 
-function connectRealtime(host: string, session: Session): Promise<Client> {
+function connectRealtime(
+  host: string,
+  session: Session,
+  port: string,
+): Promise<Client> {
   return new Promise((resolve, reject) => {
-    const ws = new WebSocket(`ws://127.0.0.1:${REALTIME_PORT}/realtime`, {
+    const ws = new WebSocket(`ws://127.0.0.1:${port}/realtime`, {
       headers: {
-        host: `${host}:${REALTIME_PORT}`,
+        host: `${host}:${port}`,
         origin: `http://${host}:3000`,
         cookie: `civitas_access=${session.accessToken}`,
       },
@@ -67,6 +75,7 @@ function connectRealtime(host: string, session: Session): Promise<Client> {
     ws.once("open", () => {
       resolve({
         ws,
+        port: "",
         next: (timeoutMs = 10_000) => {
           const queued = queue.shift();
           if (queued) return Promise.resolve(queued);
@@ -100,21 +109,26 @@ console.log(
 );
 
 const clients: Client[] = [];
+const perPort = new Map<string, number>();
 const connectStarted = performance.now();
 for (let index = 0; index < SOCKETS; index += 1) {
-  const client = await connectRealtime("riverton.localhost", session);
+  const port = REALTIME_PORTS[index % REALTIME_PORTS.length]!;
+  const client = await connectRealtime("riverton.localhost", session, port);
   await client.next(); // ready
   client.ws.send(JSON.stringify({ type: "subscribe", topic: "operational-feed" }));
   await client.next(); // subscribed
+  client.port = port;
   clients.push(client);
+  perPort.set(port, (perPort.get(port) ?? 0) + 1);
 }
 const connectMs = performance.now() - connectStarted;
 console.log(
-  `Connected and subscribed ${SOCKETS} sockets in ${connectMs.toFixed(0)} ms (${(SOCKETS / (connectMs / 1000)).toFixed(1)} sockets/s)`,
+  `Connected and subscribed ${SOCKETS} sockets across ${REALTIME_PORTS.length} gateway(s) in ${connectMs.toFixed(0)} ms (${(SOCKETS / (connectMs / 1000)).toFixed(1)} sockets/s): ${[...perPort.entries()].map(([port, count]) => `:${port}=${count}`).join(" ")}`,
 );
 
 const latencies: number[] = [];
 const perEvent = new Map<string, number[]>();
+const deliveriesByPort = new Map<string, number>();
 let missing = 0;
 
 // Collectors start before events are created so queued messages are not
@@ -132,6 +146,7 @@ const collection = Promise.all(
         const occurredAt = Date.parse(String(message.occurredAt));
         const latency = Date.now() - occurredAt;
         latencies.push(latency);
+        deliveriesByPort.set(client.port, (deliveriesByPort.get(client.port) ?? 0) + 1);
         const list = perEvent.get(eventKey) ?? [];
         list.push(latency);
         perEvent.set(eventKey, list);
@@ -166,6 +181,9 @@ console.log(
 await collection;
 
 for (const client of clients) client.ws.close();
+console.log(
+  `Deliveries per gateway: ${[...deliveriesByPort.entries()].map(([port, count]) => `:${port}=${count}`).join(" ")}`,
+);
 
 latencies.sort((a, b) => a - b);
 const expected = SOCKETS * EVENTS;
