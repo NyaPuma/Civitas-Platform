@@ -15,6 +15,7 @@ export interface SessionUserRow {
   tenant_name: string;
   tenant_status: string;
   role: Role;
+  is_platform_admin: boolean;
 }
 
 /**
@@ -28,6 +29,7 @@ export async function loadSessionUser(
 ): Promise<SessionUser | null> {
   const result = await pool.query<SessionUserRow>(
     `SELECT u.id, u.email, u.display_name, u.status AS user_status,
+            u.is_platform_admin,
             t.id AS tenant_id, t.slug, t.name AS tenant_name,
             t.status AS tenant_status, m.role
      FROM users u
@@ -48,6 +50,7 @@ export async function loadSessionUser(
     tenantName: row.tenant_name,
     role: row.role,
     permissions: [...permissionsForRole(row.role)],
+    platformAdmin: row.is_platform_admin,
   };
 }
 

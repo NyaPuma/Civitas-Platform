@@ -82,6 +82,11 @@ export default async function HomePage() {
                   Team
                 </Link>
               ) : null}
+              {session.platformAdmin ? (
+                <Link className="button ghost" href="/platform">
+                  Platform
+                </Link>
+              ) : null}
               <form action="/api/auth/logout" method="post">
                 <button className="button ghost" type="submit">
                   Sign out

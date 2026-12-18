@@ -70,10 +70,17 @@ describe.skipIf(!integrationEnabled)("tenant lifecycle", () => {
   }
 
   it("suspends and reactivates a tenant, blocking its members", async () => {
+    // Warm the host -> tenant cache first so the invalidation path is exercised.
+    expect((await login("alpha.test", "admin@alpha.test")).statusCode).toBe(200);
     const suspended = await setStatus(alphaId, "suspended");
     expect(suspended.statusCode).toBe(200);
     expect((suspended.json() as { status: string }).status).toBe("suspended");
 
+    const resolved = await test.built.app.inject({
+      method: "GET",
+      url: "/internal/tenants/resolve?host=alpha.test",
+    });
+    expect((resolved.json() as { status: string }).status).toBe("suspended");
     expect((await login("alpha.test", "admin@alpha.test")).statusCode).toBe(403);
 
     const reactivated = await setStatus(alphaId, "active");
@@ -112,6 +119,36 @@ describe.skipIf(!integrationEnabled)("tenant lifecycle", () => {
     ).accessToken!;
     const response = await setStatus(alphaId, "suspended", tenantAdmin);
     expect(response.statusCode).toBe(403);
+  });
+
+  it("lists tenants with domains for platform administrators only", async () => {
+    const token = await platformToken();
+    const list = await test.built.app.inject({
+      method: "GET",
+      url: "/platform/tenants",
+      headers: { authorization: `Bearer ${token}` },
+    });
+    expect(list.statusCode).toBe(200);
+    const items = (
+      list.json() as {
+        items: Array<{ slug: string; status: string; domains: string[] }>;
+      }
+    ).items;
+    expect(items.map((item) => item.slug).sort()).toEqual(["alpha", "control"]);
+    expect(items.find((item) => item.slug === "alpha")?.domains).toEqual([
+      "alpha.test",
+    ]);
+    expect(items.find((item) => item.slug === "alpha")?.status).toBe("active");
+
+    const tenantAdmin = cookiesFrom(
+      await login("alpha.test", "admin@alpha.test"),
+    ).accessToken!;
+    const forbidden = await test.built.app.inject({
+      method: "GET",
+      url: "/platform/tenants",
+      headers: { authorization: `Bearer ${tenantAdmin}` },
+    });
+    expect(forbidden.statusCode).toBe(403);
   });
 
   it("validates the tenant and the status", async () => {

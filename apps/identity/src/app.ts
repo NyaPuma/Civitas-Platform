@@ -84,7 +84,17 @@ export async function buildIdentityApp(
     verifyToken,
     config,
   });
-  registerPlatformRoutes(app, { pool, verifyToken });
+  registerPlatformRoutes(app, {
+    pool,
+    verifyToken,
+    invalidateHosts: redis
+      ? async (domains) => {
+          if (domains.length > 0) {
+            await redis.del(domains.map((domain) => `host:${domain}`));
+          }
+        }
+      : undefined,
+  });
   registerInternalRoutes(app, { registry });
   registerMemberRoutes(app, { pool, verifyToken });
 

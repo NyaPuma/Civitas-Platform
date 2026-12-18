@@ -16,6 +16,7 @@ export const sessionUserSchema = z.object({
   tenantName: z.string(),
   role: z.enum(ROLES),
   permissions: z.array(z.string()),
+  platformAdmin: z.boolean(),
 });
 export type SessionUser = z.infer<typeof sessionUserSchema>;
 
@@ -46,6 +47,23 @@ export const provisionTenantRequestSchema = z.object({
   adminPassword: z.string().min(12).max(200),
 });
 export type ProvisionTenantRequest = z.infer<typeof provisionTenantRequestSchema>;
+
+export const platformTenantSchema = z.object({
+  id: z.string().uuid(),
+  slug: z.string(),
+  name: z.string(),
+  status: z.enum(["active", "suspended"]),
+  domains: z.array(z.string()),
+  createdAt: z.string(),
+});
+export type PlatformTenant = z.infer<typeof platformTenantSchema>;
+
+export const listPlatformTenantsResponseSchema = z.object({
+  items: z.array(platformTenantSchema),
+});
+export type ListPlatformTenantsResponse = z.infer<
+  typeof listPlatformTenantsResponseSchema
+>;
 
 export const updateTenantStatusRequestSchema = z.object({
   status: z.enum(["active", "suspended"]),

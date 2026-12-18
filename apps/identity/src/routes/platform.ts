@@ -12,6 +12,7 @@ import {
 import {
   provisionTenantRequestSchema,
   updateTenantStatusRequestSchema,
+  type ListPlatformTenantsResponse,
   type ProvisionTenantResponse,
 } from "@civitas/contracts";
 import { normalizeHost } from "@civitas/tenancy";
@@ -20,6 +21,7 @@ import { authenticateBearer } from "@civitas/service-kit";
 export interface PlatformRouteDeps {
   pool: Pool;
   verifyToken: TokenVerifier;
+  invalidateHosts?: (domains: string[]) => Promise<void>;
 }
 
 export function registerPlatformRoutes(
@@ -42,6 +44,37 @@ export function registerPlatformRoutes(
     return claims;
   }
 
+  app.get("/platform/tenants", async (request, reply) => {
+    await requirePlatformAdmin(request);
+    const result = await pool.query<{
+      id: string;
+      slug: string;
+      name: string;
+      status: "active" | "suspended";
+      created_at: Date;
+      domains: string[];
+    }>(
+      `SELECT t.id, t.slug, t.name, t.status, t.created_at,
+              coalesce(array_agg(d.domain ORDER BY d.domain)
+                       FILTER (WHERE d.domain IS NOT NULL), '{}') AS domains
+       FROM tenants t
+       LEFT JOIN tenant_domains d ON d.tenant_id = t.id
+       GROUP BY t.id
+       ORDER BY t.created_at ASC, t.id ASC`,
+    );
+    const response: ListPlatformTenantsResponse = {
+      items: result.rows.map((row) => ({
+        id: row.id,
+        slug: row.slug,
+        name: row.name,
+        status: row.status,
+        domains: row.domains,
+        createdAt: row.created_at.toISOString(),
+      })),
+    };
+    return reply.code(200).send(response);
+  });
+
   app.patch("/platform/tenants/:id/status", async (request, reply) => {
     const claims = await requirePlatformAdmin(request);
     const { id } = z.object({ id: z.string().uuid() }).parse(request.params);
@@ -54,6 +87,13 @@ export function registerPlatformRoutes(
     );
     const tenant = result.rows[0];
     if (!tenant) throw new NotFoundError("Tenant not found");
+    // The host -> tenant lookup is cached briefly; a status change must be
+    // visible immediately at login and on public pages.
+    const domains = await pool.query<{ domain: string }>(
+      "SELECT domain FROM tenant_domains WHERE tenant_id = $1",
+      [tenant.id],
+    );
+    await deps.invalidateHosts?.(domains.rows.map((row) => row.domain));
     request.log.info(
       { tenantId: tenant.id, status: tenant.status, actorId: claims.sub },
       "tenant status changed",
