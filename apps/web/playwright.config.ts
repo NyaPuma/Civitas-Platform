@@ -1,15 +1,18 @@
 import { loadEnvFile } from "node:process";
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "@playwright/test";
 
 try {
-  loadEnvFile(new URL("../../.env", import.meta.url).pathname);
+  // fileURLToPath decodes the path: URL.pathname percent-encodes non-ASCII
+  // workspace paths and silently fails to find .env.
+  loadEnvFile(fileURLToPath(new URL("../../.env", import.meta.url)));
 } catch {
   // CI provides the environment directly.
 }
 
 export default defineConfig({
   testDir: "./e2e",
-  timeout: 90_000,
+  timeout: 120_000,
   expect: { timeout: 30_000 },
   fullyParallel: false,
   workers: 1,

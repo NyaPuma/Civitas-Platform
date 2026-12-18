@@ -503,6 +503,7 @@ export function TerritorialWorkspace({
         className="map-canvas-live"
         role="application"
         aria-label="Interactive map for drawing a territorial assessment polygon."
+        data-map-ready={mapReady}
       />
 
       {canWrite ? (
