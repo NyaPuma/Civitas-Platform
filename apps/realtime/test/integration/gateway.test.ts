@@ -138,6 +138,12 @@ describe.skipIf(!integrationEnabled)("realtime gateway", () => {
     ).rejects.toThrow(/403|handshake/);
   });
 
+  it("rejects a suspended tenant at the handshake", async () => {
+    await expect(
+      open({ host: "suspended.test", tenantId: ctx.tenantA }),
+    ).rejects.toThrow(/403|handshake/);
+  });
+
   it("rejects a connection without a token", async () => {
     await expect(connect({ host: ctx.hostA }, ctx.port)).rejects.toThrow(
       /401|handshake/,

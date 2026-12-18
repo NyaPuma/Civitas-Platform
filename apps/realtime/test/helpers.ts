@@ -40,6 +40,7 @@ export async function createRealtimeTestContext(): Promise<RealtimeTestContext> 
     resolveTenant: async (host) => {
       if (host === hostA) return { tenantId: tenantA, status: "active" };
       if (host === hostB) return { tenantId: tenantB, status: "active" };
+      if (host === "suspended.test") return { tenantId: tenantA, status: "suspended" };
       return null;
     },
     logLevel: "silent",

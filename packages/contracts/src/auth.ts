@@ -47,6 +47,20 @@ export const provisionTenantRequestSchema = z.object({
 });
 export type ProvisionTenantRequest = z.infer<typeof provisionTenantRequestSchema>;
 
+export const updateTenantStatusRequestSchema = z.object({
+  status: z.enum(["active", "suspended"]),
+});
+export type UpdateTenantStatusRequest = z.infer<
+  typeof updateTenantStatusRequestSchema
+>;
+
+export const tenantStatusResponseSchema = z.object({
+  id: z.string().uuid(),
+  slug: z.string(),
+  status: z.enum(["active", "suspended"]),
+});
+export type TenantStatusResponse = z.infer<typeof tenantStatusResponseSchema>;
+
 export const provisionTenantResponseSchema = z.object({
   tenantId: z.string().uuid(),
   slug: z.string(),

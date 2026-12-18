@@ -1,14 +1,17 @@
+import { z } from "zod";
 import type { FastifyInstance } from "fastify";
 import type { Pool } from "@civitas/db";
 import {
   ConflictError,
   ForbiddenError,
+  NotFoundError,
   BadRequestError,
   hashPassword,
   type TokenVerifier,
 } from "@civitas/service-kit";
 import {
   provisionTenantRequestSchema,
+  updateTenantStatusRequestSchema,
   type ProvisionTenantResponse,
 } from "@civitas/contracts";
 import { normalizeHost } from "@civitas/tenancy";
@@ -25,7 +28,9 @@ export function registerPlatformRoutes(
 ): void {
   const { pool, verifyToken } = deps;
 
-  app.post("/platform/tenants", async (request, reply) => {
+  async function requirePlatformAdmin(
+    request: Parameters<typeof authenticateBearer>[0],
+  ) {
     const claims = await authenticateBearer(request, verifyToken);
     const admin = await pool.query<{ is_platform_admin: boolean }>(
       "SELECT is_platform_admin FROM users WHERE id = $1 AND status = 'active'",
@@ -34,6 +39,30 @@ export function registerPlatformRoutes(
     if (!admin.rows[0]?.is_platform_admin) {
       throw new ForbiddenError("Platform administrator required");
     }
+    return claims;
+  }
+
+  app.patch("/platform/tenants/:id/status", async (request, reply) => {
+    const claims = await requirePlatformAdmin(request);
+    const { id } = z.object({ id: z.string().uuid() }).parse(request.params);
+    const body = updateTenantStatusRequestSchema.parse(request.body);
+    const result = await pool.query<{ id: string; slug: string; status: string }>(
+      `UPDATE tenants SET status = $2, updated_at = now()
+       WHERE id = $1
+       RETURNING id, slug, status`,
+      [id, body.status],
+    );
+    const tenant = result.rows[0];
+    if (!tenant) throw new NotFoundError("Tenant not found");
+    request.log.info(
+      { tenantId: tenant.id, status: tenant.status, actorId: claims.sub },
+      "tenant status changed",
+    );
+    return reply.code(200).send(tenant);
+  });
+
+  app.post("/platform/tenants", async (request, reply) => {
+    await requirePlatformAdmin(request);
 
     const body = provisionTenantRequestSchema.parse(request.body);
     const domain = normalizeHost(body.domain);
