@@ -102,3 +102,24 @@ export function cookiesFrom(response: {
     refreshToken: refresh ? refresh.slice("civitas_refresh=".length) : null,
   };
 }
+
+export async function addTenantUser(
+  pool: IdentityApp["pool"],
+  tenantId: string,
+  options: {
+    email: string;
+    role?: "tenant_admin" | "operator" | "viewer";
+  },
+): Promise<string> {
+  const user = await pool.query<{ id: string }>(
+    `INSERT INTO users (email, password_hash, display_name)
+     VALUES ($1, $2, $3) RETURNING id`,
+    [options.email, await hashPassword(TEST_PASSWORD), options.email],
+  );
+  const userId = user.rows[0]!.id;
+  await pool.query(
+    "INSERT INTO memberships (tenant_id, user_id, role) VALUES ($1, $2, $3)",
+    [tenantId, userId, options.role ?? "operator"],
+  );
+  return userId;
+}

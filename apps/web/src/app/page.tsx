@@ -59,6 +59,11 @@ export default async function HomePage() {
               <Link className="button ghost" href="/resources">
                 Resources
               </Link>
+              {session.permissions.includes("admin:manage") ? (
+                <Link className="button ghost" href="/team">
+                  Team
+                </Link>
+              ) : null}
               <form action="/api/auth/logout" method="post">
                 <button className="button ghost" type="submit">
                   Sign out

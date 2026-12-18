@@ -13,6 +13,7 @@ import { TenantRegistry, type RedisClient } from "./tenant-registry.ts";
 import { registerAuthRoutes } from "./routes/auth.ts";
 import { registerPlatformRoutes } from "./routes/platform.ts";
 import { registerInternalRoutes } from "./routes/internal.ts";
+import { registerMemberRoutes } from "./routes/members.ts";
 
 export interface IdentityAppOptions {
   config: IdentityConfig;
@@ -77,6 +78,7 @@ export async function buildIdentityApp(
   });
   registerPlatformRoutes(app, { pool, verifyToken });
   registerInternalRoutes(app, { registry });
+  registerMemberRoutes(app, { pool, verifyToken });
 
   return {
     app,
