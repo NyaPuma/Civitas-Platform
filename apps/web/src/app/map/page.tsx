@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { MapExplorer } from "@/components/map-explorer";
 import { realtimePort } from "@/lib/env";
-import { fetchLayers } from "@/lib/geospatial";
+import { fetchLayers, fetchSupportPoints } from "@/lib/geospatial";
 import { getAccessToken, getSession } from "@/lib/session";
 import { resolveTenant } from "@/lib/tenant";
 
@@ -36,6 +36,7 @@ export default async function MapPage() {
     );
   }
   const layers = await fetchLayers(token);
+  const supportPoints = await fetchSupportPoints(token);
   return (
     <main className="shell">
       <header className="masthead">
@@ -59,7 +60,11 @@ export default async function MapPage() {
           </div>
           <span className="badge">{session.role.replace("_", " ")}</span>
         </div>
-        <MapExplorer initialLayers={layers} realtimePort={realtimePort()} />
+        <MapExplorer
+          initialLayers={layers}
+          supportPoints={supportPoints}
+          realtimePort={realtimePort()}
+        />
       </section>
     </main>
   );

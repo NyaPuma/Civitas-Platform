@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type { Map as MapLibreMap } from "maplibre-gl";
-import type { Layer } from "@civitas/contracts";
+import type { Layer, SupportPoint } from "@civitas/contracts";
 
 export interface Viewport {
   bbox: [number, number, number, number];
@@ -18,14 +18,35 @@ const COLORS: Record<string, string> = {
 
 export interface MapCanvasProps {
   layer: Layer | null;
+  supportPoints: SupportPoint[];
   onViewportChange: (viewport: Viewport) => void;
+}
+
+const SUPPORT_COLORS = {
+  shelter: "#1d6b4f",
+  meeting_point: "#2f5d8a",
+  health_facility: "#a4262c",
+  fire_station: "#9a4a12",
+  police_station: "#4a3b8a",
+  other: "#5b6b61",
+} as const;
+
+export function supportPointColor(kind: string): string {
+  return (
+    (SUPPORT_COLORS as Record<string, string | undefined>)[kind] ??
+    SUPPORT_COLORS.other
+  );
 }
 
 /**
  * Vector-tile map rendered from the tenant-scoped MVT endpoint through the
  * BFF. The accessible feature list lives outside this component.
  */
-export function MapCanvas({ layer, onViewportChange }: MapCanvasProps) {
+export function MapCanvas({
+  layer,
+  supportPoints,
+  onViewportChange,
+}: MapCanvasProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -60,6 +81,17 @@ export function MapCanvas({ layer, onViewportChange }: MapCanvasProps) {
               minzoom: 0,
               maxzoom: 16,
             },
+            "support-points": {
+              type: "geojson",
+              data: {
+                type: "FeatureCollection",
+                features: supportPoints.map((point) => ({
+                  type: "Feature",
+                  properties: { kind: point.kind, name: point.name },
+                  geometry: { type: "Point", coordinates: [point.lon, point.lat] },
+                })),
+              },
+            },
           },
           layers: [
             { id: "basemap", type: "raster", source: "basemap" },
@@ -92,6 +124,26 @@ export function MapCanvas({ layer, onViewportChange }: MapCanvasProps) {
                 "circle-radius": 5,
                 "circle-stroke-color": "#ffffff",
                 "circle-stroke-width": 1,
+              },
+            },
+            {
+              id: "support-points",
+              type: "circle",
+              source: "support-points",
+              paint: {
+                "circle-color": [
+                  "match",
+                  ["get", "kind"],
+                  "shelter", SUPPORT_COLORS.shelter,
+                  "meeting_point", SUPPORT_COLORS.meeting_point,
+                  "health_facility", SUPPORT_COLORS.health_facility,
+                  "fire_station", SUPPORT_COLORS.fire_station,
+                  "police_station", SUPPORT_COLORS.police_station,
+                  SUPPORT_COLORS.other,
+                ],
+                "circle-radius": 7,
+                "circle-stroke-color": "#ffffff",
+                "circle-stroke-width": 2,
               },
             },
           ],

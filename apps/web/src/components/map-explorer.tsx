@@ -1,9 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import type { Layer } from "@civitas/contracts";
+import type { Layer, SupportPoint } from "@civitas/contracts";
 import { useRealtime } from "@/lib/use-realtime";
-import { MapCanvas, type Viewport } from "./map-canvas";
+import { MapCanvas, supportPointColor, type Viewport } from "./map-canvas";
 
 interface MapFeature {
   type: "Feature";
@@ -14,10 +14,15 @@ interface MapFeature {
 
 export interface MapExplorerProps {
   initialLayers: Layer[];
+  supportPoints: SupportPoint[];
   realtimePort: string | null;
 }
 
-export function MapExplorer({ initialLayers, realtimePort }: MapExplorerProps) {
+export function MapExplorer({
+  initialLayers,
+  supportPoints,
+  realtimePort,
+}: MapExplorerProps) {
   const [layers, setLayers] = useState<Layer[]>(initialLayers);
   const [selectedLayerId, setSelectedLayerId] = useState<string | null>(
     initialLayers[0]?.id ?? null,
@@ -127,6 +132,7 @@ export function MapExplorer({ initialLayers, realtimePort }: MapExplorerProps) {
       <MapCanvas
         key={selectedLayer?.id ?? "none"}
         layer={selectedLayer ?? null}
+        supportPoints={supportPoints}
         onViewportChange={onViewportChange}
       />
 
@@ -163,6 +169,41 @@ export function MapExplorer({ initialLayers, realtimePort }: MapExplorerProps) {
               </li>
             ))}
           </ul>
+        )}
+      </section>
+
+      <section aria-labelledby="support-points-heading">
+        <h3 id="support-points-heading">Support points</h3>
+        {supportPoints.length === 0 ? (
+          <p className="muted">No support points registered.</p>
+        ) : (
+          <>
+            <ul className="legend">
+              {[...new Set(supportPoints.map((point) => point.kind))].map((kind) => (
+                <li key={kind} className="legend-item">
+                  <span
+                    className="legend-swatch"
+                    style={{ background: supportPointColor(kind) }}
+                    aria-hidden="true"
+                  />
+                  {kind.replace("_", " ")}
+                </li>
+              ))}
+            </ul>
+            <ul className="feature-list">
+              {supportPoints.map((point) => (
+                <li key={point.id} className="feature-item">
+                  <span className="badge">{point.kind.replace("_", " ")}</span>
+                  <strong>{point.name}</strong>
+                  <span className="feature-props">
+                    {point.address ?? "Address not published"}
+                    {point.capacity !== null ? ` · capacity ${point.capacity}` : ""}
+                    {` · ${point.lat.toFixed(4)}, ${point.lon.toFixed(4)}`}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </>
         )}
       </section>
     </div>
