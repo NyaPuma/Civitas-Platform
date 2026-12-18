@@ -213,8 +213,9 @@ export async function layerTile(
     );
     if (!layer.rows[0]) throw new NotFoundError("Layer not found");
     const result = await client.query<{ mvt: Buffer }>(
-      `WITH bounds AS (SELECT ST_TileEnvelope($3, $4, $5) AS geom),
-       mvtgeom AS (
+      `WITH bounds AS (SELECT ST_TileEnvelope($3, $4, $5) AS geom)
+       SELECT COALESCE(ST_AsMVT(t.*, 'layer', 4096, 'geom'), ''::bytea) AS mvt
+       FROM (
          SELECT ST_AsMVTGeom(
                   ST_Transform(f.geometry, 3857),
                   bounds.geom, 4096, 64, true
@@ -224,13 +225,8 @@ export async function layerTile(
          WHERE f.tenant_id = $1
            AND f.layer_id = $2
            AND f.geometry && ST_Transform(bounds.geom, 4326)
-       )
-       SELECT COALESCE(
-                ST_AsMVT(mvtgeom.*, 'layer', 4096, 'geom'),
-                ''::bytea
-              ) AS mvt
-       FROM mvtgeom
-       WHERE geom IS NOT NULL`,
+         LIMIT 20000
+       ) t`,
       [context.tenantId, layerId, z, x, y],
     );
     return result.rows[0]?.mvt ?? Buffer.alloc(0);

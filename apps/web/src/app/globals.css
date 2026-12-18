@@ -329,62 +329,24 @@ p {
   justify-content: space-between;
 }
 
-.map-zoom {
-  display: flex;
-  gap: 0.25rem;
-}
-
-.map-zoom .button {
-  min-width: 2.2rem;
-  padding: 0.4rem 0.6rem;
-}
-
-.map-frame {
+.map-canvas-live {
   border: 1px solid var(--line);
   border-radius: 10px;
+  height: 480px;
   overflow: hidden;
 }
 
-.map-canvas {
+.map-placeholder {
+  align-items: center;
   background: #eef4ef;
-  color: var(--accent);
-  display: block;
-  height: auto;
-  width: 100%;
-}
-
-.map-canvas circle {
-  fill: currentColor;
-}
-
-.map-canvas polyline {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.5;
-}
-
-.map-canvas path {
-  fill: currentColor;
-  fill-opacity: 0.25;
-  stroke: currentColor;
-  stroke-width: 1.5;
-}
-
-.map-risk {
-  color: #9a4a12;
-}
-
-.map-territorial {
-  color: #2f5d8a;
-}
-
-.map-reference {
-  color: #5b6b61;
-}
-
-.map-scale {
-  fill: var(--muted);
-  font-size: 11px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  color: var(--muted);
+  display: flex;
+  height: 240px;
+  justify-content: center;
+  padding: 1rem;
+  text-align: center;
 }
 
 .feature-list {

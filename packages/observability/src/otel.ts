@@ -13,6 +13,7 @@ import { OTLPTraceExporter } from "@opentelemetry/exporter-trace-otlp-http";
 import { resourceFromAttributes } from "@opentelemetry/resources";
 import { ATTR_SERVICE_NAME } from "@opentelemetry/semantic-conventions";
 import type { TraceContext } from "./trace.ts";
+import { continueOrStartTrace } from "./trace.ts";
 
 let provider: NodeTracerProvider | null = null;
 
@@ -75,8 +76,15 @@ export function startServerSpan(
     { kind: SpanKind.SERVER, attributes },
     parent,
   );
+  const spanContext = span.spanContext();
+  // Without a registered provider the no-op tracer returns an all-zero span
+  // context; fall back to locally generated ids so logs stay traceable.
+  const traceContext =
+    spanContext.traceId === "00000000000000000000000000000000"
+      ? continueOrStartTrace(headers.traceparent as string | undefined)
+      : toTraceContext(span);
   return {
-    traceContext: toTraceContext(span),
+    traceContext,
     finish: (statusCode) =>
       endSpan(
         span,

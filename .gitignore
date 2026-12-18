@@ -11,3 +11,4 @@ coverage/
 *.log
 .DS_Store
 .uploads/
+apps/web/public/maplibre-gl-worker.mjs

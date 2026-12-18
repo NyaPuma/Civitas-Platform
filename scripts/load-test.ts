@@ -9,6 +9,7 @@ const PASSWORD = process.env.SEED_ADMIN_PASSWORD;
 if (!PASSWORD) throw new Error("SEED_ADMIN_PASSWORD is required (see .env.example)");
 const CONCURRENCY = Number(process.env.LOAD_CONCURRENCY ?? 16);
 const DURATION_SECONDS = Number(process.env.LOAD_DURATION_SECONDS ?? 10);
+const FEATURE_COUNT = Number(process.env.LOAD_FEATURES ?? 1000);
 
 interface Session {
   token: string;
@@ -93,10 +94,10 @@ async function api(
 
 const session = await login("riverton.localhost", "admin@riverton.test");
 console.log(
-  `Load test: concurrency=${CONCURRENCY} duration=${DURATION_SECONDS}s per scenario, tenant ${session.tenantId}`,
+  `Load test: concurrency=${CONCURRENCY} duration=${DURATION_SECONDS}s features=${FEATURE_COUNT}, tenant ${session.tenantId}`,
 );
 
-// Prepare a realistic layer with 1000 point features through the real pipeline.
+// Prepare a realistic layer through the real streaming import pipeline.
 const layerResponse = await api(`${GEOSPATIAL}/layers`, session.token, {
   method: "POST",
   headers: { "content-type": "application/json" },
@@ -111,16 +112,23 @@ if (!layerResponse.ok) {
 }
 const layer = (await layerResponse.json()) as { id: string };
 const ndjson =
-  Array.from({ length: 1000 }, (_, index) =>
+  Array.from({ length: FEATURE_COUNT }, (_, index) =>
     JSON.stringify({
       type: "Feature",
       geometry: {
-        type: "Point",
-        coordinates: [-8.7 + (index % 20) * 0.01, 41.1 + Math.floor(index / 20) * 0.01],
+        type: index % 5 === 0 ? "LineString" : "Point",
+        coordinates:
+          index % 5 === 0
+            ? [
+                [-8.7 + (index % 20) * 0.01, 41.0 + (Math.floor(index / 20) % 400) * 0.001],
+                [-8.69 + (index % 20) * 0.01, 41.01 + (Math.floor(index / 20) % 400) * 0.001],
+              ]
+            : [-8.7 + (index % 20) * 0.01, 41.0 + (Math.floor(index / 20) % 400) * 0.001],
       },
       properties: { index },
     }),
   ).join("\n") + "\n";
+const importStarted = performance.now();
 const importResponse = await api(
   `${GEOSPATIAL}/layers/${layer.id}/imports`,
   session.token,
@@ -138,7 +146,7 @@ if (!importResponse.ok) {
 }
 const job = (await importResponse.json()) as { id: string };
 let imported = 0;
-for (let attempt = 0; attempt < 60; attempt += 1) {
+for (let attempt = 0; attempt < 600; attempt += 1) {
   const statusResponse = await api(
     `${GEOSPATIAL}/imports/${job.id}`,
     session.token,
@@ -150,9 +158,12 @@ for (let attempt = 0; attempt < 60; attempt += 1) {
   };
   if (status.status === "completed") {
     imported = status.importedFeatures;
-    console.log(`Prepared layer ${layer.id} with ${imported} imported features`);
+    console.log(
+      `Prepared layer ${layer.id} with ${imported} imported features in ${((performance.now() - importStarted) / 1000).toFixed(1)}s (${Math.round((imported / (performance.now() - importStarted)) * 1000)} features/s)`,
+    );
     break;
   }
+  if (status.status === "failed") throw new Error("import failed");
   await new Promise((resolve) => setTimeout(resolve, 500));
 }
 if (imported === 0) throw new Error("import did not complete; is the worker running?");

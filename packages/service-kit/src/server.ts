@@ -188,7 +188,10 @@ export async function startService(
   app: FastifyInstance,
   options: { port: number; host?: string },
 ): Promise<void> {
-  await app.listen({ port: options.port, host: options.host ?? "0.0.0.0" });
+  await app.listen({
+    port: options.port,
+    host: options.host ?? process.env.HOST ?? "0.0.0.0",
+  });
   const shutdown = (signal: NodeJS.Signals) => {
     app.log.info({ signal }, "shutting down");
     app

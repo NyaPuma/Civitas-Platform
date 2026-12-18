@@ -1,22 +1,9 @@
 "use client";
 
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { Layer } from "@civitas/contracts";
 import { useRealtime } from "@/lib/use-realtime";
-
-const WIDTH = 800;
-const HEIGHT = 480;
-
-interface Position {
-  lon: number;
-  lat: number;
-}
+import { MapCanvas, type Viewport } from "./map-canvas";
 
 interface MapFeature {
   type: "Feature";
@@ -30,65 +17,25 @@ export interface MapExplorerProps {
   realtimePort: string | null;
 }
 
-function centerOfLayer(layer: Layer | undefined): Position {
-  if (layer?.bbox) {
-    return {
-      lon: (layer.bbox.xmin + layer.bbox.xmax) / 2,
-      lat: (layer.bbox.ymin + layer.bbox.ymax) / 2,
-    };
-  }
-  return { lon: -8.5, lat: 39.6 };
-}
-
-function asPosition(value: unknown): [number, number] | null {
-  if (!Array.isArray(value) || value.length < 2) return null;
-  const lon = value[0];
-  const lat = value[1];
-  return typeof lon === "number" && typeof lat === "number" ? [lon, lat] : null;
-}
-
-function toLines(coordinates: unknown): Array<Array<[number, number]>> {
-  if (!Array.isArray(coordinates)) return [];
-  return coordinates
-    .map((line) => (Array.isArray(line) ? line.map(asPosition).filter((p): p is [number, number] => p !== null) : []))
-    .filter((line) => line.length > 0);
-}
-
-function toRings(coordinates: unknown): Array<Array<Array<[number, number]>>> {
-  if (!Array.isArray(coordinates)) return [];
-  return coordinates
-    .map((rings) => (Array.isArray(rings) ? toLines(rings) : []))
-    .filter((rings) => rings.length > 0);
-}
-
 export function MapExplorer({ initialLayers, realtimePort }: MapExplorerProps) {
   const [layers, setLayers] = useState<Layer[]>(initialLayers);
   const [selectedLayerId, setSelectedLayerId] = useState<string | null>(
     initialLayers[0]?.id ?? null,
   );
-  const [center, setCenter] = useState<Position>(() =>
-    centerOfLayer(initialLayers[0]),
-  );
-  const [zoom, setZoom] = useState(6);
+  const [viewport, setViewport] = useState<Viewport | null>(null);
   const [features, setFeatures] = useState<MapFeature[]>([]);
   const [truncated, setTruncated] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const selectedLayer = layers.find((layer) => layer.id === selectedLayerId);
-  const bounds = useMemo(() => {
-    const span = 360 / 2 ** Math.max(1, Math.min(18, zoom));
-    const latSpan = span * 0.6;
-    return {
-      minLon: Math.max(-180, center.lon - span / 2),
-      maxLon: Math.min(180, center.lon + span / 2),
-      minLat: Math.max(-85, center.lat - latSpan / 2),
-      maxLat: Math.min(85, center.lat + latSpan / 2),
-    };
-  }, [center, zoom]);
+
+  const onViewportChange = useCallback((next: Viewport) => {
+    setViewport(next);
+  }, []);
 
   const loadFeatures = useCallback(async () => {
-    if (!selectedLayerId) {
+    if (!selectedLayerId || !viewport) {
       setFeatures([]);
       return;
     }
@@ -97,9 +44,9 @@ export function MapExplorer({ initialLayers, realtimePort }: MapExplorerProps) {
     try {
       const params = new URLSearchParams({
         layerId: selectedLayerId,
-        bbox: [bounds.minLon, bounds.minLat, bounds.maxLon, bounds.maxLat].join(","),
-        zoom: String(zoom),
-        limit: "500",
+        bbox: viewport.bbox.join(","),
+        zoom: String(viewport.zoom),
+        limit: "200",
       });
       const response = await fetch(`/api/geospatial/features?${params}`, {
         cache: "no-store",
@@ -120,7 +67,7 @@ export function MapExplorer({ initialLayers, realtimePort }: MapExplorerProps) {
     } finally {
       setLoading(false);
     }
-  }, [selectedLayerId, bounds.minLon, bounds.minLat, bounds.maxLon, bounds.maxLat, zoom]);
+  }, [selectedLayerId, viewport]);
 
   useEffect(() => {
     const timer = setTimeout(() => void loadFeatures(), 250);
@@ -128,7 +75,9 @@ export function MapExplorer({ initialLayers, realtimePort }: MapExplorerProps) {
   }, [loadFeatures]);
 
   const refreshLayers = useCallback(async () => {
-    const response = await fetch("/api/geospatial/layers", { cache: "no-store" });
+    const response = await fetch("/api/geospatial/layers", {
+      cache: "no-store",
+    });
     if (!response.ok) return;
     const body = (await response.json()) as { items: Layer[] };
     setLayers(body.items);
@@ -143,81 +92,6 @@ export function MapExplorer({ initialLayers, realtimePort }: MapExplorerProps) {
     },
   });
 
-  const project = useCallback(
-    (lon: number, lat: number): [number, number] => {
-      const lonSpan = bounds.maxLon - bounds.minLon;
-      const latSpan = bounds.maxLat - bounds.minLat;
-      return [
-        ((lon - bounds.minLon) / lonSpan) * WIDTH,
-        ((bounds.maxLat - lat) / latSpan) * HEIGHT,
-      ];
-    },
-    [bounds],
-  );
-
-  function geometryNode(geometry: MapFeature["geometry"], key: string): ReactNode {
-    switch (geometry.type) {
-      case "Point": {
-        const position = asPosition(geometry.coordinates);
-        if (!position) return null;
-        const [x, y] = project(...position);
-        return <circle key={key} cx={x} cy={y} r={5} />;
-      }
-      case "MultiPoint": {
-        if (!Array.isArray(geometry.coordinates)) return null;
-        return geometry.coordinates.map((point, index) => {
-          const position = asPosition(point);
-          if (!position) return null;
-          const [x, y] = project(...position);
-          return <circle key={`${key}-${index}`} cx={x} cy={y} r={4} />;
-        });
-      }
-      case "LineString":
-      case "MultiLineString": {
-        const lines =
-          geometry.type === "LineString"
-            ? toLines([geometry.coordinates])
-            : toLines(geometry.coordinates);
-        return lines.map((line, index) => (
-          <polyline
-            key={`${key}-${index}`}
-            points={line.map(([lon, lat]) => project(lon, lat).join(",")).join(" ")}
-          />
-        ));
-      }
-      case "Polygon":
-      case "MultiPolygon": {
-        const polygons =
-          geometry.type === "Polygon"
-            ? toRings([geometry.coordinates])
-            : toRings(geometry.coordinates);
-        return polygons.map((rings, index) => (
-          <path
-            key={`${key}-${index}`}
-            fillRule="evenodd"
-            d={rings
-              .map(
-                (ring) =>
-                  `M ${ring.map(([lon, lat]) => project(lon, lat).join(" ")).join(" L ")} Z`,
-              )
-              .join(" ")}
-          />
-        ));
-      }
-      default:
-        return null;
-    }
-  }
-
-  function pan(dx: number, dy: number) {
-    const lonSpan = bounds.maxLon - bounds.minLon;
-    const latSpan = bounds.maxLat - bounds.minLat;
-    setCenter((current) => ({
-      lon: Math.max(-170, Math.min(170, current.lon + dx * lonSpan * 0.25)),
-      lat: Math.max(-80, Math.min(80, current.lat + dy * latSpan * 0.25)),
-    }));
-  }
-
   return (
     <div className="stack">
       <div className="map-toolbar">
@@ -225,12 +99,7 @@ export function MapExplorer({ initialLayers, realtimePort }: MapExplorerProps) {
           <span>Layer</span>
           <select
             value={selectedLayerId ?? ""}
-            onChange={(event) => {
-              const id = event.target.value || null;
-              setSelectedLayerId(id);
-              const layer = layers.find((item) => item.id === id);
-              if (layer) setCenter(centerOfLayer(layer));
-            }}
+            onChange={(event) => setSelectedLayerId(event.target.value || null)}
           >
             {layers.length === 0 ? <option value="">No layers</option> : null}
             {layers.map((layer) => (
@@ -240,50 +109,35 @@ export function MapExplorer({ initialLayers, realtimePort }: MapExplorerProps) {
             ))}
           </select>
         </label>
-        <div className="map-zoom" role="group" aria-label="Map navigation">
-          <button className="button ghost" onClick={() => pan(0, 1)} aria-label="Pan north">↑</button>
-          <button className="button ghost" onClick={() => pan(0, -1)} aria-label="Pan south">↓</button>
-          <button className="button ghost" onClick={() => pan(-1, 0)} aria-label="Pan west">←</button>
-          <button className="button ghost" onClick={() => pan(1, 0)} aria-label="Pan east">→</button>
-          <button className="button ghost" onClick={() => setZoom((z) => Math.min(18, z + 1))} aria-label="Zoom in">+</button>
-          <button className="button ghost" onClick={() => setZoom((z) => Math.max(1, z - 1))} aria-label="Zoom out">−</button>
-        </div>
         <div className="feed-status">
-          <span className={`dot ${connection === "live" ? "dot-live" : connection === "connecting" ? "dot-pending" : "dot-offline"}`} aria-hidden="true" />
+          <span
+            className={`dot ${connection === "live" ? "dot-live" : connection === "connecting" ? "dot-pending" : "dot-offline"}`}
+            aria-hidden="true"
+          />
           <span className="muted">
-            {connection === "live" ? "Live layer updates" : connection === "connecting" ? "Connecting…" : "Offline - reconnecting"}
+            {connection === "live"
+              ? "Live layer updates"
+              : connection === "connecting"
+                ? "Connecting…"
+                : "Offline - reconnecting"}
           </span>
         </div>
       </div>
 
-      <div className="map-frame">
-        <svg
-          aria-hidden="true"
-          viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-          role="presentation"
-          className={`map-canvas ${selectedLayer ? `map-${selectedLayer.category}` : ""}`}
-        >
-          <defs>
-            <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
-              <path d="M 80 0 L 0 0 0 80" fill="none" stroke="currentColor" strokeWidth="0.5" opacity="0.15" />
-            </pattern>
-          </defs>
-          <rect width={WIDTH} height={HEIGHT} fill="url(#grid)" />
-          {features.map((feature) => (
-            <g key={feature.id}>{geometryNode(feature.geometry, feature.id)}</g>
-          ))}
-          <text x={12} y={HEIGHT - 12} className="map-scale">
-            {bounds.minLon.toFixed(3)}, {bounds.minLat.toFixed(3)} → {bounds.maxLon.toFixed(3)}, {bounds.maxLat.toFixed(3)} · zoom {zoom}
-          </text>
-        </svg>
-      </div>
+      <MapCanvas
+        key={selectedLayer?.id ?? "none"}
+        layer={selectedLayer ?? null}
+        onViewportChange={onViewportChange}
+      />
 
       <p className="muted" aria-live="polite">
         {loading
           ? "Loading features…"
           : error
             ? error
-            : `${features.length} feature(s) in view${truncated ? " - view truncated, zoom in for more" : ""}`}
+            : viewport
+              ? `${features.length} feature(s) in view${truncated ? " - view truncated, zoom in for more" : ""}`
+              : "Move the map to list features."}
       </p>
 
       <section aria-labelledby="features-heading">
