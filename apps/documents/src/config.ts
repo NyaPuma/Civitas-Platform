@@ -19,6 +19,7 @@ export interface DocumentsConfig {
   redisUrl: string;
   maxDocumentBytes: number;
   signedUrlTtlSeconds: number;
+  identityUrl: string;
   storage: StorageConfig;
 }
 
@@ -33,6 +34,7 @@ export function loadDocumentsConfig(): DocumentsConfig {
     redisUrl: env("REDIS_URL", "redis://127.0.0.1:6379"),
     maxDocumentBytes: envInt("MAX_DOCUMENT_BYTES", 25 * 1024 * 1024),
     signedUrlTtlSeconds: envInt("SIGNED_URL_TTL_SECONDS", 300),
+    identityUrl: env("IDENTITY_URL", "http://127.0.0.1:4001"),
     storage: {
       // The public endpoint is what the browser sees in signed URLs.
       endpoint,

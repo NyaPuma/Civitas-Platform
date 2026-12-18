@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { realtimePort } from "@/lib/env";
 import { fetchIncidents } from "@/lib/operations";
-import { fetchPublicNotices } from "@/lib/content";
+import { fetchPublicDocuments, fetchPublicNotices } from "@/lib/content";
 import { canWrite, getAccessToken, getSession } from "@/lib/session";
 import { resolveTenant } from "@/lib/tenant";
 import { OperationalFeed } from "@/components/operational-feed";
@@ -46,6 +46,7 @@ export default async function HomePage() {
   const token = await getAccessToken();
   const incidents = session && token ? await fetchIncidents(token) : [];
   const publicNotices = await fetchPublicNotices();
+  const publicDocuments = await fetchPublicDocuments();
 
   return (
     <main className="shell">
@@ -124,6 +125,28 @@ export default async function HomePage() {
                     ? ` · until ${noticeDateFormat.format(new Date(notice.endsAt))} UTC`
                     : ""}
                 </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section className="card" aria-labelledby="public-documents-heading">
+        <h2 id="public-documents-heading">Public documents</h2>
+        {publicDocuments.items.length === 0 ? (
+          <p className="muted">No documents have been published yet.</p>
+        ) : (
+          <ul className="resource-list">
+            {publicDocuments.items.map((document) => (
+              <li key={document.id} className="resource-item">
+                <div className="resource-main">
+                  <span className="badge">{document.category}</span>
+                  <strong>{document.title}</strong>
+                  <span className="muted">{document.filename}</span>
+                </div>
+                <a className="button ghost" href={document.url}>
+                  Download
+                </a>
               </li>
             ))}
           </ul>

@@ -10,6 +10,7 @@ export const EVENT_TYPES = [
   "geospatial.support-point.updated",
   "documents.document.uploaded",
   "documents.document.deleted",
+  "documents.document.updated",
 ] as const;
 export type EventType = (typeof EVENT_TYPES)[number];
 

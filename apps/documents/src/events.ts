@@ -11,7 +11,7 @@ export function buildDocumentEvent(input: {
   eventType: DocumentEventType;
   tenantId: string;
   actorId: string;
-  document: { id: string; category: string; sizeBytes?: number };
+  document: { id: string; category: string; sizeBytes?: number; public?: boolean };
   correlationId: string;
 }): EventEnvelope {
   const trace = currentTrace();
@@ -30,6 +30,9 @@ export function buildDocumentEvent(input: {
       ...(input.document.sizeBytes === undefined
         ? {}
         : { sizeBytes: input.document.sizeBytes }),
+      ...(input.document.public === undefined
+        ? {}
+        : { public: input.document.public }),
     },
   };
 }

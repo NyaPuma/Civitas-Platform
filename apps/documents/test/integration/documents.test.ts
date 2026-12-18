@@ -23,7 +23,7 @@ describe.skipIf(!integrationEnabled)("documents and media", () => {
   beforeAll(async () => {
     await migrateDocumentsTestDatabase();
     test = await createDocumentsTestApp();
-    alpha = newTenantFixture();
+    alpha = test.alpha;
     beta = newTenantFixture();
     alphaToken = await tokenFor(test.keys, alpha);
     betaToken = await tokenFor(test.keys, beta);
@@ -177,6 +177,51 @@ describe.skipIf(!integrationEnabled)("documents and media", () => {
     expect(
       envelopes.every((envelope) => envelope.tenantId === alpha.tenantId),
     ).toBe(true);
+  });
+
+  it("exposes only published documents on the public endpoint", async () => {
+    const published = await upload("public bytes");
+    const publishedId = (published.json() as { id: string }).id;
+    await upload("private bytes");
+
+    const empty = await test.built.app.inject({
+      method: "GET",
+      url: "/public/documents",
+      headers: { host: "alpha.test" },
+    });
+    expect((empty.json() as { items: unknown[] }).items).toHaveLength(0);
+
+    const toggle = await test.built.app.inject({
+      method: "PATCH",
+      url: `/documents/${publishedId}`,
+      headers: auth(alphaToken),
+      payload: { public: true },
+    });
+    expect(toggle.statusCode).toBe(200);
+    expect((toggle.json() as { public: boolean }).public).toBe(true);
+
+    const list = await test.built.app.inject({
+      method: "GET",
+      url: "/public/documents",
+      headers: { host: "alpha.test" },
+    });
+    expect(list.statusCode).toBe(200);
+    const body = list.json() as {
+      tenantName: string;
+      items: Array<{ url: string; title: string }>;
+    };
+    expect(body.tenantName).toBe("Alpha");
+    expect(body.items).toHaveLength(1);
+    expect(body.items[0]?.title).toBe("Emergency plan");
+    const object = await fetch(body.items[0]!.url);
+    expect(await object.text()).toBe("public bytes");
+
+    const unknown = await test.built.app.inject({
+      method: "GET",
+      url: "/public/documents",
+      headers: { host: "unknown.test" },
+    });
+    expect(unknown.statusCode).toBe(404);
   });
 
   it("deletes the metadata and the stored object", async () => {

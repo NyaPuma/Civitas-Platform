@@ -8,13 +8,16 @@ import {
   createTokenVerifier,
   type TokenVerifier,
 } from "@civitas/service-kit";
+import { createHostResolver, type TenantResolver } from "@civitas/tenancy";
 import type { DocumentsConfig } from "./config.ts";
 import { createStorage, ensureBucket, type Storage } from "./storage.ts";
 import { registerDocumentRoutes } from "./routes/documents.ts";
+import { registerPublicRoutes } from "./routes/public.ts";
 
 export interface DocumentsAppOptions {
   config: DocumentsConfig;
   databaseUrl?: string;
+  resolveTenant?: TenantResolver;
   logLevel?: string;
 }
 
@@ -94,6 +97,14 @@ export async function buildDocumentsApp(
     verifyToken,
     storage,
     maxDocumentBytes: config.maxDocumentBytes,
+    signedUrlTtlSeconds: config.signedUrlTtlSeconds,
+  });
+
+  registerPublicRoutes(app, {
+    pool,
+    storage,
+    resolveTenant: options.resolveTenant ?? createHostResolver(config.identityUrl),
+    trustProxy: config.trustProxy,
     signedUrlTtlSeconds: config.signedUrlTtlSeconds,
   });
 

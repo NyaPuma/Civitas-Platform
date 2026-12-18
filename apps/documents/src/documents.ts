@@ -1,5 +1,5 @@
 import type { Pool } from "@civitas/db";
-import { withTenantTransaction } from "@civitas/db";
+import { SYSTEM_ACTOR_ID, withTenantTransaction } from "@civitas/db";
 import type {
   Document,
   DocumentCategory,
@@ -9,7 +9,7 @@ import { NotFoundError } from "@civitas/service-kit";
 import { buildDocumentEvent } from "./events.ts";
 
 const COLUMNS = `id, title, category, filename, content_type, size_bytes,
-                 checksum_sha256, object_key, created_at`;
+                 checksum_sha256, object_key, public, created_at`;
 
 interface DocumentRow {
   id: string;
@@ -20,6 +20,7 @@ interface DocumentRow {
   size_bytes: string;
   checksum_sha256: string;
   object_key: string;
+  public: boolean;
   created_at: Date;
 }
 
@@ -32,6 +33,7 @@ function mapDocument(row: DocumentRow): Document {
     contentType: row.content_type,
     sizeBytes: Number(row.size_bytes),
     checksumSha256: row.checksum_sha256,
+    public: row.public,
     createdAt: row.created_at.toISOString(),
   };
 }
@@ -157,4 +159,80 @@ export async function deleteDocumentRecord(
     );
     return { objectKey: row.object_key };
   });
+}
+
+export async function setDocumentPublic(
+  pool: Pool,
+  context: DocumentContext,
+  documentId: string,
+  isPublic: boolean,
+): Promise<Document> {
+  return withTenantTransaction(pool, tenantScope(context), async (client) => {
+    const result = await client.query<DocumentRow>(
+      `UPDATE documents SET public = $3
+       WHERE id = $1 AND tenant_id = $2
+       RETURNING ${COLUMNS}`,
+      [documentId, context.tenantId, isPublic],
+    );
+    const row = result.rows[0];
+    if (!row) throw new NotFoundError("Document not found");
+    const document = mapDocument(row);
+    const event = buildDocumentEvent({
+      eventType: "documents.document.updated",
+      tenantId: context.tenantId,
+      actorId: context.userId,
+      document: { id: document.id, category: document.category, public: isPublic },
+      correlationId: context.correlationId,
+    });
+    await client.query(
+      "INSERT INTO outbox (tenant_id, event_type, payload) VALUES ($1, $2, $3)",
+      [context.tenantId, event.eventType, event],
+    );
+    return document;
+  });
+}
+
+export interface PublicDocumentMeta {
+  id: string;
+  title: string;
+  category: Document["category"];
+  filename: string;
+  sizeBytes: number;
+  objectKey: string;
+}
+
+/** Public read path: tenant resolved by host; only public documents. */
+export async function listPublicDocuments(
+  pool: Pool,
+  tenantId: string,
+): Promise<PublicDocumentMeta[]> {
+  return withTenantTransaction(
+    pool,
+    { tenantId, actorId: SYSTEM_ACTOR_ID },
+    async (client) => {
+      const result = await client.query<{
+        id: string;
+        title: string;
+        category: Document["category"];
+        filename: string;
+        size_bytes: string;
+        object_key: string;
+      }>(
+        `SELECT id, title, category, filename, size_bytes, object_key
+         FROM documents
+         WHERE tenant_id = $1 AND public = true
+         ORDER BY created_at DESC, id DESC
+         LIMIT 100`,
+        [tenantId],
+      );
+      return result.rows.map((row) => ({
+        id: row.id,
+        title: row.title,
+        category: row.category,
+        filename: row.filename,
+        sizeBytes: Number(row.size_bytes),
+        objectKey: row.object_key,
+      }));
+    },
+  );
 }

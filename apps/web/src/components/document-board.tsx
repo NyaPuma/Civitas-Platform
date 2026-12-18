@@ -92,6 +92,17 @@ export function DocumentBoard({
     }
   }
 
+  async function togglePublic(document: Document) {
+    setError(null);
+    const response = await fetch(`/api/documents/${document.id}`, {
+      method: "PATCH",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ public: !document.public }),
+    });
+    if (!response.ok) setError("Could not change the document visibility");
+    await refresh();
+  }
+
   async function remove(document: Document) {
     if (!window.confirm(`Delete "${document.title}"?`)) return;
     setError(null);
@@ -144,6 +155,7 @@ export function DocumentBoard({
             <li key={document.id} className="resource-item">
               <div className="resource-main">
                 <span className="badge">{document.category}</span>
+                <span className="badge">{document.public ? "public" : "private"}</span>
                 <strong>{document.title}</strong>
                 <span className="muted">
                   {document.filename} · {formatBytes(document.sizeBytes)} ·{" "}
@@ -158,13 +170,22 @@ export function DocumentBoard({
                   Download
                 </a>
                 {canWrite ? (
-                  <button
-                    className="button ghost"
-                    type="button"
-                    onClick={() => void remove(document)}
-                  >
-                    Delete
-                  </button>
+                  <>
+                    <button
+                      className="button ghost"
+                      type="button"
+                      onClick={() => void togglePublic(document)}
+                    >
+                      {document.public ? "Make private" : "Make public"}
+                    </button>
+                    <button
+                      className="button ghost"
+                      type="button"
+                      onClick={() => void remove(document)}
+                    >
+                      Delete
+                    </button>
+                  </>
                 ) : null}
               </div>
             </li>

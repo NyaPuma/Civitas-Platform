@@ -2,6 +2,7 @@ import { headers } from "next/headers";
 import type {
   Document,
   ListDocumentsResponse,
+  ListPublicDocumentsResponse,
   ListNoticesResponse,
   ListPublicNoticesResponse,
   Notice,
@@ -56,5 +57,23 @@ export async function fetchDocuments(
     return ((await response.json()) as ListDocumentsResponse).items;
   } catch {
     return [];
+  }
+}
+
+/** Public read path: only documents published by the tenant. */
+export async function fetchPublicDocuments(): Promise<ListPublicDocumentsResponse> {
+  const requestHeaders = await headers();
+  const host =
+    requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "";
+  try {
+    const response = await fetch(`${documentsUrl()}/public/documents`, {
+      headers: { "x-forwarded-host": host },
+      cache: "no-store",
+      signal: AbortSignal.timeout(2_000),
+    });
+    if (!response.ok) return { tenantName: "", items: [] };
+    return (await response.json()) as ListPublicDocumentsResponse;
+  } catch {
+    return { tenantName: "", items: [] };
   }
 }

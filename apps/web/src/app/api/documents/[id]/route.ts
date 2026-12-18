@@ -52,3 +52,30 @@ export async function DELETE(
   }).catch(() => null);
   return new NextResponse(null, { status: upstream?.status ?? 503 });
 }
+
+export async function PATCH(
+  request: Request,
+  segment: { params: Promise<{ id: string }> },
+): Promise<NextResponse> {
+  const { id } = await segment.params;
+  const token = (await cookies()).get(ACCESS_COOKIE)?.value;
+  if (!token) {
+    return NextResponse.json(
+      { error: { code: "unauthorized", message: "Sign in required" } },
+      { status: 401 },
+    );
+  }
+  if (!UUID.test(id)) return new NextResponse(null, { status: 400 });
+  const upstream = await fetch(`${documentsUrl()}/documents/${id}`, {
+    method: "PATCH",
+    headers: {
+      authorization: `Bearer ${token}`,
+      "content-type": "application/json",
+    },
+    body: await request.text(),
+  }).catch(() => null);
+  return new NextResponse(await upstream?.text(), {
+    status: upstream?.status ?? 503,
+    headers: { "content-type": "application/json" },
+  });
+}

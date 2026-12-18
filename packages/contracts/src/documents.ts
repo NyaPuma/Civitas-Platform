@@ -35,6 +35,7 @@ export const documentSchema = z.object({
   contentType: z.string(),
   sizeBytes: z.number().int().nonnegative(),
   checksumSha256: z.string(),
+  public: z.boolean(),
   createdAt: z.string(),
 });
 export type Document = z.infer<typeof documentSchema>;
@@ -43,6 +44,32 @@ export const listDocumentsResponseSchema = z.object({
   items: z.array(documentSchema),
 });
 export type ListDocumentsResponse = z.infer<typeof listDocumentsResponseSchema>;
+
+export const updateDocumentRequestSchema = z.object({
+  public: z.boolean(),
+});
+export type UpdateDocumentRequest = z.infer<
+  typeof updateDocumentRequestSchema
+>;
+
+export const publicDocumentSchema = z.object({
+  id: z.string().uuid(),
+  title: z.string(),
+  category: z.enum(DOCUMENT_CATEGORIES),
+  filename: z.string(),
+  sizeBytes: z.number().int().nonnegative(),
+  url: z.string(),
+  expiresAt: z.string(),
+});
+export type PublicDocument = z.infer<typeof publicDocumentSchema>;
+
+export const listPublicDocumentsResponseSchema = z.object({
+  tenantName: z.string(),
+  items: z.array(publicDocumentSchema),
+});
+export type ListPublicDocumentsResponse = z.infer<
+  typeof listPublicDocumentsResponseSchema
+>;
 
 export const documentDownloadSchema = z.object({
   url: z.string(),

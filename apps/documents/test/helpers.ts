@@ -41,12 +41,14 @@ export async function resetDocumentsTestDatabase(): Promise<void> {
 export interface DocumentsTestApp {
   built: DocumentsApp;
   keys: TestKeys;
+  alpha: TenantFixture;
 }
 
 export async function createDocumentsTestApp(
   options: { rateLimitPerMinute?: number } = {},
 ): Promise<DocumentsTestApp> {
   const keys = await createTestKeys();
+  const alpha = newTenantFixture();
   const built = await buildDocumentsApp({
     config: {
       port: 0,
@@ -57,6 +59,7 @@ export async function createDocumentsTestApp(
       redisUrl: process.env.REDIS_URL ?? "redis://127.0.0.1:6379",
       maxDocumentBytes: 1024,
       signedUrlTtlSeconds: 60,
+      identityUrl: "http://127.0.0.1:1",
       storage: {
         endpoint: s3Endpoint!,
         publicEndpoint: s3Endpoint!,
@@ -67,9 +70,13 @@ export async function createDocumentsTestApp(
         forcePathStyle: true,
       },
     },
+    resolveTenant: async (host) =>
+      host === "alpha.test"
+        ? { tenantId: alpha.tenantId, status: "active", slug: "alpha", name: "Alpha" }
+        : null,
     logLevel: "silent",
   });
-  return { built, keys };
+  return { built, keys, alpha };
 }
 
 export async function tokenFor(

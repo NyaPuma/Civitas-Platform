@@ -14,12 +14,14 @@ import {
   DOCUMENT_CATEGORIES,
   documentUploadMetadataSchema,
   isAllowedDocumentContentType,
+  updateDocumentRequestSchema,
 } from "@civitas/contracts";
 import {
   deleteDocumentRecord,
   getDocumentObject,
   insertDocument,
   listDocuments,
+  setDocumentPublic,
 } from "../documents.ts";
 import {
   deleteObject,
@@ -28,6 +30,18 @@ import {
 } from "../storage.ts";
 
 const idParamsSchema = z.object({ id: z.string().uuid() });
+
+// Upload routes keep every content type as a stream, so JSON bodies are read
+// and parsed explicitly here.
+async function readJsonBody(body: unknown): Promise<unknown> {
+  if (body && typeof (body as Readable).pipe !== "function") return body;
+  if (!body) return undefined;
+  const chunks: Buffer[] = [];
+  for await (const chunk of body as Readable) {
+    chunks.push(Buffer.from(chunk as Buffer));
+  }
+  return JSON.parse(Buffer.concat(chunks).toString("utf8")) as unknown;
+}
 
 function sanitizeFilename(raw: string): string {
   const cleaned = raw
@@ -164,6 +178,26 @@ export function registerDocumentRoutes(
         Date.now() + deps.signedUrlTtlSeconds * 1000,
       ).toISOString(),
     });
+  });
+
+  app.patch("/documents/:id", async (request, reply) => {
+    const context = await requirePrincipal(
+      request,
+      deps.verifyToken,
+      "documents:write",
+    );
+    const { id } = idParamsSchema.parse(request.params);
+    const body = updateDocumentRequestSchema.parse(
+      await readJsonBody(request.body),
+    );
+    return reply.code(200).send(
+      await setDocumentPublic(
+        deps.pool,
+        { ...context, correlationId: request.id },
+        id,
+        body.public,
+      ),
+    );
   });
 
   app.delete("/documents/:id", async (request, reply) => {
