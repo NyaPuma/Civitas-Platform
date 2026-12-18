@@ -113,7 +113,37 @@ console.log(
   `Connected and subscribed ${SOCKETS} sockets in ${connectMs.toFixed(0)} ms (${(SOCKETS / (connectMs / 1000)).toFixed(1)} sockets/s)`,
 );
 
-const sentAt = new Map<string, number>();
+const latencies: number[] = [];
+const perEvent = new Map<string, number[]>();
+let missing = 0;
+
+// Collectors start before events are created so queued messages are not
+// mistaken for slow delivery.
+const collection = Promise.all(
+  clients.map(async (client) => {
+    const seen = new Set<string>();
+    const deadline = Date.now() + 30_000;
+    while (seen.size < EVENTS && Date.now() < deadline) {
+      try {
+        const message = await client.next(deadline - Date.now());
+        const eventKey = String(message.eventId ?? "");
+        if (message.type !== "event" || !eventKey || seen.has(eventKey)) continue;
+        seen.add(eventKey);
+        const occurredAt = Date.parse(String(message.occurredAt));
+        const latency = Date.now() - occurredAt;
+        latencies.push(latency);
+        const list = perEvent.get(eventKey) ?? [];
+        list.push(latency);
+        perEvent.set(eventKey, list);
+      } catch {
+        break;
+      }
+    }
+    missing += EVENTS - seen.size;
+  }),
+);
+
+const createStarted = Date.now();
 for (let index = 0; index < EVENTS; index += 1) {
   const response = await fetch(`${OPERATIONS}/incidents`, {
     method: "POST",
@@ -128,38 +158,12 @@ for (let index = 0; index < EVENTS; index += 1) {
     }),
   });
   if (!response.ok) throw new Error(`incident create failed: ${response.status}`);
-  const incident = (await response.json()) as { id: string };
-  sentAt.set(incident.id, Date.now());
   await new Promise((resolve) => setTimeout(resolve, 150));
 }
-
-const latencies: number[] = [];
-const perEvent = new Map<string, number[]>();
-let missing = 0;
-const expectedPerSocket = sentAt.size;
-await Promise.all(
-  clients.map(async (client) => {
-    const seen = new Set<string>();
-    const deadline = Date.now() + 20_000;
-    while (seen.size < expectedPerSocket && Date.now() < deadline) {
-      try {
-        const message = await client.next(deadline - Date.now());
-        const resourceId = String(message.resourceId ?? "");
-        if (message.type === "event" && sentAt.has(resourceId) && !seen.has(resourceId)) {
-          seen.add(resourceId);
-          const latency = Date.now() - sentAt.get(resourceId)!;
-          latencies.push(latency);
-          const list = perEvent.get(resourceId) ?? [];
-          list.push(latency);
-          perEvent.set(resourceId, list);
-        }
-      } catch {
-        break;
-      }
-    }
-    missing += expectedPerSocket - seen.size;
-  }),
+console.log(
+  `Created ${EVENTS} events in ${Date.now() - createStarted} ms; measuring from each event's occurredAt`,
 );
+await collection;
 
 for (const client of clients) client.ws.close();
 
@@ -169,10 +173,9 @@ console.log(
   `Deliveries: ${latencies.length}/${expected} received, ${missing} missing, errors ${expected - latencies.length - missing}`,
 );
 console.log(
-  `Delivery latency: p50=${percentile(latencies, 0.5)}ms p95=${percentile(latencies, 0.95)}ms p99=${percentile(latencies, 0.99)}ms max=${latencies[latencies.length - 1] ?? 0}ms`,
+  `Delivery latency from occurredAt: p50=${percentile(latencies, 0.5)}ms p95=${percentile(latencies, 0.95)}ms p99=${percentile(latencies, 0.99)}ms max=${latencies[latencies.length - 1] ?? 0}ms`,
 );
-const byIndex = [...sentAt.keys()].map((id, index) => {
-  const list = (perEvent.get(id) ?? []).sort((a, b) => a - b);
-  return `${index + 1}:${list.length ? percentile(list, 0.5) : -1}ms`;
-});
-console.log(`Median latency by event order: ${byIndex.join(" ")}`);
+const byOccurrence = [...perEvent.entries()]
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([, list], index) => `${index + 1}:${percentile(list.sort((a, b) => a - b), 0.5)}ms`);
+console.log(`Median latency by event order: ${byOccurrence.join(" ")}`);

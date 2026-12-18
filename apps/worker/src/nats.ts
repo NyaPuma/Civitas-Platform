@@ -7,8 +7,10 @@ import {
   connect,
   nanos,
   type Consumer,
+  type ConsumerMessages,
   type JetStreamClient,
   type JetStreamManager,
+  type JsMsg,
   type NatsConnection,
 } from "nats";
 import type { EventEnvelope } from "@civitas/contracts";
@@ -123,43 +125,45 @@ export function startAuditConsumerLoop(options: {
   deps: AuditConsumerDeps;
 }): AuditLoopHandle {
   let stopped = false;
+  let messages: ConsumerMessages | null = null;
+
+  const handle = async (message: JsMsg): Promise<void> => {
+    if (message.info.deliveryCount > 5) {
+      await publishDeadLetter(options.js, message.subject, message.data).catch(
+        (error: unknown) => {
+          options.deps.logger.error(
+            { err: error, subject: message.subject },
+            "dead-letter publish failed",
+          );
+        },
+      );
+      message.ack();
+      return;
+    }
+    try {
+      const event = JSON.parse(new TextDecoder().decode(message.data));
+      await projectEvent(options.deps, event);
+      message.ack();
+    } catch (error) {
+      options.deps.logger.error(
+        { err: error, subject: message.subject },
+        "event processing failed; retrying",
+      );
+      message.nak(1_000);
+    }
+  };
+
   const running = (async () => {
     while (!stopped) {
       try {
-        const messages = await options.consumer.fetch({
-          max_messages: 50,
-          expires: 1_000,
-        });
+        messages = await options.consumer.consume({ max_messages: 100 });
         for await (const message of messages) {
-          if (message.info.deliveryCount > 5) {
-            await publishDeadLetter(
-              options.js,
-              message.subject,
-              message.data,
-            ).catch((error: unknown) => {
-              options.deps.logger.error(
-                { err: error, subject: message.subject },
-                "dead-letter publish failed",
-              );
-            });
-            message.ack();
-            continue;
-          }
-          try {
-            const event = JSON.parse(new TextDecoder().decode(message.data));
-            await projectEvent(options.deps, event);
-            message.ack();
-          } catch (error) {
-            options.deps.logger.error(
-              { err: error, subject: message.subject },
-              "event processing failed; retrying",
-            );
-            message.nak(1_000);
-          }
+          if (stopped) break;
+          await handle(message);
         }
       } catch (error) {
         if (stopped) return;
-        options.deps.logger.error({ err: error }, "consumer fetch failed");
+        options.deps.logger.error({ err: error }, "consumer failed");
         await new Promise((resolve) => setTimeout(resolve, 1_000));
       }
     }
@@ -168,10 +172,10 @@ export function startAuditConsumerLoop(options: {
   return {
     stop: async () => {
       stopped = true;
-      // fetch() has a bounded expiry, so the loop exits shortly after stop.
+      await messages?.stop();
       await Promise.race([
         running,
-        new Promise((resolve) => setTimeout(resolve, 3_000)),
+        new Promise((resolve) => setTimeout(resolve, 5_000)),
       ]);
     },
   };
