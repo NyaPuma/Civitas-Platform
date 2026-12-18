@@ -1,0 +1,19 @@
+import { envBool, envInt, requireEnv } from "@civitas/service-kit";
+
+export interface ContentConfig {
+  port: number;
+  databaseUrl: string;
+  publicKeyBase64: string;
+  identityUrl: string;
+  trustProxy: boolean;
+}
+
+export function loadContentConfig(): ContentConfig {
+  return {
+    port: envInt("PORT", 4006),
+    databaseUrl: requireEnv("CONTENT_DATABASE_URL"),
+    publicKeyBase64: requireEnv("AUTH_PUBLIC_KEY_BASE64"),
+    identityUrl: requireEnv("IDENTITY_URL"),
+    trustProxy: envBool("TRUST_PROXY", false),
+  };
+}

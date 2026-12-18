@@ -1,15 +1,18 @@
 import Link from "next/link";
 import { realtimePort } from "@/lib/env";
 import { fetchIncidents } from "@/lib/operations";
-import {
-  canWrite,
-  getAccessToken,
-  getSession,
-} from "@/lib/session";
+import { fetchPublicNotices } from "@/lib/content";
+import { canWrite, getAccessToken, getSession } from "@/lib/session";
 import { resolveTenant } from "@/lib/tenant";
 import { OperationalFeed } from "@/components/operational-feed";
 
 export const dynamic = "force-dynamic";
+
+const noticeDateFormat = new Intl.DateTimeFormat("en-GB", {
+  dateStyle: "short",
+  timeStyle: "short",
+  timeZone: "UTC",
+});
 
 export default async function HomePage() {
   const tenant = await resolveTenant();
@@ -42,6 +45,7 @@ export default async function HomePage() {
   const session = await getSession();
   const token = await getAccessToken();
   const incidents = session && token ? await fetchIncidents(token) : [];
+  const publicNotices = await fetchPublicNotices();
 
   return (
     <main className="shell">
@@ -78,6 +82,35 @@ export default async function HomePage() {
         </nav>
       </header>
 
+      <section className="card" aria-labelledby="notices-heading">
+        <h2 id="notices-heading">Public notices</h2>
+        {publicNotices.items.length === 0 ? (
+          <p className="muted">No active public notices.</p>
+        ) : (
+          <ul className="notice-list">
+            {publicNotices.items.map((notice) => (
+              <li key={notice.id} className="notice">
+                <div className="incident-main">
+                  <span className={`severity severity-${notice.severity}`}>
+                    {notice.severity}
+                  </span>
+                  <strong>{notice.title}</strong>
+                </div>
+                <p>{notice.body}</p>
+                <span className="muted">
+                  {notice.publishedAt
+                    ? `Published ${noticeDateFormat.format(new Date(notice.publishedAt))} UTC`
+                    : `From ${noticeDateFormat.format(new Date(notice.startsAt))} UTC`}
+                  {notice.endsAt
+                    ? ` · until ${noticeDateFormat.format(new Date(notice.endsAt))} UTC`
+                    : ""}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
       {session ? (
         <section className="card">
           <div className="card-header">
@@ -97,7 +130,7 @@ export default async function HomePage() {
         </section>
       ) : (
         <section className="card">
-          <h2>Public portal</h2>
+          <h2>Municipal staff area</h2>
           <p>
             Sign in with your municipality account to view the operational
             dashboard and live incident updates.

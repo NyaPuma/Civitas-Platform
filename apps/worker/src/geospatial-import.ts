@@ -3,7 +3,7 @@ import { createReadStream } from "node:fs";
 import { createInterface } from "node:readline";
 import { z } from "zod";
 import type { Pool } from "@civitas/db";
-import { withTenantTransaction } from "@civitas/db";
+import { withTenantTransaction, SYSTEM_ACTOR_ID } from "@civitas/db";
 import {
   coordinatesValid,
   eventEnvelopeSchema,
@@ -16,9 +16,6 @@ import { publishDeadLetter } from "./nats.ts";
 
 const BATCH_SIZE = 250;
 const MAX_ERRORS_KEPT = 5;
-// The worker acts as a system principal; RLS policies key on app.tenant_id,
-// which is always set from the consumed event envelope.
-const SYSTEM_ACTOR_ID = "00000000-0000-4000-8000-000000000000";
 
 export interface ImportWorkerDeps {
   geospatialPool: Pool;

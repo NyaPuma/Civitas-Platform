@@ -46,6 +46,8 @@ export async function tenantToken(
       "layers:import",
       "resources:read",
       "resources:write",
+      "content:read",
+      "content:write",
       "admin:manage",
     ],
   });

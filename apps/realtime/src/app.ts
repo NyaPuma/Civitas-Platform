@@ -5,10 +5,7 @@ import {
   createTokenVerifier,
 } from "@civitas/service-kit";
 import type { RealtimeConfig } from "./config.ts";
-import {
-  createHostResolver,
-  type TenantResolver,
-} from "./host-resolver.ts";
+import { createHostResolver, type TenantResolver } from "@civitas/tenancy";
 import { startRealtimeGateway, type Gateway } from "./gateway.ts";
 
 export interface RealtimeAppOptions {

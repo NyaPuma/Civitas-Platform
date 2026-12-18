@@ -1,6 +1,8 @@
 export interface HostTenant {
   tenantId: string;
   status: string;
+  slug?: string;
+  name?: string;
 }
 
 export type TenantResolver = (host: string) => Promise<HostTenant | null>;
@@ -9,9 +11,8 @@ const CACHE_TTL_MS = 60_000;
 const NEGATIVE_TTL_MS = 30_000;
 
 /**
- * Resolves a host to a tenant through the identity service. The identity
- * service is the only owner of the tenant registry. Failures are propagated
- * so the caller can fail the handshake closed.
+ * Resolves a host to a tenant through the identity service, the only owner of
+ * the tenant registry. Failures are propagated so callers fail closed.
  */
 export function createHostResolver(identityUrl: string): TenantResolver {
   const cache = new Map<
@@ -35,8 +36,15 @@ export function createHostResolver(identityUrl: string): TenantResolver {
     const body = (await response.json()) as {
       tenantId: string;
       status: string;
+      slug?: string;
+      name?: string;
     };
-    const value: HostTenant = { tenantId: body.tenantId, status: body.status };
+    const value: HostTenant = {
+      tenantId: body.tenantId,
+      status: body.status,
+      slug: body.slug,
+      name: body.name,
+    };
     cache.set(host, { value, expiresAt: Date.now() + CACHE_TTL_MS });
     return value;
   };

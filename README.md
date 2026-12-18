@@ -14,6 +14,7 @@ services.
 | `apps/realtime` | Authenticated WebSocket gateway, tenant rooms | 4003 |
 | `apps/worker` | Outbox relay, durable consumers, audit and GIS import projection | 4004 |
 | `apps/geospatial` | Tenant-scoped layers, features, viewport queries, vector tiles, imports | 4005 |
+| `apps/content` | Public content bounded context: municipal notices, public read projection | 4006 |
 
 Shared packages: `@civitas/contracts` (versioned schemas), `@civitas/tenancy`
 (tenant context and rooms), `@civitas/db` (pool, RLS transactions,

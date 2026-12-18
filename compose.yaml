@@ -191,6 +191,32 @@ services:
       retries: 10
       start_period: 10s
 
+  content:
+    profiles: ["apps"]
+    build:
+      context: .
+      dockerfile: infra/docker/service.Dockerfile
+      args:
+        APP: content
+    environment:
+      NODE_ENV: production
+      PORT: "4006"
+      CONTENT_DATABASE_URL: postgres://civitas_app:${CIVITAS_DB_PASSWORD:-civitas_dev_only}@postgres:5432/civitas_content
+      AUTH_PUBLIC_KEY_BASE64: ${AUTH_PUBLIC_KEY_BASE64:?Run npm run keys:generate}
+      IDENTITY_URL: http://identity:4001
+      TRUST_PROXY: "true"
+    ports:
+      - "127.0.0.1:4006:4006"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:4006/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+
   web:
     profiles: ["apps"]
     build:
@@ -202,6 +228,7 @@ services:
       IDENTITY_URL: http://identity:4001
       OPERATIONS_URL: http://operations:4002
       GEOSPATIAL_URL: http://geospatial:4005
+      CONTENT_URL: http://content:4006
       REALTIME_PORT: "4003"
     ports:
       - "127.0.0.1:3000:3000"

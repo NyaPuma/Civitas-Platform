@@ -16,10 +16,10 @@ import {
   parseRealtimeChannel,
   requestHost,
   tenantRoom,
+  type TenantResolver,
 } from "@civitas/tenancy";
 import type { RealtimeConfig } from "./config.ts";
 import { LocalRooms, type SocketMeta } from "./rooms.ts";
-import type { TenantResolver } from "./host-resolver.ts";
 
 const MAX_BUFFERED_BYTES = 1024 * 1024;
 const RATE_WINDOW_MS = 10_000;

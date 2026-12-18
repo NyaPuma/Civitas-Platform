@@ -3,6 +3,12 @@ import type { Pool, PoolClient } from "pg";
 const UUID =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
+/**
+ * Actor id for operations performed by a service or an anonymous public read.
+ * Authorization never depends on it; RLS policies key on app.tenant_id.
+ */
+export const SYSTEM_ACTOR_ID = "00000000-0000-4000-8000-000000000000";
+
 export interface TenantTransactionContext {
   tenantId: string;
   actorId: string;

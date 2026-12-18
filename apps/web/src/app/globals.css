@@ -429,3 +429,39 @@ p {
 .status-out_of_service {
   background: #fbe1e2;
 }
+
+.notice-list {
+  display: grid;
+  gap: 0.6rem;
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+}
+
+.notice {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.75rem 0.9rem;
+}
+
+.notice p {
+  margin: 0;
+}
+
+.severity-info {
+  background: #e8f2ec;
+  color: #1d6b4f;
+}
+
+.severity-warning {
+  background: #fdf3dd;
+  color: var(--warn);
+}
+
+.severity-danger {
+  background: #fbe1e2;
+  color: var(--danger);
+}

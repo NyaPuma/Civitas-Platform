@@ -1,0 +1,24 @@
+import { headers } from "next/headers";
+import type { ListPublicNoticesResponse } from "@civitas/contracts";
+import { contentUrl } from "./env.ts";
+
+/**
+ * Public read path: no credential. The tenant is resolved by the content
+ * service from the forwarded host; only published public notices come back.
+ */
+export async function fetchPublicNotices(): Promise<ListPublicNoticesResponse> {
+  const requestHeaders = await headers();
+  const host =
+    requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "";
+  try {
+    const response = await fetch(`${contentUrl()}/public/notices`, {
+      headers: { "x-forwarded-host": host },
+      cache: "no-store",
+      signal: AbortSignal.timeout(2_000),
+    });
+    if (!response.ok) return { tenantName: "", items: [] };
+    return (await response.json()) as ListPublicNoticesResponse;
+  } catch {
+    return { tenantName: "", items: [] };
+  }
+}
