@@ -47,8 +47,9 @@ refetch, never the source of truth. Public pages are read anonymously.
 - The interface must support 53 locales (one variant per language; Portuguese,
   English and Chinese have regional variants), including right-to-left
   languages (Arabic, Hebrew, Persian) and non-Latin scripts.
-- Each municipality tenant is fully brandable (logo, colours, typography);
-  the Civitas identity is the default when a tenant has no branding.
+- Each municipality tenant is fully brandable from Settings (logo, accent
+  colour, surface tint, typography) with a live preview and contrast-checked
+  colours; the Civitas identity is the default when a tenant has no branding.
 - Maps use MapLibre; document downloads use scoped signed URLs.
 - Node.js 24, TypeScript, React 19.
 

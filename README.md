@@ -68,6 +68,17 @@ Contribution and repository policy (required checks, branch protection,
 dependency updates, security reporting) is documented in
 [docs/operations/repository-governance.md](docs/operations/repository-governance.md).
 
+## Documentation
+
+- [Tenant branding](docs/architecture/tenant-branding.md): ownership,
+  isolation, the four tokens, logo limits, contrast rules, routes and caching.
+- [Design tokens](docs/architecture/design-tokens.md): `--brand-*`, the aliases
+  they feed, the MapLibre mirror and the Civitas-owned severity palette.
+- [Accessibility](docs/architecture/accessibility.md): contrast, focus,
+  keyboard, RTL, non-Latin scripts and form announcements.
+- [Testing](docs/operations/testing.md): commands, infrastructure, seeded
+  tenants, branding coverage and the machine-translation caveat.
+
 ## Principles
 
 - Tenant identity is resolved server-side and enforced by the database, not
