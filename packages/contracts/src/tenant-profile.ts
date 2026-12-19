@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { publicTenantBrandingSchema } from "./tenant-branding.ts";
 
 export const tenantProfileSchema = z.object({
   tenantId: z.string().uuid(),
@@ -31,5 +32,6 @@ export const publicTenantInfoSchema = z.object({
   email: z.string().nullable(),
   address: z.string().nullable(),
   website: z.string().nullable(),
+  branding: publicTenantBrandingSchema.nullable(),
 });
 export type PublicTenantInfo = z.infer<typeof publicTenantInfoSchema>;
