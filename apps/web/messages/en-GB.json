@@ -32,9 +32,9 @@
     "emergency": "Emergency: {phone}",
     "publicNotices": "Public notices",
     "noPublicNotices": "No active public notices.",
-    "noticePublished": "Published {date}",
-    "noticeFrom": "From {date}",
-    "noticeUntil": "until {date}",
+    "noticePublished": "Published {date} UTC",
+    "noticeFrom": "From {date} UTC",
+    "noticeUntil": "until {date} UTC",
     "publicDocuments": "Public documents",
     "noPublicDocuments": "No documents have been published yet.",
     "download": "Download",
@@ -51,11 +51,11 @@
     "title": "Incident",
     "signInToView": "Sign in to view operational incidents.",
     "details": "Incident details",
-    "reported": "Reported {date} · version {version}",
+    "reported": "Reported {date} UTC · version {version}",
     "history": "History",
     "statusChanged": "status changed",
     "unknownStatus": "unknown",
-    "historyMeta": "{date} · actor {actor}"
+    "historyMeta": "{date} UTC · actor {actor}"
   },
   "resources": {
     "title": "Resources",
@@ -143,6 +143,7 @@
     "adminOnly": "Only tenant administrators can read the audit trail.",
     "eventsTitle": "Recorded domain events",
     "eventsBody": "Durable events projected for this municipality, newest first.",
+    "recordedAt": "{date} UTC",
     "empty": "No audit events recorded yet.",
     "eventMeta": "{aggregateType} {aggregateId} · v{aggregateVersion} · actor {actorId}"
   },

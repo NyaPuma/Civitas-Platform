@@ -8,21 +8,34 @@ const dateFormatters = new Map<string, Intl.DateTimeFormat>();
 const dateTimeFormatters = new Map<string, Intl.DateTimeFormat>();
 const numberFormatters = new Map<string, Intl.NumberFormat>();
 
-function dateFormatter(locale: LocaleCode): Intl.DateTimeFormat {
-  let formatter = dateFormatters.get(locale);
+function dateCacheKey(locale: LocaleCode, timeZone?: string): string {
+  return timeZone ? `${locale}|${timeZone}` : locale;
+}
+
+function dateFormatter(
+  locale: LocaleCode,
+  timeZone?: string,
+): Intl.DateTimeFormat {
+  const key = dateCacheKey(locale, timeZone);
+  let formatter = dateFormatters.get(key);
   if (!formatter) {
     formatter = new Intl.DateTimeFormat(intlTag(locale), {
       day: "numeric",
       month: "short",
       year: "numeric",
+      timeZone,
     });
-    dateFormatters.set(locale, formatter);
+    dateFormatters.set(key, formatter);
   }
   return formatter;
 }
 
-function dateTimeFormatter(locale: LocaleCode): Intl.DateTimeFormat {
-  let formatter = dateTimeFormatters.get(locale);
+function dateTimeFormatter(
+  locale: LocaleCode,
+  timeZone?: string,
+): Intl.DateTimeFormat {
+  const key = dateCacheKey(locale, timeZone);
+  let formatter = dateTimeFormatters.get(key);
   if (!formatter) {
     formatter = new Intl.DateTimeFormat(intlTag(locale), {
       day: "numeric",
@@ -30,8 +43,9 @@ function dateTimeFormatter(locale: LocaleCode): Intl.DateTimeFormat {
       year: "numeric",
       hour: "2-digit",
       minute: "2-digit",
+      timeZone,
     });
-    dateTimeFormatters.set(locale, formatter);
+    dateTimeFormatters.set(key, formatter);
   }
   return formatter;
 }
@@ -45,12 +59,20 @@ function numberFormatter(locale: LocaleCode): Intl.NumberFormat {
   return formatter;
 }
 
-export function formatDate(locale: LocaleCode, date: Date): string {
-  return dateFormatter(locale).format(date);
+export function formatDate(
+  locale: LocaleCode,
+  date: Date,
+  timeZone?: string,
+): string {
+  return dateFormatter(locale, timeZone).format(date);
 }
 
-export function formatDateTime(locale: LocaleCode, date: Date): string {
-  return dateTimeFormatter(locale).format(date);
+export function formatDateTime(
+  locale: LocaleCode,
+  date: Date,
+  timeZone?: string,
+): string {
+  return dateTimeFormatter(locale, timeZone).format(date);
 }
 
 export function formatNumber(locale: LocaleCode, value: number): string {

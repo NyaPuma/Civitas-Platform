@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { formatArea, formatDate, formatNumber } from "./format.ts";
+import {
+  formatArea,
+  formatDate,
+  formatDateTime,
+  formatNumber,
+} from "./format.ts";
 
 describe("format helpers", () => {
   it("formats a date in the given locale", () => {
@@ -17,5 +22,20 @@ describe("format helpers", () => {
 
   it("formats areas in square metres", () => {
     expect(formatArea("en-GB", 9999.99)).toBe("9,999.99 m²");
+  });
+
+  it("formats a timestamp in the requested time zone, not the system one", () => {
+    const previous = process.env.TZ;
+    process.env.TZ = "Asia/Tokyo";
+    try {
+      const instant = new Date("2026-12-18T13:17:00Z");
+      expect(formatDateTime("en-GB", instant, "UTC")).toBe(
+        "18 Dec 2026, 13:17",
+      );
+      expect(formatDate("en-GB", instant, "UTC")).toBe("18 Dec 2026");
+    } finally {
+      if (previous === undefined) delete process.env.TZ;
+      else process.env.TZ = previous;
+    }
   });
 });

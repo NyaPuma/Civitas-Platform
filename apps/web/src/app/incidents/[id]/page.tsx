@@ -80,7 +80,7 @@ export default async function IncidentPage({
         {incident.description ? <p>{incident.description}</p> : null}
         <p className="muted">
           {t("incidents.reported", {
-            date: formatDateTime(locale, new Date(incident.occurredAt)),
+            date: formatDateTime(locale, new Date(incident.occurredAt), "UTC"),
             version: incident.version,
           })}
         </p>
@@ -112,7 +112,7 @@ export default async function IncidentPage({
               </span>
               <span className="muted">
                 {t("incidents.historyMeta", {
-                  date: formatDateTime(locale, new Date(entry.occurredAt)),
+                  date: formatDateTime(locale, new Date(entry.occurredAt), "UTC"),
                   actor: entry.actorUserId.slice(0, 8),
                 })}
               </span>

@@ -32,9 +32,9 @@
     "emergency": "Emergência: {phone}",
     "publicNotices": "Avisos públicos",
     "noPublicNotices": "Não existem avisos públicos ativos.",
-    "noticePublished": "Publicado {date}",
-    "noticeFrom": "Desde {date}",
-    "noticeUntil": "até {date}",
+    "noticePublished": "Publicado {date} UTC",
+    "noticeFrom": "Desde {date} UTC",
+    "noticeUntil": "até {date} UTC",
     "publicDocuments": "Documentos públicos",
     "noPublicDocuments": "Ainda não foi publicado qualquer documento.",
     "download": "Transferir",
@@ -51,11 +51,11 @@
     "title": "Incidente",
     "signInToView": "Inicie sessão para ver incidentes operacionais.",
     "details": "Detalhes do incidente",
-    "reported": "Registado {date} · versão {version}",
+    "reported": "Registado {date} UTC · versão {version}",
     "history": "Histórico",
     "statusChanged": "estado alterado",
     "unknownStatus": "desconhecido",
-    "historyMeta": "{date} · autor {actor}"
+    "historyMeta": "{date} UTC · autor {actor}"
   },
   "resources": {
     "title": "Recursos",
@@ -143,6 +143,7 @@
     "adminOnly": "Apenas os administradores do município podem consultar o registo de auditoria.",
     "eventsTitle": "Eventos de domínio registados",
     "eventsBody": "Eventos duradouros projetados para este município, os mais recentes primeiro.",
+    "recordedAt": "{date} UTC",
     "empty": "Ainda não existem eventos de auditoria registados.",
     "eventMeta": "{aggregateType} {aggregateId} · v{aggregateVersion} · autor {actorId}"
   },

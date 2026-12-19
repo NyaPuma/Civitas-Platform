@@ -46,7 +46,7 @@ export default async function HomePage() {
   const publicDocuments = await fetchPublicDocuments();
   const tenantInfo = await fetchPublicTenantInfo();
   const noticeDate = (value: string) =>
-    formatDateTime(locale, new Date(value));
+    formatDateTime(locale, new Date(value), "UTC");
 
   return (
     <main className="shell">

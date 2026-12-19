@@ -92,7 +92,9 @@ export default async function AuditPage() {
                   })}
                 </span>
                 <span className="muted">
-                  {formatDateTime(locale, new Date(event.recordedAt))}
+                  {t("audit.recordedAt", {
+                    date: formatDateTime(locale, new Date(event.recordedAt), "UTC"),
+                  })}
                 </span>
               </li>
             ))}
