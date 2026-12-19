@@ -15,7 +15,7 @@ import type { LocaleCode } from "@civitas/contracts";
 import { isRtlLocale } from "@civitas/contracts";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "./globals.css";
-import { LanguageSwitcher } from "@/components/language-switcher";
+import { AppHeader } from "@/components/app-header";
 import { brandingStyle } from "@/lib/branding";
 import { resolveTenant } from "@/lib/tenant";
 
@@ -111,10 +111,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     >
       <body>
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <div className="locale-bar">
-            <span>{tenant?.name ?? "Civitas"}</span>
-            <LanguageSwitcher locale={locale} />
-          </div>
+          <AppHeader tenant={tenant} locale={locale} />
           {children}
         </NextIntlClientProvider>
       </body>
