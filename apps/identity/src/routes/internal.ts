@@ -91,7 +91,10 @@ export function registerInternalRoutes(
     const logo = await getTenantLogo(deps.pool, tenant.tenantId);
     if (!logo) throw new NotFoundError("Tenant logo not found");
     const etag = `"logo-${logo.version}"`;
-    reply.header("cache-control", "public, max-age=300").header("etag", etag);
+    reply
+      .header("cache-control", "public, max-age=300")
+      .header("etag", etag)
+      .header("x-content-type-options", "nosniff");
     if (request.headers["if-none-match"] === etag) {
       return reply.code(304).send();
     }

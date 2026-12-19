@@ -19,6 +19,11 @@ const PROVISION_BODY = {
   adminPassword: "a-strong-dev-password",
 };
 
+const PNG = Buffer.from(
+  "89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d49444154789c626001000000ffff03000006000557bfabd40000000049454e44ae426082",
+  "hex",
+);
+
 describe.skipIf(!integrationEnabled)("tenant provisioning", () => {
   let test: IdentityTestApp;
 
@@ -181,6 +186,65 @@ describe.skipIf(!integrationEnabled)("tenant provisioning", () => {
     expect(response.statusCode).toBe(403);
   });
 
+  it("lets a platform admin manage another tenant's logo", async () => {
+    const token = await platformToken();
+    const targetTenantId = await seedTargetTenant();
+    const url = `/platform/tenants/${targetTenantId}/logo`;
+    const upload = await test.built.app.inject({
+      method: "PUT",
+      url,
+      headers: { ...auth(token), "content-type": "application/json" },
+      payload: {
+        contentType: "image/png",
+        altText: "Target municipality seal",
+        dataBase64: PNG.toString("base64"),
+      },
+    });
+    expect(upload.statusCode).toBe(200);
+    expect(upload.json()).toMatchObject({
+      tenantId: targetTenantId,
+      hasLogo: true,
+      logoAlt: "Target municipality seal",
+      logoVersion: 1,
+    });
+
+    const removed = await test.built.app.inject({
+      method: "DELETE",
+      url,
+      headers: auth(token),
+    });
+    expect(removed.statusCode).toBe(200);
+    expect(removed.json()).toMatchObject({
+      tenantId: targetTenantId,
+      hasLogo: false,
+      logoAlt: null,
+      logoVersion: 2,
+    });
+  });
+
+  it("rejects a tenant admin on the platform logo route", async () => {
+    const targetTenantId = await seedTargetTenant();
+    const adminToken = await login("target.test", "admin@target.test");
+    const url = `/platform/tenants/${targetTenantId}/logo`;
+    const upload = await test.built.app.inject({
+      method: "PUT",
+      url,
+      headers: { ...auth(adminToken), "content-type": "application/json" },
+      payload: {
+        contentType: "image/png",
+        altText: "Mine",
+        dataBase64: PNG.toString("base64"),
+      },
+    });
+    expect(upload.statusCode).toBe(403);
+    const removed = await test.built.app.inject({
+      method: "DELETE",
+      url,
+      headers: auth(adminToken),
+    });
+    expect(removed.statusCode).toBe(403);
+  });
+
   it("returns 404 for an unknown tenant", async () => {
     const token = await platformToken();
     const unknown = crypto.randomUUID();
@@ -193,6 +257,17 @@ describe.skipIf(!integrationEnabled)("tenant provisioning", () => {
       });
       expect(response.statusCode).toBe(404);
     }
+    const logo = await test.built.app.inject({
+      method: "PUT",
+      url: `/platform/tenants/${unknown}/logo`,
+      headers: { ...auth(token), "content-type": "application/json" },
+      payload: {
+        contentType: "image/png",
+        altText: "Unknown",
+        dataBase64: PNG.toString("base64"),
+      },
+    });
+    expect(logo.statusCode).toBe(404);
   });
 
   it("rejects logo alt text outside the logo endpoint", async () => {

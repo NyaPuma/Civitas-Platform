@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   publicTenantBrandingSchema,
+  resolvedTenantSchema,
+  tenantBrandingDefaults,
   tenantBrandingSchema,
   updateTenantBrandingRequestSchema,
   uploadTenantLogoRequestSchema,
@@ -51,5 +53,15 @@ describe("tenant branding contracts", () => {
     const publicBranding = publicTenantBrandingSchema.parse(branding);
     expect(publicBranding).not.toHaveProperty("tenantId");
     expect(publicBranding).not.toHaveProperty("updatedAt");
+  });
+
+  it("defaults branding on a resolve payload written before branding existed", () => {
+    const resolved = resolvedTenantSchema.parse({
+      tenantId: "6f9619ff-8b86-4d01-b42d-00cf4fc964ff",
+      slug: "alpha",
+      name: "Alpha",
+      status: "active",
+    });
+    expect(resolved.branding).toEqual(tenantBrandingDefaults);
   });
 });

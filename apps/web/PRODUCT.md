@@ -44,10 +44,9 @@ refetch, never the source of truth. Public pages are read anonymously.
 - PostgreSQL/PostGIS, Redis, NATS JetStream and S3-compatible object storage.
 - Multi-tenant with Row-Level Security; no default tenant and no
   client-chosen tenant.
-- The interface must support 53 locales, modelled on the locale set of the
-  SIGMA project (one variant per language; Portuguese, English and Chinese have
-  regional variants), including right-to-left languages (Arabic, Hebrew,
-  Persian) and non-Latin scripts.
+- The interface must support 53 locales (one variant per language; Portuguese,
+  English and Chinese have regional variants), including right-to-left
+  languages (Arabic, Hebrew, Persian) and non-Latin scripts.
 - Each municipality tenant is fully brandable (logo, colours, typography);
   the Civitas identity is the default when a tenant has no branding.
 - Maps use MapLibre; document downloads use scoped signed URLs.

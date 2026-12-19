@@ -45,3 +45,16 @@ export const tenantBrandingDefaults = {
   logoAlt: null,
   logoVersion: 0,
 } as const;
+
+/**
+ * Host resolution payload. A cached or rolling-deploy entry written before
+ * branding existed has no `branding`, so it defaults instead of failing.
+ */
+export const resolvedTenantSchema = z.object({
+  tenantId: z.string().uuid(),
+  slug: z.string(),
+  name: z.string(),
+  status: z.string(),
+  branding: publicTenantBrandingSchema.default(tenantBrandingDefaults),
+});
+export type ResolvedTenant = z.infer<typeof resolvedTenantSchema>;

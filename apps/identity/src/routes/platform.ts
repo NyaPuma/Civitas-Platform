@@ -13,13 +13,19 @@ import {
   provisionTenantRequestSchema,
   updateTenantBrandingRequestSchema,
   updateTenantStatusRequestSchema,
+  uploadTenantLogoRequestSchema,
   type ListPlatformTenantsResponse,
   type ProvisionTenantResponse,
 } from "@civitas/contracts";
 import { normalizeHost } from "@civitas/tenancy";
 import { authenticateBearer } from "@civitas/service-kit";
 import { assertBrandingContrast, BrandingContrastError } from "../branding-contrast.ts";
-import { getTenantBranding, updateTenantBranding } from "../tenant-branding.ts";
+import {
+  deleteTenantLogo,
+  getTenantBranding,
+  updateTenantBranding,
+  uploadTenantLogo,
+} from "../tenant-branding.ts";
 import { hostsForTenant } from "../tenant-registry.ts";
 
 export interface PlatformRouteDeps {
@@ -147,6 +153,27 @@ export function registerPlatformRoutes(
       { tenantId: id, actorId: claims.sub },
       "tenant branding changed",
     );
+    return reply.code(200).send(branding);
+  });
+
+  app.put("/platform/tenants/:id/logo", async (request, reply) => {
+    const claims = await requirePlatformAdmin(request);
+    const { id } = z.object({ id: z.string().uuid() }).parse(request.params);
+    const body = uploadTenantLogoRequestSchema.parse(request.body);
+    await requireTenant(id);
+    const branding = await uploadTenantLogo(pool, id, claims.sub, body);
+    await deps.invalidateHosts?.(await hostsForTenant(pool, id));
+    request.log.info({ tenantId: id, actorId: claims.sub }, "tenant logo changed");
+    return reply.code(200).send(branding);
+  });
+
+  app.delete("/platform/tenants/:id/logo", async (request, reply) => {
+    const claims = await requirePlatformAdmin(request);
+    const { id } = z.object({ id: z.string().uuid() }).parse(request.params);
+    await requireTenant(id);
+    const branding = await deleteTenantLogo(pool, id, claims.sub);
+    await deps.invalidateHosts?.(await hostsForTenant(pool, id));
+    request.log.info({ tenantId: id, actorId: claims.sub }, "tenant logo changed");
     return reply.code(200).send(branding);
   });
 

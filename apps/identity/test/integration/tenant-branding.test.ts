@@ -193,6 +193,36 @@ describe.skipIf(!integrationEnabled)("tenant branding", () => {
     }
   });
 
+  it("treats a cached host entry without branding as a cache miss", async () => {
+    const cached = await createIdentityTestApp({
+      redisUrl: process.env.REDIS_URL ?? "redis://127.0.0.1:6379",
+    });
+    try {
+      const seeded = await seedTenantUser(cached.built.pool, {
+        slug: "stale", domain: "stale.test", email: "admin@stale.test",
+      });
+      // A payload written before branding existed has no branding key.
+      await cached.built.redis!.set(
+        "host:stale.test",
+        JSON.stringify({
+          tenantId: seeded.tenantId,
+          slug: "stale",
+          name: "stale municipality",
+          status: "active",
+        }),
+      );
+      const resolved = await cached.built.app.inject({
+        method: "GET", url: "/internal/tenants/resolve?host=stale.test",
+      });
+      expect(resolved.statusCode).toBe(200);
+      expect(resolved.json().branding).toMatchObject({ accentColor: "#7a2530" });
+      const rewritten = JSON.parse((await cached.built.redis!.get("host:stale.test"))!);
+      expect(rewritten.branding).toBeTruthy();
+    } finally {
+      await cached.built.app.close();
+    }
+  });
+
   it("serves branding on the public tenant info", async () => {
     const response = await test.built.app.inject({
       method: "GET", url: "/public/tenant-info", headers: { host: "alpha.test" },
@@ -214,6 +244,7 @@ describe.skipIf(!integrationEnabled)("tenant branding", () => {
     });
     expect(served.statusCode).toBe(200);
     expect(served.headers["content-type"]).toBe("image/png");
+    expect(served.headers["x-content-type-options"]).toBe("nosniff");
     expect(served.headers.etag).toBeTruthy();
     expect(served.rawPayload.equals(PNG)).toBe(true);
 
@@ -229,6 +260,17 @@ describe.skipIf(!integrationEnabled)("tenant branding", () => {
       method: "PUT", url: "/tenant/branding/logo",
       headers: { ...auth(adminToken), "content-type": "application/json" },
       payload: { contentType: "image/png", altText: "Fake", dataBase64: Buffer.from("<svg/>").toString("base64") },
+    });
+    expect(response.statusCode).toBe(400);
+  });
+
+  it("rejects a PNG whose 8-byte signature is incomplete", async () => {
+    const fake = Buffer.from(PNG);
+    fake[4] = 0x00; // Keeps the first four bytes and a valid IHDR, breaks the signature.
+    const response = await test.built.app.inject({
+      method: "PUT", url: "/tenant/branding/logo",
+      headers: { ...auth(adminToken), "content-type": "application/json" },
+      payload: { contentType: "image/png", altText: "Fake", dataBase64: fake.toString("base64") },
     });
     expect(response.statusCode).toBe(400);
   });

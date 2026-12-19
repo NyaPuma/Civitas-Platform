@@ -11,6 +11,11 @@ if (!PASSWORD) throw new Error("SEED_ADMIN_PASSWORD missing");
 
 const DEFAULT_ACCENT = "#7a2530";
 
+const TENANTS = [
+  { host: "riverton.localhost", email: "admin@riverton.test" },
+  { host: "northport.localhost", email: "admin@northport.test" },
+] as const;
+
 async function login(page: Page, email: string, host: string) {
   await page.goto(`http://${host}:3000/login`);
   await page.getByLabel("Email").fill(email);
@@ -26,6 +31,17 @@ async function saveAccent(page: Page, accent: string) {
 
 test.describe.configure({ mode: "serial" });
 
+test.afterEach(async ({ page }) => {
+  // Restore both tenants even when an assertion above failed.
+  for (const tenant of TENANTS) {
+    await page.context().clearCookies();
+    await login(page, tenant.email, tenant.host);
+    await page.goto(`http://${tenant.host}:3000/settings`);
+    await saveAccent(page, DEFAULT_ACCENT);
+    await expect(page.getByText("Visual identity saved.")).toBeVisible();
+  }
+});
+
 test("a tenant admin can brand one tenant without touching another", async ({ page }) => {
   await login(page, "admin@riverton.test", "riverton.localhost");
   await page.goto("http://riverton.localhost:3000/settings");
@@ -37,9 +53,6 @@ test("a tenant admin can brand one tenant without touching another", async ({ pa
   await login(page, "admin@northport.test", "northport.localhost");
   await page.goto("http://northport.localhost:3000/settings");
   await expect(page.locator("html")).not.toHaveAttribute("style", /#35506b/);
-
-  await saveAccent(page, DEFAULT_ACCENT);
-  await expect(page.getByText("Visual identity saved.")).toBeVisible();
 });
 
 test("an unreadable accent is rejected with its measured ratio", async ({ page }) => {
@@ -48,7 +61,4 @@ test("an unreadable accent is rejected with its measured ratio", async ({ page }
   await saveAccent(page, "#ffd400");
   // Next's route announcer is also role="alert"; the form error is a <p>.
   await expect(page.locator("p[role='alert']")).toContainText(/contrast/i);
-
-  await saveAccent(page, DEFAULT_ACCENT);
-  await expect(page.getByText("Visual identity saved.")).toBeVisible();
 });

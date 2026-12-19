@@ -77,8 +77,9 @@ export default async function SettingsPage() {
             <div>
               <h2>Visual identity</h2>
               <p className="muted">
-                Colours, font and logo applied to this municipality&apos;s
-                portal and administration shell.
+                Colours, font and logo that identify this municipality. Saved
+                values are applied across the portal and administration shell
+                in the upcoming visual identity phase.
               </p>
             </div>
           </div>

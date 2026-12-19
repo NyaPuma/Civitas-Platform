@@ -17,7 +17,8 @@ const HEX_COLOR = /^#[0-9a-f]{6}$/i;
 
 /** The colour picker rejects values it cannot parse, so fall back to the last valid one. */
 function pickerValue(value: string, fallback: string): string {
-  return HEX_COLOR.test(value) ? value : fallback;
+  // <input type="color"> only accepts lowercase hex; uppercase falls back to black.
+  return HEX_COLOR.test(value) ? value.toLowerCase() : fallback;
 }
 
 function readBase64(file: File): Promise<string> {

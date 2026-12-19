@@ -39,7 +39,12 @@ export class TenantRegistry {
     if (this.redis) {
       try {
         const cached = await this.redis.get(cacheKey);
-        if (cached) return JSON.parse(cached) as ResolvedTenant;
+        if (cached) {
+          // Entries written before branding existed lack it; treat them as a
+          // miss so the database fills in the current shape.
+          const tenant = JSON.parse(cached) as Partial<ResolvedTenant>;
+          if (tenant.branding) return tenant as ResolvedTenant;
+        }
       } catch {
         // Cache is an optimization only; fall through to the database.
       }
