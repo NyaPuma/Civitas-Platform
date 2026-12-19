@@ -124,7 +124,7 @@ export function TerritorialWorkspace({
             {
               id: "background",
               type: "background",
-              paint: { "background-color": "#eef4ef" },
+              paint: { "background-color": "#ede6d6" },
             },
             ...(basemap
               ? [{ id: "basemap", type: "raster" as const, source: "basemap" }]
@@ -134,33 +134,33 @@ export function TerritorialWorkspace({
               type: "fill",
               source: "selection",
               filter: ["==", ["geometry-type"], "Polygon"],
-              paint: { "fill-color": "#9a4a12", "fill-opacity": 0.1 },
+              paint: { "fill-color": "#35506b", "fill-opacity": 0.1 },
             },
             {
               id: "selection-line",
               type: "line",
               source: "selection",
-              paint: { "line-color": "#9a4a12", "line-width": 2 },
+              paint: { "line-color": "#35506b", "line-width": 2 },
             },
             {
               id: "draft-fill",
               type: "fill",
               source: "draft",
               filter: ["==", ["geometry-type"], "Polygon"],
-              paint: { "fill-color": "#1d6b4f", "fill-opacity": 0.22 },
+              paint: { "fill-color": "#7a2530", "fill-opacity": 0.22 },
             },
             {
               id: "draft-line",
               type: "line",
               source: "draft",
-              paint: { "line-color": "#1d6b4f", "line-width": 2 },
+              paint: { "line-color": "#7a2530", "line-width": 2 },
             },
             {
               id: "draft-points",
               type: "circle",
               source: "draft-points",
               paint: {
-                "circle-color": "#1d6b4f",
+                "circle-color": "#7a2530",
                 "circle-radius": 5,
                 "circle-stroke-color": "#ffffff",
                 "circle-stroke-width": 1,

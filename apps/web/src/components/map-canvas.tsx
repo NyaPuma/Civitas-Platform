@@ -15,10 +15,10 @@ export interface Viewport {
 }
 
 const COLORS: Record<string, string> = {
-  operational: "#1d6b4f",
-  risk: "#9a4a12",
-  territorial: "#2f5d8a",
-  reference: "#5b6b61",
+  operational: "#7a2530",
+  risk: "#b3540a",
+  territorial: "#35506b",
+  reference: "#6b6257",
 };
 
 export interface MapCanvasProps {
@@ -93,7 +93,7 @@ export function MapCanvas({
             {
               id: "background",
               type: "background",
-              paint: { "background-color": "#eef4ef" },
+              paint: { "background-color": "#ede6d6" },
             },
             ...(basemap
               ? [{ id: "basemap", type: "raster" as const, source: "basemap" }]

@@ -1,12 +1,12 @@
 import type { SupportPoint } from "@civitas/contracts";
 
 export const SUPPORT_COLORS = {
-  shelter: "#1d6b4f",
-  meeting_point: "#2f5d8a",
-  health_facility: "#a4262c",
-  fire_station: "#9a4a12",
+  shelter: "#7a2530",
+  meeting_point: "#35506b",
+  health_facility: "#9e1b14",
+  fire_station: "#b3540a",
   police_station: "#4a3b8a",
-  other: "#5b6b61",
+  other: "#6b6257",
 } as const;
 
 export function supportPointColor(kind: string): string {
