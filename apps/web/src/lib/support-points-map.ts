@@ -1,12 +1,14 @@
 import type { SupportPoint } from "@civitas/contracts";
+import { MAP_COLORS } from "./palette.ts";
 
+/** Kinds identify a place, not a severity, so they stay on brand roles. */
 export const SUPPORT_COLORS = {
-  shelter: "#7a2530",
-  meeting_point: "#35506b",
-  health_facility: "#9e1b14",
-  fire_station: "#b3540a",
-  police_station: "#4a3b8a",
-  other: "#6b6257",
+  shelter: MAP_COLORS.operational,
+  meeting_point: MAP_COLORS.territorial,
+  health_facility: MAP_COLORS.operational,
+  fire_station: MAP_COLORS.risk,
+  police_station: MAP_COLORS.territorial,
+  other: MAP_COLORS.reference,
 } as const;
 
 export function supportPointColor(kind: string): string {

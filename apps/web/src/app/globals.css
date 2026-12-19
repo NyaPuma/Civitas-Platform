@@ -21,6 +21,17 @@
   --warn-bg: #fdf3dd;
   --ok: #2f6b3a;
   --ok-bg: #eaf3e6;
+
+  /* Severity semantics are Civitas-owned: tenant branding never reaches
+     them. MapLibre WebGL cannot read custom properties, so
+     src/lib/palette.ts mirrors these values - update both together. */
+  --severity-low: var(--ok);
+  --severity-medium: var(--warn);
+  --severity-high: #9a4a12;
+  --severity-critical: var(--danger);
+  --severity-info: var(--ok);
+  --severity-warning: var(--warn);
+  --severity-danger: var(--danger);
   --radius: 3px;
   --shadow: 0 1px 2px rgb(26 23 19 / 0.05), 0 16px 40px -18px rgb(26 23 19 / 0.28);
 
@@ -525,22 +536,22 @@ a:hover {
 
 .severity-low {
   background: var(--ok-bg);
-  color: var(--ok);
+  color: var(--severity-low);
 }
 
 .severity-medium {
   background: var(--warn-bg);
-  color: var(--warn);
+  color: var(--severity-medium);
 }
 
 .severity-high {
   background: #fde9dc;
-  color: #9a4a12;
+  color: var(--severity-high);
 }
 
 .severity-critical {
   background: var(--danger-bg);
-  color: var(--danger);
+  color: var(--severity-critical);
 }
 
 .status-reported {
@@ -720,17 +731,17 @@ a:hover {
 
 .severity-info {
   background: var(--ok-bg);
-  color: var(--ok);
+  color: var(--severity-info);
 }
 
 .severity-warning {
   background: var(--warn-bg);
-  color: var(--warn);
+  color: var(--severity-warning);
 }
 
 .severity-danger {
   background: var(--danger-bg);
-  color: var(--danger);
+  color: var(--severity-danger);
 }
 
 .legend {

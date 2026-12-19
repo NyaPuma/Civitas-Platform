@@ -8,25 +8,12 @@ import {
   SUPPORT_COLORS,
   supportPointsToFeatureCollection,
 } from "@/lib/support-points-map";
+import { MAP_COLORS } from "@/lib/palette.ts";
 import type { BasemapConfig } from "@/lib/env.ts";
 
 export interface Viewport {
   bbox: [number, number, number, number];
   zoom: number;
-}
-
-const COLORS: Record<string, string> = {
-  operational: "#7a2530",
-  risk: "#b3540a",
-  territorial: "#35506b",
-  reference: "#6b6257",
-};
-
-export interface MapCanvasProps {
-  layer: Layer | null;
-  supportPoints: SupportPoint[];
-  basemap: BasemapConfig | null;
-  onViewportChange: (viewport: Viewport) => void;
 }
 
 export interface MapCanvasProps {
@@ -62,7 +49,7 @@ export function MapCanvas({
       // The worker is served from public/ (see scripts/copy-maplibre-worker.mjs)
       // because bundler worker resolution differs between Turbopack and webpack.
       maplibregl.setWorkerUrl("/maplibre-gl-worker.mjs");
-      const color = COLORS[currentLayer.category] ?? COLORS.operational;
+      const color = MAP_COLORS[currentLayer.category];
       const instance = new maplibregl.Map({
         container,
         style: {
@@ -95,7 +82,7 @@ export function MapCanvas({
             {
               id: "background",
               type: "background",
-              paint: { "background-color": "#ede6d6" },
+              paint: { "background-color": MAP_COLORS.paper },
             },
             ...(basemap
               ? [{ id: "basemap", type: "raster" as const, source: "basemap" }]
@@ -127,7 +114,7 @@ export function MapCanvas({
               paint: {
                 "circle-color": color,
                 "circle-radius": 5,
-                "circle-stroke-color": "#ffffff",
+                "circle-stroke-color": MAP_COLORS.stroke,
                 "circle-stroke-width": 1,
               },
             },
@@ -147,7 +134,7 @@ export function MapCanvas({
                   SUPPORT_COLORS.other,
                 ],
                 "circle-radius": 7,
-                "circle-stroke-color": "#ffffff",
+                "circle-stroke-color": MAP_COLORS.stroke,
                 "circle-stroke-width": 2,
               },
             },

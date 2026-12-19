@@ -18,6 +18,7 @@ import type {
   TerritorialAssessmentSummary,
 } from "@civitas/contracts";
 import { formatNumber, formatPercent } from "@/lib/format";
+import { MAP_COLORS } from "@/lib/palette.ts";
 import { useRealtime } from "@/lib/use-realtime";
 import {
   ANALYSIS_POLL_INTERVAL_MS,
@@ -128,7 +129,7 @@ export function TerritorialWorkspace({
             {
               id: "background",
               type: "background",
-              paint: { "background-color": "#ede6d6" },
+              paint: { "background-color": MAP_COLORS.paper },
             },
             ...(basemap
               ? [{ id: "basemap", type: "raster" as const, source: "basemap" }]
@@ -138,35 +139,35 @@ export function TerritorialWorkspace({
               type: "fill",
               source: "selection",
               filter: ["==", ["geometry-type"], "Polygon"],
-              paint: { "fill-color": "#35506b", "fill-opacity": 0.1 },
+              paint: { "fill-color": MAP_COLORS.territorial, "fill-opacity": 0.1 },
             },
             {
               id: "selection-line",
               type: "line",
               source: "selection",
-              paint: { "line-color": "#35506b", "line-width": 2 },
+              paint: { "line-color": MAP_COLORS.territorial, "line-width": 2 },
             },
             {
               id: "draft-fill",
               type: "fill",
               source: "draft",
               filter: ["==", ["geometry-type"], "Polygon"],
-              paint: { "fill-color": "#7a2530", "fill-opacity": 0.22 },
+              paint: { "fill-color": MAP_COLORS.operational, "fill-opacity": 0.22 },
             },
             {
               id: "draft-line",
               type: "line",
               source: "draft",
-              paint: { "line-color": "#7a2530", "line-width": 2 },
+              paint: { "line-color": MAP_COLORS.operational, "line-width": 2 },
             },
             {
               id: "draft-points",
               type: "circle",
               source: "draft-points",
               paint: {
-                "circle-color": "#7a2530",
+                "circle-color": MAP_COLORS.operational,
                 "circle-radius": 5,
-                "circle-stroke-color": "#ffffff",
+                "circle-stroke-color": MAP_COLORS.stroke,
                 "circle-stroke-width": 1,
               },
             },
