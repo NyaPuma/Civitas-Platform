@@ -35,6 +35,7 @@ export const publicTenantInfoSchema = z.object({
   email: z.string().nullable(),
   address: z.string().nullable(),
   website: z.string().nullable(),
+  defaultLocale: localeSchema.nullable(),
   branding: publicTenantBrandingSchema.nullable(),
 });
 export type PublicTenantInfo = z.infer<typeof publicTenantInfoSchema>;
