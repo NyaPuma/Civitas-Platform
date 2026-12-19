@@ -28,16 +28,23 @@
   --brand-surface: #f6f1e6;
   --brand-accent-ink: #ffffff;
   --brand-font: var(--font-brand-hyperlegible);
-  /* Loaded in layout.tsx via next/font; script fallbacks keep every locale
-     legible until per-script faces are bundled in the i18n phase. */
+  /* next/font families from layout.tsx. Arabic, Hebrew, Devanagari and Thai
+     are bundled; CJK, Armenian and Georgian fall back to system Noto faces
+     and "Noto Sans"/"Noto Serif" cover Greek and Cyrillic, because a bundled
+     CJK face would add megabytes. */
   --font-brand-hyperlegible: var(--font-atkinson), "Atkinson Hyperlegible",
-    "Noto Sans", "Noto Sans Arabic", "Noto Naskh Arabic", "Noto Sans Hebrew",
-    "Noto Sans Devanagari", "Noto Sans CJK SC", ui-sans-serif, system-ui,
+    var(--font-noto-arabic), var(--font-noto-hebrew), var(--font-noto-devanagari),
+    var(--font-noto-thai), "Noto Sans", "Noto Naskh Arabic", "Noto Sans CJK SC",
+    "Noto Sans Armenian", "Noto Sans Georgian", ui-sans-serif, system-ui,
     sans-serif;
   --font-brand-source-serif: var(--font-source-serif), "Source Serif 4",
-    Georgia, "Noto Serif", "Noto Naskh Arabic", serif;
-  --font-brand-plex-sans: "IBM Plex Sans", "Noto Sans", "Noto Sans Arabic",
-    "Noto Naskh Arabic", "Noto Sans Hebrew", ui-sans-serif, system-ui,
+    var(--font-noto-arabic), var(--font-noto-hebrew), var(--font-noto-devanagari),
+    var(--font-noto-thai), Georgia, "Noto Serif", "Noto Naskh Arabic",
+    "Noto Serif CJK SC", "Noto Serif Armenian", "Noto Serif Georgian", serif;
+  --font-brand-plex-sans: var(--font-plex), "IBM Plex Sans",
+    var(--font-noto-arabic), var(--font-noto-hebrew), var(--font-noto-devanagari),
+    var(--font-noto-thai), "Noto Sans", "Noto Naskh Arabic", "Noto Sans CJK SC",
+    "Noto Sans Armenian", "Noto Sans Georgian", ui-sans-serif, system-ui,
     sans-serif;
   --font-ui: var(--brand-font);
   --font-display: var(--font-brand-source-serif);

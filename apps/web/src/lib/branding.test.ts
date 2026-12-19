@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { tenantBrandingDefaults, tenantBrandingFontKeys } from "@civitas/contracts";
 import { brandingStyle } from "./branding.ts";
 
 describe("branding style", () => {
@@ -13,6 +14,13 @@ describe("branding style", () => {
       "--brand-accent-ink": "#ffffff",
       "--brand-font": "var(--font-brand-source-serif)",
     });
+  });
+
+  it("maps every supported font key to a loaded family variable", () => {
+    for (const fontKey of tenantBrandingFontKeys) {
+      const style = brandingStyle({ ...tenantBrandingDefaults, fontKey }) as Record<string, string>;
+      expect(style["--brand-font"]).toBe(`var(--font-brand-${fontKey})`);
+    }
   });
 
   it("uses dark ink on a light accent", () => {

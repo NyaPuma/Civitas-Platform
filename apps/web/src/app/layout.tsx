@@ -1,6 +1,14 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Atkinson_Hyperlegible, Source_Serif_4 } from "next/font/google";
+import {
+  Atkinson_Hyperlegible,
+  IBM_Plex_Sans,
+  Noto_Sans_Arabic,
+  Noto_Sans_Devanagari,
+  Noto_Sans_Hebrew,
+  Noto_Sans_Thai,
+  Source_Serif_4,
+} from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import type { LocaleCode } from "@civitas/contracts";
@@ -11,18 +19,72 @@ import { LanguageSwitcher } from "@/components/language-switcher";
 import { brandingStyle } from "@/lib/branding";
 import { resolveTenant } from "@/lib/tenant";
 
+// preload: false keeps brand faces out of the initial document; the browser
+// downloads a face only when text actually uses it.
 const atkinson = Atkinson_Hyperlegible({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   weight: ["400", "700"],
   variable: "--font-atkinson",
   display: "swap",
+  preload: false,
 });
 
 const sourceSerif = Source_Serif_4({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext", "vietnamese"],
   variable: "--font-source-serif",
   display: "swap",
+  preload: false,
 });
+
+const plexSans = IBM_Plex_Sans({
+  subsets: ["latin", "latin-ext", "vietnamese"],
+  weight: ["400", "700"],
+  variable: "--font-plex",
+  display: "swap",
+  preload: false,
+});
+
+const notoArabic = Noto_Sans_Arabic({
+  subsets: ["arabic", "latin", "latin-ext"],
+  weight: ["400", "700"],
+  variable: "--font-noto-arabic",
+  display: "swap",
+  preload: false,
+});
+
+const notoHebrew = Noto_Sans_Hebrew({
+  subsets: ["hebrew", "latin", "latin-ext"],
+  weight: ["400", "700"],
+  variable: "--font-noto-hebrew",
+  display: "swap",
+  preload: false,
+});
+
+const notoDevanagari = Noto_Sans_Devanagari({
+  subsets: ["devanagari", "latin", "latin-ext"],
+  weight: ["400", "700"],
+  variable: "--font-noto-devanagari",
+  display: "swap",
+  preload: false,
+});
+
+const notoThai = Noto_Sans_Thai({
+  subsets: ["thai", "latin", "latin-ext"],
+  weight: ["400", "700"],
+  variable: "--font-noto-thai",
+  display: "swap",
+  preload: false,
+});
+
+const fontVariables = [
+  atkinson.variable,
+  sourceSerif.variable,
+  plexSans.variable,
+  notoArabic.variable,
+  notoHebrew.variable,
+  notoDevanagari.variable,
+  notoThai.variable,
+].join(" ");
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("common");
@@ -44,7 +106,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     <html
       lang={locale}
       dir={isRtlLocale(locale) ? "rtl" : "ltr"}
-      className={`${atkinson.variable} ${sourceSerif.variable}`}
+      className={fontVariables}
       style={tenant ? brandingStyle(tenant.branding) : undefined}
     >
       <body>
