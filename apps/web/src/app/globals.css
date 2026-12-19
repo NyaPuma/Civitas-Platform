@@ -10,6 +10,16 @@
   --warn: #8a5a00;
   --radius: 12px;
   --shadow: 0 1px 2px rgba(23, 35, 28, 0.06), 0 8px 24px rgba(23, 35, 28, 0.06);
+  /* Tenant branding defaults; overridden per request on <html> in layout.tsx. */
+  --brand-accent: #7a2530;
+  --brand-surface: #f6f1e6;
+  --brand-accent-ink: #ffffff;
+  --brand-font: var(--font-brand-hyperlegible);
+  /* Font files arrive in the visual phase; these are the local fallbacks. */
+  --font-brand-hyperlegible: "Atkinson Hyperlegible", ui-sans-serif, system-ui,
+    sans-serif;
+  --font-brand-source-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-brand-plex-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
 * {

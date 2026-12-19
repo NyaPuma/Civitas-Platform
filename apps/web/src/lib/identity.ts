@@ -5,6 +5,7 @@ import type {
   Member,
   PlatformTenant,
   PublicTenantInfo,
+  TenantBranding,
   TenantProfile,
 } from "@civitas/contracts";
 import { identityUrl } from "./env.ts";
@@ -50,6 +51,22 @@ export async function fetchTenantProfile(
     });
     if (!response.ok) return null;
     return (await response.json()) as TenantProfile;
+  } catch {
+    return null;
+  }
+}
+
+export async function fetchTenantBranding(
+  accessToken: string,
+): Promise<TenantBranding | null> {
+  try {
+    const response = await fetch(`${identityUrl()}/tenant/branding`, {
+      headers: { authorization: `Bearer ${accessToken}` },
+      cache: "no-store",
+      signal: AbortSignal.timeout(2_000),
+    });
+    if (!response.ok) return null;
+    return (await response.json()) as TenantBranding;
   } catch {
     return null;
   }

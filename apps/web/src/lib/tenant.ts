@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { headers } from "next/headers";
+import type { PublicTenantBranding } from "@civitas/contracts";
 import { identityUrl } from "./env.ts";
 
 export interface WebTenant {
@@ -7,6 +8,7 @@ export interface WebTenant {
   slug: string;
   name: string;
   status: string;
+  branding: PublicTenantBranding;
 }
 
 function hostWithoutPort(raw: string | null): string | null {
