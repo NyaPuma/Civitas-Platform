@@ -56,11 +56,10 @@ export default async function HomePage() {
           <h1>{tenant.name}</h1>
           {tenantInfo?.emergencyPhone || tenantInfo?.email ? (
             <p className="muted">
-              {tenantInfo.emergencyPhone
-                ? t("home.emergency", { phone: tenantInfo.emergencyPhone })
-                : ""}
-              {tenantInfo.emergencyPhone && tenantInfo.email ? " · " : ""}
-              {tenantInfo.email ?? ""}
+              {t("home.emergency", {
+                phone: tenantInfo.emergencyPhone ?? "none",
+                email: tenantInfo.email ?? "none",
+              })}
             </p>
           ) : null}
         </div>
@@ -148,15 +147,16 @@ export default async function HomePage() {
                   {notice.publishedAt
                     ? t("home.noticePublished", {
                         date: noticeDate(notice.publishedAt),
+                        endsAt: notice.endsAt
+                          ? noticeDate(notice.endsAt)
+                          : "none",
                       })
                     : t("home.noticeFrom", {
                         date: noticeDate(notice.startsAt),
+                        endsAt: notice.endsAt
+                          ? noticeDate(notice.endsAt)
+                          : "none",
                       })}
-                  {notice.endsAt
-                    ? ` · ${t("home.noticeUntil", {
-                        date: noticeDate(notice.endsAt),
-                      })}`
-                    : ""}
                 </span>
               </li>
             ))}

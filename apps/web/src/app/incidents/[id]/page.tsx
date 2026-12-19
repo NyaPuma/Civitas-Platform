@@ -103,7 +103,7 @@ export default async function IncidentPage({
             <li key={entry.id} className="timeline-entry">
               <span className={`badge status-${entry.toStatus ?? "reported"}`}>
                 {entry.action === "created"
-                  ? "created"
+                  ? t("incidents.created")
                   : t("incidents.statusChanged")}
               </span>
               <span>

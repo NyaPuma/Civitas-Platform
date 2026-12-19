@@ -84,12 +84,13 @@ export default async function SupportPointsPage() {
                         <div className="resource-main">
                           <strong>{point.name}</strong>
                           <span className="muted">
-                            {point.address ?? t("supportPoints.addressNotPublished")}
-                            {point.capacity !== null
-                              ? ` · ${t("supportPoints.capacity", {
-                                  capacity: formatNumber(locale, point.capacity),
-                                })}`
-                              : ""}
+                            {t("supportPoints.pointMeta", {
+                              address: point.address ?? "none",
+                              capacity:
+                                point.capacity !== null
+                                  ? formatNumber(locale, point.capacity)
+                                  : "none",
+                            })}
                           </span>
                         </div>
                         <span className="muted">
