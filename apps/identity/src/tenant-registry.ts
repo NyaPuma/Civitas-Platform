@@ -12,6 +12,15 @@ export interface ResolvedTenant {
 
 const CACHE_TTL_SECONDS = 60;
 
+/** Every domain that resolves to the tenant, for cache invalidation. */
+export async function hostsForTenant(pool: Pool, tenantId: string): Promise<string[]> {
+  const result = await pool.query<{ domain: string }>(
+    "SELECT domain FROM tenant_domains WHERE tenant_id = $1 ORDER BY domain",
+    [tenantId],
+  );
+  return result.rows.map((row) => row.domain);
+}
+
 /**
  * Host -> tenant lookup. The host is only a lookup key; access still requires
  * a matching credential and membership. Unknown hosts return null (fail

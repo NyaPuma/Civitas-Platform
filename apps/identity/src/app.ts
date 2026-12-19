@@ -16,6 +16,7 @@ import { registerPlatformRoutes } from "./routes/platform.ts";
 import { registerInternalRoutes } from "./routes/internal.ts";
 import { registerMemberRoutes } from "./routes/members.ts";
 import { registerTenantProfileRoutes } from "./routes/tenant-profile.ts";
+import { registerTenantBrandingRoutes } from "./routes/tenant-branding.ts";
 
 export interface IdentityAppOptions {
   config: IdentityConfig;
@@ -85,16 +86,17 @@ export async function buildIdentityApp(
     verifyToken,
     config,
   });
+  const invalidateHosts = redis
+    ? async (domains: string[]) => {
+        if (domains.length > 0) {
+          await redis.del(domains.map((domain) => `host:${domain}`));
+        }
+      }
+    : undefined;
   registerPlatformRoutes(app, {
     pool,
     verifyToken,
-    invalidateHosts: redis
-      ? async (domains) => {
-          if (domains.length > 0) {
-            await redis.del(domains.map((domain) => `host:${domain}`));
-          }
-        }
-      : undefined,
+    invalidateHosts,
   });
   registerInternalRoutes(app, {
     registry,
@@ -103,6 +105,7 @@ export async function buildIdentityApp(
   });
   registerMemberRoutes(app, { pool, verifyToken });
   registerTenantProfileRoutes(app, { pool, verifyToken });
+  registerTenantBrandingRoutes(app, { pool, verifyToken, invalidateHosts });
 
   return {
     app,
