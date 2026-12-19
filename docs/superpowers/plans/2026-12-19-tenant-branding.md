@@ -470,6 +470,10 @@ calls `assertBrandingContrast` with the merged colours, persists with
 tenant's hosts and returns 200. `GET` returns the caller tenant's branding.
 Register it in `apps/identity/src/app.ts` next to the profile routes.
 
+Add `hostsForTenant(pool: Pool, tenantId: string): Promise<string[]>` to
+`apps/identity/src/tenant-registry.ts` (select the tenant's domains) and use it
+here with the existing `invalidateHosts` dependency. Tasks 5 and 7 reuse it.
+
 - [ ] **Step 4: Run the test to verify it passes**
 
 Run: `npm test -w @civitas/identity -- test/integration/tenant-branding.test.ts`
@@ -565,7 +569,8 @@ Expected: FAIL - 404 on the logo routes.
 - Persist bytes, content type and alt text; increment `logo_version`.
 - `PUT /tenant/branding/logo` requires tenant admin; `DELETE` clears the columns and increments the version.
 - `GET /public/tenant-logo` resolves the host (`TenantRegistry`), returns 404 without a logo, sets `content-type`, `cache-control: public, max-age=300`, `etag: "logo-<version>"`, and handles `if-none-match` with 304.
-- Invalidate hosts after upload/delete (Task 7 provides the helper; use the existing `invalidateHosts` dependency).
+- Invalidate hosts after upload/delete with the existing `invalidateHosts`
+  dependency and `hostsForTenant` from Task 4.
 
 - [ ] **Step 4: Run the test to verify it passes**
 
@@ -724,8 +729,8 @@ Expected: FAIL - `branding` undefined.
 - `TenantRegistry.resolveHost` selects the branding columns with a
   `LEFT JOIN tenant_branding` and `COALESCE`s the defaults; `ResolvedTenant`
   gains `branding`.
-- `hostsForTenant` selects the tenant's domains.
-- Both branding routes await `invalidateHosts(await hostsForTenant(pool, tenantId))`.
+- Both branding routes await `invalidateHosts(await hostsForTenant(pool, tenantId))`
+  (`hostsForTenant` exists from Task 4).
 - `/internal/tenants/resolve` and `/public/tenant-info` include `branding`.
 
 - [ ] **Step 4: Run the test to verify it passes**
@@ -831,11 +836,11 @@ git commit -m "Apply tenant branding tokens to the web shell"
 - [ ] **Step 1: Build the form**
 
 Client component with:
-- accent and surface colour inputs (`type="color"` plus a text field for exact hex),
+- accent and surface colour inputs (`type="color"` plus a text field for exact hex), labelled exactly `Accent colour` and `Surface tint`,
 - font select over `tenantBrandingFontKeys`,
 - logo file input (PNG/WebP), alt text input, current logo preview from `/api/tenant/logo?v=<logoVersion>`, remove button,
 - a live preview swatch using the chosen accent and tint,
-- save/upload handlers identical in shape to `TenantProfileForm` (pending, message, error),
+- save/upload handlers identical in shape to `TenantProfileForm` (pending, message, error). The save button is labelled `Save identity`; success shows `Visual identity saved.`; failures render in `<p className="alert" role="alert">`. After a successful save call `router.refresh()` so the server-rendered `<html>` style picks up the new tokens,
 - all controls disabled when `canEdit` is false.
 
 - [ ] **Step 2: Add the section to the settings page**
@@ -892,7 +897,7 @@ test("a tenant admin can brand one tenant without touching another", async ({ pa
   await expect(page.getByText("Visual identity saved.")).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("style", /--brand-accent:\s*#35506b/);
 
-  await page.getByRole("button", { name: "Sign out" }).click();
+  await page.context().clearCookies();
   await login(page, "admin@northport.test", "northport.localhost");
   await page.goto("http://northport.localhost:3000/settings");
   await expect(page.locator("html")).not.toHaveAttribute("style", /#35506b/);
