@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { tenantBrandingDefaults, tenantBrandingFontKeys } from "@civitas/contracts";
 import { brandingStyle } from "./branding.ts";
+import { previewStyle } from "../components/branding-preview.tsx";
 
 describe("branding style", () => {
   it("maps tokens to the four allowed custom properties", () => {
@@ -29,5 +30,32 @@ describe("branding style", () => {
       hasLogo: false, logoAlt: null, logoVersion: 0,
     }) as Record<string, string>;
     expect(style["--brand-accent-ink"]).toBe("#1a1713");
+  });
+});
+
+describe("preview style", () => {
+  it("redeclares the resolved aliases from draft values, not only the brand vars", () => {
+    const style = previewStyle({ accentColor: "#35506b", surfaceTint: "#eef2f6", fontKey: "source-serif" }) as Record<string, string>;
+    expect(style["--accent"]).toBe("#35506b");
+    expect(style["--bg"]).toBe("#eef2f6");
+    expect(style["--accent-ink"]).toBe("#ffffff");
+    expect(style["--font-ui"]).toBe("var(--font-brand-source-serif)");
+    expect(style["--brand-accent"]).toBe("#35506b");
+  });
+
+  it("derives the remaining aliases from the same draft", () => {
+    const style = previewStyle({ accentColor: "#35506b", surfaceTint: "#eef2f6", fontKey: "source-serif" }) as Record<string, string>;
+    expect(style["--brand-surface"]).toBe("#eef2f6");
+    expect(style["--brand-accent-ink"]).toBe("#ffffff");
+    expect(style["--brand-font"]).toBe("var(--font-brand-source-serif)");
+    expect(style["--accent-hover"]).toBe("color-mix(in srgb, #35506b 82%, #000000)");
+    expect(style["--row-alt"]).toBe("color-mix(in srgb, #eef2f6 55%, #ffffff)");
+    expect(style["--font-display"]).toBe("var(--font-brand-source-serif)");
+  });
+
+  it("falls back to the default palette while a draft colour is invalid", () => {
+    const style = previewStyle({ accentColor: "#35", surfaceTint: "", fontKey: "plex-sans" }) as Record<string, string>;
+    expect(style["--accent"]).toBe(tenantBrandingDefaults.accentColor);
+    expect(style["--bg"]).toBe(tenantBrandingDefaults.surfaceTint);
   });
 });

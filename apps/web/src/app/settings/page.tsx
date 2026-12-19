@@ -79,7 +79,11 @@ export default async function SettingsPage() {
             </div>
           </div>
           {branding ? (
-            <TenantBrandingForm initialBranding={branding} canEdit={canEdit} />
+            <TenantBrandingForm
+              initialBranding={branding}
+              canEdit={canEdit}
+              tenantName={tenant.name}
+            />
           ) : (
             <p className="muted">{t("settings.brandingUnavailable")}</p>
           )}

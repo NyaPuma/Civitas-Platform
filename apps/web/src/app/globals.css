@@ -411,6 +411,19 @@ a:hover {
   flex: 1 1 14rem;
 }
 
+/* Draft-token preview: the wrapper redeclares the aliases, so every shipped
+   component inside repaints from the unsaved branding. */
+.branding-preview {
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--ink);
+  display: grid;
+  font-family: var(--font-ui);
+  gap: 0.9rem;
+  padding: 1.25rem;
+}
+
 .alert {
   background: var(--danger-bg);
   border: 1.5px solid var(--danger);

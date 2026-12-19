@@ -7,6 +7,7 @@ import {
   tenantBrandingFontKeys,
   type TenantBranding,
 } from "@civitas/contracts";
+import { BrandingPreview } from "@/components/branding-preview";
 
 const FONT_LABELS: Record<TenantBranding["fontKey"], string> = {
   hyperlegible: "Atkinson Hyperlegible",
@@ -48,11 +49,13 @@ async function failureMessage(
 export interface TenantBrandingFormProps {
   initialBranding: TenantBranding;
   canEdit: boolean;
+  tenantName: string;
 }
 
 export function TenantBrandingForm({
   initialBranding,
   canEdit,
+  tenantName,
 }: TenantBrandingFormProps) {
   const t = useTranslations();
   const router = useRouter();
@@ -235,20 +238,18 @@ export function TenantBrandingForm({
             ))}
           </select>
         </label>
-        <div
-          aria-hidden="true"
-          style={{
-            background: surfaceTint,
-            border: `2px solid ${accentColor}`,
-            borderRadius: 10,
-            fontFamily: `var(--font-brand-${fontKey})`,
-            padding: "0.9rem 1rem",
-          }}
-        >
-          <span style={{ color: accentColor, fontWeight: 650 }}>
-            {t("settings.brandPreview")}
-          </span>
-        </div>
+        <BrandingPreview
+          accentColor={accentColor}
+          surfaceTint={surfaceTint}
+          fontKey={fontKey}
+          tenantName={tenantName}
+          logoUrl={
+            branding.hasLogo
+              ? `/api/tenant/logo?v=${branding.logoVersion}`
+              : null
+          }
+          logoAlt={branding.logoAlt ?? tenantName}
+        />
         <button className="button" type="submit" disabled={!canEdit || pending}>
           {t("settings.saveIdentity")}
         </button>
