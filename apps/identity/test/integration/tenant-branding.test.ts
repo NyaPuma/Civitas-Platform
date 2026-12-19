@@ -121,15 +121,83 @@ describe.skipIf(!integrationEnabled)("tenant branding", () => {
   });
 
   it("never reaches another tenant", async () => {
-    await test.built.app.inject({
+    const betaWrite = await test.built.app.inject({
       method: "PUT", url: "/tenant/branding",
       headers: { ...auth(betaAdminToken), "content-type": "application/json" },
       payload: { accentColor: "#2f5d50" },
     });
+    expect(betaWrite.statusCode).toBe(200);
+    const beta = await test.built.app.inject({
+      method: "GET", url: "/tenant/branding", headers: auth(betaAdminToken),
+    });
+    expect(beta.json().accentColor).toBe("#2f5d50");
     const alpha = await test.built.app.inject({
       method: "GET", url: "/tenant/branding", headers: auth(adminToken),
     });
     expect(alpha.json().accentColor).toBe("#7a2530");
+  });
+
+  it("returns branding with the resolved tenant and refreshes after an update", async () => {
+    const first = await test.built.app.inject({
+      method: "GET", url: "/internal/tenants/resolve?host=alpha.test",
+    });
+    expect(first.json().branding).toMatchObject({ accentColor: "#7a2530" });
+
+    await test.built.app.inject({
+      method: "PUT", url: "/tenant/branding",
+      headers: { ...auth(adminToken), "content-type": "application/json" },
+      payload: { accentColor: "#35506b" },
+    });
+    const second = await test.built.app.inject({
+      method: "GET", url: "/internal/tenants/resolve?host=alpha.test",
+    });
+    expect(second.json().branding.accentColor).toBe("#35506b");
+  });
+
+  it("never serves stale branding from the host cache", async () => {
+    // A Redis-backed app: resolve caches host:cache.test, then a branding save
+    // must invalidate it.
+    const cached = await createIdentityTestApp({
+      redisUrl: process.env.REDIS_URL ?? "redis://127.0.0.1:6379",
+    });
+    try {
+      const seeded = await seedTenantUser(cached.built.pool, {
+        slug: "cache", domain: "cache.test", email: "admin@cache.test",
+      });
+      // A previous run can leave the key behind; start from a cold cache.
+      await cached.built.redis!.del("host:cache.test");
+      const login = await cached.built.app.inject({
+        method: "POST", url: "/auth/login", headers: { host: "cache.test" },
+        payload: { email: "admin@cache.test", password: TEST_PASSWORD },
+      });
+      const token = cookiesFrom(login).accessToken!;
+      await cached.built.app.inject({
+        method: "GET", url: "/internal/tenants/resolve?host=cache.test",
+      });
+      expect(await cached.built.redis!.get("host:cache.test")).toBeTruthy();
+
+      const updated = await cached.built.app.inject({
+        method: "PUT", url: "/tenant/branding",
+        headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
+        payload: { accentColor: "#35506b" },
+      });
+      expect(updated.statusCode).toBe(200);
+      expect(await cached.built.redis!.get("host:cache.test")).toBeNull();
+      const resolved = await cached.built.app.inject({
+        method: "GET", url: "/internal/tenants/resolve?host=cache.test",
+      });
+      expect(resolved.json().branding.accentColor).toBe("#35506b");
+      expect(seeded.tenantId).toBeTruthy();
+    } finally {
+      await cached.built.app.close();
+    }
+  });
+
+  it("serves branding on the public tenant info", async () => {
+    const response = await test.built.app.inject({
+      method: "GET", url: "/public/tenant-info", headers: { host: "alpha.test" },
+    });
+    expect(response.json().branding).toMatchObject({ fontKey: "hyperlegible" });
   });
 
   it("uploads a PNG logo with alt text and serves it publicly with an ETag", async () => {

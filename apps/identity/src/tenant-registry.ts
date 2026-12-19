@@ -1,4 +1,5 @@
 import type { Pool } from "@civitas/db";
+import { tenantBrandingDefaults, type PublicTenantBranding } from "@civitas/contracts";
 import type { RedisClient } from "@civitas/service-kit";
 
 export type { RedisClient };
@@ -8,6 +9,7 @@ export interface ResolvedTenant {
   slug: string;
   name: string;
   status: string;
+  branding: PublicTenantBranding;
 }
 
 const CACHE_TTL_SECONDS = 60;
@@ -47,12 +49,30 @@ export class TenantRegistry {
       slug: string;
       name: string;
       status: string;
+      accent_color: string;
+      surface_tint: string;
+      font_key: PublicTenantBranding["fontKey"];
+      has_logo: boolean;
+      logo_alt: string | null;
+      logo_version: number;
     }>(
-      `SELECT t.id, t.slug, t.name, t.status
+      `SELECT t.id, t.slug, t.name, t.status,
+              COALESCE(b.accent_color, $2) AS accent_color,
+              COALESCE(b.surface_tint, $3) AS surface_tint,
+              COALESCE(b.font_key, $4) AS font_key,
+              b.logo_bytes IS NOT NULL AS has_logo,
+              b.logo_alt,
+              COALESCE(b.logo_version, 0) AS logo_version
        FROM tenant_domains d
        JOIN tenants t ON t.id = d.tenant_id
+       LEFT JOIN tenant_branding b ON b.tenant_id = t.id
        WHERE d.domain = $1`,
-      [host],
+      [
+        host,
+        tenantBrandingDefaults.accentColor,
+        tenantBrandingDefaults.surfaceTint,
+        tenantBrandingDefaults.fontKey,
+      ],
     );
     const row = result.rows[0];
     if (!row) return null;
@@ -61,6 +81,14 @@ export class TenantRegistry {
       slug: row.slug,
       name: row.name,
       status: row.status,
+      branding: {
+        accentColor: row.accent_color,
+        surfaceTint: row.surface_tint,
+        fontKey: row.font_key,
+        hasLogo: row.has_logo,
+        logoAlt: row.logo_alt,
+        logoVersion: row.logo_version,
+      },
     };
     if (this.redis) {
       try {

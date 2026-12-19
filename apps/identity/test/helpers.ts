@@ -34,7 +34,9 @@ export interface IdentityTestApp {
   keys: TestKeys;
 }
 
-export async function createIdentityTestApp(): Promise<IdentityTestApp> {
+export async function createIdentityTestApp(
+  options: { redisUrl?: string | null } = {},
+): Promise<IdentityTestApp> {
   const keys = await createTestKeys();
   const config: IdentityConfig = {
     port: 0,
@@ -48,7 +50,10 @@ export async function createIdentityTestApp(): Promise<IdentityTestApp> {
     webAllowedOrigins: ["http://*.test:3000", "http://localhost:3000"],
     rateLimitPerMinute: 600,
   };
-  const built = await buildIdentityApp({ config, redisUrl: null });
+  const built = await buildIdentityApp({
+    config,
+    redisUrl: options.redisUrl ?? null,
+  });
   return { built, keys };
 }
 
