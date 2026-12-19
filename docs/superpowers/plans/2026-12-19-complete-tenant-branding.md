@@ -168,7 +168,7 @@ git commit -m "Bundle every selectable brand font and script fallback"
 **Files:**
 - Create: `apps/web/src/components/app-header.tsx`, `apps/web/src/components/tenant-logo.tsx`
 - Modify: `apps/web/src/app/layout.tsx`, `apps/web/src/app/globals.css`, `apps/web/e2e/locale.spec.ts` (selector stability)
-- Test: `apps/web/src/components/app-header.test.tsx` (new), `apps/web/e2e/branding.spec.ts`
+- Test: `apps/web/src/components/app-header.test.ts` (new), `apps/web/e2e/branding.spec.ts`
 
 **Interfaces:**
 - Consumes: `WebTenant` (name, branding), `LanguageSwitcher`.
@@ -221,7 +221,7 @@ Paper ground, bottom double rule, logo box, tenant name in the display serif, Ci
 
 - [ ] **Step 5: Run the tests**
 
-Run: `npm test -w @civitas/web -- src/components/app-header.test.tsx && npm run typecheck -w @civitas/web && npm run lint`
+Run: `npm test -w @civitas/web -- src/components/app-header.test.ts && npm run typecheck -w @civitas/web && npm run lint`
 Expected: PASS.
 
 - [ ] **Step 6: Commit**
