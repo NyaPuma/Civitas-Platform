@@ -35,6 +35,17 @@ describe.skipIf(!integrationEnabled)("tenant provisioning", () => {
     await resetIdentityTestDatabase();
   });
 
+  async function login(host: string, email: string): Promise<string> {
+    const response = await test.built.app.inject({
+      method: "POST",
+      url: "/auth/login",
+      headers: { host },
+      payload: { email, password: TEST_PASSWORD },
+    });
+    expect(response.statusCode).toBe(200);
+    return cookiesFrom(response).accessToken!;
+  }
+
   async function platformToken(): Promise<string> {
     await seedTenantUser(test.built.pool, {
       slug: "control",
@@ -42,15 +53,19 @@ describe.skipIf(!integrationEnabled)("tenant provisioning", () => {
       email: "platform@control.test",
       platformAdmin: true,
     });
-    const login = await test.built.app.inject({
-      method: "POST",
-      url: "/auth/login",
-      headers: { host: "control.test" },
-      payload: { email: "platform@control.test", password: TEST_PASSWORD },
-    });
-    expect(login.statusCode).toBe(200);
-    return cookiesFrom(login).accessToken!;
+    return login("control.test", "platform@control.test");
   }
+
+  async function seedTargetTenant(): Promise<string> {
+    const seeded = await seedTenantUser(test.built.pool, {
+      slug: "target",
+      domain: "target.test",
+      email: "admin@target.test",
+    });
+    return seeded.tenantId;
+  }
+
+  const auth = (token: string) => ({ authorization: `Bearer ${token}` });
 
   it("provisions a tenant, its domain and an admin who can sign in", async () => {
     const token = await platformToken();
@@ -128,5 +143,104 @@ describe.skipIf(!integrationEnabled)("tenant provisioning", () => {
       payload: { ...PROVISION_BODY, slug: "other", domain: "not a domain" },
     });
     expect(invalid.statusCode).toBe(400);
+  });
+
+  it("lets a platform admin brand another tenant", async () => {
+    const token = await platformToken();
+    const targetTenantId = await seedTargetTenant();
+    const response = await test.built.app.inject({
+      method: "PUT",
+      url: `/platform/tenants/${targetTenantId}/branding`,
+      headers: { ...auth(token), "content-type": "application/json" },
+      payload: { surfaceTint: "#eef2f6" },
+    });
+    expect(response.statusCode).toBe(200);
+    expect(response.json()).toMatchObject({
+      tenantId: targetTenantId,
+      surfaceTint: "#eef2f6",
+    });
+
+    const read = await test.built.app.inject({
+      method: "GET",
+      url: `/platform/tenants/${targetTenantId}/branding`,
+      headers: auth(token),
+    });
+    expect(read.statusCode).toBe(200);
+    expect(read.json()).toMatchObject({ tenantId: targetTenantId, surfaceTint: "#eef2f6" });
+  });
+
+  it("rejects a non-platform member on the platform branding route", async () => {
+    const targetTenantId = await seedTargetTenant();
+    const adminToken = await login("target.test", "admin@target.test");
+    const response = await test.built.app.inject({
+      method: "PUT",
+      url: `/platform/tenants/${targetTenantId}/branding`,
+      headers: { ...auth(adminToken), "content-type": "application/json" },
+      payload: { surfaceTint: "#eef2f6" },
+    });
+    expect(response.statusCode).toBe(403);
+  });
+
+  it("returns 404 for an unknown tenant", async () => {
+    const token = await platformToken();
+    const unknown = crypto.randomUUID();
+    for (const method of ["PUT", "GET"] as const) {
+      const response = await test.built.app.inject({
+        method,
+        url: `/platform/tenants/${unknown}/branding`,
+        headers: { ...auth(token), "content-type": "application/json" },
+        ...(method === "PUT" ? { payload: { surfaceTint: "#eef2f6" } } : {}),
+      });
+      expect(response.statusCode).toBe(404);
+    }
+  });
+
+  it("rejects logo alt text outside the logo endpoint", async () => {
+    const token = await platformToken();
+    const targetTenantId = await seedTargetTenant();
+    const response = await test.built.app.inject({
+      method: "PUT",
+      url: `/platform/tenants/${targetTenantId}/branding`,
+      headers: { ...auth(token), "content-type": "application/json" },
+      payload: { logoAlt: "Municipal crest" },
+    });
+    expect(response.statusCode).toBe(400);
+    expect(response.json().error.message).toMatch(/\/tenant\/branding\/logo/);
+  });
+
+  it("rejects an unreadable accent with the measured ratio", async () => {
+    const token = await platformToken();
+    const targetTenantId = await seedTargetTenant();
+    const response = await test.built.app.inject({
+      method: "PUT",
+      url: `/platform/tenants/${targetTenantId}/branding`,
+      headers: { ...auth(token), "content-type": "application/json" },
+      payload: { accentColor: "#ffd400" },
+    });
+    expect(response.statusCode).toBe(400);
+    expect(response.json().error.message).toMatch(/contrast/i);
+  });
+
+  it("checks contrast against the stored branding, not only the request", async () => {
+    const token = await platformToken();
+    const targetTenantId = await seedTargetTenant();
+    const url = `/platform/tenants/${targetTenantId}/branding`;
+    const first = await test.built.app.inject({
+      method: "PUT",
+      url,
+      headers: { ...auth(token), "content-type": "application/json" },
+      payload: { accentColor: "#6f6f6f" },
+    });
+    expect(first.statusCode).toBe(200);
+    // #7a2530 (the default accent) would pass on #999999; #6f6f6f, now stored,
+    // does not, so this only fails if the guard ignores the stored row.
+    const second = await test.built.app.inject({
+      method: "PUT",
+      url,
+      headers: { ...auth(token), "content-type": "application/json" },
+      payload: { surfaceTint: "#999999" },
+    });
+    expect(second.statusCode).toBe(400);
+    expect(second.json().error.message).toMatch(/contrast/i);
   });
 });

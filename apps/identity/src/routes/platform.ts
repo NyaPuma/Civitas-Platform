@@ -11,12 +11,16 @@ import {
 } from "@civitas/service-kit";
 import {
   provisionTenantRequestSchema,
+  updateTenantBrandingRequestSchema,
   updateTenantStatusRequestSchema,
   type ListPlatformTenantsResponse,
   type ProvisionTenantResponse,
 } from "@civitas/contracts";
 import { normalizeHost } from "@civitas/tenancy";
 import { authenticateBearer } from "@civitas/service-kit";
+import { assertBrandingContrast, BrandingContrastError } from "../branding-contrast.ts";
+import { getTenantBranding, updateTenantBranding } from "../tenant-branding.ts";
+import { hostsForTenant } from "../tenant-registry.ts";
 
 export interface PlatformRouteDeps {
   pool: Pool;
@@ -99,6 +103,51 @@ export function registerPlatformRoutes(
       "tenant status changed",
     );
     return reply.code(200).send(tenant);
+  });
+
+  async function requireTenant(id: string): Promise<void> {
+    const tenant = await pool.query("SELECT 1 FROM tenants WHERE id = $1", [id]);
+    if (!tenant.rows[0]) throw new NotFoundError("Tenant not found");
+  }
+
+  app.get("/platform/tenants/:id/branding", async (request, reply) => {
+    await requirePlatformAdmin(request);
+    const { id } = z.object({ id: z.string().uuid() }).parse(request.params);
+    await requireTenant(id);
+    return reply.code(200).send(await getTenantBranding(pool, id));
+  });
+
+  app.put("/platform/tenants/:id/branding", async (request, reply) => {
+    const claims = await requirePlatformAdmin(request);
+    const { id } = z.object({ id: z.string().uuid() }).parse(request.params);
+    const body = updateTenantBrandingRequestSchema.parse(request.body);
+    // The logo columns are owned by the logo endpoint; accepting alt text here
+    // alone would violate the logo completeness constraint in the database.
+    if (body.logoAlt !== undefined) {
+      throw new BadRequestError(
+        "Logo alt text is set by the logo endpoint (PUT /tenant/branding/logo)",
+      );
+    }
+    await requireTenant(id);
+    const current = await getTenantBranding(pool, id);
+    try {
+      assertBrandingContrast({
+        accentColor: body.accentColor ?? current.accentColor,
+        surfaceTint: body.surfaceTint ?? current.surfaceTint,
+      });
+    } catch (error) {
+      if (error instanceof BrandingContrastError) {
+        throw new BadRequestError(error.message, error.details);
+      }
+      throw error;
+    }
+    const branding = await updateTenantBranding(pool, id, claims.sub, body);
+    await deps.invalidateHosts?.(await hostsForTenant(pool, id));
+    request.log.info(
+      { tenantId: id, actorId: claims.sub },
+      "tenant branding changed",
+    );
+    return reply.code(200).send(branding);
   });
 
   app.post("/platform/tenants", async (request, reply) => {
