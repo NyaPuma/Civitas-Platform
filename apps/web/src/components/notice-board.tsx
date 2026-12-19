@@ -1,13 +1,9 @@
 "use client";
 
 import { useCallback, useState, type FormEvent } from "react";
-import type { ListNoticesResponse, Notice } from "@civitas/contracts";
-
-const dateFormat = new Intl.DateTimeFormat("en-GB", {
-  dateStyle: "short",
-  timeStyle: "short",
-  timeZone: "UTC",
-});
+import { useLocale, useTranslations } from "next-intl";
+import type { ListNoticesResponse, Notice, LocaleCode } from "@civitas/contracts";
+import { formatDateTime } from "@/lib/format";
 
 export interface NoticeBoardProps {
   initialNotices: Notice[];
@@ -15,6 +11,8 @@ export interface NoticeBoardProps {
 }
 
 export function NoticeBoard({ initialNotices, canWrite }: NoticeBoardProps) {
+  const t = useTranslations();
+  const locale = useLocale() as LocaleCode;
   const [notices, setNotices] = useState<Notice[]>(initialNotices);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -47,13 +45,13 @@ export function NoticeBoard({ initialNotices, canWrite }: NoticeBoardProps) {
         const payload = (await response.json().catch(() => null)) as {
           error?: { message?: string };
         } | null;
-        setError(payload?.error?.message ?? "Could not create the notice");
+        setError(payload?.error?.message ?? t("notices.createFailed"));
         return;
       }
       form.reset();
       await refresh();
     } catch {
-      setError("Network error. Try again.");
+      setError(t("errors.networkTryAgain"));
     } finally {
       setPending(false);
     }
@@ -70,7 +68,7 @@ export function NoticeBoard({ initialNotices, canWrite }: NoticeBoardProps) {
       const payload = (await response.json().catch(() => null)) as {
         error?: { message?: string };
       } | null;
-      setError(payload?.error?.message ?? "Could not update the notice");
+      setError(payload?.error?.message ?? t("notices.updateFailed"));
     }
     await refresh();
   }
@@ -81,11 +79,11 @@ export function NoticeBoard({ initialNotices, canWrite }: NoticeBoardProps) {
         <form className="form" onSubmit={createNotice}>
           <div className="row-form">
             <label className="field grow">
-              <span>Title</span>
+              <span>{t("fields.title")}</span>
               <input name="title" required minLength={3} maxLength={200} />
             </label>
             <label className="field">
-              <span>Severity</span>
+              <span>{t("fields.severity")}</span>
               <select name="severity" defaultValue="info">
                 <option value="info">info</option>
                 <option value="warning">warning</option>
@@ -93,7 +91,7 @@ export function NoticeBoard({ initialNotices, canWrite }: NoticeBoardProps) {
               </select>
             </label>
             <label className="field">
-              <span>Visibility</span>
+              <span>{t("fields.visibility")}</span>
               <select name="visibility" defaultValue="public">
                 <option value="public">public</option>
                 <option value="internal">internal</option>
@@ -101,11 +99,11 @@ export function NoticeBoard({ initialNotices, canWrite }: NoticeBoardProps) {
             </label>
           </div>
           <label className="field">
-            <span>Body</span>
+            <span>{t("fields.body")}</span>
             <textarea name="body" required minLength={3} maxLength={20000} rows={3} />
           </label>
           <button className="button" type="submit" disabled={pending}>
-            {pending ? "Saving…" : "Create draft"}
+            {pending ? t("actions.saving") : t("notices.createDraft")}
           </button>
         </form>
       ) : null}
@@ -117,7 +115,7 @@ export function NoticeBoard({ initialNotices, canWrite }: NoticeBoardProps) {
       ) : null}
 
       {notices.length === 0 ? (
-        <p className="muted">No notices yet for this municipality.</p>
+        <p className="muted">{t("notices.emptyBoard")}</p>
       ) : (
         <ul className="notice-list">
           {notices.map((notice) => (
@@ -133,8 +131,10 @@ export function NoticeBoard({ initialNotices, canWrite }: NoticeBoardProps) {
               <p>{notice.body}</p>
               <div className="incident-meta">
                 <span className="muted">
-                  {dateFormat.format(new Date(notice.createdAt))} UTC · v
-                  {notice.version}
+                  {t("notices.meta", {
+                    date: formatDateTime(locale, new Date(notice.createdAt), "UTC"),
+                    version: notice.version,
+                  })}
                 </span>
                 {canWrite ? (
                   <span className="masthead-actions">
@@ -144,7 +144,7 @@ export function NoticeBoard({ initialNotices, canWrite }: NoticeBoardProps) {
                         type="button"
                         onClick={() => void transition(notice, "published")}
                       >
-                        Publish
+                        {t("actions.publish")}
                       </button>
                     ) : null}
                     {notice.status !== "archived" ? (
@@ -153,7 +153,7 @@ export function NoticeBoard({ initialNotices, canWrite }: NoticeBoardProps) {
                         type="button"
                         onClick={() => void transition(notice, "archived")}
                       >
-                        Archive
+                        {t("actions.archive")}
                       </button>
                     ) : null}
                   </span>

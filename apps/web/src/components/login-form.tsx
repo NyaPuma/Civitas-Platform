@@ -1,10 +1,12 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
 
 export function LoginForm() {
   const router = useRouter();
+  const t = useTranslations();
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
 
@@ -26,14 +28,14 @@ export function LoginForm() {
         const body = (await response.json().catch(() => null)) as {
           error?: { message?: string };
         } | null;
-        setError(body?.error?.message ?? "Sign in failed");
+        setError(body?.error?.message ?? t("login.failed"));
         setPending(false);
         return;
       }
       router.replace("/");
       router.refresh();
     } catch {
-      setError("Network error. Try again.");
+      setError(t("errors.networkTryAgain"));
       setPending(false);
     }
   }
@@ -41,7 +43,7 @@ export function LoginForm() {
   return (
     <form className="form" onSubmit={onSubmit}>
       <label className="field">
-        <span>Email</span>
+        <span>{t("fields.email")}</span>
         <input
           name="email"
           type="email"
@@ -51,7 +53,7 @@ export function LoginForm() {
         />
       </label>
       <label className="field">
-        <span>Password</span>
+        <span>{t("fields.password")}</span>
         <input
           name="password"
           type="password"
@@ -66,7 +68,7 @@ export function LoginForm() {
         </p>
       ) : null}
       <button className="button" type="submit" disabled={pending}>
-        {pending ? "Signing in…" : "Sign in"}
+        {pending ? t("login.signingIn") : t("common.signIn")}
       </button>
     </form>
   );

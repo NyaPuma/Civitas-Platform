@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { useTranslations } from "next-intl";
 import type { TenantProfile } from "@civitas/contracts";
 
 export interface TenantProfileFormProps {
@@ -12,6 +13,7 @@ export function TenantProfileForm({
   initialProfile,
   canEdit,
 }: TenantProfileFormProps) {
+  const t = useTranslations();
   const [profile, setProfile] = useState<TenantProfile>(initialProfile);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -43,13 +45,13 @@ export function TenantProfileForm({
         const body = (await response.json().catch(() => null)) as {
           error?: { message?: string };
         } | null;
-        setError(body?.error?.message ?? "Could not save the profile");
+        setError(body?.error?.message ?? t("settings.profileSaveFailed"));
         return;
       }
       setProfile((await response.json()) as TenantProfile);
-      setMessage("Profile saved.");
+      setMessage(t("settings.profileSaved"));
     } catch {
-      setError("Network error. Try again.");
+      setError(t("errors.networkTryAgain"));
     } finally {
       setPending(false);
     }
@@ -59,7 +61,7 @@ export function TenantProfileForm({
     <form className="form" onSubmit={save}>
       <div className="row-form">
         <label className="field grow">
-          <span>Emergency phone</span>
+          <span>{t("fields.emergencyPhone")}</span>
           <input
             name="emergencyPhone"
             defaultValue={profile.emergencyPhone ?? ""}
@@ -68,7 +70,7 @@ export function TenantProfileForm({
           />
         </label>
         <label className="field grow">
-          <span>Public email</span>
+          <span>{t("fields.publicEmail")}</span>
           <input
             name="email"
             type="email"
@@ -80,7 +82,7 @@ export function TenantProfileForm({
       </div>
       <div className="row-form">
         <label className="field grow">
-          <span>Address</span>
+          <span>{t("fields.address")}</span>
           <input
             name="address"
             defaultValue={profile.address ?? ""}
@@ -89,7 +91,7 @@ export function TenantProfileForm({
           />
         </label>
         <label className="field grow">
-          <span>Website</span>
+          <span>{t("fields.website")}</span>
           <input
             name="website"
             type="url"
@@ -100,7 +102,7 @@ export function TenantProfileForm({
         </label>
       </div>
       <label className="field">
-        <span>Internal notes (never public)</span>
+        <span>{t("fields.internalNotes")}</span>
         <textarea
           name="notes"
           rows={3}
@@ -117,10 +119,10 @@ export function TenantProfileForm({
       {message ? <p className="muted">{message}</p> : null}
       {canEdit ? (
         <button className="button" type="submit" disabled={pending}>
-          {pending ? "Saving…" : "Save profile"}
+          {pending ? t("actions.saving") : t("settings.saveProfile")}
         </button>
       ) : (
-        <p className="muted">Only tenant administrators can change these details.</p>
+        <p className="muted">{t("settings.profileReadOnly")}</p>
       )}
     </form>
   );

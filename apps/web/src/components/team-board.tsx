@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useState, type FormEvent } from "react";
+import { useTranslations } from "next-intl";
 import type { ListMembersResponse, Member } from "@civitas/contracts";
 
 const ROLES: Member["role"][] = ["tenant_admin", "operator", "viewer"];
@@ -11,6 +12,7 @@ export interface TeamBoardProps {
 }
 
 export function TeamBoard({ initialMembers, currentUserId }: TeamBoardProps) {
+  const t = useTranslations();
   const [members, setMembers] = useState<Member[]>(initialMembers);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -44,13 +46,13 @@ export function TeamBoard({ initialMembers, currentUserId }: TeamBoardProps) {
         const body = (await response.json().catch(() => null)) as {
           error?: { message?: string };
         } | null;
-        setError(body?.error?.message ?? "Could not invite the member");
+        setError(body?.error?.message ?? t("team.inviteFailed"));
         return;
       }
       form.reset();
       await refresh();
     } catch {
-      setError("Network error. Try again.");
+      setError(t("errors.networkTryAgain"));
     } finally {
       setPending(false);
     }
@@ -67,13 +69,14 @@ export function TeamBoard({ initialMembers, currentUserId }: TeamBoardProps) {
       const body = (await response.json().catch(() => null)) as {
         error?: { message?: string };
       } | null;
-      setError(body?.error?.message ?? "Could not change the role");
+      setError(body?.error?.message ?? t("team.roleChangeFailed"));
     }
     await refresh();
   }
 
   async function removeMember(member: Member) {
-    if (!window.confirm(`Remove ${member.email} from this municipality?`)) return;
+    if (!window.confirm(t("team.confirmRemove", { email: member.email })))
+      return;
     setError(null);
     const response = await fetch(`/api/members/${member.userId}`, {
       method: "DELETE",
@@ -82,7 +85,7 @@ export function TeamBoard({ initialMembers, currentUserId }: TeamBoardProps) {
       const body = (await response.json().catch(() => null)) as {
         error?: { message?: string };
       } | null;
-      setError(body?.error?.message ?? "Could not remove the member");
+      setError(body?.error?.message ?? t("team.removeFailed"));
     }
     await refresh();
   }
@@ -91,15 +94,15 @@ export function TeamBoard({ initialMembers, currentUserId }: TeamBoardProps) {
     <div className="stack">
       <form className="form row-form" onSubmit={inviteMember}>
         <label className="field grow">
-          <span>Email</span>
+          <span>{t("fields.email")}</span>
           <input name="email" type="email" required maxLength={320} />
         </label>
         <label className="field">
-          <span>Display name</span>
+          <span>{t("fields.displayName")}</span>
           <input name="displayName" maxLength={120} />
         </label>
         <label className="field">
-          <span>Role</span>
+          <span>{t("fields.role")}</span>
           <select name="role" defaultValue="viewer">
             {ROLES.map((role) => (
               <option key={role} value={role}>
@@ -109,11 +112,11 @@ export function TeamBoard({ initialMembers, currentUserId }: TeamBoardProps) {
           </select>
         </label>
         <label className="field">
-          <span>Password (new accounts)</span>
+          <span>{t("team.passwordNewAccounts")}</span>
           <input name="password" type="password" minLength={12} maxLength={200} autoComplete="new-password" />
         </label>
         <button className="button" type="submit" disabled={pending}>
-          {pending ? "Inviting…" : "Invite member"}
+          {pending ? t("team.inviting") : t("team.invite")}
         </button>
       </form>
 
@@ -130,7 +133,7 @@ export function TeamBoard({ initialMembers, currentUserId }: TeamBoardProps) {
               <strong>{member.displayName}</strong>
               <span className="muted">{member.email}</span>
               {member.userId === currentUserId ? (
-                <span className="badge">you</span>
+                <span className="badge">{t("team.you")}</span>
               ) : null}
               {member.status !== "active" ? (
                 <span className="badge status-out_of_service">{member.status}</span>
@@ -138,7 +141,9 @@ export function TeamBoard({ initialMembers, currentUserId }: TeamBoardProps) {
             </div>
             <div className="resource-main">
               <label className="field inline-field">
-                <span className="sr-only">Role for {member.email}</span>
+                <span className="sr-only">
+                  {t("team.roleFor", { email: member.email })}
+                </span>
                 <select
                   value={member.role}
                   disabled={member.userId === currentUserId}
@@ -159,7 +164,7 @@ export function TeamBoard({ initialMembers, currentUserId }: TeamBoardProps) {
                 disabled={member.userId === currentUserId}
                 onClick={() => void removeMember(member)}
               >
-                Remove
+                {t("actions.remove")}
               </button>
             </div>
           </li>

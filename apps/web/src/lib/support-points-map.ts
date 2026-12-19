@@ -16,6 +16,20 @@ export function supportPointColor(kind: string): string {
   );
 }
 
+const KIND_LABEL_KEYS: Record<string, string> = {
+  shelter: "supportPoints.kinds.shelter",
+  meeting_point: "supportPoints.kinds.meetingPoint",
+  health_facility: "supportPoints.kinds.healthFacility",
+  fire_station: "supportPoints.kinds.fireStation",
+  police_station: "supportPoints.kinds.policeStation",
+  other: "supportPoints.kinds.other",
+};
+
+/** Catalog key for a support-point kind, falling back to the generic label. */
+export function supportPointKindKey(kind: string): string {
+  return KIND_LABEL_KEYS[kind] ?? KIND_LABEL_KEYS.other!;
+}
+
 export interface SupportPointFeatureCollection {
   type: "FeatureCollection";
   features: Array<{

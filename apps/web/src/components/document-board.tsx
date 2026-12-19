@@ -1,7 +1,13 @@
 "use client";
 
 import { useCallback, useState, type FormEvent } from "react";
-import type { Document, ListDocumentsResponse } from "@civitas/contracts";
+import { useLocale, useTranslations } from "next-intl";
+import type {
+  Document,
+  ListDocumentsResponse,
+  LocaleCode,
+} from "@civitas/contracts";
+import { formatDateTime } from "@/lib/format";
 import { useRealtime } from "@/lib/use-realtime";
 
 const CATEGORIES: Document["category"][] = [
@@ -12,12 +18,6 @@ const CATEGORIES: Document["category"][] = [
   "media",
   "other",
 ];
-
-const dateFormat = new Intl.DateTimeFormat("en-GB", {
-  dateStyle: "short",
-  timeStyle: "short",
-  timeZone: "UTC",
-});
 
 function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
@@ -36,6 +36,8 @@ export function DocumentBoard({
   realtimePort,
   canWrite,
 }: DocumentBoardProps) {
+  const t = useTranslations();
+  const locale = useLocale() as LocaleCode;
   const [documents, setDocuments] = useState<Document[]>(initialDocuments);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -61,7 +63,7 @@ export function DocumentBoard({
     const data = new FormData(form);
     const file = data.get("file");
     if (!(file instanceof File) || file.size === 0) {
-      setError("Choose a file to upload");
+      setError(t("documents.chooseFile"));
       setPending(false);
       return;
     }
@@ -80,13 +82,13 @@ export function DocumentBoard({
         const body = (await response.json().catch(() => null)) as {
           error?: { message?: string };
         } | null;
-        setError(body?.error?.message ?? "Upload failed");
+        setError(body?.error?.message ?? t("documents.uploadFailed"));
         return;
       }
       form.reset();
       await refresh();
     } catch {
-      setError("Network error. Try again.");
+      setError(t("errors.networkTryAgain"));
     } finally {
       setPending(false);
     }
@@ -99,17 +101,18 @@ export function DocumentBoard({
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ public: !document.public }),
     });
-    if (!response.ok) setError("Could not change the document visibility");
+    if (!response.ok) setError(t("documents.visibilityFailed"));
     await refresh();
   }
 
   async function remove(document: Document) {
-    if (!window.confirm(`Delete "${document.title}"?`)) return;
+    if (!window.confirm(t("documents.confirmDelete", { title: document.title })))
+      return;
     setError(null);
     const response = await fetch(`/api/documents/${document.id}`, {
       method: "DELETE",
     });
-    if (!response.ok) setError("Could not delete the document");
+    if (!response.ok) setError(t("documents.deleteFailed"));
     await refresh();
   }
 
@@ -118,11 +121,11 @@ export function DocumentBoard({
       {canWrite ? (
         <form className="form row-form" onSubmit={upload}>
           <label className="field grow">
-            <span>Title</span>
+            <span>{t("fields.title")}</span>
             <input name="title" maxLength={200} />
           </label>
           <label className="field">
-            <span>Category</span>
+            <span>{t("fields.category")}</span>
             <select name="category" defaultValue="other">
               {CATEGORIES.map((category) => (
                 <option key={category} value={category}>
@@ -132,11 +135,11 @@ export function DocumentBoard({
             </select>
           </label>
           <label className="field grow">
-            <span>File (max 25 MB)</span>
+            <span>{t("documents.fileLabel")}</span>
             <input name="file" type="file" required />
           </label>
           <button className="button" type="submit" disabled={pending}>
-            {pending ? "Uploading…" : "Upload"}
+            {pending ? t("documents.uploading") : t("actions.upload")}
           </button>
         </form>
       ) : null}
@@ -148,18 +151,29 @@ export function DocumentBoard({
       ) : null}
 
       {documents.length === 0 ? (
-        <p className="muted">No documents stored for this municipality.</p>
+        <p className="muted">{t("documents.emptyBoard")}</p>
       ) : (
         <ul className="resource-list">
           {documents.map((document) => (
             <li key={document.id} className="resource-item">
               <div className="resource-main">
                 <span className="badge">{document.category}</span>
-                <span className="badge">{document.public ? "public" : "private"}</span>
+                <span className="badge">
+                  {document.public
+                    ? t("documents.public")
+                    : t("documents.private")}
+                </span>
                 <strong>{document.title}</strong>
                 <span className="muted">
-                  {document.filename} · {formatBytes(document.sizeBytes)} ·{" "}
-                  {dateFormat.format(new Date(document.createdAt))} UTC
+                  {t("documents.meta", {
+                    filename: document.filename,
+                    size: formatBytes(document.sizeBytes),
+                    date: formatDateTime(
+                      locale,
+                      new Date(document.createdAt),
+                      "UTC",
+                    ),
+                  })}
                 </span>
               </div>
               <div className="resource-main">
@@ -167,7 +181,7 @@ export function DocumentBoard({
                   className="button ghost"
                   href={`/api/documents/${document.id}`}
                 >
-                  Download
+                  {t("actions.download")}
                 </a>
                 {canWrite ? (
                   <>
@@ -176,14 +190,16 @@ export function DocumentBoard({
                       type="button"
                       onClick={() => void togglePublic(document)}
                     >
-                      {document.public ? "Make private" : "Make public"}
+                      {document.public
+                        ? t("documents.makePrivate")
+                        : t("documents.makePublic")}
                     </button>
                     <button
                       className="button ghost"
                       type="button"
                       onClick={() => void remove(document)}
                     >
-                      Delete
+                      {t("actions.delete")}
                     </button>
                   </>
                 ) : null}

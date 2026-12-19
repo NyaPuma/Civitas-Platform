@@ -1,14 +1,17 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import type {
   Layer,
   ListSupportPointsResponse,
+  LocaleCode,
   SupportPoint,
 } from "@civitas/contracts";
+import { formatNumber } from "@/lib/format";
 import { useRealtime } from "@/lib/use-realtime";
 import type { BasemapConfig } from "@/lib/env.ts";
-import { supportPointColor } from "@/lib/support-points-map";
+import { supportPointColor, supportPointKindKey } from "@/lib/support-points-map";
 import { MapCanvas, type Viewport } from "./map-canvas";
 
 interface MapFeature {
@@ -31,6 +34,8 @@ export function MapExplorer({
   basemap,
   realtimePort,
 }: MapExplorerProps) {
+  const t = useTranslations();
+  const locale = useLocale() as LocaleCode;
   const [layers, setLayers] = useState<Layer[]>(initialLayers);
   const [supportPointsState, setSupportPointsState] =
     useState<SupportPoint[]>(supportPoints);
@@ -67,7 +72,7 @@ export function MapExplorer({
         cache: "no-store",
       });
       if (!response.ok) {
-        setError("Could not load features for this view.");
+        setError(t("map.loadFeaturesFailed"));
         setFeatures([]);
         return;
       }
@@ -78,7 +83,7 @@ export function MapExplorer({
       setFeatures(body.features);
       setTruncated(body.truncated);
     } catch {
-      setError("Network error while loading features.");
+      setError(t("map.loadFeaturesNetwork"));
     } finally {
       setLoading(false);
     }
@@ -129,12 +134,14 @@ export function MapExplorer({
     <div className="stack">
       <div className="map-toolbar">
         <label className="field">
-          <span>Layer</span>
+          <span>{t("fields.layer")}</span>
           <select
             value={selectedLayerId ?? ""}
             onChange={(event) => setSelectedLayerId(event.target.value || null)}
           >
-            {layers.length === 0 ? <option value="">No layers</option> : null}
+            {layers.length === 0 ? (
+              <option value="">{t("map.noLayersOption")}</option>
+            ) : null}
             {layers.map((layer) => (
               <option key={layer.id} value={layer.id}>
                 {layer.name} ({layer.featureCount})
@@ -150,14 +157,14 @@ export function MapExplorer({
             />
             <span className="muted">
               {connection === "live"
-                ? "Live layer updates"
+                ? t("realtime.liveLayers")
                 : connection === "connecting"
-                  ? "Connecting…"
-                  : "Offline - reconnecting"}
+                  ? t("realtime.connecting")
+                  : t("realtime.offline")}
             </span>
           </div>
           <button className="button ghost" type="button" onClick={() => void refreshAll()}>
-            Refresh data
+            {t("map.refreshData")}
           </button>
         </div>
       </div>
@@ -172,21 +179,22 @@ export function MapExplorer({
 
       <p className="muted" aria-live="polite">
         {loading
-          ? "Loading features…"
+          ? t("map.loadingFeatures")
           : error
             ? error
             : viewport
-              ? `${features.length} feature(s) in view${truncated ? " - view truncated, zoom in for more" : ""}`
-              : "Move the map to list features."}
+              ? t("map.featuresInView", {
+                  count: features.length,
+                  truncated: truncated ? "yes" : "no",
+                })
+              : t("map.moveMap")}
       </p>
 
       <section aria-labelledby="features-heading">
-        <h3 id="features-heading">Features in view</h3>
+        <h3 id="features-heading">{t("map.featuresHeading")}</h3>
         {features.length === 0 ? (
           <p className="muted">
-            {layers.length === 0
-              ? "No layers yet. Import GeoJSON through the geospatial API to populate the map."
-              : "No features in this viewport."}
+            {layers.length === 0 ? t("map.noLayers") : t("map.noFeatures")}
           </p>
         ) : (
           <ul className="feature-list">
@@ -198,7 +206,7 @@ export function MapExplorer({
                   {Object.entries(feature.properties)
                     .slice(0, 4)
                     .map(([key, value]) => `${key}: ${String(value).slice(0, 40)}`)
-                    .join(" · ") || "no properties"}
+                    .join(" · ") || t("map.noProperties")}
                 </span>
               </li>
             ))}
@@ -207,9 +215,9 @@ export function MapExplorer({
       </section>
 
       <section aria-labelledby="support-points-heading">
-        <h3 id="support-points-heading">Support points</h3>
+        <h3 id="support-points-heading">{t("supportPoints.title")}</h3>
         {supportPointsState.length === 0 ? (
-          <p className="muted">No support points registered.</p>
+          <p className="muted">{t("supportPoints.noneRegistered")}</p>
         ) : (
           <>
             <ul className="legend">
@@ -220,18 +228,23 @@ export function MapExplorer({
                     style={{ background: supportPointColor(kind) }}
                     aria-hidden="true"
                   />
-                  {kind.replace("_", " ")}
+                  {t(supportPointKindKey(kind))}
                 </li>
               ))}
             </ul>
             <ul className="feature-list">
               {supportPointsState.map((point) => (
                 <li key={point.id} className="feature-item">
-                  <span className="badge">{point.kind.replace("_", " ")}</span>
+                  <span className="badge">{t(supportPointKindKey(point.kind))}</span>
                   <strong>{point.name}</strong>
                   <span className="feature-props">
-                    {point.address ?? "Address not published"}
-                    {point.capacity !== null ? ` · capacity ${point.capacity}` : ""}
+                    {t("supportPoints.pointMeta", {
+                      address: point.address ?? "none",
+                      capacity:
+                        point.capacity !== null
+                          ? formatNumber(locale, point.capacity)
+                          : "none",
+                    })}
                     {` · ${point.lat.toFixed(4)}, ${point.lon.toFixed(4)}`}
                   </span>
                 </li>

@@ -1,10 +1,14 @@
 "use client";
 
 import { useCallback, useState, type FormEvent } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import type {
   ListSupportPointsResponse,
+  LocaleCode,
   SupportPoint,
 } from "@civitas/contracts";
+import { formatNumber } from "@/lib/format";
+import { supportPointKindKey } from "@/lib/support-points-map";
 
 const KINDS: SupportPoint["kind"][] = [
   "shelter",
@@ -24,6 +28,8 @@ export function SupportPointBoard({
   initialPoints,
   canWrite,
 }: SupportPointBoardProps) {
+  const t = useTranslations();
+  const locale = useLocale() as LocaleCode;
   const [points, setPoints] = useState<SupportPoint[]>(initialPoints);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -61,13 +67,13 @@ export function SupportPointBoard({
         const body = (await response.json().catch(() => null)) as {
           error?: { message?: string };
         } | null;
-        setError(body?.error?.message ?? "Could not create the support point");
+        setError(body?.error?.message ?? t("supportPoints.createFailed"));
         return;
       }
       form.reset();
       await refresh();
     } catch {
-      setError("Network error. Try again.");
+      setError(t("errors.networkTryAgain"));
     } finally {
       setPending(false);
     }
@@ -87,7 +93,7 @@ export function SupportPointBoard({
       const body = (await response.json().catch(() => null)) as {
         error?: { message?: string };
       } | null;
-      setError(body?.error?.message ?? "Could not update the support point");
+      setError(body?.error?.message ?? t("supportPoints.updateFailed"));
     }
     await refresh();
   }
@@ -98,43 +104,43 @@ export function SupportPointBoard({
         <form className="form" onSubmit={createPoint}>
           <div className="row-form">
             <label className="field grow">
-              <span>Name</span>
+              <span>{t("fields.name")}</span>
               <input name="name" required minLength={2} maxLength={160} />
             </label>
             <label className="field">
-              <span>Kind</span>
+              <span>{t("fields.kind")}</span>
               <select name="kind" defaultValue="shelter">
                 {KINDS.map((kind) => (
                   <option key={kind} value={kind}>
-                    {kind.replace("_", " ")}
+                    {t(supportPointKindKey(kind))}
                   </option>
                 ))}
               </select>
             </label>
             <label className="field">
-              <span>Capacity</span>
+              <span>{t("fields.capacity")}</span>
               <input name="capacity" type="number" min={0} max={1000000} />
             </label>
           </div>
           <div className="row-form">
             <label className="field grow">
-              <span>Address</span>
+              <span>{t("fields.address")}</span>
               <input name="address" maxLength={300} />
             </label>
             <label className="field">
-              <span>Contact</span>
+              <span>{t("fields.contact")}</span>
               <input name="contact" maxLength={120} />
             </label>
             <label className="field">
-              <span>Longitude</span>
+              <span>{t("fields.longitude")}</span>
               <input name="lon" type="number" step="any" min={-180} max={180} required />
             </label>
             <label className="field">
-              <span>Latitude</span>
+              <span>{t("fields.latitude")}</span>
               <input name="lat" type="number" step="any" min={-90} max={90} required />
             </label>
             <button className="button" type="submit" disabled={pending}>
-              {pending ? "Adding…" : "Add support point"}
+              {pending ? t("actions.adding") : t("supportPoints.add")}
             </button>
           </div>
         </form>
@@ -147,21 +153,28 @@ export function SupportPointBoard({
       ) : null}
 
       {points.length === 0 ? (
-        <p className="muted">No support points registered for this municipality.</p>
+        <p className="muted">{t("supportPoints.emptyBoard")}</p>
       ) : (
         <ul className="resource-list">
           {points.map((point) => (
             <li key={point.id} className="resource-item">
               <div className="resource-main">
                 <span className={`badge ${point.active ? "status-available" : "status-out_of_service"}`}>
-                  {point.active ? "active" : "inactive"}
+                  {point.active
+                    ? t("supportPoints.active")
+                    : t("supportPoints.inactive")}
                 </span>
                 <strong>{point.name}</strong>
                 <span className="muted">
-                  {point.kind.replace("_", " ")}
-                  {point.address ? ` · ${point.address}` : ""}
-                  {point.capacity !== null ? ` · capacity ${point.capacity}` : ""}
-                  {point.contact ? ` · ${point.contact}` : ""}
+                  {t("supportPoints.boardMeta", {
+                    kind: point.kind.replace("_", " "),
+                    address: point.address ?? "none",
+                    capacity:
+                      point.capacity !== null
+                        ? formatNumber(locale, point.capacity)
+                        : "none",
+                    contact: point.contact ?? "none",
+                  })}
                 </span>
               </div>
               <div className="resource-main">
@@ -174,7 +187,9 @@ export function SupportPointBoard({
                     type="button"
                     onClick={() => void toggleActive(point)}
                   >
-                    {point.active ? "Deactivate" : "Activate"}
+                    {point.active
+                      ? t("actions.deactivate")
+                      : t("actions.activate")}
                   </button>
                 ) : null}
               </div>

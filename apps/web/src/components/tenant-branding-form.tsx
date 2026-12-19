@@ -2,6 +2,7 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import {
   tenantBrandingFontKeys,
   type TenantBranding,
@@ -53,6 +54,7 @@ export function TenantBrandingForm({
   initialBranding,
   canEdit,
 }: TenantBrandingFormProps) {
+  const t = useTranslations();
   const router = useRouter();
   const fileInput = useRef<HTMLInputElement>(null);
   const [branding, setBranding] = useState<TenantBranding>(initialBranding);
@@ -82,7 +84,7 @@ export function TenantBrandingForm({
       });
       if (!response.ok) {
         setError(
-          await failureMessage(response, "Could not save the visual identity"),
+          await failureMessage(response, t("settings.saveIdentityFailed")),
         );
         return;
       }
@@ -91,11 +93,11 @@ export function TenantBrandingForm({
       setAccentColor(next.accentColor);
       setSurfaceTint(next.surfaceTint);
       setFontKey(next.fontKey);
-      setMessage("Visual identity saved.");
+      setMessage(t("settings.identitySaved"));
       // Re-render the server layout so the <html> style carries the new tokens.
       router.refresh();
     } catch {
-      setError("Network error. Try again.");
+      setError(t("errors.networkTryAgain"));
     } finally {
       setPending(false);
     }
@@ -110,11 +112,11 @@ export function TenantBrandingForm({
           ? "image/webp"
           : null;
     if (!contentType) {
-      setError("Logo must be a PNG or WebP image");
+      setError(t("settings.logoType"));
       return;
     }
     if (!logoAlt.trim()) {
-      setError("Logo alt text is required");
+      setError(t("settings.logoAltRequired"));
       return;
     }
     setPending(true);
@@ -131,7 +133,7 @@ export function TenantBrandingForm({
         }),
       });
       if (!response.ok) {
-        setError(await failureMessage(response, "Could not upload the logo"));
+        setError(await failureMessage(response, t("settings.logoUploadFailed")));
         return;
       }
       const next = (await response.json()) as TenantBranding;
@@ -139,9 +141,9 @@ export function TenantBrandingForm({
       setLogoAlt(next.logoAlt ?? "");
       setLogoFile(null);
       if (fileInput.current) fileInput.current.value = "";
-      setMessage("Logo updated.");
+      setMessage(t("settings.logoUpdated"));
     } catch {
-      setError("Network error. Try again.");
+      setError(t("errors.networkTryAgain"));
     } finally {
       setPending(false);
     }
@@ -156,15 +158,15 @@ export function TenantBrandingForm({
         method: "DELETE",
       });
       if (!response.ok) {
-        setError(await failureMessage(response, "Could not remove the logo"));
+        setError(await failureMessage(response, t("settings.logoRemoveFailed")));
         return;
       }
       const next = (await response.json()) as TenantBranding;
       setBranding(next);
       setLogoAlt("");
-      setMessage("Logo removed.");
+      setMessage(t("settings.logoRemoved"));
     } catch {
-      setError("Network error. Try again.");
+      setError(t("errors.networkTryAgain"));
     } finally {
       setPending(false);
     }
@@ -176,14 +178,14 @@ export function TenantBrandingForm({
         <div className="row-form">
           <input
             type="color"
-            aria-label="Accent picker"
+            aria-label={t("settings.accentPicker")}
             value={pickerValue(accentColor, branding.accentColor)}
             onChange={(event) => setAccentColor(event.target.value)}
             disabled={!canEdit}
             style={{ height: "2.6rem", padding: "0.2rem", width: "3.5rem" }}
           />
           <label className="field grow">
-            <span>Accent colour</span>
+            <span>{t("settings.accentColour")}</span>
             <input
               value={accentColor}
               onChange={(event) => setAccentColor(event.target.value)}
@@ -198,14 +200,14 @@ export function TenantBrandingForm({
         <div className="row-form">
           <input
             type="color"
-            aria-label="Surface picker"
+            aria-label={t("settings.surfacePicker")}
             value={pickerValue(surfaceTint, branding.surfaceTint)}
             onChange={(event) => setSurfaceTint(event.target.value)}
             disabled={!canEdit}
             style={{ height: "2.6rem", padding: "0.2rem", width: "3.5rem" }}
           />
           <label className="field grow">
-            <span>Surface tint</span>
+            <span>{t("settings.surfaceTint")}</span>
             <input
               value={surfaceTint}
               onChange={(event) => setSurfaceTint(event.target.value)}
@@ -218,7 +220,7 @@ export function TenantBrandingForm({
           </label>
         </div>
         <label className="field">
-          <span>Brand font</span>
+          <span>{t("settings.brandFont")}</span>
           <select
             value={fontKey}
             onChange={(event) =>
@@ -244,22 +246,22 @@ export function TenantBrandingForm({
           }}
         >
           <span style={{ color: accentColor, fontWeight: 650 }}>
-            Municipal services preview
+            {t("settings.brandPreview")}
           </span>
         </div>
         <button className="button" type="submit" disabled={!canEdit || pending}>
-          Save identity
+          {t("settings.saveIdentity")}
         </button>
       </form>
 
       <div className="form">
         <div className="field">
-          <span>Current logo</span>
+          <span>{t("settings.currentLogo")}</span>
           {branding.hasLogo ? (
             <div className="row-form">
               <img
                 src={`/api/tenant/logo?v=${branding.logoVersion}`}
-                alt={branding.logoAlt ?? "Current tenant logo"}
+                alt={branding.logoAlt ?? t("settings.currentLogoAlt")}
                 style={{
                   maxHeight: "4rem",
                   maxWidth: "10rem",
@@ -272,15 +274,15 @@ export function TenantBrandingForm({
                 onClick={() => void removeLogo()}
                 disabled={!canEdit || pending}
               >
-                Remove logo
+                {t("settings.removeLogo")}
               </button>
             </div>
           ) : (
-            <span className="muted">No logo uploaded.</span>
+            <span className="muted">{t("settings.noLogo")}</span>
           )}
         </div>
         <label className="field">
-          <span>Logo file (PNG or WebP, up to 64 KB)</span>
+          <span>{t("settings.logoFile")}</span>
           <input
             ref={fileInput}
             type="file"
@@ -290,7 +292,7 @@ export function TenantBrandingForm({
           />
         </label>
         <label className="field">
-          <span>Logo alt text</span>
+          <span>{t("settings.logoAltLabel")}</span>
           <input
             value={logoAlt}
             onChange={(event) => setLogoAlt(event.target.value)}
@@ -304,7 +306,7 @@ export function TenantBrandingForm({
           onClick={() => void uploadLogo()}
           disabled={!canEdit || pending || !logoFile}
         >
-          Upload logo
+          {t("settings.uploadLogo")}
         </button>
       </div>
 
@@ -315,9 +317,7 @@ export function TenantBrandingForm({
       ) : null}
       {message ? <p className="muted">{message}</p> : null}
       {canEdit ? null : (
-        <p className="muted">
-          Only tenant administrators can change the visual identity.
-        </p>
+        <p className="muted">{t("settings.brandingReadOnly")}</p>
       )}
     </div>
   );

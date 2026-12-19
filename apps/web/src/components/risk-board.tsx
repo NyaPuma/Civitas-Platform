@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useState, type FormEvent } from "react";
+import { useTranslations } from "next-intl";
 import type { ListRisksResponse, Risk } from "@civitas/contracts";
 
 const CATEGORIES: Risk["category"][] = [
@@ -21,6 +22,7 @@ export interface RiskBoardProps {
 }
 
 export function RiskBoard({ initialRisks, canWrite }: RiskBoardProps) {
+  const t = useTranslations();
   const [risks, setRisks] = useState<Risk[]>(initialRisks);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -59,13 +61,13 @@ export function RiskBoard({ initialRisks, canWrite }: RiskBoardProps) {
         const body = (await response.json().catch(() => null)) as {
           error?: { message?: string };
         } | null;
-        setError(body?.error?.message ?? "Could not create the risk");
+        setError(body?.error?.message ?? t("risks.createFailed"));
         return;
       }
       form.reset();
       await refresh();
     } catch {
-      setError("Network error. Try again.");
+      setError(t("errors.networkTryAgain"));
     } finally {
       setPending(false);
     }
@@ -82,7 +84,7 @@ export function RiskBoard({ initialRisks, canWrite }: RiskBoardProps) {
       const body = (await response.json().catch(() => null)) as {
         error?: { message?: string };
       } | null;
-      setError(body?.error?.message ?? "Could not update the risk");
+      setError(body?.error?.message ?? t("risks.updateFailed"));
     }
     await refresh();
   }
@@ -93,11 +95,11 @@ export function RiskBoard({ initialRisks, canWrite }: RiskBoardProps) {
         <form className="form" onSubmit={createRisk}>
           <div className="row-form">
             <label className="field grow">
-              <span>Risk name</span>
+              <span>{t("risks.nameLabel")}</span>
               <input name="name" required minLength={3} maxLength={160} />
             </label>
             <label className="field">
-              <span>Category</span>
+              <span>{t("fields.category")}</span>
               <select name="category" defaultValue="flood">
                 {CATEGORIES.map((category) => (
                   <option key={category} value={category}>
@@ -108,7 +110,7 @@ export function RiskBoard({ initialRisks, canWrite }: RiskBoardProps) {
             </label>
             {(["probability", "severity", "exposure"] as const).map((factor) => (
               <label key={factor} className="field">
-                <span>{factor}</span>
+                <span>{t(`risks.factors.${factor}`)}</span>
                 <select name={factor} defaultValue="3">
                   {FACTORS.map((value) => (
                     <option key={value} value={value}>
@@ -119,20 +121,20 @@ export function RiskBoard({ initialRisks, canWrite }: RiskBoardProps) {
               </label>
             ))}
             <label className="field">
-              <span>Longitude</span>
+              <span>{t("fields.longitude")}</span>
               <input name="lon" type="number" step="any" required defaultValue={-8.6} />
             </label>
             <label className="field">
-              <span>Latitude</span>
+              <span>{t("fields.latitude")}</span>
               <input name="lat" type="number" step="any" required defaultValue={41.2} />
             </label>
           </div>
           <label className="field">
-            <span>Mitigation</span>
+            <span>{t("fields.mitigation")}</span>
             <input name="mitigation" maxLength={5000} />
           </label>
           <button className="button" type="submit" disabled={pending}>
-            {pending ? "Saving…" : "Create risk"}
+            {pending ? t("actions.saving") : t("risks.create")}
           </button>
         </form>
       ) : null}
@@ -144,7 +146,7 @@ export function RiskBoard({ initialRisks, canWrite }: RiskBoardProps) {
       ) : null}
 
       {risks.length === 0 ? (
-        <p className="muted">No risks registered for this municipality.</p>
+        <p className="muted">{t("risks.emptyBoard")}</p>
       ) : (
         <ul className="notice-list">
           {risks.map((risk) => (
@@ -163,12 +165,12 @@ export function RiskBoard({ initialRisks, canWrite }: RiskBoardProps) {
                 <div className="incident-meta">
                   {risk.status !== "published" ? (
                     <button className="button" type="button" onClick={() => void transition(risk, "published")}>
-                      Publish
+                      {t("actions.publish")}
                     </button>
                   ) : null}
                   {risk.status !== "archived" ? (
                     <button className="button ghost" type="button" onClick={() => void transition(risk, "archived")}>
-                      Archive
+                      {t("actions.archive")}
                     </button>
                   ) : null}
                 </div>

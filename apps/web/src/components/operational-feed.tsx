@@ -1,13 +1,16 @@
 "use client";
 
 import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useState, type FormEvent } from "react";
 import type {
   Incident,
   IncidentSeverity,
   IncidentType,
   ListIncidentsResponse,
+  LocaleCode,
 } from "@civitas/contracts";
+import { formatDateTime } from "@/lib/format";
 import { useRealtime } from "@/lib/use-realtime";
 
 const TYPES: IncidentType[] = [
@@ -20,16 +23,6 @@ const TYPES: IncidentType[] = [
 ];
 const SEVERITIES: IncidentSeverity[] = ["low", "medium", "high", "critical"];
 
-const dateFormat = new Intl.DateTimeFormat("en-GB", {
-  dateStyle: "short",
-  timeStyle: "short",
-  timeZone: "UTC",
-});
-
-function formatDate(value: string): string {
-  return `${dateFormat.format(new Date(value))} UTC`;
-}
-
 export interface OperationalFeedProps {
   initialIncidents: Incident[];
   realtimePort: string | null;
@@ -41,6 +34,8 @@ export function OperationalFeed({
   realtimePort,
   canWrite,
 }: OperationalFeedProps) {
+  const t = useTranslations();
+  const locale = useLocale() as LocaleCode;
   const [incidents, setIncidents] = useState<Incident[]>(initialIncidents);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -79,13 +74,13 @@ export function OperationalFeed({
         const body = (await response.json().catch(() => null)) as {
           error?: { message?: string };
         } | null;
-        setError(body?.error?.message ?? "Could not create the incident");
+        setError(body?.error?.message ?? t("incidents.createFailed"));
         return;
       }
       form.reset();
       await refresh();
     } catch {
-      setError("Network error. Try again.");
+      setError(t("errors.networkTryAgain"));
     } finally {
       setPending(false);
     }
@@ -100,21 +95,21 @@ export function OperationalFeed({
         />
         <span className="muted">
           {connection === "live"
-            ? "Live updates connected"
+            ? t("realtime.connected")
             : connection === "connecting"
-              ? "Connecting to live updates…"
-              : "Live updates offline - reconnecting"}
+              ? t("realtime.connectingUpdates")
+              : t("realtime.offlineUpdates")}
         </span>
       </div>
 
       {canWrite ? (
         <form className="form row-form" onSubmit={createIncident}>
           <label className="field grow">
-            <span>Incident title</span>
+            <span>{t("fields.incidentTitle")}</span>
             <input name="title" required minLength={3} maxLength={200} />
           </label>
           <label className="field">
-            <span>Type</span>
+            <span>{t("fields.type")}</span>
             <select name="type" defaultValue="fire">
               {TYPES.map((type) => (
                 <option key={type} value={type}>
@@ -124,7 +119,7 @@ export function OperationalFeed({
             </select>
           </label>
           <label className="field">
-            <span>Severity</span>
+            <span>{t("fields.severity")}</span>
             <select name="severity" defaultValue="medium">
               {SEVERITIES.map((severity) => (
                 <option key={severity} value={severity}>
@@ -134,11 +129,11 @@ export function OperationalFeed({
             </select>
           </label>
           <label className="field">
-            <span>Location</span>
+            <span>{t("fields.location")}</span>
             <input name="location" maxLength={200} />
           </label>
           <button className="button" type="submit" disabled={pending}>
-            {pending ? "Reporting…" : "Report incident"}
+            {pending ? t("incidents.reporting") : t("incidents.report")}
           </button>
         </form>
       ) : null}
@@ -150,7 +145,7 @@ export function OperationalFeed({
       ) : null}
 
       {incidents.length === 0 ? (
-        <p className="muted">No incidents recorded for this municipality.</p>
+        <p className="muted">{t("incidents.empty")}</p>
       ) : (
         <ul className="incident-list">
           {incidents.map((incident) => (
@@ -171,7 +166,15 @@ export function OperationalFeed({
                 <span className={`badge status-${incident.status}`}>
                   {incident.status}
                 </span>
-                <span className="muted">{formatDate(incident.createdAt)}</span>
+                <span className="muted">
+                  {t("common.utcDateTime", {
+                    date: formatDateTime(
+                      locale,
+                      new Date(incident.createdAt),
+                      "UTC",
+                    ),
+                  })}
+                </span>
               </div>
             </li>
           ))}

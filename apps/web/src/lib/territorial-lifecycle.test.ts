@@ -1,9 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { TerritorialAssessmentSummary } from "@civitas/contracts";
-import {
-  analysisPhaseLabel,
-  hasPendingAnalysis,
-} from "./territorial-lifecycle.ts";
+import { hasPendingAnalysis } from "./territorial-lifecycle.ts";
 
 function summary(
   analysisStatus: TerritorialAssessmentSummary["analysisStatus"],
@@ -26,13 +23,6 @@ function summary(
 }
 
 describe("territorial lifecycle helpers", () => {
-  it("labels each analysis phase", () => {
-    expect(analysisPhaseLabel("queued")).toBe("Queued for analysis");
-    expect(analysisPhaseLabel("processing")).toBe("Analysis in progress");
-    expect(analysisPhaseLabel("completed")).toBe("Analysis complete");
-    expect(analysisPhaseLabel("failed")).toBe("Analysis failed");
-  });
-
   it("polls only while something is queued or processing", () => {
     expect(hasPendingAnalysis([summary("queued")], null)).toBe(true);
     expect(hasPendingAnalysis([summary("processing")], null)).toBe(true);

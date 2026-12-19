@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useTranslations } from "next-intl";
 import type { GeoJSONSource, Map as MapLibreMap } from "maplibre-gl";
 import type { Layer, SupportPoint } from "@civitas/contracts";
 import {
@@ -45,6 +46,7 @@ export function MapCanvas({
   basemap,
   onViewportChange,
 }: MapCanvasProps) {
+  const t = useTranslations();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
 
@@ -199,9 +201,7 @@ export function MapCanvas({
 
   if (!layer) {
     return (
-      <div className="map-placeholder">
-        No layer selected. Import GeoJSON through the geospatial API first.
-      </div>
+      <div className="map-placeholder">{t("map.noLayerSelected")}</div>
     );
   }
   return (
@@ -209,7 +209,7 @@ export function MapCanvas({
       ref={containerRef}
       className="map-canvas-live"
       role="application"
-      aria-label={`Interactive map for ${layer.name}. The feature list below is the accessible alternative.`}
+      aria-label={t("map.canvasLabel", { layer: layer.name })}
     />
   );
 }

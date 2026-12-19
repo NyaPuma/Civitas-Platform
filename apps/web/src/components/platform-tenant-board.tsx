@@ -1,15 +1,13 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import type {
   ListPlatformTenantsResponse,
+  LocaleCode,
   PlatformTenant,
 } from "@civitas/contracts";
-
-const dateFormat = new Intl.DateTimeFormat("en-GB", {
-  dateStyle: "medium",
-  timeZone: "UTC",
-});
+import { formatDate } from "@/lib/format";
 
 export interface PlatformTenantBoardProps {
   initialTenants: PlatformTenant[];
@@ -18,6 +16,8 @@ export interface PlatformTenantBoardProps {
 export function PlatformTenantBoard({
   initialTenants,
 }: PlatformTenantBoardProps) {
+  const t = useTranslations();
+  const locale = useLocale() as LocaleCode;
   const [tenants, setTenants] = useState<PlatformTenant[]>(initialTenants);
   const [error, setError] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -34,9 +34,7 @@ export function PlatformTenantBoard({
   async function setStatus(tenant: PlatformTenant, status: "active" | "suspended") {
     if (
       status === "suspended" &&
-      !window.confirm(
-        `Suspend ${tenant.name}? Its members will be signed out and cannot sign in.`,
-      )
+      !window.confirm(t("platform.confirmSuspend", { name: tenant.name }))
     ) {
       return;
     }
@@ -55,7 +53,7 @@ export function PlatformTenantBoard({
         const body = (await response.json().catch(() => null)) as {
           error?: { message?: string };
         } | null;
-        setError(body?.error?.message ?? "Could not update the tenant");
+        setError(body?.error?.message ?? t("platform.updateFailed"));
         return;
       }
       await refresh();
@@ -82,8 +80,11 @@ export function PlatformTenantBoard({
               </span>
               <strong>{tenant.name}</strong>
               <span className="muted">
-                {tenant.slug} · {tenant.domains.join(", ") || "no domain"} ·
-                since {dateFormat.format(new Date(tenant.createdAt))}
+                {t("platform.tenantMeta", {
+                  slug: tenant.slug,
+                  domains: tenant.domains.join(", ") || "none",
+                  date: formatDate(locale, new Date(tenant.createdAt), "UTC"),
+                })}
               </span>
             </div>
             <div className="resource-main">
@@ -94,7 +95,7 @@ export function PlatformTenantBoard({
                   disabled={busyId === tenant.id}
                   onClick={() => void setStatus(tenant, "suspended")}
                 >
-                  Suspend
+                  {t("actions.suspend")}
                 </button>
               ) : (
                 <button
@@ -103,7 +104,7 @@ export function PlatformTenantBoard({
                   disabled={busyId === tenant.id}
                   onClick={() => void setStatus(tenant, "active")}
                 >
-                  Reactivate
+                  {t("actions.reactivate")}
                 </button>
               )}
             </div>

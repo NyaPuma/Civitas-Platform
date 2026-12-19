@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import type { Incident } from "@civitas/contracts";
 
@@ -14,6 +15,7 @@ export function IncidentStatusControls({
   incident,
 }: IncidentStatusControlsProps) {
   const router = useRouter();
+  const t = useTranslations();
   const [status, setStatus] = useState<Incident["status"]>(incident.status);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -34,12 +36,12 @@ export function IncidentStatusControls({
         const body = (await response.json().catch(() => null)) as {
           error?: { message?: string };
         } | null;
-        setError(body?.error?.message ?? "Could not update the status");
+        setError(body?.error?.message ?? t("incidents.statusUpdateFailed"));
         return;
       }
       router.refresh();
     } catch {
-      setError("Network error. Try again.");
+      setError(t("errors.networkTryAgain"));
     } finally {
       setPending(false);
     }
@@ -49,7 +51,7 @@ export function IncidentStatusControls({
     <div className="stack">
       <div className="row-form">
         <label className="field">
-          <span>Status</span>
+          <span>{t("fields.status")}</span>
           <select
             value={status}
             onChange={(event) =>
@@ -69,7 +71,7 @@ export function IncidentStatusControls({
           disabled={pending || status === incident.status}
           onClick={() => void save()}
         >
-          {pending ? "Updating…" : "Update status"}
+          {pending ? t("actions.updating") : t("incidents.updateStatus")}
         </button>
       </div>
       {error ? (

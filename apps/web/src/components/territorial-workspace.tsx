@@ -7,18 +7,20 @@ import {
   useState,
   type FormEvent,
 } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import type { GeoJSONSource, Map as MapLibreMap } from "maplibre-gl";
 import type {
   GeoJsonGeometry,
   ListTerritorialAssessmentsResponse,
+  LocaleCode,
   TerritorialAssessment,
   TerritorialAssessmentStatus,
   TerritorialAssessmentSummary,
 } from "@civitas/contracts";
+import { formatNumber, formatPercent } from "@/lib/format";
 import { useRealtime } from "@/lib/use-realtime";
 import {
   ANALYSIS_POLL_INTERVAL_MS,
-  analysisPhaseLabel,
   hasPendingAnalysis,
 } from "@/lib/territorial-lifecycle";
 import type { BasemapConfig } from "@/lib/env.ts";
@@ -76,6 +78,8 @@ export function TerritorialWorkspace({
   basemap,
   realtimePort,
 }: TerritorialWorkspaceProps) {
+  const t = useTranslations();
+  const locale = useLocale() as LocaleCode;
   const [assessments, setAssessments] =
     useState<TerritorialAssessmentSummary[]>(initialAssessments);
   const [selected, setSelected] = useState<TerritorialAssessment | null>(null);
@@ -257,7 +261,7 @@ export function TerritorialWorkspace({
         setError(
           errorMessage(
             await response.json().catch(() => null),
-            "Could not load the assessment",
+            t("territorial.loadFailed"),
           ),
         );
         return;
@@ -266,7 +270,7 @@ export function TerritorialWorkspace({
       setSelected(detail);
       setNotesDraft(detail.notes ?? "");
     } catch {
-      setError("Network error while loading the assessment.");
+      setError(t("territorial.loadNetwork"));
     }
   }, []);
 
@@ -295,7 +299,7 @@ export function TerritorialWorkspace({
 
   function finishPolygon(): GeoJsonGeometry | null {
     if (vertices.length < 3) {
-      setError("Add at least three points on the map to close a polygon.");
+      setError(t("territorial.addThreePoints"));
       return null;
     }
     const polygon = polygonFromVertices(vertices);
@@ -315,7 +319,7 @@ export function TerritorialWorkspace({
         (parsed.type !== "Polygon" && parsed.type !== "MultiPolygon") ||
         !Array.isArray(parsed.coordinates)
       ) {
-        setError("Paste a GeoJSON Polygon or MultiPolygon geometry.");
+        setError(t("territorial.invalidGeojson"));
         return;
       }
       const next = parsed as GeoJsonGeometry;
@@ -330,7 +334,7 @@ export function TerritorialWorkspace({
         });
       }
     } catch {
-      setError("The pasted text is not valid JSON.");
+      setError(t("territorial.invalidJson"));
     }
   }
 
@@ -351,9 +355,7 @@ export function TerritorialWorkspace({
       draft = polygonFromVertices(vertices);
     }
     if (!draft) {
-      setError(
-        "Draw at least three points on the map or paste a GeoJSON polygon first.",
-      );
+      setError(t("territorial.draftRequired"));
       return;
     }
     setPending(true);
@@ -371,7 +373,7 @@ export function TerritorialWorkspace({
         setError(
           errorMessage(
             await response.json().catch(() => null),
-            "Could not create the assessment",
+            t("territorial.createFailed"),
           ),
         );
         return;
@@ -386,7 +388,7 @@ export function TerritorialWorkspace({
       await refreshList();
       await loadDetail(created.id);
     } catch {
-      setError("Network error. Try again.");
+      setError(t("errors.networkTryAgain"));
     } finally {
       setPending(false);
     }
@@ -415,7 +417,7 @@ export function TerritorialWorkspace({
         setError(
           errorMessage(
             await response.json().catch(() => null),
-            "Could not update the assessment",
+            t("territorial.updateFailed"),
           ),
         );
         return;
@@ -425,7 +427,7 @@ export function TerritorialWorkspace({
       setNotesDraft(updated.notes ?? "");
       await refreshList();
     } catch {
-      setError("Network error. Try again.");
+      setError(t("errors.networkTryAgain"));
     } finally {
       setPending(false);
     }
@@ -448,7 +450,7 @@ export function TerritorialWorkspace({
         setError(
           errorMessage(
             await response.json().catch(() => null),
-            "Could not retry the analysis",
+            t("territorial.retryFailed"),
           ),
         );
         return;
@@ -456,7 +458,7 @@ export function TerritorialWorkspace({
       await refreshList();
       await loadDetail(selected.id);
     } catch {
-      setError("Network error. Try again.");
+      setError(t("errors.networkTryAgain"));
     } finally {
       setPending(false);
     }
@@ -477,10 +479,10 @@ export function TerritorialWorkspace({
           />
           <span className="muted">
             {connection === "live"
-              ? "Live assessment updates"
+              ? t("realtime.liveAssessments")
               : connection === "connecting"
-                ? "Connecting…"
-                : "Offline - reconnecting"}
+                ? t("realtime.connecting")
+                : t("realtime.offline")}
           </span>
         </div>
         <button
@@ -488,7 +490,7 @@ export function TerritorialWorkspace({
           type="button"
           onClick={() => void refreshList()}
         >
-          Refresh list
+          {t("territorial.refreshList")}
         </button>
       </div>
 
@@ -502,7 +504,7 @@ export function TerritorialWorkspace({
         ref={containerRef}
         className="map-canvas-live"
         role="application"
-        aria-label="Interactive map for drawing a territorial assessment polygon."
+        aria-label={t("territorial.mapLabel")}
         data-map-ready={mapReady}
       />
 
@@ -517,7 +519,7 @@ export function TerritorialWorkspace({
                 finishPolygon();
               }}
             >
-              Finish polygon
+              {t("territorial.finishPolygon")}
             </button>
             <button
               className="button ghost"
@@ -527,28 +529,28 @@ export function TerritorialWorkspace({
                 setVertices((current) => current.slice(0, -1))
               }
             >
-              Undo point
+              {t("territorial.undoPoint")}
             </button>
             <button
               className="button ghost"
               type="button"
               onClick={clearDraft}
             >
-              Clear draft
+              {t("territorial.clearDraft")}
             </button>
             <span className="muted" aria-live="polite">
               {vertices.length > 0
-                ? `${vertices.length} point(s) placed – finish the polygon or keep clicking to add points.`
+                ? t("territorial.pointsPlaced", { count: vertices.length })
                 : draftGeometry
-                  ? "Draft geometry ready to submit."
-                  : "Click the map to place polygon points, or paste GeoJSON below."}
+                  ? t("territorial.draftReady")
+                  : t("territorial.clickToPlace")}
             </span>
           </div>
           <details>
-            <summary>Paste GeoJSON geometry</summary>
+            <summary>{t("territorial.pasteGeometry")}</summary>
             <div className="stack">
               <label className="field">
-                <span>GeoJSON Polygon or MultiPolygon geometry</span>
+                <span>{t("territorial.geometryLabel")}</span>
                 <textarea
                   rows={4}
                   value={geojsonText}
@@ -562,34 +564,32 @@ export function TerritorialWorkspace({
                   type="button"
                   onClick={applyGeojson}
                 >
-                  Use GeoJSON
+                  {t("territorial.useGeojson")}
                 </button>
               </div>
             </div>
           </details>
         </div>
       ) : (
-        <p className="muted">
-          You have read-only access to territorial assessments.
-        </p>
+        <p className="muted">{t("territorial.readOnly")}</p>
       )}
 
       {canWrite ? (
         <form className="form" onSubmit={createAssessment}>
-          <h3>New assessment</h3>
+          <h3>{t("territorial.newAssessment")}</h3>
           <div className="row-form">
             <label className="field grow">
-              <span>Title</span>
+              <span>{t("fields.title")}</span>
               <input name="title" required minLength={3} maxLength={160} />
             </label>
           </div>
           <label className="field">
-            <span>Notes (optional)</span>
+            <span>{t("territorial.notesOptional")}</span>
             <textarea name="notes" rows={2} maxLength={5000} />
           </label>
           <div>
             <button className="button" type="submit" disabled={pending}>
-              {pending ? "Submitting…" : "Submit for analysis"}
+              {pending ? t("territorial.submitting") : t("territorial.submit")}
             </button>
           </div>
         </form>
@@ -598,16 +598,13 @@ export function TerritorialWorkspace({
       <section aria-labelledby="assessments-heading">
         <div className="card-header">
           <div>
-            <h3 id="assessments-heading">Assessments</h3>
-            <p className="muted">
-              Tenant-scoped site analyses. Results are snapshots of the layers
-              and risks at the time of analysis.
-            </p>
+            <h3 id="assessments-heading">{t("territorial.assessmentsHeading")}</h3>
+            <p className="muted">{t("territorial.assessmentsBody")}</p>
           </div>
           <span className="badge">{assessments.length}</span>
         </div>
         {assessments.length === 0 ? (
-          <p className="muted">No territorial assessments yet.</p>
+          <p className="muted">{t("territorial.empty")}</p>
         ) : (
           <ul className="feature-list">
             {assessments.map((assessment) => (
@@ -623,14 +620,27 @@ export function TerritorialWorkspace({
                 <strong>{assessment.title}</strong>
                 <span className="badge">
                   {assessment.status ??
-                    analysisPhaseLabel(assessment.analysisStatus)}
+                    t(`territorial.analysisStatus.${assessment.analysisStatus}`)}
                 </span>
                 <span className="feature-props">
                   {assessment.analysisStatus === "completed" &&
-                  assessment.areaM2 !== null
-                    ? `${assessment.areaM2.toLocaleString("en-GB")} m² (${assessment.areaHa?.toLocaleString("en-GB")} ha) · ${assessment.layerIntersectionCount} layer overlap(s) · ${assessment.riskIntersectionCount} risk overlap(s) · `
-                    : `${analysisPhaseLabel(assessment.analysisStatus)} · `}
-                  {assessment.createdAt.slice(0, 10)}
+                  assessment.areaM2 !== null &&
+                  assessment.layerIntersectionCount !== null &&
+                  assessment.riskIntersectionCount !== null
+                    ? t("territorial.listMetaCompleted", {
+                        area: formatNumber(locale, assessment.areaM2),
+                        ha:
+                          assessment.areaHa !== null
+                            ? formatNumber(locale, assessment.areaHa)
+                            : "–",
+                        layers: assessment.layerIntersectionCount,
+                        risks: assessment.riskIntersectionCount,
+                        date: assessment.createdAt.slice(0, 10),
+                      })
+                    : t("territorial.listMetaPhase", {
+                        phase: assessment.analysisStatus,
+                        date: assessment.createdAt.slice(0, 10),
+                      })}
                 </span>
               </li>
             ))}
@@ -646,7 +656,8 @@ export function TerritorialWorkspace({
               <h2 id="assessment-detail-heading">{selected.title}</h2>
             </div>
             <span className="badge">
-              {selected.status ?? analysisPhaseLabel(selected.analysisStatus)}
+              {selected.status ??
+                t(`territorial.analysisStatus.${selected.analysisStatus}`)}
             </span>
           </div>
 
@@ -654,10 +665,10 @@ export function TerritorialWorkspace({
             <div className="stack" role="status" aria-live="polite">
               <p>
                 {selected.analysisStatus === "queued"
-                  ? "Queued for analysis. The worker will process this assessment shortly."
+                  ? t("territorial.detailQueued")
                   : selected.analysisStatus === "processing"
-                    ? "Analysis in progress. Results appear automatically when it finishes."
-                    : "The analysis failed."}
+                    ? t("territorial.detailProcessing")
+                    : t("territorial.detailFailed")}
               </p>
               {selected.analysisError ? (
                 <p className="alert" role="alert">
@@ -672,33 +683,45 @@ export function TerritorialWorkspace({
                     disabled={pending}
                     onClick={() => void retryAssessment()}
                   >
-                    Retry analysis
+                    {t("territorial.retryAnalysis")}
                   </button>
                 </div>
               ) : null}
-              <p className="muted">Version {selected.version}</p>
+              <p className="muted">
+                {t("common.version", { version: selected.version })}
+              </p>
             </div>
           ) : (
             <>
           <dl className="resource-list">
             <div className="resource-item">
-              <dt>Area</dt>
+              <dt>{t("territorial.area")}</dt>
               <dd>
-                {selected.areaM2?.toLocaleString("en-GB") ?? "–"} m² ·{" "}
-                {selected.areaHa?.toLocaleString("en-GB") ?? "–"} ha
+                {t("territorial.areaValue", {
+                  area:
+                    selected.areaM2 !== null
+                      ? formatNumber(locale, selected.areaM2)
+                      : "–",
+                  ha:
+                    selected.areaHa !== null
+                      ? formatNumber(locale, selected.areaHa)
+                      : "–",
+                })}
               </dd>
             </div>
             {detailCentroid ? (
               <>
                 <div className="resource-item">
-                  <dt>Centroid (EPSG:3763)</dt>
+                  <dt>{t("territorial.centroid")}</dt>
                   <dd>
-                    E {detailCentroid.easting.toLocaleString("en-GB")} · N{" "}
-                    {detailCentroid.northing.toLocaleString("en-GB")}
+                    {t("territorial.eastingNorthing", {
+                      easting: formatNumber(locale, detailCentroid.easting),
+                      northing: formatNumber(locale, detailCentroid.northing),
+                    })}
                   </dd>
                 </div>
                 <div className="resource-item">
-                  <dt>WGS84 centroid</dt>
+                  <dt>{t("territorial.wgs84Centroid")}</dt>
                   <dd>
                     {detailCentroid.lat.toFixed(5)},{" "}
                     {detailCentroid.lon.toFixed(5)}
@@ -709,39 +732,41 @@ export function TerritorialWorkspace({
           </dl>
 
           {selected.notes ? (
-            <p className="muted">Notes: {selected.notes}</p>
+            <p className="muted">
+              {t("territorial.notes", { notes: selected.notes })}
+            </p>
           ) : null}
 
           <section aria-labelledby="layer-overlaps-heading">
-            <h3 id="layer-overlaps-heading">Layer overlaps</h3>
+            <h3 id="layer-overlaps-heading">
+              {t("territorial.layerOverlapsHeading")}
+            </h3>
             {detailAnalysis.limits?.layerTruncated ? (
               <p className="alert">
-                Only the first {detailAnalysis.limits.layerLimit} overlapping
-                features are listed; this result is truncated.
+                {t("territorial.layerTruncated", {
+                  limit: detailAnalysis.limits.layerLimit,
+                })}
               </p>
             ) : null}
             {detailAnalysis.layerIntersections.length === 0 ? (
-              <p className="muted">
-                The polygon does not overlap any polygon layer features.
-              </p>
+              <p className="muted">{t("territorial.noLayerOverlaps")}</p>
             ) : (
               <div
                 className="table-scroll"
                 role="region"
-                aria-label="Layer overlaps table"
+                aria-label={t("territorial.layerTableLabel")}
                 tabIndex={0}
               >
                 <table className="data-table">
                   <caption className="sr-only">
-                    Overlapping layer features with area and share of the
-                    assessment polygon
+                    {t("territorial.layerTableCaption")}
                   </caption>
                   <thead>
                     <tr>
-                      <th scope="col">Layer</th>
-                      <th scope="col">Feature</th>
-                      <th scope="col">Area (m²)</th>
-                      <th scope="col">Share</th>
+                      <th scope="col">{t("fields.layer")}</th>
+                      <th scope="col">{t("territorial.columnFeature")}</th>
+                      <th scope="col">{t("territorial.columnArea")}</th>
+                      <th scope="col">{t("territorial.columnShare")}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -752,8 +777,8 @@ export function TerritorialWorkspace({
                           <span className="muted">({hit.layerCategory})</span>
                         </td>
                         <td>{hit.label ?? hit.featureId.slice(0, 8)}</td>
-                        <td>{hit.areaM2.toLocaleString("en-GB")}</td>
-                        <td>{hit.percent.toFixed(2)}%</td>
+                        <td>{formatNumber(locale, hit.areaM2)}</td>
+                        <td>{formatPercent(locale, hit.percent)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -763,36 +788,36 @@ export function TerritorialWorkspace({
           </section>
 
           <section aria-labelledby="risk-overlaps-heading">
-            <h3 id="risk-overlaps-heading">Risk overlaps</h3>
+            <h3 id="risk-overlaps-heading">
+              {t("territorial.riskOverlapsHeading")}
+            </h3>
             {detailAnalysis.limits?.riskTruncated ? (
               <p className="alert">
-                Only the first {detailAnalysis.limits.riskLimit} overlapping
-                risks are listed; this result is truncated.
+                {t("territorial.riskTruncated", {
+                  limit: detailAnalysis.limits.riskLimit,
+                })}
               </p>
             ) : null}
             {detailAnalysis.riskIntersections.length === 0 ? (
-              <p className="muted">
-                The polygon does not overlap any active risks.
-              </p>
+              <p className="muted">{t("territorial.noRiskOverlaps")}</p>
             ) : (
               <div
                 className="table-scroll"
                 role="region"
-                aria-label="Risk overlaps table"
+                aria-label={t("territorial.riskTableLabel")}
                 tabIndex={0}
               >
                 <table className="data-table">
                   <caption className="sr-only">
-                    Overlapping risks with level, area and share of the
-                    assessment polygon
+                    {t("territorial.riskTableCaption")}
                   </caption>
                   <thead>
                     <tr>
-                      <th scope="col">Risk</th>
-                      <th scope="col">Category</th>
-                      <th scope="col">Level</th>
-                      <th scope="col">Area (m²)</th>
-                      <th scope="col">Share</th>
+                      <th scope="col">{t("territorial.columnRisk")}</th>
+                      <th scope="col">{t("fields.category")}</th>
+                      <th scope="col">{t("territorial.columnLevel")}</th>
+                      <th scope="col">{t("territorial.columnArea")}</th>
+                      <th scope="col">{t("territorial.columnShare")}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -807,8 +832,8 @@ export function TerritorialWorkspace({
                             {hit.riskLevel}
                           </span>
                         </td>
-                        <td>{hit.areaM2.toLocaleString("en-GB")}</td>
-                        <td>{hit.percent.toFixed(2)}%</td>
+                        <td>{formatNumber(locale, hit.areaM2)}</td>
+                        <td>{formatPercent(locale, hit.percent)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -831,7 +856,7 @@ export function TerritorialWorkspace({
                       void updateAssessment({ status: "reviewed" })
                     }
                   >
-                    Mark reviewed
+                    {t("territorial.markReviewed")}
                   </button>
                 ) : null}
                 {selected.status !== null && selected.status !== "archived" ? (
@@ -841,12 +866,12 @@ export function TerritorialWorkspace({
                     disabled={pending}
                     onClick={() => void updateAssessment({ status: "archived" })}
                   >
-                    Archive
+                    {t("actions.archive")}
                   </button>
                 ) : null}
               </div>
               <label className="field">
-                <span>Review notes</span>
+                <span>{t("territorial.reviewNotes")}</span>
                 <textarea
                   rows={2}
                   maxLength={5000}
@@ -865,9 +890,11 @@ export function TerritorialWorkspace({
                     void updateAssessment({ notes: notesDraft })
                   }
                 >
-                  Save notes
+                  {t("territorial.saveNotes")}
                 </button>
-                <span className="muted">Version {selected.version}</span>
+                <span className="muted">
+                  {t("common.version", { version: selected.version })}
+                </span>
               </div>
             </div>
           ) : null}

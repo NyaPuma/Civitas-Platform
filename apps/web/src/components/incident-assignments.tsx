@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import type {
   IncidentResourceAssignment,
@@ -23,6 +24,7 @@ export function IncidentAssignments({
   canWrite,
 }: IncidentAssignmentsProps) {
   const router = useRouter();
+  const t = useTranslations();
   const [resourceId, setResourceId] = useState(resources[0]?.id ?? "");
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -44,7 +46,7 @@ export function IncidentAssignments({
         const body = (await response.json().catch(() => null)) as {
           error?: { message?: string };
         } | null;
-        setError(body?.error?.message ?? "Could not assign the resource");
+        setError(body?.error?.message ?? t("incidents.assignFailed"));
         return;
       }
       router.refresh();
@@ -65,7 +67,7 @@ export function IncidentAssignments({
         const body = (await response.json().catch(() => null)) as {
           error?: { message?: string };
         } | null;
-        setError(body?.error?.message ?? "Could not remove the resource");
+        setError(body?.error?.message ?? t("incidents.unassignFailed"));
         return;
       }
       router.refresh();
@@ -76,9 +78,9 @@ export function IncidentAssignments({
 
   return (
     <div className="stack">
-      <h3>Assigned resources</h3>
+      <h3>{t("incidents.assignedResources")}</h3>
       {assignments.length === 0 ? (
-        <p className="muted">No resources assigned.</p>
+        <p className="muted">{t("incidents.noAssignments")}</p>
       ) : (
         <ul className="resource-list">
           {assignments.map((assignment) => (
@@ -95,7 +97,7 @@ export function IncidentAssignments({
                   disabled={pending}
                   onClick={() => void remove(assignment)}
                 >
-                  Remove
+                  {t("actions.remove")}
                 </button>
               ) : null}
             </li>
@@ -106,7 +108,7 @@ export function IncidentAssignments({
       {canWrite ? (
         <div className="row-form">
           <label className="field grow">
-            <span>Assign resource</span>
+            <span>{t("incidents.assignResource")}</span>
             <select
               value={resourceId}
               onChange={(event) => setResourceId(event.target.value)}
@@ -124,7 +126,7 @@ export function IncidentAssignments({
             disabled={pending || !resourceId}
             onClick={() => void assign()}
           >
-            {pending ? "Working…" : "Assign"}
+            {pending ? t("actions.working") : t("actions.assign")}
           </button>
         </div>
       ) : null}

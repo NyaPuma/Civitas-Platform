@@ -4,6 +4,7 @@ import {
   formatDate,
   formatDateTime,
   formatNumber,
+  formatPercent,
 } from "./format.ts";
 
 describe("format helpers", () => {
@@ -22,6 +23,11 @@ describe("format helpers", () => {
 
   it("formats areas in square metres", () => {
     expect(formatArea("en-GB", 9999.99)).toBe("9,999.99 m²");
+  });
+
+  it("formats a share as a two-decimal percentage", () => {
+    expect(formatPercent("en-GB", 50)).toBe("50.00%");
+    expect(formatPercent("pt-PT", 12.345)).toBe("12,35%");
   });
 
   it("formats a timestamp in the requested time zone, not the system one", () => {

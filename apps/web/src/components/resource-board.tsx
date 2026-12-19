@@ -1,7 +1,13 @@
 "use client";
 
 import { useCallback, useState, type FormEvent } from "react";
-import type { ListResourcesResponse, Resource } from "@civitas/contracts";
+import { useLocale, useTranslations } from "next-intl";
+import type {
+  ListResourcesResponse,
+  LocaleCode,
+  Resource,
+} from "@civitas/contracts";
+import { formatNumber } from "@/lib/format";
 import { useRealtime } from "@/lib/use-realtime";
 
 const STATUSES: Resource["status"][] = [
@@ -23,6 +29,8 @@ export function ResourceBoard({
   realtimePort,
   canWrite,
 }: ResourceBoardProps) {
+  const t = useTranslations();
+  const locale = useLocale() as LocaleCode;
   const [resources, setResources] = useState<Resource[]>(initialResources);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -61,13 +69,13 @@ export function ResourceBoard({
         const body = (await response.json().catch(() => null)) as {
           error?: { message?: string };
         } | null;
-        setError(body?.error?.message ?? "Could not create the resource");
+        setError(body?.error?.message ?? t("resources.createFailed"));
         return;
       }
       form.reset();
       await refresh();
     } catch {
-      setError("Network error. Try again.");
+      setError(t("errors.networkTryAgain"));
     } finally {
       setPending(false);
     }
@@ -82,12 +90,12 @@ export function ResourceBoard({
         body: JSON.stringify({ status, expectedVersion: resource.version }),
       });
       if (!response.ok) {
-        setError("Could not update the resource status. Refresh and retry.");
+        setError(t("resources.statusUpdateFailed"));
         return;
       }
       await refresh();
     } catch {
-      setError("Network error. Try again.");
+      setError(t("errors.networkTryAgain"));
     }
   }
 
@@ -100,21 +108,21 @@ export function ResourceBoard({
         />
         <span className="muted">
           {connection === "live"
-            ? "Live availability updates"
+            ? t("realtime.liveAvailability")
             : connection === "connecting"
-              ? "Connecting to live updates…"
-              : "Live updates offline - reconnecting"}
+              ? t("realtime.connectingUpdates")
+              : t("realtime.offlineUpdates")}
         </span>
       </div>
 
       {canWrite ? (
         <form className="form row-form" onSubmit={createResource}>
           <label className="field grow">
-            <span>Resource name</span>
+            <span>{t("resources.nameLabel")}</span>
             <input name="name" required minLength={2} maxLength={120} />
           </label>
           <label className="field">
-            <span>Kind</span>
+            <span>{t("fields.kind")}</span>
             <select name="kind" defaultValue="vehicle">
               {KINDS.map((kind) => (
                 <option key={kind} value={kind}>
@@ -124,15 +132,15 @@ export function ResourceBoard({
             </select>
           </label>
           <label className="field">
-            <span>Category</span>
+            <span>{t("fields.category")}</span>
             <input name="category" required maxLength={60} defaultValue="general" />
           </label>
           <label className="field">
-            <span>Quantity</span>
+            <span>{t("fields.quantity")}</span>
             <input name="quantity" type="number" min={1} max={10000} defaultValue={1} />
           </label>
           <button className="button" type="submit" disabled={pending}>
-            {pending ? "Adding…" : "Add resource"}
+            {pending ? t("actions.adding") : t("resources.add")}
           </button>
         </form>
       ) : null}
@@ -144,7 +152,7 @@ export function ResourceBoard({
       ) : null}
 
       {resources.length === 0 ? (
-        <p className="muted">No resources registered for this municipality.</p>
+        <p className="muted">{t("resources.emptyBoard")}</p>
       ) : (
         <ul className="resource-list">
           {resources.map((resource) => (
@@ -155,11 +163,17 @@ export function ResourceBoard({
                 </span>
                 <strong>{resource.name}</strong>
                 <span className="muted">
-                  {resource.kind} · {resource.category} · qty {resource.quantity}
+                  {t("resources.meta", {
+                    kind: resource.kind,
+                    category: resource.category,
+                    quantity: formatNumber(locale, resource.quantity),
+                  })}
                 </span>
               </div>
               <label className="field inline-field">
-                <span className="sr-only">Status for {resource.name}</span>
+                <span className="sr-only">
+                  {t("resources.statusFor", { name: resource.name })}
+                </span>
                 <select
                   value={resource.status}
                   disabled={!canWrite}

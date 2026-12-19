@@ -7,6 +7,7 @@ function intlTag(locale: LocaleCode): string {
 const dateFormatters = new Map<string, Intl.DateTimeFormat>();
 const dateTimeFormatters = new Map<string, Intl.DateTimeFormat>();
 const numberFormatters = new Map<string, Intl.NumberFormat>();
+const percentFormatters = new Map<string, Intl.NumberFormat>();
 
 function dateCacheKey(locale: LocaleCode, timeZone?: string): string {
   return timeZone ? `${locale}|${timeZone}` : locale;
@@ -59,6 +60,19 @@ function numberFormatter(locale: LocaleCode): Intl.NumberFormat {
   return formatter;
 }
 
+function percentFormatter(locale: LocaleCode): Intl.NumberFormat {
+  let formatter = percentFormatters.get(locale);
+  if (!formatter) {
+    formatter = new Intl.NumberFormat(intlTag(locale), {
+      style: "percent",
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
+    percentFormatters.set(locale, formatter);
+  }
+  return formatter;
+}
+
 export function formatDate(
   locale: LocaleCode,
   date: Date,
@@ -77,6 +91,11 @@ export function formatDateTime(
 
 export function formatNumber(locale: LocaleCode, value: number): string {
   return numberFormatter(locale).format(value);
+}
+
+/** A share in percent, two decimals: 50 -> "50.00%" (en-GB), "50,00%" (pt-PT). */
+export function formatPercent(locale: LocaleCode, value: number): string {
+  return percentFormatter(locale).format(value / 100);
 }
 
 /** Area in square metres; the unit is appended (Intl has no area unit here). */
