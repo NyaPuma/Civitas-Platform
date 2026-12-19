@@ -268,6 +268,12 @@ describe.skipIf(!integrationEnabled)("tenant provisioning", () => {
       },
     });
     expect(logo.statusCode).toBe(404);
+    const logoRemoved = await test.built.app.inject({
+      method: "DELETE",
+      url: `/platform/tenants/${unknown}/logo`,
+      headers: auth(token),
+    });
+    expect(logoRemoved.statusCode).toBe(404);
   });
 
   it("rejects logo alt text outside the logo endpoint", async () => {
