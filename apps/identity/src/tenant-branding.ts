@@ -65,21 +65,22 @@ export async function updateTenantBranding(
     accentColor: input.accentColor ?? current.accentColor,
     surfaceTint: input.surfaceTint ?? current.surfaceTint,
     fontKey: input.fontKey ?? current.fontKey,
-    logoAlt: input.logoAlt === undefined ? current.logoAlt : input.logoAlt,
   };
+  // The logo columns belong to the logo endpoint. Passing logo_alt here would
+  // make the INSERT's proposed row violate tenant_branding_logo_complete
+  // before ON CONFLICT could preserve the stored logo.
   const result = await pool.query<BrandingRow>(
     `INSERT INTO tenant_branding
-       (tenant_id, accent_color, surface_tint, font_key, logo_alt, updated_by)
-     VALUES ($1, $2, $3, $4, $5, $6)
+       (tenant_id, accent_color, surface_tint, font_key, updated_by)
+     VALUES ($1, $2, $3, $4, $5)
      ON CONFLICT (tenant_id) DO UPDATE
      SET accent_color = excluded.accent_color,
          surface_tint = excluded.surface_tint,
          font_key = excluded.font_key,
-         logo_alt = excluded.logo_alt,
          updated_at = now(),
          updated_by = excluded.updated_by
      RETURNING ${COLUMNS}`,
-    [targetTenantId, next.accentColor, next.surfaceTint, next.fontKey, next.logoAlt, actorId],
+    [targetTenantId, next.accentColor, next.surfaceTint, next.fontKey, actorId],
   );
   const row = result.rows[0];
   if (!row) throw new Error("Tenant branding upsert returned no row");

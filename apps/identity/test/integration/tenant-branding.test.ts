@@ -80,6 +80,28 @@ describe.skipIf(!integrationEnabled)("tenant branding", () => {
     expect((await getTenantBranding(test.built.pool, tenantId)).accentColor).toBe("#35506b");
   });
 
+  it("updates colours and font without dropping an uploaded logo", async () => {
+    const upload = await test.built.app.inject({
+      method: "PUT", url: "/tenant/branding/logo",
+      headers: { ...auth(adminToken), "content-type": "application/json" },
+      payload: { contentType: "image/png", altText: "Alpha municipality seal", dataBase64: PNG.toString("base64") },
+    });
+    expect(upload.statusCode).toBe(200);
+
+    const updated = await test.built.app.inject({
+      method: "PUT", url: "/tenant/branding",
+      headers: { ...auth(adminToken), "content-type": "application/json" },
+      payload: { accentColor: "#35506b", fontKey: "source-serif" },
+    });
+    expect(updated.statusCode).toBe(200);
+    expect(updated.json()).toMatchObject({
+      accentColor: "#35506b",
+      fontKey: "source-serif",
+      hasLogo: true,
+      logoAlt: "Alpha municipality seal",
+    });
+  });
+
   it("lets a tenant admin update branding and reflects it on read", async () => {
     const response = await test.built.app.inject({
       method: "PUT", url: "/tenant/branding",
