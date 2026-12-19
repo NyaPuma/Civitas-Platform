@@ -355,7 +355,15 @@
     "logoFile": "Arquivo do logotipo (PNG ou WebP, até 64 KB)",
     "logoAltLabel": "Texto alternativo do logotipo",
     "uploadLogo": "Enviar logotipo",
-    "brandingReadOnly": "Apenas administradores do município podem alterar a identidade visual."
+    "brandingReadOnly": "Apenas administradores do município podem alterar a identidade visual.",
+    "contrastHeading": "Verificação de contraste",
+    "contrastAccentOnWhite": "O texto branco neste destaque tem {ratio}; precisa de {minimum}:1",
+    "contrastInkOnSurface": "O texto escuro nesta superfície tem {ratio}; precisa de {minimum}:1",
+    "contrastAccentOnSurface": "Este destaque na superfície tem {ratio}; precisa de {minimum}:1",
+    "contrastPass": "Passa",
+    "contrastFail": "Falha",
+    "contrastSuggest": "Usar {color}",
+    "contrastInvalid": "Digite uma cor hexadecimal completa nos dois campos para verificar o contraste."
   },
   "platform": {
     "title": "Administração da plataforma",

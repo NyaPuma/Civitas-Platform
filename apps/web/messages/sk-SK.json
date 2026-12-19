@@ -355,7 +355,15 @@
     "logoFile": "Súbor loga (PNG alebo WebP, do 64 KB)",
     "logoAltLabel": "Alternatívny text loga",
     "uploadLogo": "Nahrať logo",
-    "brandingReadOnly": "Vizuálnu identitu môžu meniť len administrátori obce."
+    "brandingReadOnly": "Vizuálnu identitu môžu meniť len administrátori obce.",
+    "contrastHeading": "Kontrola kontrastu",
+    "contrastAccentOnWhite": "Biely text na tejto farbe má {ratio}; potrebuje {minimum}:1",
+    "contrastInkOnSurface": "Tmavý text na tomto podklade má {ratio}; potrebuje {minimum}:1",
+    "contrastAccentOnSurface": "Táto farba na podklade má {ratio}; potrebuje {minimum}:1",
+    "contrastPass": "Vyhovuje",
+    "contrastFail": "Nevyhovuje",
+    "contrastSuggest": "Použiť {color}",
+    "contrastInvalid": "Na kontrolu kontrastu zadajte do oboch polí úplnú hexadecimálnu farbu."
   },
   "platform": {
     "title": "Správa platformy",

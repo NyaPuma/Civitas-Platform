@@ -355,7 +355,15 @@
     "logoFile": "लोगो फ़ाइल (PNG या WebP, 64 KB तक)",
     "logoAltLabel": "लोगो का वैकल्पिक टेक्स्ट",
     "uploadLogo": "लोगो अपलोड करें",
-    "brandingReadOnly": "केवल नगरपालिका प्रशासक ही दृश्य पहचान बदल सकते हैं।"
+    "brandingReadOnly": "केवल नगरपालिका प्रशासक ही दृश्य पहचान बदल सकते हैं।",
+    "contrastHeading": "कंट्रास्ट जाँच",
+    "contrastAccentOnWhite": "इस एक्सेंट पर सफ़ेद टेक्स्ट {ratio} है; इसे {minimum}:1 चाहिए",
+    "contrastInkOnSurface": "इस सतह पर गहरा टेक्स्ट {ratio} है; इसे {minimum}:1 चाहिए",
+    "contrastAccentOnSurface": "सतह पर यह एक्सेंट {ratio} है; इसे {minimum}:1 चाहिए",
+    "contrastPass": "पास",
+    "contrastFail": "फ़ेल",
+    "contrastSuggest": "{color} उपयोग करें",
+    "contrastInvalid": "कंट्रास्ट जाँचने के लिए दोनों फ़ील्ड में पूरा हेक्स रंग दर्ज करें।"
   },
   "platform": {
     "title": "प्लेटफ़ॉर्म प्रशासन",

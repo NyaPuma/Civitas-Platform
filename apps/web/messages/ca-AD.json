@@ -355,7 +355,15 @@
     "logoFile": "Fitxer del logotip (PNG o WebP, fins a 64 KB)",
     "logoAltLabel": "Text alternatiu del logotip",
     "uploadLogo": "Puja el logotip",
-    "brandingReadOnly": "Només els administradors del municipi poden canviar la identitat visual."
+    "brandingReadOnly": "Només els administradors del municipi poden canviar la identitat visual.",
+    "contrastHeading": "Comprovació de contrast",
+    "contrastAccentOnWhite": "El text blanc sobre aquest accent és {ratio}; necessita {minimum}:1",
+    "contrastInkOnSurface": "El text fosc sobre aquesta superfície és {ratio}; necessita {minimum}:1",
+    "contrastAccentOnSurface": "Aquest accent sobre la superfície és {ratio}; necessita {minimum}:1",
+    "contrastPass": "Passa",
+    "contrastFail": "No passa",
+    "contrastSuggest": "Usa {color}",
+    "contrastInvalid": "Introdueix un color hexadecimal complet als dos camps per comprovar el contrast."
   },
   "platform": {
     "title": "Administració de la plataforma",

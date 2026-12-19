@@ -355,7 +355,15 @@
     "logoFile": "Датотека на лого (PNG или WebP, до 64 KB)",
     "logoAltLabel": "Алтернативен текст за логото",
     "uploadLogo": "Прикачи лого",
-    "brandingReadOnly": "Само администраторите на закупецот можат да го менуваат визуелниот идентитет."
+    "brandingReadOnly": "Само администраторите на закупецот можат да го менуваат визуелниот идентитет.",
+    "contrastHeading": "Проверка на контраст",
+    "contrastAccentOnWhite": "Белиот текст на овој акцент е {ratio}; потребно е {minimum}:1",
+    "contrastInkOnSurface": "Темниот текст на оваа површина е {ratio}; потребно е {minimum}:1",
+    "contrastAccentOnSurface": "Овој акцент на површината е {ratio}; потребно е {minimum}:1",
+    "contrastPass": "Поминува",
+    "contrastFail": "Не поминува",
+    "contrastSuggest": "Користи {color}",
+    "contrastInvalid": "Внесете целосна хексадецимална боја во двете полиња за да го проверите контрастот."
   },
   "platform": {
     "title": "Администрација на платформата",

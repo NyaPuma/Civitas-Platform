@@ -355,7 +355,15 @@
     "logoFile": "Logo-Datei (PNG oder WebP, bis 64 KB)",
     "logoAltLabel": "Alternativtext fir d'Logo",
     "uploadLogo": "Logo eroplueden",
-    "brandingReadOnly": "Nëmme Mandantenadministrateuren kënnen d'visuell Identitéit änneren."
+    "brandingReadOnly": "Nëmme Mandantenadministrateuren kënnen d'visuell Identitéit änneren.",
+    "contrastHeading": "Kontrastkontroll",
+    "contrastAccentOnWhite": "Wäissen Text op dësem Akzent ass {ratio}; et brauch {minimum}:1",
+    "contrastInkOnSurface": "Däischteren Text op dëser Fläch ass {ratio}; et brauch {minimum}:1",
+    "contrastAccentOnSurface": "Dësen Akzent op der Fläch ass {ratio}; et brauch {minimum}:1",
+    "contrastPass": "Besteet",
+    "contrastFail": "Besteet net",
+    "contrastSuggest": "{color} benotzen",
+    "contrastInvalid": "Gitt an béide Felder eng komplett Hex-Faarf an, fir de Kontrast ze kontrolléieren."
   },
   "platform": {
     "title": "Plattformverwaltung",

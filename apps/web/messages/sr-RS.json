@@ -355,7 +355,15 @@
     "logoFile": "Датотека лога (PNG или WebP, до 64 KB)",
     "logoAltLabel": "Алтернативни текст лога",
     "uploadLogo": "Отпреми лого",
-    "brandingReadOnly": "Само администратори општине могу да промене визуелни идентитет."
+    "brandingReadOnly": "Само администратори општине могу да промене визуелни идентитет.",
+    "contrastHeading": "Провера контраста",
+    "contrastAccentOnWhite": "Бели текст на овом акценту је {ratio}; потребно је {minimum}:1",
+    "contrastInkOnSurface": "Тамни текст на овој површини је {ratio}; потребно је {minimum}:1",
+    "contrastAccentOnSurface": "Овај акценат на површини је {ratio}; потребно је {minimum}:1",
+    "contrastPass": "Пролази",
+    "contrastFail": "Не пролази",
+    "contrastSuggest": "Користи {color}",
+    "contrastInvalid": "Унесите потпуну хексадецималну боју у оба поља да проверите контраст."
   },
   "platform": {
     "title": "Управа платформе",

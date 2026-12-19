@@ -355,7 +355,15 @@
     "logoFile": "Logófájl (PNG vagy WebP, legfeljebb 64 KB)",
     "logoAltLabel": "Logó alternatív szövege",
     "uploadLogo": "Logó feltöltése",
-    "brandingReadOnly": "A vizuális identitást csak az önkormányzat adminisztrátorai módosíthatják."
+    "brandingReadOnly": "A vizuális identitást csak az önkormányzat adminisztrátorai módosíthatják.",
+    "contrastHeading": "Kontrasztellenőrzés",
+    "contrastAccentOnWhite": "A fehér szöveg ezen a kiemelőszínen {ratio}; {minimum}:1 szükséges",
+    "contrastInkOnSurface": "A sötét szöveg ezen a felületen {ratio}; {minimum}:1 szükséges",
+    "contrastAccentOnSurface": "Ez a kiemelőszín a felületen {ratio}; {minimum}:1 szükséges",
+    "contrastPass": "Megfelel",
+    "contrastFail": "Nem felel meg",
+    "contrastSuggest": "{color} használata",
+    "contrastInvalid": "A kontraszt ellenőrzéséhez adjon meg teljes hexadecimális színt mindkét mezőben."
   },
   "platform": {
     "title": "Platformadminisztráció",

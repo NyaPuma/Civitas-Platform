@@ -355,7 +355,15 @@
     "logoFile": "Logofail (PNG või WebP, kuni 64 KB)",
     "logoAltLabel": "Logo alternatiivtekst",
     "uploadLogo": "Laadi logo üles",
-    "brandingReadOnly": "Ainult omavalitsuse administraatorid saavad visuaalset identiteeti muuta."
+    "brandingReadOnly": "Ainult omavalitsuse administraatorid saavad visuaalset identiteeti muuta.",
+    "contrastHeading": "Kontrasti kontroll",
+    "contrastAccentOnWhite": "Valge tekst sellel aktsendil on {ratio}; vaja on {minimum}:1",
+    "contrastInkOnSurface": "Tume tekst sellel pinnal on {ratio}; vaja on {minimum}:1",
+    "contrastAccentOnSurface": "See aktsent pinnal on {ratio}; vaja on {minimum}:1",
+    "contrastPass": "Läbib",
+    "contrastFail": "Ei läbi",
+    "contrastSuggest": "Kasuta {color}",
+    "contrastInvalid": "Kontrasti kontrollimiseks sisestage mõlemasse välja täielik kuueteistkümnendvärv."
   },
   "platform": {
     "title": "Platvormi haldamine",

@@ -355,7 +355,15 @@
     "logoFile": "Файл лагатыпа (PNG або WebP, да 64 KB)",
     "logoAltLabel": "Альтэрнатыўны тэкст лагатыпа",
     "uploadLogo": "Загрузіць лагатып",
-    "brandingReadOnly": "Змяняць візуальную ідэнтычнасць могуць толькі адміністратары тэнанта."
+    "brandingReadOnly": "Змяняць візуальную ідэнтычнасць могуць толькі адміністратары тэнанта.",
+    "contrastHeading": "Праверка кантрасту",
+    "contrastAccentOnWhite": "Белы тэкст на гэтым акцэнце мае {ratio}; патрэбна {minimum}:1",
+    "contrastInkOnSurface": "Цёмны тэкст на гэтай паверхні мае {ratio}; патрэбна {minimum}:1",
+    "contrastAccentOnSurface": "Гэты акцэнт на паверхні мае {ratio}; патрэбна {minimum}:1",
+    "contrastPass": "Праходзіць",
+    "contrastFail": "Не праходзіць",
+    "contrastSuggest": "Выкарыстаць {color}",
+    "contrastInvalid": "Увядзіце поўны шаснаццатковы колер у абодва палі для праверкі кантрасту."
   },
   "platform": {
     "title": "Адміністраванне платформы",

@@ -8,6 +8,7 @@ import {
   type TenantBranding,
 } from "@civitas/contracts";
 import { BrandingPreview } from "@/components/branding-preview";
+import { contrastRows, type ContrastRow } from "@/lib/branding";
 
 const FONT_LABELS: Record<TenantBranding["fontKey"], string> = {
   hyperlegible: "Atkinson Hyperlegible",
@@ -69,6 +70,16 @@ export function TenantBrandingForm({
   const [pending, setPending] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const rows = contrastRows({ accentColor, surfaceTint }, (key, values) =>
+    t(key, values),
+  );
+  const contrastBlocked = rows.some((row) => !row.passes);
+
+  function applySuggestion(row: ContrastRow) {
+    if (!row.suggested) return;
+    if (row.target === "accentColor") setAccentColor(row.suggested);
+    if (row.target === "surfaceTint") setSurfaceTint(row.suggested);
+  }
 
   async function saveIdentity(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -250,7 +261,38 @@ export function TenantBrandingForm({
           }
           logoAlt={branding.logoAlt ?? tenantName}
         />
-        <button className="button" type="submit" disabled={!canEdit || pending}>
+        <section className="contrast-check" aria-labelledby="contrast-heading">
+          <h3 id="contrast-heading">{t("settings.contrastHeading")}</h3>
+          <ul className="timeline">
+            {rows.map((row) => (
+              <li key={row.id} className="timeline-entry">
+                <span className="grow">{row.message}</span>
+                {row.id === "invalid" ? null : (
+                  <span className="badge">
+                    {row.passes
+                      ? t("settings.contrastPass")
+                      : t("settings.contrastFail")}
+                  </span>
+                )}
+                {row.passes || !row.suggested || !row.target ? null : (
+                  <button
+                    type="button"
+                    className="button ghost"
+                    onClick={() => applySuggestion(row)}
+                    disabled={!canEdit}
+                  >
+                    {t("settings.contrastSuggest", { color: row.suggested })}
+                  </button>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+        <button
+          className="button"
+          type="submit"
+          disabled={!canEdit || pending || contrastBlocked}
+        >
           {t("settings.saveIdentity")}
         </button>
       </form>

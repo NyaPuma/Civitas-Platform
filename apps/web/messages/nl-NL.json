@@ -355,7 +355,15 @@
     "logoFile": "Logobestand (PNG of WebP, tot 64 KB)",
     "logoAltLabel": "Alt-tekst van het logo",
     "uploadLogo": "Logo uploaden",
-    "brandingReadOnly": "Alleen tenantbeheerders kunnen de visuele identiteit wijzigen."
+    "brandingReadOnly": "Alleen tenantbeheerders kunnen de visuele identiteit wijzigen.",
+    "contrastHeading": "Controle contrast",
+    "contrastAccentOnWhite": "Witte tekst op deze accent is {ratio}; er is {minimum}:1 nodig",
+    "contrastInkOnSurface": "Donkere tekst op dit vlak is {ratio}; er is {minimum}:1 nodig",
+    "contrastAccentOnSurface": "Deze accent op het vlak is {ratio}; er is {minimum}:1 nodig",
+    "contrastPass": "Geslaagd",
+    "contrastFail": "Niet geslaagd",
+    "contrastSuggest": "{color} gebruiken",
+    "contrastInvalid": "Voer in beide velden een volledige hexkleur in om het contrast te controleren."
   },
   "platform": {
     "title": "Platformbeheer",

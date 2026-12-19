@@ -355,7 +355,15 @@
     "logoFile": "Tệp biểu trưng (PNG hoặc WebP, tối đa 64 KB)",
     "logoAltLabel": "Văn bản thay thế của biểu trưng",
     "uploadLogo": "Tải lên biểu trưng",
-    "brandingReadOnly": "Chỉ quản trị viên của đô thị mới có thể thay đổi nhận diện hình ảnh."
+    "brandingReadOnly": "Chỉ quản trị viên của đô thị mới có thể thay đổi nhận diện hình ảnh.",
+    "contrastHeading": "Kiểm tra độ tương phản",
+    "contrastAccentOnWhite": "Chữ trắng trên màu nhấn này là {ratio}; cần {minimum}:1",
+    "contrastInkOnSurface": "Chữ tối trên bề mặt này là {ratio}; cần {minimum}:1",
+    "contrastAccentOnSurface": "Màu nhấn này trên bề mặt là {ratio}; cần {minimum}:1",
+    "contrastPass": "Đạt",
+    "contrastFail": "Không đạt",
+    "contrastSuggest": "Dùng {color}",
+    "contrastInvalid": "Nhập màu hex đầy đủ vào cả hai trường để kiểm tra độ tương phản."
   },
   "platform": {
     "title": "Quản trị nền tảng",

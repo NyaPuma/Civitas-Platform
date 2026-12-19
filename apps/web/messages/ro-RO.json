@@ -355,7 +355,15 @@
     "logoFile": "Fișier logo (PNG sau WebP, până la 64 KB)",
     "logoAltLabel": "Text alternativ logo",
     "uploadLogo": "Încarcă logo",
-    "brandingReadOnly": "Doar administratorii municipiului pot modifica identitatea vizuală."
+    "brandingReadOnly": "Doar administratorii municipiului pot modifica identitatea vizuală.",
+    "contrastHeading": "Verificare contrast",
+    "contrastAccentOnWhite": "Textul alb pe acest accent este {ratio}; necesită {minimum}:1",
+    "contrastInkOnSurface": "Textul închis pe această suprafață este {ratio}; necesită {minimum}:1",
+    "contrastAccentOnSurface": "Acest accent pe suprafață este {ratio}; necesită {minimum}:1",
+    "contrastPass": "Trece",
+    "contrastFail": "Nu trece",
+    "contrastSuggest": "Folosește {color}",
+    "contrastInvalid": "Introdu o culoare hexazecimală completă în ambele câmpuri pentru a verifica contrastul."
   },
   "platform": {
     "title": "Administrarea platformei",

@@ -355,7 +355,15 @@
     "logoFile": "File logo (PNG atau WebP, maks. 64 KB)",
     "logoAltLabel": "Teks alternatif logo",
     "uploadLogo": "Unggah logo",
-    "brandingReadOnly": "Hanya administrator penyewa yang dapat mengubah identitas visual."
+    "brandingReadOnly": "Hanya administrator penyewa yang dapat mengubah identitas visual.",
+    "contrastHeading": "Pemeriksaan kontras",
+    "contrastAccentOnWhite": "Teks putih pada aksen ini {ratio}; dibutuhkan {minimum}:1",
+    "contrastInkOnSurface": "Teks gelap pada permukaan ini {ratio}; dibutuhkan {minimum}:1",
+    "contrastAccentOnSurface": "Aksen ini pada permukaan {ratio}; dibutuhkan {minimum}:1",
+    "contrastPass": "Lulus",
+    "contrastFail": "Gagal",
+    "contrastSuggest": "Gunakan {color}",
+    "contrastInvalid": "Masukkan warna heksadesimal lengkap di kedua kolom untuk memeriksa kontras."
   },
   "platform": {
     "title": "Administrasi platform",

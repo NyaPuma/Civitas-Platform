@@ -355,7 +355,15 @@
     "logoFile": "Файл логотипа (PNG або WebP, до 64 KB)",
     "logoAltLabel": "Альтернативний текст логотипа",
     "uploadLogo": "Завантажити логотип",
-    "brandingReadOnly": "Лише адміністратори муніципалітету можуть змінювати візуальну ідентичність."
+    "brandingReadOnly": "Лише адміністратори муніципалітету можуть змінювати візуальну ідентичність.",
+    "contrastHeading": "Перевірка контрасту",
+    "contrastAccentOnWhite": "Білий текст на цьому акценті має {ratio}; потрібно {minimum}:1",
+    "contrastInkOnSurface": "Темний текст на цій поверхні має {ratio}; потрібно {minimum}:1",
+    "contrastAccentOnSurface": "Цей акцент на поверхні має {ratio}; потрібно {minimum}:1",
+    "contrastPass": "Пройдено",
+    "contrastFail": "Не пройдено",
+    "contrastSuggest": "Використати {color}",
+    "contrastInvalid": "Введіть повний шістнадцятковий колір в обидва поля, щоб перевірити контраст."
   },
   "platform": {
     "title": "Адміністрування платформи",

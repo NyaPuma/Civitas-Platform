@@ -355,7 +355,15 @@
     "logoFile": "Merkisskrá (PNG eða WebP, allt að 64 KB)",
     "logoAltLabel": "Alt-texti merkis",
     "uploadLogo": "Hlaða upp merki",
-    "brandingReadOnly": "Aðeins stjórnendur leigjanda geta breytt sjónrænu auðkennunum."
+    "brandingReadOnly": "Aðeins stjórnendur leigjanda geta breytt sjónrænu auðkennunum.",
+    "contrastHeading": "Andstæðuprófun",
+    "contrastAccentOnWhite": "Hvítur texti á þessum áherslulit er {ratio}; þarf {minimum}:1",
+    "contrastInkOnSurface": "Dökkur texti á þessu yfirborði er {ratio}; þarf {minimum}:1",
+    "contrastAccentOnSurface": "Þessi áherslulitur á yfirborðinu er {ratio}; þarf {minimum}:1",
+    "contrastPass": "Stenst",
+    "contrastFail": "Stenst ekki",
+    "contrastSuggest": "Nota {color}",
+    "contrastInvalid": "Sláðu inn fulla hexadecimal lit í báða reiti til að prófa andstæðu."
   },
   "platform": {
     "title": "Platformsstjórnun",

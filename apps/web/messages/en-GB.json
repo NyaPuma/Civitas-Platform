@@ -355,7 +355,15 @@
     "logoFile": "Logo file (PNG or WebP, up to 64 KB)",
     "logoAltLabel": "Logo alt text",
     "uploadLogo": "Upload logo",
-    "brandingReadOnly": "Only tenant administrators can change the visual identity."
+    "brandingReadOnly": "Only tenant administrators can change the visual identity.",
+    "contrastHeading": "Contrast check",
+    "contrastAccentOnWhite": "White text on this accent is {ratio}; it needs {minimum}:1",
+    "contrastInkOnSurface": "Dark text on this surface is {ratio}; it needs {minimum}:1",
+    "contrastAccentOnSurface": "This accent on the surface is {ratio}; it needs {minimum}:1",
+    "contrastPass": "Pass",
+    "contrastFail": "Fail",
+    "contrastSuggest": "Use {color}",
+    "contrastInvalid": "Enter a complete hex colour for both fields to check contrast."
   },
   "platform": {
     "title": "Platform administration",

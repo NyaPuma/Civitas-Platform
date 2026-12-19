@@ -355,7 +355,15 @@
     "logoFile": "Datoteka loga (PNG ili WebP, do 64 KB)",
     "logoAltLabel": "Alternativni tekst loga",
     "uploadLogo": "Otpremiti logo",
-    "brandingReadOnly": "Samo administratori opštine mogu mijenjati vizuelni identitet."
+    "brandingReadOnly": "Samo administratori opštine mogu mijenjati vizuelni identitet.",
+    "contrastHeading": "Provjera kontrasta",
+    "contrastAccentOnWhite": "Bijeli tekst na ovom akcentu je {ratio}; potrebno je {minimum}:1",
+    "contrastInkOnSurface": "Tamni tekst na ovoj površini je {ratio}; potrebno je {minimum}:1",
+    "contrastAccentOnSurface": "Ovaj akcent na površini je {ratio}; potrebno je {minimum}:1",
+    "contrastPass": "Prolazi",
+    "contrastFail": "Ne prolazi",
+    "contrastSuggest": "Koristi {color}",
+    "contrastInvalid": "Unesite potpunu heksadecimalnu boju u oba polja za provjeru kontrasta."
   },
   "platform": {
     "title": "Administracija platforme",

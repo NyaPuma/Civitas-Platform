@@ -355,7 +355,15 @@
     "logoFile": "Fail logo (PNG atau WebP, sehingga 64 KB)",
     "logoAltLabel": "Teks alt logo",
     "uploadLogo": "Muat naik logo",
-    "brandingReadOnly": "Hanya pentadbir penyewa boleh mengubah identiti visual."
+    "brandingReadOnly": "Hanya pentadbir penyewa boleh mengubah identiti visual.",
+    "contrastHeading": "Semakan kontras",
+    "contrastAccentOnWhite": "Teks putih pada aksen ini ialah {ratio}; ia memerlukan {minimum}:1",
+    "contrastInkOnSurface": "Teks gelap pada permukaan ini ialah {ratio}; ia memerlukan {minimum}:1",
+    "contrastAccentOnSurface": "Aksen ini pada permukaan ialah {ratio}; ia memerlukan {minimum}:1",
+    "contrastPass": "Lulus",
+    "contrastFail": "Gagal",
+    "contrastSuggest": "Guna {color}",
+    "contrastInvalid": "Masukkan warna heksadesimal lengkap dalam kedua-dua medan untuk menyemak kontras."
   },
   "platform": {
     "title": "Pentadbiran platform",

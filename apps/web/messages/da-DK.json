@@ -355,7 +355,15 @@
     "logoFile": "Logofil (PNG eller WebP, op til 64 KB)",
     "logoAltLabel": "Alt-tekst til logo",
     "uploadLogo": "Upload logo",
-    "brandingReadOnly": "Kun administratorer for kommunen kan ændre den visuelle identitet."
+    "brandingReadOnly": "Kun administratorer for kommunen kan ændre den visuelle identitet.",
+    "contrastHeading": "Kontrastkontrol",
+    "contrastAccentOnWhite": "Hvid tekst på denne accent er {ratio}; den kræver {minimum}:1",
+    "contrastInkOnSurface": "Mørk tekst på denne flade er {ratio}; den kræver {minimum}:1",
+    "contrastAccentOnSurface": "Denne accent på fladen er {ratio}; den kræver {minimum}:1",
+    "contrastPass": "Består",
+    "contrastFail": "Består ikke",
+    "contrastSuggest": "Brug {color}",
+    "contrastInvalid": "Indtast en fuld hexadecimal farve i begge felter for at kontrollere kontrasten."
   },
   "platform": {
     "title": "Platformsadministration",

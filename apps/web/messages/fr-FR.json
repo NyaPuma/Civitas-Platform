@@ -355,7 +355,15 @@
     "logoFile": "Fichier du logo (PNG ou WebP, jusqu'à 64 Ko)",
     "logoAltLabel": "Texte alternatif du logo",
     "uploadLogo": "Téléverser le logo",
-    "brandingReadOnly": "Seuls les administrateurs de la municipalité peuvent modifier l'identité visuelle."
+    "brandingReadOnly": "Seuls les administrateurs de la municipalité peuvent modifier l'identité visuelle.",
+    "contrastHeading": "Vérification du contraste",
+    "contrastAccentOnWhite": "Le texte blanc sur cette couleur d'accent est {ratio} ; il faut {minimum}:1",
+    "contrastInkOnSurface": "Le texte sombre sur cette surface est {ratio} ; il faut {minimum}:1",
+    "contrastAccentOnSurface": "Cette couleur d'accent sur la surface est {ratio} ; il faut {minimum}:1",
+    "contrastPass": "Conforme",
+    "contrastFail": "Non conforme",
+    "contrastSuggest": "Utiliser {color}",
+    "contrastInvalid": "Saisissez une couleur hexadécimale complète dans les deux champs pour vérifier le contraste."
   },
   "platform": {
     "title": "Administration de la plateforme",

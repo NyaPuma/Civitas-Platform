@@ -355,7 +355,15 @@
     "logoFile": "ロゴファイル (PNG または WebP、最大 64 KB)",
     "logoAltLabel": "ロゴの代替テキスト",
     "uploadLogo": "ロゴをアップロード",
-    "brandingReadOnly": "自治体の管理者のみがビジュアルアイデンティティを変更できます。"
+    "brandingReadOnly": "自治体の管理者のみがビジュアルアイデンティティを変更できます。",
+    "contrastHeading": "コントラストチェック",
+    "contrastAccentOnWhite": "このアクセント上の白いテキストは {ratio} です。{minimum}:1 が必要です",
+    "contrastInkOnSurface": "この背景上の濃いテキストは {ratio} です。{minimum}:1 が必要です",
+    "contrastAccentOnSurface": "背景上のこのアクセントは {ratio} です。{minimum}:1 が必要です",
+    "contrastPass": "合格",
+    "contrastFail": "不合格",
+    "contrastSuggest": "{color} を使用",
+    "contrastInvalid": "コントラストを確認するには、両方のフィールドに完全な16進数の色を入力してください。"
   },
   "platform": {
     "title": "プラットフォーム管理",

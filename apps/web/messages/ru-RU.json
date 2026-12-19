@@ -355,7 +355,15 @@
     "logoFile": "Файл логотипа (PNG или WebP, до 64 KB)",
     "logoAltLabel": "Альтернативный текст логотипа",
     "uploadLogo": "Загрузить логотип",
-    "brandingReadOnly": "Только администраторы арендатора могут изменять визуальную идентичность."
+    "brandingReadOnly": "Только администраторы арендатора могут изменять визуальную идентичность.",
+    "contrastHeading": "Проверка контраста",
+    "contrastAccentOnWhite": "Белый текст на этом акценте имеет {ratio}; требуется {minimum}:1",
+    "contrastInkOnSurface": "Тёмный текст на этой поверхности имеет {ratio}; требуется {minimum}:1",
+    "contrastAccentOnSurface": "Этот акцент на поверхности имеет {ratio}; требуется {minimum}:1",
+    "contrastPass": "Пройдено",
+    "contrastFail": "Не пройдено",
+    "contrastSuggest": "Использовать {color}",
+    "contrastInvalid": "Введите полный шестнадцатеричный цвет в оба поля, чтобы проверить контраст."
   },
   "platform": {
     "title": "Администрирование платформы",

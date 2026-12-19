@@ -355,7 +355,15 @@
     "logoFile": "Logotypfil (PNG eller WebP, upp till 64 KB)",
     "logoAltLabel": "Alt-text för logotyp",
     "uploadLogo": "Ladda upp logotyp",
-    "brandingReadOnly": "Endast kommunadministratörer kan ändra den visuella identiteten."
+    "brandingReadOnly": "Endast kommunadministratörer kan ändra den visuella identiteten.",
+    "contrastHeading": "Kontrastkontroll",
+    "contrastAccentOnWhite": "Vit text på denna accent är {ratio}; den behöver {minimum}:1",
+    "contrastInkOnSurface": "Mörk text på denna yta är {ratio}; den behöver {minimum}:1",
+    "contrastAccentOnSurface": "Denna accent på ytan är {ratio}; den behöver {minimum}:1",
+    "contrastPass": "Godkänd",
+    "contrastFail": "Underkänd",
+    "contrastSuggest": "Använd {color}",
+    "contrastInvalid": "Ange en fullständig hexfärg i båda fälten för att kontrollera kontrasten."
   },
   "platform": {
     "title": "Plattformsadministration",

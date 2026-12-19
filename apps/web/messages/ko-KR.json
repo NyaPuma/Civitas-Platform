@@ -355,7 +355,15 @@
     "logoFile": "로고 파일 (PNG 또는 WebP, 최대 64 KB)",
     "logoAltLabel": "로고 대체 텍스트",
     "uploadLogo": "로고 업로드",
-    "brandingReadOnly": "지자체 관리자만 시각적 정체성을 변경할 수 있습니다."
+    "brandingReadOnly": "지자체 관리자만 시각적 정체성을 변경할 수 있습니다.",
+    "contrastHeading": "대비 확인",
+    "contrastAccentOnWhite": "이 강조 색 위의 흰색 텍스트는 {ratio}입니다. {minimum}:1이 필요합니다",
+    "contrastInkOnSurface": "이 표면 위의 어두운 텍스트는 {ratio}입니다. {minimum}:1이 필요합니다",
+    "contrastAccentOnSurface": "표면 위의 이 강조 색은 {ratio}입니다. {minimum}:1이 필요합니다",
+    "contrastPass": "통과",
+    "contrastFail": "실패",
+    "contrastSuggest": "{color} 사용",
+    "contrastInvalid": "대비를 확인하려면 두 필드에 전체 16진수 색상을 입력하세요."
   },
   "platform": {
     "title": "플랫폼 관리",

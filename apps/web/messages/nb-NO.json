@@ -355,7 +355,15 @@
     "logoFile": "Logofil (PNG eller WebP, opptil 64 KB)",
     "logoAltLabel": "Alt-tekst for logo",
     "uploadLogo": "Last opp logo",
-    "brandingReadOnly": "Bare leietakeradministratorer kan endre den visuelle identiteten."
+    "brandingReadOnly": "Bare leietakeradministratorer kan endre den visuelle identiteten.",
+    "contrastHeading": "Kontrastkontroll",
+    "contrastAccentOnWhite": "Hvit tekst på denne aksenten er {ratio}; den trenger {minimum}:1",
+    "contrastInkOnSurface": "Mørk tekst på denne flaten er {ratio}; den trenger {minimum}:1",
+    "contrastAccentOnSurface": "Denne aksenten på flaten er {ratio}; den trenger {minimum}:1",
+    "contrastPass": "Består",
+    "contrastFail": "Består ikke",
+    "contrastSuggest": "Bruk {color}",
+    "contrastInvalid": "Skriv inn en full heksadesimal farge i begge feltene for å kontrollere kontrasten."
   },
   "platform": {
     "title": "Plattformadministrasjon",

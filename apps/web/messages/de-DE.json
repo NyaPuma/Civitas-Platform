@@ -355,7 +355,15 @@
     "logoFile": "Logodatei (PNG oder WebP, bis 64 KB)",
     "logoAltLabel": "Alternativtext des Logos",
     "uploadLogo": "Logo hochladen",
-    "brandingReadOnly": "Nur Mandantenadministratoren können die visuelle Identität ändern."
+    "brandingReadOnly": "Nur Mandantenadministratoren können die visuelle Identität ändern.",
+    "contrastHeading": "Kontrastprüfung",
+    "contrastAccentOnWhite": "Weißer Text auf dieser Akzentfarbe hat {ratio}; er benötigt {minimum}:1",
+    "contrastInkOnSurface": "Dunkler Text auf dieser Fläche hat {ratio}; er benötigt {minimum}:1",
+    "contrastAccentOnSurface": "Diese Akzentfarbe auf der Fläche hat {ratio}; sie benötigt {minimum}:1",
+    "contrastPass": "Bestanden",
+    "contrastFail": "Nicht bestanden",
+    "contrastSuggest": "{color} verwenden",
+    "contrastInvalid": "Geben Sie in beiden Feldern eine vollständige Hex-Farbe ein, um den Kontrast zu prüfen."
   },
   "platform": {
     "title": "Plattformverwaltung",

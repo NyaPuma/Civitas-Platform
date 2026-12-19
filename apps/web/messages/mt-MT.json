@@ -355,7 +355,15 @@
     "logoFile": "Fajl tal-logo (PNG jew WebP, sa 64 KB)",
     "logoAltLabel": "Test alt tal-logo",
     "uploadLogo": "Tella' l-logo",
-    "brandingReadOnly": "L-identità viżwali tista' tinbidel biss mill-amministraturi tat-tenant."
+    "brandingReadOnly": "L-identità viżwali tista' tinbidel biss mill-amministraturi tat-tenant.",
+    "contrastHeading": "Verifika tal-kuntrast",
+    "contrastAccentOnWhite": "It-test abjad fuq dan l-aċċent huwa {ratio}; jeħtieġ {minimum}:1",
+    "contrastInkOnSurface": "It-test skur fuq dan il-wiċċ huwa {ratio}; jeħtieġ {minimum}:1",
+    "contrastAccentOnSurface": "Dan l-aċċent fuq il-wiċċ huwa {ratio}; jeħtieġ {minimum}:1",
+    "contrastPass": "Għadda",
+    "contrastFail": "Ma għaddiex",
+    "contrastSuggest": "Uża {color}",
+    "contrastInvalid": "Daħħal kulur esadeċimali sħiħ fiż-żewġ oqsma biex tivverifika l-kuntrast."
   },
   "platform": {
     "title": "Amministrazzjoni tal-pjattaforma",

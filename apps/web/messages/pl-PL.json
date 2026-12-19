@@ -355,7 +355,15 @@
     "logoFile": "Plik logo (PNG lub WebP, do 64 KB)",
     "logoAltLabel": "Tekst alternatywny logo",
     "uploadLogo": "Prześlij logo",
-    "brandingReadOnly": "Tylko administratorzy gminy mogą zmieniać identyfikację wizualną."
+    "brandingReadOnly": "Tylko administratorzy gminy mogą zmieniać identyfikację wizualną.",
+    "contrastHeading": "Sprawdzenie kontrastu",
+    "contrastAccentOnWhite": "Biały tekst na tym akcencie ma {ratio}; wymaga {minimum}:1",
+    "contrastInkOnSurface": "Ciemny tekst na tym tle ma {ratio}; wymaga {minimum}:1",
+    "contrastAccentOnSurface": "Ten akcent na tle ma {ratio}; wymaga {minimum}:1",
+    "contrastPass": "Zaliczone",
+    "contrastFail": "Niezaliczone",
+    "contrastSuggest": "Użyj {color}",
+    "contrastInvalid": "Aby sprawdzić kontrast, wpisz pełny kolor szesnastkowy w obu polach."
   },
   "platform": {
     "title": "Administracja platformy",

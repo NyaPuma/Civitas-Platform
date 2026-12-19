@@ -355,7 +355,15 @@
     "logoFile": "ლოგოს ფაილი (PNG ან WebP, 64 KB-მდე)",
     "logoAltLabel": "ლოგოს ალტერნატიული ტექსტი",
     "uploadLogo": "ლოგოს ატვირთვა",
-    "brandingReadOnly": "მხოლოდ მუნიციპალიტეტის ადმინისტრატორებს შეუძლიათ ვიზუალური იდენტობის შეცვლა."
+    "brandingReadOnly": "მხოლოდ მუნიციპალიტეტის ადმინისტრატორებს შეუძლიათ ვიზუალური იდენტობის შეცვლა.",
+    "contrastHeading": "კონტრასტის შემოწმება",
+    "contrastAccentOnWhite": "თეთრი ტექსტი ამ აქცენტზე არის {ratio}; საჭიროა {minimum}:1",
+    "contrastInkOnSurface": "მუქი ტექსტი ამ ზედაპირზე არის {ratio}; საჭიროა {minimum}:1",
+    "contrastAccentOnSurface": "ეს აქცენტი ზედაპირზე არის {ratio}; საჭიროა {minimum}:1",
+    "contrastPass": "გადის",
+    "contrastFail": "ვერ გადის",
+    "contrastSuggest": "{color} გამოყენება",
+    "contrastInvalid": "კონტრასტის შესამოწმებლად ორივე ველში შეიყვანეთ სრული თექვსმეტობითი ფერი."
   },
   "platform": {
     "title": "პლატფორმის ადმინისტრირება",

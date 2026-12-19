@@ -355,7 +355,15 @@
     "logoFile": "Լոգոյի ֆայլ (PNG կամ WebP, մինչև 64 KB)",
     "logoAltLabel": "Լոգոյի այլընտրանքային տեքստ",
     "uploadLogo": "Վերբեռնել լոգոն",
-    "brandingReadOnly": "Տեսողական ինքնությունը կարող են փոխել միայն համայնքի ադմինիստրատորները։"
+    "brandingReadOnly": "Տեսողական ինքնությունը կարող են փոխել միայն համայնքի ադմինիստրատորները։",
+    "contrastHeading": "Կոնտրաստի ստուգում",
+    "contrastAccentOnWhite": "Սպիտակ տեքստն այս շեշտագույնի վրա {ratio} է. պահանջվում է {minimum}:1",
+    "contrastInkOnSurface": "Մուգ տեքստն այս մակերեսի վրա {ratio} է. պահանջվում է {minimum}:1",
+    "contrastAccentOnSurface": "Այս շեշտագույնը մակերեսի վրա {ratio} է. պահանջվում է {minimum}:1",
+    "contrastPass": "Անցնում է",
+    "contrastFail": "Չի անցնում",
+    "contrastSuggest": "Օգտագործել {color}",
+    "contrastInvalid": "Կոնտրաստը ստուգելու համար երկու դաշտերում մուտքագրեք ամբողջական hexadecimal գույն:"
   },
   "platform": {
     "title": "Հարթակի կառավարում",

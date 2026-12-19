@@ -355,7 +355,15 @@
     "logoFile": "Logotipo failas (PNG arba WebP, iki 64 KB)",
     "logoAltLabel": "Alternatyvusis logotipo tekstas",
     "uploadLogo": "Įkelti logotipą",
-    "brandingReadOnly": "Tik nuomininko administratoriai gali keisti vizualinį identitetą."
+    "brandingReadOnly": "Tik nuomininko administratoriai gali keisti vizualinį identitetą.",
+    "contrastHeading": "Kontrasto patikra",
+    "contrastAccentOnWhite": "Baltas tekstas šiame akcente yra {ratio}; reikia {minimum}:1",
+    "contrastInkOnSurface": "Tamsus tekstas šiame fone yra {ratio}; reikia {minimum}:1",
+    "contrastAccentOnSurface": "Šis akcentas fone yra {ratio}; reikia {minimum}:1",
+    "contrastPass": "Praėjo",
+    "contrastFail": "Nepraėjo",
+    "contrastSuggest": "Naudoti {color}",
+    "contrastInvalid": "Norėdami patikrinti kontrastą, abiejuose laukuose įveskite visą šešioliktainę spalvą."
   },
   "platform": {
     "title": "Platformos administravimas",

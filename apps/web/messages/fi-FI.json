@@ -355,7 +355,15 @@
     "logoFile": "Logotiedosto (PNG tai WebP, enintään 64 KB)",
     "logoAltLabel": "Logon vaihtoehtoinen teksti",
     "uploadLogo": "Lähetä logo",
-    "brandingReadOnly": "Vain kunnan ylläpitäjät voivat muuttaa visuaalista identiteettiä."
+    "brandingReadOnly": "Vain kunnan ylläpitäjät voivat muuttaa visuaalista identiteettiä.",
+    "contrastHeading": "Kontrastin tarkistus",
+    "contrastAccentOnWhite": "Valkoinen teksti tällä korostusvärillä on {ratio}; se tarvitsee {minimum}:1",
+    "contrastInkOnSurface": "Tumma teksti tällä pinnalla on {ratio}; se tarvitsee {minimum}:1",
+    "contrastAccentOnSurface": "Tämä korostusväri pinnalla on {ratio}; se tarvitsee {minimum}:1",
+    "contrastPass": "Läpäisee",
+    "contrastFail": "Ei läpäise",
+    "contrastSuggest": "Käytä väriä {color}",
+    "contrastInvalid": "Syötä molempiin kenttiin täydellinen heksaväri kontrastin tarkistamiseksi."
   },
   "platform": {
     "title": "Alustan ylläpito",

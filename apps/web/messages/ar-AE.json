@@ -355,7 +355,15 @@
     "logoFile": "ملف الشعار (PNG أو WebP، حتى 64 KB)",
     "logoAltLabel": "النص البديل للشعار",
     "uploadLogo": "رفع الشعار",
-    "brandingReadOnly": "يمكن لمسؤولي المستأجر فقط تغيير الهوية البصرية."
+    "brandingReadOnly": "يمكن لمسؤولي المستأجر فقط تغيير الهوية البصرية.",
+    "contrastHeading": "فحص التباين",
+    "contrastAccentOnWhite": "النص الأبيض على هذا اللون الأساسي تباينه {ratio}؛ ويحتاج إلى {minimum}:1",
+    "contrastInkOnSurface": "النص الداكن على هذه الخلفية تباينه {ratio}؛ ويحتاج إلى {minimum}:1",
+    "contrastAccentOnSurface": "هذا اللون الأساسي على الخلفية تباينه {ratio}؛ ويحتاج إلى {minimum}:1",
+    "contrastPass": "ناجح",
+    "contrastFail": "فاشل",
+    "contrastSuggest": "استخدام {color}",
+    "contrastInvalid": "أدخل لونًا سداسيًا عشريًا كاملًا في الحقلين لفحص التباين."
   },
   "platform": {
     "title": "إدارة المنصة",

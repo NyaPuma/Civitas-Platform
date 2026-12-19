@@ -355,7 +355,15 @@
     "logoFile": "קובץ לוגו (PNG או WebP, עד 64 KB)",
     "logoAltLabel": "טקסט חלופי ללוגו",
     "uploadLogo": "העלאת לוגו",
-    "brandingReadOnly": "רק מנהלי הרשות המקומית יכולים לשנות את הזהות החזותית."
+    "brandingReadOnly": "רק מנהלי הרשות המקומית יכולים לשנות את הזהות החזותית.",
+    "contrastHeading": "בדיקת ניגודיות",
+    "contrastAccentOnWhite": "טקסט לבן על צבע ההדגשה הזה הוא {ratio}; דרוש {minimum}:1",
+    "contrastInkOnSurface": "טקסט כהה על המשטח הזה הוא {ratio}; דרוש {minimum}:1",
+    "contrastAccentOnSurface": "צבע ההדגשה הזה על המשטח הוא {ratio}; דרוש {minimum}:1",
+    "contrastPass": "עובר",
+    "contrastFail": "נכשל",
+    "contrastSuggest": "השתמש ב־{color}",
+    "contrastInvalid": "הזינו צבע הקסדצימלי מלא בשני השדות כדי לבדוק את הניגודיות."
   },
   "platform": {
     "title": "ניהול הפלטפורמה",

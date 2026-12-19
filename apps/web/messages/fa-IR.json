@@ -355,7 +355,15 @@
     "logoFile": "فایل نشان‌واره (PNG یا WebP، تا 64 KB)",
     "logoAltLabel": "متن جایگزین نشان‌واره",
     "uploadLogo": "بارگذاری نشان‌واره",
-    "brandingReadOnly": "فقط مدیران شهرداری می‌توانند هویت بصری را تغییر دهند."
+    "brandingReadOnly": "فقط مدیران شهرداری می‌توانند هویت بصری را تغییر دهند.",
+    "contrastHeading": "بررسی تضاد",
+    "contrastAccentOnWhite": "متن سفید روی این رنگ تأکیدی {ratio} است؛ به {minimum}:1 نیاز دارد",
+    "contrastInkOnSurface": "متن تیره روی این پس‌زمینه {ratio} است؛ به {minimum}:1 نیاز دارد",
+    "contrastAccentOnSurface": "این رنگ تأکیدی روی پس‌زمینه {ratio} است؛ به {minimum}:1 نیاز دارد",
+    "contrastPass": "قبول",
+    "contrastFail": "رد",
+    "contrastSuggest": "استفاده از {color}",
+    "contrastInvalid": "برای بررسی تضاد، یک رنگ هگزادسیمال کامل در هر دو فیلد وارد کنید."
   },
   "platform": {
     "title": "مدیریت پلتفرم",

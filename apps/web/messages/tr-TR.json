@@ -355,7 +355,15 @@
     "logoFile": "Logo dosyası (PNG veya WebP, en fazla 64 KB)",
     "logoAltLabel": "Logo alternatif metni",
     "uploadLogo": "Logo yükle",
-    "brandingReadOnly": "Görsel kimliği yalnızca belediye yöneticileri değiştirebilir."
+    "brandingReadOnly": "Görsel kimliği yalnızca belediye yöneticileri değiştirebilir.",
+    "contrastHeading": "Kontrast denetimi",
+    "contrastAccentOnWhite": "Bu vurgu üzerindeki beyaz metin {ratio}; en az {minimum}:1 gerekiyor",
+    "contrastInkOnSurface": "Bu yüzey üzerindeki koyu metin {ratio}; en az {minimum}:1 gerekiyor",
+    "contrastAccentOnSurface": "Yüzey üzerindeki bu vurgu {ratio}; en az {minimum}:1 gerekiyor",
+    "contrastPass": "Geçti",
+    "contrastFail": "Geçmedi",
+    "contrastSuggest": "{color} kullan",
+    "contrastInvalid": "Kontrastı denetlemek için iki alana da tam bir onaltılık renk girin."
   },
   "platform": {
     "title": "Platform yönetimi",

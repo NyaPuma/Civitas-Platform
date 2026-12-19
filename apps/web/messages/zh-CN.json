@@ -355,7 +355,15 @@
     "logoFile": "徽标文件（PNG 或 WebP，最大 64 KB）",
     "logoAltLabel": "徽标替代文本",
     "uploadLogo": "上传徽标",
-    "brandingReadOnly": "只有市镇管理员可以更改视觉识别。"
+    "brandingReadOnly": "只有市镇管理员可以更改视觉识别。",
+    "contrastHeading": "对比度检查",
+    "contrastAccentOnWhite": "此强调色上的白色文本对比度为 {ratio}；需要 {minimum}:1",
+    "contrastInkOnSurface": "此背景上的深色文本对比度为 {ratio}；需要 {minimum}:1",
+    "contrastAccentOnSurface": "背景上的此强调色对比度为 {ratio}；需要 {minimum}:1",
+    "contrastPass": "通过",
+    "contrastFail": "未通过",
+    "contrastSuggest": "使用 {color}",
+    "contrastInvalid": "请在两个字段中输入完整的十六进制颜色以检查对比度。"
   },
   "platform": {
     "title": "平台管理",

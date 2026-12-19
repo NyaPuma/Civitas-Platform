@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { tenantBrandingDefaults, tenantBrandingFontKeys } from "@civitas/contracts";
-import { brandingStyle } from "./branding.ts";
+import { brandingStyle, contrastRows } from "./branding.ts";
 import { previewStyle } from "../components/branding-preview.tsx";
 
 describe("branding style", () => {
@@ -30,6 +30,53 @@ describe("branding style", () => {
       hasLogo: false, logoAlt: null, logoVersion: 0,
     }) as Record<string, string>;
     expect(style["--brand-accent-ink"]).toBe("#1a1713");
+  });
+});
+
+describe("contrast rows", () => {
+  it("formats every pair with its measured ratio and outcome", () => {
+    const rows = contrastRows({ accentColor: "#ffd400", surfaceTint: "#f6f1e6" });
+    const accent = rows.find((row) => row.id === "accentOnWhite")!;
+    expect(accent.passes).toBe(false);
+    expect(accent.ratio).toMatch(/^\d+\.\d{2}:1$/);
+    expect(accent.message).toMatch(/needs 4\.5:1/);
+    expect(rows.find((row) => row.id === "inkOnSurface")!.passes).toBe(true);
+  });
+
+  it("returns an invalid row instead of computing on bad input", () => {
+    const rows = contrastRows({ accentColor: "#ff", surfaceTint: "#f6f1e6" });
+    expect(rows.every((row) => row.id === "invalid")).toBe(true);
+  });
+
+  it("normalises input to lowercase before measuring", () => {
+    const lower = contrastRows({ accentColor: "#ffd400", surfaceTint: "#f6f1e6" });
+    const upper = contrastRows({ accentColor: "#FFD400", surfaceTint: "#F6F1E6" });
+    expect(upper.map((row) => [row.id, row.ratio, row.passes])).toEqual(
+      lower.map((row) => [row.id, row.ratio, row.passes]),
+    );
+  });
+
+  it("decides pass/fail on the unrounded ratio while the display rounds", () => {
+    const accent = contrastRows({
+      accentColor: "#006ffb",
+      surfaceTint: "#f6f1e6",
+    }).find((row) => row.id === "accentOnWhite")!;
+    expect(accent.ratio).toBe("4.50:1");
+    expect(accent.passes).toBe(false);
+  });
+
+  it("suggests the field that owns the failing pair", () => {
+    const row = contrastRows({
+      accentColor: "#7a2530",
+      surfaceTint: "#3a3a3a",
+    }).find((candidate) => candidate.id === "inkOnSurface")!;
+    expect(row.passes).toBe(false);
+    expect(row.target).toBe("surfaceTint");
+    const fixed = contrastRows({
+      accentColor: "#7a2530",
+      surfaceTint: row.suggested!,
+    }).find((candidate) => candidate.id === "inkOnSurface")!;
+    expect(fixed.passes).toBe(true);
   });
 });
 

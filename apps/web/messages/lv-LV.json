@@ -355,7 +355,15 @@
     "logoFile": "Logotipa fails (PNG vai WebP, līdz 64 KB)",
     "logoAltLabel": "Logotipa alternatīvais teksts",
     "uploadLogo": "Augšupielādēt logotipu",
-    "brandingReadOnly": "Tikai nomnieka administratori var mainīt vizuālo identitāti."
+    "brandingReadOnly": "Tikai nomnieka administratori var mainīt vizuālo identitāti.",
+    "contrastHeading": "Kontrasta pārbaude",
+    "contrastAccentOnWhite": "Baltais teksts uz šī akcenta ir {ratio}; nepieciešams {minimum}:1",
+    "contrastInkOnSurface": "Tumšais teksts uz šīs virsmas ir {ratio}; nepieciešams {minimum}:1",
+    "contrastAccentOnSurface": "Šis akcents uz virsmas ir {ratio}; nepieciešams {minimum}:1",
+    "contrastPass": "Iztur",
+    "contrastFail": "Neiztur",
+    "contrastSuggest": "Izmantot {color}",
+    "contrastInvalid": "Lai pārbaudītu kontrastu, abos laukos ievadiet pilnu heksadecimālo krāsu."
   },
   "platform": {
     "title": "Platformas administrācija",

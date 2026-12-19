@@ -355,7 +355,15 @@
     "logoFile": "File del logo (PNG o WebP, fino a 64 KB)",
     "logoAltLabel": "Testo alternativo del logo",
     "uploadLogo": "Carica logo",
-    "brandingReadOnly": "Solo gli amministratori del comune possono modificare l'identità visiva."
+    "brandingReadOnly": "Solo gli amministratori del comune possono modificare l'identità visiva.",
+    "contrastHeading": "Verifica del contrasto",
+    "contrastAccentOnWhite": "Il testo bianco su questo accento è {ratio}; serve {minimum}:1",
+    "contrastInkOnSurface": "Il testo scuro su questa superficie è {ratio}; serve {minimum}:1",
+    "contrastAccentOnSurface": "Questo accento sulla superficie è {ratio}; serve {minimum}:1",
+    "contrastPass": "Supera",
+    "contrastFail": "Non supera",
+    "contrastSuggest": "Usa {color}",
+    "contrastInvalid": "Inserisci un colore esadecimale completo in entrambi i campi per verificare il contrasto."
   },
   "platform": {
     "title": "Amministrazione della piattaforma",

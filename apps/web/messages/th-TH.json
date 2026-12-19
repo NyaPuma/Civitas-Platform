@@ -355,7 +355,15 @@
     "logoFile": "ไฟล์โลโก้ (PNG หรือ WebP สูงสุด 64 KB)",
     "logoAltLabel": "ข้อความทางเลือกของโลโก้",
     "uploadLogo": "อัปโหลดโลโก้",
-    "brandingReadOnly": "เฉพาะผู้ดูแลเทศบาลเท่านั้นที่เปลี่ยนอัตลักษณ์ทางภาพได้"
+    "brandingReadOnly": "เฉพาะผู้ดูแลเทศบาลเท่านั้นที่เปลี่ยนอัตลักษณ์ทางภาพได้",
+    "contrastHeading": "ตรวจสอบคอนทราสต์",
+    "contrastAccentOnWhite": "ข้อความสีขาวบนสีเน้นนี้คือ {ratio} ต้องมีอย่างน้อย {minimum}:1",
+    "contrastInkOnSurface": "ข้อความสีเข้มบนพื้นผิวนี้คือ {ratio} ต้องมีอย่างน้อย {minimum}:1",
+    "contrastAccentOnSurface": "สีเน้นนี้บนพื้นผิวคือ {ratio} ต้องมีอย่างน้อย {minimum}:1",
+    "contrastPass": "ผ่าน",
+    "contrastFail": "ไม่ผ่าน",
+    "contrastSuggest": "ใช้ {color}",
+    "contrastInvalid": "ป้อนสีฐานสิบหกให้ครบทั้งสองช่องเพื่อตรวจสอบคอนทราสต์"
   },
   "platform": {
     "title": "การดูแลแพลตฟอร์ม",

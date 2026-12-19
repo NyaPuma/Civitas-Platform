@@ -355,7 +355,15 @@
     "logoFile": "Datoteka logotipa (PNG ali WebP, do 64 KB)",
     "logoAltLabel": "Nadomestno besedilo logotipa",
     "uploadLogo": "Naloži logotip",
-    "brandingReadOnly": "Vizualno identiteto lahko spremenijo le administratorji občine."
+    "brandingReadOnly": "Vizualno identiteto lahko spremenijo le administratorji občine.",
+    "contrastHeading": "Preverjanje kontrasta",
+    "contrastAccentOnWhite": "Belo besedilo na tem poudarku je {ratio}; potrebuje {minimum}:1",
+    "contrastInkOnSurface": "Temno besedilo na tej podlagi je {ratio}; potrebuje {minimum}:1",
+    "contrastAccentOnSurface": "Ta poudarek na podlagi je {ratio}; potrebuje {minimum}:1",
+    "contrastPass": "Ustreza",
+    "contrastFail": "Ne ustreza",
+    "contrastSuggest": "Uporabi {color}",
+    "contrastInvalid": "Za preverjanje kontrasta v obe polji vnesite celotno šestnajstiško barvo."
   },
   "platform": {
     "title": "Uprava platforme",

@@ -355,7 +355,15 @@
     "logoFile": "Loqo faylı (PNG və ya WebP, maks. 64 KB)",
     "logoAltLabel": "Loqo üçün alternativ mətn",
     "uploadLogo": "Loqo yüklə",
-    "brandingReadOnly": "Vizual kimliyi yalnız kirayəçi administratorları dəyişə bilər."
+    "brandingReadOnly": "Vizual kimliyi yalnız kirayəçi administratorları dəyişə bilər.",
+    "contrastHeading": "Kontrast yoxlaması",
+    "contrastAccentOnWhite": "Bu vurğu üzərində ağ mətn {ratio}-dir; {minimum}:1 tələb edir",
+    "contrastInkOnSurface": "Bu fon üzərində tünd mətn {ratio}-dir; {minimum}:1 tələb edir",
+    "contrastAccentOnSurface": "Fon üzərində bu vurğu {ratio}-dir; {minimum}:1 tələb edir",
+    "contrastPass": "Keçir",
+    "contrastFail": "Keçmir",
+    "contrastSuggest": "{color} istifadə et",
+    "contrastInvalid": "Kontrastı yoxlamaq üçün hər iki sahəyə tam hex rəng daxil edin."
   },
   "platform": {
     "title": "Platforma idarəçiliyi",

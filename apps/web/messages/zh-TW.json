@@ -355,7 +355,15 @@
     "logoFile": "標誌檔案（PNG 或 WebP，最大 64 KB）",
     "logoAltLabel": "標誌替代文字",
     "uploadLogo": "上傳標誌",
-    "brandingReadOnly": "只有市鎮管理員可以變更視覺識別。"
+    "brandingReadOnly": "只有市鎮管理員可以變更視覺識別。",
+    "contrastHeading": "對比度檢查",
+    "contrastAccentOnWhite": "此強調色上的白色文字對比度為 {ratio}；需要 {minimum}:1",
+    "contrastInkOnSurface": "此背景上的深色文字對比度為 {ratio}；需要 {minimum}:1",
+    "contrastAccentOnSurface": "背景上的此強調色對比度為 {ratio}；需要 {minimum}:1",
+    "contrastPass": "通過",
+    "contrastFail": "未通過",
+    "contrastSuggest": "使用 {color}",
+    "contrastInvalid": "請在兩個欄位中輸入完整的十六進位顏色以檢查對比度。"
   },
   "platform": {
     "title": "平台管理",

@@ -355,7 +355,15 @@
     "logoFile": "Αρχείο λογότυπου (PNG ή WebP, έως 64 KB)",
     "logoAltLabel": "Εναλλακτικό κείμενο λογότυπου",
     "uploadLogo": "Μεταφόρτωση λογότυπου",
-    "brandingReadOnly": "Μόνο οι διαχειριστές μισθωτή μπορούν να αλλάξουν την οπτική ταυτότητα."
+    "brandingReadOnly": "Μόνο οι διαχειριστές μισθωτή μπορούν να αλλάξουν την οπτική ταυτότητα.",
+    "contrastHeading": "Έλεγχος αντίθεσης",
+    "contrastAccentOnWhite": "Το λευκό κείμενο σε αυτήν την έμφαση είναι {ratio}; χρειάζεται {minimum}:1",
+    "contrastInkOnSurface": "Το σκούρο κείμενο σε αυτήν την επιφάνεια είναι {ratio}; χρειάζεται {minimum}:1",
+    "contrastAccentOnSurface": "Αυτή η έμφαση στην επιφάνεια είναι {ratio}; χρειάζεται {minimum}:1",
+    "contrastPass": "Περνά",
+    "contrastFail": "Αποτυγχάνει",
+    "contrastSuggest": "Χρήση {color}",
+    "contrastInvalid": "Εισαγάγετε ένα πλήρες δεκαεξαδικό χρώμα και στα δύο πεδία για να ελέγξετε την αντίθεση."
   },
   "platform": {
     "title": "Διαχείριση πλατφόρμας",

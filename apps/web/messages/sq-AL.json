@@ -355,7 +355,15 @@
     "logoFile": "Skedari i logos (PNG ose WebP, deri në 64 KB)",
     "logoAltLabel": "Teksti alternativ i logos",
     "uploadLogo": "Ngarko logon",
-    "brandingReadOnly": "Vetëm administratorët e bashkisë mund të ndryshojnë identitetin vizual."
+    "brandingReadOnly": "Vetëm administratorët e bashkisë mund të ndryshojnë identitetin vizual.",
+    "contrastHeading": "Kontrolli i kontrastit",
+    "contrastAccentOnWhite": "Teksti i bardhë mbi këtë theks është {ratio}; kërkon {minimum}:1",
+    "contrastInkOnSurface": "Teksti i errët mbi këtë sipërfaqe është {ratio}; kërkon {minimum}:1",
+    "contrastAccentOnSurface": "Ky theks mbi sipërfaqe është {ratio}; kërkon {minimum}:1",
+    "contrastPass": "Kalon",
+    "contrastFail": "Nuk kalon",
+    "contrastSuggest": "Përdor {color}",
+    "contrastInvalid": "Fut një ngjyrë të plotë heksadecimale në të dy fushat për të kontrolluar kontrastin."
   },
   "platform": {
     "title": "Administrimi i platformës",
