@@ -1,6 +1,7 @@
 import type { Pool } from "@civitas/db";
 import type {
   AccessTokenClaims,
+  Locale,
   TenantProfile,
   UpdateTenantProfileRequest,
 } from "@civitas/contracts";
@@ -13,6 +14,7 @@ interface ProfileRow {
   address: string | null;
   website: string | null;
   notes: string | null;
+  default_locale: Locale | null;
   updated_at: Date;
 }
 
@@ -24,13 +26,13 @@ function mapProfile(row: ProfileRow): TenantProfile {
     address: row.address,
     website: row.website,
     notes: row.notes,
-    defaultLocale: null,
+    defaultLocale: row.default_locale,
     updatedAt: row.updated_at.toISOString(),
   };
 }
 
 const COLUMNS = `tenant_id, emergency_phone, email, address, website, notes,
-                 updated_at`;
+                 default_locale, updated_at`;
 
 export async function getTenantProfile(
   pool: Pool,
@@ -69,17 +71,20 @@ export async function updateTenantProfile(
     address: input.address === undefined ? current.address : input.address,
     website: input.website === undefined ? current.website : input.website,
     notes: input.notes === undefined ? current.notes : input.notes,
+    defaultLocale:
+      input.defaultLocale === undefined ? current.defaultLocale : input.defaultLocale,
   };
   const result = await pool.query<ProfileRow>(
     `INSERT INTO tenant_profiles
-       (tenant_id, emergency_phone, email, address, website, notes, updated_by)
-     VALUES ($1, $2, $3, $4, $5, $6, $7)
+       (tenant_id, emergency_phone, email, address, website, notes, default_locale, updated_by)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
      ON CONFLICT (tenant_id) DO UPDATE
      SET emergency_phone = excluded.emergency_phone,
          email = excluded.email,
          address = excluded.address,
          website = excluded.website,
          notes = excluded.notes,
+         default_locale = excluded.default_locale,
          updated_at = now(),
          updated_by = excluded.updated_by
      RETURNING ${COLUMNS}`,
@@ -90,6 +95,7 @@ export async function updateTenantProfile(
       next.address,
       next.website,
       next.notes,
+      next.defaultLocale,
       claims.sub,
     ],
   );

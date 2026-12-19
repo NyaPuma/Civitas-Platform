@@ -9,6 +9,7 @@ export interface ResolvedTenant {
   slug: string;
   name: string;
   status: string;
+  defaultLocale: string | null;
   branding: PublicTenantBranding;
 }
 
@@ -40,10 +41,13 @@ export class TenantRegistry {
       try {
         const cached = await this.redis.get(cacheKey);
         if (cached) {
-          // Entries written before branding existed lack it; treat them as a
-          // miss so the database fills in the current shape.
+          // Entries written before branding or defaultLocale existed lack
+          // them; treat those as a miss so the database fills in the
+          // current shape.
           const tenant = JSON.parse(cached) as Partial<ResolvedTenant>;
-          if (tenant.branding) return tenant as ResolvedTenant;
+          if (tenant.branding && "defaultLocale" in tenant) {
+            return tenant as ResolvedTenant;
+          }
         }
       } catch {
         // Cache is an optimization only; fall through to the database.
@@ -60,6 +64,7 @@ export class TenantRegistry {
       has_logo: boolean;
       logo_alt: string | null;
       logo_version: number;
+      default_locale: string | null;
     }>(
       `SELECT t.id, t.slug, t.name, t.status,
               COALESCE(b.accent_color, $2) AS accent_color,
@@ -67,10 +72,12 @@ export class TenantRegistry {
               COALESCE(b.font_key, $4) AS font_key,
               b.logo_bytes IS NOT NULL AS has_logo,
               b.logo_alt,
-              COALESCE(b.logo_version, 0) AS logo_version
+              COALESCE(b.logo_version, 0) AS logo_version,
+              p.default_locale
        FROM tenant_domains d
        JOIN tenants t ON t.id = d.tenant_id
        LEFT JOIN tenant_branding b ON b.tenant_id = t.id
+       LEFT JOIN tenant_profiles p ON p.tenant_id = t.id
        WHERE d.domain = $1`,
       [
         host,
@@ -86,6 +93,7 @@ export class TenantRegistry {
       slug: row.slug,
       name: row.name,
       status: row.status,
+      defaultLocale: row.default_locale,
       branding: {
         accentColor: row.accent_color,
         surfaceTint: row.surface_tint,

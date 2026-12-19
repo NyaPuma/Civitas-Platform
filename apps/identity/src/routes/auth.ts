@@ -6,6 +6,7 @@ import {
   serializeCookie,
   clearedCookie,
   cookieValue,
+  authenticateBearer,
   authenticateRequest,
   DUMMY_PASSWORD_HASH,
   verifyPassword,
@@ -17,6 +18,7 @@ import {
 } from "@civitas/service-kit";
 import {
   loginRequestSchema,
+  updateUserLocaleRequestSchema,
   type SessionUser,
 } from "@civitas/contracts";
 import { requestHost } from "@civitas/tenancy";
@@ -171,5 +173,15 @@ export function registerAuthRoutes(
     );
     if (!sessionUser) throw new UnauthorizedError("Session is no longer valid");
     return reply.code(200).send(sessionUser);
+  });
+
+  app.put("/auth/locale", async (request, reply) => {
+    const claims = await authenticateBearer(request, verifyToken);
+    const body = updateUserLocaleRequestSchema.parse(request.body);
+    await pool.query("UPDATE users SET locale = $1 WHERE id = $2", [
+      body.locale,
+      claims.sub,
+    ]);
+    return reply.code(200).send({ locale: body.locale });
   });
 }

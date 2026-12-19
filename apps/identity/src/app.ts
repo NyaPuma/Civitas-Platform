@@ -104,7 +104,7 @@ export async function buildIdentityApp(
     trustProxy: config.trustProxy,
   });
   registerMemberRoutes(app, { pool, verifyToken });
-  registerTenantProfileRoutes(app, { pool, verifyToken });
+  registerTenantProfileRoutes(app, { pool, verifyToken, invalidateHosts });
   registerTenantBrandingRoutes(app, { pool, verifyToken, invalidateHosts });
 
   return {
