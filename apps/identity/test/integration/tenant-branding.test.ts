@@ -12,6 +12,11 @@ import {
 } from "../helpers.ts";
 import { getTenantBranding, updateTenantBranding } from "../../src/tenant-branding.ts";
 
+const PNG = Buffer.from(
+  "89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d49444154789c626001000000ffff03000006000557bfabd40000000049454e44ae426082",
+  "hex",
+);
+
 describe.skipIf(!integrationEnabled)("tenant branding", () => {
   let test: IdentityTestApp;
   let tenantId: string;
@@ -125,5 +130,87 @@ describe.skipIf(!integrationEnabled)("tenant branding", () => {
       method: "GET", url: "/tenant/branding", headers: auth(adminToken),
     });
     expect(alpha.json().accentColor).toBe("#7a2530");
+  });
+
+  it("uploads a PNG logo with alt text and serves it publicly with an ETag", async () => {
+    const upload = await test.built.app.inject({
+      method: "PUT", url: "/tenant/branding/logo",
+      headers: { ...auth(adminToken), "content-type": "application/json" },
+      payload: { contentType: "image/png", altText: "Alpha municipality seal", dataBase64: PNG.toString("base64") },
+    });
+    expect(upload.statusCode).toBe(200);
+    expect(upload.json()).toMatchObject({ hasLogo: true, logoAlt: "Alpha municipality seal", logoVersion: 1 });
+
+    const served = await test.built.app.inject({
+      method: "GET", url: "/public/tenant-logo", headers: { host: "alpha.test" },
+    });
+    expect(served.statusCode).toBe(200);
+    expect(served.headers["content-type"]).toBe("image/png");
+    expect(served.headers.etag).toBeTruthy();
+    expect(served.rawPayload.equals(PNG)).toBe(true);
+
+    const cached = await test.built.app.inject({
+      method: "GET", url: "/public/tenant-logo",
+      headers: { host: "alpha.test", "if-none-match": String(served.headers.etag) },
+    });
+    expect(cached.statusCode).toBe(304);
+  });
+
+  it("rejects bytes that are not the declared image type", async () => {
+    const response = await test.built.app.inject({
+      method: "PUT", url: "/tenant/branding/logo",
+      headers: { ...auth(adminToken), "content-type": "application/json" },
+      payload: { contentType: "image/png", altText: "Fake", dataBase64: Buffer.from("<svg/>").toString("base64") },
+    });
+    expect(response.statusCode).toBe(400);
+  });
+
+  it("rejects a logo without alt text and an oversized logo", async () => {
+    const noAlt = await test.built.app.inject({
+      method: "PUT", url: "/tenant/branding/logo",
+      headers: { ...auth(adminToken), "content-type": "application/json" },
+      payload: { contentType: "image/png", altText: "", dataBase64: PNG.toString("base64") },
+    });
+    expect(noAlt.statusCode).toBe(400);
+    const big = Buffer.concat([PNG, Buffer.alloc(65 * 1024)]);
+    const oversized = await test.built.app.inject({
+      method: "PUT", url: "/tenant/branding/logo",
+      headers: { ...auth(adminToken), "content-type": "application/json" },
+      payload: { contentType: "image/png", altText: "Big", dataBase64: big.toString("base64") },
+    });
+    expect(oversized.statusCode).toBe(400);
+  });
+
+  it("rejects an image larger than 512x512", async () => {
+    const wide = Buffer.from(PNG);
+    wide.writeUInt32BE(513, 16);
+    const response = await test.built.app.inject({
+      method: "PUT", url: "/tenant/branding/logo",
+      headers: { ...auth(adminToken), "content-type": "application/json" },
+      payload: { contentType: "image/png", altText: "Wide", dataBase64: wide.toString("base64") },
+    });
+    expect(response.statusCode).toBe(400);
+  });
+
+  it("replaces a logo, then removes it and stops serving it", async () => {
+    const upload = () => test.built.app.inject({
+      method: "PUT", url: "/tenant/branding/logo",
+      headers: { ...auth(adminToken), "content-type": "application/json" },
+      payload: { contentType: "image/png", altText: "Alpha municipality seal", dataBase64: PNG.toString("base64") },
+    });
+    await upload();
+    const replaced = await upload();
+    expect(replaced.json()).toMatchObject({ hasLogo: true, logoVersion: 2 });
+
+    const removed = await test.built.app.inject({
+      method: "DELETE", url: "/tenant/branding/logo", headers: auth(adminToken),
+    });
+    expect(removed.statusCode).toBe(200);
+    expect(removed.json()).toMatchObject({ hasLogo: false, logoAlt: null, logoVersion: 3 });
+
+    const served = await test.built.app.inject({
+      method: "GET", url: "/public/tenant-logo", headers: { host: "alpha.test" },
+    });
+    expect(served.statusCode).toBe(404);
   });
 });

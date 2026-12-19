@@ -7,6 +7,7 @@ import {
 } from "@civitas/service-kit";
 import { normalizeHost, requestHost } from "@civitas/tenancy";
 import type { TenantRegistry } from "../tenant-registry.ts";
+import { getTenantLogo } from "../tenant-branding.ts";
 
 const resolveQuerySchema = z.object({ host: z.string().min(1).max(300) });
 
@@ -72,5 +73,26 @@ export function registerInternalRoutes(
         address: row?.address ?? null,
         website: row?.website ?? null,
       });
+  });
+
+  app.get("/public/tenant-logo", async (request, reply) => {
+    const host = requestHost({
+      host: request.headers.host,
+      forwardedHost: request.headers["x-forwarded-host"] as string | undefined,
+      trustProxy: deps.trustProxy,
+    });
+    if (!host) throw new NotFoundError("Unknown tenant");
+    const tenant = await deps.registry.resolveHost(host);
+    if (!tenant || tenant.status !== "active") {
+      throw new NotFoundError("Unknown tenant");
+    }
+    const logo = await getTenantLogo(deps.pool, tenant.tenantId);
+    if (!logo) throw new NotFoundError("Tenant logo not found");
+    const etag = `"logo-${logo.version}"`;
+    reply.header("cache-control", "public, max-age=300").header("etag", etag);
+    if (request.headers["if-none-match"] === etag) {
+      return reply.code(304).send();
+    }
+    return reply.code(200).header("content-type", logo.contentType).send(logo.bytes);
   });
 }

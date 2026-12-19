@@ -5,9 +5,14 @@ import {
   BadRequestError,
   type TokenVerifier,
 } from "@civitas/service-kit";
-import { updateTenantBrandingRequestSchema } from "@civitas/contracts";
+import { updateTenantBrandingRequestSchema, uploadTenantLogoRequestSchema } from "@civitas/contracts";
 import { assertBrandingContrast, BrandingContrastError } from "../branding-contrast.ts";
-import { getTenantBranding, updateTenantBranding } from "../tenant-branding.ts";
+import {
+  deleteTenantLogo,
+  getTenantBranding,
+  updateTenantBranding,
+  uploadTenantLogo,
+} from "../tenant-branding.ts";
 import { requireTenantAdmin } from "../members.ts";
 import { hostsForTenant } from "../tenant-registry.ts";
 
@@ -50,6 +55,23 @@ export function registerTenantBrandingRoutes(
       throw error;
     }
     const branding = await updateTenantBranding(deps.pool, claims.tid, claims.sub, body);
+    await deps.invalidateHosts?.(await hostsForTenant(deps.pool, claims.tid));
+    return reply.code(200).send(branding);
+  });
+
+  app.put("/tenant/branding/logo", async (request, reply) => {
+    const claims = await authenticateBearer(request, deps.verifyToken);
+    await requireTenantAdmin(deps.pool, claims);
+    const body = uploadTenantLogoRequestSchema.parse(request.body);
+    const branding = await uploadTenantLogo(deps.pool, claims.tid, claims.sub, body);
+    await deps.invalidateHosts?.(await hostsForTenant(deps.pool, claims.tid));
+    return reply.code(200).send(branding);
+  });
+
+  app.delete("/tenant/branding/logo", async (request, reply) => {
+    const claims = await authenticateBearer(request, deps.verifyToken);
+    await requireTenantAdmin(deps.pool, claims);
+    const branding = await deleteTenantLogo(deps.pool, claims.tid, claims.sub);
     await deps.invalidateHosts?.(await hostsForTenant(deps.pool, claims.tid));
     return reply.code(200).send(branding);
   });
