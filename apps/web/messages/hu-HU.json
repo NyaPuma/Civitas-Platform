@@ -10,6 +10,7 @@
     "territorialIntelligence": "Területi intelligencia",
     "platformAdministration": "Platformadminisztráció",
     "language": "Nyelv",
+    "browserDefault": "Böngésző alapértelmezése",
     "utcDateTime": "{date} UTC",
     "version": "Verzió {version}"
   },
@@ -324,6 +325,7 @@
     "profileUnavailable": "Nem sikerült betölteni az önkormányzat profilját.",
     "profileTitle": "Önkormányzati profil",
     "profileBody": "A polgári portálon megjelenő nyilvános elérhetőségek. A belső megjegyzéseket soha nem teszik közzé.",
+    "defaultLanguage": "Alapértelmezett nyelv",
     "brandingTitle": "Vizuális identitás",
     "brandingBody": "Az önkormányzatot azonosító színek, betűtípus és logó, a portálon és az adminisztrációs felületen egyaránt alkalmazva.",
     "brandingUnavailable": "Nem sikerült betölteni a vizuális identitást.",

@@ -10,6 +10,7 @@
     "territorialIntelligence": "Territoriell analys",
     "platformAdministration": "Plattformsadministration",
     "language": "Språk",
+    "browserDefault": "Webbläsarens standard",
     "utcDateTime": "{date} UTC",
     "version": "Version {version}"
   },
@@ -324,6 +325,7 @@
     "profileUnavailable": "Det gick inte att läsa in kommunprofilen.",
     "profileTitle": "Kommunprofil",
     "profileBody": "Offentliga kontaktuppgifter som visas i medborgarportalen. Interna anteckningar publiceras aldrig.",
+    "defaultLanguage": "Standardspråk",
     "brandingTitle": "Visuell identitet",
     "brandingBody": "Färger, typsnitt och logotyp som identifierar den här kommunen, tillämpade i portalen och administrationsgränssnittet.",
     "brandingUnavailable": "Det gick inte att läsa in den visuella identiteten.",

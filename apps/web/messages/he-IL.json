@@ -10,6 +10,7 @@
     "territorialIntelligence": "מודיעין טריטוריאלי",
     "platformAdministration": "ניהול הפלטפורמה",
     "language": "שפה",
+    "browserDefault": "ברירת מחדל של הדפדפן",
     "utcDateTime": "{date} UTC",
     "version": "גרסה {version}"
   },
@@ -324,6 +325,7 @@
     "profileUnavailable": "לא ניתן היה לטעון את פרופיל הרשות המקומית.",
     "profileTitle": "פרופיל הרשות המקומית",
     "profileBody": "פרטי קשר ציבוריים המוצגים בפורטל האזרחים. הערות פנימיות לעולם אינן מפורסמות.",
+    "defaultLanguage": "שפת ברירת מחדל",
     "brandingTitle": "זהות חזותית",
     "brandingBody": "צבעים, גופן ולוגו המזהים את הרשות המקומית הזו, המיושמים בפורטל ובממשק הניהול.",
     "brandingUnavailable": "לא ניתן היה לטעון את הזהות החזותית.",

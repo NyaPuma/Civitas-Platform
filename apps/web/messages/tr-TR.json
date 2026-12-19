@@ -10,6 +10,7 @@
     "territorialIntelligence": "Bölgesel analiz",
     "platformAdministration": "Platform yönetimi",
     "language": "Dil",
+    "browserDefault": "Tarayıcı varsayılanı",
     "utcDateTime": "{date} UTC",
     "version": "Sürüm {version}"
   },
@@ -324,6 +325,7 @@
     "profileUnavailable": "Belediye profili yüklenemedi.",
     "profileTitle": "Belediye profili",
     "profileBody": "Vatandaş portalında görünen kamu iletişim bilgileri. Dahili notlar asla yayımlanmaz.",
+    "defaultLanguage": "Varsayılan dil",
     "brandingTitle": "Görsel kimlik",
     "brandingBody": "Bu belediyeyi tanımlayan renkler, yazı tipi ve logo; portal genelinde ve yönetim arayüzünde uygulanır.",
     "brandingUnavailable": "Görsel kimlik yüklenemedi.",

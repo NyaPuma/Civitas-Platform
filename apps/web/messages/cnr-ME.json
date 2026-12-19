@@ -10,6 +10,7 @@
     "territorialIntelligence": "Teritorijalna inteligencija",
     "platformAdministration": "Administracija platforme",
     "language": "Jezik",
+    "browserDefault": "Zadano u pregledaču",
     "utcDateTime": "{date} UTC",
     "version": "Verzija {version}"
   },
@@ -324,6 +325,7 @@
     "profileUnavailable": "Profil opštine nije moguće učitati.",
     "profileTitle": "Profil opštine",
     "profileBody": "Javni kontakt podaci prikazani na portalu za građane. Interne bilješke se nikada ne objavljuju.",
+    "defaultLanguage": "Zadani jezik",
     "brandingTitle": "Vizuelni identitet",
     "brandingBody": "Boje, font i logo koji identifikuju ovu opštinu, primijenjeni na portalu i u administraciji.",
     "brandingUnavailable": "Vizuelni identitet nije moguće učitati.",

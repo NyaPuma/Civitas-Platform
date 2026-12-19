@@ -10,6 +10,7 @@
     "territorialIntelligence": "Intelligenza territoriale",
     "platformAdministration": "Amministrazione della piattaforma",
     "language": "Lingua",
+    "browserDefault": "Predefinita del browser",
     "utcDateTime": "{date} UTC",
     "version": "Versione {version}"
   },
@@ -324,6 +325,7 @@
     "profileUnavailable": "Impossibile caricare il profilo del comune.",
     "profileTitle": "Profilo del comune",
     "profileBody": "Dati di contatto pubblici mostrati sul portale dei cittadini. Le note interne non vengono mai pubblicate.",
+    "defaultLanguage": "Lingua predefinita",
     "brandingTitle": "Identità visiva",
     "brandingBody": "Colori, carattere e logo che identificano questo comune, applicati al portale e all'interfaccia di amministrazione.",
     "brandingUnavailable": "Impossibile caricare l'identità visiva.",

@@ -10,6 +10,7 @@
     "territorialIntelligence": "Intelijen wilayah",
     "platformAdministration": "Administrasi platform",
     "language": "Bahasa",
+    "browserDefault": "Bawaan peramban",
     "utcDateTime": "{date} UTC",
     "version": "Versi {version}"
   },
@@ -324,6 +325,7 @@
     "profileUnavailable": "Gagal memuat profil kota.",
     "profileTitle": "Profil kota",
     "profileBody": "Detail kontak publik yang ditampilkan di portal warga. Catatan internal tidak pernah dipublikasikan.",
+    "defaultLanguage": "Bahasa bawaan",
     "brandingTitle": "Identitas visual",
     "brandingBody": "Warna, font, dan logo yang mengidentifikasi kota ini, diterapkan di seluruh portal dan antarmuka administrasi.",
     "brandingUnavailable": "Gagal memuat identitas visual.",

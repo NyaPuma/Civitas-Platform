@@ -10,6 +10,7 @@
     "territorialIntelligence": "Teritorinė analizė",
     "platformAdministration": "Platformos administravimas",
     "language": "Kalba",
+    "browserDefault": "Naršyklės numatytoji",
     "utcDateTime": "{date} UTC",
     "version": "Versija {version}"
   },
@@ -324,6 +325,7 @@
     "profileUnavailable": "Savivaldybės profilio įkelti nepavyko.",
     "profileTitle": "Savivaldybės profilis",
     "profileBody": "Viešieji kontaktiniai duomenys, rodomi piliečių portale. Vidinės pastabos niekada neskelbiamos.",
+    "defaultLanguage": "Numatytoji kalba",
     "brandingTitle": "Vizualinis identitetas",
     "brandingBody": "Spalvos, šriftas ir logotipas, identifikuojantys šią savivaldybę, taikomi visame portale ir administravimo aplinkoje.",
     "brandingUnavailable": "Vizualinio identiteto įkelti nepavyko.",

@@ -10,6 +10,7 @@
     "territorialIntelligence": "Alueellinen analytiikka",
     "platformAdministration": "Alustan ylläpito",
     "language": "Kieli",
+    "browserDefault": "Selaimen oletus",
     "utcDateTime": "{date} UTC",
     "version": "Versio {version}"
   },
@@ -324,6 +325,7 @@
     "profileUnavailable": "Kunnan profiilin lataus epäonnistui.",
     "profileTitle": "Kunnan profiili",
     "profileBody": "Kansalaisportaalissa näytettävät julkiset yhteystiedot. Sisäisiä muistiinpanoja ei koskaan julkaista.",
+    "defaultLanguage": "Oletuskieli",
     "brandingTitle": "Visuaalinen identiteetti",
     "brandingBody": "Tämän kunnan tunnistavat värit, fontti ja logo, joita käytetään portaalissa ja hallintanäkymässä.",
     "brandingUnavailable": "Visuaalisen identiteetin lataus epäonnistui.",

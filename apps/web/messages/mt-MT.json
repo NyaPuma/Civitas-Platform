@@ -10,6 +10,7 @@
     "territorialIntelligence": "Intelliġenza territorjali",
     "platformAdministration": "Amministrazzjoni tal-pjattaforma",
     "language": "Lingwa",
+    "browserDefault": "Prestabbilita tal-brawżer",
     "utcDateTime": "{date} UTC",
     "version": "Verżjoni {version}"
   },
@@ -324,6 +325,7 @@
     "profileUnavailable": "Ma setax jitgħabba l-profil tal-muniċipalità.",
     "profileTitle": "Profil tal-muniċipalità",
     "profileBody": "Dettalji tal-kuntatt pubbliċi murija fil-portal taċ-ċittadini. In-noti interni qatt ma jiġu ppubblikati.",
+    "defaultLanguage": "Lingwa prestabbilita",
     "brandingTitle": "Identità viżwali",
     "brandingBody": "Kuluri, font u logo li jidentifikaw din il-muniċipalità, applikati madwar il-portal u l-qafas amministrattiv.",
     "brandingUnavailable": "Ma setgħetx titgħabba l-identità viżwali.",

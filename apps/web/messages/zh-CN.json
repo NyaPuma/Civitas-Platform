@@ -10,6 +10,7 @@
     "territorialIntelligence": "区域智能分析",
     "platformAdministration": "平台管理",
     "language": "语言",
+    "browserDefault": "浏览器默认",
     "utcDateTime": "{date} UTC",
     "version": "版本 {version}"
   },
@@ -324,6 +325,7 @@
     "profileUnavailable": "无法加载市镇资料。",
     "profileTitle": "市镇资料",
     "profileBody": "显示在市民门户上的公开联系方式。内部备注绝不公开。",
+    "defaultLanguage": "默认语言",
     "brandingTitle": "视觉识别",
     "brandingBody": "标识该市镇的颜色、字体和徽标，应用于门户和管理界面。",
     "brandingUnavailable": "无法加载视觉识别。",

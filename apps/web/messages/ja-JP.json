@@ -10,6 +10,7 @@
     "territorialIntelligence": "地域インテリジェンス",
     "platformAdministration": "プラットフォーム管理",
     "language": "言語",
+    "browserDefault": "ブラウザの既定",
     "utcDateTime": "{date} UTC",
     "version": "バージョン {version}"
   },
@@ -324,6 +325,7 @@
     "profileUnavailable": "自治体プロフィールを読み込めませんでした。",
     "profileTitle": "自治体プロフィール",
     "profileBody": "市民ポータルに表示される公開連絡先。内部メモは公開されません。",
+    "defaultLanguage": "既定の言語",
     "brandingTitle": "ビジュアルアイデンティティ",
     "brandingBody": "この自治体を識別する色、フォント、ロゴ。ポータルと管理画面全体に適用されます。",
     "brandingUnavailable": "ビジュアルアイデンティティを読み込めませんでした。",

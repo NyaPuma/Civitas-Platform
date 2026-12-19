@@ -10,6 +10,7 @@
     "territorialIntelligence": "Territoriale intelligentie",
     "platformAdministration": "Platformbeheer",
     "language": "Taal",
+    "browserDefault": "Standaard van de browser",
     "utcDateTime": "{date} UTC",
     "version": "Versie {version}"
   },
@@ -324,6 +325,7 @@
     "profileUnavailable": "Het gemeenteprofiel kon niet worden geladen.",
     "profileTitle": "Gemeenteprofiel",
     "profileBody": "Openbare contactgegevens die op het burgerportaal worden getoond. Interne notities worden nooit gepubliceerd.",
+    "defaultLanguage": "Standaardtaal",
     "brandingTitle": "Visuele identiteit",
     "brandingBody": "Kleuren, lettertype en logo die deze gemeente identificeren, toegepast in het hele portaal en de beheeromgeving.",
     "brandingUnavailable": "De visuele identiteit kon niet worden geladen.",

@@ -10,6 +10,7 @@
     "territorialIntelligence": "Inteligență teritorială",
     "platformAdministration": "Administrarea platformei",
     "language": "Limbă",
+    "browserDefault": "Implicitul browserului",
     "utcDateTime": "{date} UTC",
     "version": "Versiunea {version}"
   },
@@ -324,6 +325,7 @@
     "profileUnavailable": "Profilul municipiului nu a putut fi încărcat.",
     "profileTitle": "Profilul municipiului",
     "profileBody": "Date de contact publice afișate în portalul cetățeanului. Notele interne nu sunt niciodată publicate.",
+    "defaultLanguage": "Limba implicită",
     "brandingTitle": "Identitate vizuală",
     "brandingBody": "Culori, font și logo care identifică acest municipiu, aplicate în portal și în zona de administrare.",
     "brandingUnavailable": "Identitatea vizuală nu a putut fi încărcată.",

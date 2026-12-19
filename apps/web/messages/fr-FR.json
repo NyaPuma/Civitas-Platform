@@ -10,6 +10,7 @@
     "territorialIntelligence": "Intelligence territoriale",
     "platformAdministration": "Administration de la plateforme",
     "language": "Langue",
+    "browserDefault": "Langue du navigateur",
     "utcDateTime": "{date} UTC",
     "version": "Version {version}"
   },
@@ -324,6 +325,7 @@
     "profileUnavailable": "Impossible de charger le profil de la municipalité.",
     "profileTitle": "Profil de la municipalité",
     "profileBody": "Coordonnées publiques affichées sur le portail citoyen. Les notes internes ne sont jamais publiées.",
+    "defaultLanguage": "Langue par défaut",
     "brandingTitle": "Identité visuelle",
     "brandingBody": "Couleurs, police et logo qui identifient cette municipalité, appliqués sur le portail et l'interface d'administration.",
     "brandingUnavailable": "Impossible de charger l'identité visuelle.",

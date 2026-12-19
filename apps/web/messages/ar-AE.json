@@ -10,6 +10,7 @@
     "territorialIntelligence": "التحليل الإقليمي",
     "platformAdministration": "إدارة المنصة",
     "language": "اللغة",
+    "browserDefault": "افتراضي المتصفح",
     "utcDateTime": "{date} UTC",
     "version": "الإصدار {version}"
   },
@@ -324,6 +325,7 @@
     "profileUnavailable": "تعذّر تحميل الملف التعريفي للبلدية.",
     "profileTitle": "الملف التعريفي للبلدية",
     "profileBody": "بيانات الاتصال العامة المعروضة في بوابة المواطن. لا تُنشر الملاحظات الداخلية أبدًا.",
+    "defaultLanguage": "اللغة الافتراضية",
     "brandingTitle": "الهوية البصرية",
     "brandingBody": "الألوان والخط والشعار التي تميّز هذه البلدية، وتُطبَّق في البوابة وواجهة الإدارة.",
     "brandingUnavailable": "تعذّر تحميل الهوية البصرية.",

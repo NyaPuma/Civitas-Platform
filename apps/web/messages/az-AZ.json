@@ -10,6 +10,7 @@
     "territorialIntelligence": "Ərazi analitikası",
     "platformAdministration": "Platforma idarəçiliyi",
     "language": "Dil",
+    "browserDefault": "Brauzerin standartı",
     "utcDateTime": "{date} UTC",
     "version": "Versiya {version}"
   },
@@ -324,6 +325,7 @@
     "profileUnavailable": "Bələdiyyə profili yüklənə bilmədi.",
     "profileTitle": "Bələdiyyə profili",
     "profileBody": "Vətəndaş portalında göstərilən ictimai əlaqə məlumatları. Daxili qeydlər heç vaxt dərc edilmir.",
+    "defaultLanguage": "Standart dil",
     "brandingTitle": "Vizual kimlik",
     "brandingBody": "Bu bələdiyyəni tanıdan rənglər, şrift və loqo, portal və idarəetmə interfeysində tətbiq olunur.",
     "brandingUnavailable": "Vizual kimlik yüklənə bilmədi.",

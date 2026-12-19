@@ -10,6 +10,7 @@
     "territorialIntelligence": "Prostorska inteligenca",
     "platformAdministration": "Uprava platforme",
     "language": "Jezik",
+    "browserDefault": "Privzeto v brskalniku",
     "utcDateTime": "{date} UTC",
     "version": "Različica {version}"
   },
@@ -324,6 +325,7 @@
     "profileUnavailable": "Profila občine ni bilo mogoče naložiti.",
     "profileTitle": "Profil občine",
     "profileBody": "Javni kontaktni podatki, prikazani na portalu za občane. Interne opombe se nikoli ne objavijo.",
+    "defaultLanguage": "Privzeti jezik",
     "brandingTitle": "Vizualna identiteta",
     "brandingBody": "Barve, pisava in logotip, ki identificirajo to občino, uporabljeni na portalu in v upravnem okvirju.",
     "brandingUnavailable": "Vizualne identitete ni bilo mogoče naložiti.",

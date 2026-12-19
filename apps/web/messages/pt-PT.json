@@ -10,6 +10,7 @@
     "territorialIntelligence": "Inteligência territorial",
     "platformAdministration": "Administração da plataforma",
     "language": "Idioma",
+    "browserDefault": "Predefinição do navegador",
     "utcDateTime": "{date} UTC",
     "version": "Versão {version}"
   },
@@ -324,6 +325,7 @@
     "profileUnavailable": "Não foi possível carregar o perfil do município.",
     "profileTitle": "Perfil do município",
     "profileBody": "Contactos públicos apresentados no portal do cidadão. As notas internas nunca são publicadas.",
+    "defaultLanguage": "Idioma predefinido",
     "brandingTitle": "Identidade visual",
     "brandingBody": "Cores, tipo de letra e logótipo que identificam este município, aplicados no portal e na área de administração.",
     "brandingUnavailable": "Não foi possível carregar a identidade visual.",

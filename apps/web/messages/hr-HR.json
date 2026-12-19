@@ -10,6 +10,7 @@
     "territorialIntelligence": "Teritorijalna inteligencija",
     "platformAdministration": "Upravljanje platformom",
     "language": "Jezik",
+    "browserDefault": "Zadano u pregledniku",
     "utcDateTime": "{date} UTC",
     "version": "Inačica {version}"
   },
@@ -324,6 +325,7 @@
     "profileUnavailable": "Profil općine nije moguće učitati.",
     "profileTitle": "Profil općine",
     "profileBody": "Javni kontakt podaci prikazani na portalu za građane. Interne bilješke nikad se ne objavljuju.",
+    "defaultLanguage": "Zadani jezik",
     "brandingTitle": "Vizualni identitet",
     "brandingBody": "Boje, font i logotip koji identificiraju ovu općinu, primijenjeni na portalu i u administracijskom sučelju.",
     "brandingUnavailable": "Vizualni identitet nije moguće učitati.",

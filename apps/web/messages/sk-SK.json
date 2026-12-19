@@ -10,6 +10,7 @@
     "territorialIntelligence": "Územná inteligencia",
     "platformAdministration": "Správa platformy",
     "language": "Jazyk",
+    "browserDefault": "Predvolené v prehliadači",
     "utcDateTime": "{date} UTC",
     "version": "Verzia {version}"
   },
@@ -324,6 +325,7 @@
     "profileUnavailable": "Profil obce sa nepodarilo načítať.",
     "profileTitle": "Profil obce",
     "profileBody": "Verejné kontaktné údaje zobrazené na portáli pre občanov. Interné poznámky sa nikdy nezverejňujú.",
+    "defaultLanguage": "Predvolený jazyk",
     "brandingTitle": "Vizuálna identita",
     "brandingBody": "Farby, písmo a logo, ktoré identifikujú túto obec, použité na portáli aj v administratívnom rozhraní.",
     "brandingUnavailable": "Vizuálnu identitu sa nepodarilo načítať.",

@@ -10,6 +10,7 @@
     "territorialIntelligence": "Territoriale Informationen",
     "platformAdministration": "Plattformverwaltung",
     "language": "Sprache",
+    "browserDefault": "Browser-Standard",
     "utcDateTime": "{date} UTC",
     "version": "Version {version}"
   },
@@ -324,6 +325,7 @@
     "profileUnavailable": "Das Profil der Kommune konnte nicht geladen werden.",
     "profileTitle": "Profil der Kommune",
     "profileBody": "Öffentliche Kontaktdaten, die im Bürgerportal angezeigt werden. Interne Notizen werden niemals veröffentlicht.",
+    "defaultLanguage": "Standardsprache",
     "brandingTitle": "Visuelle Identität",
     "brandingBody": "Farben, Schriftart und Logo dieser Kommune, angewendet im Portal und in der Verwaltungsoberfläche.",
     "brandingUnavailable": "Die visuelle Identität konnte nicht geladen werden.",

@@ -10,6 +10,7 @@
     "territorialIntelligence": "Territorial intelligence",
     "platformAdministration": "Platform administration",
     "language": "Language",
+    "browserDefault": "Browser default",
     "utcDateTime": "{date} UTC",
     "version": "Version {version}"
   },
@@ -324,6 +325,7 @@
     "profileUnavailable": "Could not load the municipality profile.",
     "profileTitle": "Municipality profile",
     "profileBody": "Public contact details shown on the citizen portal. Internal notes are never published.",
+    "defaultLanguage": "Default language",
     "brandingTitle": "Visual identity",
     "brandingBody": "Colours, font and logo that identify this municipality, applied across the portal and administration shell.",
     "brandingUnavailable": "Could not load the visual identity.",

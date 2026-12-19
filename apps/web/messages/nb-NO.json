@@ -10,6 +10,7 @@
     "territorialIntelligence": "Territoriell etterretning",
     "platformAdministration": "Plattformadministrasjon",
     "language": "Språk",
+    "browserDefault": "Nettleserens standard",
     "utcDateTime": "{date} UTC",
     "version": "Versjon {version}"
   },
@@ -324,6 +325,7 @@
     "profileUnavailable": "Kunne ikke laste kommuneprofilen.",
     "profileTitle": "Kommuneprofil",
     "profileBody": "Offentlige kontaktopplysninger som vises i innbyggerportalen. Interne notater publiseres aldri.",
+    "defaultLanguage": "Standardspråk",
     "brandingTitle": "Visuell identitet",
     "brandingBody": "Farger, skrift og logo som identifiserer denne kommunen, brukt i hele portalen og administrasjonsskallet.",
     "brandingUnavailable": "Kunne ikke laste den visuelle identiteten.",

@@ -10,6 +10,7 @@
     "territorialIntelligence": "การวิเคราะห์เชิงพื้นที่",
     "platformAdministration": "การดูแลแพลตฟอร์ม",
     "language": "ภาษา",
+    "browserDefault": "ค่าเริ่มต้นของเบราว์เซอร์",
     "utcDateTime": "{date} UTC",
     "version": "เวอร์ชัน {version}"
   },
@@ -324,6 +325,7 @@
     "profileUnavailable": "ไม่สามารถโหลดโปรไฟล์เทศบาลได้",
     "profileTitle": "โปรไฟล์เทศบาล",
     "profileBody": "ข้อมูลติดต่อสาธารณะที่แสดงในพอร์ทัลประชาชน บันทึกภายในจะไม่ถูกเผยแพร่",
+    "defaultLanguage": "ภาษาเริ่มต้น",
     "brandingTitle": "อัตลักษณ์ทางภาพ",
     "brandingBody": "สี แบบอักษร และโลโก้ที่ระบุตัวตนของเทศบาลนี้ ใช้ทั่วพอร์ทัลและส่วนติดต่อผู้ดูแลระบบ",
     "brandingUnavailable": "ไม่สามารถโหลดอัตลักษณ์ทางภาพได้",

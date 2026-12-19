@@ -10,6 +10,7 @@
     "territorialIntelligence": "지역 정보 분석",
     "platformAdministration": "플랫폼 관리",
     "language": "언어",
+    "browserDefault": "브라우저 기본값",
     "utcDateTime": "{date} UTC",
     "version": "버전 {version}"
   },
@@ -324,6 +325,7 @@
     "profileUnavailable": "지자체 프로필을 불러올 수 없었습니다.",
     "profileTitle": "지자체 프로필",
     "profileBody": "시민 포털에 표시되는 공개 연락처 정보. 내부 메모는 절대 공개되지 않습니다.",
+    "defaultLanguage": "기본 언어",
     "brandingTitle": "시각적 정체성",
     "brandingBody": "이 지자체를 나타내는 색상, 글꼴 및 로고로, 포털과 관리 셸 전체에 적용됩니다.",
     "brandingUnavailable": "시각적 정체성을 불러올 수 없었습니다.",

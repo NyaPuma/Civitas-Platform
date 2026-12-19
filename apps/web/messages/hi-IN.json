@@ -10,6 +10,7 @@
     "territorialIntelligence": "क्षेत्रीय बुद्धिमत्ता",
     "platformAdministration": "प्लेटफ़ॉर्म प्रशासन",
     "language": "भाषा",
+    "browserDefault": "ब्राउज़र डिफ़ॉल्ट",
     "utcDateTime": "{date} UTC",
     "version": "संस्करण {version}"
   },
@@ -324,6 +325,7 @@
     "profileUnavailable": "नगरपालिका प्रोफ़ाइल लोड नहीं हो सकी।",
     "profileTitle": "नगरपालिका प्रोफ़ाइल",
     "profileBody": "नागरिक पोर्टल पर दिखाए जाने वाले सार्वजनिक संपर्क विवरण। आंतरिक टिप्पणियाँ कभी प्रकाशित नहीं होतीं।",
+    "defaultLanguage": "डिफ़ॉल्ट भाषा",
     "brandingTitle": "दृश्य पहचान",
     "brandingBody": "इस नगरपालिका की पहचान बनाने वाले रंग, फ़ॉन्ट और लोगो, जो पोर्टल और प्रशासन इंटरफ़ेस में लागू होते हैं।",
     "brandingUnavailable": "दृश्य पहचान लोड नहीं हो सकी।",

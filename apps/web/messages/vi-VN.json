@@ -10,6 +10,7 @@
     "territorialIntelligence": "Phân tích lãnh thổ",
     "platformAdministration": "Quản trị nền tảng",
     "language": "Ngôn ngữ",
+    "browserDefault": "Mặc định của trình duyệt",
     "utcDateTime": "{date} UTC",
     "version": "Phiên bản {version}"
   },
@@ -324,6 +325,7 @@
     "profileUnavailable": "Không thể tải hồ sơ của đô thị.",
     "profileTitle": "Hồ sơ đô thị",
     "profileBody": "Thông tin liên hệ công khai hiển thị trên cổng thông tin cho người dân. Ghi chú nội bộ không bao giờ được công bố.",
+    "defaultLanguage": "Ngôn ngữ mặc định",
     "brandingTitle": "Nhận diện hình ảnh",
     "brandingBody": "Màu sắc, phông chữ và biểu trưng nhận diện đô thị này, được áp dụng trên toàn cổng thông tin và giao diện quản trị.",
     "brandingUnavailable": "Không thể tải nhận diện hình ảnh.",

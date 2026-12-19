@@ -10,6 +10,7 @@
     "territorialIntelligence": "Inteligjenca territoriale",
     "platformAdministration": "Administrimi i platformës",
     "language": "Gjuha",
+    "browserDefault": "Parazgjedhja e shfletuesit",
     "utcDateTime": "{date} UTC",
     "version": "Versioni {version}"
   },
@@ -324,6 +325,7 @@
     "profileUnavailable": "Profili i bashkisë nuk mund të ngarkohej.",
     "profileTitle": "Profili i bashkisë",
     "profileBody": "Të dhëna kontakti publike të shfaqura në portalin e qytetarëve. Shënimet e brendshme nuk publikohen kurrë.",
+    "defaultLanguage": "Gjuha e paracaktuar",
     "brandingTitle": "Identiteti vizual",
     "brandingBody": "Ngjyrat, fonti dhe logoja që identifikojnë këtë bashki, të aplikuara në portal dhe në ndërfaqen e administrimit.",
     "brandingUnavailable": "Identiteti vizual nuk mund të ngarkohej.",

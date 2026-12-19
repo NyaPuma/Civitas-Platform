@@ -10,6 +10,7 @@
     "territorialIntelligence": "Teritoriālā analīze",
     "platformAdministration": "Platformas administrācija",
     "language": "Valoda",
+    "browserDefault": "Pārlūka noklusējums",
     "utcDateTime": "{date} UTC",
     "version": "Versija {version}"
   },
@@ -324,6 +325,7 @@
     "profileUnavailable": "Neizdevās ielādēt pašvaldības profilu.",
     "profileTitle": "Pašvaldības profils",
     "profileBody": "Publiskie kontaktdati, kas redzami iedzīvotāju portālā. Iekšējās piezīmes nekad netiek publicētas.",
+    "defaultLanguage": "Noklusējuma valoda",
     "brandingTitle": "Vizuālā identitāte",
     "brandingBody": "Krāsas, fonts un logotips, kas identificē šo pašvaldību un tiek izmantoti visā portālā un administrācijas vidē.",
     "brandingUnavailable": "Neizdevās ielādēt vizuālo identitāti.",

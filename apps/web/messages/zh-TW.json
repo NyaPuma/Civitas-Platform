@@ -10,6 +10,7 @@
     "territorialIntelligence": "區域智慧分析",
     "platformAdministration": "平台管理",
     "language": "語言",
+    "browserDefault": "瀏覽器預設",
     "utcDateTime": "{date} UTC",
     "version": "版本 {version}"
   },
@@ -324,6 +325,7 @@
     "profileUnavailable": "無法載入市鎮資料。",
     "profileTitle": "市鎮資料",
     "profileBody": "顯示在市民入口網站上的公開聯絡方式。內部備註絕不對外公開。",
+    "defaultLanguage": "預設語言",
     "brandingTitle": "視覺識別",
     "brandingBody": "標識該市鎮的顏色、字型和標誌，套用於入口網站和管理介面。",
     "brandingUnavailable": "無法載入視覺識別。",

@@ -10,6 +10,7 @@
     "territorialIntelligence": "Intel·ligència territorial",
     "platformAdministration": "Administració de la plataforma",
     "language": "Idioma",
+    "browserDefault": "Predeterminat del navegador",
     "utcDateTime": "{date} UTC",
     "version": "Versió {version}"
   },
@@ -324,6 +325,7 @@
     "profileUnavailable": "No s'ha pogut carregar el perfil del municipi.",
     "profileTitle": "Perfil del municipi",
     "profileBody": "Dades de contacte públiques mostrades al portal ciutadà. Les notes internes no es publiquen mai.",
+    "defaultLanguage": "Idioma predeterminat",
     "brandingTitle": "Identitat visual",
     "brandingBody": "Colors, tipografia i logotip que identifiquen aquest municipi, aplicats al portal i a l'entorn d'administració.",
     "brandingUnavailable": "No s'ha pogut carregar la identitat visual.",

@@ -10,6 +10,7 @@
     "territorialIntelligence": "Territoriaalne analüütika",
     "platformAdministration": "Platvormi haldamine",
     "language": "Keel",
+    "browserDefault": "Brauseri vaikekeel",
     "utcDateTime": "{date} UTC",
     "version": "Versioon {version}"
   },
@@ -324,6 +325,7 @@
     "profileUnavailable": "Omavalitsuse profiili laadimine ebaõnnestus.",
     "profileTitle": "Omavalitsuse profiil",
     "profileBody": "Kodanikuportaalis kuvatavad avalikud kontaktandmed. Sisemisi märkusi ei avaldata kunagi.",
+    "defaultLanguage": "Vaikekeel",
     "brandingTitle": "Visuaalne identiteet",
     "brandingBody": "Seda omavalitsust identifitseerivad värvid, font ja logo, mida rakendatakse portaalil ja haldusliideses.",
     "brandingUnavailable": "Visuaalse identiteedi laadimine ebaõnnestus.",

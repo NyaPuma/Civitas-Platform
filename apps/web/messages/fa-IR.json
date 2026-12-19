@@ -10,6 +10,7 @@
     "territorialIntelligence": "هوش سرزمینی",
     "platformAdministration": "مدیریت پلتفرم",
     "language": "زبان",
+    "browserDefault": "پیش‌فرض مرورگر",
     "utcDateTime": "{date} UTC",
     "version": "نسخه {version}"
   },
@@ -324,6 +325,7 @@
     "profileUnavailable": "نمایه شهرداری بارگذاری نشد.",
     "profileTitle": "نمایه شهرداری",
     "profileBody": "اطلاعات تماس عمومی که در درگاه شهروندی نمایش داده می‌شود. یادداشت‌های داخلی هرگز منتشر نمی‌شوند.",
+    "defaultLanguage": "زبان پیش‌فرض",
     "brandingTitle": "هویت بصری",
     "brandingBody": "رنگ‌ها، قلم و نشان‌واره‌ای که این شهرداری را مشخص می‌کنند و در درگاه و بخش مدیریت اعمال می‌شوند.",
     "brandingUnavailable": "هویت بصری بارگذاری نشد.",

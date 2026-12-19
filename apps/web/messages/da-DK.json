@@ -10,6 +10,7 @@
     "territorialIntelligence": "Territoriale data",
     "platformAdministration": "Platformsadministration",
     "language": "Sprog",
+    "browserDefault": "Browserens standard",
     "utcDateTime": "{date} UTC",
     "version": "Version {version}"
   },
@@ -324,6 +325,7 @@
     "profileUnavailable": "Kommunens profil kunne ikke indlæses.",
     "profileTitle": "Kommunens profil",
     "profileBody": "Offentlige kontaktoplysninger, der vises i borgerportalen. Interne noter offentliggøres aldrig.",
+    "defaultLanguage": "Standardsprog",
     "brandingTitle": "Visuel identitet",
     "brandingBody": "Farver, skrifttype og logo, der identificerer denne kommune, anvendt i portalen og administrationsfladen.",
     "brandingUnavailable": "Den visuelle identitet kunne ikke indlæses.",

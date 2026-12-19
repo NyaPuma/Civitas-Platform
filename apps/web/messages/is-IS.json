@@ -10,6 +10,7 @@
     "territorialIntelligence": "Svæðisgreining",
     "platformAdministration": "Platformsstjórnun",
     "language": "Tungumál",
+    "browserDefault": "Sjálfgefið í vafra",
     "utcDateTime": "{date} UTC",
     "version": "Útgáfa {version}"
   },
@@ -324,6 +325,7 @@
     "profileUnavailable": "Ekki tókst að hlaða prófíl sveitarfélagsins.",
     "profileTitle": "Prófíll sveitarfélags",
     "profileBody": "Opinberar tengingarupplýsingar sýndar á borgaraportlinum. Innri athugasemdir eru aldrei birtar.",
+    "defaultLanguage": "Sjálfgefið tungumál",
     "brandingTitle": "Sjónræn auðkenni",
     "brandingBody": "Litir, leturgerð og merki sem auðkenna þetta sveitarfélag, notuð á portlinum og í stjórnviðmótinu.",
     "brandingUnavailable": "Ekki tókst að hlaða sjónrænu auðkennunum.",

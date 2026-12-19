@@ -10,6 +10,7 @@
     "territorialIntelligence": "Inteligencja terytorialna",
     "platformAdministration": "Administracja platformy",
     "language": "Język",
+    "browserDefault": "Domyślny przeglądarki",
     "utcDateTime": "{date} UTC",
     "version": "Wersja {version}"
   },
@@ -324,6 +325,7 @@
     "profileUnavailable": "Nie udało się wczytać profilu gminy.",
     "profileTitle": "Profil gminy",
     "profileBody": "Publiczne dane kontaktowe wyświetlane w portalu obywatela. Notatki wewnętrzne nigdy nie są publikowane.",
+    "defaultLanguage": "Domyślny język",
     "brandingTitle": "Identyfikacja wizualna",
     "brandingBody": "Kolory, czcionka i logo identyfikujące tę gminę, stosowane w portalu i w panelu administracyjnym.",
     "brandingUnavailable": "Nie udało się wczytać identyfikacji wizualnej.",

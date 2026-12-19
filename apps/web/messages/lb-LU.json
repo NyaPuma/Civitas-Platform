@@ -10,6 +10,7 @@
     "territorialIntelligence": "Territorial Analyse",
     "platformAdministration": "Plattformverwaltung",
     "language": "Sprooch",
+    "browserDefault": "Browser-Standard",
     "utcDateTime": "{date} UTC",
     "version": "Versioun {version}"
   },
@@ -324,6 +325,7 @@
     "profileUnavailable": "De Gemengeprofil konnt net geluede ginn.",
     "profileTitle": "Gemengeprofil",
     "profileBody": "Ëffentlech Kontaktdetailer um Biergerportal. Intern Notize ginn ni publizéiert.",
+    "defaultLanguage": "Standard-Sprooch",
     "brandingTitle": "Visuell Identitéit",
     "brandingBody": "Farben, Schrëft a Logo, déi dës Gemeng identifizéieren, ugewannt am ganze Portal an an der Administratiounsoberfläche.",
     "brandingUnavailable": "D'visuell Identitéit konnt net geluede ginn.",

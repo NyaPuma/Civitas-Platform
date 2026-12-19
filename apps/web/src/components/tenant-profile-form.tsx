@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
-import type { TenantProfile } from "@civitas/contracts";
+import { SUPPORTED_LOCALES, type TenantProfile } from "@civitas/contracts";
 
 export interface TenantProfileFormProps {
   initialProfile: TenantProfile;
@@ -39,6 +39,7 @@ export function TenantProfileForm({
           address: value("address"),
           website: value("website"),
           notes: value("notes"),
+          defaultLocale: value("defaultLocale"),
         }),
       });
       if (!response.ok) {
@@ -110,6 +111,21 @@ export function TenantProfileForm({
           maxLength={2000}
           disabled={!canEdit}
         />
+      </label>
+      <label className="field">
+        <span>{t("settings.defaultLanguage")}</span>
+        <select
+          name="defaultLocale"
+          defaultValue={profile.defaultLocale ?? ""}
+          disabled={!canEdit}
+        >
+          <option value="">{t("common.browserDefault")}</option>
+          {SUPPORTED_LOCALES.map((locale) => (
+            <option key={locale.code} value={locale.code}>
+              {locale.nativeName}
+            </option>
+          ))}
+        </select>
       </label>
       {error ? (
         <p className="alert" role="alert">

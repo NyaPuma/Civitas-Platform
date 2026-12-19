@@ -10,6 +10,7 @@
     "territorialIntelligence": "Kecerdasan wilayah",
     "platformAdministration": "Pentadbiran platform",
     "language": "Bahasa",
+    "browserDefault": "Lalai pelayar",
     "utcDateTime": "{date} UTC",
     "version": "Versi {version}"
   },
@@ -324,6 +325,7 @@
     "profileUnavailable": "Tidak dapat memuatkan profil perbandaran.",
     "profileTitle": "Profil perbandaran",
     "profileBody": "Butiran kenalan awam yang dipaparkan di portal rakyat. Nota dalaman tidak pernah diterbitkan.",
+    "defaultLanguage": "Bahasa lalai",
     "brandingTitle": "Identiti visual",
     "brandingBody": "Warna, fon dan logo yang mengenal pasti perbandaran ini, digunakan merentas portal dan antara muka pentadbiran.",
     "brandingUnavailable": "Tidak dapat memuatkan identiti visual.",
