@@ -51,6 +51,7 @@ export async function loadSessionUser(
     role: row.role,
     permissions: [...permissionsForRole(row.role)],
     platformAdmin: row.is_platform_admin,
+    locale: null,
   };
 }
 

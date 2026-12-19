@@ -24,6 +24,7 @@ function mapProfile(row: ProfileRow): TenantProfile {
     address: row.address,
     website: row.website,
     notes: row.notes,
+    defaultLocale: null,
     updatedAt: row.updated_at.toISOString(),
   };
 }
@@ -48,6 +49,7 @@ export async function getTenantProfile(
       address: null,
       website: null,
       notes: null,
+      defaultLocale: null,
       updatedAt: new Date(0).toISOString(),
     };
   }

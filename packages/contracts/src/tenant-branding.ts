@@ -55,6 +55,7 @@ export const resolvedTenantSchema = z.object({
   slug: z.string(),
   name: z.string(),
   status: z.string(),
+  defaultLocale: z.string().nullable().default(null),
   branding: publicTenantBrandingSchema.default(tenantBrandingDefaults),
 });
 export type ResolvedTenant = z.infer<typeof resolvedTenantSchema>;

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { localeSchema } from "./locales.ts";
 import { publicTenantBrandingSchema } from "./tenant-branding.ts";
 
 export const tenantProfileSchema = z.object({
@@ -8,6 +9,7 @@ export const tenantProfileSchema = z.object({
   address: z.string().nullable(),
   website: z.string().nullable(),
   notes: z.string().nullable(),
+  defaultLocale: localeSchema.nullable(),
   updatedAt: z.string(),
 });
 export type TenantProfile = z.infer<typeof tenantProfileSchema>;
@@ -18,6 +20,7 @@ export const updateTenantProfileRequestSchema = z.object({
   address: z.string().trim().max(300).nullable().optional(),
   website: z.string().trim().url().max(300).nullable().optional(),
   notes: z.string().trim().max(2_000).nullable().optional(),
+  defaultLocale: localeSchema.nullable().optional(),
 });
 export type UpdateTenantProfileRequest = z.infer<
   typeof updateTenantProfileRequestSchema

@@ -1,4 +1,5 @@
 export * from "./roles.ts";
+export * from "./locales.ts";
 export * from "./auth.ts";
 export * from "./members.ts";
 export * from "./incidents.ts";

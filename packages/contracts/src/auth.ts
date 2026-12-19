@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { localeSchema } from "./locales.ts";
 import { ROLES } from "./roles.ts";
 
 export const loginRequestSchema = z.object({
@@ -17,8 +18,14 @@ export const sessionUserSchema = z.object({
   role: z.enum(ROLES),
   permissions: z.array(z.string()),
   platformAdmin: z.boolean(),
+  locale: z.string().nullable(),
 });
 export type SessionUser = z.infer<typeof sessionUserSchema>;
+
+export const updateUserLocaleRequestSchema = z.object({
+  locale: localeSchema,
+});
+export type UpdateUserLocaleRequest = z.infer<typeof updateUserLocaleRequestSchema>;
 
 export const accessTokenClaimsSchema = z.object({
   sub: z.string().uuid(),
