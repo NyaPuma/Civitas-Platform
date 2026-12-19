@@ -128,6 +128,34 @@ a:hover {
   color: var(--ink);
 }
 
+.locale-bar {
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  font-size: 0.88rem;
+  gap: 1rem;
+  justify-content: space-between;
+  margin: 0 auto;
+  max-width: 1160px;
+  padding: 0.55rem 1.25rem;
+}
+
+.locale-switcher {
+  align-items: center;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.locale-switcher select {
+  background: #fffdf8;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--ink);
+  font: inherit;
+  min-height: 40px;
+  padding: 0.35rem 0.5rem;
+}
+
 .shell {
   margin: 0 auto;
   max-width: 1160px;

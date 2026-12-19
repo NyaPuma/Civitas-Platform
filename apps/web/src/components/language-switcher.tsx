@@ -1,0 +1,30 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { SUPPORTED_LOCALES, type LocaleCode } from "@civitas/contracts";
+
+export function LanguageSwitcher({ locale }: { locale: LocaleCode }) {
+  const router = useRouter();
+
+  async function onChange(event: React.ChangeEvent<HTMLSelectElement>) {
+    await fetch("/api/locale", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ locale: event.target.value }),
+    });
+    router.refresh();
+  }
+
+  return (
+    <label className="locale-switcher">
+      <span>Language</span>
+      <select value={locale} onChange={onChange} aria-label="Language">
+        {SUPPORTED_LOCALES.map((supported) => (
+          <option key={supported.code} value={supported.code}>
+            {supported.nativeName}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}

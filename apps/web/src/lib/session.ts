@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { cookies } from "next/headers";
 import type { SessionUser } from "@civitas/contracts";
 import { identityUrl } from "./env.ts";
@@ -10,8 +11,12 @@ export async function getAccessToken(): Promise<string | null> {
   return store.get(ACCESS_COOKIE)?.value ?? null;
 }
 
-/** Live session check against the identity service (membership revalidated). */
-export async function getSession(): Promise<SessionUser | null> {
+/**
+ * Live session check against the identity service (membership revalidated).
+ * Memoized per request via React `cache()`: the i18n request config and
+ * pages share one `/auth/me` fetch per render, with no cross-request reuse.
+ */
+export const getSession = cache(async (): Promise<SessionUser | null> => {
   const token = await getAccessToken();
   if (!token) return null;
   try {
@@ -25,7 +30,7 @@ export async function getSession(): Promise<SessionUser | null> {
   } catch {
     return null;
   }
-}
+});
 
 export function canWrite(session: SessionUser | null): boolean {
   return session?.permissions.includes("incidents:write") ?? false;

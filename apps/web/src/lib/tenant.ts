@@ -8,6 +8,7 @@ export interface WebTenant {
   slug: string;
   name: string;
   status: string;
+  defaultLocale: string | null;
   branding: PublicTenantBranding;
 }
 

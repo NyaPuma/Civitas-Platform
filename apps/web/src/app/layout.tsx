@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Atkinson_Hyperlegible, Source_Serif_4 } from "next/font/google";
+import { NextIntlClientProvider } from "next-intl";
+import { getLocale, getMessages } from "next-intl/server";
+import type { LocaleCode } from "@civitas/contracts";
+import { isRtlLocale } from "@civitas/contracts";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "./globals.css";
+import { LanguageSwitcher } from "@/components/language-switcher";
 import { brandingStyle } from "@/lib/branding";
 import { resolveTenant } from "@/lib/tenant";
 
@@ -25,14 +30,29 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
-  const tenant = await resolveTenant();
+  const [tenant, resolvedLocale, messages] = await Promise.all([
+    resolveTenant(),
+    getLocale(),
+    getMessages(),
+  ]);
+  // The request config only ever returns a negotiated, supported locale.
+  const locale = resolvedLocale as LocaleCode;
   return (
     <html
-      lang="en"
+      lang={locale}
+      dir={isRtlLocale(locale) ? "rtl" : "ltr"}
       className={`${atkinson.variable} ${sourceSerif.variable}`}
       style={tenant ? brandingStyle(tenant.branding) : undefined}
     >
-      <body>{children}</body>
+      <body>
+        <NextIntlClientProvider locale={locale} messages={messages}>
+          <div className="locale-bar">
+            <span>{tenant?.name ?? "Civitas"}</span>
+            <LanguageSwitcher locale={locale} />
+          </div>
+          {children}
+        </NextIntlClientProvider>
+      </body>
     </html>
   );
 }
