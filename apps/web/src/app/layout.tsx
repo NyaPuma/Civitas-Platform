@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Atkinson_Hyperlegible, Source_Serif_4 } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
-import { getLocale, getMessages } from "next-intl/server";
+import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import type { LocaleCode } from "@civitas/contracts";
 import { isRtlLocale } from "@civitas/contracts";
 import "maplibre-gl/dist/maplibre-gl.css";
@@ -24,10 +24,13 @@ const sourceSerif = Source_Serif_4({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: "Civitas",
-  description: "Municipal operations and public information platform",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("common");
+  return {
+    title: "Civitas",
+    description: t("appDescription"),
+  };
+}
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const [tenant, resolvedLocale, messages] = await Promise.all([

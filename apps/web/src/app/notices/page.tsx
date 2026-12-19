@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 import { NoticeBoard } from "@/components/notice-board";
 import { fetchNotices } from "@/lib/content";
 import { getAccessToken, getSession } from "@/lib/session";
@@ -7,13 +8,14 @@ import { resolveTenant } from "@/lib/tenant";
 export const dynamic = "force-dynamic";
 
 export default async function NoticesPage() {
+  const t = await getTranslations();
   const tenant = await resolveTenant();
   if (!tenant) {
     return (
       <main className="shell">
         <section className="card empty-state">
-          <h1>Unknown municipality</h1>
-          <p>This address is not linked to a municipality.</p>
+          <h1>{t("errors.unknownMunicipality")}</h1>
+          <p>{t("errors.unknownMunicipalityBody")}</p>
         </section>
       </main>
     );
@@ -25,10 +27,10 @@ export default async function NoticesPage() {
       <main className="shell narrow">
         <section className="card">
           <p className="eyebrow">{tenant.name}</p>
-          <h1>Notices</h1>
-          <p>Sign in to manage municipal notices.</p>
+          <h1>{t("notices.title")}</h1>
+          <p>{t("notices.signInToManage")}</p>
           <Link className="button" href="/login">
-            Sign in
+            {t("common.signIn")}
           </Link>
         </section>
       </main>
@@ -39,19 +41,19 @@ export default async function NoticesPage() {
     <main className="shell">
       <header className="masthead">
         <div>
-          <p className="eyebrow">Municipal administration</p>
+          <p className="eyebrow">{t("common.municipalAdministration")}</p>
           <h1>{tenant.name}</h1>
         </div>
         <nav className="masthead-actions">
           <Link className="button ghost" href="/">
-            Dashboard
+            {t("nav.dashboard")}
           </Link>
           <Link className="button ghost" href="/resources">
-            Resources
+            {t("nav.resources")}
           </Link>
           {session.permissions.includes("admin:manage") ? (
             <Link className="button ghost" href="/team">
-              Team
+              {t("nav.team")}
             </Link>
           ) : null}
         </nav>
@@ -59,11 +61,8 @@ export default async function NoticesPage() {
       <section className="card">
         <div className="card-header">
           <div>
-            <h2>Municipal notices</h2>
-            <p className="muted">
-              Drafts are private. Only published public notices appear on the
-              citizen portal.
-            </p>
+            <h2>{t("notices.boardTitle")}</h2>
+            <p className="muted">{t("notices.boardBody")}</p>
           </div>
           <span className="badge">{session.role.replace("_", " ")}</span>
         </div>

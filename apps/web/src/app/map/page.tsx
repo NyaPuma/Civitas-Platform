@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 import { MapExplorer } from "@/components/map-explorer";
 import { basemapConfig, realtimePort } from "@/lib/env";
 import { fetchLayers, fetchSupportPoints } from "@/lib/geospatial";
@@ -8,13 +9,14 @@ import { resolveTenant } from "@/lib/tenant";
 export const dynamic = "force-dynamic";
 
 export default async function MapPage() {
+  const t = await getTranslations();
   const tenant = await resolveTenant();
   if (!tenant) {
     return (
       <main className="shell">
         <section className="card empty-state">
-          <h1>Unknown municipality</h1>
-          <p>This address is not linked to a municipality.</p>
+          <h1>{t("errors.unknownMunicipality")}</h1>
+          <p>{t("errors.unknownMunicipalityBody")}</p>
         </section>
       </main>
     );
@@ -26,10 +28,10 @@ export default async function MapPage() {
       <main className="shell narrow">
         <section className="card">
           <p className="eyebrow">{tenant.name}</p>
-          <h1>Operational map</h1>
-          <p>Sign in to view geographic layers for your municipality.</p>
+          <h1>{t("map.title")}</h1>
+          <p>{t("map.signInToView")}</p>
           <Link className="button" href="/login">
-            Sign in
+            {t("common.signIn")}
           </Link>
         </section>
       </main>
@@ -41,22 +43,20 @@ export default async function MapPage() {
     <main className="shell">
       <header className="masthead">
         <div>
-          <p className="eyebrow">Municipal operations</p>
+          <p className="eyebrow">{t("common.municipalOperations")}</p>
           <h1>{tenant.name}</h1>
         </div>
         <nav className="masthead-actions">
           <Link className="button ghost" href="/">
-            Dashboard
+            {t("nav.dashboard")}
           </Link>
         </nav>
       </header>
       <section className="card">
         <div className="card-header">
           <div>
-            <h2>Operational map</h2>
-            <p className="muted">
-              Tenant-scoped layers, viewport queries and live updates.
-            </p>
+            <h2>{t("map.title")}</h2>
+            <p className="muted">{t("map.body")}</p>
           </div>
           <span className="badge">{session.role.replace("_", " ")}</span>
         </div>

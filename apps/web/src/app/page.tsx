@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { getLocale, getTranslations } from "next-intl/server";
+import type { LocaleCode } from "@civitas/contracts";
+import { formatDateTime } from "@/lib/format";
 import { realtimePort } from "@/lib/env";
 import { fetchIncidents } from "@/lib/operations";
 import { fetchPublicDocuments, fetchPublicNotices } from "@/lib/content";
@@ -9,24 +12,17 @@ import { OperationalFeed } from "@/components/operational-feed";
 
 export const dynamic = "force-dynamic";
 
-const noticeDateFormat = new Intl.DateTimeFormat("en-GB", {
-  dateStyle: "short",
-  timeStyle: "short",
-  timeZone: "UTC",
-});
-
 export default async function HomePage() {
+  const t = await getTranslations();
+  const locale = (await getLocale()) as LocaleCode;
   const tenant = await resolveTenant();
   if (!tenant) {
     return (
       <main className="shell">
         <section className="card empty-state">
           <p className="eyebrow">Civitas</p>
-          <h1>Unknown municipality</h1>
-          <p>
-            This address is not linked to a municipality. Check the URL or
-            contact your municipal administrator.
-          </p>
+          <h1>{t("errors.unknownMunicipality")}</h1>
+          <p>{t("home.unknownMunicipalityHint")}</p>
         </section>
       </main>
     );
@@ -36,8 +32,8 @@ export default async function HomePage() {
       <main className="shell">
         <section className="card empty-state">
           <p className="eyebrow">{tenant.name}</p>
-          <h1>Service unavailable</h1>
-          <p>This municipality&apos;s platform is currently suspended.</p>
+          <h1>{t("errors.serviceUnavailable")}</h1>
+          <p>{t("errors.serviceSuspended")}</p>
         </section>
       </main>
     );
@@ -49,17 +45,19 @@ export default async function HomePage() {
   const publicNotices = await fetchPublicNotices();
   const publicDocuments = await fetchPublicDocuments();
   const tenantInfo = await fetchPublicTenantInfo();
+  const noticeDate = (value: string) =>
+    formatDateTime(locale, new Date(value));
 
   return (
     <main className="shell">
       <header className="masthead">
         <div>
-          <p className="eyebrow">Municipal operations</p>
+          <p className="eyebrow">{t("common.municipalOperations")}</p>
           <h1>{tenant.name}</h1>
           {tenantInfo?.emergencyPhone || tenantInfo?.email ? (
             <p className="muted">
               {tenantInfo.emergencyPhone
-                ? `Emergency: ${tenantInfo.emergencyPhone}`
+                ? t("home.emergency", { phone: tenantInfo.emergencyPhone })
                 : ""}
               {tenantInfo.emergencyPhone && tenantInfo.email ? " · " : ""}
               {tenantInfo.email ?? ""}
@@ -68,73 +66,73 @@ export default async function HomePage() {
         </div>
         <nav className="masthead-actions">
           <Link className="button ghost" href="/support-points">
-            Support points
+            {t("nav.supportPoints")}
           </Link>
           <Link className="button ghost" href="/risks">
-            Risks
+            {t("nav.risks")}
           </Link>
           {session ? (
             <>
               <Link className="button ghost" href="/map">
-                Operational map
+                {t("nav.operationalMap")}
               </Link>
               {session.permissions.includes("territorial:read") ? (
                 <Link className="button ghost" href="/territorial">
-                  Territorial
+                  {t("nav.territorial")}
                 </Link>
               ) : null}
               <Link className="button ghost" href="/resources">
-                Resources
+                {t("nav.resources")}
               </Link>
               <Link className="button ghost" href="/notices">
-                Notices
+                {t("nav.notices")}
               </Link>
               <Link className="button ghost" href="/documents">
-                Documents
+                {t("nav.documents")}
               </Link>
               {session.permissions.includes("support-points:read") ? (
                 <Link className="button ghost" href="/support-points/manage">
-                  Support points
+                  {t("nav.supportPoints")}
                 </Link>
               ) : null}
               {session.permissions.includes("admin:manage") ? (
                 <Link className="button ghost" href="/team">
-                  Team
+                  {t("nav.team")}
                 </Link>
               ) : null}
               {session.permissions.includes("admin:manage") ? (
                 <>
                   <Link className="button ghost" href="/settings">
-                    Settings
+                    {t("nav.settings")}
                   </Link>
                   <Link className="button ghost" href="/audit">
-                    Audit
+                    {t("nav.audit")}
                   </Link>
                 </>
               ) : null}
               {session.platformAdmin ? (
                 <Link className="button ghost" href="/platform">
-                  Platform
+                  {t("nav.platform")}
                 </Link>
               ) : null}
               <form action="/api/auth/logout" method="post">
                 <button className="button ghost" type="submit">
-                  Sign out
+                  {t("common.signOut")}
                 </button>
               </form>
             </>
           ) : (
             <Link className="button" href="/login">
-              Sign in
+              {t("common.signIn")}
             </Link>
           )}
         </nav>
       </header>
 
       <section className="card" aria-labelledby="notices-heading">
-        <h2 id="notices-heading">Public notices</h2>
+        <h2 id="notices-heading">{t("home.publicNotices")}</h2>
         {publicNotices.items.length === 0 ? (
-          <p className="muted">No active public notices.</p>
+          <p className="muted">{t("home.noPublicNotices")}</p>
         ) : (
           <ul className="notice-list">
             {publicNotices.items.map((notice) => (
@@ -148,10 +146,16 @@ export default async function HomePage() {
                 <p>{notice.body}</p>
                 <span className="muted">
                   {notice.publishedAt
-                    ? `Published ${noticeDateFormat.format(new Date(notice.publishedAt))} UTC`
-                    : `From ${noticeDateFormat.format(new Date(notice.startsAt))} UTC`}
+                    ? t("home.noticePublished", {
+                        date: noticeDate(notice.publishedAt),
+                      })
+                    : t("home.noticeFrom", {
+                        date: noticeDate(notice.startsAt),
+                      })}
                   {notice.endsAt
-                    ? ` · until ${noticeDateFormat.format(new Date(notice.endsAt))} UTC`
+                    ? ` · ${t("home.noticeUntil", {
+                        date: noticeDate(notice.endsAt),
+                      })}`
                     : ""}
                 </span>
               </li>
@@ -161,9 +165,9 @@ export default async function HomePage() {
       </section>
 
       <section className="card" aria-labelledby="public-documents-heading">
-        <h2 id="public-documents-heading">Public documents</h2>
+        <h2 id="public-documents-heading">{t("home.publicDocuments")}</h2>
         {publicDocuments.items.length === 0 ? (
-          <p className="muted">No documents have been published yet.</p>
+          <p className="muted">{t("home.noPublicDocuments")}</p>
         ) : (
           <ul className="resource-list">
             {publicDocuments.items.map((document) => (
@@ -174,7 +178,7 @@ export default async function HomePage() {
                   <span className="muted">{document.filename}</span>
                 </div>
                 <a className="button ghost" href={document.url}>
-                  Download
+                  {t("home.download")}
                 </a>
               </li>
             ))}
@@ -186,7 +190,7 @@ export default async function HomePage() {
         <section className="card">
           <div className="card-header">
             <div>
-              <h2>Operational feed</h2>
+              <h2>{t("dashboard.feedTitle")}</h2>
               <p className="muted">
                 {session.displayName} · {session.email}
               </p>
@@ -201,11 +205,8 @@ export default async function HomePage() {
         </section>
       ) : (
         <section className="card">
-          <h2>Municipal staff area</h2>
-          <p>
-            Sign in with your municipality account to view the operational
-            dashboard and live incident updates.
-          </p>
+          <h2>{t("home.staffArea")}</h2>
+          <p>{t("home.staffAreaBody")}</p>
         </section>
       )}
     </main>

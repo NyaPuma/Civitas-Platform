@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 import { ResourceBoard } from "@/components/resource-board";
 import { realtimePort } from "@/lib/env";
 import { fetchResources } from "@/lib/operations";
@@ -8,13 +9,14 @@ import { resolveTenant } from "@/lib/tenant";
 export const dynamic = "force-dynamic";
 
 export default async function ResourcesPage() {
+  const t = await getTranslations();
   const tenant = await resolveTenant();
   if (!tenant) {
     return (
       <main className="shell">
         <section className="card empty-state">
-          <h1>Unknown municipality</h1>
-          <p>This address is not linked to a municipality.</p>
+          <h1>{t("errors.unknownMunicipality")}</h1>
+          <p>{t("errors.unknownMunicipalityBody")}</p>
         </section>
       </main>
     );
@@ -26,10 +28,10 @@ export default async function ResourcesPage() {
       <main className="shell narrow">
         <section className="card">
           <p className="eyebrow">{tenant.name}</p>
-          <h1>Resources</h1>
-          <p>Sign in to manage municipal resources and availability.</p>
+          <h1>{t("resources.title")}</h1>
+          <p>{t("resources.signInToManage")}</p>
           <Link className="button" href="/login">
-            Sign in
+            {t("common.signIn")}
           </Link>
         </section>
       </main>
@@ -40,25 +42,23 @@ export default async function ResourcesPage() {
     <main className="shell">
       <header className="masthead">
         <div>
-          <p className="eyebrow">Municipal operations</p>
+          <p className="eyebrow">{t("common.municipalOperations")}</p>
           <h1>{tenant.name}</h1>
         </div>
         <nav className="masthead-actions">
           <Link className="button ghost" href="/">
-            Dashboard
+            {t("nav.dashboard")}
           </Link>
           <Link className="button ghost" href="/map">
-            Map
+            {t("nav.map")}
           </Link>
         </nav>
       </header>
       <section className="card">
         <div className="card-header">
           <div>
-            <h2>Resources and teams</h2>
-            <p className="muted">
-              Vehicles, teams, equipment and facilities with live availability.
-            </p>
+            <h2>{t("resources.boardTitle")}</h2>
+            <p className="muted">{t("resources.boardBody")}</p>
           </div>
           <span className="badge">{session.role.replace("_", " ")}</span>
         </div>

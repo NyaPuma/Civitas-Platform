@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 import { TerritorialWorkspace } from "@/components/territorial-workspace";
 import { basemapConfig, realtimePort } from "@/lib/env";
 import { fetchTerritorialAssessments } from "@/lib/geospatial";
@@ -8,13 +9,14 @@ import { resolveTenant } from "@/lib/tenant";
 export const dynamic = "force-dynamic";
 
 export default async function TerritorialPage() {
+  const t = await getTranslations();
   const tenant = await resolveTenant();
   if (!tenant) {
     return (
       <main className="shell">
         <section className="card empty-state">
-          <h1>Unknown municipality</h1>
-          <p>This address is not linked to a municipality.</p>
+          <h1>{t("errors.unknownMunicipality")}</h1>
+          <p>{t("errors.unknownMunicipalityBody")}</p>
         </section>
       </main>
     );
@@ -26,13 +28,10 @@ export default async function TerritorialPage() {
       <main className="shell narrow">
         <section className="card">
           <p className="eyebrow">{tenant.name}</p>
-          <h1>Territorial assessments</h1>
-          <p>
-            Sign in to analyse development sites against municipal layers and
-            risks.
-          </p>
+          <h1>{t("territorial.title")}</h1>
+          <p>{t("territorial.signInToAnalyse")}</p>
           <Link className="button" href="/login">
-            Sign in
+            {t("common.signIn")}
           </Link>
         </section>
       </main>
@@ -43,8 +42,8 @@ export default async function TerritorialPage() {
       <main className="shell narrow">
         <section className="card">
           <p className="eyebrow">{tenant.name}</p>
-          <h1>Territorial assessments</h1>
-          <p>Your account does not have access to territorial assessments.</p>
+          <h1>{t("territorial.title")}</h1>
+          <p>{t("territorial.noAccess")}</p>
         </section>
       </main>
     );
@@ -55,27 +54,23 @@ export default async function TerritorialPage() {
     <main className="shell">
       <header className="masthead">
         <div>
-          <p className="eyebrow">Territorial intelligence</p>
+          <p className="eyebrow">{t("common.territorialIntelligence")}</p>
           <h1>{tenant.name}</h1>
         </div>
         <nav className="masthead-actions">
           <Link className="button ghost" href="/">
-            Dashboard
+            {t("nav.dashboard")}
           </Link>
           <Link className="button ghost" href="/map">
-            Operational map
+            {t("nav.operationalMap")}
           </Link>
         </nav>
       </header>
       <section className="card">
         <div className="card-header">
           <div>
-            <h2>Territorial assessments</h2>
-            <p className="muted">
-              Draw a site or paste a GeoJSON polygon to measure it in the
-              official projection and list overlaps with municipal layers and
-              risks.
-            </p>
+            <h2>{t("territorial.title")}</h2>
+            <p className="muted">{t("territorial.body")}</p>
           </div>
           <span className="badge">{session.role.replace("_", " ")}</span>
         </div>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 import { SupportPointBoard } from "@/components/support-point-board";
 import { fetchSupportPoints } from "@/lib/geospatial";
 import { getAccessToken, getSession } from "@/lib/session";
@@ -7,13 +8,14 @@ import { resolveTenant } from "@/lib/tenant";
 export const dynamic = "force-dynamic";
 
 export default async function ManageSupportPointsPage() {
+  const t = await getTranslations();
   const tenant = await resolveTenant();
   if (!tenant) {
     return (
       <main className="shell">
         <section className="card empty-state">
-          <h1>Unknown municipality</h1>
-          <p>This address is not linked to a municipality.</p>
+          <h1>{t("errors.unknownMunicipality")}</h1>
+          <p>{t("errors.unknownMunicipalityBody")}</p>
         </section>
       </main>
     );
@@ -25,10 +27,10 @@ export default async function ManageSupportPointsPage() {
       <main className="shell narrow">
         <section className="card">
           <p className="eyebrow">{tenant.name}</p>
-          <h1>Support points</h1>
-          <p>Sign in to manage support points.</p>
+          <h1>{t("supportPoints.title")}</h1>
+          <p>{t("supportPoints.signInToManage")}</p>
           <Link className="button" href="/login">
-            Sign in
+            {t("common.signIn")}
           </Link>
         </section>
       </main>
@@ -38,10 +40,10 @@ export default async function ManageSupportPointsPage() {
     return (
       <main className="shell narrow">
         <section className="card">
-          <h1>Support points</h1>
-          <p>You do not have permission to manage support points.</p>
+          <h1>{t("supportPoints.title")}</h1>
+          <p>{t("supportPoints.noPermission")}</p>
           <Link className="button ghost" href="/">
-            Back to dashboard
+            {t("common.backToDashboard")}
           </Link>
         </section>
       </main>
@@ -52,26 +54,23 @@ export default async function ManageSupportPointsPage() {
     <main className="shell">
       <header className="masthead">
         <div>
-          <p className="eyebrow">Municipal administration</p>
+          <p className="eyebrow">{t("common.municipalAdministration")}</p>
           <h1>{tenant.name}</h1>
         </div>
         <nav className="masthead-actions">
           <Link className="button ghost" href="/">
-            Dashboard
+            {t("nav.dashboard")}
           </Link>
           <Link className="button ghost" href="/support-points">
-            Public list
+            {t("nav.publicList")}
           </Link>
         </nav>
       </header>
       <section className="card">
         <div className="card-header">
           <div>
-            <h2>Support points</h2>
-            <p className="muted">
-              Shelters, meeting points, facilities and stations. Only active
-              points appear on the public list.
-            </p>
+            <h2>{t("supportPoints.title")}</h2>
+            <p className="muted">{t("supportPoints.manageBody")}</p>
           </div>
           <span className="badge">{session.role.replace("_", " ")}</span>
         </div>

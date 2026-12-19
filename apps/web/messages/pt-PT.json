@@ -1,0 +1,155 @@
+{
+  "common": {
+    "appDescription": "Plataforma de operações municipais e informação pública",
+    "signIn": "Iniciar sessão",
+    "signOut": "Terminar sessão",
+    "backToDashboard": "Voltar ao painel",
+    "municipalOperations": "Operações municipais",
+    "publicInformation": "Informação pública",
+    "municipalAdministration": "Administração municipal",
+    "territorialIntelligence": "Inteligência territorial",
+    "platformAdministration": "Administração da plataforma"
+  },
+  "nav": {
+    "home": "Início",
+    "dashboard": "Painel",
+    "map": "Mapa",
+    "operationalMap": "Mapa operacional",
+    "territorial": "Territorial",
+    "resources": "Recursos",
+    "risks": "Riscos",
+    "supportPoints": "Pontos de apoio",
+    "notices": "Avisos",
+    "documents": "Documentos",
+    "team": "Equipa",
+    "settings": "Definições",
+    "audit": "Auditoria",
+    "platform": "Plataforma",
+    "publicList": "Lista pública"
+  },
+  "home": {
+    "unknownMunicipalityHint": "Este endereço não está associado a um município. Verifique o URL ou contacte o administrador municipal.",
+    "emergency": "Emergência: {phone}",
+    "publicNotices": "Avisos públicos",
+    "noPublicNotices": "Não existem avisos públicos ativos.",
+    "noticePublished": "Publicado {date}",
+    "noticeFrom": "Desde {date}",
+    "noticeUntil": "até {date}",
+    "publicDocuments": "Documentos públicos",
+    "noPublicDocuments": "Ainda não foi publicado qualquer documento.",
+    "download": "Transferir",
+    "staffArea": "Área reservada aos serviços municipais",
+    "staffAreaBody": "Inicie sessão com a conta do seu município para ver o painel operacional e as atualizações de incidentes em tempo real."
+  },
+  "login": {
+    "body": "Utilize a conta emitida pelo seu município."
+  },
+  "dashboard": {
+    "feedTitle": "Fluxo operacional"
+  },
+  "incidents": {
+    "title": "Incidente",
+    "signInToView": "Inicie sessão para ver incidentes operacionais.",
+    "details": "Detalhes do incidente",
+    "reported": "Registado {date} · versão {version}",
+    "history": "Histórico",
+    "statusChanged": "estado alterado",
+    "unknownStatus": "desconhecido",
+    "historyMeta": "{date} · autor {actor}"
+  },
+  "resources": {
+    "title": "Recursos",
+    "signInToManage": "Inicie sessão para gerir recursos e disponibilidade municipais.",
+    "boardTitle": "Recursos e equipas",
+    "boardBody": "Veículos, equipas, equipamentos e instalações com disponibilidade em tempo real."
+  },
+  "risks": {
+    "catalogueTitle": "Catálogo de riscos",
+    "catalogueBody": "Perigos identificados para este município e as medidas em vigor.",
+    "empty": "Não foi publicado qualquer risco.",
+    "manageTitle": "Gerir riscos",
+    "manageBody": "Os rascunhos são privados. Apenas os riscos publicados aparecem acima."
+  },
+  "supportPoints": {
+    "title": "Pontos de apoio",
+    "publicBody": "Abrigos, pontos de encontro e unidades de saúde disponibilizados pelo município. Os contactos só são apresentados quando publicados.",
+    "empty": "Não existe qualquer ponto de apoio publicado.",
+    "addressNotPublished": "Endereço não publicado",
+    "capacity": "capacidade {capacity}",
+    "signInToManage": "Inicie sessão para gerir pontos de apoio.",
+    "noPermission": "Não tem permissão para gerir pontos de apoio.",
+    "manageBody": "Abrigos, pontos de encontro, instalações e quartéis. Apenas os pontos ativos aparecem na lista pública.",
+    "kinds": {
+      "shelter": "Abrigos",
+      "meetingPoint": "Pontos de encontro",
+      "healthFacility": "Unidades de saúde",
+      "fireStation": "Quartéis de bombeiros",
+      "policeStation": "Esquadras de polícia",
+      "other": "Outros pontos de apoio"
+    }
+  },
+  "map": {
+    "title": "Mapa operacional",
+    "signInToView": "Inicie sessão para ver as camadas geográficas do seu município.",
+    "body": "Camadas por município, consultas da área visível e atualizações em tempo real."
+  },
+  "territorial": {
+    "title": "Avaliações territoriais",
+    "signInToAnalyse": "Inicie sessão para analisar terrenos para desenvolvimento face às camadas e aos riscos municipais.",
+    "noAccess": "A sua conta não tem acesso às avaliações territoriais.",
+    "body": "Desenhe um terreno ou cole um polígono GeoJSON para o medir na projeção oficial e listar as sobreposições com camadas e riscos municipais."
+  },
+  "documents": {
+    "title": "Documentos",
+    "signInToManage": "Inicie sessão para gerir documentos municipais.",
+    "boardTitle": "Documentos e multimédia",
+    "boardBody": "Os ficheiros são guardados no armazenamento de objetos no espaço do município e transferidos através de ligações assinadas de curta duração."
+  },
+  "notices": {
+    "title": "Avisos",
+    "signInToManage": "Inicie sessão para gerir avisos municipais.",
+    "boardTitle": "Avisos municipais",
+    "boardBody": "Os rascunhos são privados. Apenas os avisos públicos publicados aparecem no portal do cidadão."
+  },
+  "team": {
+    "title": "Equipa",
+    "signInToManage": "Inicie sessão para gerir utilizadores e funções municipais.",
+    "noPermission": "Não tem permissão para gerir membros deste município.",
+    "boardTitle": "Equipa e funções",
+    "boardBody": "Membros deste município. O último administrador não pode ser removido nem despromovido."
+  },
+  "settings": {
+    "title": "Definições",
+    "signInToManage": "Inicie sessão para gerir as definições do seu município.",
+    "profileUnavailable": "Não foi possível carregar o perfil do município.",
+    "profileTitle": "Perfil do município",
+    "profileBody": "Contactos públicos apresentados no portal do cidadão. As notas internas nunca são publicadas.",
+    "brandingTitle": "Identidade visual",
+    "brandingBody": "Cores, tipo de letra e logótipo que identificam este município, aplicados no portal e na área de administração.",
+    "brandingUnavailable": "Não foi possível carregar a identidade visual."
+  },
+  "platform": {
+    "title": "Administração da plataforma",
+    "signInPrompt": "Inicie sessão com uma conta de administrador da plataforma.",
+    "restricted": "Esta área está restrita aos administradores da plataforma.",
+    "municipalitiesTitle": "Municípios",
+    "lifecycleTitle": "Ciclo de vida do município",
+    "lifecycleBody": "Suspender um município termina a sessão dos seus membros, bloqueia o início de sessão e rejeita ligações em tempo real. Os dados operacionais mantêm-se intactos.",
+    "adminBadge": "administrador da plataforma"
+  },
+  "audit": {
+    "title": "Registo de auditoria",
+    "signInPrompt": "Inicie sessão para consultar o registo de auditoria.",
+    "adminOnly": "Apenas os administradores do município podem consultar o registo de auditoria.",
+    "eventsTitle": "Eventos de domínio registados",
+    "eventsBody": "Eventos duradouros projetados para este município, os mais recentes primeiro.",
+    "empty": "Ainda não existem eventos de auditoria registados.",
+    "eventMeta": "{aggregateType} {aggregateId} · v{aggregateVersion} · autor {actorId}"
+  },
+  "errors": {
+    "unknownMunicipality": "Município desconhecido",
+    "unknownMunicipalityBody": "Este endereço não está associado a um município.",
+    "serviceUnavailable": "Serviço indisponível",
+    "serviceSuspended": "A plataforma deste município está atualmente suspensa."
+  }
+}

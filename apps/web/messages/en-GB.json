@@ -1,1 +1,155 @@
-{}
+{
+  "common": {
+    "appDescription": "Municipal operations and public information platform",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "backToDashboard": "Back to dashboard",
+    "municipalOperations": "Municipal operations",
+    "publicInformation": "Public information",
+    "municipalAdministration": "Municipal administration",
+    "territorialIntelligence": "Territorial intelligence",
+    "platformAdministration": "Platform administration"
+  },
+  "nav": {
+    "home": "Home",
+    "dashboard": "Dashboard",
+    "map": "Map",
+    "operationalMap": "Operational map",
+    "territorial": "Territorial",
+    "resources": "Resources",
+    "risks": "Risks",
+    "supportPoints": "Support points",
+    "notices": "Notices",
+    "documents": "Documents",
+    "team": "Team",
+    "settings": "Settings",
+    "audit": "Audit",
+    "platform": "Platform",
+    "publicList": "Public list"
+  },
+  "home": {
+    "unknownMunicipalityHint": "This address is not linked to a municipality. Check the URL or contact your municipal administrator.",
+    "emergency": "Emergency: {phone}",
+    "publicNotices": "Public notices",
+    "noPublicNotices": "No active public notices.",
+    "noticePublished": "Published {date}",
+    "noticeFrom": "From {date}",
+    "noticeUntil": "until {date}",
+    "publicDocuments": "Public documents",
+    "noPublicDocuments": "No documents have been published yet.",
+    "download": "Download",
+    "staffArea": "Municipal staff area",
+    "staffAreaBody": "Sign in with your municipality account to view the operational dashboard and live incident updates."
+  },
+  "login": {
+    "body": "Use the account issued by your municipality."
+  },
+  "dashboard": {
+    "feedTitle": "Operational feed"
+  },
+  "incidents": {
+    "title": "Incident",
+    "signInToView": "Sign in to view operational incidents.",
+    "details": "Incident details",
+    "reported": "Reported {date} · version {version}",
+    "history": "History",
+    "statusChanged": "status changed",
+    "unknownStatus": "unknown",
+    "historyMeta": "{date} · actor {actor}"
+  },
+  "resources": {
+    "title": "Resources",
+    "signInToManage": "Sign in to manage municipal resources and availability.",
+    "boardTitle": "Resources and teams",
+    "boardBody": "Vehicles, teams, equipment and facilities with live availability."
+  },
+  "risks": {
+    "catalogueTitle": "Risk catalogue",
+    "catalogueBody": "Hazards identified for this municipality and the measures in place.",
+    "empty": "No risks have been published.",
+    "manageTitle": "Manage risks",
+    "manageBody": "Drafts are private. Only published risks appear above."
+  },
+  "supportPoints": {
+    "title": "Support points",
+    "publicBody": "Shelters, meeting points and health facilities made available by the municipality. Contacts are shown only where published.",
+    "empty": "No support points are published.",
+    "addressNotPublished": "Address not published",
+    "capacity": "capacity {capacity}",
+    "signInToManage": "Sign in to manage support points.",
+    "noPermission": "You do not have permission to manage support points.",
+    "manageBody": "Shelters, meeting points, facilities and stations. Only active points appear on the public list.",
+    "kinds": {
+      "shelter": "Shelters",
+      "meetingPoint": "Meeting points",
+      "healthFacility": "Health facilities",
+      "fireStation": "Fire stations",
+      "policeStation": "Police stations",
+      "other": "Other support points"
+    }
+  },
+  "map": {
+    "title": "Operational map",
+    "signInToView": "Sign in to view geographic layers for your municipality.",
+    "body": "Tenant-scoped layers, viewport queries and live updates."
+  },
+  "territorial": {
+    "title": "Territorial assessments",
+    "signInToAnalyse": "Sign in to analyse development sites against municipal layers and risks.",
+    "noAccess": "Your account does not have access to territorial assessments.",
+    "body": "Draw a site or paste a GeoJSON polygon to measure it in the official projection and list overlaps with municipal layers and risks."
+  },
+  "documents": {
+    "title": "Documents",
+    "signInToManage": "Sign in to manage municipal documents.",
+    "boardTitle": "Documents and media",
+    "boardBody": "Files are stored in object storage under this municipality's namespace and downloaded through short-lived signed links."
+  },
+  "notices": {
+    "title": "Notices",
+    "signInToManage": "Sign in to manage municipal notices.",
+    "boardTitle": "Municipal notices",
+    "boardBody": "Drafts are private. Only published public notices appear on the citizen portal."
+  },
+  "team": {
+    "title": "Team",
+    "signInToManage": "Sign in to manage municipal users and roles.",
+    "noPermission": "You do not have permission to manage members of this municipality.",
+    "boardTitle": "Team and roles",
+    "boardBody": "Members of this municipality. The last administrator cannot be removed or demoted."
+  },
+  "settings": {
+    "title": "Settings",
+    "signInToManage": "Sign in to manage your municipality's settings.",
+    "profileUnavailable": "Could not load the municipality profile.",
+    "profileTitle": "Municipality profile",
+    "profileBody": "Public contact details shown on the citizen portal. Internal notes are never published.",
+    "brandingTitle": "Visual identity",
+    "brandingBody": "Colours, font and logo that identify this municipality, applied across the portal and administration shell.",
+    "brandingUnavailable": "Could not load the visual identity."
+  },
+  "platform": {
+    "title": "Platform administration",
+    "signInPrompt": "Sign in with a platform administrator account.",
+    "restricted": "This area is restricted to platform administrators.",
+    "municipalitiesTitle": "Municipalities",
+    "lifecycleTitle": "Tenant lifecycle",
+    "lifecycleBody": "Suspending a municipality signs out its members, blocks sign-in and rejects live connections. Operational data stays untouched.",
+    "adminBadge": "platform admin"
+  },
+  "audit": {
+    "title": "Audit log",
+    "signInPrompt": "Sign in to inspect the audit trail.",
+    "adminOnly": "Only tenant administrators can read the audit trail.",
+    "eventsTitle": "Recorded domain events",
+    "eventsBody": "Durable events projected for this municipality, newest first.",
+    "empty": "No audit events recorded yet.",
+    "eventMeta": "{aggregateType} {aggregateId} · v{aggregateVersion} · actor {actorId}"
+  },
+  "errors": {
+    "unknownMunicipality": "Unknown municipality",
+    "unknownMunicipalityBody": "This address is not linked to a municipality.",
+    "serviceUnavailable": "Service unavailable",
+    "serviceSuspended": "This municipality's platform is currently suspended."
+  }
+}

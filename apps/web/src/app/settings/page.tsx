@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 import { TenantBrandingForm } from "@/components/tenant-branding-form";
 import { TenantProfileForm } from "@/components/tenant-profile-form";
 import { fetchTenantBranding, fetchTenantProfile } from "@/lib/identity";
@@ -8,6 +9,7 @@ import { resolveTenant } from "@/lib/tenant";
 export const dynamic = "force-dynamic";
 
 export default async function SettingsPage() {
+  const t = await getTranslations();
   const tenant = await resolveTenant();
   const session = await getSession();
   const token = await getAccessToken();
@@ -15,10 +17,10 @@ export default async function SettingsPage() {
     return (
       <main className="shell narrow">
         <section className="card">
-          <h1>Settings</h1>
-          <p>Sign in to manage your municipality&apos;s settings.</p>
+          <h1>{t("settings.title")}</h1>
+          <p>{t("settings.signInToManage")}</p>
           <Link className="button" href="/login">
-            Sign in
+            {t("common.signIn")}
           </Link>
         </section>
       </main>
@@ -32,8 +34,8 @@ export default async function SettingsPage() {
     return (
       <main className="shell narrow">
         <section className="card">
-          <h1>Settings</h1>
-          <p>Could not load the municipality profile.</p>
+          <h1>{t("settings.title")}</h1>
+          <p>{t("settings.profileUnavailable")}</p>
         </section>
       </main>
     );
@@ -43,15 +45,15 @@ export default async function SettingsPage() {
     <main className="shell">
       <header className="masthead">
         <div>
-          <p className="eyebrow">Municipal administration</p>
+          <p className="eyebrow">{t("common.municipalAdministration")}</p>
           <h1>{tenant.name}</h1>
         </div>
         <nav className="masthead-actions">
           <Link className="button ghost" href="/">
-            Dashboard
+            {t("nav.dashboard")}
           </Link>
           <Link className="button ghost" href="/team">
-            Team
+            {t("nav.team")}
           </Link>
         </nav>
       </header>
@@ -59,11 +61,8 @@ export default async function SettingsPage() {
         <section className="card">
           <div className="card-header">
             <div>
-              <h2>Municipality profile</h2>
-              <p className="muted">
-                Public contact details shown on the citizen portal. Internal
-                notes are never published.
-              </p>
+              <h2>{t("settings.profileTitle")}</h2>
+              <p className="muted">{t("settings.profileBody")}</p>
             </div>
             <span className="badge">{session.role.replace("_", " ")}</span>
           </div>
@@ -75,17 +74,14 @@ export default async function SettingsPage() {
         <section className="card">
           <div className="card-header">
             <div>
-              <h2>Visual identity</h2>
-              <p className="muted">
-                Colours, font and logo that identify this municipality,
-                applied across the portal and administration shell.
-              </p>
+              <h2>{t("settings.brandingTitle")}</h2>
+              <p className="muted">{t("settings.brandingBody")}</p>
             </div>
           </div>
           {branding ? (
             <TenantBrandingForm initialBranding={branding} canEdit={canEdit} />
           ) : (
-            <p className="muted">Could not load the visual identity.</p>
+            <p className="muted">{t("settings.brandingUnavailable")}</p>
           )}
         </section>
       </div>
