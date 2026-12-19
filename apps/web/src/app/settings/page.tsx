@@ -1,6 +1,7 @@
 import Link from "next/link";
+import { TenantBrandingForm } from "@/components/tenant-branding-form";
 import { TenantProfileForm } from "@/components/tenant-profile-form";
-import { fetchTenantProfile } from "@/lib/identity";
+import { fetchTenantBranding, fetchTenantProfile } from "@/lib/identity";
 import { getAccessToken, getSession } from "@/lib/session";
 import { resolveTenant } from "@/lib/tenant";
 
@@ -23,7 +24,10 @@ export default async function SettingsPage() {
       </main>
     );
   }
-  const profile = await fetchTenantProfile(token);
+  const [profile, branding] = await Promise.all([
+    fetchTenantProfile(token),
+    fetchTenantBranding(token),
+  ]);
   if (!profile) {
     return (
       <main className="shell narrow">
@@ -34,6 +38,7 @@ export default async function SettingsPage() {
       </main>
     );
   }
+  const canEdit = session.permissions.includes("admin:manage");
   return (
     <main className="shell">
       <header className="masthead">
@@ -50,22 +55,40 @@ export default async function SettingsPage() {
           </Link>
         </nav>
       </header>
-      <section className="card">
-        <div className="card-header">
-          <div>
-            <h2>Municipality profile</h2>
-            <p className="muted">
-              Public contact details shown on the citizen portal. Internal
-              notes are never published.
-            </p>
+      <div className="stack">
+        <section className="card">
+          <div className="card-header">
+            <div>
+              <h2>Municipality profile</h2>
+              <p className="muted">
+                Public contact details shown on the citizen portal. Internal
+                notes are never published.
+              </p>
+            </div>
+            <span className="badge">{session.role.replace("_", " ")}</span>
           </div>
-          <span className="badge">{session.role.replace("_", " ")}</span>
-        </div>
-        <TenantProfileForm
-          initialProfile={profile}
-          canEdit={session.permissions.includes("admin:manage")}
-        />
-      </section>
+          <TenantProfileForm
+            initialProfile={profile}
+            canEdit={canEdit}
+          />
+        </section>
+        <section className="card">
+          <div className="card-header">
+            <div>
+              <h2>Visual identity</h2>
+              <p className="muted">
+                Colours, font and logo applied to this municipality&apos;s
+                portal and administration shell.
+              </p>
+            </div>
+          </div>
+          {branding ? (
+            <TenantBrandingForm initialBranding={branding} canEdit={canEdit} />
+          ) : (
+            <p className="muted">Could not load the visual identity.</p>
+          )}
+        </section>
+      </div>
     </main>
   );
 }
