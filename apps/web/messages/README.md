@@ -4,7 +4,9 @@ One `<locale>.json` file per supported locale, named with the locale codes from 
 
 - `en-GB.json` is the source catalog: every user-facing string in the web app lives here first, and its wording is what the English browser tests expect.
 - `pt-PT.json` is the hand-written Portuguese (Portugal) translation.
-- The remaining locales are machine-translated and reviewed later; per-locale status is recorded after each translation batch.
+- The remaining 51 locales are machine-translated and have not been reviewed by native speakers yet:
+  `ar-AE az-AZ be-BY bg-BG bs-BA ca-AD cnr-ME cs-CZ da-DK de-DE el-GR en-US es-ES et-EE fa-IR fi-FI fr-FR he-IL hi-IN hr-HR hu-HU hy-AM id-ID is-IS it-IT ja-JP ka-GE ko-KR lb-LU lt-LT lv-LV mk-MK ms-MY mt-MT nb-NO nl-NL pl-PL pt-BR ro-RO ru-RU sk-SK sl-SI sq-AL sr-RS sv-SE th-TH tr-TR uk-UA vi-VN zh-CN zh-TW`.
+  Treat them as drafts until a native review is recorded here.
 
 ## Rules
 
