@@ -17,7 +17,7 @@ export default async function SettingsPage() {
   const token = await getAccessToken();
   if (!tenant || !session || !token) {
     return (
-      <main className="shell narrow">
+      <main id="main-content" tabIndex={-1} className="shell narrow">
         <section className="card">
           <h1>{t("settings.title")}</h1>
           <p>{t("settings.signInToManage")}</p>
@@ -34,7 +34,7 @@ export default async function SettingsPage() {
   ]);
   if (!profile) {
     return (
-      <main className="shell narrow">
+      <main id="main-content" tabIndex={-1} className="shell narrow">
         <section className="card">
           <h1>{t("settings.title")}</h1>
           <p>{t("settings.profileUnavailable")}</p>
@@ -45,7 +45,7 @@ export default async function SettingsPage() {
   const canEdit = session.permissions.includes("admin:manage");
   return (
     <>
-      <main className="shell">
+      <main id="main-content" tabIndex={-1} className="shell">
         <header className="edition-head">
           <p className="eyebrow">{t("common.municipalAdministration")}</p>
           <h1>{tenant.name}</h1>

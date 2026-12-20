@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "지방자치단체 운영 및 공공 정보 플랫폼",
+    "skipToContent": "본문으로 건너뛰기",
     "signIn": "로그인",
     "signOut": "로그아웃",
     "backToDashboard": "대시보드로 돌아가기",

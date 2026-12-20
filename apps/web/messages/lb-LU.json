@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Plattform fir Gemengebetrieb an ëffentlech Informatioun",
+    "skipToContent": "Zum Inhalt sprangen",
     "signIn": "Umellen",
     "signOut": "Ofmelden",
     "backToDashboard": "Zréck zum Dashboard",

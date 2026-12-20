@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "市政營運與公共資訊平台",
+    "skipToContent": "跳至主要內容",
     "signIn": "登入",
     "signOut": "登出",
     "backToDashboard": "返回儀表板",

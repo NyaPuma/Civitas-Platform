@@ -28,7 +28,7 @@ export default async function HomePage() {
   const tenant = await resolveTenant();
   if (!tenant) {
     return (
-      <main className="shell">
+      <main id="main-content" tabIndex={-1} className="shell">
         <section className="card empty-state">
           <p className="eyebrow">Civitas</p>
           <h1>{t("errors.unknownMunicipality")}</h1>
@@ -39,7 +39,7 @@ export default async function HomePage() {
   }
   if (tenant.status !== "active") {
     return (
-      <main className="shell">
+      <main id="main-content" tabIndex={-1} className="shell">
         <section className="card empty-state">
           <p className="eyebrow">{tenant.name}</p>
           <h1>{t("errors.serviceUnavailable")}</h1>
@@ -77,7 +77,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <main className="shell">
+      <main id="main-content" tabIndex={-1} className="shell">
         <header className="edition-head">
           <p className="eyebrow">{t("portal.frontLabel")}</p>
           <h1>{tenant.name}</h1>

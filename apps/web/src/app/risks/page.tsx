@@ -26,7 +26,7 @@ export default async function RisksPage() {
   const tenant = await resolveTenant();
   if (!tenant) {
     return (
-      <main className="shell">
+      <main id="main-content" tabIndex={-1} className="shell">
         <section className="card empty-state">
           <h1>{t("errors.unknownMunicipality")}</h1>
           <p>{t("errors.unknownMunicipalityBody")}</p>
@@ -41,7 +41,7 @@ export default async function RisksPage() {
   const risks = token && canRead ? await fetchRisks(token) : [];
 
   return (
-    <main className="shell">
+    <main id="main-content" tabIndex={-1} className="shell">
       <header className="edition-head">
         <p className="eyebrow">{t("common.publicInformation")}</p>
         <h1>{t("risks.catalogueTitle")}</h1>

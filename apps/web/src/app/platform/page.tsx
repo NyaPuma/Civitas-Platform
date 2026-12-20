@@ -17,7 +17,7 @@ export default async function PlatformPage() {
   const token = await getAccessToken();
   if (!session || !token) {
     return (
-      <main className="shell narrow">
+      <main id="main-content" tabIndex={-1} className="shell narrow">
         <section className="card">
           <h1>{t("platform.title")}</h1>
           <p>{t("platform.signInPrompt")}</p>
@@ -30,7 +30,7 @@ export default async function PlatformPage() {
   }
   if (!session.platformAdmin) {
     return (
-      <main className="shell narrow">
+      <main id="main-content" tabIndex={-1} className="shell narrow">
         <section className="card">
           <h1>{t("platform.title")}</h1>
           <p>{t("platform.restricted")}</p>
@@ -44,7 +44,7 @@ export default async function PlatformPage() {
   const tenants = await fetchPlatformTenants(token);
   return (
     <>
-      <main className="shell">
+      <main id="main-content" tabIndex={-1} className="shell">
         <header className="edition-head">
           <p className="eyebrow">{t("common.platformAdministration")}</p>
           <h1>{t("platform.municipalitiesTitle")}</h1>

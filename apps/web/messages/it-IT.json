@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Piattaforma per le operazioni comunali e l'informazione pubblica",
+    "skipToContent": "Vai al contenuto",
     "signIn": "Accedi",
     "signOut": "Esci",
     "backToDashboard": "Torna alla dashboard",

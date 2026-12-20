@@ -12,7 +12,7 @@ export default async function LoginPage() {
   const tenant = await resolveTenant();
   if (!tenant) {
     return (
-      <main className="shell narrow">
+      <main id="main-content" tabIndex={-1} className="shell narrow">
         <section className="card">
           <h1>{t("errors.unknownMunicipality")}</h1>
           <p>{t("errors.unknownMunicipalityBody")}</p>
@@ -23,7 +23,7 @@ export default async function LoginPage() {
   const session = await getSession();
   if (session) redirect("/workspace");
   return (
-    <main className="shell narrow login-page">
+    <main id="main-content" tabIndex={-1} className="shell narrow login-page">
       <section className="card login-card" aria-labelledby="sign-in-heading">
         <p className="eyebrow">{t("common.municipalAdministration")}</p>
         <h1 id="sign-in-heading">{t("common.signIn")}</h1>

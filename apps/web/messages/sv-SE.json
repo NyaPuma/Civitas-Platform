@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Plattform för kommunal verksamhet och offentlig information",
+    "skipToContent": "Hoppa till innehåll",
     "signIn": "Logga in",
     "signOut": "Logga ut",
     "backToDashboard": "Tillbaka till instrumentpanelen",

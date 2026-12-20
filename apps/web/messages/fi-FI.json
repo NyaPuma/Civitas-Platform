@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Kunnallisten toimintojen ja julkisen tiedon alusta",
+    "skipToContent": "Siirry sisältöön",
     "signIn": "Kirjaudu sisään",
     "signOut": "Kirjaudu ulos",
     "backToDashboard": "Takaisin kojelautaan",

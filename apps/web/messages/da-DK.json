@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Platform for kommunal drift og offentlig information",
+    "skipToContent": "Spring til indhold",
     "signIn": "Log ind",
     "signOut": "Log ud",
     "backToDashboard": "Tilbage til dashboardet",

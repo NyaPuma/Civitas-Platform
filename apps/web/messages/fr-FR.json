@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Plateforme d'opérations municipales et d'information publique",
+    "skipToContent": "Aller au contenu",
     "signIn": "Se connecter",
     "signOut": "Se déconnecter",
     "backToDashboard": "Retour au tableau de bord",

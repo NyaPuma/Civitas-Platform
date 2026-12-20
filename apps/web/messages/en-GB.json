@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Municipal operations and public information platform",
+    "skipToContent": "Skip to content",
     "signIn": "Sign in",
     "signOut": "Sign out",
     "backToDashboard": "Back to dashboard",

@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Plattform für kommunale Abläufe und öffentliche Informationen",
+    "skipToContent": "Zum Inhalt springen",
     "signIn": "Anmelden",
     "signOut": "Abmelden",
     "backToDashboard": "Zurück zum Dashboard",

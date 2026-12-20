@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "नगरपालिका संचालन और सार्वजनिक सूचना मंच",
+    "skipToContent": "सामग्री पर जाएँ",
     "signIn": "साइन इन करें",
     "signOut": "साइन आउट करें",
     "backToDashboard": "डैशबोर्ड पर वापस जाएँ",

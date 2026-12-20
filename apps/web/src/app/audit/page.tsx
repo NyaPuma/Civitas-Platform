@@ -43,7 +43,7 @@ export default async function AuditPage() {
   const token = await getAccessToken();
   if (!session || !token) {
     return (
-      <main className="shell narrow">
+      <main id="main-content" tabIndex={-1} className="shell narrow">
         <section className="card">
           <h1>{t("audit.title")}</h1>
           <p>{t("audit.signInPrompt")}</p>
@@ -56,7 +56,7 @@ export default async function AuditPage() {
   }
   if (!session.permissions.includes("admin:manage")) {
     return (
-      <main className="shell narrow">
+      <main id="main-content" tabIndex={-1} className="shell narrow">
         <section className="card">
           <h1>{t("audit.title")}</h1>
           <p>{t("audit.adminOnly")}</p>
@@ -71,7 +71,7 @@ export default async function AuditPage() {
   const lastUpdate = audit.items.map((event) => event.recordedAt).sort().at(-1);
   return (
     <>
-      <main className="shell">
+      <main id="main-content" tabIndex={-1} className="shell">
         <header className="edition-head">
           <p className="eyebrow">{t("common.municipalAdministration")}</p>
           <h1>{t("audit.title")}</h1>

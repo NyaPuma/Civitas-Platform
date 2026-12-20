@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Platform operasi perbandaran dan maklumat awam",
+    "skipToContent": "Langkau ke kandungan",
     "signIn": "Log masuk",
     "signOut": "Log keluar",
     "backToDashboard": "Kembali ke papan pemuka",

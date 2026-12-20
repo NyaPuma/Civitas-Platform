@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Platformă pentru operațiuni municipale și informații publice",
+    "skipToContent": "Sari la conținut",
     "signIn": "Autentificare",
     "signOut": "Deconectare",
     "backToDashboard": "Înapoi la panou",

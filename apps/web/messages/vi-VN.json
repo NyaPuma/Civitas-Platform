@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Nền tảng vận hành đô thị và thông tin công cộng",
+    "skipToContent": "Chuyển đến nội dung",
     "signIn": "Đăng nhập",
     "signOut": "Đăng xuất",
     "backToDashboard": "Quay lại bảng điều khiển",

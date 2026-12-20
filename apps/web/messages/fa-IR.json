@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "پلتفرم عملیات شهرداری و اطلاعات عمومی",
+    "skipToContent": "رفتن به محتوا",
     "signIn": "ورود",
     "signOut": "خروج",
     "backToDashboard": "بازگشت به داشبورد",

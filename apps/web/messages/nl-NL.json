@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Platform voor gemeentelijke operaties en openbare informatie",
+    "skipToContent": "Naar de inhoud",
     "signIn": "Inloggen",
     "signOut": "Uitloggen",
     "backToDashboard": "Terug naar dashboard",

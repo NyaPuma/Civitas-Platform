@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { LocaleCode } from "@civitas/contracts";
+import { getTranslations } from "next-intl/server";
 import { getSession } from "@/lib/session";
 import type { WebTenant } from "@/lib/tenant";
 import { CivicMasthead } from "./civic-masthead.tsx";
@@ -20,9 +21,15 @@ export async function CivicShell({
   locale,
   children,
 }: CivicShellProps) {
-  const session = await getSession();
+  const [session, t] = await Promise.all([
+    getSession(),
+    getTranslations("common"),
+  ]);
   return (
     <>
+      <a className="skip-link" href="#main-content">
+        {t("skipToContent")}
+      </a>
       <CivicMasthead tenant={tenant} locale={locale} session={session} />
       <div className="civic-grid">{children}</div>
     </>

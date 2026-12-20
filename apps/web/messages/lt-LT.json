@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Savivaldybės operacijų ir viešosios informacijos platforma",
+    "skipToContent": "Pereiti prie turinio",
     "signIn": "Prisijungti",
     "signOut": "Atsijungti",
     "backToDashboard": "Atgal į skydelį",

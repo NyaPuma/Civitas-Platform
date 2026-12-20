@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Plataforma d'operacions municipals i informació pública",
+    "skipToContent": "Vés al contingut",
     "signIn": "Inicia la sessió",
     "signOut": "Tanca la sessió",
     "backToDashboard": "Torna al tauler",

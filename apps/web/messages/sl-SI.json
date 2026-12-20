@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Platforma za občinsko poslovanje in javne informacije",
+    "skipToContent": "Preskoči na vsebino",
     "signIn": "Prijavite se",
     "signOut": "Odjavite se",
     "backToDashboard": "Nazaj na nadzorno ploščo",

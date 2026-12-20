@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Kohaliku omavalitsuse operatsioonide ja avaliku teabe platvorm",
+    "skipToContent": "Liigu sisu juurde",
     "signIn": "Logi sisse",
     "signOut": "Logi välja",
     "backToDashboard": "Tagasi juhtpaneelile",

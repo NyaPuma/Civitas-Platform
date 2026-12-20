@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Bələdiyyə əməliyyatları və ictimai məlumat platforması",
+    "skipToContent": "Məzmuna keç",
     "signIn": "Daxil ol",
     "signOut": "Çıxış",
     "backToDashboard": "İdarə panelinə qayıt",

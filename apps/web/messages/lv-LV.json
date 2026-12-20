@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Pašvaldības operāciju un sabiedriskās informācijas platforma",
+    "skipToContent": "Pāriet uz saturu",
     "signIn": "Pierakstīties",
     "signOut": "Izrakstīties",
     "backToDashboard": "Atpakaļ uz vadības paneli",

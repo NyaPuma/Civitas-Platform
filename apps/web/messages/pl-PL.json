@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Platforma operacji samorządowych i informacji publicznej",
+    "skipToContent": "Przejdź do treści",
     "signIn": "Zaloguj się",
     "signOut": "Wyloguj się",
     "backToDashboard": "Wróć do pulpitu",

@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Platforma pro provoz obce a veřejné informace",
+    "skipToContent": "Přeskočit na obsah",
     "signIn": "Přihlásit se",
     "signOut": "Odhlásit se",
     "backToDashboard": "Zpět na řídicí panel",

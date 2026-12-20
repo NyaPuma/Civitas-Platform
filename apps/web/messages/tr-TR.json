@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Belediye operasyonları ve kamu bilgilendirme platformu",
+    "skipToContent": "İçeriğe geç",
     "signIn": "Giriş yap",
     "signOut": "Çıkış yap",
     "backToDashboard": "Panoya dön",

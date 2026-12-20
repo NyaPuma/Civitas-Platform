@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Vettvangur sveitarstjórnarstarfsemi og almenningsupplýsinga",
+    "skipToContent": "Fara í efni",
     "signIn": "Skrá inn",
     "signOut": "Skrá út",
     "backToDashboard": "Til baka á stjórnborð",

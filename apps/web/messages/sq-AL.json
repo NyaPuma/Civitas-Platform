@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Platformë për operacione bashkiake dhe informacion publik",
+    "skipToContent": "Kalo te përmbajtja",
     "signIn": "Hyni",
     "signOut": "Dilni",
     "backToDashboard": "Kthehu te paneli",

@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Platform operasional kota dan informasi publik",
+    "skipToContent": "Lompat ke konten",
     "signIn": "Masuk",
     "signOut": "Keluar",
     "backToDashboard": "Kembali ke dasbor",

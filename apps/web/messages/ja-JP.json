@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "自治体の業務運営と公共情報のプラットフォーム",
+    "skipToContent": "コンテンツへスキップ",
     "signIn": "サインイン",
     "signOut": "サインアウト",
     "backToDashboard": "ダッシュボードに戻る",

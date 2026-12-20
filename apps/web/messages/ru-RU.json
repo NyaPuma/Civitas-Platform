@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Платформа муниципальных операций и публичной информации",
+    "skipToContent": "Перейти к содержимому",
     "signIn": "Войти",
     "signOut": "Выйти",
     "backToDashboard": "Назад к панели",

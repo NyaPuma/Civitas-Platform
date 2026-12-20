@@ -138,7 +138,7 @@ export function MapExplorer({
 
   return (
     <>
-      <main className="shell">
+      <main id="main-content" tabIndex={-1} className="shell">
         <header className="edition-head">
           <p className="eyebrow">{t("common.municipalOperations")}</p>
           <h1>{tenantName}</h1>

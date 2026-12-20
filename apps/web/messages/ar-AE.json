@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "منصة العمليات البلدية والمعلومات العامة",
+    "skipToContent": "تخطَّ إلى المحتوى",
     "signIn": "تسجيل الدخول",
     "signOut": "تسجيل الخروج",
     "backToDashboard": "العودة إلى لوحة التحكم",

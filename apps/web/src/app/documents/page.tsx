@@ -18,7 +18,7 @@ export default async function DocumentsPage() {
   const tenant = await resolveTenant();
   if (!tenant) {
     return (
-      <main className="shell">
+      <main id="main-content" tabIndex={-1} className="shell">
         <section className="card empty-state">
           <h1>{t("errors.unknownMunicipality")}</h1>
           <p>{t("errors.unknownMunicipalityBody")}</p>
@@ -30,7 +30,7 @@ export default async function DocumentsPage() {
   const token = await getAccessToken();
   if (!session || !token) {
     return (
-      <main className="shell narrow">
+      <main id="main-content" tabIndex={-1} className="shell narrow">
         <section className="card">
           <p className="eyebrow">{tenant.name}</p>
           <h1>{t("documents.title")}</h1>
@@ -50,7 +50,7 @@ export default async function DocumentsPage() {
     .at(-1);
   return (
     <>
-      <main className="shell">
+      <main id="main-content" tabIndex={-1} className="shell">
         <header className="edition-head">
           <p className="eyebrow">{t("common.municipalAdministration")}</p>
           <h1>{tenant.name}</h1>

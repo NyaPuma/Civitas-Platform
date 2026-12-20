@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Plattform for kommunale operasjoner og offentlig informasjon",
+    "skipToContent": "Gå til innhold",
     "signIn": "Logg inn",
     "signOut": "Logg ut",
     "backToDashboard": "Tilbake til dashbordet",

@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "פלטפורמה לתפעול מוניציפלי ולמידע ציבורי",
+    "skipToContent": "דלג לתוכן",
     "signIn": "התחברות",
     "signOut": "התנתקות",
     "backToDashboard": "חזרה ללוח הבקרה",

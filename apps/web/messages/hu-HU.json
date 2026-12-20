@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Önkormányzati műveletek és közérdekű tájékoztatás platformja",
+    "skipToContent": "Ugrás a tartalomra",
     "signIn": "Bejelentkezés",
     "signOut": "Kijelentkezés",
     "backToDashboard": "Vissza az irányítópultra",

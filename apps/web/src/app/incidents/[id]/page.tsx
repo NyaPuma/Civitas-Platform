@@ -33,7 +33,7 @@ export default async function IncidentPage({
   const token = await getAccessToken();
   if (!tenant || !session || !token) {
     return (
-      <main className="shell narrow">
+      <main id="main-content" tabIndex={-1} className="shell narrow">
         <section className="card">
           <h1>{t("incidents.title")}</h1>
           <p>{t("incidents.signInToView")}</p>
@@ -55,7 +55,7 @@ export default async function IncidentPage({
 
   return (
     <>
-      <main className="shell">
+      <main id="main-content" tabIndex={-1} className="shell">
         <header className="edition-head">
           <p className="eyebrow">{tenant.name}</p>
           <h1>{incident.title}</h1>

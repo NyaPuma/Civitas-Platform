@@ -509,7 +509,7 @@ export function TerritorialWorkspace({
 
   return (
     <>
-      <main className="shell">
+      <main id="main-content" tabIndex={-1} className="shell">
         <header className="edition-head">
           <p className="eyebrow">{t("common.territorialIntelligence")}</p>
           <h1>{tenantName}</h1>
