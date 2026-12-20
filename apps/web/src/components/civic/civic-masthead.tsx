@@ -38,6 +38,26 @@ export interface CivicMastheadProps {
 }
 
 /**
+ * The one sign-out control: a POST to the logout route, rendered only for a
+ * signed-in visitor. It sits in the masthead's always-visible utility bar, not
+ * in the mobile disclosure, so a shared workstation can always end the session.
+ */
+export function MastheadSignOut({
+  signedIn,
+  label,
+}: {
+  signedIn: boolean;
+  label: string;
+}) {
+  if (!signedIn) return null;
+  return (
+    <form className="masthead-signout" action="/api/auth/logout" method="post">
+      <button type="submit">{label}</button>
+    </form>
+  );
+}
+
+/**
  * The record's masthead: tenant identity, section navigation and language.
  * The switcher keeps `.locale-bar` for its e2e locator; below 1024 px the
  * navigation collapses into the native `<details>` disclosure.
@@ -48,6 +68,7 @@ export async function CivicMasthead({
   session,
 }: CivicMastheadProps) {
   const t = await getTranslations("nav");
+  const tCommon = await getTranslations("common");
   const identity = identityModel(tenant);
   return (
     <header className="civic-masthead">
@@ -69,6 +90,10 @@ export async function CivicMasthead({
       </details>
       <div className="locale-bar">
         <LanguageSwitcher locale={locale} />
+        <MastheadSignOut
+          signedIn={Boolean(session)}
+          label={tCommon("signOut")}
+        />
       </div>
     </header>
   );
