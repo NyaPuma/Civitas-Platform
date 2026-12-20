@@ -1,0 +1,28 @@
+import { describe, expect, it } from "vitest";
+import { navigationFor } from "./navigation.ts";
+import type { SessionUser } from "@civitas/contracts";
+
+const base: SessionUser = {
+  id: "6f9619ff-8b86-4d01-b42d-00cf4fc964ff", email: "a@b.pt", displayName: "A",
+  tenantId: "6f9619ff-8b86-4d01-b42d-00cf4fc964ff", tenantSlug: "alpha", tenantName: "Alpha",
+  role: "viewer", permissions: [], platformAdmin: false, locale: null,
+};
+
+const hrefs = (session: SessionUser | null) => navigationFor(session).map((item) => item.href);
+
+describe("navigationFor", () => {
+  it("gives anonymous visitors only public destinations", () => {
+    expect(hrefs(null)).toEqual(["/", "/support-points", "/risks", "/map", "/documents", "/login"]);
+  });
+  it("gives members the operational sections", () => {
+    const items = hrefs(base);
+    expect(items).toContain("/workspace");
+    expect(items).not.toContain("/team");
+    expect(items).not.toContain("/platform");
+  });
+  it("gates administration on admin:manage and platform on platformAdmin", () => {
+    const admin = { ...base, role: "tenant_admin" as const, permissions: ["admin:manage"] };
+    expect(hrefs(admin)).toEqual(expect.arrayContaining(["/team", "/audit", "/settings"]));
+    expect(hrefs({ ...admin, platformAdmin: true })).toContain("/platform");
+  });
+});

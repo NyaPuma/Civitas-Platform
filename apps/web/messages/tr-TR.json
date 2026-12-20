@@ -85,7 +85,9 @@
     "settings": "Ayarlar",
     "audit": "Denetim",
     "platform": "Platform",
-    "publicList": "Kamu listesi"
+    "publicList": "Kamu listesi",
+    "workspace": "Çalışma alanı",
+    "menu": "Menü"
   },
   "home": {
     "unknownMunicipalityHint": "Bu adres bir belediyeye bağlı değil. URL adresini kontrol edin veya belediye yöneticinizle iletişime geçin.",

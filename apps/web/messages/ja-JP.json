@@ -85,7 +85,9 @@
     "settings": "設定",
     "audit": "監査",
     "platform": "プラットフォーム",
-    "publicList": "公開一覧"
+    "publicList": "公開一覧",
+    "workspace": "ワークスペース",
+    "menu": "メニュー"
   },
   "home": {
     "unknownMunicipalityHint": "このアドレスはどの自治体にも紐付けられていません。URL を確認するか、自治体の管理者に連絡してください。",

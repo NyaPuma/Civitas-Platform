@@ -85,7 +85,9 @@
     "settings": "Ustawienia",
     "audit": "Audyt",
     "platform": "Platforma",
-    "publicList": "Lista publiczna"
+    "publicList": "Lista publiczna",
+    "workspace": "Obszar roboczy",
+    "menu": "Menu"
   },
   "home": {
     "unknownMunicipalityHint": "Ten adres nie jest powiązany z żadną gminą. Sprawdź URL lub skontaktuj się z administratorem gminy.",

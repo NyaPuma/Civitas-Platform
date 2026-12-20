@@ -85,7 +85,9 @@
     "settings": "Pengaturan",
     "audit": "Audit",
     "platform": "Platform",
-    "publicList": "Daftar publik"
+    "publicList": "Daftar publik",
+    "workspace": "Ruang kerja",
+    "menu": "Menu"
   },
   "home": {
     "unknownMunicipalityHint": "Alamat ini tidak tertaut ke kota mana pun. Periksa URL atau hubungi administrator kota Anda.",

@@ -85,7 +85,9 @@
     "settings": "Konfigurazzjoni",
     "audit": "Verifika",
     "platform": "Pjattaforma",
-    "publicList": "Lista pubblika"
+    "publicList": "Lista pubblika",
+    "workspace": "Spazju tax-xogħol",
+    "menu": "Menu"
   },
   "home": {
     "unknownMunicipalityHint": "Dan l-indirizz mhuwiex marbut ma' muniċipalità. Iċċekkja l-URL jew ikkuntattja lill-amministratur muniċipali tiegħek.",

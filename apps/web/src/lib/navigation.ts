@@ -1,0 +1,43 @@
+import type { SessionUser } from "@civitas/contracts";
+
+export interface NavItem {
+  href: string;
+  labelKey: string;
+  requires?: "admin" | "platform";
+}
+
+const anonymousNavigation: NavItem[] = [
+  { href: "/", labelKey: "nav.home" },
+  { href: "/support-points", labelKey: "nav.supportPoints" },
+  { href: "/risks", labelKey: "nav.risks" },
+  { href: "/map", labelKey: "nav.map" },
+  { href: "/documents", labelKey: "nav.documents" },
+  { href: "/login", labelKey: "common.signIn" },
+];
+
+/**
+ * The masthead's reading order for the current visitor. This only hides links
+ * a page would reject anyway: every page keeps its own authorization guard.
+ */
+export function navigationFor(session: SessionUser | null): NavItem[] {
+  if (!session) return anonymousNavigation;
+  const items: NavItem[] = [
+    { href: "/workspace", labelKey: "nav.workspace" },
+    { href: "/territorial", labelKey: "nav.territorial" },
+    { href: "/resources", labelKey: "nav.resources" },
+    { href: "/risks", labelKey: "nav.risks" },
+    { href: "/support-points", labelKey: "nav.supportPoints" },
+    { href: "/map", labelKey: "nav.map" },
+    { href: "/notices", labelKey: "nav.notices" },
+    { href: "/documents", labelKey: "nav.documents" },
+    { href: "/settings", labelKey: "nav.settings" },
+  ];
+  if (session.permissions.includes("admin:manage")) {
+    items.push({ href: "/team", labelKey: "nav.team", requires: "admin" });
+    items.push({ href: "/audit", labelKey: "nav.audit", requires: "admin" });
+  }
+  if (session.platformAdmin) {
+    items.push({ href: "/platform", labelKey: "nav.platform", requires: "platform" });
+  }
+  return items;
+}

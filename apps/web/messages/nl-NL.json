@@ -85,7 +85,9 @@
     "settings": "Instellingen",
     "audit": "Audit",
     "platform": "Platform",
-    "publicList": "Openbare lijst"
+    "publicList": "Openbare lijst",
+    "workspace": "Werkruimte",
+    "menu": "Menu"
   },
   "home": {
     "unknownMunicipalityHint": "Dit adres is niet gekoppeld aan een gemeente. Controleer de URL of neem contact op met uw gemeentelijke beheerder.",

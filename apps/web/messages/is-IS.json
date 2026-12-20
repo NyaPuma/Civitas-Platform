@@ -85,7 +85,9 @@
     "settings": "Stillingar",
     "audit": "Endurskoðun",
     "platform": "Platform",
-    "publicList": "Opinber listi"
+    "publicList": "Opinber listi",
+    "workspace": "Vinnusvæði",
+    "menu": "Valmynd"
   },
   "home": {
     "unknownMunicipalityHint": "Þetta veffang er ekki tengt sveitarfélagi. Athugaðu slóðina eða hafðu samband við stjórnanda sveitarfélagsins.",

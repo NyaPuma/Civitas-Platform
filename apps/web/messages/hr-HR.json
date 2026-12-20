@@ -85,7 +85,9 @@
     "settings": "Postavke",
     "audit": "Revizija",
     "platform": "Platforma",
-    "publicList": "Javni popis"
+    "publicList": "Javni popis",
+    "workspace": "Radni prostor",
+    "menu": "Meni"
   },
   "home": {
     "unknownMunicipalityHint": "Ova adresa nije povezana s općinom. Provjerite URL ili kontaktirajte općinskog administratora.",

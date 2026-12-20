@@ -85,7 +85,9 @@
     "settings": "Nustatymai",
     "audit": "Auditas",
     "platform": "Platforma",
-    "publicList": "Viešas sąrašas"
+    "publicList": "Viešas sąrašas",
+    "workspace": "Darbo sritis",
+    "menu": "Meniu"
   },
   "home": {
     "unknownMunicipalityHint": "Šis adresas nesusietas su jokia savivaldybe. Patikrinkite URL arba susisiekite su savivaldybės administratoriumi.",

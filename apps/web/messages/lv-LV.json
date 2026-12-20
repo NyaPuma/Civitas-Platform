@@ -85,7 +85,9 @@
     "settings": "Iestatījumi",
     "audit": "Audits",
     "platform": "Platforma",
-    "publicList": "Publiskais saraksts"
+    "publicList": "Publiskais saraksts",
+    "workspace": "Darbvieta",
+    "menu": "Izvēlne"
   },
   "home": {
     "unknownMunicipalityHint": "Šī adrese nav saistīta ar nevienu pašvaldību. Pārbaudiet URL vai sazinieties ar pašvaldības administratoru.",

@@ -85,7 +85,9 @@
     "settings": "Asetukset",
     "audit": "Tarkastus",
     "platform": "Alusta",
-    "publicList": "Julkinen luettelo"
+    "publicList": "Julkinen luettelo",
+    "workspace": "Työtila",
+    "menu": "Valikko"
   },
   "home": {
     "unknownMunicipalityHint": "Tämä osoite ei ole liitetty kuntaan. Tarkista URL-osoite tai ota yhteyttä kunnan ylläpitäjään.",

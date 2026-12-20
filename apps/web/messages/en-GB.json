@@ -85,7 +85,9 @@
     "settings": "Settings",
     "audit": "Audit",
     "platform": "Platform",
-    "publicList": "Public list"
+    "publicList": "Public list",
+    "workspace": "Workspace",
+    "menu": "Menu"
   },
   "home": {
     "unknownMunicipalityHint": "This address is not linked to a municipality. Check the URL or contact your municipal administrator.",

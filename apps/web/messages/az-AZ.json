@@ -85,7 +85,9 @@
     "settings": "Parametrlər",
     "audit": "Audit",
     "platform": "Platforma",
-    "publicList": "İctimai siyahı"
+    "publicList": "İctimai siyahı",
+    "workspace": "İş sahəsi",
+    "menu": "Menyu"
   },
   "home": {
     "unknownMunicipalityHint": "Bu ünvan heç bir bələdiyyəyə bağlı deyil. URL-i yoxlayın və ya bələdiyyə administratorunuzla əlaqə saxlayın.",

@@ -85,7 +85,9 @@
     "settings": "Definições",
     "audit": "Auditoria",
     "platform": "Plataforma",
-    "publicList": "Lista pública"
+    "publicList": "Lista pública",
+    "workspace": "Espaço de trabalho",
+    "menu": "Menu"
   },
   "home": {
     "unknownMunicipalityHint": "Este endereço não está associado a um município. Verifique o URL ou contacte o administrador municipal.",

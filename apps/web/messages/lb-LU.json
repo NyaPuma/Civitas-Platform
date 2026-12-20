@@ -85,7 +85,9 @@
     "settings": "Astellungen",
     "audit": "Audit",
     "platform": "Plattform",
-    "publicList": "Ëffentlech Lëscht"
+    "publicList": "Ëffentlech Lëscht",
+    "workspace": "Aarbechtsberäich",
+    "menu": "Menü"
   },
   "home": {
     "unknownMunicipalityHint": "Dës Adress ass net mat enger Gemeng verbonnen. Iwwerpréift d'URL oder kontaktéiert Ären kommunale Administrateur.",

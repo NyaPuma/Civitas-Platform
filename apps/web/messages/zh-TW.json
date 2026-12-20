@@ -85,7 +85,9 @@
     "settings": "設定",
     "audit": "稽核",
     "platform": "平台",
-    "publicList": "公開清單"
+    "publicList": "公開清單",
+    "workspace": "工作區",
+    "menu": "選單"
   },
   "home": {
     "unknownMunicipalityHint": "此網址未連結至任何市鎮。請檢查 URL 或聯絡您的市政管理員。",

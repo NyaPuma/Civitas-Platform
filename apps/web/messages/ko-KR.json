@@ -85,7 +85,9 @@
     "settings": "설정",
     "audit": "감사",
     "platform": "플랫폼",
-    "publicList": "공개 목록"
+    "publicList": "공개 목록",
+    "workspace": "작업 공간",
+    "menu": "메뉴"
   },
   "home": {
     "unknownMunicipalityHint": "이 주소는 어떤 지방자치단체와도 연결되어 있지 않습니다. URL을 확인하거나 지자체 관리자에게 문의하세요.",

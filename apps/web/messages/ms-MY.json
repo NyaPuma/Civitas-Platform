@@ -85,7 +85,9 @@
     "settings": "Tetapan",
     "audit": "Audit",
     "platform": "Platform",
-    "publicList": "Senarai awam"
+    "publicList": "Senarai awam",
+    "workspace": "Ruang kerja",
+    "menu": "Menu"
   },
   "home": {
     "unknownMunicipalityHint": "Alamat ini tidak dikaitkan dengan mana-mana perbandaran. Semak URL atau hubungi pentadbir perbandaran anda.",

@@ -85,7 +85,9 @@
     "settings": "الإعدادات",
     "audit": "التدقيق",
     "platform": "المنصة",
-    "publicList": "القائمة العامة"
+    "publicList": "القائمة العامة",
+    "workspace": "مساحة العمل",
+    "menu": "القائمة"
   },
   "home": {
     "unknownMunicipalityHint": "هذا العنوان غير مرتبط بأي بلدية. تحقق من عنوان URL أو اتصل بمسؤول البلدية.",

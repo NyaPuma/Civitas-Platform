@@ -85,7 +85,9 @@
     "settings": "Inställningar",
     "audit": "Revision",
     "platform": "Plattform",
-    "publicList": "Offentlig lista"
+    "publicList": "Offentlig lista",
+    "workspace": "Arbetsyta",
+    "menu": "Meny"
   },
   "home": {
     "unknownMunicipalityHint": "Den här adressen är inte kopplad till en kommun. Kontrollera webbadressen eller kontakta kommunens administratör.",

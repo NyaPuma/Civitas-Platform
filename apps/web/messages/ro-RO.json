@@ -85,7 +85,9 @@
     "settings": "Setări",
     "audit": "Audit",
     "platform": "Platformă",
-    "publicList": "Listă publică"
+    "publicList": "Listă publică",
+    "workspace": "Spațiu de lucru",
+    "menu": "Meniu"
   },
   "home": {
     "unknownMunicipalityHint": "Această adresă nu este asociată unui municipiu. Verificați URL-ul sau contactați administratorul municipiului.",

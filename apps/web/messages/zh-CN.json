@@ -85,7 +85,9 @@
     "settings": "设置",
     "audit": "审计",
     "platform": "平台",
-    "publicList": "公开列表"
+    "publicList": "公开列表",
+    "workspace": "工作区",
+    "menu": "菜单"
   },
   "home": {
     "unknownMunicipalityHint": "此地址未关联到任何市镇。请检查 URL 或联系您的市政管理员。",

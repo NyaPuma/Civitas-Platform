@@ -85,7 +85,9 @@
     "settings": "Indstillinger",
     "audit": "Auditlog",
     "platform": "Platform",
-    "publicList": "Offentlig liste"
+    "publicList": "Offentlig liste",
+    "workspace": "Arbejdsområde",
+    "menu": "Menu"
   },
   "home": {
     "unknownMunicipalityHint": "Denne adresse er ikke knyttet til en kommune. Kontrollér webadressen, eller kontakt din kommunale administrator.",

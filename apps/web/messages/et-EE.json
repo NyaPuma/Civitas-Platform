@@ -85,7 +85,9 @@
     "settings": "Seaded",
     "audit": "Audit",
     "platform": "Platvorm",
-    "publicList": "Avalik nimekiri"
+    "publicList": "Avalik nimekiri",
+    "workspace": "Tööruum",
+    "menu": "Menüü"
   },
   "home": {
     "unknownMunicipalityHint": "See aadress ei ole ühegi omavalitsusega seotud. Kontrollige URL-i või võtke ühendust omavalitsuse administraatoriga.",

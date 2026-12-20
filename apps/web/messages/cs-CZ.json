@@ -85,7 +85,9 @@
     "settings": "Nastavení",
     "audit": "Audit",
     "platform": "Platforma",
-    "publicList": "Veřejný seznam"
+    "publicList": "Veřejný seznam",
+    "workspace": "Pracovní prostor",
+    "menu": "Menu"
   },
   "home": {
     "unknownMunicipalityHint": "Tato adresa není propojena s žádnou obcí. Zkontrolujte URL nebo kontaktujte správce obce.",

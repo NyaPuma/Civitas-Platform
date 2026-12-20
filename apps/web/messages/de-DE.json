@@ -85,7 +85,9 @@
     "settings": "Einstellungen",
     "audit": "Audit",
     "platform": "Plattform",
-    "publicList": "Öffentliche Liste"
+    "publicList": "Öffentliche Liste",
+    "workspace": "Arbeitsbereich",
+    "menu": "Menü"
   },
   "home": {
     "unknownMunicipalityHint": "Diese Adresse ist keiner Kommune zugeordnet. Prüfen Sie die URL oder wenden Sie sich an Ihre Kommunalverwaltung.",

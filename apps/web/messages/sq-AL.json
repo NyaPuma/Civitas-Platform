@@ -85,7 +85,9 @@
     "settings": "Cilësimet",
     "audit": "Auditimi",
     "platform": "Platforma",
-    "publicList": "Lista publike"
+    "publicList": "Lista publike",
+    "workspace": "Hapësira e punës",
+    "menu": "Menuja"
   },
   "home": {
     "unknownMunicipalityHint": "Kjo adresë nuk është e lidhur me ndonjë bashki. Kontrolloni URL-në ose kontaktoni administratorin e bashkisë.",

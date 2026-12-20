@@ -1,7 +1,9 @@
-import type { LocaleCode } from "@civitas/contracts";
+import type { LocaleCode, SessionUser } from "@civitas/contracts";
+import { getTranslations } from "next-intl/server";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { TenantLogo } from "@/components/tenant-logo";
 import type { WebTenant } from "@/lib/tenant";
+import { CivicNav } from "./civic-nav.tsx";
 
 export interface IdentityModel {
   name: string;
@@ -10,7 +12,7 @@ export interface IdentityModel {
   showWordmark: boolean;
 }
 
-/** What the header shows for a resolved tenant, or the Civitas default. */
+/** What the masthead shows for a resolved tenant, or the Civitas default. */
 export function identityModel(tenant: WebTenant | null): IdentityModel {
   if (!tenant) {
     return {
@@ -29,17 +31,26 @@ export function identityModel(tenant: WebTenant | null): IdentityModel {
   };
 }
 
-/** Global identity bar; the switcher keeps `.locale-bar` for its e2e locator. */
-export function AppHeader({
-  tenant,
-  locale,
-}: {
+export interface CivicMastheadProps {
   tenant: WebTenant | null;
   locale: LocaleCode;
-}) {
+  session: SessionUser | null;
+}
+
+/**
+ * The record's masthead: tenant identity, section navigation and language.
+ * The switcher keeps `.locale-bar` for its e2e locator; below 1024 px the
+ * navigation collapses into the native `<details>` disclosure.
+ */
+export async function CivicMasthead({
+  tenant,
+  locale,
+  session,
+}: CivicMastheadProps) {
+  const t = await getTranslations("nav");
   const identity = identityModel(tenant);
   return (
-    <header className="app-header">
+    <header className="civic-masthead">
       <div className="app-identity">
         <TenantLogo logoUrl={identity.logoUrl} logoAlt={identity.logoAlt} />
         {tenant ? (
@@ -49,6 +60,13 @@ export function AppHeader({
           </div>
         ) : null}
       </div>
+      <div className="civic-masthead-nav">
+        <CivicNav session={session} />
+      </div>
+      <details className="civic-menu">
+        <summary>{t("menu")}</summary>
+        <CivicNav session={session} />
+      </details>
       <div className="locale-bar">
         <LanguageSwitcher locale={locale} />
       </div>

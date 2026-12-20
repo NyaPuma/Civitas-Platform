@@ -85,7 +85,9 @@
     "settings": "Configuració",
     "audit": "Auditoria",
     "platform": "Plataforma",
-    "publicList": "Llista pública"
+    "publicList": "Llista pública",
+    "workspace": "Espai de treball",
+    "menu": "Menú"
   },
   "home": {
     "unknownMunicipalityHint": "Aquesta adreça no està vinculada a cap municipi. Comprova l'URL o contacta amb l'administrador municipal.",

@@ -85,7 +85,9 @@
     "settings": "Cài đặt",
     "audit": "Kiểm toán",
     "platform": "Nền tảng",
-    "publicList": "Danh sách công khai"
+    "publicList": "Danh sách công khai",
+    "workspace": "Không gian làm việc",
+    "menu": "Trình đơn"
   },
   "home": {
     "unknownMunicipalityHint": "Địa chỉ này không được liên kết với một đô thị. Hãy kiểm tra URL hoặc liên hệ quản trị viên đô thị của bạn.",

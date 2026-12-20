@@ -85,7 +85,9 @@
     "settings": "Beállítások",
     "audit": "Audit",
     "platform": "Platform",
-    "publicList": "Nyilvános lista"
+    "publicList": "Nyilvános lista",
+    "workspace": "Munkaterület",
+    "menu": "Menü"
   },
   "home": {
     "unknownMunicipalityHint": "Ez a cím nincs önkormányzathoz társítva. Ellenőrizze az URL-t, vagy forduljon az önkormányzati adminisztrátorhoz.",

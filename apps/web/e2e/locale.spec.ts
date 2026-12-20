@@ -50,14 +50,20 @@ test("the switcher translates the interface and flips direction", async ({ page 
   await page.goto(HOST);
 
   await switchLocale(page, "pt-PT");
-  await expect(page.getByRole("link", { name: "Iniciar sessão" })).toBeVisible();
+  await expect(
+    page.getByRole("banner").getByRole("link", { name: "Iniciar sessão" }),
+  ).toBeVisible();
 
   await switchLocale(page, "ar-AE");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
-  await expect(page.getByRole("link", { name: "تسجيل الدخول" })).toBeVisible();
+  await expect(
+    page.getByRole("banner").getByRole("link", { name: "تسجيل الدخول" }),
+  ).toBeVisible();
 
   await switchLocale(page, "ja-JP");
-  await expect(page.getByRole("link", { name: "サインイン" })).toBeVisible();
+  await expect(
+    page.getByRole("banner").getByRole("link", { name: "サインイン" }),
+  ).toBeVisible();
 });
 
 test("a signed-in language choice is stored on the user", async ({ page, context }) => {

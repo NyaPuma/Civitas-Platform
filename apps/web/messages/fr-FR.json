@@ -85,7 +85,9 @@
     "settings": "Paramètres",
     "audit": "Audit",
     "platform": "Plateforme",
-    "publicList": "Liste publique"
+    "publicList": "Liste publique",
+    "workspace": "Espace de travail",
+    "menu": "Menu"
   },
   "home": {
     "unknownMunicipalityHint": "Cette adresse n'est associée à aucune municipalité. Vérifiez l'URL ou contactez votre administrateur municipal.",

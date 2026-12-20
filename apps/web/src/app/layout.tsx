@@ -15,7 +15,7 @@ import type { LocaleCode } from "@civitas/contracts";
 import { isRtlLocale } from "@civitas/contracts";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "./globals.css";
-import { AppHeader } from "@/components/app-header";
+import { CivicShell } from "@/components/civic/civic-shell";
 import { brandingStyle } from "@/lib/branding";
 import { resolveTenant } from "@/lib/tenant";
 
@@ -111,8 +111,9 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     >
       <body>
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <AppHeader tenant={tenant} locale={locale} />
-          {children}
+          <CivicShell tenant={tenant} locale={locale}>
+            {children}
+          </CivicShell>
         </NextIntlClientProvider>
       </body>
     </html>
