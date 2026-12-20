@@ -426,13 +426,27 @@ a:hover {
   overflow-wrap: anywhere;
 }
 
+/* Below the rail breakpoint the rail is a horizontal metadata strip above
+   the content, aligned with the shell's inline padding. */
 @media (max-width: 1023.98px) {
   .civic-rail {
-    border-block-start: var(--rule);
+    border-block-end: var(--rule);
+    border-block-start: 0;
     border-inline-start: 0;
-    padding-block: var(--space-3) 0;
-    padding-inline: 0;
+    order: -1;
+    padding-block: 0 var(--space-3);
+    padding-inline: 1.25rem;
     position: static;
+  }
+
+  .civic-rail dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+  }
+
+  .civic-rail-entry {
+    min-inline-size: 0;
   }
 }
 
@@ -999,14 +1013,14 @@ a:hover {
   font-family: var(--font-display);
   font-style: italic;
   padding-bottom: 0.4rem;
-  text-align: left;
+  text-align: start;
 }
 
 .data-table th,
 .data-table td {
   border-bottom: 1px solid var(--line);
   padding: 0.55rem 0.6rem;
-  text-align: left;
+  text-align: start;
   vertical-align: top;
 }
 
