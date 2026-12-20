@@ -113,7 +113,13 @@
     "sections": "Bagian",
     "liveState": "Status langsung",
     "incidentCount": "{count} insiden",
-    "municipality": "Kotamadya"
+    "municipality": "Kotamadya",
+    "activeIncidents": "Insiden aktif",
+    "pendingAssessments": "Penilaian tertunda",
+    "incidentsAtLoad": "Insiden saat dimuat",
+    "lastUpdate": "Pembaruan terakhir",
+    "records": "Catatan",
+    "members": "Anggota"
   },
   "incidents": {
     "title": "Insiden",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "Alamat ini tidak tertaut ke kota mana pun.",
     "serviceUnavailable": "Layanan tidak tersedia",
     "serviceSuspended": "Platform kota ini saat ini ditangguhkan.",
-    "networkTryAgain": "Kesalahan jaringan. Coba lagi."
+    "networkTryAgain": "Kesalahan jaringan. Coba lagi.",
+    "sessionExpired": "Sesi Anda tidak dapat diverifikasi. Masuk kembali."
   },
   "portal": {
     "frontLabel": "Edisi terbit",

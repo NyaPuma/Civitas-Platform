@@ -113,7 +113,13 @@
     "sections": "Taqsimiet",
     "liveState": "Stat fil-ħin reali",
     "incidentCount": "{count} inċidenti",
-    "municipality": "Munikipalità"
+    "municipality": "Munikipalità",
+    "activeIncidents": "Inċidenti attivi",
+    "pendingAssessments": "Valutazzjonijiet pendenti",
+    "incidentsAtLoad": "Inċidenti waqt it-tagħbija",
+    "lastUpdate": "L-aħħar aġġornament",
+    "records": "Rekords",
+    "members": "Membri"
   },
   "incidents": {
     "title": "Inċident",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "Dan l-indirizz mhuwiex marbut ma' muniċipalità.",
     "serviceUnavailable": "Servizz mhux disponibbli",
     "serviceSuspended": "Il-pjattaforma ta' din il-muniċipalità bħalissa sospiża.",
-    "networkTryAgain": "Żball tan-netwerk. Erġa' pprova."
+    "networkTryAgain": "Żball tan-netwerk. Erġa' pprova.",
+    "sessionExpired": "Is-sessjoni tiegħek ma setgħetx tiġi vverifikata. Idħol mill-ġdid."
   },
   "portal": {
     "frontLabel": "Edizzjoni ppubblikata",

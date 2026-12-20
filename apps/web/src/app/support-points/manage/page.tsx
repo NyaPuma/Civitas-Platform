@@ -1,7 +1,11 @@
 import Link from "next/link";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import type { LocaleCode } from "@civitas/contracts";
+import { CivicMarginRail } from "@/components/civic/civic-margin-rail";
+import { CivicSectionHeader } from "@/components/civic/civic-section-header";
 import { SupportPointBoard } from "@/components/support-point-board";
 import { fetchSupportPoints } from "@/lib/geospatial";
+import { formatDateTime } from "@/lib/format";
 import { getAccessToken, getSession } from "@/lib/session";
 import { resolveTenant } from "@/lib/tenant";
 
@@ -9,6 +13,7 @@ export const dynamic = "force-dynamic";
 
 export default async function ManageSupportPointsPage() {
   const t = await getTranslations();
+  const locale = (await getLocale()) as LocaleCode;
   const tenant = await resolveTenant();
   if (!tenant) {
     return (
@@ -42,7 +47,7 @@ export default async function ManageSupportPointsPage() {
         <section className="card">
           <h1>{t("supportPoints.title")}</h1>
           <p>{t("supportPoints.noPermission")}</p>
-          <Link className="button ghost" href="/">
+          <Link className="button ghost" href="/workspace">
             {t("common.backToDashboard")}
           </Link>
         </section>
@@ -50,35 +55,43 @@ export default async function ManageSupportPointsPage() {
     );
   }
   const points = await fetchSupportPoints(token);
+  const lastUpdate = points.map((point) => point.updatedAt).sort().at(-1);
   return (
-    <main className="shell">
-      <header className="masthead">
-        <div>
+    <>
+      <main className="shell">
+        <header className="edition-head">
           <p className="eyebrow">{t("common.municipalAdministration")}</p>
           <h1>{tenant.name}</h1>
-        </div>
-        <nav className="masthead-actions">
-          <Link className="button ghost" href="/">
-            {t("nav.dashboard")}
-          </Link>
-          <Link className="button ghost" href="/support-points">
-            {t("nav.publicList")}
-          </Link>
-        </nav>
-      </header>
-      <section className="card">
-        <div className="card-header">
-          <div>
-            <h2>{t("supportPoints.title")}</h2>
-            <p className="muted">{t("supportPoints.manageBody")}</p>
-          </div>
-          <span className="badge">{session.role.replace("_", " ")}</span>
-        </div>
-        <SupportPointBoard
-          initialPoints={points}
-          canWrite={session.permissions.includes("support-points:write")}
-        />
-      </section>
-    </main>
+        </header>
+        <section className="card">
+          <CivicSectionHeader
+            title={t("supportPoints.title")}
+            description={t("supportPoints.manageBody")}
+            actions={
+              <span className="badge">{session.role.replace("_", " ")}</span>
+            }
+          />
+          <SupportPointBoard
+            initialPoints={points}
+            canWrite={session.permissions.includes("support-points:write")}
+          />
+        </section>
+      </main>
+      <CivicMarginRail
+        label={t("supportPoints.title")}
+        entries={[
+          { label: t("dashboard.municipality"), value: tenant.name },
+          { label: t("fields.role"), value: session.role.replace("_", " ") },
+          {
+            label: t("dashboard.lastUpdate"),
+            value: lastUpdate
+              ? t("common.utcDateTime", {
+                  date: formatDateTime(locale, new Date(lastUpdate), "UTC"),
+                })
+              : "—",
+          },
+        ]}
+      />
+    </>
   );
 }

@@ -113,7 +113,13 @@
     "sections": "Секции",
     "liveState": "Состојба во живо",
     "incidentCount": "{count} инциденти",
-    "municipality": "Општина"
+    "municipality": "Општина",
+    "activeIncidents": "Активни инциденти",
+    "pendingAssessments": "Оценки во чекање",
+    "incidentsAtLoad": "Инциденти при вчитување",
+    "lastUpdate": "Последно ажурирање",
+    "records": "Записи",
+    "members": "Членови"
   },
   "incidents": {
     "title": "Инцидент",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "Оваа адреса не е поврзана со општина.",
     "serviceUnavailable": "Услугата е недостапна",
     "serviceSuspended": "Платформата на оваа општина е моментално суспендирана.",
-    "networkTryAgain": "Мрежна грешка. Обидете се повторно."
+    "networkTryAgain": "Мрежна грешка. Обидете се повторно.",
+    "sessionExpired": "Вашата сесија не можеше да се потврди. Најавете се повторно."
   },
   "portal": {
     "frontLabel": "Објавено издание",

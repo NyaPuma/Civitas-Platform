@@ -113,7 +113,13 @@
     "sections": "الأقسام",
     "liveState": "الحالة المباشرة",
     "incidentCount": "{count} حادثة",
-    "municipality": "البلدية"
+    "municipality": "البلدية",
+    "activeIncidents": "الحوادث النشطة",
+    "pendingAssessments": "التقييمات قيد الانتظار",
+    "incidentsAtLoad": "الحوادث عند التحميل",
+    "lastUpdate": "آخر تحديث",
+    "records": "السجلات",
+    "members": "الأعضاء"
   },
   "incidents": {
     "title": "الحادث",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "هذا العنوان غير مرتبط بأي بلدية.",
     "serviceUnavailable": "الخدمة غير متاحة",
     "serviceSuspended": "منصة هذه البلدية معلّقة حاليًا.",
-    "networkTryAgain": "خطأ في الشبكة. حاول مجددًا."
+    "networkTryAgain": "خطأ في الشبكة. حاول مجددًا.",
+    "sessionExpired": "تعذّر التحقق من جلستك. سجّل الدخول مرة أخرى."
   },
   "portal": {
     "frontLabel": "النسخة المنشورة",

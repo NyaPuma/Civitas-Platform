@@ -113,7 +113,13 @@
     "sections": "ส่วน",
     "liveState": "สถานะสด",
     "incidentCount": "เหตุการณ์ {count} รายการ",
-    "municipality": "เทศบาล"
+    "municipality": "เทศบาล",
+    "activeIncidents": "เหตุการณ์ที่ใช้งานอยู่",
+    "pendingAssessments": "การประเมินที่รอดำเนินการ",
+    "incidentsAtLoad": "เหตุการณ์เมื่อโหลด",
+    "lastUpdate": "อัปเดตล่าสุด",
+    "records": "บันทึก",
+    "members": "สมาชิก"
   },
   "incidents": {
     "title": "เหตุการณ์",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "ที่อยู่นี้ไม่ได้เชื่อมโยงกับเทศบาล",
     "serviceUnavailable": "บริการไม่พร้อมใช้งาน",
     "serviceSuspended": "แพลตฟอร์มของเทศบาลนี้ถูกระงับอยู่ในขณะนี้",
-    "networkTryAgain": "เกิดข้อผิดพลาดเครือข่าย ลองอีกครั้ง"
+    "networkTryAgain": "เกิดข้อผิดพลาดเครือข่าย ลองอีกครั้ง",
+    "sessionExpired": "ไม่สามารถตรวจสอบเซสชันของคุณได้ กรุณาเข้าสู่ระบบอีกครั้ง"
   },
   "portal": {
     "frontLabel": "ฉบับเผยแพร่",

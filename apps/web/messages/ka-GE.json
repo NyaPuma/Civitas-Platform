@@ -113,7 +113,13 @@
     "sections": "სექციები",
     "liveState": "ცოცხალი მდგომარეობა",
     "incidentCount": "{count} ინციდენტი",
-    "municipality": "მუნიციპალიტეტი"
+    "municipality": "მუნიციპალიტეტი",
+    "activeIncidents": "აქტიური ინციდენტები",
+    "pendingAssessments": "მოლოდინში მყოფი შეფასებები",
+    "incidentsAtLoad": "ინციდენტები ჩატვირთვისას",
+    "lastUpdate": "ბოლო განახლება",
+    "records": "ჩანაწერები",
+    "members": "წევრები"
   },
   "incidents": {
     "title": "ინციდენტი",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "ეს მისამართი არცერთ მუნიციპალიტეტს არ უკავშირდება.",
     "serviceUnavailable": "სერვისი მიუწვდომელია",
     "serviceSuspended": "ამ მუნიციპალიტეტის პლატფორმა ამჟამად შეჩერებულია.",
-    "networkTryAgain": "ქსელის შეცდომა. სცადეთ ხელახლა."
+    "networkTryAgain": "ქსელის შეცდომა. სცადეთ ხელახლა.",
+    "sessionExpired": "თქვენი სესია ვერ დადასტურდა. კვლავ შედით სისტემაში."
   },
   "portal": {
     "frontLabel": "გამოქვეყნებული გამოცემა",

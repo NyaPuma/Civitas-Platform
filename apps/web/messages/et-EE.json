@@ -113,7 +113,13 @@
     "sections": "Jaotised",
     "liveState": "Reaalajas olek",
     "incidentCount": "{count} juhtumit",
-    "municipality": "Omavalitsus"
+    "municipality": "Omavalitsus",
+    "activeIncidents": "Aktiivsed juhtumid",
+    "pendingAssessments": "Ootel hindamised",
+    "incidentsAtLoad": "Juhtumid laadimisel",
+    "lastUpdate": "Viimane uuendus",
+    "records": "Kirjed",
+    "members": "Liikmed"
   },
   "incidents": {
     "title": "Juhtum",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "See aadress ei ole ühegi omavalitsusega seotud.",
     "serviceUnavailable": "Teenus pole saadaval",
     "serviceSuspended": "Selle omavalitsuse platvorm on praegu peatatud.",
-    "networkTryAgain": "Võrgutõrge. Proovige uuesti."
+    "networkTryAgain": "Võrgutõrge. Proovige uuesti.",
+    "sessionExpired": "Sinu seanssi ei õnnestunud kinnitada. Logi uuesti sisse."
   },
   "portal": {
     "frontLabel": "Avaldatud väljaanne",

@@ -113,7 +113,13 @@
     "sections": "Bahagian",
     "liveState": "Status langsung",
     "incidentCount": "{count} insiden",
-    "municipality": "Perbandaran"
+    "municipality": "Perbandaran",
+    "activeIncidents": "Insiden aktif",
+    "pendingAssessments": "Penilaian tertunda",
+    "incidentsAtLoad": "Insiden semasa dimuatkan",
+    "lastUpdate": "Kemas kini terakhir",
+    "records": "Rekod",
+    "members": "Ahli"
   },
   "incidents": {
     "title": "Insiden",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "Alamat ini tidak dikaitkan dengan mana-mana perbandaran.",
     "serviceUnavailable": "Perkhidmatan tidak tersedia",
     "serviceSuspended": "Platform perbandaran ini sedang digantung.",
-    "networkTryAgain": "Ralat rangkaian. Cuba lagi."
+    "networkTryAgain": "Ralat rangkaian. Cuba lagi.",
+    "sessionExpired": "Sesi anda tidak dapat disahkan. Log masuk semula."
   },
   "portal": {
     "frontLabel": "Edisi diterbitkan",

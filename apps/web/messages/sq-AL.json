@@ -113,7 +113,13 @@
     "sections": "Seksionet",
     "liveState": "Gjendja drejtpërdrejt",
     "incidentCount": "{count} incidente",
-    "municipality": "Bashkia"
+    "municipality": "Bashkia",
+    "activeIncidents": "Incidente aktive",
+    "pendingAssessments": "Vlerësime në pritje",
+    "incidentsAtLoad": "Incidente gjatë ngarkimit",
+    "lastUpdate": "Përditësimi i fundit",
+    "records": "Regjistrime",
+    "members": "Anëtarë"
   },
   "incidents": {
     "title": "Incidenti",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "Kjo adresë nuk është e lidhur me ndonjë bashki.",
     "serviceUnavailable": "Shërbimi nuk është i disponueshëm",
     "serviceSuspended": "Platforma e kësaj bashkie është aktualisht e pezulluar.",
-    "networkTryAgain": "Gabim rrjeti. Provoni përsëri."
+    "networkTryAgain": "Gabim rrjeti. Provoni përsëri.",
+    "sessionExpired": "Sesioni juaj nuk mund të verifikohej. Hyni përsëri."
   },
   "portal": {
     "frontLabel": "Botim i publikuar",

@@ -113,7 +113,13 @@
     "sections": "Skiltys",
     "liveState": "Tiesioginė būsena",
     "incidentCount": "{count} incidentų",
-    "municipality": "Savivaldybė"
+    "municipality": "Savivaldybė",
+    "activeIncidents": "Aktyvūs incidentai",
+    "pendingAssessments": "Laukiantys vertinimai",
+    "incidentsAtLoad": "Incidentai įkeliant",
+    "lastUpdate": "Paskutinis atnaujinimas",
+    "records": "Įrašai",
+    "members": "Nariai"
   },
   "incidents": {
     "title": "Incidentas",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "Šis adresas nesusietas su jokia savivaldybe.",
     "serviceUnavailable": "Paslauga nepasiekiama",
     "serviceSuspended": "Šios savivaldybės platforma šiuo metu sustabdyta.",
-    "networkTryAgain": "Tinklo klaida. Bandykite dar kartą."
+    "networkTryAgain": "Tinklo klaida. Bandykite dar kartą.",
+    "sessionExpired": "Nepavyko patvirtinti jūsų sesijos. Prisijunkite iš naujo."
   },
   "portal": {
     "frontLabel": "Paskelbtas leidimas",

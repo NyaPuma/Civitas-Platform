@@ -1,7 +1,11 @@
 import Link from "next/link";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import type { LocaleCode } from "@civitas/contracts";
+import { CivicMarginRail } from "@/components/civic/civic-margin-rail";
+import { CivicSectionHeader } from "@/components/civic/civic-section-header";
 import { NoticeBoard } from "@/components/notice-board";
 import { fetchNotices } from "@/lib/content";
+import { formatDateTime } from "@/lib/format";
 import { getAccessToken, getSession } from "@/lib/session";
 import { resolveTenant } from "@/lib/tenant";
 
@@ -9,6 +13,7 @@ export const dynamic = "force-dynamic";
 
 export default async function NoticesPage() {
   const t = await getTranslations();
+  const locale = (await getLocale()) as LocaleCode;
   const tenant = await resolveTenant();
   if (!tenant) {
     return (
@@ -37,40 +42,43 @@ export default async function NoticesPage() {
     );
   }
   const notices = await fetchNotices(token);
+  const lastUpdate = notices.map((notice) => notice.updatedAt).sort().at(-1);
   return (
-    <main className="shell">
-      <header className="masthead">
-        <div>
+    <>
+      <main className="shell">
+        <header className="edition-head">
           <p className="eyebrow">{t("common.municipalAdministration")}</p>
           <h1>{tenant.name}</h1>
-        </div>
-        <nav className="masthead-actions">
-          <Link className="button ghost" href="/">
-            {t("nav.dashboard")}
-          </Link>
-          <Link className="button ghost" href="/resources">
-            {t("nav.resources")}
-          </Link>
-          {session.permissions.includes("admin:manage") ? (
-            <Link className="button ghost" href="/team">
-              {t("nav.team")}
-            </Link>
-          ) : null}
-        </nav>
-      </header>
-      <section className="card">
-        <div className="card-header">
-          <div>
-            <h2>{t("notices.boardTitle")}</h2>
-            <p className="muted">{t("notices.boardBody")}</p>
-          </div>
-          <span className="badge">{session.role.replace("_", " ")}</span>
-        </div>
-        <NoticeBoard
-          initialNotices={notices}
-          canWrite={session.permissions.includes("content:write")}
-        />
-      </section>
-    </main>
+        </header>
+        <section className="card">
+          <CivicSectionHeader
+            title={t("notices.boardTitle")}
+            description={t("notices.boardBody")}
+            actions={
+              <span className="badge">{session.role.replace("_", " ")}</span>
+            }
+          />
+          <NoticeBoard
+            initialNotices={notices}
+            canWrite={session.permissions.includes("content:write")}
+          />
+        </section>
+      </main>
+      <CivicMarginRail
+        label={t("notices.title")}
+        entries={[
+          { label: t("dashboard.municipality"), value: tenant.name },
+          { label: t("fields.role"), value: session.role.replace("_", " ") },
+          {
+            label: t("dashboard.lastUpdate"),
+            value: lastUpdate
+              ? t("common.utcDateTime", {
+                  date: formatDateTime(locale, new Date(lastUpdate), "UTC"),
+                })
+              : "—",
+          },
+        ]}
+      />
+    </>
   );
 }

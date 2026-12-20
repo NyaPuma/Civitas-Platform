@@ -113,7 +113,13 @@
     "sections": "섹션",
     "liveState": "실시간 상태",
     "incidentCount": "사건 {count}건",
-    "municipality": "지방자치단체"
+    "municipality": "지방자치단체",
+    "activeIncidents": "활성 사건",
+    "pendingAssessments": "대기 중인 평가",
+    "incidentsAtLoad": "로드 시점 사건",
+    "lastUpdate": "최종 업데이트",
+    "records": "기록",
+    "members": "구성원"
   },
   "incidents": {
     "title": "사건",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "이 주소는 어떤 지방자치단체와도 연결되어 있지 않습니다.",
     "serviceUnavailable": "서비스를 사용할 수 없습니다",
     "serviceSuspended": "이 지자체의 플랫폼이 현재 일시 중지되어 있습니다.",
-    "networkTryAgain": "네트워크 오류입니다. 다시 시도하세요."
+    "networkTryAgain": "네트워크 오류입니다. 다시 시도하세요.",
+    "sessionExpired": "세션을 확인할 수 없습니다. 다시 로그인하세요."
   },
   "portal": {
     "frontLabel": "발행판",

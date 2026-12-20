@@ -113,7 +113,13 @@
     "sections": "Szakaszok",
     "liveState": "Élő állapot",
     "incidentCount": "{count} esemény",
-    "municipality": "Önkormányzat"
+    "municipality": "Önkormányzat",
+    "activeIncidents": "Aktív események",
+    "pendingAssessments": "Függőben lévő értékelések",
+    "incidentsAtLoad": "Események betöltéskor",
+    "lastUpdate": "Utolsó frissítés",
+    "records": "Rekordok",
+    "members": "Tagok"
   },
   "incidents": {
     "title": "Esemény",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "Ez a cím nincs önkormányzathoz társítva.",
     "serviceUnavailable": "A szolgáltatás nem érhető el",
     "serviceSuspended": "Ennek az önkormányzatnak a platformja jelenleg fel van függesztve.",
-    "networkTryAgain": "Hálózati hiba. Próbálja meg újra."
+    "networkTryAgain": "Hálózati hiba. Próbálja meg újra.",
+    "sessionExpired": "A munkamenetét nem sikerült ellenőrizni. Jelentkezzen be újra."
   },
   "portal": {
     "frontLabel": "Megjelent kiadás",

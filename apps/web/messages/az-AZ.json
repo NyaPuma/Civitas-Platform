@@ -113,7 +113,13 @@
     "sections": "Bölmələr",
     "liveState": "Canlı vəziyyət",
     "incidentCount": "{count} hadisə",
-    "municipality": "Bələdiyyə"
+    "municipality": "Bələdiyyə",
+    "activeIncidents": "Aktiv hadisələr",
+    "pendingAssessments": "Gözləyən qiymətləndirmələr",
+    "incidentsAtLoad": "Yükləmə zamanı hadisələr",
+    "lastUpdate": "Son yenilənmə",
+    "records": "Qeydlər",
+    "members": "Üzvlər"
   },
   "incidents": {
     "title": "Hadisə",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "Bu ünvan heç bir bələdiyyəyə bağlı deyil.",
     "serviceUnavailable": "Xidmət əlçatan deyil",
     "serviceSuspended": "Bu bələdiyyənin platforması hazırda dayandırılıb.",
-    "networkTryAgain": "Şəbəkə xətası. Yenidən cəhd edin."
+    "networkTryAgain": "Şəbəkə xətası. Yenidən cəhd edin.",
+    "sessionExpired": "Sessiyanız yoxlanıla bilmədi. Yenidən daxil olun."
   },
   "portal": {
     "frontLabel": "Nəşr olunmuş buraxılış",

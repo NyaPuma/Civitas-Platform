@@ -113,7 +113,13 @@
     "sections": "Razdelki",
     "liveState": "Stanje v živo",
     "incidentCount": "{count} incidentov",
-    "municipality": "Občina"
+    "municipality": "Občina",
+    "activeIncidents": "Aktivni incidenti",
+    "pendingAssessments": "Čakajoče presoje",
+    "incidentsAtLoad": "Incidenti ob nalaganju",
+    "lastUpdate": "Zadnja posodobitev",
+    "records": "Zapisi",
+    "members": "Člani"
   },
   "incidents": {
     "title": "Incident",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "Ta naslov ni povezan z nobeno občino.",
     "serviceUnavailable": "Storitev ni na voljo",
     "serviceSuspended": "Platforma te občine je trenutno ustavljena.",
-    "networkTryAgain": "Omrežna napaka. Poskusite znova."
+    "networkTryAgain": "Omrežna napaka. Poskusite znova.",
+    "sessionExpired": "Vaše seje ni bilo mogoče preveriti. Znova se prijavite."
   },
   "portal": {
     "frontLabel": "Objavljena izdaja",

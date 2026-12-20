@@ -113,7 +113,13 @@
     "sections": "Avsnitt",
     "liveState": "Live-läge",
     "incidentCount": "{count} händelser",
-    "municipality": "Kommun"
+    "municipality": "Kommun",
+    "activeIncidents": "Aktiva incidenter",
+    "pendingAssessments": "Väntande bedömningar",
+    "incidentsAtLoad": "Incidenter vid inläsning",
+    "lastUpdate": "Senaste uppdatering",
+    "records": "Poster",
+    "members": "Medlemmar"
   },
   "incidents": {
     "title": "Incident",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "Den här adressen är inte kopplad till någon kommun.",
     "serviceUnavailable": "Tjänsten är otillgänglig",
     "serviceSuspended": "Den här kommunens plattform är för närvarande avstängd.",
-    "networkTryAgain": "Nätverksfel. Försök igen."
+    "networkTryAgain": "Nätverksfel. Försök igen.",
+    "sessionExpired": "Din session kunde inte verifieras. Logga in igen."
   },
   "portal": {
     "frontLabel": "Publicerad utgåva",

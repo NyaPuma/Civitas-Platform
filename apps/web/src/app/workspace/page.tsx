@@ -1,9 +1,15 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { RESOURCE_STATUSES, type LocaleCode } from "@civitas/contracts";
 import { CivicMarginRail } from "@/components/civic/civic-margin-rail";
+import { CivicSectionHeader } from "@/components/civic/civic-section-header";
+import { CivicSummaryStrip } from "@/components/civic/civic-summary-strip";
 import { OperationalFeed } from "@/components/operational-feed";
 import { realtimePort } from "@/lib/env";
-import { fetchIncidents } from "@/lib/operations";
+import { formatNumber } from "@/lib/format";
+import { fetchTerritorialAssessments } from "@/lib/geospatial";
+import { fetchIncidents, fetchResources } from "@/lib/operations";
 import { canWrite, getAccessToken, getSession } from "@/lib/session";
 import { resolveTenant } from "@/lib/tenant";
 
@@ -13,6 +19,7 @@ export default async function WorkspacePage() {
   const session = await getSession();
   if (!session) redirect("/login");
   const t = await getTranslations();
+  const locale = (await getLocale()) as LocaleCode;
   const tenant = await resolveTenant();
   if (!tenant) {
     return (
@@ -37,35 +44,112 @@ export default async function WorkspacePage() {
   }
   const token = await getAccessToken();
   const incidents = token ? await fetchIncidents(token) : [];
+  const resources = token ? await fetchResources(token) : [];
+  const assessments = token
+    ? await fetchTerritorialAssessments(token)
+    : [];
+  const openIncidents = incidents.filter(
+    (incident) => incident.status !== "resolved",
+  ).length;
+  const pendingAssessments = assessments.filter(
+    (assessment) =>
+      assessment.analysisStatus === "queued" ||
+      assessment.analysisStatus === "processing",
+  ).length;
 
   return (
     <>
       <main className="shell">
-        <header className="masthead">
-          <div>
-            <p className="eyebrow">{t("common.municipalOperations")}</p>
-            <h1>{tenant.name}</h1>
-          </div>
+        <header className="edition-head">
+          <p className="eyebrow">{t("common.municipalOperations")}</p>
+          <h1>{tenant.name}</h1>
         </header>
+
+        <CivicSummaryStrip
+          items={[
+            {
+              label: t("dashboard.activeIncidents"),
+              value: formatNumber(locale, openIncidents),
+              tone: openIncidents > 0 ? "warning" : "success",
+            },
+            {
+              label: t("resources.title"),
+              value: (
+                <span className="civic-summary-breakdown">
+                  {RESOURCE_STATUSES.map((status) => (
+                    <span key={status}>
+                      {formatNumber(
+                        locale,
+                        resources.filter(
+                          (resource) => resource.status === status,
+                        ).length,
+                      )}{" "}
+                      {status.replaceAll("_", " ")}
+                    </span>
+                  ))}
+                </span>
+              ),
+            },
+            {
+              label: t("dashboard.pendingAssessments"),
+              value: formatNumber(locale, pendingAssessments),
+              tone: pendingAssessments > 0 ? "info" : undefined,
+            },
+          ]}
+        />
+
         <section
           className="card"
           id="operational-feed"
           aria-labelledby="operational-feed-heading"
         >
-          <div className="card-header">
-            <div>
-              <h2 id="operational-feed-heading">{t("dashboard.feedTitle")}</h2>
-              <p className="muted">
-                {session.displayName} · {session.email}
-              </p>
-            </div>
-            <span className="badge">{session.role.replace("_", " ")}</span>
-          </div>
-          <OperationalFeed
-            initialIncidents={incidents}
-            realtimePort={realtimePort()}
-            canWrite={canWrite(session)}
+          <CivicSectionHeader
+            title={
+              <span id="operational-feed-heading">
+                {t("dashboard.feedTitle")}
+              </span>
+            }
+            description={`${session.displayName} · ${session.email}`}
+            actions={
+              <span className="badge">{session.role.replace("_", " ")}</span>
+            }
           />
+          {token ? (
+            <OperationalFeed
+              initialIncidents={incidents}
+              realtimePort={realtimePort()}
+              canWrite={canWrite(session)}
+            />
+          ) : (
+            <p className="alert" role="alert">
+              {t("errors.sessionExpired")}
+            </p>
+          )}
+        </section>
+
+        <section
+          className="edition-block"
+          id="record-links"
+          aria-labelledby="record-links-heading"
+        >
+          <CivicSectionHeader
+            title={
+              <span id="record-links-heading">{t("dashboard.records")}</span>
+            }
+          />
+          <ul className="quick-links">
+            {[
+              { href: "/resources", label: t("nav.resources") },
+              { href: "/notices", label: t("nav.notices") },
+              { href: "/documents", label: t("nav.documents") },
+              { href: "/map", label: t("nav.map") },
+              { href: "/territorial", label: t("nav.territorial") },
+            ].map((link) => (
+              <li key={link.href}>
+                <Link href={link.href}>{link.label}</Link>
+              </li>
+            ))}
+          </ul>
         </section>
       </main>
       <CivicMarginRail
@@ -74,12 +158,16 @@ export default async function WorkspacePage() {
           {
             label: t("dashboard.sections"),
             value: (
-              <a href="#operational-feed">{t("dashboard.feedTitle")}</a>
+              <>
+                <a href="#operational-feed">{t("dashboard.feedTitle")}</a>
+                {" · "}
+                <a href="#record-links">{t("dashboard.records")}</a>
+              </>
             ),
           },
           {
-            label: t("dashboard.liveState"),
-            value: t("dashboard.incidentCount", { count: incidents.length }),
+            label: t("dashboard.incidentsAtLoad"),
+            value: formatNumber(locale, incidents.length),
           },
           { label: t("dashboard.municipality"), value: tenant.name },
         ]}

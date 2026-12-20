@@ -113,7 +113,13 @@
     "sections": "Sections",
     "liveState": "Live state",
     "incidentCount": "{count, plural, one {# incident} other {# incidents}}",
-    "municipality": "Municipality"
+    "municipality": "Municipality",
+    "activeIncidents": "Active incidents",
+    "pendingAssessments": "Pending assessments",
+    "incidentsAtLoad": "Incidents at load",
+    "lastUpdate": "Last update",
+    "records": "Records",
+    "members": "Members"
   },
   "incidents": {
     "title": "Incident",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "This address is not linked to a municipality.",
     "serviceUnavailable": "Service unavailable",
     "serviceSuspended": "This municipality's platform is currently suspended.",
-    "networkTryAgain": "Network error. Try again."
+    "networkTryAgain": "Network error. Try again.",
+    "sessionExpired": "Your session could not be verified. Sign in again."
   },
   "portal": {
     "frontLabel": "Published edition",

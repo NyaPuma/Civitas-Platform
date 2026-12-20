@@ -113,7 +113,13 @@
     "sections": "章節",
     "liveState": "即時狀態",
     "incidentCount": "{count} 起事件",
-    "municipality": "市政"
+    "municipality": "市政",
+    "activeIncidents": "作用中事件",
+    "pendingAssessments": "待處理評估",
+    "incidentsAtLoad": "載入時事件",
+    "lastUpdate": "最後更新",
+    "records": "紀錄",
+    "members": "成員"
   },
   "incidents": {
     "title": "事件",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "此地址未連結至任何市鎮。",
     "serviceUnavailable": "服務無法使用",
     "serviceSuspended": "該市鎮的平台目前已暫停。",
-    "networkTryAgain": "網路錯誤。請重試。"
+    "networkTryAgain": "網路錯誤。請重試。",
+    "sessionExpired": "無法驗證您的工作階段，請重新登入。"
   },
   "portal": {
     "frontLabel": "已發佈版本",

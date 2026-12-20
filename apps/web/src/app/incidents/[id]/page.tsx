@@ -54,7 +54,7 @@ export default async function IncidentPage({
           <h1>{incident.title}</h1>
         </div>
         <nav className="masthead-actions">
-          <Link className="button ghost" href="/">
+          <Link className="button ghost" href="/workspace">
             {t("nav.dashboard")}
           </Link>
         </nav>

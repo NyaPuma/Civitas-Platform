@@ -58,7 +58,7 @@ export default async function TerritorialPage() {
           <h1>{tenant.name}</h1>
         </div>
         <nav className="masthead-actions">
-          <Link className="button ghost" href="/">
+          <Link className="button ghost" href="/workspace">
             {t("nav.dashboard")}
           </Link>
           <Link className="button ghost" href="/map">

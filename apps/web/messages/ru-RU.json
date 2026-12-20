@@ -113,7 +113,13 @@
     "sections": "Разделы",
     "liveState": "Текущее состояние",
     "incidentCount": "{count} происшествий",
-    "municipality": "Муниципалитет"
+    "municipality": "Муниципалитет",
+    "activeIncidents": "Активные инциденты",
+    "pendingAssessments": "Оценки в ожидании",
+    "incidentsAtLoad": "Инциденты при загрузке",
+    "lastUpdate": "Последнее обновление",
+    "records": "Записи",
+    "members": "Участники"
   },
   "incidents": {
     "title": "Инцидент",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "Этот адрес не привязан к муниципалитету.",
     "serviceUnavailable": "Служба недоступна",
     "serviceSuspended": "Платформа этого муниципалитета в настоящее время приостановлена.",
-    "networkTryAgain": "Сетевая ошибка. Повторите попытку."
+    "networkTryAgain": "Сетевая ошибка. Повторите попытку.",
+    "sessionExpired": "Не удалось проверить вашу сессию. Войдите снова."
   },
   "portal": {
     "frontLabel": "Опубликованный выпуск",

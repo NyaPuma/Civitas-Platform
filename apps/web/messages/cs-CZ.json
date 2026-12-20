@@ -113,7 +113,13 @@
     "sections": "Sekce",
     "liveState": "Živý stav",
     "incidentCount": "{count} incidentů",
-    "municipality": "Město"
+    "municipality": "Město",
+    "activeIncidents": "Aktivní incidenty",
+    "pendingAssessments": "Čekající hodnocení",
+    "incidentsAtLoad": "Incidenty při načtení",
+    "lastUpdate": "Poslední aktualizace",
+    "records": "Záznamy",
+    "members": "Členové"
   },
   "incidents": {
     "title": "Incident",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "Tato adresa není propojena s žádnou obcí.",
     "serviceUnavailable": "Služba není dostupná",
     "serviceSuspended": "Platforma této obce je aktuálně pozastavena.",
-    "networkTryAgain": "Síťová chyba. Zkuste to znovu."
+    "networkTryAgain": "Síťová chyba. Zkuste to znovu.",
+    "sessionExpired": "Vaši relaci se nepodařilo ověřit. Přihlaste se znovu."
   },
   "portal": {
     "frontLabel": "Zveřejněné vydání",

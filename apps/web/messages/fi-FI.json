@@ -113,7 +113,13 @@
     "sections": "Osiot",
     "liveState": "Reaaliaikatila",
     "incidentCount": "{count} tapahtumaa",
-    "municipality": "Kunta"
+    "municipality": "Kunta",
+    "activeIncidents": "Aktiiviset tapaukset",
+    "pendingAssessments": "Odottavat arvioinnit",
+    "incidentsAtLoad": "Tapaukset latautuessa",
+    "lastUpdate": "Viimeisin päivitys",
+    "records": "Tietueet",
+    "members": "Jäsenet"
   },
   "incidents": {
     "title": "Tapaus",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "Tämä osoite ei ole liitetty kuntaan.",
     "serviceUnavailable": "Palvelu ei ole saatavilla",
     "serviceSuspended": "Tämän kunnan alusta on tällä hetkellä keskeytetty.",
-    "networkTryAgain": "Verkkovirhe. Yritä uudelleen."
+    "networkTryAgain": "Verkkovirhe. Yritä uudelleen.",
+    "sessionExpired": "Istuntoasi ei voitu vahvistaa. Kirjaudu uudelleen sisään."
   },
   "portal": {
     "frontLabel": "Julkaistu painos",

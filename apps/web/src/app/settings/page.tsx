@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { CivicMarginRail } from "@/components/civic/civic-margin-rail";
+import { CivicSectionHeader } from "@/components/civic/civic-section-header";
 import { TenantBrandingForm } from "@/components/tenant-branding-form";
 import { TenantProfileForm } from "@/components/tenant-profile-form";
 import { fetchTenantBranding, fetchTenantProfile } from "@/lib/identity";
@@ -42,53 +44,51 @@ export default async function SettingsPage() {
   }
   const canEdit = session.permissions.includes("admin:manage");
   return (
-    <main className="shell">
-      <header className="masthead">
-        <div>
+    <>
+      <main className="shell">
+        <header className="edition-head">
           <p className="eyebrow">{t("common.municipalAdministration")}</p>
           <h1>{tenant.name}</h1>
-        </div>
-        <nav className="masthead-actions">
-          <Link className="button ghost" href="/">
-            {t("nav.dashboard")}
-          </Link>
-          <Link className="button ghost" href="/team">
-            {t("nav.team")}
-          </Link>
-        </nav>
-      </header>
-      <div className="stack">
-        <section className="card">
-          <div className="card-header">
-            <div>
-              <h2>{t("settings.profileTitle")}</h2>
-              <p className="muted">{t("settings.profileBody")}</p>
-            </div>
-            <span className="badge">{session.role.replace("_", " ")}</span>
-          </div>
-          <TenantProfileForm
-            initialProfile={profile}
-            canEdit={canEdit}
-          />
-        </section>
-        <section className="card">
-          <div className="card-header">
-            <div>
-              <h2>{t("settings.brandingTitle")}</h2>
-              <p className="muted">{t("settings.brandingBody")}</p>
-            </div>
-          </div>
-          {branding ? (
-            <TenantBrandingForm
-              initialBranding={branding}
-              canEdit={canEdit}
-              tenantName={tenant.name}
+        </header>
+        <div className="stack">
+          <section className="card">
+            <CivicSectionHeader
+              title={t("settings.profileTitle")}
+              description={t("settings.profileBody")}
+              actions={
+                <span className="badge">{session.role.replace("_", " ")}</span>
+              }
             />
-          ) : (
-            <p className="muted">{t("settings.brandingUnavailable")}</p>
-          )}
-        </section>
-      </div>
-    </main>
+            <TenantProfileForm initialProfile={profile} canEdit={canEdit} />
+          </section>
+          <section className="card">
+            <CivicSectionHeader
+              title={t("settings.brandingTitle")}
+              description={t("settings.brandingBody")}
+            />
+            {branding ? (
+              <TenantBrandingForm
+                initialBranding={branding}
+                canEdit={canEdit}
+                tenantName={tenant.name}
+              />
+            ) : (
+              <p className="muted">{t("settings.brandingUnavailable")}</p>
+            )}
+          </section>
+        </div>
+      </main>
+      <CivicMarginRail
+        label={t("settings.title")}
+        entries={[
+          { label: t("dashboard.municipality"), value: tenant.name },
+          { label: t("fields.role"), value: session.role.replace("_", " ") },
+          {
+            label: t("settings.brandingTitle"),
+            value: `v${tenant.branding.logoVersion}`,
+          },
+        ]}
+      />
+    </>
   );
 }

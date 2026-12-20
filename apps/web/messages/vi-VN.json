@@ -113,7 +113,13 @@
     "sections": "Mục",
     "liveState": "Trạng thái trực tiếp",
     "incidentCount": "{count} sự cố",
-    "municipality": "Ủy ban nhân dân"
+    "municipality": "Ủy ban nhân dân",
+    "activeIncidents": "Sự cố đang hoạt động",
+    "pendingAssessments": "Đánh giá đang chờ",
+    "incidentsAtLoad": "Sự cố khi tải",
+    "lastUpdate": "Cập nhật lần cuối",
+    "records": "Bản ghi",
+    "members": "Thành viên"
   },
   "incidents": {
     "title": "Sự cố",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "Địa chỉ này không được liên kết với một đô thị.",
     "serviceUnavailable": "Dịch vụ không khả dụng",
     "serviceSuspended": "Nền tảng của đô thị này hiện đang bị tạm ngưng.",
-    "networkTryAgain": "Lỗi mạng. Hãy thử lại."
+    "networkTryAgain": "Lỗi mạng. Hãy thử lại.",
+    "sessionExpired": "Không thể xác minh phiên của bạn. Đăng nhập lại."
   },
   "portal": {
     "frontLabel": "Ấn bản đã công bố",

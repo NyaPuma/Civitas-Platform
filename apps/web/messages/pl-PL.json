@@ -113,7 +113,13 @@
     "sections": "Sekcje",
     "liveState": "Stan na żywo",
     "incidentCount": "{count} zdarzeń",
-    "municipality": "Gmina"
+    "municipality": "Gmina",
+    "activeIncidents": "Aktywne incydenty",
+    "pendingAssessments": "Oczekujące oceny",
+    "incidentsAtLoad": "Incydenty przy wczytaniu",
+    "lastUpdate": "Ostatnia aktualizacja",
+    "records": "Wpisy",
+    "members": "Członkowie"
   },
   "incidents": {
     "title": "Incydent",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "Ten adres nie jest powiązany z żadną gminą.",
     "serviceUnavailable": "Usługa niedostępna",
     "serviceSuspended": "Platforma tej gminy jest obecnie wstrzymana.",
-    "networkTryAgain": "Błąd sieci. Spróbuj ponownie."
+    "networkTryAgain": "Błąd sieci. Spróbuj ponownie.",
+    "sessionExpired": "Nie udało się zweryfikować sesji. Zaloguj się ponownie."
   },
   "portal": {
     "frontLabel": "Opublikowane wydanie",

@@ -1,8 +1,12 @@
 import Link from "next/link";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import type { LocaleCode } from "@civitas/contracts";
+import { CivicMarginRail } from "@/components/civic/civic-margin-rail";
+import { CivicSectionHeader } from "@/components/civic/civic-section-header";
 import { DocumentBoard } from "@/components/document-board";
 import { fetchDocuments } from "@/lib/content";
 import { realtimePort } from "@/lib/env";
+import { formatDateTime } from "@/lib/format";
 import { getAccessToken, getSession } from "@/lib/session";
 import { resolveTenant } from "@/lib/tenant";
 
@@ -10,6 +14,7 @@ export const dynamic = "force-dynamic";
 
 export default async function DocumentsPage() {
   const t = await getTranslations();
+  const locale = (await getLocale()) as LocaleCode;
   const tenant = await resolveTenant();
   if (!tenant) {
     return (
@@ -38,36 +43,48 @@ export default async function DocumentsPage() {
     );
   }
   const documents = await fetchDocuments(token);
+  // Documents have no updated timestamp; the newest upload is the last change.
+  const lastUpdate = documents
+    .map((document) => document.createdAt)
+    .sort()
+    .at(-1);
   return (
-    <main className="shell">
-      <header className="masthead">
-        <div>
+    <>
+      <main className="shell">
+        <header className="edition-head">
           <p className="eyebrow">{t("common.municipalAdministration")}</p>
           <h1>{tenant.name}</h1>
-        </div>
-        <nav className="masthead-actions">
-          <Link className="button ghost" href="/">
-            {t("nav.dashboard")}
-          </Link>
-          <Link className="button ghost" href="/notices">
-            {t("nav.notices")}
-          </Link>
-        </nav>
-      </header>
-      <section className="card">
-        <div className="card-header">
-          <div>
-            <h2>{t("documents.boardTitle")}</h2>
-            <p className="muted">{t("documents.boardBody")}</p>
-          </div>
-          <span className="badge">{session.role.replace("_", " ")}</span>
-        </div>
-        <DocumentBoard
-          initialDocuments={documents}
-          realtimePort={realtimePort()}
-          canWrite={session.permissions.includes("documents:write")}
-        />
-      </section>
-    </main>
+        </header>
+        <section className="card">
+          <CivicSectionHeader
+            title={t("documents.boardTitle")}
+            description={t("documents.boardBody")}
+            actions={
+              <span className="badge">{session.role.replace("_", " ")}</span>
+            }
+          />
+          <DocumentBoard
+            initialDocuments={documents}
+            realtimePort={realtimePort()}
+            canWrite={session.permissions.includes("documents:write")}
+          />
+        </section>
+      </main>
+      <CivicMarginRail
+        label={t("documents.title")}
+        entries={[
+          { label: t("dashboard.municipality"), value: tenant.name },
+          { label: t("fields.role"), value: session.role.replace("_", " ") },
+          {
+            label: t("dashboard.lastUpdate"),
+            value: lastUpdate
+              ? t("common.utcDateTime", {
+                  date: formatDateTime(locale, new Date(lastUpdate), "UTC"),
+                })
+              : "—",
+          },
+        ]}
+      />
+    </>
   );
 }

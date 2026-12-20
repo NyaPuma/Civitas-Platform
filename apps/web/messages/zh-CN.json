@@ -113,7 +113,13 @@
     "sections": "章节",
     "liveState": "实时状态",
     "incidentCount": "{count} 起事件",
-    "municipality": "市政"
+    "municipality": "市政",
+    "activeIncidents": "活跃事件",
+    "pendingAssessments": "待处理评估",
+    "incidentsAtLoad": "加载时事件",
+    "lastUpdate": "最后更新",
+    "records": "记录",
+    "members": "成员"
   },
   "incidents": {
     "title": "事件",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "此地址未关联到任何市镇。",
     "serviceUnavailable": "服务不可用",
     "serviceSuspended": "该市镇的平台目前已暂停。",
-    "networkTryAgain": "网络错误。请重试。"
+    "networkTryAgain": "网络错误。请重试。",
+    "sessionExpired": "无法验证您的会话，请重新登录。"
   },
   "portal": {
     "frontLabel": "已发布版本",

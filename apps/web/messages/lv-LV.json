@@ -113,7 +113,13 @@
     "sections": "Sadaļas",
     "liveState": "Tiešraides statuss",
     "incidentCount": "{count} incidentu",
-    "municipality": "Pašvaldība"
+    "municipality": "Pašvaldība",
+    "activeIncidents": "Aktīvie incidenti",
+    "pendingAssessments": "Gaidošie novērtējumi",
+    "incidentsAtLoad": "Incidenti ielādes laikā",
+    "lastUpdate": "Pēdējais atjauninājums",
+    "records": "Ieraksti",
+    "members": "Dalībnieki"
   },
   "incidents": {
     "title": "Incidents",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "Šī adrese nav saistīta ar pašvaldību.",
     "serviceUnavailable": "Pakalpojums nav pieejams",
     "serviceSuspended": "Šīs pašvaldības platforma pašlaik ir apturēta.",
-    "networkTryAgain": "Tīkla kļūda. Mēģiniet vēlreiz."
+    "networkTryAgain": "Tīkla kļūda. Mēģiniet vēlreiz.",
+    "sessionExpired": "Jūsu sesiju neizdevās pārbaudīt. Pierakstieties vēlreiz."
   },
   "portal": {
     "frontLabel": "Publicētais izdevums",

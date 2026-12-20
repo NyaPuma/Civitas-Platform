@@ -113,7 +113,13 @@
     "sections": "Բաժիններ",
     "liveState": "Կենդանի վիճակ",
     "incidentCount": "{count} դեպք",
-    "municipality": "Համայնքապետարան"
+    "municipality": "Համայնքապետարան",
+    "activeIncidents": "Ակտիվ միջադեպեր",
+    "pendingAssessments": "Սպասող գնահատումներ",
+    "incidentsAtLoad": "Միջադեպեր բեռնման պահին",
+    "lastUpdate": "Վերջին թարմացում",
+    "records": "Գրառումներ",
+    "members": "Անդամներ"
   },
   "incidents": {
     "title": "Միջադեպ",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "Այս հասցեն կապված չէ համայնքի հետ։",
     "serviceUnavailable": "Ծառայությունն անհասանելի է",
     "serviceSuspended": "Այս համայնքի հարթակը ներկայումս կասեցված է։",
-    "networkTryAgain": "Ցանցային սխալ։ Փորձեք կրկին։"
+    "networkTryAgain": "Ցանցային սխալ։ Փորձեք կրկին։",
+    "sessionExpired": "Ձեր սեսիան չհաջողվեց հաստատել։ Կրկին մուտք գործեք։"
   },
   "portal": {
     "frontLabel": "Հրապարակված թողարկում",

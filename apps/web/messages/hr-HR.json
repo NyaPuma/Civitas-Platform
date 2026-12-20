@@ -113,7 +113,13 @@
     "sections": "Odjeljci",
     "liveState": "Stanje uživo",
     "incidentCount": "{count} incidenata",
-    "municipality": "Općina"
+    "municipality": "Općina",
+    "activeIncidents": "Aktivni incidenti",
+    "pendingAssessments": "Procjene na čekanju",
+    "incidentsAtLoad": "Incidenti pri učitavanju",
+    "lastUpdate": "Posljednje ažuriranje",
+    "records": "Zapisi",
+    "members": "Članovi"
   },
   "incidents": {
     "title": "Incident",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "Ova adresa nije povezana s općinom.",
     "serviceUnavailable": "Usluga nedostupna",
     "serviceSuspended": "Platforma ove općine trenutačno je suspendirana.",
-    "networkTryAgain": "Mrežna pogreška. Pokušajte ponovno."
+    "networkTryAgain": "Mrežna pogreška. Pokušajte ponovno.",
+    "sessionExpired": "Vaša sesija nije mogla biti provjerena. Prijavite se ponovno."
   },
   "portal": {
     "frontLabel": "Objavljeno izdanje",

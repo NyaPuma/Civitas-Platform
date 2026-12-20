@@ -113,7 +113,13 @@
     "sections": "מקטעים",
     "liveState": "מצב חי",
     "incidentCount": "{count} אירועים",
-    "municipality": "רשות מקומית"
+    "municipality": "רשות מקומית",
+    "activeIncidents": "אירועים פעילים",
+    "pendingAssessments": "הערכות ממתינות",
+    "incidentsAtLoad": "אירועים בעת הטעינה",
+    "lastUpdate": "עדכון אחרון",
+    "records": "רשומות",
+    "members": "חברים"
   },
   "incidents": {
     "title": "אירוע",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "הכתובת הזו אינה משויכת לרשות מקומית.",
     "serviceUnavailable": "השירות אינו זמין",
     "serviceSuspended": "הפלטפורמה של הרשות המקומית הזו מושהית כעת.",
-    "networkTryAgain": "שגיאת רשת. נסו שוב."
+    "networkTryAgain": "שגיאת רשת. נסו שוב.",
+    "sessionExpired": "לא ניתן היה לאמת את החיבור שלך. התחבר מחדש."
   },
   "portal": {
     "frontLabel": "מהדורה מפורסמת",

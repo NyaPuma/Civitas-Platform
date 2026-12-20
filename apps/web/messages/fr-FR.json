@@ -113,7 +113,13 @@
     "sections": "Sections",
     "liveState": "État en direct",
     "incidentCount": "{count} incidents",
-    "municipality": "Municipalité"
+    "municipality": "Municipalité",
+    "activeIncidents": "Incidents actifs",
+    "pendingAssessments": "Évaluations en attente",
+    "incidentsAtLoad": "Incidents au chargement",
+    "lastUpdate": "Dernière mise à jour",
+    "records": "Enregistrements",
+    "members": "Membres"
   },
   "incidents": {
     "title": "Incident",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "Cette adresse n'est associée à aucune municipalité.",
     "serviceUnavailable": "Service indisponible",
     "serviceSuspended": "La plateforme de cette municipalité est actuellement suspendue.",
-    "networkTryAgain": "Erreur réseau. Réessayez."
+    "networkTryAgain": "Erreur réseau. Réessayez.",
+    "sessionExpired": "Votre session n'a pas pu être vérifiée. Reconnectez-vous."
   },
   "portal": {
     "frontLabel": "Édition publiée",

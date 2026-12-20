@@ -113,7 +113,13 @@
     "sections": "Ενότητες",
     "liveState": "Ζωντανή κατάσταση",
     "incidentCount": "{count} περιστατικά",
-    "municipality": "Δήμος"
+    "municipality": "Δήμος",
+    "activeIncidents": "Ενεργά περιστατικά",
+    "pendingAssessments": "Εκκρεμείς αξιολογήσεις",
+    "incidentsAtLoad": "Περιστατικά κατά τη φόρτωση",
+    "lastUpdate": "Τελευταία ενημέρωση",
+    "records": "Εγγραφές",
+    "members": "Μέλη"
   },
   "incidents": {
     "title": "Συμβάν",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "Αυτή η διεύθυνση δεν είναι συνδεδεμένη με δήμο.",
     "serviceUnavailable": "Η υπηρεσία δεν είναι διαθέσιμη",
     "serviceSuspended": "Η πλατφόρμα αυτού του δήμου είναι προσωρινά σε αναστολή.",
-    "networkTryAgain": "Σφάλμα δικτύου. Δοκιμάστε ξανά."
+    "networkTryAgain": "Σφάλμα δικτύου. Δοκιμάστε ξανά.",
+    "sessionExpired": "Η συνεδρία σας δεν μπόρεσε να επαληθευτεί. Συνδεθείτε ξανά."
   },
   "portal": {
     "frontLabel": "Δημοσιευμένη έκδοση",

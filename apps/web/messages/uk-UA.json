@@ -113,7 +113,13 @@
     "sections": "Розділи",
     "liveState": "Поточний стан",
     "incidentCount": "{count} інцидентів",
-    "municipality": "Муніципалітет"
+    "municipality": "Муніципалітет",
+    "activeIncidents": "Активні інциденти",
+    "pendingAssessments": "Оцінювання в очікуванні",
+    "incidentsAtLoad": "Інциденти під час завантаження",
+    "lastUpdate": "Останнє оновлення",
+    "records": "Записи",
+    "members": "Учасники"
   },
   "incidents": {
     "title": "Інцидент",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "Ця адреса не повʼязана з муніципалітетом.",
     "serviceUnavailable": "Сервіс недоступний",
     "serviceSuspended": "Платформу цього муніципалітету наразі призупинено.",
-    "networkTryAgain": "Помилка мережі. Повторіть спробу."
+    "networkTryAgain": "Помилка мережі. Повторіть спробу.",
+    "sessionExpired": "Не вдалося перевірити вашу сесію. Увійдіть знову."
   },
   "portal": {
     "frontLabel": "Опублікований випуск",

@@ -113,7 +113,13 @@
     "sections": "Раздзелы",
     "liveState": "Бягучы стан",
     "incidentCount": "{count} інцыдэнтаў",
-    "municipality": "Муніцыпалітэт"
+    "municipality": "Муніцыпалітэт",
+    "activeIncidents": "Актыўныя інцыдэнты",
+    "pendingAssessments": "Ацэнкі ў чаканні",
+    "incidentsAtLoad": "Інцыдэнты на момант загрузкі",
+    "lastUpdate": "Апошняе абнаўленне",
+    "records": "Запісы",
+    "members": "Удзельнікі"
   },
   "incidents": {
     "title": "Інцыдэнт",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "Гэты адрас не звязаны з муніцыпалітэтам.",
     "serviceUnavailable": "Сэрвіс недаступны",
     "serviceSuspended": "Платформа гэтага муніцыпалітэта зараз прыпынена.",
-    "networkTryAgain": "Памылка сеткі. Паспрабуйце яшчэ раз."
+    "networkTryAgain": "Памылка сеткі. Паспрабуйце яшчэ раз.",
+    "sessionExpired": "Не ўдалося праверыць вашу сесію. Увайдзіце зноў."
   },
   "portal": {
     "frontLabel": "Апублікаванае выданне",

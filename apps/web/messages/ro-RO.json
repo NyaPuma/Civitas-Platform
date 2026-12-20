@@ -113,7 +113,13 @@
     "sections": "Secțiuni",
     "liveState": "Stare live",
     "incidentCount": "{count} incidente",
-    "municipality": "Municipalitate"
+    "municipality": "Municipalitate",
+    "activeIncidents": "Incidente active",
+    "pendingAssessments": "Evaluări în așteptare",
+    "incidentsAtLoad": "Incidente la încărcare",
+    "lastUpdate": "Ultima actualizare",
+    "records": "Înregistrări",
+    "members": "Membri"
   },
   "incidents": {
     "title": "Incident",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "Această adresă nu este asociată unui municipiu.",
     "serviceUnavailable": "Serviciu indisponibil",
     "serviceSuspended": "Platforma acestui municipiu este momentan suspendată.",
-    "networkTryAgain": "Eroare de rețea. Încercați din nou."
+    "networkTryAgain": "Eroare de rețea. Încercați din nou.",
+    "sessionExpired": "Sesiunea dumneavoastră nu a putut fi verificată. Conectați-vă din nou."
   },
   "portal": {
     "frontLabel": "Ediție publicată",

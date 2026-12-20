@@ -113,7 +113,13 @@
     "sections": "Afsnit",
     "liveState": "Live-status",
     "incidentCount": "{count} hændelser",
-    "municipality": "Kommune"
+    "municipality": "Kommune",
+    "activeIncidents": "Aktive hændelser",
+    "pendingAssessments": "Afventende vurderinger",
+    "incidentsAtLoad": "Hændelser ved indlæsning",
+    "lastUpdate": "Seneste opdatering",
+    "records": "Poster",
+    "members": "Medlemmer"
   },
   "incidents": {
     "title": "Hændelse",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "Denne adresse er ikke knyttet til en kommune.",
     "serviceUnavailable": "Tjenesten er ikke tilgængelig",
     "serviceSuspended": "Denne kommunes platform er i øjeblikket suspenderet.",
-    "networkTryAgain": "Netværksfejl. Prøv igen."
+    "networkTryAgain": "Netværksfejl. Prøv igen.",
+    "sessionExpired": "Din session kunne ikke bekræftes. Log ind igen."
   },
   "portal": {
     "frontLabel": "Offentliggjort udgave",

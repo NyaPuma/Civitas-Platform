@@ -113,7 +113,13 @@
     "sections": "अनुभाग",
     "liveState": "लाइव स्थिति",
     "incidentCount": "{count} घटनाएँ",
-    "municipality": "नगरपालिका"
+    "municipality": "नगरपालिका",
+    "activeIncidents": "सक्रिय घटनाएँ",
+    "pendingAssessments": "लंबित मूल्यांकन",
+    "incidentsAtLoad": "लोड के समय घटनाएँ",
+    "lastUpdate": "अंतिम अपडेट",
+    "records": "रिकॉर्ड",
+    "members": "सदस्य"
   },
   "incidents": {
     "title": "घटना",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "यह पता किसी नगरपालिका से जुड़ा नहीं है।",
     "serviceUnavailable": "सेवा अनुपलब्ध",
     "serviceSuspended": "इस नगरपालिका का प्लेटफ़ॉर्म अभी निलंबित है।",
-    "networkTryAgain": "नेटवर्क त्रुटि। पुनः प्रयास करें।"
+    "networkTryAgain": "नेटवर्क त्रुटि। पुनः प्रयास करें।",
+    "sessionExpired": "आपका सत्र सत्यापित नहीं हो सका। फिर से साइन इन करें।"
   },
   "portal": {
     "frontLabel": "प्रकाशित संस्करण",

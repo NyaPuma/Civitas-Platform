@@ -113,7 +113,13 @@
     "sections": "Seksjoner",
     "liveState": "Sanntidsstatus",
     "incidentCount": "{count} hendelser",
-    "municipality": "Kommune"
+    "municipality": "Kommune",
+    "activeIncidents": "Aktive hendelser",
+    "pendingAssessments": "Ventende vurderinger",
+    "incidentsAtLoad": "Hendelser ved innlasting",
+    "lastUpdate": "Siste oppdatering",
+    "records": "Oppføringer",
+    "members": "Medlemmer"
   },
   "incidents": {
     "title": "Hendelse",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "Denne adressen er ikke knyttet til noen kommune.",
     "serviceUnavailable": "Tjenesten er utilgjengelig",
     "serviceSuspended": "Plattformen for denne kommunen er for øyeblikket suspendert.",
-    "networkTryAgain": "Nettverksfeil. Prøv igjen."
+    "networkTryAgain": "Nettverksfeil. Prøv igjen.",
+    "sessionExpired": "Økten din kunne ikke bekreftes. Logg inn igjen."
   },
   "portal": {
     "frontLabel": "Publisert utgave",

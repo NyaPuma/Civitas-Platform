@@ -113,7 +113,13 @@
     "sections": "Abschnitte",
     "liveState": "Live-Status",
     "incidentCount": "{count} Vorfälle",
-    "municipality": "Kommune"
+    "municipality": "Kommune",
+    "activeIncidents": "Aktive Vorfälle",
+    "pendingAssessments": "Ausstehende Bewertungen",
+    "incidentsAtLoad": "Vorfälle beim Laden",
+    "lastUpdate": "Letzte Aktualisierung",
+    "records": "Einträge",
+    "members": "Mitglieder"
   },
   "incidents": {
     "title": "Vorfall",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "Diese Adresse ist keiner Kommune zugeordnet.",
     "serviceUnavailable": "Dienst nicht verfügbar",
     "serviceSuspended": "Die Plattform dieser Kommune ist derzeit gesperrt.",
-    "networkTryAgain": "Netzwerkfehler. Versuchen Sie es erneut."
+    "networkTryAgain": "Netzwerkfehler. Versuchen Sie es erneut.",
+    "sessionExpired": "Ihre Sitzung konnte nicht überprüft werden. Melden Sie sich erneut an."
   },
   "portal": {
     "frontLabel": "Veröffentlichte Ausgabe",

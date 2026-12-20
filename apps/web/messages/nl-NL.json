@@ -113,7 +113,13 @@
     "sections": "Secties",
     "liveState": "Live-status",
     "incidentCount": "{count} incidenten",
-    "municipality": "Gemeente"
+    "municipality": "Gemeente",
+    "activeIncidents": "Actieve incidenten",
+    "pendingAssessments": "Openstaande beoordelingen",
+    "incidentsAtLoad": "Incidenten bij laden",
+    "lastUpdate": "Laatste update",
+    "records": "Registraties",
+    "members": "Leden"
   },
   "incidents": {
     "title": "Incident",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "Dit adres is niet gekoppeld aan een gemeente.",
     "serviceUnavailable": "Dienst niet beschikbaar",
     "serviceSuspended": "Het platform van deze gemeente is momenteel opgeschort.",
-    "networkTryAgain": "Netwerkfout. Probeer het opnieuw."
+    "networkTryAgain": "Netwerkfout. Probeer het opnieuw.",
+    "sessionExpired": "Je sessie kon niet worden geverifieerd. Log opnieuw in."
   },
   "portal": {
     "frontLabel": "Gepubliceerde editie",

@@ -113,7 +113,13 @@
     "sections": "Sektiounen",
     "liveState": "Live-Status",
     "incidentCount": "{count} Tëschefäll",
-    "municipality": "Gemeng"
+    "municipality": "Gemeng",
+    "activeIncidents": "Aktiv Tëschefäll",
+    "pendingAssessments": "Ausstoend Bewäertungen",
+    "incidentsAtLoad": "Tëschefäll beim Lueden",
+    "lastUpdate": "Lescht Aktualiséierung",
+    "records": "Opzeechnungen",
+    "members": "Memberen"
   },
   "incidents": {
     "title": "Tëschefall",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "Dës Adress ass net mat enger Gemeng verbonnen.",
     "serviceUnavailable": "Service net verfügbar",
     "serviceSuspended": "D'Plattform vun dëser Gemeng ass momentan suspendéiert.",
-    "networkTryAgain": "Netzwierkfeeler. Probéiert nach eng Kéier."
+    "networkTryAgain": "Netzwierkfeeler. Probéiert nach eng Kéier.",
+    "sessionExpired": "Är Sitzung konnt net iwwerpréift ginn. Mellt Iech erëm un."
   },
   "portal": {
     "frontLabel": "Veröffentlicht Ausgab",

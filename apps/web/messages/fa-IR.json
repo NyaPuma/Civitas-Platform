@@ -113,7 +113,13 @@
     "sections": "بخش‌ها",
     "liveState": "وضعیت زنده",
     "incidentCount": "{count} حادثه",
-    "municipality": "شهرداری"
+    "municipality": "شهرداری",
+    "activeIncidents": "حوادث فعال",
+    "pendingAssessments": "ارزیابی‌های در انتظار",
+    "incidentsAtLoad": "حوادث هنگام بارگذاری",
+    "lastUpdate": "آخرین به‌روزرسانی",
+    "records": "سوابق",
+    "members": "اعضا"
   },
   "incidents": {
     "title": "حادثه",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "این نشانی به هیچ شهرداری مرتبط نیست.",
     "serviceUnavailable": "سرویس در دسترس نیست",
     "serviceSuspended": "پلتفرم این شهرداری در حال حاضر معلق است.",
-    "networkTryAgain": "خطای شبکه. دوباره تلاش کنید."
+    "networkTryAgain": "خطای شبکه. دوباره تلاش کنید.",
+    "sessionExpired": "نشست شما تأیید نشد. دوباره وارد شوید."
   },
   "portal": {
     "frontLabel": "نسخه منتشرشده",

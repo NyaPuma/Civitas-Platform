@@ -113,7 +113,13 @@
     "sections": "Bölümler",
     "liveState": "Canlı durum",
     "incidentCount": "{count} olay",
-    "municipality": "Belediye"
+    "municipality": "Belediye",
+    "activeIncidents": "Etkin olaylar",
+    "pendingAssessments": "Bekleyen değerlendirmeler",
+    "incidentsAtLoad": "Yüklemedeki olaylar",
+    "lastUpdate": "Son güncelleme",
+    "records": "Kayıtlar",
+    "members": "Üyeler"
   },
   "incidents": {
     "title": "Olay",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "Bu adres bir belediyeye bağlı değil.",
     "serviceUnavailable": "Hizmet kullanılamıyor",
     "serviceSuspended": "Bu belediyenin platformu şu anda askıya alınmış durumda.",
-    "networkTryAgain": "Ağ hatası. Tekrar deneyin."
+    "networkTryAgain": "Ağ hatası. Tekrar deneyin.",
+    "sessionExpired": "Oturumunuz doğrulanamadı. Tekrar giriş yapın."
   },
   "portal": {
     "frontLabel": "Yayımlanmış baskı",

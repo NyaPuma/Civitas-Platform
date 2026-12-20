@@ -113,7 +113,13 @@
     "sections": "セクション",
     "liveState": "ライブ状態",
     "incidentCount": "インシデント {count} 件",
-    "municipality": "自治体"
+    "municipality": "自治体",
+    "activeIncidents": "アクティブなインシデント",
+    "pendingAssessments": "保留中の評価",
+    "incidentsAtLoad": "読み込み時のインシデント",
+    "lastUpdate": "最終更新",
+    "records": "記録",
+    "members": "メンバー"
   },
   "incidents": {
     "title": "インシデント",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "このアドレスはどの自治体にも紐付けられていません。",
     "serviceUnavailable": "サービスを利用できません",
     "serviceSuspended": "この自治体のプラットフォームは現在一時停止されています。",
-    "networkTryAgain": "ネットワークエラーです。もう一度お試しください。"
+    "networkTryAgain": "ネットワークエラーです。もう一度お試しください。",
+    "sessionExpired": "セッションを確認できませんでした。もう一度サインインしてください。"
   },
   "portal": {
     "frontLabel": "公開版",

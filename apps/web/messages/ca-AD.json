@@ -113,7 +113,13 @@
     "sections": "Seccions",
     "liveState": "Estat en directe",
     "incidentCount": "{count} incidents",
-    "municipality": "Municipi"
+    "municipality": "Municipi",
+    "activeIncidents": "Incidents actius",
+    "pendingAssessments": "Avaluacions pendents",
+    "incidentsAtLoad": "Incidents en carregar",
+    "lastUpdate": "Darrera actualització",
+    "records": "Registres",
+    "members": "Membres"
   },
   "incidents": {
     "title": "Incident",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "Aquesta adreça no està vinculada a cap municipi.",
     "serviceUnavailable": "Servei no disponible",
     "serviceSuspended": "La plataforma d'aquest municipi està suspesa actualment.",
-    "networkTryAgain": "Error de xarxa. Torna-ho a provar."
+    "networkTryAgain": "Error de xarxa. Torna-ho a provar.",
+    "sessionExpired": "No s'ha pogut verificar la sessió. Inicieu la sessió de nou."
   },
   "portal": {
     "frontLabel": "Edició publicada",

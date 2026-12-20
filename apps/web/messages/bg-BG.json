@@ -113,7 +113,13 @@
     "sections": "Секции",
     "liveState": "Състояние на живо",
     "incidentCount": "{count} инцидента",
-    "municipality": "Община"
+    "municipality": "Община",
+    "activeIncidents": "Активни инциденти",
+    "pendingAssessments": "Чакащи оценки",
+    "incidentsAtLoad": "Инциденти при зареждане",
+    "lastUpdate": "Последна актуализация",
+    "records": "Записи",
+    "members": "Членове"
   },
   "incidents": {
     "title": "Инцидент",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "Този адрес не е свързан с община.",
     "serviceUnavailable": "Услугата е недостъпна",
     "serviceSuspended": "Платформата на тази община в момента е спряна.",
-    "networkTryAgain": "Мрежова грешка. Опитайте отново."
+    "networkTryAgain": "Мрежова грешка. Опитайте отново.",
+    "sessionExpired": "Сесията ви не можа да бъде потвърдена. Влезте отново."
   },
   "portal": {
     "frontLabel": "Публикувано издание",

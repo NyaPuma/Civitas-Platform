@@ -113,7 +113,13 @@
     "sections": "Hlutar",
     "liveState": "Staða í beinni",
     "incidentCount": "{count} atvik",
-    "municipality": "Sveitarfélag"
+    "municipality": "Sveitarfélag",
+    "activeIncidents": "Virk atvik",
+    "pendingAssessments": "Mats í bið",
+    "incidentsAtLoad": "Atvik við hleðslu",
+    "lastUpdate": "Síðasta uppfærsla",
+    "records": "Færslur",
+    "members": "Meðlimir"
   },
   "incidents": {
     "title": "Atvik",
@@ -401,7 +407,8 @@
     "unknownMunicipalityBody": "Þetta veffang er ekki tengt sveitarfélagi.",
     "serviceUnavailable": "Þjónusta ekki tiltæk",
     "serviceSuspended": "Vettvangur þessa sveitarfélags er nú í bið.",
-    "networkTryAgain": "Netvilla. Reyndu aftur."
+    "networkTryAgain": "Netvilla. Reyndu aftur.",
+    "sessionExpired": "Ekki tókst að staðfesta lotuna þína. Skráðu þig inn aftur."
   },
   "portal": {
     "frontLabel": "Útgefin útgáfa",
