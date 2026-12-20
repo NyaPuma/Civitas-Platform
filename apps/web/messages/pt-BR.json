@@ -141,7 +141,8 @@
     "noAssignments": "Nenhum recurso atribuído.",
     "assignResource": "Atribuir recurso",
     "assignFailed": "Não foi possível atribuir o recurso",
-    "unassignFailed": "Não foi possível remover o recurso"
+    "unassignFailed": "Não foi possível remover o recurso",
+    "railLabel": "Registro de incidente"
   },
   "resources": {
     "title": "Recursos",
@@ -216,7 +217,8 @@
     "featuresHeading": "Elementos na visualização",
     "noLayers": "Ainda não há camadas. Importe GeoJSON pela API geoespacial para preencher o mapa.",
     "noFeatures": "Nenhum elemento nesta área visível.",
-    "noProperties": "sem propriedades"
+    "noProperties": "sem propriedades",
+    "railLabel": "Detalhes do mapa"
   },
   "territorial": {
     "title": "Avaliações territoriais",
@@ -286,7 +288,13 @@
     "draftRequired": "Desenhe pelo menos três pontos no mapa ou cole um polígono GeoJSON primeiro.",
     "createFailed": "Não foi possível criar a avaliação",
     "updateFailed": "Não foi possível atualizar a avaliação",
-    "retryFailed": "Não foi possível repetir a análise"
+    "retryFailed": "Não foi possível repetir a análise",
+    "railLabel": "Registro de avaliação",
+    "railSelection": "Seleção",
+    "railDraft": "Rascunho – nenhum registro selecionado",
+    "railAnalysis": "Análise",
+    "draftTools": "Ferramentas de desenho",
+    "lifecycle": "Ciclo de vida"
   },
   "documents": {
     "title": "Documentos",
@@ -418,5 +426,10 @@
     "references": "Referências",
     "supportTitle": "Apoio e emergência",
     "noContacts": "Nenhum contato de emergência foi publicado."
+  },
+  "recordRail": {
+    "version": "Versão",
+    "viewport": "Área de visualização",
+    "reference": "Referência"
   }
 }

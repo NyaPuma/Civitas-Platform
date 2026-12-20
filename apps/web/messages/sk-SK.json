@@ -141,7 +141,8 @@
     "noAssignments": "Nie sú priradené žiadne zdroje.",
     "assignResource": "Priradiť zdroj",
     "assignFailed": "Zdroj sa nepodarilo priradiť",
-    "unassignFailed": "Zdroj sa nepodarilo odstrániť"
+    "unassignFailed": "Zdroj sa nepodarilo odstrániť",
+    "railLabel": "Záznam incidentu"
   },
   "resources": {
     "title": "Zdroje",
@@ -216,7 +217,8 @@
     "featuresHeading": "Prvky v zobrazení",
     "noLayers": "Zatiaľ žiadne vrstvy. Importujte GeoJSON cez geopriestorové API, aby sa mapa naplnila.",
     "noFeatures": "V tomto zobrazení nie sú žiadne prvky.",
-    "noProperties": "žiadne vlastnosti"
+    "noProperties": "žiadne vlastnosti",
+    "railLabel": "Podrobnosti mapy"
   },
   "territorial": {
     "title": "Územné hodnotenia",
@@ -286,7 +288,13 @@
     "draftRequired": "Najprv nakreslite na mapu aspoň tri body alebo vložte polygón GeoJSON.",
     "createFailed": "Hodnotenie sa nepodarilo vytvoriť",
     "updateFailed": "Hodnotenie sa nepodarilo aktualizovať",
-    "retryFailed": "Analýzu sa nepodarilo zopakovať"
+    "retryFailed": "Analýzu sa nepodarilo zopakovať",
+    "railLabel": "Záznam hodnotenia",
+    "railSelection": "Výber",
+    "railDraft": "Koncept – nie je vybraný žiadny záznam",
+    "railAnalysis": "Analýza",
+    "draftTools": "Nástroje na kreslenie",
+    "lifecycle": "Životný cyklus"
   },
   "documents": {
     "title": "Dokumenty",
@@ -418,5 +426,10 @@
     "references": "Odkazy",
     "supportTitle": "Podpora a tiesňové služby",
     "noContacts": "Nebol zverejnený žiadny tiesňový kontakt."
+  },
+  "recordRail": {
+    "version": "Verzia",
+    "viewport": "Zobrazená oblasť",
+    "reference": "Odkaz"
   }
 }

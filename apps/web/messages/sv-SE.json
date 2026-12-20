@@ -141,7 +141,8 @@
     "noAssignments": "Inga resurser tilldelade.",
     "assignResource": "Tilldela resurs",
     "assignFailed": "Det gick inte att tilldela resursen",
-    "unassignFailed": "Det gick inte att ta bort resursen"
+    "unassignFailed": "Det gick inte att ta bort resursen",
+    "railLabel": "Händelsepost"
   },
   "resources": {
     "title": "Resurser",
@@ -216,7 +217,8 @@
     "featuresHeading": "Objekt i vyn",
     "noLayers": "Inga lager ännu. Importera GeoJSON via det geospatiala API:et för att fylla kartan.",
     "noFeatures": "Inga objekt i det här visningsområdet.",
-    "noProperties": "inga egenskaper"
+    "noProperties": "inga egenskaper",
+    "railLabel": "Kartinformation"
   },
   "territorial": {
     "title": "Territoriella bedömningar",
@@ -286,7 +288,13 @@
     "draftRequired": "Rita minst tre punkter på kartan eller klistra in en GeoJSON-polygon först.",
     "createFailed": "Det gick inte att skapa bedömningen",
     "updateFailed": "Det gick inte att uppdatera bedömningen",
-    "retryFailed": "Det gick inte att göra om analysen"
+    "retryFailed": "Det gick inte att göra om analysen",
+    "railLabel": "Bedömningspost",
+    "railSelection": "Val",
+    "railDraft": "Utkast – ingen post vald",
+    "railAnalysis": "Analys",
+    "draftTools": "Ritverktyg",
+    "lifecycle": "Livscykel"
   },
   "documents": {
     "title": "Dokument",
@@ -418,5 +426,10 @@
     "references": "Referenser",
     "supportTitle": "Stöd och nödsituationer",
     "noContacts": "Ingen nödkontakt har publicerats."
+  },
+  "recordRail": {
+    "version": "Version",
+    "viewport": "Vy",
+    "reference": "Referens"
   }
 }

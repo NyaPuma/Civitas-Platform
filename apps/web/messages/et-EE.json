@@ -141,7 +141,8 @@
     "noAssignments": "Ressursse ei ole määratud.",
     "assignResource": "Määra ressurss",
     "assignFailed": "Ressursi määramine ebaõnnestus",
-    "unassignFailed": "Ressursi eemaldamine ebaõnnestus"
+    "unassignFailed": "Ressursi eemaldamine ebaõnnestus",
+    "railLabel": "Juhtumi kirje"
   },
   "resources": {
     "title": "Ressursid",
@@ -216,7 +217,8 @@
     "featuresHeading": "Vaates olevad objektid",
     "noLayers": "Kihte veel ei ole. Importige GeoJSON ruumiandmete API kaudu, et kaarti täita.",
     "noFeatures": "Selles vaateaknas ei ole objekte.",
-    "noProperties": "omadusi ei ole"
+    "noProperties": "omadusi ei ole",
+    "railLabel": "Kaardi üksikasjad"
   },
   "territorial": {
     "title": "Territoriaalsed hindamised",
@@ -286,7 +288,13 @@
     "draftRequired": "Joonistage kaardile vähemalt kolm punkti või kleepige esmalt GeoJSON-hulknurk.",
     "createFailed": "Hindamise loomine ebaõnnestus",
     "updateFailed": "Hindamise uuendamine ebaõnnestus",
-    "retryFailed": "Analüüsi kordamine ebaõnnestus"
+    "retryFailed": "Analüüsi kordamine ebaõnnestus",
+    "railLabel": "Hinnangu kirje",
+    "railSelection": "Valik",
+    "railDraft": "Mustand – kirjet pole valitud",
+    "railAnalysis": "Analüüs",
+    "draftTools": "Joonistamisriistad",
+    "lifecycle": "Elutsükkel"
   },
   "documents": {
     "title": "Dokumendid",
@@ -418,5 +426,10 @@
     "references": "Viited",
     "supportTitle": "Tugi ja hädaolukord",
     "noContacts": "Hädaabikontakti ei ole avaldatud."
+  },
+  "recordRail": {
+    "version": "Versioon",
+    "viewport": "Vaade",
+    "reference": "Viide"
   }
 }

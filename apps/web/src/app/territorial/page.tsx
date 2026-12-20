@@ -51,36 +51,13 @@ export default async function TerritorialPage() {
   const assessments = await fetchTerritorialAssessments(token);
 
   return (
-    <main className="shell">
-      <header className="masthead">
-        <div>
-          <p className="eyebrow">{t("common.territorialIntelligence")}</p>
-          <h1>{tenant.name}</h1>
-        </div>
-        <nav className="masthead-actions">
-          <Link className="button ghost" href="/workspace">
-            {t("nav.dashboard")}
-          </Link>
-          <Link className="button ghost" href="/map">
-            {t("nav.operationalMap")}
-          </Link>
-        </nav>
-      </header>
-      <section className="card">
-        <div className="card-header">
-          <div>
-            <h2>{t("territorial.title")}</h2>
-            <p className="muted">{t("territorial.body")}</p>
-          </div>
-          <span className="badge">{session.role.replace("_", " ")}</span>
-        </div>
-        <TerritorialWorkspace
-          initialAssessments={assessments}
-          canWrite={session.permissions.includes("territorial:write")}
-          basemap={basemapConfig()}
-          realtimePort={realtimePort()}
-        />
-      </section>
-    </main>
+    <TerritorialWorkspace
+      initialAssessments={assessments}
+      canWrite={session.permissions.includes("territorial:write")}
+      basemap={basemapConfig()}
+      realtimePort={realtimePort()}
+      tenantName={tenant.name}
+      role={session.role}
+    />
   );
 }

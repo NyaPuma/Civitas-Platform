@@ -141,7 +141,8 @@
     "noAssignments": "Engum auðlindum úthlutað.",
     "assignResource": "Úthluta auðlind",
     "assignFailed": "Ekki tókst að úthluta auðlindinni",
-    "unassignFailed": "Ekki tókst að fjarlægja auðlindina"
+    "unassignFailed": "Ekki tókst að fjarlægja auðlindina",
+    "railLabel": "Atviksskrá"
   },
   "resources": {
     "title": "Auðlindir",
@@ -216,7 +217,8 @@
     "featuresHeading": "Einingar í sýn",
     "noLayers": "Engin lög ennþá. Flyttu inn GeoJSON í gegnum landupplýsinga-API-ið til að fylla kortið.",
     "noFeatures": "Engar einingar í þessu sjónsviði.",
-    "noProperties": "engir eiginleikar"
+    "noProperties": "engir eiginleikar",
+    "railLabel": "Kortaupplýsingar"
   },
   "territorial": {
     "title": "Svæðismat",
@@ -286,7 +288,13 @@
     "draftRequired": "Teiknaðu að minnsta kosti þrjá punkta á kortið eða límdu fyrst GeoJSON marghyrning.",
     "createFailed": "Ekki tókst að stofna matið",
     "updateFailed": "Ekki tókst að uppfæra matið",
-    "retryFailed": "Ekki tókst að reyna greiningu aftur"
+    "retryFailed": "Ekki tókst að reyna greiningu aftur",
+    "railLabel": "Matsskrá",
+    "railSelection": "Val",
+    "railDraft": "Drög – engin skrá valin",
+    "railAnalysis": "Greining",
+    "draftTools": "Teikniverkfæri",
+    "lifecycle": "Lífsferill"
   },
   "documents": {
     "title": "Skjöl",
@@ -418,5 +426,10 @@
     "references": "Tilvísanir",
     "supportTitle": "Stuðningur og neyðartilvik",
     "noContacts": "Engin neyðarsímanúmer hafa verið birt."
+  },
+  "recordRail": {
+    "version": "Útgáfa",
+    "viewport": "Sýn",
+    "reference": "Tilvísun"
   }
 }

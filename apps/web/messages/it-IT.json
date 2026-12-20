@@ -141,7 +141,8 @@
     "noAssignments": "Nessuna risorsa assegnata.",
     "assignResource": "Assegna risorsa",
     "assignFailed": "Impossibile assegnare la risorsa",
-    "unassignFailed": "Impossibile rimuovere la risorsa"
+    "unassignFailed": "Impossibile rimuovere la risorsa",
+    "railLabel": "Scheda incidente"
   },
   "resources": {
     "title": "Risorse",
@@ -216,7 +217,8 @@
     "featuresHeading": "Elementi nella vista",
     "noLayers": "Ancora nessun livello. Importa GeoJSON tramite l'API geospaziale per popolare la mappa.",
     "noFeatures": "Nessun elemento in questa area.",
-    "noProperties": "nessuna proprietà"
+    "noProperties": "nessuna proprietà",
+    "railLabel": "Dettagli mappa"
   },
   "territorial": {
     "title": "Valutazioni territoriali",
@@ -286,7 +288,13 @@
     "draftRequired": "Disegna almeno tre punti sulla mappa o incolla prima un poligono GeoJSON.",
     "createFailed": "Impossibile creare la valutazione",
     "updateFailed": "Impossibile aggiornare la valutazione",
-    "retryFailed": "Impossibile riprovare l'analisi"
+    "retryFailed": "Impossibile riprovare l'analisi",
+    "railLabel": "Scheda di valutazione",
+    "railSelection": "Selezione",
+    "railDraft": "Bozza – nessuna scheda selezionata",
+    "railAnalysis": "Analisi",
+    "draftTools": "Strumenti di disegno",
+    "lifecycle": "Ciclo di vita"
   },
   "documents": {
     "title": "Documenti",
@@ -418,5 +426,10 @@
     "references": "Riferimenti",
     "supportTitle": "Supporto ed emergenze",
     "noContacts": "Nessun contatto di emergenza è stato pubblicato."
+  },
+  "recordRail": {
+    "version": "Versione",
+    "viewport": "Area visibile",
+    "reference": "Riferimento"
   }
 }

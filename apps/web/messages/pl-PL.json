@@ -141,7 +141,8 @@
     "noAssignments": "Brak przypisanych zasobów.",
     "assignResource": "Przypisz zasób",
     "assignFailed": "Nie udało się przypisać zasobu",
-    "unassignFailed": "Nie udało się usunąć zasobu"
+    "unassignFailed": "Nie udało się usunąć zasobu",
+    "railLabel": "Rekord zdarzenia"
   },
   "resources": {
     "title": "Zasoby",
@@ -216,7 +217,8 @@
     "featuresHeading": "Obiekty w widoku",
     "noLayers": "Brak warstw. Zaimportuj GeoJSON przez API geoprzestrzenne, aby wypełnić mapę.",
     "noFeatures": "Brak obiektów w tym obszarze widoku.",
-    "noProperties": "brak właściwości"
+    "noProperties": "brak właściwości",
+    "railLabel": "Szczegóły mapy"
   },
   "territorial": {
     "title": "Oceny terytorialne",
@@ -286,7 +288,13 @@
     "draftRequired": "Najpierw narysuj co najmniej trzy punkty na mapie lub wklej poligon GeoJSON.",
     "createFailed": "Nie udało się utworzyć oceny",
     "updateFailed": "Nie udało się zaktualizować oceny",
-    "retryFailed": "Nie udało się ponowić analizy"
+    "retryFailed": "Nie udało się ponowić analizy",
+    "railLabel": "Rekord oceny",
+    "railSelection": "Wybór",
+    "railDraft": "Szkic – nie wybrano rekordu",
+    "railAnalysis": "Analiza",
+    "draftTools": "Narzędzia rysowania",
+    "lifecycle": "Cykl życia"
   },
   "documents": {
     "title": "Dokumenty",
@@ -418,5 +426,10 @@
     "references": "Odnośniki",
     "supportTitle": "Wsparcie i sytuacje awaryjne",
     "noContacts": "Nie opublikowano kontaktu alarmowego."
+  },
+  "recordRail": {
+    "version": "Wersja",
+    "viewport": "Widok",
+    "reference": "Odniesienie"
   }
 }

@@ -141,7 +141,8 @@
     "noAssignments": "Nejsou přiřazeny žádné prostředky.",
     "assignResource": "Přiřadit prostředek",
     "assignFailed": "Prostředek se nepodařilo přiřadit",
-    "unassignFailed": "Prostředek se nepodařilo odebrat"
+    "unassignFailed": "Prostředek se nepodařilo odebrat",
+    "railLabel": "Záznam incidentu"
   },
   "resources": {
     "title": "Prostředky",
@@ -216,7 +217,8 @@
     "featuresHeading": "Prvky v zobrazení",
     "noLayers": "Zatím žádné vrstvy. Importujte GeoJSON přes geoprostorové API a naplňte mapu.",
     "noFeatures": "V tomto zobrazení nejsou žádné prvky.",
-    "noProperties": "žádné vlastnosti"
+    "noProperties": "žádné vlastnosti",
+    "railLabel": "Podrobnosti mapy"
   },
   "territorial": {
     "title": "Územní hodnocení",
@@ -286,7 +288,13 @@
     "draftRequired": "Nejprve nakreslete na mapě alespoň tři body nebo vložte polygon GeoJSON.",
     "createFailed": "Hodnocení se nepodařilo vytvořit",
     "updateFailed": "Hodnocení se nepodařilo aktualizovat",
-    "retryFailed": "Analýzu se nepodařilo zopakovat"
+    "retryFailed": "Analýzu se nepodařilo zopakovat",
+    "railLabel": "Záznam hodnocení",
+    "railSelection": "Výběr",
+    "railDraft": "Koncept – není vybrán žádný záznam",
+    "railAnalysis": "Analýza",
+    "draftTools": "Nástroje kreslení",
+    "lifecycle": "Životní cyklus"
   },
   "documents": {
     "title": "Dokumenty",
@@ -418,5 +426,10 @@
     "references": "Odkazy",
     "supportTitle": "Podpora a tísňové služby",
     "noContacts": "Nebyl zveřejněn žádný tísňový kontakt."
+  },
+  "recordRail": {
+    "version": "Verze",
+    "viewport": "Zobrazená oblast",
+    "reference": "Odkaz"
   }
 }

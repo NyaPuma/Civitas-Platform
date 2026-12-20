@@ -141,7 +141,8 @@
     "noAssignments": "Ingen ressurser tildelt.",
     "assignResource": "Tildel ressurs",
     "assignFailed": "Kunne ikke tildele ressursen",
-    "unassignFailed": "Kunne ikke fjerne ressursen"
+    "unassignFailed": "Kunne ikke fjerne ressursen",
+    "railLabel": "Hendelsespost"
   },
   "resources": {
     "title": "Ressurser",
@@ -216,7 +217,8 @@
     "featuresHeading": "Funksjoner i visningen",
     "noLayers": "Ingen lag ennå. Importer GeoJSON via det geospatiale API-et for å fylle kartet.",
     "noFeatures": "Ingen funksjoner i dette visningsområdet.",
-    "noProperties": "ingen egenskaper"
+    "noProperties": "ingen egenskaper",
+    "railLabel": "Kartdetaljer"
   },
   "territorial": {
     "title": "Territoriale vurderinger",
@@ -286,7 +288,13 @@
     "draftRequired": "Tegn minst tre punkter på kartet eller lim inn en GeoJSON-polygon først.",
     "createFailed": "Kunne ikke opprette vurderingen",
     "updateFailed": "Kunne ikke oppdatere vurderingen",
-    "retryFailed": "Kunne ikke prøve analysen på nytt"
+    "retryFailed": "Kunne ikke prøve analysen på nytt",
+    "railLabel": "Vurderingspost",
+    "railSelection": "Valg",
+    "railDraft": "Utkast – ingen post valgt",
+    "railAnalysis": "Analyse",
+    "draftTools": "Tegneverktøy",
+    "lifecycle": "Livssyklus"
   },
   "documents": {
     "title": "Dokumenter",
@@ -418,5 +426,10 @@
     "references": "Referanser",
     "supportTitle": "Støtte og beredskap",
     "noContacts": "Ingen beredskapskontakt er publisert."
+  },
+  "recordRail": {
+    "version": "Versjon",
+    "viewport": "Visningsområde",
+    "reference": "Referanse"
   }
 }

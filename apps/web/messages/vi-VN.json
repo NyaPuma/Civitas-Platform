@@ -141,7 +141,8 @@
     "noAssignments": "Không có tài nguyên nào được phân công.",
     "assignResource": "Phân công tài nguyên",
     "assignFailed": "Không thể phân công tài nguyên",
-    "unassignFailed": "Không thể gỡ tài nguyên"
+    "unassignFailed": "Không thể gỡ tài nguyên",
+    "railLabel": "Bản ghi sự cố"
   },
   "resources": {
     "title": "Tài nguyên",
@@ -216,7 +217,8 @@
     "featuresHeading": "Đối tượng trong khung nhìn",
     "noLayers": "Chưa có lớp nào. Hãy nhập GeoJSON qua API địa không gian để hiển thị dữ liệu trên bản đồ.",
     "noFeatures": "Không có đối tượng nào trong khung nhìn này.",
-    "noProperties": "không có thuộc tính"
+    "noProperties": "không có thuộc tính",
+    "railLabel": "Chi tiết bản đồ"
   },
   "territorial": {
     "title": "Đánh giá lãnh thổ",
@@ -286,7 +288,13 @@
     "draftRequired": "Hãy vẽ ít nhất ba điểm trên bản đồ hoặc dán đa giác GeoJSON trước.",
     "createFailed": "Không thể tạo đánh giá",
     "updateFailed": "Không thể cập nhật đánh giá",
-    "retryFailed": "Không thể thử lại phân tích"
+    "retryFailed": "Không thể thử lại phân tích",
+    "railLabel": "Bản ghi đánh giá",
+    "railSelection": "Lựa chọn",
+    "railDraft": "Bản nháp – chưa chọn bản ghi",
+    "railAnalysis": "Phân tích",
+    "draftTools": "Công cụ vẽ",
+    "lifecycle": "Vòng đời"
   },
   "documents": {
     "title": "Tài liệu",
@@ -418,5 +426,10 @@
     "references": "Tài liệu tham chiếu",
     "supportTitle": "Hỗ trợ và khẩn cấp",
     "noContacts": "Chưa công bố thông tin liên hệ khẩn cấp."
+  },
+  "recordRail": {
+    "version": "Phiên bản",
+    "viewport": "Vùng hiển thị",
+    "reference": "Tham chiếu"
   }
 }

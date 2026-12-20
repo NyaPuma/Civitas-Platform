@@ -141,7 +141,8 @@
     "noAssignments": "Tiada sumber ditetapkan.",
     "assignResource": "Tetapkan sumber",
     "assignFailed": "Tidak dapat menetapkan sumber",
-    "unassignFailed": "Tidak dapat mengalih keluar sumber"
+    "unassignFailed": "Tidak dapat mengalih keluar sumber",
+    "railLabel": "Rekod insiden"
   },
   "resources": {
     "title": "Sumber",
@@ -216,7 +217,8 @@
     "featuresHeading": "Ciri dalam paparan",
     "noLayers": "Belum ada lapisan. Import GeoJSON melalui API geospatial untuk mengisi peta.",
     "noFeatures": "Tiada ciri dalam kawasan pandangan ini.",
-    "noProperties": "tiada sifat"
+    "noProperties": "tiada sifat",
+    "railLabel": "Butiran peta"
   },
   "territorial": {
     "title": "Penilaian wilayah",
@@ -286,7 +288,13 @@
     "draftRequired": "Lukis sekurang-kurangnya tiga titik pada peta atau tampal poligon GeoJSON dahulu.",
     "createFailed": "Tidak dapat mencipta penilaian",
     "updateFailed": "Tidak dapat mengemas kini penilaian",
-    "retryFailed": "Tidak dapat mencuba semula analisis"
+    "retryFailed": "Tidak dapat mencuba semula analisis",
+    "railLabel": "Rekod penilaian",
+    "railSelection": "Pilihan",
+    "railDraft": "Draf – tiada rekod dipilih",
+    "railAnalysis": "Analisis",
+    "draftTools": "Alat lukisan",
+    "lifecycle": "Kitaran hayat"
   },
   "documents": {
     "title": "Dokumen",
@@ -418,5 +426,10 @@
     "references": "Rujukan",
     "supportTitle": "Sokongan dan kecemasan",
     "noContacts": "Tiada hubungan kecemasan telah diterbitkan."
+  },
+  "recordRail": {
+    "version": "Versi",
+    "viewport": "Paparan",
+    "reference": "Rujukan"
   }
 }

@@ -141,7 +141,8 @@
     "noAssignments": "لم تُخصَّص أي موارد.",
     "assignResource": "تعيين مورد",
     "assignFailed": "تعذّر تعيين المورد",
-    "unassignFailed": "تعذّر إزالة المورد"
+    "unassignFailed": "تعذّر إزالة المورد",
+    "railLabel": "سجل الحادث"
   },
   "resources": {
     "title": "الموارد",
@@ -216,7 +217,8 @@
     "featuresHeading": "المعالم في العرض",
     "noLayers": "لا توجد طبقات بعد. استورد GeoJSON عبر واجهة API الجغرافية لملء الخريطة.",
     "noFeatures": "لا توجد معالم في إطار العرض هذا.",
-    "noProperties": "لا خصائص"
+    "noProperties": "لا خصائص",
+    "railLabel": "تفاصيل الخريطة"
   },
   "territorial": {
     "title": "التقييمات الإقليمية",
@@ -286,7 +288,13 @@
     "draftRequired": "ارسم ثلاث نقاط على الأقل على الخريطة أو الصق مضلع GeoJSON أولًا.",
     "createFailed": "تعذّر إنشاء التقييم",
     "updateFailed": "تعذّر تحديث التقييم",
-    "retryFailed": "تعذّرت إعادة محاولة التحليل"
+    "retryFailed": "تعذّرت إعادة محاولة التحليل",
+    "railLabel": "سجل التقييم",
+    "railSelection": "التحديد",
+    "railDraft": "مسودة – لم يتم تحديد سجل",
+    "railAnalysis": "التحليل",
+    "draftTools": "أدوات الرسم",
+    "lifecycle": "دورة الحياة"
   },
   "documents": {
     "title": "المستندات",
@@ -418,5 +426,10 @@
     "references": "المراجع",
     "supportTitle": "الدعم والطوارئ",
     "noContacts": "لم يتم نشر أي جهة اتصال للطوارئ."
+  },
+  "recordRail": {
+    "version": "الإصدار",
+    "viewport": "نطاق العرض",
+    "reference": "المرجع"
   }
 }

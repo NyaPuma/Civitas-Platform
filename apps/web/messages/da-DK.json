@@ -141,7 +141,8 @@
     "noAssignments": "Der er ikke tildelt ressourcer.",
     "assignResource": "Tildel ressource",
     "assignFailed": "Ressourcen kunne ikke tildeles",
-    "unassignFailed": "Ressourcen kunne ikke fjernes"
+    "unassignFailed": "Ressourcen kunne ikke fjernes",
+    "railLabel": "Hændelsespost"
   },
   "resources": {
     "title": "Ressourcer",
@@ -216,7 +217,8 @@
     "featuresHeading": "Objekter i visningen",
     "noLayers": "Der er endnu ingen lag. Importér GeoJSON via det geospatiale API for at fylde kortet.",
     "noFeatures": "Der er ingen objekter i dette visningsområde.",
-    "noProperties": "ingen egenskaber"
+    "noProperties": "ingen egenskaber",
+    "railLabel": "Kortdetaljer"
   },
   "territorial": {
     "title": "Territoriale vurderinger",
@@ -286,7 +288,13 @@
     "draftRequired": "Tegn mindst tre punkter på kortet, eller indsæt først en GeoJSON-polygon.",
     "createFailed": "Vurderingen kunne ikke oprettes",
     "updateFailed": "Vurderingen kunne ikke opdateres",
-    "retryFailed": "Analysen kunne ikke køres igen"
+    "retryFailed": "Analysen kunne ikke køres igen",
+    "railLabel": "Vurderingspost",
+    "railSelection": "Valg",
+    "railDraft": "Kladde – ingen post valgt",
+    "railAnalysis": "Analyse",
+    "draftTools": "Tegneværktøjer",
+    "lifecycle": "Livscyklus"
   },
   "documents": {
     "title": "Dokumenter",
@@ -418,5 +426,10 @@
     "references": "Referencer",
     "supportTitle": "Støtte og beredskab",
     "noContacts": "Der er ikke offentliggjort nogen beredskabskontakt."
+  },
+  "recordRail": {
+    "version": "Version",
+    "viewport": "Visningsområde",
+    "reference": "Reference"
   }
 }

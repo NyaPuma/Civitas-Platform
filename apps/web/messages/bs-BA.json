@@ -141,7 +141,8 @@
     "noAssignments": "Nema dodijeljenih resursa.",
     "assignResource": "Dodijeliti resurs",
     "assignFailed": "Resurs nije moguće dodijeliti",
-    "unassignFailed": "Resurs nije moguće ukloniti"
+    "unassignFailed": "Resurs nije moguće ukloniti",
+    "railLabel": "Zapis incidenta"
   },
   "resources": {
     "title": "Resursi",
@@ -216,7 +217,8 @@
     "featuresHeading": "Elementi u prikazu",
     "noLayers": "Još nema slojeva. Uvezite GeoJSON putem geoprostornog API-ja da biste napunili mapu.",
     "noFeatures": "Nema elemenata u ovom prikazu.",
-    "noProperties": "nema svojstava"
+    "noProperties": "nema svojstava",
+    "railLabel": "Detalji karte"
   },
   "territorial": {
     "title": "Teritorijalne procjene",
@@ -286,7 +288,13 @@
     "draftRequired": "Prvo nacrtajte najmanje tri tačke na mapi ili zalijepite GeoJSON poligon.",
     "createFailed": "Procjenu nije moguće kreirati",
     "updateFailed": "Procjenu nije moguće ažurirati",
-    "retryFailed": "Analizu nije moguće ponoviti"
+    "retryFailed": "Analizu nije moguće ponoviti",
+    "railLabel": "Zapis procjene",
+    "railSelection": "Odabir",
+    "railDraft": "Nacrt – nije odabran zapis",
+    "railAnalysis": "Analiza",
+    "draftTools": "Alati za crtanje",
+    "lifecycle": "Životni ciklus"
   },
   "documents": {
     "title": "Dokumenti",
@@ -418,5 +426,10 @@
     "references": "Reference",
     "supportTitle": "Podrška i hitne službe",
     "noContacts": "Nije objavljen kontakt za hitne slučajeve."
+  },
+  "recordRail": {
+    "version": "Verzija",
+    "viewport": "Prikaz",
+    "reference": "Referenca"
   }
 }

@@ -141,7 +141,8 @@
     "noAssignments": "Atanmış kaynak yok.",
     "assignResource": "Kaynak ata",
     "assignFailed": "Kaynak atanamadı",
-    "unassignFailed": "Kaynak kaldırılamadı"
+    "unassignFailed": "Kaynak kaldırılamadı",
+    "railLabel": "Olay kaydı"
   },
   "resources": {
     "title": "Kaynaklar",
@@ -216,7 +217,8 @@
     "featuresHeading": "Görünümdeki öğeler",
     "noLayers": "Henüz katman yok. Haritayı doldurmak için jeo-uzamsal API üzerinden GeoJSON içe aktarın.",
     "noFeatures": "Bu görünümde öğe yok.",
-    "noProperties": "öznitelik yok"
+    "noProperties": "öznitelik yok",
+    "railLabel": "Harita ayrıntıları"
   },
   "territorial": {
     "title": "Bölgesel değerlendirmeler",
@@ -286,7 +288,13 @@
     "draftRequired": "Önce haritaya en az üç nokta çizin veya bir GeoJSON poligonu yapıştırın.",
     "createFailed": "Değerlendirme oluşturulamadı",
     "updateFailed": "Değerlendirme güncellenemedi",
-    "retryFailed": "Analiz yeniden denenemedi"
+    "retryFailed": "Analiz yeniden denenemedi",
+    "railLabel": "Değerlendirme kaydı",
+    "railSelection": "Seçim",
+    "railDraft": "Taslak – kayıt seçilmedi",
+    "railAnalysis": "Analiz",
+    "draftTools": "Çizim araçları",
+    "lifecycle": "Yaşam döngüsü"
   },
   "documents": {
     "title": "Belgeler",
@@ -418,5 +426,10 @@
     "references": "Kaynaklar",
     "supportTitle": "Destek ve acil durum",
     "noContacts": "Acil durum iletişim bilgisi yayımlanmamış."
+  },
+  "recordRail": {
+    "version": "Sürüm",
+    "viewport": "Görünüm",
+    "reference": "Başvuru"
   }
 }

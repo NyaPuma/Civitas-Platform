@@ -141,7 +141,8 @@
     "noAssignments": "Nav piešķirtu resursu.",
     "assignResource": "Piešķirt resursu",
     "assignFailed": "Neizdevās piešķirt resursu",
-    "unassignFailed": "Neizdevās noņemt resursu"
+    "unassignFailed": "Neizdevās noņemt resursu",
+    "railLabel": "Notikuma ieraksts"
   },
   "resources": {
     "title": "Resursi",
@@ -216,7 +217,8 @@
     "featuresHeading": "Skata logā redzamie elementi",
     "noLayers": "Vēl nav slāņu. Importējiet GeoJSON, izmantojot ģeotelpisko API, lai aizpildītu karti.",
     "noFeatures": "Šajā skata logā nav elementu.",
-    "noProperties": "nav īpašību"
+    "noProperties": "nav īpašību",
+    "railLabel": "Kartes informācija"
   },
   "territorial": {
     "title": "Teritoriālie novērtējumi",
@@ -286,7 +288,13 @@
     "draftRequired": "Vispirms uzzīmējiet kartē vismaz trīs punktus vai ielīmējiet GeoJSON daudzstūri.",
     "createFailed": "Neizdevās izveidot novērtējumu",
     "updateFailed": "Neizdevās atjaunināt novērtējumu",
-    "retryFailed": "Neizdevās atkārtot analīzi"
+    "retryFailed": "Neizdevās atkārtot analīzi",
+    "railLabel": "Novērtējuma ieraksts",
+    "railSelection": "Atlase",
+    "railDraft": "Melnraksts – ieraksts nav atlasīts",
+    "railAnalysis": "Analīze",
+    "draftTools": "Zīmēšanas rīki",
+    "lifecycle": "Dzīves cikls"
   },
   "documents": {
     "title": "Dokumenti",
@@ -418,5 +426,10 @@
     "references": "Atsauces",
     "supportTitle": "Atbalsts un ārkārtas situācijas",
     "noContacts": "Ārkārtas kontakts nav publicēts."
+  },
+  "recordRail": {
+    "version": "Versija",
+    "viewport": "Skats",
+    "reference": "Atsauce"
   }
 }

@@ -141,7 +141,8 @@
     "noAssignments": "Aucune ressource affectée.",
     "assignResource": "Affecter une ressource",
     "assignFailed": "Impossible d'affecter la ressource",
-    "unassignFailed": "Impossible de retirer la ressource"
+    "unassignFailed": "Impossible de retirer la ressource",
+    "railLabel": "Fiche d'incident"
   },
   "resources": {
     "title": "Ressources",
@@ -216,7 +217,8 @@
     "featuresHeading": "Entités affichées",
     "noLayers": "Aucune couche pour l'instant. Importez du GeoJSON via l'API géospatiale pour alimenter la carte.",
     "noFeatures": "Aucune entité dans cette zone visible.",
-    "noProperties": "aucune propriété"
+    "noProperties": "aucune propriété",
+    "railLabel": "Détails de la carte"
   },
   "territorial": {
     "title": "Évaluations territoriales",
@@ -286,7 +288,13 @@
     "draftRequired": "Dessinez au moins trois points sur la carte ou collez d'abord un polygone GeoJSON.",
     "createFailed": "Impossible de créer l'évaluation",
     "updateFailed": "Impossible de mettre à jour l'évaluation",
-    "retryFailed": "Impossible de relancer l'analyse"
+    "retryFailed": "Impossible de relancer l'analyse",
+    "railLabel": "Fiche d'évaluation",
+    "railSelection": "Sélection",
+    "railDraft": "Brouillon – aucune fiche sélectionnée",
+    "railAnalysis": "Analyse",
+    "draftTools": "Outils de dessin",
+    "lifecycle": "Cycle de vie"
   },
   "documents": {
     "title": "Documents",
@@ -418,5 +426,10 @@
     "references": "Références",
     "supportTitle": "Assistance et urgences",
     "noContacts": "Aucun contact d'urgence n'a été publié."
+  },
+  "recordRail": {
+    "version": "Version",
+    "viewport": "Fenêtre d'affichage",
+    "reference": "Référence"
   }
 }

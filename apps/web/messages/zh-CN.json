@@ -141,7 +141,8 @@
     "noAssignments": "未分配任何资源。",
     "assignResource": "分配资源",
     "assignFailed": "无法分配资源",
-    "unassignFailed": "无法移除资源"
+    "unassignFailed": "无法移除资源",
+    "railLabel": "事件记录"
   },
   "resources": {
     "title": "资源",
@@ -216,7 +217,8 @@
     "featuresHeading": "视图中的要素",
     "noLayers": "暂无图层。通过地理空间 API 导入 GeoJSON 以填充地图。",
     "noFeatures": "此视口内没有要素。",
-    "noProperties": "无属性"
+    "noProperties": "无属性",
+    "railLabel": "地图详情"
   },
   "territorial": {
     "title": "区域评估",
@@ -286,7 +288,13 @@
     "draftRequired": "请先在地图上绘制至少三个点或粘贴 GeoJSON 多边形。",
     "createFailed": "无法创建评估",
     "updateFailed": "无法更新评估",
-    "retryFailed": "无法重试分析"
+    "retryFailed": "无法重试分析",
+    "railLabel": "评估记录",
+    "railSelection": "选择",
+    "railDraft": "草稿 – 未选择记录",
+    "railAnalysis": "分析",
+    "draftTools": "绘图工具",
+    "lifecycle": "生命周期"
   },
   "documents": {
     "title": "文档",
@@ -418,5 +426,10 @@
     "references": "参考资料",
     "supportTitle": "支持与紧急情况",
     "noContacts": "尚未发布紧急联系方式。"
+  },
+  "recordRail": {
+    "version": "版本",
+    "viewport": "视口",
+    "reference": "参考编号"
   }
 }

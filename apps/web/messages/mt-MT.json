@@ -141,7 +141,8 @@
     "noAssignments": "L-ebda riżors assenjat.",
     "assignResource": "Assenja riżors",
     "assignFailed": "Ma setax jiġi assenjat ir-riżors",
-    "unassignFailed": "Ma setax jitneħħa r-riżors"
+    "unassignFailed": "Ma setax jitneħħa r-riżors",
+    "railLabel": "Rekord tal-inċident"
   },
   "resources": {
     "title": "Riżorsi",
@@ -216,7 +217,8 @@
     "featuresHeading": "Karatteristiċi fil-veduta",
     "noLayers": "Għadhom l-ebda saffi. Importa GeoJSON permezz tal-API ġeospazjali biex timla l-mappa.",
     "noFeatures": "L-ebda karatteristika f'dan il-viewport.",
-    "noProperties": "l-ebda proprjetà"
+    "noProperties": "l-ebda proprjetà",
+    "railLabel": "Dettalji tal-mappa"
   },
   "territorial": {
     "title": "Valutazzjonijiet territorjali",
@@ -286,7 +288,13 @@
     "draftRequired": "Pinġi mill-inqas tliet punti fuq il-mappa jew waħħal poligonu GeoJSON l-ewwel.",
     "createFailed": "Ma setgħetx tinħoloq il-valutazzjoni",
     "updateFailed": "Ma setgħetx tiġi aġġornata l-valutazzjoni",
-    "retryFailed": "Ma setgħetx terġa' tiġi pprovata l-analiżi"
+    "retryFailed": "Ma setgħetx terġa' tiġi pprovata l-analiżi",
+    "railLabel": "Rekord tal-valutazzjoni",
+    "railSelection": "Għażla",
+    "railDraft": "Abbozz – l-ebda rekord magħżul",
+    "railAnalysis": "Analiżi",
+    "draftTools": "Għodod tat-tpinġija",
+    "lifecycle": "Ċiklu tal-ħajja"
   },
   "documents": {
     "title": "Dokumenti",
@@ -418,5 +426,10 @@
     "references": "Referenzi",
     "supportTitle": "Appoġġ u emerġenza",
     "noContacts": "Ma ġie ppubblikat l-ebda kuntatt tal-emerġenza."
+  },
+  "recordRail": {
+    "version": "Verżjoni",
+    "viewport": "Veduta",
+    "reference": "Referenza"
   }
 }

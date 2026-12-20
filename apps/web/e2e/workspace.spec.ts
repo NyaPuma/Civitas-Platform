@@ -22,3 +22,10 @@ test("the workspace shows live operational state and the admin sections are gate
   await page.getByRole("link", { name: "Team" }).click();
   await expect(page.getByRole("heading", { name: "Team" })).toBeVisible();
 });
+
+test("record pages carry their reference and state in the rail", async ({ page }) => {
+  await uiLogin(page, "admin@riverton.test", "riverton.localhost");
+  await page.goto("http://riverton.localhost:3000/territorial");
+  await expect(page.getByRole("complementary", { name: /record/i })).toBeVisible();
+  await expect(page.getByRole("complementary", { name: /record/i })).toContainText(/TA-|draft/i);
+});

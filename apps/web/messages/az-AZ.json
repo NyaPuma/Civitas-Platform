@@ -141,7 +141,8 @@
     "noAssignments": "Heç bir resurs təyin edilməyib.",
     "assignResource": "Resurs təyin et",
     "assignFailed": "Resurs təyin edilə bilmədi",
-    "unassignFailed": "Resurs çıxarıla bilmədi"
+    "unassignFailed": "Resurs çıxarıla bilmədi",
+    "railLabel": "Hadisə qeydi"
   },
   "resources": {
     "title": "Resurslar",
@@ -216,7 +217,8 @@
     "featuresHeading": "Görünüşdəki obyektlər",
     "noLayers": "Hələ qat yoxdur. Xəritəni doldurmaq üçün GeoJSON-u geofəza API-si vasitəsilə idxal edin.",
     "noFeatures": "Bu görünüş sahəsində obyekt yoxdur.",
-    "noProperties": "xüsusiyyət yoxdur"
+    "noProperties": "xüsusiyyət yoxdur",
+    "railLabel": "Xəritə təfərrüatları"
   },
   "territorial": {
     "title": "Ərazi qiymətləndirmələri",
@@ -286,7 +288,13 @@
     "draftRequired": "Əvvəlcə xəritədə ən azı üç nöqtə çəkin və ya GeoJSON poliqonu yapışdırın.",
     "createFailed": "Qiymətləndirmə yaradıla bilmədi",
     "updateFailed": "Qiymətləndirmə yenilənə bilmədi",
-    "retryFailed": "Analiz yenidən cəhd edilə bilmədi"
+    "retryFailed": "Analiz yenidən cəhd edilə bilmədi",
+    "railLabel": "Qiymətləndirmə qeydi",
+    "railSelection": "Seçim",
+    "railDraft": "Qaralama – qeyd seçilməyib",
+    "railAnalysis": "Təhlil",
+    "draftTools": "Rəsm alətləri",
+    "lifecycle": "Həyat dövrü"
   },
   "documents": {
     "title": "Sənədlər",
@@ -418,5 +426,10 @@
     "references": "İstinadlar",
     "supportTitle": "Dəstək və təcili yardım",
     "noContacts": "Heç bir təcili əlaqə dərci olunmayıb."
+  },
+  "recordRail": {
+    "version": "Versiya",
+    "viewport": "Görünüş sahəsi",
+    "reference": "İstinad"
   }
 }

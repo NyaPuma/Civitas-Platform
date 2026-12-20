@@ -119,7 +119,10 @@ test.describe("territorial analysis lifecycle", () => {
 
   async function openTerritorial(page: Page) {
     await uiLogin(page, "admin@riverton.test", "riverton.localhost");
-    await page.getByRole("link", { name: "Territorial" }).click();
+    await page
+      .getByRole("navigation")
+      .getByRole("link", { name: "Territorial" })
+      .click();
     const map = page.getByRole("application", {
       name: /Interactive map for drawing/,
     });

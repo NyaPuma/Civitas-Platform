@@ -141,7 +141,8 @@
     "noAssignments": "No hi ha cap recurs assignat.",
     "assignResource": "Assigna un recurs",
     "assignFailed": "No s'ha pogut assignar el recurs",
-    "unassignFailed": "No s'ha pogut eliminar el recurs"
+    "unassignFailed": "No s'ha pogut eliminar el recurs",
+    "railLabel": "Registre d'incident"
   },
   "resources": {
     "title": "Recursos",
@@ -216,7 +217,8 @@
     "featuresHeading": "Elements a la vista",
     "noLayers": "Encara no hi ha capes. Importa GeoJSON a través de l'API geoespacial per omplir el mapa.",
     "noFeatures": "No hi ha elements en aquesta finestra.",
-    "noProperties": "sense propietats"
+    "noProperties": "sense propietats",
+    "railLabel": "Detalls del mapa"
   },
   "territorial": {
     "title": "Avaluacions territorials",
@@ -286,7 +288,13 @@
     "draftRequired": "Dibuixa almenys tres punts al mapa o enganxa primer un polígon GeoJSON.",
     "createFailed": "No s'ha pogut crear l'avaluació",
     "updateFailed": "No s'ha pogut actualitzar l'avaluació",
-    "retryFailed": "No s'ha pogut tornar a provar l'anàlisi"
+    "retryFailed": "No s'ha pogut tornar a provar l'anàlisi",
+    "railLabel": "Registre d'avaluació",
+    "railSelection": "Selecció",
+    "railDraft": "Esborrany – cap registre seleccionat",
+    "railAnalysis": "Anàlisi",
+    "draftTools": "Eines de dibuix",
+    "lifecycle": "Cicle de vida"
   },
   "documents": {
     "title": "Documents",
@@ -418,5 +426,10 @@
     "references": "Referències",
     "supportTitle": "Suport i emergències",
     "noContacts": "No s'ha publicat cap contacte d'emergència."
+  },
+  "recordRail": {
+    "version": "Versió",
+    "viewport": "Àrea de visualització",
+    "reference": "Referència"
   }
 }

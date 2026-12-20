@@ -141,7 +141,8 @@
     "noAssignments": "Keng Ressourcen zougewisen.",
     "assignResource": "Ressource zouweisen",
     "assignFailed": "D'Ressource konnt net zougewise ginn",
-    "unassignFailed": "D'Ressource konnt net ewechgeholl ginn"
+    "unassignFailed": "D'Ressource konnt net ewechgeholl ginn",
+    "railLabel": "Virfallsfich"
   },
   "resources": {
     "title": "Ressourcen",
@@ -216,7 +217,8 @@
     "featuresHeading": "Elementer an der Vue",
     "noLayers": "Nach keng Schichten. Importéiert GeoJSON iwwer d'geospatial API, fir d'Kaart ze fëllen.",
     "noFeatures": "Keng Elementer an dësem Sichtberäich.",
-    "noProperties": "keng Eegenschaften"
+    "noProperties": "keng Eegenschaften",
+    "railLabel": "Kaartendetailer"
   },
   "territorial": {
     "title": "Territorial Bewäertungen",
@@ -286,7 +288,13 @@
     "draftRequired": "Zeechent mindestens dräi Punkten op d'Kaart oder füügt éischt en GeoJSON-Polygon an.",
     "createFailed": "D'Bewäertung konnt net erstallt ginn",
     "updateFailed": "D'Bewäertung konnt net aktualiséiert ginn",
-    "retryFailed": "D'Analyse konnt net nei probéiert ginn"
+    "retryFailed": "D'Analyse konnt net nei probéiert ginn",
+    "railLabel": "Bewäertungsfiche",
+    "railSelection": "Auswiel",
+    "railDraft": "Entworf – keng Fiche ausgewielt",
+    "railAnalysis": "Analyse",
+    "draftTools": "Zeechnungsinstrumenter",
+    "lifecycle": "Liewenszyklus"
   },
   "documents": {
     "title": "Dokumenter",
@@ -418,5 +426,10 @@
     "references": "Referenzen",
     "supportTitle": "Hëllef an Noutfall",
     "noContacts": "Et gouf keen Noutfallskontakt veröffentlicht."
+  },
+  "recordRail": {
+    "version": "Versioun",
+    "viewport": "Usiicht",
+    "reference": "Referenz"
   }
 }

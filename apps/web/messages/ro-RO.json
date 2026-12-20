@@ -141,7 +141,8 @@
     "noAssignments": "Nicio resursă atribuită.",
     "assignResource": "Atribuie resursă",
     "assignFailed": "Resursa nu a putut fi atribuită",
-    "unassignFailed": "Resursa nu a putut fi eliminată"
+    "unassignFailed": "Resursa nu a putut fi eliminată",
+    "railLabel": "Înregistrare incident"
   },
   "resources": {
     "title": "Resurse",
@@ -216,7 +217,8 @@
     "featuresHeading": "Elemente în vizualizare",
     "noLayers": "Încă nu există straturi. Importați GeoJSON prin API-ul geo-spațial pentru a popula harta.",
     "noFeatures": "Niciun element în această zonă vizibilă.",
-    "noProperties": "fără proprietăți"
+    "noProperties": "fără proprietăți",
+    "railLabel": "Detalii hartă"
   },
   "territorial": {
     "title": "Evaluări teritoriale",
@@ -286,7 +288,13 @@
     "draftRequired": "Desenați mai întâi cel puțin trei puncte pe hartă sau lipiți un poligon GeoJSON.",
     "createFailed": "Evaluarea nu a putut fi creată",
     "updateFailed": "Evaluarea nu a putut fi actualizată",
-    "retryFailed": "Analiza nu a putut fi reîncercată"
+    "retryFailed": "Analiza nu a putut fi reîncercată",
+    "railLabel": "Înregistrare de evaluare",
+    "railSelection": "Selecție",
+    "railDraft": "Ciornă – nicio înregistrare selectată",
+    "railAnalysis": "Analiză",
+    "draftTools": "Instrumente de desenare",
+    "lifecycle": "Ciclu de viață"
   },
   "documents": {
     "title": "Documente",
@@ -418,5 +426,10 @@
     "references": "Referințe",
     "supportTitle": "Sprijin și urgențe",
     "noContacts": "Nu a fost publicat niciun contact de urgență."
+  },
+  "recordRail": {
+    "version": "Versiune",
+    "viewport": "Zonă de vizualizare",
+    "reference": "Referință"
   }
 }

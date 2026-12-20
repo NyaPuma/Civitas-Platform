@@ -141,7 +141,8 @@
     "noAssignments": "Nuk ka burime të caktuara.",
     "assignResource": "Cakto burim",
     "assignFailed": "Burimi nuk mund të caktohej",
-    "unassignFailed": "Burimi nuk mund të hiqej"
+    "unassignFailed": "Burimi nuk mund të hiqej",
+    "railLabel": "Regjistri i incidentit"
   },
   "resources": {
     "title": "Burimet",
@@ -216,7 +217,8 @@
     "featuresHeading": "Elementet në pamje",
     "noLayers": "Nuk ka ende shtresa. Importoni GeoJSON përmes API-së gjeohapësinore për të mbushur hartën.",
     "noFeatures": "Nuk ka elemente në këtë zonë shikimi.",
-    "noProperties": "pa veti"
+    "noProperties": "pa veti",
+    "railLabel": "Detajet e hartës"
   },
   "territorial": {
     "title": "Vlerësime territoriale",
@@ -286,7 +288,13 @@
     "draftRequired": "Vizatoni fillimisht të paktën tre pika në hartë ose ngjitni një poligon GeoJSON.",
     "createFailed": "Vlerësimi nuk mund të krijohej",
     "updateFailed": "Vlerësimi nuk mund të përditësohej",
-    "retryFailed": "Analiza nuk mund të ripërpiqej"
+    "retryFailed": "Analiza nuk mund të ripërpiqej",
+    "railLabel": "Regjistri i vlerësimit",
+    "railSelection": "Përzgjedhja",
+    "railDraft": "Skicë – asnjë regjistër i zgjedhur",
+    "railAnalysis": "Analiza",
+    "draftTools": "Mjetet e vizatimit",
+    "lifecycle": "Cikli i jetës"
   },
   "documents": {
     "title": "Dokumentet",
@@ -418,5 +426,10 @@
     "references": "Referencat",
     "supportTitle": "Mbështetje dhe urgjenca",
     "noContacts": "Nuk është publikuar asnjë kontakt urgjence."
+  },
+  "recordRail": {
+    "version": "Versioni",
+    "viewport": "Pamja",
+    "reference": "Referenca"
   }
 }

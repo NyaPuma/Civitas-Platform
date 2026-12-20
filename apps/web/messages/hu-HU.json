@@ -141,7 +141,8 @@
     "noAssignments": "Nincs hozzárendelt erőforrás.",
     "assignResource": "Erőforrás hozzárendelése",
     "assignFailed": "Nem sikerült hozzárendelni az erőforrást",
-    "unassignFailed": "Nem sikerült eltávolítani az erőforrást"
+    "unassignFailed": "Nem sikerült eltávolítani az erőforrást",
+    "railLabel": "Incidensrekord"
   },
   "resources": {
     "title": "Erőforrások",
@@ -216,7 +217,8 @@
     "featuresHeading": "Elemek a nézetben",
     "noLayers": "Még nincsenek rétegek. Importáljon GeoJSON-t a térinformatikai API-n keresztül a térkép feltöltéséhez.",
     "noFeatures": "Nincsenek elemek ebben a nézetablakban.",
-    "noProperties": "nincsenek tulajdonságok"
+    "noProperties": "nincsenek tulajdonságok",
+    "railLabel": "Térkép részletei"
   },
   "territorial": {
     "title": "Területi értékelések",
@@ -286,7 +288,13 @@
     "draftRequired": "Rajzoljon legalább három pontot a térképre, vagy előbb illesszen be egy GeoJSON sokszöget.",
     "createFailed": "Nem sikerült létrehozni az értékelést",
     "updateFailed": "Nem sikerült frissíteni az értékelést",
-    "retryFailed": "Nem sikerült újrapróbálni az elemzést"
+    "retryFailed": "Nem sikerült újrapróbálni az elemzést",
+    "railLabel": "Értékelési rekord",
+    "railSelection": "Kijelölés",
+    "railDraft": "Piszkozat – nincs kijelölt rekord",
+    "railAnalysis": "Elemzés",
+    "draftTools": "Rajzeszközök",
+    "lifecycle": "Életciklus"
   },
   "documents": {
     "title": "Dokumentumok",
@@ -418,5 +426,10 @@
     "references": "Hivatkozások",
     "supportTitle": "Támogatás és vészhelyzet",
     "noContacts": "Nem tettek közzé vészhelyzeti elérhetőséget."
+  },
+  "recordRail": {
+    "version": "Verzió",
+    "viewport": "Nézet",
+    "reference": "Hivatkozás"
   }
 }

@@ -141,7 +141,8 @@
     "noAssignments": "Resursseja ei ole kohdistettu.",
     "assignResource": "Kohdista resurssi",
     "assignFailed": "Resurssin kohdistus epäonnistui",
-    "unassignFailed": "Resurssin poisto epäonnistui"
+    "unassignFailed": "Resurssin poisto epäonnistui",
+    "railLabel": "Tapausmerkintä"
   },
   "resources": {
     "title": "Resurssit",
@@ -216,7 +217,8 @@
     "featuresHeading": "Näkymän kohteet",
     "noLayers": "Tasoja ei vielä ole. Täytä kartta tuomalla GeoJSON paikkatietorajapinnan kautta.",
     "noFeatures": "Tässä näkymässä ei ole kohteita.",
-    "noProperties": "ei ominaisuuksia"
+    "noProperties": "ei ominaisuuksia",
+    "railLabel": "Kartan tiedot"
   },
   "territorial": {
     "title": "Alueelliset arvioinnit",
@@ -286,7 +288,13 @@
     "draftRequired": "Piirrä kartalle vähintään kolme pistettä tai liitä ensin GeoJSON-monikulmio.",
     "createFailed": "Arvioinnin luonti epäonnistui",
     "updateFailed": "Arvioinnin päivitys epäonnistui",
-    "retryFailed": "Analyysin uudelleenyritys epäonnistui"
+    "retryFailed": "Analyysin uudelleenyritys epäonnistui",
+    "railLabel": "Arviointitietue",
+    "railSelection": "Valinta",
+    "railDraft": "Luonnos – tietuetta ei valittu",
+    "railAnalysis": "Analyysi",
+    "draftTools": "Piirtotyökalut",
+    "lifecycle": "Elinkaari"
   },
   "documents": {
     "title": "Asiakirjat",
@@ -418,5 +426,10 @@
     "references": "Viitteet",
     "supportTitle": "Tuki ja hätätilanteet",
     "noContacts": "Hätäyhteystietoja ei ole julkaistu."
+  },
+  "recordRail": {
+    "version": "Versio",
+    "viewport": "Näkymä",
+    "reference": "Viite"
   }
 }

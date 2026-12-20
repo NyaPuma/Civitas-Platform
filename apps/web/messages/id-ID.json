@@ -141,7 +141,8 @@
     "noAssignments": "Tidak ada sumber daya yang ditetapkan.",
     "assignResource": "Tetapkan sumber daya",
     "assignFailed": "Gagal menetapkan sumber daya",
-    "unassignFailed": "Gagal menghapus sumber daya"
+    "unassignFailed": "Gagal menghapus sumber daya",
+    "railLabel": "Catatan insiden"
   },
   "resources": {
     "title": "Sumber daya",
@@ -216,7 +217,8 @@
     "featuresHeading": "Fitur dalam tampilan",
     "noLayers": "Belum ada lapisan. Impor GeoJSON melalui API geospasial untuk mengisi peta.",
     "noFeatures": "Tidak ada fitur di area tampilan ini.",
-    "noProperties": "tanpa properti"
+    "noProperties": "tanpa properti",
+    "railLabel": "Detail peta"
   },
   "territorial": {
     "title": "Penilaian wilayah",
@@ -286,7 +288,13 @@
     "draftRequired": "Gambar setidaknya tiga titik di peta atau tempel poligon GeoJSON terlebih dahulu.",
     "createFailed": "Gagal membuat penilaian",
     "updateFailed": "Gagal memperbarui penilaian",
-    "retryFailed": "Gagal mencoba ulang analisis"
+    "retryFailed": "Gagal mencoba ulang analisis",
+    "railLabel": "Catatan penilaian",
+    "railSelection": "Pilihan",
+    "railDraft": "Draf – tidak ada catatan yang dipilih",
+    "railAnalysis": "Analisis",
+    "draftTools": "Alat gambar",
+    "lifecycle": "Siklus hidup"
   },
   "documents": {
     "title": "Dokumen",
@@ -418,5 +426,10 @@
     "references": "Referensi",
     "supportTitle": "Dukungan dan darurat",
     "noContacts": "Belum ada kontak darurat yang diterbitkan."
+  },
+  "recordRail": {
+    "version": "Versi",
+    "viewport": "Area tampilan",
+    "reference": "Referensi"
   }
 }

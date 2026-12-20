@@ -141,7 +141,8 @@
     "noAssignments": "هیچ منبعی تخصیص داده نشده است.",
     "assignResource": "تخصیص منبع",
     "assignFailed": "منبع تخصیص داده نشد",
-    "unassignFailed": "منبع حذف نشد"
+    "unassignFailed": "منبع حذف نشد",
+    "railLabel": "سابقه حادثه"
   },
   "resources": {
     "title": "منابع",
@@ -216,7 +217,8 @@
     "featuresHeading": "عارضه‌های در نما",
     "noLayers": "هنوز لایه‌ای وجود ندارد. برای پر کردن نقشه، GeoJSON را از طریق API مکانی وارد کنید.",
     "noFeatures": "هیچ عارضه‌ای در این محدوده نما وجود ندارد.",
-    "noProperties": "بدون ویژگی"
+    "noProperties": "بدون ویژگی",
+    "railLabel": "جزئیات نقشه"
   },
   "territorial": {
     "title": "ارزیابی‌های سرزمینی",
@@ -286,7 +288,13 @@
     "draftRequired": "ابتدا حداقل سه نقطه روی نقشه رسم کنید یا یک چندضلعی GeoJSON جای‌گذاری کنید.",
     "createFailed": "ارزیابی ایجاد نشد",
     "updateFailed": "ارزیابی به‌روزرسانی نشد",
-    "retryFailed": "تلاش مجدد تحلیل انجام نشد"
+    "retryFailed": "تلاش مجدد تحلیل انجام نشد",
+    "railLabel": "سابقه ارزیابی",
+    "railSelection": "انتخاب",
+    "railDraft": "پیش‌نویس – هیچ سابقه‌ای انتخاب نشده است",
+    "railAnalysis": "تحلیل",
+    "draftTools": "ابزارهای ترسیم",
+    "lifecycle": "چرخه عمر"
   },
   "documents": {
     "title": "اسناد",
@@ -418,5 +426,10 @@
     "references": "منابع",
     "supportTitle": "پشتیبانی و اضطراری",
     "noContacts": "هیچ تماس اضطراری منتشر نشده است."
+  },
+  "recordRail": {
+    "version": "نسخه",
+    "viewport": "نما",
+    "reference": "مرجع"
   }
 }

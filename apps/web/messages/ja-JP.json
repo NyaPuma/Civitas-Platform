@@ -141,7 +141,8 @@
     "noAssignments": "割り当てられたリソースはありません。",
     "assignResource": "リソースを割り当て",
     "assignFailed": "リソースを割り当てできませんでした",
-    "unassignFailed": "リソースを解除できませんでした"
+    "unassignFailed": "リソースを解除できませんでした",
+    "railLabel": "インシデント記録"
   },
   "resources": {
     "title": "リソース",
@@ -216,7 +217,8 @@
     "featuresHeading": "表示中のフィーチャー",
     "noLayers": "レイヤーはまだありません。地理空間 API で GeoJSON をインポートしてマップに表示してください。",
     "noFeatures": "この表示範囲にフィーチャーはありません。",
-    "noProperties": "プロパティなし"
+    "noProperties": "プロパティなし",
+    "railLabel": "地図の詳細"
   },
   "territorial": {
     "title": "地域評価",
@@ -286,7 +288,13 @@
     "draftRequired": "先にマップ上に少なくとも 3 つのポイントを描くか、GeoJSON ポリゴンを貼り付けてください。",
     "createFailed": "評価を作成できませんでした",
     "updateFailed": "評価を更新できませんでした",
-    "retryFailed": "分析を再試行できませんでした"
+    "retryFailed": "分析を再試行できませんでした",
+    "railLabel": "評価レコード",
+    "railSelection": "選択",
+    "railDraft": "下書き – レコード未選択",
+    "railAnalysis": "分析",
+    "draftTools": "描画ツール",
+    "lifecycle": "ライフサイクル"
   },
   "documents": {
     "title": "文書",
@@ -418,5 +426,10 @@
     "references": "参照",
     "supportTitle": "サポートと緊急情報",
     "noContacts": "緊急連絡先は公開されていません。"
+  },
+  "recordRail": {
+    "version": "バージョン",
+    "viewport": "表示範囲",
+    "reference": "参照"
   }
 }

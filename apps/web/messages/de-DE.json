@@ -141,7 +141,8 @@
     "noAssignments": "Keine Ressourcen zugewiesen.",
     "assignResource": "Ressource zuweisen",
     "assignFailed": "Die Ressource konnte nicht zugewiesen werden",
-    "unassignFailed": "Die Ressource konnte nicht entfernt werden"
+    "unassignFailed": "Die Ressource konnte nicht entfernt werden",
+    "railLabel": "Vorfallsdatensatz"
   },
   "resources": {
     "title": "Ressourcen",
@@ -216,7 +217,8 @@
     "featuresHeading": "Merkmale in der Ansicht",
     "noLayers": "Noch keine Ebenen. Importieren Sie GeoJSON über die Geodaten-API, um die Karte zu füllen.",
     "noFeatures": "Keine Merkmale in diesem Kartenausschnitt.",
-    "noProperties": "keine Eigenschaften"
+    "noProperties": "keine Eigenschaften",
+    "railLabel": "Kartendetails"
   },
   "territorial": {
     "title": "Territoriale Bewertungen",
@@ -286,7 +288,13 @@
     "draftRequired": "Zeichnen Sie mindestens drei Punkte auf der Karte oder fügen Sie zuerst ein GeoJSON-Polygon ein.",
     "createFailed": "Die Bewertung konnte nicht erstellt werden",
     "updateFailed": "Die Bewertung konnte nicht aktualisiert werden",
-    "retryFailed": "Die Analyse konnte nicht wiederholt werden"
+    "retryFailed": "Die Analyse konnte nicht wiederholt werden",
+    "railLabel": "Bewertungsdatensatz",
+    "railSelection": "Auswahl",
+    "railDraft": "Entwurf – kein Datensatz ausgewählt",
+    "railAnalysis": "Analyse",
+    "draftTools": "Zeichenwerkzeuge",
+    "lifecycle": "Lebenszyklus"
   },
   "documents": {
     "title": "Dokumente",
@@ -418,5 +426,10 @@
     "references": "Referenzen",
     "supportTitle": "Hilfe und Notfall",
     "noContacts": "Es wurden keine Notruf-Kontaktdaten veröffentlicht."
+  },
+  "recordRail": {
+    "version": "Version",
+    "viewport": "Ansicht",
+    "reference": "Referenz"
   }
 }

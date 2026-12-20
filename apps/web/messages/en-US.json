@@ -141,7 +141,8 @@
     "noAssignments": "No resources assigned.",
     "assignResource": "Assign resource",
     "assignFailed": "Could not assign the resource",
-    "unassignFailed": "Could not remove the resource"
+    "unassignFailed": "Could not remove the resource",
+    "railLabel": "Incident record"
   },
   "resources": {
     "title": "Resources",
@@ -216,7 +217,8 @@
     "featuresHeading": "Features in view",
     "noLayers": "No layers yet. Import GeoJSON through the geospatial API to populate the map.",
     "noFeatures": "No features in this viewport.",
-    "noProperties": "no properties"
+    "noProperties": "no properties",
+    "railLabel": "Map details"
   },
   "territorial": {
     "title": "Territorial assessments",
@@ -286,7 +288,13 @@
     "draftRequired": "Draw at least three points on the map or paste a GeoJSON polygon first.",
     "createFailed": "Could not create the assessment",
     "updateFailed": "Could not update the assessment",
-    "retryFailed": "Could not retry the analysis"
+    "retryFailed": "Could not retry the analysis",
+    "railLabel": "Assessment record",
+    "railSelection": "Selection",
+    "railDraft": "Draft – no record selected",
+    "railAnalysis": "Analysis",
+    "draftTools": "Drawing tools",
+    "lifecycle": "Lifecycle"
   },
   "documents": {
     "title": "Documents",
@@ -418,5 +426,10 @@
     "references": "References",
     "supportTitle": "Support and emergency",
     "noContacts": "No emergency contact has been published."
+  },
+  "recordRail": {
+    "version": "Version",
+    "viewport": "Viewport",
+    "reference": "Reference"
   }
 }
