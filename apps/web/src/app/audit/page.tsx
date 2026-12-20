@@ -1,28 +1,39 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import type { ListAuditEventsResponse, LocaleCode } from "@civitas/contracts";
+import type {
+  AuditEvent,
+  ListAuditEventsResponse,
+  LocaleCode,
+} from "@civitas/contracts";
 import { CivicMarginRail } from "@/components/civic/civic-margin-rail";
 import { CivicSectionHeader } from "@/components/civic/civic-section-header";
 import { workerUrl } from "@/lib/env";
 import { formatDateTime, formatNumber } from "@/lib/format";
+import { collectPages, PAGE_LIMIT } from "@/lib/paging";
 import { getAccessToken, getSession } from "@/lib/session";
 
 export const dynamic = "force-dynamic";
 
+/** Every audit event, paged by cursor (bounded, see paging.ts). */
 async function fetchAuditEvents(
   accessToken: string,
 ): Promise<ListAuditEventsResponse> {
-  try {
-    const response = await fetch(`${workerUrl()}/audit-events?limit=100`, {
-      headers: { authorization: `Bearer ${accessToken}` },
-      cache: "no-store",
-      signal: AbortSignal.timeout(2_000),
-    });
-    if (!response.ok) return { items: [], nextCursor: null };
-    return (await response.json()) as ListAuditEventsResponse;
-  } catch {
-    return { items: [], nextCursor: null };
-  }
+  const items = await collectPages<AuditEvent>(async (cursor) => {
+    const query = new URLSearchParams({ limit: String(PAGE_LIMIT) });
+    if (cursor) query.set("cursor", cursor);
+    try {
+      const response = await fetch(`${workerUrl()}/audit-events?${query}`, {
+        headers: { authorization: `Bearer ${accessToken}` },
+        cache: "no-store",
+        signal: AbortSignal.timeout(2_000),
+      });
+      if (!response.ok) return null;
+      return (await response.json()) as ListAuditEventsResponse;
+    } catch {
+      return null;
+    }
+  });
+  return { items, nextCursor: null };
 }
 
 export default async function AuditPage() {

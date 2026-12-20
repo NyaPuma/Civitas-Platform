@@ -15,6 +15,9 @@ import { resolveTenant } from "@/lib/tenant";
 
 export const dynamic = "force-dynamic";
 
+/** The feed lists the newest incidents; the summary figures count them all. */
+const FEED_LIMIT = 20;
+
 export default async function WorkspacePage() {
   const session = await getSession();
   if (!session) redirect("/login");
@@ -116,7 +119,7 @@ export default async function WorkspacePage() {
           />
           {token ? (
             <OperationalFeed
-              initialIncidents={incidents}
+              initialIncidents={incidents.slice(0, FEED_LIMIT)}
               realtimePort={realtimePort()}
               canWrite={canWrite(session)}
             />
