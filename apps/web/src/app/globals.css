@@ -32,6 +32,34 @@
   --severity-info: var(--ok);
   --severity-warning: var(--warn);
   --severity-danger: var(--danger);
+
+  /* Civic Record scales. Tones alias the severity tokens above: a status
+     tone is a meaning, never a new hue. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1.02rem;
+  --text-lg: 1.2rem;
+  --text-xl: 1.45rem;
+  --text-2xl: 2rem;
+  --text-3xl: 2.9rem;
+  --measure: 68ch;
+  --rule: 1px solid var(--line);
+  --rule-strong: 1.5px solid var(--line-strong);
+  --surface-sunken: color-mix(in srgb, var(--surface) 70%, var(--bg));
+  --tone-neutral: var(--ink-soft);
+  --tone-info: var(--severity-info);
+  --tone-success: var(--ok);
+  --tone-warning: var(--severity-warning);
+  --tone-critical: var(--severity-critical);
+
   --radius: 3px;
   --shadow: 0 1px 2px rgb(26 23 19 / 0.05), 0 16px 40px -18px rgb(26 23 19 / 0.28);
 
@@ -838,4 +866,101 @@ dt {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+/* Civic Record primitives: shared layout pieces for every page. */
+.civic-section-header {
+  align-items: start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+}
+
+.civic-section-header h2,
+.civic-section-header h3 {
+  margin: 0;
+}
+
+.civic-section-description {
+  color: var(--muted);
+  margin: var(--space-1) 0 0;
+  max-width: var(--measure);
+}
+
+.civic-section-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.civic-metadata {
+  display: grid;
+  gap: var(--space-3) var(--space-5);
+  grid-template-columns: repeat(auto-fit, minmax(9rem, max-content));
+  margin: 0;
+}
+
+.civic-metadata dd {
+  margin: 0;
+}
+
+.civic-stamp {
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  display: inline-block;
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.1rem 0.45rem;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.civic-stamp-neutral {
+  background: var(--row-alt);
+  color: var(--tone-neutral);
+}
+
+.civic-stamp-info {
+  background: color-mix(in srgb, var(--tone-info) 12%, var(--surface));
+  color: var(--tone-info);
+}
+
+.civic-stamp-success {
+  background: color-mix(in srgb, var(--tone-success) 12%, var(--surface));
+  color: var(--tone-success);
+}
+
+.civic-stamp-warning {
+  background: color-mix(in srgb, var(--tone-warning) 12%, var(--surface));
+  color: var(--tone-warning);
+}
+
+.civic-stamp-critical {
+  background: color-mix(in srgb, var(--tone-critical) 12%, var(--surface));
+  color: var(--tone-critical);
+}
+
+.civic-empty-state {
+  background: var(--surface-sunken);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--muted);
+  padding: var(--space-5);
+  text-align: center;
+}
+
+.civic-empty-state-title {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  margin: 0;
+}
+
+.civic-empty-state-body {
+  margin-top: var(--space-2);
 }
