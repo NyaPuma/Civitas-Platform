@@ -108,7 +108,11 @@
     "signingIn": "로그인 중…"
   },
   "dashboard": {
-    "feedTitle": "운영 피드"
+    "feedTitle": "운영 피드",
+    "sections": "섹션",
+    "liveState": "실시간 상태",
+    "incidentCount": "사건 {count}건",
+    "municipality": "지방자치단체"
   },
   "incidents": {
     "title": "사건",

@@ -108,7 +108,11 @@
     "signingIn": "Вход…"
   },
   "dashboard": {
-    "feedTitle": "Оперативная лента"
+    "feedTitle": "Оперативная лента",
+    "sections": "Разделы",
+    "liveState": "Текущее состояние",
+    "incidentCount": "{count} происшествий",
+    "municipality": "Муниципалитет"
   },
   "incidents": {
     "title": "Инцидент",

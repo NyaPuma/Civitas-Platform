@@ -108,7 +108,11 @@
     "signingIn": "Signing in…"
   },
   "dashboard": {
-    "feedTitle": "Operational feed"
+    "feedTitle": "Operational feed",
+    "sections": "Sections",
+    "liveState": "Live state",
+    "incidentCount": "{count, plural, one {# incident} other {# incidents}}",
+    "municipality": "Municipality"
   },
   "incidents": {
     "title": "Incident",

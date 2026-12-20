@@ -108,7 +108,11 @@
     "signingIn": "Accesso in corso…"
   },
   "dashboard": {
-    "feedTitle": "Flusso operativo"
+    "feedTitle": "Flusso operativo",
+    "sections": "Sezioni",
+    "liveState": "Stato in diretta",
+    "incidentCount": "{count} incidenti",
+    "municipality": "Comune"
   },
   "incidents": {
     "title": "Incidente",

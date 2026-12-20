@@ -108,7 +108,11 @@
     "signingIn": "正在登入…"
   },
   "dashboard": {
-    "feedTitle": "營運動態"
+    "feedTitle": "營運動態",
+    "sections": "章節",
+    "liveState": "即時狀態",
+    "incidentCount": "{count} 起事件",
+    "municipality": "市政"
   },
   "incidents": {
     "title": "事件",

@@ -108,7 +108,11 @@
     "signingIn": "Մուտք…"
   },
   "dashboard": {
-    "feedTitle": "Գործառնական հոսք"
+    "feedTitle": "Գործառնական հոսք",
+    "sections": "Բաժիններ",
+    "liveState": "Կենդանի վիճակ",
+    "incidentCount": "{count} դեպք",
+    "municipality": "Համայնքապետարան"
   },
   "incidents": {
     "title": "Միջադեպ",

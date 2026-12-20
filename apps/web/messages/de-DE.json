@@ -108,7 +108,11 @@
     "signingIn": "Anmeldung läuft…"
   },
   "dashboard": {
-    "feedTitle": "Operativer Feed"
+    "feedTitle": "Operativer Feed",
+    "sections": "Abschnitte",
+    "liveState": "Live-Status",
+    "incidentCount": "{count} Vorfälle",
+    "municipality": "Kommune"
   },
   "incidents": {
     "title": "Vorfall",

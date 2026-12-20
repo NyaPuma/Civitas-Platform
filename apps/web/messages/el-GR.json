@@ -108,7 +108,11 @@
     "signingIn": "Σύνδεση…"
   },
   "dashboard": {
-    "feedTitle": "Επιχειρησιακή ροή"
+    "feedTitle": "Επιχειρησιακή ροή",
+    "sections": "Ενότητες",
+    "liveState": "Ζωντανή κατάσταση",
+    "incidentCount": "{count} περιστατικά",
+    "municipality": "Δήμος"
   },
   "incidents": {
     "title": "Συμβάν",

@@ -108,7 +108,11 @@
     "signingIn": "შესვლა…"
   },
   "dashboard": {
-    "feedTitle": "ოპერაციული ნაკადი"
+    "feedTitle": "ოპერაციული ნაკადი",
+    "sections": "სექციები",
+    "liveState": "ცოცხალი მდგომარეობა",
+    "incidentCount": "{count} ინციდენტი",
+    "municipality": "მუნიციპალიტეტი"
   },
   "incidents": {
     "title": "ინციდენტი",

@@ -108,7 +108,11 @@
     "signingIn": "Logowanie…"
   },
   "dashboard": {
-    "feedTitle": "Kanał operacyjny"
+    "feedTitle": "Kanał operacyjny",
+    "sections": "Sekcje",
+    "liveState": "Stan na żywo",
+    "incidentCount": "{count} zdarzeń",
+    "municipality": "Gmina"
   },
   "incidents": {
     "title": "Incydent",

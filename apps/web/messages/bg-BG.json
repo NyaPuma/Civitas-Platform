@@ -108,7 +108,11 @@
     "signingIn": "Влизане…"
   },
   "dashboard": {
-    "feedTitle": "Оперативен поток"
+    "feedTitle": "Оперативен поток",
+    "sections": "Секции",
+    "liveState": "Състояние на живо",
+    "incidentCount": "{count} инцидента",
+    "municipality": "Община"
   },
   "incidents": {
     "title": "Инцидент",

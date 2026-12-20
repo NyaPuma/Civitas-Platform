@@ -108,7 +108,11 @@
     "signingIn": "Giriş yapılıyor…"
   },
   "dashboard": {
-    "feedTitle": "Operasyon akışı"
+    "feedTitle": "Operasyon akışı",
+    "sections": "Bölümler",
+    "liveState": "Canlı durum",
+    "incidentCount": "{count} olay",
+    "municipality": "Belediye"
   },
   "incidents": {
     "title": "Olay",

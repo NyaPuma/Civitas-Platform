@@ -108,7 +108,11 @@
     "signingIn": "Prijavljivanje…"
   },
   "dashboard": {
-    "feedTitle": "Operativni pregled"
+    "feedTitle": "Operativni pregled",
+    "sections": "Sekcije",
+    "liveState": "Stanje uživo",
+    "incidentCount": "{count} incidenata",
+    "municipality": "Opština"
   },
   "incidents": {
     "title": "Incident",

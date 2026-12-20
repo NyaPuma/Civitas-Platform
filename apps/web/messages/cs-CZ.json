@@ -108,7 +108,11 @@
     "signingIn": "Přihlašování…"
   },
   "dashboard": {
-    "feedTitle": "Provozní přehled"
+    "feedTitle": "Provozní přehled",
+    "sections": "Sekce",
+    "liveState": "Živý stav",
+    "incidentCount": "{count} incidentů",
+    "municipality": "Město"
   },
   "incidents": {
     "title": "Incident",

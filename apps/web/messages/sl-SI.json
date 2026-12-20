@@ -108,7 +108,11 @@
     "signingIn": "Prijava…"
   },
   "dashboard": {
-    "feedTitle": "Operacijski tok"
+    "feedTitle": "Operacijski tok",
+    "sections": "Razdelki",
+    "liveState": "Stanje v živo",
+    "incidentCount": "{count} incidentov",
+    "municipality": "Občina"
   },
   "incidents": {
     "title": "Incident",

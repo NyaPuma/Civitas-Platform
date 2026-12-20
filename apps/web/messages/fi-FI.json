@@ -108,7 +108,11 @@
     "signingIn": "Kirjaudutaan sisään…"
   },
   "dashboard": {
-    "feedTitle": "Operatiivinen uutisvirta"
+    "feedTitle": "Operatiivinen uutisvirta",
+    "sections": "Osiot",
+    "liveState": "Reaaliaikatila",
+    "incidentCount": "{count} tapahtumaa",
+    "municipality": "Kunta"
   },
   "incidents": {
     "title": "Tapaus",

@@ -108,7 +108,11 @@
     "signingIn": "Masuk…"
   },
   "dashboard": {
-    "feedTitle": "Umpan operasional"
+    "feedTitle": "Umpan operasional",
+    "sections": "Bagian",
+    "liveState": "Status langsung",
+    "incidentCount": "{count} insiden",
+    "municipality": "Kotamadya"
   },
   "incidents": {
     "title": "Insiden",

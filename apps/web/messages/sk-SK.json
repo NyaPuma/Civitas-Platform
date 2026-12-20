@@ -108,7 +108,11 @@
     "signingIn": "Prihlasovanie…"
   },
   "dashboard": {
-    "feedTitle": "Prevádzkový kanál"
+    "feedTitle": "Prevádzkový kanál",
+    "sections": "Sekcie",
+    "liveState": "Živý stav",
+    "incidentCount": "{count} incidentov",
+    "municipality": "Mesto"
   },
   "incidents": {
     "title": "Incident",

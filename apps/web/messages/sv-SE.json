@@ -108,7 +108,11 @@
     "signingIn": "Loggar in…"
   },
   "dashboard": {
-    "feedTitle": "Operativt flöde"
+    "feedTitle": "Operativt flöde",
+    "sections": "Avsnitt",
+    "liveState": "Live-läge",
+    "incidentCount": "{count} händelser",
+    "municipality": "Kommun"
   },
   "incidents": {
     "title": "Incident",

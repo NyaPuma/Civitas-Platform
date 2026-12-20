@@ -108,7 +108,11 @@
     "signingIn": "S'està iniciant la sessió…"
   },
   "dashboard": {
-    "feedTitle": "Fil operatiu"
+    "feedTitle": "Fil operatiu",
+    "sections": "Seccions",
+    "liveState": "Estat en directe",
+    "incidentCount": "{count} incidents",
+    "municipality": "Municipi"
   },
   "incidents": {
     "title": "Incident",

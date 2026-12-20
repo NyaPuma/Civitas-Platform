@@ -108,7 +108,11 @@
     "signingIn": "Вхід…"
   },
   "dashboard": {
-    "feedTitle": "Оперативна стрічка"
+    "feedTitle": "Оперативна стрічка",
+    "sections": "Розділи",
+    "liveState": "Поточний стан",
+    "incidentCount": "{count} інцидентів",
+    "municipality": "Муніципалітет"
   },
   "incidents": {
     "title": "Інцидент",

@@ -108,7 +108,11 @@
     "signingIn": "מתחבר…"
   },
   "dashboard": {
-    "feedTitle": "עדכונים תפעוליים"
+    "feedTitle": "עדכונים תפעוליים",
+    "sections": "מקטעים",
+    "liveState": "מצב חי",
+    "incidentCount": "{count} אירועים",
+    "municipality": "רשות מקומית"
   },
   "incidents": {
     "title": "אירוע",

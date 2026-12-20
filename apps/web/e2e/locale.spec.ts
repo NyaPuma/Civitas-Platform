@@ -18,7 +18,7 @@ async function login(page: Page) {
   await page.getByLabel("Email").fill(ADMIN);
   await page.getByLabel("Password").fill(PASSWORD);
   await page.getByRole("button", { name: "Sign in" }).click();
-  await page.waitForURL(`${HOST}/`);
+  await page.waitForURL(`${HOST}/workspace`);
 }
 
 /** Switches via the locale bar using the option value (locale code). */
@@ -92,4 +92,19 @@ test("German at 390 px does not overflow horizontally", async ({ page }) => {
     page.getByRole("heading", { name: "Profil der Kommune", level: 2 }),
   ).toBeVisible();
   expect(await horizontalOverflow(page)).toBeLessThanOrEqual(1);
+});
+
+test("splits the public portal from the staff workspace", async ({ page, context }) => {
+  await page.goto(`${HOST}/`);
+  await expect(page.getByRole("heading", { name: "Public notices" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Operational feed" })).toHaveCount(0);
+
+  const anonymous = await context.newPage();
+  await anonymous.goto(`${HOST}/workspace`);
+  await expect(anonymous).toHaveURL(/\/login/);
+  await anonymous.close();
+
+  await login(page);
+  await expect(page).toHaveURL(`${HOST}/workspace`);
+  await expect(page.getByRole("heading", { name: "Operational feed" })).toBeVisible();
 });

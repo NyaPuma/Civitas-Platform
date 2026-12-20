@@ -108,7 +108,11 @@
     "signingIn": "Уваход…"
   },
   "dashboard": {
-    "feedTitle": "Аперацыйная стужка"
+    "feedTitle": "Аперацыйная стужка",
+    "sections": "Раздзелы",
+    "liveState": "Бягучы стан",
+    "incidentCount": "{count} інцыдэнтаў",
+    "municipality": "Муніцыпалітэт"
   },
   "incidents": {
     "title": "Інцыдэнт",

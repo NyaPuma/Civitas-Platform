@@ -108,7 +108,11 @@
     "signingIn": "Sisselogimine…"
   },
   "dashboard": {
-    "feedTitle": "Operatiivvoog"
+    "feedTitle": "Operatiivvoog",
+    "sections": "Jaotised",
+    "liveState": "Reaalajas olek",
+    "incidentCount": "{count} juhtumit",
+    "municipality": "Omavalitsus"
   },
   "incidents": {
     "title": "Juhtum",

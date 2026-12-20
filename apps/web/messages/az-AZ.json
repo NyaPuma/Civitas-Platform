@@ -108,7 +108,11 @@
     "signingIn": "Daxil olur…"
   },
   "dashboard": {
-    "feedTitle": "Əməliyyat axını"
+    "feedTitle": "Əməliyyat axını",
+    "sections": "Bölmələr",
+    "liveState": "Canlı vəziyyət",
+    "incidentCount": "{count} hadisə",
+    "municipality": "Bələdiyyə"
   },
   "incidents": {
     "title": "Hadisə",

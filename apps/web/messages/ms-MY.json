@@ -108,7 +108,11 @@
     "signingIn": "Sedang log masuk…"
   },
   "dashboard": {
-    "feedTitle": "Suapan operasi"
+    "feedTitle": "Suapan operasi",
+    "sections": "Bahagian",
+    "liveState": "Status langsung",
+    "incidentCount": "{count} insiden",
+    "municipality": "Perbandaran"
   },
   "incidents": {
     "title": "Insiden",

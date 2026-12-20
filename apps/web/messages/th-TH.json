@@ -108,7 +108,11 @@
     "signingIn": "กำลังเข้าสู่ระบบ…"
   },
   "dashboard": {
-    "feedTitle": "ฟีดปฏิบัติการ"
+    "feedTitle": "ฟีดปฏิบัติการ",
+    "sections": "ส่วน",
+    "liveState": "สถานะสด",
+    "incidentCount": "เหตุการณ์ {count} รายการ",
+    "municipality": "เทศบาล"
   },
   "incidents": {
     "title": "เหตุการณ์",

@@ -108,7 +108,11 @@
     "signingIn": "Connexion…"
   },
   "dashboard": {
-    "feedTitle": "Flux opérationnel"
+    "feedTitle": "Flux opérationnel",
+    "sections": "Sections",
+    "liveState": "État en direct",
+    "incidentCount": "{count} incidents",
+    "municipality": "Municipalité"
   },
   "incidents": {
     "title": "Incident",

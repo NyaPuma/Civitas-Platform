@@ -108,7 +108,11 @@
     "signingIn": "正在登录…"
   },
   "dashboard": {
-    "feedTitle": "运营动态"
+    "feedTitle": "运营动态",
+    "sections": "章节",
+    "liveState": "实时状态",
+    "incidentCount": "{count} 起事件",
+    "municipality": "市政"
   },
   "incidents": {
     "title": "事件",

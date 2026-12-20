@@ -108,7 +108,11 @@
     "signingIn": "Gëtt agemellt…"
   },
   "dashboard": {
-    "feedTitle": "Operativen Feed"
+    "feedTitle": "Operativen Feed",
+    "sections": "Sektiounen",
+    "liveState": "Live-Status",
+    "incidentCount": "{count} Tëschefäll",
+    "municipality": "Gemeng"
   },
   "incidents": {
     "title": "Tëschefall",

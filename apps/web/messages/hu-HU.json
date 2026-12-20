@@ -108,7 +108,11 @@
     "signingIn": "Bejelentkezés…"
   },
   "dashboard": {
-    "feedTitle": "Műveleti hírfolyam"
+    "feedTitle": "Műveleti hírfolyam",
+    "sections": "Szakaszok",
+    "liveState": "Élő állapot",
+    "incidentCount": "{count} esemény",
+    "municipality": "Önkormányzat"
   },
   "incidents": {
     "title": "Esemény",

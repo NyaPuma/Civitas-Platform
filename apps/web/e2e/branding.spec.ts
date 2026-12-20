@@ -32,7 +32,7 @@ async function login(page: Page, email: string, host: string) {
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Password").fill(PASSWORD);
   await page.getByRole("button", { name: "Sign in" }).click();
-  await page.waitForURL(`http://${host}:3000/`);
+  await page.waitForURL(`http://${host}:3000/workspace`);
 }
 
 async function openSettings(page: Page, email: string, host: string) {

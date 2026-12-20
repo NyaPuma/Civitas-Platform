@@ -108,7 +108,11 @@
     "signingIn": "Skrái inn…"
   },
   "dashboard": {
-    "feedTitle": "Rekstrarstraumur"
+    "feedTitle": "Rekstrarstraumur",
+    "sections": "Hlutar",
+    "liveState": "Staða í beinni",
+    "incidentCount": "{count} atvik",
+    "municipality": "Sveitarfélag"
   },
   "incidents": {
     "title": "Atvik",

@@ -108,7 +108,11 @@
     "signingIn": "Prisijungiama…"
   },
   "dashboard": {
-    "feedTitle": "Operacijų srautas"
+    "feedTitle": "Operacijų srautas",
+    "sections": "Skiltys",
+    "liveState": "Tiesioginė būsena",
+    "incidentCount": "{count} incidentų",
+    "municipality": "Savivaldybė"
   },
   "incidents": {
     "title": "Incidentas",

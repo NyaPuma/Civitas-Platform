@@ -108,7 +108,11 @@
     "signingIn": "در حال ورود…"
   },
   "dashboard": {
-    "feedTitle": "خوراک عملیاتی"
+    "feedTitle": "خوراک عملیاتی",
+    "sections": "بخش‌ها",
+    "liveState": "وضعیت زنده",
+    "incidentCount": "{count} حادثه",
+    "municipality": "شهرداری"
   },
   "incidents": {
     "title": "حادثه",

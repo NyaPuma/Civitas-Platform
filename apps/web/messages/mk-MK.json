@@ -108,7 +108,11 @@
     "signingIn": "Се најавува…"
   },
   "dashboard": {
-    "feedTitle": "Оперативен тек"
+    "feedTitle": "Оперативен тек",
+    "sections": "Секции",
+    "liveState": "Состојба во живо",
+    "incidentCount": "{count} инциденти",
+    "municipality": "Општина"
   },
   "incidents": {
     "title": "Инцидент",

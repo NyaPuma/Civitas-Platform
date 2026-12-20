@@ -108,7 +108,11 @@
     "signingIn": "Inloggen…"
   },
   "dashboard": {
-    "feedTitle": "Operationele feed"
+    "feedTitle": "Operationele feed",
+    "sections": "Secties",
+    "liveState": "Live-status",
+    "incidentCount": "{count} incidenten",
+    "municipality": "Gemeente"
   },
   "incidents": {
     "title": "Incident",

@@ -2,13 +2,10 @@ import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { LocaleCode } from "@civitas/contracts";
 import { formatDateTime } from "@/lib/format";
-import { realtimePort } from "@/lib/env";
-import { fetchIncidents } from "@/lib/operations";
 import { fetchPublicDocuments, fetchPublicNotices } from "@/lib/content";
 import { fetchPublicTenantInfo } from "@/lib/identity";
-import { canWrite, getAccessToken, getSession } from "@/lib/session";
+import { getSession } from "@/lib/session";
 import { resolveTenant } from "@/lib/tenant";
-import { OperationalFeed } from "@/components/operational-feed";
 
 export const dynamic = "force-dynamic";
 
@@ -40,8 +37,6 @@ export default async function HomePage() {
   }
 
   const session = await getSession();
-  const token = await getAccessToken();
-  const incidents = session && token ? await fetchIncidents(token) : [];
   const publicNotices = await fetchPublicNotices();
   const publicDocuments = await fetchPublicDocuments();
   const tenantInfo = await fetchPublicTenantInfo();
@@ -186,24 +181,7 @@ export default async function HomePage() {
         )}
       </section>
 
-      {session ? (
-        <section className="card">
-          <div className="card-header">
-            <div>
-              <h2>{t("dashboard.feedTitle")}</h2>
-              <p className="muted">
-                {session.displayName} · {session.email}
-              </p>
-            </div>
-            <span className="badge">{session.role.replace("_", " ")}</span>
-          </div>
-          <OperationalFeed
-            initialIncidents={incidents}
-            realtimePort={realtimePort()}
-            canWrite={canWrite(session)}
-          />
-        </section>
-      ) : (
+      {session ? null : (
         <section className="card">
           <h2>{t("home.staffArea")}</h2>
           <p>{t("home.staffAreaBody")}</p>

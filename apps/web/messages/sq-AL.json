@@ -108,7 +108,11 @@
     "signingIn": "Po hyni…"
   },
   "dashboard": {
-    "feedTitle": "Rrjedha operacionale"
+    "feedTitle": "Rrjedha operacionale",
+    "sections": "Seksionet",
+    "liveState": "Gjendja drejtpërdrejt",
+    "incidentCount": "{count} incidente",
+    "municipality": "Bashkia"
   },
   "incidents": {
     "title": "Incidenti",

@@ -108,7 +108,11 @@
     "signingIn": "Logger inn …"
   },
   "dashboard": {
-    "feedTitle": "Driftsstrøm"
+    "feedTitle": "Driftsstrøm",
+    "sections": "Seksjoner",
+    "liveState": "Sanntidsstatus",
+    "incidentCount": "{count} hendelser",
+    "municipality": "Kommune"
   },
   "incidents": {
     "title": "Hendelse",

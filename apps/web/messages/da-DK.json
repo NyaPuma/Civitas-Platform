@@ -108,7 +108,11 @@
     "signingIn": "Logger ind…"
   },
   "dashboard": {
-    "feedTitle": "Operativt feed"
+    "feedTitle": "Operativt feed",
+    "sections": "Afsnit",
+    "liveState": "Live-status",
+    "incidentCount": "{count} hændelser",
+    "municipality": "Kommune"
   },
   "incidents": {
     "title": "Hændelse",

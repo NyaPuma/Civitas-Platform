@@ -20,7 +20,7 @@ export default async function LoginPage() {
     );
   }
   const session = await getSession();
-  if (session) redirect("/");
+  if (session) redirect("/workspace");
   return (
     <main className="shell narrow">
       <section className="card">

@@ -108,7 +108,11 @@
     "signingIn": "Đang đăng nhập…"
   },
   "dashboard": {
-    "feedTitle": "Bảng tin vận hành"
+    "feedTitle": "Bảng tin vận hành",
+    "sections": "Mục",
+    "liveState": "Trạng thái trực tiếp",
+    "incidentCount": "{count} sự cố",
+    "municipality": "Ủy ban nhân dân"
   },
   "incidents": {
     "title": "Sự cố",

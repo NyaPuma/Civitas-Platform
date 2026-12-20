@@ -108,7 +108,11 @@
     "signingIn": "Пријављивање…"
   },
   "dashboard": {
-    "feedTitle": "Оперативни ток"
+    "feedTitle": "Оперативни ток",
+    "sections": "Секције",
+    "liveState": "Стање уживо",
+    "incidentCount": "{count} инцидената",
+    "municipality": "Општина"
   },
   "incidents": {
     "title": "Инцидент",

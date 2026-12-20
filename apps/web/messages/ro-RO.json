@@ -108,7 +108,11 @@
     "signingIn": "Se autentifică…"
   },
   "dashboard": {
-    "feedTitle": "Flux operațional"
+    "feedTitle": "Flux operațional",
+    "sections": "Secțiuni",
+    "liveState": "Stare live",
+    "incidentCount": "{count} incidente",
+    "municipality": "Municipalitate"
   },
   "incidents": {
     "title": "Incident",

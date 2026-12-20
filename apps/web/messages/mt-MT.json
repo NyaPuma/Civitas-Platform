@@ -108,7 +108,11 @@
     "signingIn": "Qed tidħol…"
   },
   "dashboard": {
-    "feedTitle": "Feed operattiv"
+    "feedTitle": "Feed operattiv",
+    "sections": "Taqsimiet",
+    "liveState": "Stat fil-ħin reali",
+    "incidentCount": "{count} inċidenti",
+    "municipality": "Munikipalità"
   },
   "incidents": {
     "title": "Inċident",

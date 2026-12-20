@@ -108,7 +108,11 @@
     "signingIn": "साइन इन हो रहा है…"
   },
   "dashboard": {
-    "feedTitle": "परिचालन फ़ीड"
+    "feedTitle": "परिचालन फ़ीड",
+    "sections": "अनुभाग",
+    "liveState": "लाइव स्थिति",
+    "incidentCount": "{count} घटनाएँ",
+    "municipality": "नगरपालिका"
   },
   "incidents": {
     "title": "घटना",

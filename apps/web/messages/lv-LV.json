@@ -108,7 +108,11 @@
     "signingIn": "Pierakstās…"
   },
   "dashboard": {
-    "feedTitle": "Operatīvā plūsma"
+    "feedTitle": "Operatīvā plūsma",
+    "sections": "Sadaļas",
+    "liveState": "Tiešraides statuss",
+    "incidentCount": "{count} incidentu",
+    "municipality": "Pašvaldība"
   },
   "incidents": {
     "title": "Incidents",

@@ -108,7 +108,11 @@
     "signingIn": "جارٍ تسجيل الدخول…"
   },
   "dashboard": {
-    "feedTitle": "موجز العمليات"
+    "feedTitle": "موجز العمليات",
+    "sections": "الأقسام",
+    "liveState": "الحالة المباشرة",
+    "incidentCount": "{count} حادثة",
+    "municipality": "البلدية"
   },
   "incidents": {
     "title": "الحادث",
