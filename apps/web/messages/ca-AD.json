@@ -105,7 +105,8 @@
   "login": {
     "body": "Utilitza el compte emès pel teu municipi.",
     "failed": "No s'ha pogut iniciar la sessió",
-    "signingIn": "S'està iniciant la sessió…"
+    "signingIn": "S'està iniciant la sessió…",
+    "backToPortal": "Torna al portal públic"
   },
   "dashboard": {
     "feedTitle": "Fil operatiu",
@@ -189,7 +190,9 @@
       "fireStation": "Parcs de bombers",
       "policeStation": "Comissaries de policia",
       "other": "Altres punts de suport"
-    }
+    },
+    "railLabel": "Detalls del directori",
+    "listed": "Punts llistats"
   },
   "map": {
     "title": "Mapa operatiu",
@@ -399,5 +402,14 @@
     "serviceUnavailable": "Servei no disponible",
     "serviceSuspended": "La plataforma d'aquest municipi està suspesa actualment.",
     "networkTryAgain": "Error de xarxa. Torna-ho a provar."
+  },
+  "portal": {
+    "frontLabel": "Edició publicada",
+    "railLabel": "Detalls de l'edició",
+    "editionDate": "Data de l'edició",
+    "issuingAuthority": "Autoritat emissora",
+    "references": "Referències",
+    "supportTitle": "Suport i emergències",
+    "noContacts": "No s'ha publicat cap contacte d'emergència."
   }
 }

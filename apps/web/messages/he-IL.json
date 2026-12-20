@@ -105,7 +105,8 @@
   "login": {
     "body": "השתמשו בחשבון שהונפק על ידי הרשות המקומית שלכם.",
     "failed": "ההתחברות נכשלה",
-    "signingIn": "מתחבר…"
+    "signingIn": "מתחבר…",
+    "backToPortal": "חזרה לפורטל הציבורי"
   },
   "dashboard": {
     "feedTitle": "עדכונים תפעוליים",
@@ -189,7 +190,9 @@
       "fireStation": "תחנות כיבוי אש",
       "policeStation": "תחנות משטרה",
       "other": "נקודות תמיכה אחרות"
-    }
+    },
+    "railLabel": "פרטי המדריך",
+    "listed": "נקודות רשומות"
   },
   "map": {
     "title": "מפה תפעולית",
@@ -399,5 +402,14 @@
     "serviceUnavailable": "השירות אינו זמין",
     "serviceSuspended": "הפלטפורמה של הרשות המקומית הזו מושהית כעת.",
     "networkTryAgain": "שגיאת רשת. נסו שוב."
+  },
+  "portal": {
+    "frontLabel": "מהדורה מפורסמת",
+    "railLabel": "פרטי המהדורה",
+    "editionDate": "תאריך המהדורה",
+    "issuingAuthority": "הרשות המפרסמת",
+    "references": "הפניות",
+    "supportTitle": "תמיכה וחירום",
+    "noContacts": "לא פורסם איש קשר לחירום."
   }
 }

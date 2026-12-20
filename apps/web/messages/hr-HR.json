@@ -105,7 +105,8 @@
   "login": {
     "body": "Upotrijebite račun koji je izdala vaša općina.",
     "failed": "Prijava nije uspjela",
-    "signingIn": "Prijava…"
+    "signingIn": "Prijava…",
+    "backToPortal": "Natrag na javni portal"
   },
   "dashboard": {
     "feedTitle": "Operativni tijek",
@@ -189,7 +190,9 @@
       "fireStation": "Vatrogasne postaje",
       "policeStation": "Policijske postaje",
       "other": "Ostale točke podrške"
-    }
+    },
+    "railLabel": "Detalji imenika",
+    "listed": "Navedene lokacije"
   },
   "map": {
     "title": "Operativna karta",
@@ -399,5 +402,14 @@
     "serviceUnavailable": "Usluga nedostupna",
     "serviceSuspended": "Platforma ove općine trenutačno je suspendirana.",
     "networkTryAgain": "Mrežna pogreška. Pokušajte ponovno."
+  },
+  "portal": {
+    "frontLabel": "Objavljeno izdanje",
+    "railLabel": "Detalji izdanja",
+    "editionDate": "Datum izdanja",
+    "issuingAuthority": "Izdavač",
+    "references": "Reference",
+    "supportTitle": "Podrška i hitne službe",
+    "noContacts": "Kontakt za hitne slučajeve nije objavljen."
   }
 }

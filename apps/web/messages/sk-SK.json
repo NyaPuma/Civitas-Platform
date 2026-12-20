@@ -105,7 +105,8 @@
   "login": {
     "body": "Použite účet vydaný vašou obcou.",
     "failed": "Prihlásenie zlyhalo",
-    "signingIn": "Prihlasovanie…"
+    "signingIn": "Prihlasovanie…",
+    "backToPortal": "Späť na verejný portál"
   },
   "dashboard": {
     "feedTitle": "Prevádzkový kanál",
@@ -189,7 +190,9 @@
       "fireStation": "Hasičské stanice",
       "policeStation": "Policajné stanice",
       "other": "Iné miesta podpory"
-    }
+    },
+    "railLabel": "Podrobnosti adresára",
+    "listed": "Uvedené miesta"
   },
   "map": {
     "title": "Operačná mapa",
@@ -399,5 +402,14 @@
     "serviceUnavailable": "Služba nie je dostupná",
     "serviceSuspended": "Platforma tejto obce je momentálne pozastavená.",
     "networkTryAgain": "Chyba siete. Skúste to znova."
+  },
+  "portal": {
+    "frontLabel": "Zverejnené vydanie",
+    "railLabel": "Podrobnosti vydania",
+    "editionDate": "Dátum vydania",
+    "issuingAuthority": "Vydávajúci orgán",
+    "references": "Odkazy",
+    "supportTitle": "Podpora a tiesňové služby",
+    "noContacts": "Nebol zverejnený žiadny tiesňový kontakt."
   }
 }

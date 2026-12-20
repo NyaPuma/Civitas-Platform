@@ -105,7 +105,8 @@
   "login": {
     "body": "Använd kontot som din kommun har utfärdat.",
     "failed": "Inloggningen misslyckades",
-    "signingIn": "Loggar in…"
+    "signingIn": "Loggar in…",
+    "backToPortal": "Tillbaka till den offentliga portalen"
   },
   "dashboard": {
     "feedTitle": "Operativt flöde",
@@ -189,7 +190,9 @@
       "fireStation": "Brandstationer",
       "policeStation": "Polisstationer",
       "other": "Andra stödpunkter"
-    }
+    },
+    "railLabel": "Uppgifter om katalogen",
+    "listed": "Listade platser"
   },
   "map": {
     "title": "Operativ karta",
@@ -399,5 +402,14 @@
     "serviceUnavailable": "Tjänsten är otillgänglig",
     "serviceSuspended": "Den här kommunens plattform är för närvarande avstängd.",
     "networkTryAgain": "Nätverksfel. Försök igen."
+  },
+  "portal": {
+    "frontLabel": "Publicerad utgåva",
+    "railLabel": "Utgåvauppgifter",
+    "editionDate": "Utgåvdatum",
+    "issuingAuthority": "Utgivare",
+    "references": "Referenser",
+    "supportTitle": "Stöd och nödsituationer",
+    "noContacts": "Ingen nödkontakt har publicerats."
   }
 }

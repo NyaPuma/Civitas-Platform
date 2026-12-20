@@ -105,7 +105,8 @@
   "login": {
     "body": "Gunakan akun yang diterbitkan oleh kota Anda.",
     "failed": "Gagal masuk",
-    "signingIn": "Masuk…"
+    "signingIn": "Masuk…",
+    "backToPortal": "Kembali ke portal publik"
   },
   "dashboard": {
     "feedTitle": "Umpan operasional",
@@ -189,7 +190,9 @@
       "fireStation": "Pos pemadam kebakaran",
       "policeStation": "Kantor polisi",
       "other": "Titik dukungan lainnya"
-    }
+    },
+    "railLabel": "Detail direktori",
+    "listed": "Titik terdaftar"
   },
   "map": {
     "title": "Peta operasional",
@@ -399,5 +402,14 @@
     "serviceUnavailable": "Layanan tidak tersedia",
     "serviceSuspended": "Platform kota ini saat ini ditangguhkan.",
     "networkTryAgain": "Kesalahan jaringan. Coba lagi."
+  },
+  "portal": {
+    "frontLabel": "Edisi terbit",
+    "railLabel": "Detail edisi",
+    "editionDate": "Tanggal edisi",
+    "issuingAuthority": "Penerbit",
+    "references": "Referensi",
+    "supportTitle": "Dukungan dan darurat",
+    "noContacts": "Belum ada kontak darurat yang diterbitkan."
   }
 }

@@ -105,7 +105,8 @@
   "login": {
     "body": "Përdorni llogarinë e lëshuar nga bashkia juaj.",
     "failed": "Hyrja dështoi",
-    "signingIn": "Po hyni…"
+    "signingIn": "Po hyni…",
+    "backToPortal": "Kthehu në portalin publik"
   },
   "dashboard": {
     "feedTitle": "Rrjedha operacionale",
@@ -189,7 +190,9 @@
       "fireStation": "Stacione të zjarrfikësve",
       "policeStation": "Stacione policie",
       "other": "Pika të tjera mbështetjeje"
-    }
+    },
+    "railLabel": "Detajet e drejtorisë",
+    "listed": "Pikat e listuara"
   },
   "map": {
     "title": "Harta operacionale",
@@ -399,5 +402,14 @@
     "serviceUnavailable": "Shërbimi nuk është i disponueshëm",
     "serviceSuspended": "Platforma e kësaj bashkie është aktualisht e pezulluar.",
     "networkTryAgain": "Gabim rrjeti. Provoni përsëri."
+  },
+  "portal": {
+    "frontLabel": "Botim i publikuar",
+    "railLabel": "Detajet e botimit",
+    "editionDate": "Data e botimit",
+    "issuingAuthority": "Autoriteti botues",
+    "references": "Referencat",
+    "supportTitle": "Mbështetje dhe urgjenca",
+    "noContacts": "Nuk është publikuar asnjë kontakt urgjence."
   }
 }

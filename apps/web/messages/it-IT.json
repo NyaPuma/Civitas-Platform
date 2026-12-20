@@ -105,7 +105,8 @@
   "login": {
     "body": "Usa l'account rilasciato dal tuo comune.",
     "failed": "Accesso non riuscito",
-    "signingIn": "Accesso in corso…"
+    "signingIn": "Accesso in corso…",
+    "backToPortal": "Torna al portale pubblico"
   },
   "dashboard": {
     "feedTitle": "Flusso operativo",
@@ -189,7 +190,9 @@
       "fireStation": "Caserme dei vigili del fuoco",
       "policeStation": "Stazioni di polizia",
       "other": "Altri punti di supporto"
-    }
+    },
+    "railLabel": "Dettagli della directory",
+    "listed": "Punti elencati"
   },
   "map": {
     "title": "Mappa operativa",
@@ -399,5 +402,14 @@
     "serviceUnavailable": "Servizio non disponibile",
     "serviceSuspended": "La piattaforma di questo comune è attualmente sospesa.",
     "networkTryAgain": "Errore di rete. Riprova."
+  },
+  "portal": {
+    "frontLabel": "Edizione pubblicata",
+    "railLabel": "Dettagli dell'edizione",
+    "editionDate": "Data dell'edizione",
+    "issuingAuthority": "Autorità emittente",
+    "references": "Riferimenti",
+    "supportTitle": "Supporto ed emergenze",
+    "noContacts": "Nessun contatto di emergenza è stato pubblicato."
   }
 }

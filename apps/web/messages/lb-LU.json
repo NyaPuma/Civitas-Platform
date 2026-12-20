@@ -105,7 +105,8 @@
   "login": {
     "body": "Benotzt de Kont, deen Är Gemeng ausginn huet.",
     "failed": "Umeldung feelgeschloen",
-    "signingIn": "Gëtt agemellt…"
+    "signingIn": "Gëtt agemellt…",
+    "backToPortal": "Zréck op de publike Portal"
   },
   "dashboard": {
     "feedTitle": "Operativen Feed",
@@ -189,7 +190,9 @@
       "fireStation": "Pompjeeswachen",
       "policeStation": "Polizeistatiounen",
       "other": "Aner Ënnerstëtzungspunkten"
-    }
+    },
+    "railLabel": "Detailer vum Verzeichnis",
+    "listed": "Opgeféiert Plazen"
   },
   "map": {
     "title": "Operativ Kaart",
@@ -399,5 +402,14 @@
     "serviceUnavailable": "Service net verfügbar",
     "serviceSuspended": "D'Plattform vun dëser Gemeng ass momentan suspendéiert.",
     "networkTryAgain": "Netzwierkfeeler. Probéiert nach eng Kéier."
+  },
+  "portal": {
+    "frontLabel": "Veröffentlicht Ausgab",
+    "railLabel": "Detailer vun der Ausgab",
+    "editionDate": "Datum vun der Ausgab",
+    "issuingAuthority": "Erausginn vun",
+    "references": "Referenzen",
+    "supportTitle": "Hëllef an Noutfall",
+    "noContacts": "Et gouf keen Noutfallskontakt veröffentlicht."
   }
 }

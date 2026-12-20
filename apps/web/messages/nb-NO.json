@@ -105,7 +105,8 @@
   "login": {
     "body": "Bruk kontoen som er utstedt av kommunen din.",
     "failed": "Innlogging mislyktes",
-    "signingIn": "Logger inn …"
+    "signingIn": "Logger inn …",
+    "backToPortal": "Tilbake til den offentlige portalen"
   },
   "dashboard": {
     "feedTitle": "Driftsstrøm",
@@ -189,7 +190,9 @@
       "fireStation": "Brannstasjoner",
       "policeStation": "Politistasjoner",
       "other": "Andre støttepunkter"
-    }
+    },
+    "railLabel": "Detaljer om katalogen",
+    "listed": "Oppførte steder"
   },
   "map": {
     "title": "Operasjonskart",
@@ -399,5 +402,14 @@
     "serviceUnavailable": "Tjenesten er utilgjengelig",
     "serviceSuspended": "Plattformen for denne kommunen er for øyeblikket suspendert.",
     "networkTryAgain": "Nettverksfeil. Prøv igjen."
+  },
+  "portal": {
+    "frontLabel": "Publisert utgave",
+    "railLabel": "Utgavedetaljer",
+    "editionDate": "Utgavedato",
+    "issuingAuthority": "Utgiver",
+    "references": "Referanser",
+    "supportTitle": "Støtte og beredskap",
+    "noContacts": "Ingen beredskapskontakt er publisert."
   }
 }

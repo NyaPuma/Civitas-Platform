@@ -1100,3 +1100,181 @@ dt {
 .civic-empty-state-body {
   margin-top: var(--space-2);
 }
+
+/* Published edition: the public portal composed as an official journal. */
+.edition-head {
+  border-block-end: 4px double var(--ink);
+  margin-block-end: var(--space-5);
+  max-inline-size: var(--measure);
+  padding-block-end: var(--space-3);
+}
+
+.edition-head h1 {
+  margin-block: 0;
+}
+
+.edition-subtitle {
+  color: var(--muted);
+  margin-block: var(--space-1) 0;
+  max-inline-size: var(--measure);
+}
+
+.edition-block {
+  margin-block-start: var(--space-6);
+}
+
+.edition-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin-block-start: var(--space-3);
+}
+
+/* Ruled articles: the lead notice opens the edition, the rest follow in a column. */
+.lead-record {
+  border-block-end: var(--rule-strong);
+  padding-block-end: var(--space-5);
+}
+
+.record-heading {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+}
+
+.lead-title {
+  font-size: var(--text-2xl);
+  margin: 0;
+}
+
+.lead-body {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  margin-block: var(--space-3);
+  max-inline-size: var(--measure);
+}
+
+.record-byline {
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--text-sm);
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+}
+
+.article-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ruled-article {
+  border-block-end: var(--rule);
+  padding-block: var(--space-4);
+}
+
+.article-list > li:last-child .ruled-article {
+  border-block-end: 0;
+}
+
+.ruled-article p {
+  max-inline-size: var(--measure);
+}
+
+/* Record rows: a register, one ruled line per record. */
+.civic-record-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.civic-record-row {
+  align-items: start;
+  border-block-end: var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+  justify-content: space-between;
+  padding-block: var(--space-3);
+}
+
+.civic-record-list > .civic-record-row:first-child {
+  border-block-start: var(--rule);
+}
+
+.civic-record-main {
+  flex: 1 1 16rem;
+  min-inline-size: 0;
+}
+
+.civic-record-heading {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+}
+
+.civic-record-title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.civic-record-stamp {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.civic-record-meta {
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--text-sm);
+  gap: var(--space-1) var(--space-3);
+  margin-block-start: var(--space-1);
+  overflow-wrap: anywhere;
+}
+
+.civic-record-actions {
+  align-items: center;
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.support-contacts {
+  display: grid;
+  gap: var(--space-3) var(--space-5);
+  grid-template-columns: repeat(auto-fit, minmax(12rem, max-content));
+  margin: 0;
+}
+
+.support-contacts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Sign-in: a narrow Read surface; the masthead keeps identity and language,
+   not the section navigation, and there is no rail. */
+body:has(.login-page) .civic-masthead-nav,
+body:has(.login-page) .civic-menu {
+  display: none;
+}
+
+.shell.login-page {
+  padding-block-start: var(--space-6);
+}
+
+.login-card {
+  border-block-start: 4px double var(--ink);
+  box-shadow: none;
+}
+
+.login-back {
+  margin-block-start: var(--space-4);
+}

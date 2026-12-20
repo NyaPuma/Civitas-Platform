@@ -105,7 +105,8 @@
   "login": {
     "body": "Použijte účet vydaný vaší obcí.",
     "failed": "Přihlášení se nezdařilo",
-    "signingIn": "Přihlašování…"
+    "signingIn": "Přihlašování…",
+    "backToPortal": "Zpět na veřejný portál"
   },
   "dashboard": {
     "feedTitle": "Provozní přehled",
@@ -189,7 +190,9 @@
       "fireStation": "Hasičské stanice",
       "policeStation": "Policejní stanice",
       "other": "Jiná podpůrná místa"
-    }
+    },
+    "railLabel": "Podrobnosti adresáře",
+    "listed": "Uvedená místa"
   },
   "map": {
     "title": "Operační mapa",
@@ -399,5 +402,14 @@
     "serviceUnavailable": "Služba není dostupná",
     "serviceSuspended": "Platforma této obce je aktuálně pozastavena.",
     "networkTryAgain": "Síťová chyba. Zkuste to znovu."
+  },
+  "portal": {
+    "frontLabel": "Zveřejněné vydání",
+    "railLabel": "Podrobnosti vydání",
+    "editionDate": "Datum vydání",
+    "issuingAuthority": "Vydávající orgán",
+    "references": "Odkazy",
+    "supportTitle": "Podpora a tísňové služby",
+    "noContacts": "Nebyl zveřejněn žádný tísňový kontakt."
   }
 }

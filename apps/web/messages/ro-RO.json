@@ -105,7 +105,8 @@
   "login": {
     "body": "Utilizați contul emis de municipiul dumneavoastră.",
     "failed": "Autentificare eșuată",
-    "signingIn": "Se autentifică…"
+    "signingIn": "Se autentifică…",
+    "backToPortal": "Înapoi la portalul public"
   },
   "dashboard": {
     "feedTitle": "Flux operațional",
@@ -189,7 +190,9 @@
       "fireStation": "Stații de pompieri",
       "policeStation": "Secții de poliție",
       "other": "Alte puncte de sprijin"
-    }
+    },
+    "railLabel": "Detalii director",
+    "listed": "Puncte listate"
   },
   "map": {
     "title": "Hartă operațională",
@@ -399,5 +402,14 @@
     "serviceUnavailable": "Serviciu indisponibil",
     "serviceSuspended": "Platforma acestui municipiu este momentan suspendată.",
     "networkTryAgain": "Eroare de rețea. Încercați din nou."
+  },
+  "portal": {
+    "frontLabel": "Ediție publicată",
+    "railLabel": "Detalii ediție",
+    "editionDate": "Data ediției",
+    "issuingAuthority": "Autoritate emitentă",
+    "references": "Referințe",
+    "supportTitle": "Sprijin și urgențe",
+    "noContacts": "Nu a fost publicat niciun contact de urgență."
   }
 }

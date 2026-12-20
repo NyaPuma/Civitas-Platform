@@ -105,7 +105,8 @@
   "login": {
     "body": "Käytä kunnaltasi saamaasi tiliä.",
     "failed": "Kirjautuminen epäonnistui",
-    "signingIn": "Kirjaudutaan sisään…"
+    "signingIn": "Kirjaudutaan sisään…",
+    "backToPortal": "Takaisin julkiseen portaaliin"
   },
   "dashboard": {
     "feedTitle": "Operatiivinen uutisvirta",
@@ -189,7 +190,9 @@
       "fireStation": "Paloasemat",
       "policeStation": "Poliisiasemat",
       "other": "Muut tukipisteet"
-    }
+    },
+    "railLabel": "Hakemiston tiedot",
+    "listed": "Luetteloidut pisteet"
   },
   "map": {
     "title": "Operatiivinen kartta",
@@ -399,5 +402,14 @@
     "serviceUnavailable": "Palvelu ei ole saatavilla",
     "serviceSuspended": "Tämän kunnan alusta on tällä hetkellä keskeytetty.",
     "networkTryAgain": "Verkkovirhe. Yritä uudelleen."
+  },
+  "portal": {
+    "frontLabel": "Julkaistu painos",
+    "railLabel": "Painoksen tiedot",
+    "editionDate": "Painoksen päivämäärä",
+    "issuingAuthority": "Julkaisija",
+    "references": "Viitteet",
+    "supportTitle": "Tuki ja hätätilanteet",
+    "noContacts": "Hätäyhteystietoja ei ole julkaistu."
   }
 }

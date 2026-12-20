@@ -105,7 +105,8 @@
   "login": {
     "body": "Gebruik het account dat door uw gemeente is verstrekt.",
     "failed": "Inloggen mislukt",
-    "signingIn": "Inloggen…"
+    "signingIn": "Inloggen…",
+    "backToPortal": "Terug naar het openbare portaal"
   },
   "dashboard": {
     "feedTitle": "Operationele feed",
@@ -189,7 +190,9 @@
       "fireStation": "Brandweerkazernes",
       "policeStation": "Politiebureaus",
       "other": "Andere steunpunten"
-    }
+    },
+    "railLabel": "Details van de gids",
+    "listed": "Vermelde locaties"
   },
   "map": {
     "title": "Operationele kaart",
@@ -399,5 +402,14 @@
     "serviceUnavailable": "Dienst niet beschikbaar",
     "serviceSuspended": "Het platform van deze gemeente is momenteel opgeschort.",
     "networkTryAgain": "Netwerkfout. Probeer het opnieuw."
+  },
+  "portal": {
+    "frontLabel": "Gepubliceerde editie",
+    "railLabel": "Editiedetails",
+    "editionDate": "Editiedatum",
+    "issuingAuthority": "Uitgevende instantie",
+    "references": "Referenties",
+    "supportTitle": "Ondersteuning en noodgevallen",
+    "noContacts": "Er is geen noodcontact gepubliceerd."
   }
 }

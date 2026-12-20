@@ -105,7 +105,8 @@
   "login": {
     "body": "Utilize a conta emitida pelo seu município.",
     "failed": "Não foi possível iniciar sessão",
-    "signingIn": "A iniciar sessão…"
+    "signingIn": "A iniciar sessão…",
+    "backToPortal": "Voltar ao portal público"
   },
   "dashboard": {
     "feedTitle": "Fluxo operacional",
@@ -189,7 +190,9 @@
       "fireStation": "Quartéis de bombeiros",
       "policeStation": "Esquadras de polícia",
       "other": "Outros pontos de apoio"
-    }
+    },
+    "railLabel": "Detalhes do diretório",
+    "listed": "Pontos listados"
   },
   "map": {
     "title": "Mapa operacional",
@@ -399,5 +402,14 @@
     "serviceUnavailable": "Serviço indisponível",
     "serviceSuspended": "A plataforma deste município está atualmente suspensa.",
     "networkTryAgain": "Erro de rede. Tente novamente."
+  },
+  "portal": {
+    "frontLabel": "Edição publicada",
+    "railLabel": "Detalhes da edição",
+    "editionDate": "Data da edição",
+    "issuingAuthority": "Autoridade emissora",
+    "references": "Referências",
+    "supportTitle": "Apoio e emergência",
+    "noContacts": "Não foi publicado nenhum contacto de emergência."
   }
 }

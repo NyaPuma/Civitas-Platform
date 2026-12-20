@@ -105,7 +105,8 @@
   "login": {
     "body": "Use the account issued by your municipality.",
     "failed": "Sign in failed",
-    "signingIn": "Signing in…"
+    "signingIn": "Signing in…",
+    "backToPortal": "Back to the public portal"
   },
   "dashboard": {
     "feedTitle": "Operational feed",
@@ -189,7 +190,9 @@
       "fireStation": "Fire stations",
       "policeStation": "Police stations",
       "other": "Other support points"
-    }
+    },
+    "railLabel": "Directory details",
+    "listed": "Listed points"
   },
   "map": {
     "title": "Operational map",
@@ -399,5 +402,14 @@
     "serviceUnavailable": "Service unavailable",
     "serviceSuspended": "This municipality's platform is currently suspended.",
     "networkTryAgain": "Network error. Try again."
+  },
+  "portal": {
+    "frontLabel": "Published edition",
+    "railLabel": "Edition details",
+    "editionDate": "Edition date",
+    "issuingAuthority": "Issuing authority",
+    "references": "References",
+    "supportTitle": "Support and emergency",
+    "noContacts": "No emergency contact has been published."
   }
 }

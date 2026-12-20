@@ -105,7 +105,8 @@
   "login": {
     "body": "지방자치단체에서 발급한 계정을 사용하세요.",
     "failed": "로그인에 실패했습니다",
-    "signingIn": "로그인 중…"
+    "signingIn": "로그인 중…",
+    "backToPortal": "공개 포털로 돌아가기"
   },
   "dashboard": {
     "feedTitle": "운영 피드",
@@ -189,7 +190,9 @@
       "fireStation": "소방서",
       "policeStation": "경찰서",
       "other": "기타 지원 지점"
-    }
+    },
+    "railLabel": "디렉터리 정보",
+    "listed": "등록된 지점"
   },
   "map": {
     "title": "운영 지도",
@@ -399,5 +402,14 @@
     "serviceUnavailable": "서비스를 사용할 수 없습니다",
     "serviceSuspended": "이 지자체의 플랫폼이 현재 일시 중지되어 있습니다.",
     "networkTryAgain": "네트워크 오류입니다. 다시 시도하세요."
+  },
+  "portal": {
+    "frontLabel": "발행판",
+    "railLabel": "판 정보",
+    "editionDate": "발행일",
+    "issuingAuthority": "발행 기관",
+    "references": "참고 자료",
+    "supportTitle": "지원 및 비상 상황",
+    "noContacts": "공개된 비상 연락처가 없습니다."
   }
 }

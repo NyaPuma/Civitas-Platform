@@ -105,7 +105,8 @@
   "login": {
     "body": "Verwenden Sie das Konto, das Ihnen Ihre Kommune ausgestellt hat.",
     "failed": "Anmeldung fehlgeschlagen",
-    "signingIn": "Anmeldung läuft…"
+    "signingIn": "Anmeldung läuft…",
+    "backToPortal": "Zurück zum öffentlichen Portal"
   },
   "dashboard": {
     "feedTitle": "Operativer Feed",
@@ -189,7 +190,9 @@
       "fireStation": "Feuerwachen",
       "policeStation": "Polizeiwachen",
       "other": "Sonstige Anlaufstellen"
-    }
+    },
+    "railLabel": "Angaben zum Verzeichnis",
+    "listed": "Aufgeführte Orte"
   },
   "map": {
     "title": "Operative Karte",
@@ -399,5 +402,14 @@
     "serviceUnavailable": "Dienst nicht verfügbar",
     "serviceSuspended": "Die Plattform dieser Kommune ist derzeit gesperrt.",
     "networkTryAgain": "Netzwerkfehler. Versuchen Sie es erneut."
+  },
+  "portal": {
+    "frontLabel": "Veröffentlichte Ausgabe",
+    "railLabel": "Angaben zur Ausgabe",
+    "editionDate": "Ausgabedatum",
+    "issuingAuthority": "Herausgeber",
+    "references": "Referenzen",
+    "supportTitle": "Hilfe und Notfall",
+    "noContacts": "Es wurden keine Notruf-Kontaktdaten veröffentlicht."
   }
 }

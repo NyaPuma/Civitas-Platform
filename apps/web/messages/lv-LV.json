@@ -105,7 +105,8 @@
   "login": {
     "body": "Izmantojiet savas pašvaldības izsniegto kontu.",
     "failed": "Pierakstīšanās neizdevās",
-    "signingIn": "Pierakstās…"
+    "signingIn": "Pierakstās…",
+    "backToPortal": "Atgriezties uz publisko portālu"
   },
   "dashboard": {
     "feedTitle": "Operatīvā plūsma",
@@ -189,7 +190,9 @@
       "fireStation": "Ugunsdzēsēju depo",
       "policeStation": "Policijas iecirkņi",
       "other": "Citi atbalsta punkti"
-    }
+    },
+    "railLabel": "Kataloga informācija",
+    "listed": "Uzskaitītās vietas"
   },
   "map": {
     "title": "Operatīvā karte",
@@ -399,5 +402,14 @@
     "serviceUnavailable": "Pakalpojums nav pieejams",
     "serviceSuspended": "Šīs pašvaldības platforma pašlaik ir apturēta.",
     "networkTryAgain": "Tīkla kļūda. Mēģiniet vēlreiz."
+  },
+  "portal": {
+    "frontLabel": "Publicētais izdevums",
+    "railLabel": "Izdevuma informācija",
+    "editionDate": "Izdevuma datums",
+    "issuingAuthority": "Izdevējs",
+    "references": "Atsauces",
+    "supportTitle": "Atbalsts un ārkārtas situācijas",
+    "noContacts": "Ārkārtas kontakts nav publicēts."
   }
 }

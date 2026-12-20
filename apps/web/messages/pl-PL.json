@@ -105,7 +105,8 @@
   "login": {
     "body": "Użyj konta wydanego przez swoją gminę.",
     "failed": "Logowanie nie powiodło się",
-    "signingIn": "Logowanie…"
+    "signingIn": "Logowanie…",
+    "backToPortal": "Powrót do portalu publicznego"
   },
   "dashboard": {
     "feedTitle": "Kanał operacyjny",
@@ -189,7 +190,9 @@
       "fireStation": "Remizy straży pożarnej",
       "policeStation": "Komisariaty policji",
       "other": "Inne punkty wsparcia"
-    }
+    },
+    "railLabel": "Szczegóły katalogu",
+    "listed": "Wymienione punkty"
   },
   "map": {
     "title": "Mapa operacyjna",
@@ -399,5 +402,14 @@
     "serviceUnavailable": "Usługa niedostępna",
     "serviceSuspended": "Platforma tej gminy jest obecnie wstrzymana.",
     "networkTryAgain": "Błąd sieci. Spróbuj ponownie."
+  },
+  "portal": {
+    "frontLabel": "Opublikowane wydanie",
+    "railLabel": "Szczegóły wydania",
+    "editionDate": "Data wydania",
+    "issuingAuthority": "Organ wydający",
+    "references": "Odnośniki",
+    "supportTitle": "Wsparcie i sytuacje awaryjne",
+    "noContacts": "Nie opublikowano kontaktu alarmowego."
   }
 }

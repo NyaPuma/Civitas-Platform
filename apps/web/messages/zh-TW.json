@@ -105,7 +105,8 @@
   "login": {
     "body": "請使用市鎮核發的帳號。",
     "failed": "登入失敗",
-    "signingIn": "正在登入…"
+    "signingIn": "正在登入…",
+    "backToPortal": "返回公開入口網站"
   },
   "dashboard": {
     "feedTitle": "營運動態",
@@ -189,7 +190,9 @@
       "fireStation": "消防隊",
       "policeStation": "派出所",
       "other": "其他支援點"
-    }
+    },
+    "railLabel": "目錄詳情",
+    "listed": "已登記地點"
   },
   "map": {
     "title": "營運地圖",
@@ -399,5 +402,14 @@
     "serviceUnavailable": "服務無法使用",
     "serviceSuspended": "該市鎮的平台目前已暫停。",
     "networkTryAgain": "網路錯誤。請重試。"
+  },
+  "portal": {
+    "frontLabel": "已發佈版本",
+    "railLabel": "版本詳情",
+    "editionDate": "版本日期",
+    "issuingAuthority": "發佈機關",
+    "references": "參考資料",
+    "supportTitle": "支援與緊急情況",
+    "noContacts": "尚未發佈緊急聯絡方式。"
   }
 }

@@ -105,7 +105,8 @@
   "login": {
     "body": "Bələdiyyənizin verdiyi hesabdan istifadə edin.",
     "failed": "Giriş alınmadı",
-    "signingIn": "Daxil olur…"
+    "signingIn": "Daxil olur…",
+    "backToPortal": "İctimai portala qayıt"
   },
   "dashboard": {
     "feedTitle": "Əməliyyat axını",
@@ -189,7 +190,9 @@
       "fireStation": "Yanğınsöndürmə stansiyaları",
       "policeStation": "Polis idarələri",
       "other": "Digər dəstək məntəqələri"
-    }
+    },
+    "railLabel": "Kataloq təfərrüatları",
+    "listed": "Siyahıda olan məntəqələr"
   },
   "map": {
     "title": "Əməliyyat xəritəsi",
@@ -399,5 +402,14 @@
     "serviceUnavailable": "Xidmət əlçatan deyil",
     "serviceSuspended": "Bu bələdiyyənin platforması hazırda dayandırılıb.",
     "networkTryAgain": "Şəbəkə xətası. Yenidən cəhd edin."
+  },
+  "portal": {
+    "frontLabel": "Nəşr olunmuş buraxılış",
+    "railLabel": "Buraxılış təfərrüatları",
+    "editionDate": "Buraxılış tarixi",
+    "issuingAuthority": "Nəşr edən qurum",
+    "references": "İstinadlar",
+    "supportTitle": "Dəstək və təcili yardım",
+    "noContacts": "Heç bir təcili əlaqə dərci olunmayıb."
   }
 }

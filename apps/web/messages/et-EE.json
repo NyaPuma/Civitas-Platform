@@ -105,7 +105,8 @@
   "login": {
     "body": "Kasutage oma omavalitsuse väljastatud kontot.",
     "failed": "Sisselogimine ebaõnnestus",
-    "signingIn": "Sisselogimine…"
+    "signingIn": "Sisselogimine…",
+    "backToPortal": "Tagasi avalikku portaali"
   },
   "dashboard": {
     "feedTitle": "Operatiivvoog",
@@ -189,7 +190,9 @@
       "fireStation": "Tuletõrjedepood",
       "policeStation": "Politseijaoskonnad",
       "other": "Muud toetuspunktid"
-    }
+    },
+    "railLabel": "Kataloogi andmed",
+    "listed": "Loetletud punktid"
   },
   "map": {
     "title": "Operatiivkaart",
@@ -399,5 +402,14 @@
     "serviceUnavailable": "Teenus pole saadaval",
     "serviceSuspended": "Selle omavalitsuse platvorm on praegu peatatud.",
     "networkTryAgain": "Võrgutõrge. Proovige uuesti."
+  },
+  "portal": {
+    "frontLabel": "Avaldatud väljaanne",
+    "railLabel": "Väljaande andmed",
+    "editionDate": "Väljaande kuupäev",
+    "issuingAuthority": "Väljaandja",
+    "references": "Viited",
+    "supportTitle": "Tugi ja hädaolukord",
+    "noContacts": "Hädaabikontakti ei ole avaldatud."
   }
 }

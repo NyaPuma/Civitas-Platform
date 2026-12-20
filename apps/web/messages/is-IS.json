@@ -105,7 +105,8 @@
   "login": {
     "body": "Notaðu aðganginn sem sveitarfélagið þitt hefur úthlutað.",
     "failed": "Innskráning mistókst",
-    "signingIn": "Skrái inn…"
+    "signingIn": "Skrái inn…",
+    "backToPortal": "Til baka á opinberu gáttina"
   },
   "dashboard": {
     "feedTitle": "Rekstrarstraumur",
@@ -189,7 +190,9 @@
       "fireStation": "Slökkvistöðvar",
       "policeStation": "Lögreglustöðvar",
       "other": "Aðrir stuðningsstaðir"
-    }
+    },
+    "railLabel": "Upplýsingar um skrána",
+    "listed": "Skráðir staðir"
   },
   "map": {
     "title": "Rekstrarkort",
@@ -399,5 +402,14 @@
     "serviceUnavailable": "Þjónusta ekki tiltæk",
     "serviceSuspended": "Vettvangur þessa sveitarfélags er nú í bið.",
     "networkTryAgain": "Netvilla. Reyndu aftur."
+  },
+  "portal": {
+    "frontLabel": "Útgefin útgáfa",
+    "railLabel": "Upplýsingar um útgáfu",
+    "editionDate": "Útgáfudagur",
+    "issuingAuthority": "Útgefandi",
+    "references": "Tilvísanir",
+    "supportTitle": "Stuðningur og neyðartilvik",
+    "noContacts": "Engin neyðarsímanúmer hafa verið birt."
   }
 }

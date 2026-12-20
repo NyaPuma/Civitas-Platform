@@ -105,7 +105,8 @@
   "login": {
     "body": "Sử dụng tài khoản do đô thị của bạn cấp.",
     "failed": "Đăng nhập thất bại",
-    "signingIn": "Đang đăng nhập…"
+    "signingIn": "Đang đăng nhập…",
+    "backToPortal": "Quay lại cổng công cộng"
   },
   "dashboard": {
     "feedTitle": "Bảng tin vận hành",
@@ -189,7 +190,9 @@
       "fireStation": "Trạm cứu hỏa",
       "policeStation": "Đồn cảnh sát",
       "other": "Điểm hỗ trợ khác"
-    }
+    },
+    "railLabel": "Chi tiết danh mục",
+    "listed": "Các điểm đã đăng ký"
   },
   "map": {
     "title": "Bản đồ vận hành",
@@ -399,5 +402,14 @@
     "serviceUnavailable": "Dịch vụ không khả dụng",
     "serviceSuspended": "Nền tảng của đô thị này hiện đang bị tạm ngưng.",
     "networkTryAgain": "Lỗi mạng. Hãy thử lại."
+  },
+  "portal": {
+    "frontLabel": "Ấn bản đã công bố",
+    "railLabel": "Chi tiết ấn bản",
+    "editionDate": "Ngày ấn bản",
+    "issuingAuthority": "Cơ quan phát hành",
+    "references": "Tài liệu tham chiếu",
+    "supportTitle": "Hỗ trợ và khẩn cấp",
+    "noContacts": "Chưa công bố thông tin liên hệ khẩn cấp."
   }
 }

@@ -105,7 +105,8 @@
   "login": {
     "body": "Gunakan akaun yang dikeluarkan oleh perbandaran anda.",
     "failed": "Log masuk gagal",
-    "signingIn": "Sedang log masuk…"
+    "signingIn": "Sedang log masuk…",
+    "backToPortal": "Kembali ke portal awam"
   },
   "dashboard": {
     "feedTitle": "Suapan operasi",
@@ -189,7 +190,9 @@
       "fireStation": "Balai bomba",
       "policeStation": "Balai polis",
       "other": "Titik sokongan lain"
-    }
+    },
+    "railLabel": "Butiran direktori",
+    "listed": "Lokasi tersenarai"
   },
   "map": {
     "title": "Peta operasi",
@@ -399,5 +402,14 @@
     "serviceUnavailable": "Perkhidmatan tidak tersedia",
     "serviceSuspended": "Platform perbandaran ini sedang digantung.",
     "networkTryAgain": "Ralat rangkaian. Cuba lagi."
+  },
+  "portal": {
+    "frontLabel": "Edisi diterbitkan",
+    "railLabel": "Butiran edisi",
+    "editionDate": "Tarikh edisi",
+    "issuingAuthority": "Pihak berkuasa penerbit",
+    "references": "Rujukan",
+    "supportTitle": "Sokongan dan kecemasan",
+    "noContacts": "Tiada hubungan kecemasan telah diterbitkan."
   }
 }

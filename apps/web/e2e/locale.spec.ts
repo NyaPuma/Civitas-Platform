@@ -84,6 +84,8 @@ test("German at 390 px does not overflow horizontally", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
 
   await page.goto(HOST);
+  // The section navigation lives in the shell's menu disclosure below 1024 px.
+  await page.locator(".civic-menu summary").click();
   await expect(page.getByRole("link", { name: "Einstellungen" })).toBeVisible();
   expect(await horizontalOverflow(page)).toBeLessThanOrEqual(1);
 

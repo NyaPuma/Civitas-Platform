@@ -105,7 +105,8 @@
   "login": {
     "body": "Brug den konto, din kommune har udstedt.",
     "failed": "Login mislykkedes",
-    "signingIn": "Logger ind…"
+    "signingIn": "Logger ind…",
+    "backToPortal": "Tilbage til den offentlige portal"
   },
   "dashboard": {
     "feedTitle": "Operativt feed",
@@ -189,7 +190,9 @@
       "fireStation": "Brandstationer",
       "policeStation": "Politistationer",
       "other": "Andre støttepunkter"
-    }
+    },
+    "railLabel": "Oplysninger om fortegnelsen",
+    "listed": "Registrerede steder"
   },
   "map": {
     "title": "Operativt kort",
@@ -399,5 +402,14 @@
     "serviceUnavailable": "Tjenesten er ikke tilgængelig",
     "serviceSuspended": "Denne kommunes platform er i øjeblikket suspenderet.",
     "networkTryAgain": "Netværksfejl. Prøv igen."
+  },
+  "portal": {
+    "frontLabel": "Offentliggjort udgave",
+    "railLabel": "Udgaveoplysninger",
+    "editionDate": "Udgavedato",
+    "issuingAuthority": "Udgiver",
+    "references": "Referencer",
+    "supportTitle": "Støtte og beredskab",
+    "noContacts": "Der er ikke offentliggjort nogen beredskabskontakt."
   }
 }

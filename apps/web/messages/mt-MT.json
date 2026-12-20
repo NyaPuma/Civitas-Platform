@@ -105,7 +105,8 @@
   "login": {
     "body": "Uża l-kont maħruġ mill-muniċipalità tiegħek.",
     "failed": "Id-dħul falla",
-    "signingIn": "Qed tidħol…"
+    "signingIn": "Qed tidħol…",
+    "backToPortal": "Lura għall-portal pubbliku"
   },
   "dashboard": {
     "feedTitle": "Feed operattiv",
@@ -189,7 +190,9 @@
       "fireStation": "Stazzjonijiet tan-nar",
       "policeStation": "Stazzjonijiet tal-pulizija",
       "other": "Punti ta' appoġġ oħra"
-    }
+    },
+    "railLabel": "Dettalji tad-direttorju",
+    "listed": "Postijiet elenkati"
   },
   "map": {
     "title": "Mappa operattiva",
@@ -399,5 +402,14 @@
     "serviceUnavailable": "Servizz mhux disponibbli",
     "serviceSuspended": "Il-pjattaforma ta' din il-muniċipalità bħalissa sospiża.",
     "networkTryAgain": "Żball tan-netwerk. Erġa' pprova."
+  },
+  "portal": {
+    "frontLabel": "Edizzjoni ppubblikata",
+    "railLabel": "Dettalji tal-edizzjoni",
+    "editionDate": "Data tal-edizzjoni",
+    "issuingAuthority": "Awtorità li tippubblika",
+    "references": "Referenzi",
+    "supportTitle": "Appoġġ u emerġenza",
+    "noContacts": "Ma ġie ppubblikat l-ebda kuntatt tal-emerġenza."
   }
 }

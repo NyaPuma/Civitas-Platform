@@ -105,7 +105,8 @@
   "login": {
     "body": "请使用市镇发放的账号。",
     "failed": "登录失败",
-    "signingIn": "正在登录…"
+    "signingIn": "正在登录…",
+    "backToPortal": "返回公共门户"
   },
   "dashboard": {
     "feedTitle": "运营动态",
@@ -189,7 +190,9 @@
       "fireStation": "消防站",
       "policeStation": "警察局",
       "other": "其他支援点"
-    }
+    },
+    "railLabel": "目录详情",
+    "listed": "已登记地点"
   },
   "map": {
     "title": "运营地图",
@@ -399,5 +402,14 @@
     "serviceUnavailable": "服务不可用",
     "serviceSuspended": "该市镇的平台目前已暂停。",
     "networkTryAgain": "网络错误。请重试。"
+  },
+  "portal": {
+    "frontLabel": "已发布版本",
+    "railLabel": "版本详情",
+    "editionDate": "版本日期",
+    "issuingAuthority": "发布机构",
+    "references": "参考资料",
+    "supportTitle": "支持与紧急情况",
+    "noContacts": "尚未发布紧急联系方式。"
   }
 }

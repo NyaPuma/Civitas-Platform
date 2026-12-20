@@ -105,7 +105,8 @@
   "login": {
     "body": "Naudokite savo savivaldybės išduotą paskyrą.",
     "failed": "Prisijungti nepavyko",
-    "signingIn": "Prisijungiama…"
+    "signingIn": "Prisijungiama…",
+    "backToPortal": "Grįžti į viešą portalą"
   },
   "dashboard": {
     "feedTitle": "Operacijų srautas",
@@ -189,7 +190,9 @@
       "fireStation": "Ugniagesių stotys",
       "policeStation": "Policijos nuovados",
       "other": "Kiti paramos punktai"
-    }
+    },
+    "railLabel": "Katalogo informacija",
+    "listed": "Įrašyti punktai"
   },
   "map": {
     "title": "Operacinis žemėlapis",
@@ -399,5 +402,14 @@
     "serviceUnavailable": "Paslauga nepasiekiama",
     "serviceSuspended": "Šios savivaldybės platforma šiuo metu sustabdyta.",
     "networkTryAgain": "Tinklo klaida. Bandykite dar kartą."
+  },
+  "portal": {
+    "frontLabel": "Paskelbtas leidimas",
+    "railLabel": "Leidimo informacija",
+    "editionDate": "Leidimo data",
+    "issuingAuthority": "Leidėjas",
+    "references": "Nuorodos",
+    "supportTitle": "Pagalba ir ekstremalios situacijos",
+    "noContacts": "Ekstremalios situacijos kontaktas nepaskelbtas."
   }
 }

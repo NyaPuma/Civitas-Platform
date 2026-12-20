@@ -105,7 +105,8 @@
   "login": {
     "body": "استخدم الحساب الذي أصدرته بلديتك.",
     "failed": "فشل تسجيل الدخول",
-    "signingIn": "جارٍ تسجيل الدخول…"
+    "signingIn": "جارٍ تسجيل الدخول…",
+    "backToPortal": "العودة إلى البوابة العامة"
   },
   "dashboard": {
     "feedTitle": "موجز العمليات",
@@ -189,7 +190,9 @@
       "fireStation": "محطات الإطفاء",
       "policeStation": "مراكز الشرطة",
       "other": "نقاط دعم أخرى"
-    }
+    },
+    "railLabel": "تفاصيل الدليل",
+    "listed": "النقاط المدرجة"
   },
   "map": {
     "title": "الخريطة التشغيلية",
@@ -399,5 +402,14 @@
     "serviceUnavailable": "الخدمة غير متاحة",
     "serviceSuspended": "منصة هذه البلدية معلّقة حاليًا.",
     "networkTryAgain": "خطأ في الشبكة. حاول مجددًا."
+  },
+  "portal": {
+    "frontLabel": "النسخة المنشورة",
+    "railLabel": "تفاصيل الإصدار",
+    "editionDate": "تاريخ الإصدار",
+    "issuingAuthority": "الجهة المُصدِرة",
+    "references": "المراجع",
+    "supportTitle": "الدعم والطوارئ",
+    "noContacts": "لم يتم نشر أي جهة اتصال للطوارئ."
   }
 }

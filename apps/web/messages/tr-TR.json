@@ -105,7 +105,8 @@
   "login": {
     "body": "Belediyeniz tarafından verilen hesabı kullanın.",
     "failed": "Giriş başarısız",
-    "signingIn": "Giriş yapılıyor…"
+    "signingIn": "Giriş yapılıyor…",
+    "backToPortal": "Genel portala dön"
   },
   "dashboard": {
     "feedTitle": "Operasyon akışı",
@@ -189,7 +190,9 @@
       "fireStation": "İtfaiye istasyonları",
       "policeStation": "Polis karakolları",
       "other": "Diğer destek noktaları"
-    }
+    },
+    "railLabel": "Dizin ayrıntıları",
+    "listed": "Listelenen noktalar"
   },
   "map": {
     "title": "Operasyon haritası",
@@ -399,5 +402,14 @@
     "serviceUnavailable": "Hizmet kullanılamıyor",
     "serviceSuspended": "Bu belediyenin platformu şu anda askıya alınmış durumda.",
     "networkTryAgain": "Ağ hatası. Tekrar deneyin."
+  },
+  "portal": {
+    "frontLabel": "Yayımlanmış baskı",
+    "railLabel": "Baskı ayrıntıları",
+    "editionDate": "Baskı tarihi",
+    "issuingAuthority": "Yayımlayan kurum",
+    "references": "Kaynaklar",
+    "supportTitle": "Destek ve acil durum",
+    "noContacts": "Acil durum iletişim bilgisi yayımlanmamış."
   }
 }

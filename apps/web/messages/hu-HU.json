@@ -105,7 +105,8 @@
   "login": {
     "body": "Használja az önkormányzata által kiadott fiókot.",
     "failed": "Sikertelen bejelentkezés",
-    "signingIn": "Bejelentkezés…"
+    "signingIn": "Bejelentkezés…",
+    "backToPortal": "Vissza a nyilvános portálra"
   },
   "dashboard": {
     "feedTitle": "Műveleti hírfolyam",
@@ -189,7 +190,9 @@
       "fireStation": "Tűzoltóságok",
       "policeStation": "Rendőrségek",
       "other": "Egyéb támogató pontok"
-    }
+    },
+    "railLabel": "Névjegyzék részletei",
+    "listed": "Felsorolt helyszínek"
   },
   "map": {
     "title": "Műveleti térkép",
@@ -399,5 +402,14 @@
     "serviceUnavailable": "A szolgáltatás nem érhető el",
     "serviceSuspended": "Ennek az önkormányzatnak a platformja jelenleg fel van függesztve.",
     "networkTryAgain": "Hálózati hiba. Próbálja meg újra."
+  },
+  "portal": {
+    "frontLabel": "Megjelent kiadás",
+    "railLabel": "Kiadás részletei",
+    "editionDate": "Kiadás dátuma",
+    "issuingAuthority": "Kiadó szerv",
+    "references": "Hivatkozások",
+    "supportTitle": "Támogatás és vészhelyzet",
+    "noContacts": "Nem tettek közzé vészhelyzeti elérhetőséget."
   }
 }

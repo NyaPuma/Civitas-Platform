@@ -105,7 +105,8 @@
   "login": {
     "body": "Utilisez le compte fourni par votre municipalité.",
     "failed": "Échec de la connexion",
-    "signingIn": "Connexion…"
+    "signingIn": "Connexion…",
+    "backToPortal": "Retour au portail public"
   },
   "dashboard": {
     "feedTitle": "Flux opérationnel",
@@ -189,7 +190,9 @@
       "fireStation": "Casernes de pompiers",
       "policeStation": "Postes de police",
       "other": "Autres points de soutien"
-    }
+    },
+    "railLabel": "Détails du répertoire",
+    "listed": "Points répertoriés"
   },
   "map": {
     "title": "Carte opérationnelle",
@@ -399,5 +402,14 @@
     "serviceUnavailable": "Service indisponible",
     "serviceSuspended": "La plateforme de cette municipalité est actuellement suspendue.",
     "networkTryAgain": "Erreur réseau. Réessayez."
+  },
+  "portal": {
+    "frontLabel": "Édition publiée",
+    "railLabel": "Détails de l'édition",
+    "editionDate": "Date de l'édition",
+    "issuingAuthority": "Autorité émettrice",
+    "references": "Références",
+    "supportTitle": "Assistance et urgences",
+    "noContacts": "Aucun contact d'urgence n'a été publié."
   }
 }
