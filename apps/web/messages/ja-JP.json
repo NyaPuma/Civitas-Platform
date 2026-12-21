@@ -143,6 +143,7 @@
       "fire": "火災",
       "flood": "洪水",
       "roadAccident": "交通事故",
+      "roadClosure": "道路の通行止め",
       "medical": "医療",
       "hazmat": "危険物",
       "other": "その他"

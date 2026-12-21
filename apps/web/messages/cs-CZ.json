@@ -143,6 +143,7 @@
       "fire": "Požár",
       "flood": "Povodeň",
       "roadAccident": "Dopravní nehoda",
+      "roadClosure": "Uzavírka silnice",
       "medical": "Zdravotní",
       "hazmat": "Nebezpečné látky",
       "other": "Jiné"

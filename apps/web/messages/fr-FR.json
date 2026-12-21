@@ -143,6 +143,7 @@
       "fire": "Incendie",
       "flood": "Inondation",
       "roadAccident": "Accident de la route",
+      "roadClosure": "Fermeture de route",
       "medical": "Médical",
       "hazmat": "Matières dangereuses",
       "other": "Autre"

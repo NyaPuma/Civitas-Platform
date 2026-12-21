@@ -143,6 +143,7 @@
       "fire": "Tulekahju",
       "flood": "Üleujutus",
       "roadAccident": "Liiklusõnnetus",
+      "roadClosure": "Tee sulgemine",
       "medical": "Meditsiiniline",
       "hazmat": "Ohtlikud materjalid",
       "other": "Muu"

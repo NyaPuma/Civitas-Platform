@@ -4,6 +4,7 @@ export const INCIDENT_TYPES = [
   "fire",
   "flood",
   "road_accident",
+  "road_closure",
   "medical",
   "hazmat",
   "other",
@@ -16,20 +17,66 @@ export type IncidentSeverity = (typeof INCIDENT_SEVERITIES)[number];
 export const INCIDENT_STATUSES = ["reported", "active", "resolved"] as const;
 export type IncidentStatus = (typeof INCIDENT_STATUSES)[number];
 
+export const INCIDENT_SOURCES = ["staff", "public_report"] as const;
+export type IncidentSource = (typeof INCIDENT_SOURCES)[number];
+
+/** A WGS84 point. Bounds are checked here so bad coordinates never reach PostGIS. */
+export const incidentGeometrySchema = z.object({
+  lon: z.number().finite().min(-180).max(180),
+  lat: z.number().finite().min(-90).max(90),
+});
+export type IncidentGeometry = z.infer<typeof incidentGeometrySchema>;
+
 export const createIncidentRequestSchema = z.object({
   title: z.string().trim().min(3).max(200),
   description: z.string().trim().max(5000).optional(),
   type: z.enum(INCIDENT_TYPES),
   severity: z.enum(INCIDENT_SEVERITIES),
   location: z.string().trim().max(200).optional(),
+  geometry: incidentGeometrySchema.optional(),
 });
 export type CreateIncidentRequest = z.infer<typeof createIncidentRequestSchema>;
 
-export const updateIncidentRequestSchema = z.object({
-  status: z.enum(INCIDENT_STATUSES),
-  expectedVersion: z.number().int().positive(),
-});
+export const updateIncidentRequestSchema = z
+  .object({
+    status: z.enum(INCIDENT_STATUSES).optional(),
+    type: z.enum(INCIDENT_TYPES).optional(),
+    severity: z.enum(INCIDENT_SEVERITIES).optional(),
+    // Nullable so staff can clear a wrongly placed point.
+    geometry: incidentGeometrySchema.nullable().optional(),
+    expectedVersion: z.number().int().positive(),
+  })
+  .refine(
+    (value) =>
+      value.status !== undefined ||
+      value.type !== undefined ||
+      value.severity !== undefined ||
+      value.geometry !== undefined,
+    { message: "At least one field to update is required" },
+  );
 export type UpdateIncidentRequest = z.infer<typeof updateIncidentRequestSchema>;
+
+/**
+ * Sanitized public projection of a located incident: no title, description,
+ * location text or report category ever leaves the service on this shape.
+ * `reference` is the incident id.
+ */
+export const publicIncidentPinSchema = z.object({
+  reference: z.string().uuid(),
+  type: z.enum(INCIDENT_TYPES),
+  severity: z.enum(INCIDENT_SEVERITIES),
+  status: z.enum(INCIDENT_STATUSES),
+  geometry: incidentGeometrySchema,
+  updatedAt: z.string(),
+});
+export type PublicIncidentPin = z.infer<typeof publicIncidentPinSchema>;
+
+export const publicIncidentPinsResponseSchema = z.object({
+  items: z.array(publicIncidentPinSchema),
+});
+export type PublicIncidentPinsResponse = z.infer<
+  typeof publicIncidentPinsResponseSchema
+>;
 
 export const incidentSchema = z.object({
   id: z.string().uuid(),
@@ -39,6 +86,10 @@ export const incidentSchema = z.object({
   severity: z.enum(INCIDENT_SEVERITIES),
   status: z.enum(INCIDENT_STATUSES),
   location: z.string().nullable(),
+  geometry: incidentGeometrySchema.nullable(),
+  source: z.enum(INCIDENT_SOURCES),
+  // Canonical citizen-report category (e.g. "pothole"); null for staff incidents.
+  reportCategory: z.string().nullable(),
   version: z.number().int().positive(),
   occurredAt: z.string(),
   createdAt: z.string(),

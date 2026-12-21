@@ -143,6 +143,7 @@
       "fire": "Gaisras",
       "flood": "Potvynis",
       "roadAccident": "Eismo įvykis",
+      "roadClosure": "Kelio uždarymas",
       "medical": "Medicina",
       "hazmat": "Pavojingos medžiagos",
       "other": "Kita"

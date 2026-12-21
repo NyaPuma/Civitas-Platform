@@ -143,6 +143,7 @@
       "fire": "Brand",
       "flood": "Overstroming",
       "roadAccident": "Verkeersongeval",
+      "roadClosure": "Wegafsluiting",
       "medical": "Medisch",
       "hazmat": "Gevaarlijke stoffen",
       "other": "Overig"

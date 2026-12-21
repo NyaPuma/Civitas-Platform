@@ -143,6 +143,7 @@
       "fire": "حريق",
       "flood": "فيضان",
       "roadAccident": "حادث مروري",
+      "roadClosure": "إغلاق الطريق",
       "medical": "طبي",
       "hazmat": "مواد خطرة",
       "other": "أخرى"

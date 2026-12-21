@@ -143,6 +143,7 @@
       "fire": "Kebakaran",
       "flood": "Banjir",
       "roadAccident": "Kecelakaan lalu lintas",
+      "roadClosure": "Penutupan jalan",
       "medical": "Medis",
       "hazmat": "Bahan berbahaya",
       "other": "Lainnya"

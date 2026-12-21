@@ -143,6 +143,7 @@
       "fire": "화재",
       "flood": "홍수",
       "roadAccident": "교통사고",
+      "roadClosure": "도로 폐쇄",
       "medical": "의료",
       "hazmat": "위험물",
       "other": "기타"

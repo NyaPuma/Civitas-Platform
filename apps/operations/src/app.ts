@@ -7,13 +7,16 @@ import {
   createTokenVerifier,
   type TokenVerifier,
 } from "@civitas/service-kit";
+import { createHostResolver, type TenantResolver } from "@civitas/tenancy";
 import type { OperationsConfig } from "./config.ts";
 import { registerIncidentRoutes } from "./routes/incidents.ts";
+import { registerPublicRoutes } from "./routes/public.ts";
 import { registerResourceRoutes } from "./routes/resources.ts";
 
 export interface OperationsAppOptions {
   config: OperationsConfig;
   databaseUrl?: string;
+  resolveTenant?: TenantResolver;
   logLevel?: string;
 }
 
@@ -57,5 +60,10 @@ export async function buildOperationsApp(
   });
   registerIncidentRoutes(app, { pool, verifyToken });
   registerResourceRoutes(app, { pool, verifyToken });
+  registerPublicRoutes(app, {
+    pool,
+    resolveTenant: options.resolveTenant ?? createHostResolver(config.identityUrl),
+    trustProxy: config.trustProxy,
+  });
   return { app, pool, verifyToken };
 }

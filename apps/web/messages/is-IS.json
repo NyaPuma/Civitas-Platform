@@ -143,6 +143,7 @@
       "fire": "Bruni",
       "flood": "Flóð",
       "roadAccident": "Umferðarslys",
+      "roadClosure": "Vegalokun",
       "medical": "Læknisaðstoð",
       "hazmat": "Hættuleg efni",
       "other": "Annað"

@@ -143,6 +143,7 @@
       "fire": "Brann",
       "flood": "Flom",
       "roadAccident": "Trafikkulykke",
+      "roadClosure": "Veisperring",
       "medical": "Medisinsk",
       "hazmat": "Farlige stoffer",
       "other": "Annet"

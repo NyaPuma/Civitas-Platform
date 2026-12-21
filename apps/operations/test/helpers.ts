@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import pg from "pg";
 import { runMigrations, withTenantTransaction } from "@civitas/db";
 import { createTestKeys, tenantToken, type TestKeys } from "@civitas/testing";
+import type { TenantResolver } from "@civitas/tenancy";
 import { buildOperationsApp, type OperationsApp } from "../src/app.ts";
 
 export const databaseUrl = process.env.TEST_OPERATIONS_DATABASE_URL;
@@ -33,7 +34,7 @@ export interface OperationsTestApp {
 }
 
 export async function createOperationsTestApp(
-  options: { rateLimitPerMinute?: number } = {},
+  options: { rateLimitPerMinute?: number; resolveTenant?: TenantResolver } = {},
 ): Promise<OperationsTestApp> {
   const keys = await createTestKeys();
   const built = await buildOperationsApp({
@@ -41,10 +42,12 @@ export async function createOperationsTestApp(
       port: 0,
       databaseUrl: databaseUrl!,
       publicKeyBase64: keys.publicKeyBase64,
+      identityUrl: "http://127.0.0.1:1",
       trustProxy: true,
       rateLimitPerMinute: options.rateLimitPerMinute ?? 600,
       redisUrl: process.env.REDIS_URL ?? "redis://127.0.0.1:6379",
     },
+    ...(options.resolveTenant ? { resolveTenant: options.resolveTenant } : {}),
     logLevel: "silent",
   });
   return { built, keys };

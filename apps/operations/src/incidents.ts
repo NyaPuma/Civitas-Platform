@@ -1,5 +1,5 @@
 import type { Pool } from "@civitas/db";
-import { withTenantTransaction } from "@civitas/db";
+import { SYSTEM_ACTOR_ID, withTenantTransaction } from "@civitas/db";
 import type {
   AssignResourceRequest,
   CreateIncidentRequest,
@@ -8,6 +8,7 @@ import type {
   Incident,
   ListIncidentsQuery,
   ListIncidentsResponse,
+  PublicIncidentPin,
   UpdateIncidentRequest,
 } from "@civitas/contracts";
 import type { TenantContext } from "@civitas/tenancy";
@@ -30,6 +31,10 @@ interface IncidentRow {
   severity: Incident["severity"];
   status: Incident["status"];
   location: string | null;
+  geometry_lon: number | null;
+  geometry_lat: number | null;
+  source: Incident["source"];
+  report_category: string | null;
   version: number;
   occurred_at: Date;
   created_at: Date;
@@ -45,6 +50,12 @@ function mapIncident(row: IncidentRow): Incident {
     severity: row.severity,
     status: row.status,
     location: row.location,
+    geometry:
+      row.geometry_lon !== null && row.geometry_lat !== null
+        ? { lon: row.geometry_lon, lat: row.geometry_lat }
+        : null,
+    source: row.source,
+    reportCategory: row.report_category,
     version: row.version,
     occurredAt: row.occurred_at.toISOString(),
     createdAt: row.created_at.toISOString(),
@@ -53,6 +64,8 @@ function mapIncident(row: IncidentRow): Incident {
 }
 
 const COLUMNS = `id, title, description, type, severity, status, location,
+                 ST_X(geometry) AS geometry_lon, ST_Y(geometry) AS geometry_lat,
+                 source, report_category,
                  version, occurred_at, created_at, updated_at`;
 
 export async function listIncidents(
@@ -137,8 +150,9 @@ export async function createIncident(
     async (client) => {
       const result = await client.query<IncidentRow>(
         `INSERT INTO incidents
-           (tenant_id, title, description, type, severity, location, created_by)
-         VALUES ($1, $2, $3, $4, $5, $6, $7)
+           (tenant_id, title, description, type, severity, location, geometry, created_by)
+         VALUES ($1, $2, $3, $4, $5, $6,
+                 ST_SetSRID(ST_MakePoint($8::float8, $9::float8), 4326), $7)
          RETURNING ${COLUMNS}`,
         [
           context.tenantId,
@@ -148,6 +162,8 @@ export async function createIncident(
           input.severity,
           input.location ?? null,
           context.userId,
+          input.geometry?.lon ?? null,
+          input.geometry?.lat ?? null,
         ],
       );
       const row = result.rows[0];
@@ -185,8 +201,17 @@ export async function updateIncident(
     pool,
     { tenantId: context.tenantId, actorId: context.userId },
     async (client) => {
-      const existing = await client.query<{ version: number; status: Incident["status"] }>(
-        "SELECT version, status FROM incidents WHERE id = $1 AND tenant_id = $2",
+      const existing = await client.query<{
+        version: number;
+        status: Incident["status"];
+        type: Incident["type"];
+        severity: Incident["severity"];
+        geometry_lon: number | null;
+        geometry_lat: number | null;
+      }>(
+        `SELECT version, status, type, severity,
+                ST_X(geometry) AS geometry_lon, ST_Y(geometry) AS geometry_lat
+         FROM incidents WHERE id = $1 AND tenant_id = $2`,
         [id, context.tenantId],
       );
       const current = existing.rows[0];
@@ -194,38 +219,117 @@ export async function updateIncident(
       if (current.version !== input.expectedVersion) {
         throw new ConflictError("Incident was modified by another request");
       }
-      if (current.status === input.status) {
-        throw new ConflictError("Incident status is unchanged");
+      const status = input.status ?? current.status;
+      const type = input.type ?? current.type;
+      const severity = input.severity ?? current.severity;
+      const geometry =
+        input.geometry !== undefined
+          ? input.geometry
+          : current.geometry_lon !== null && current.geometry_lat !== null
+            ? { lon: current.geometry_lon, lat: current.geometry_lat }
+            : null;
+      const changedFields: string[] = [];
+      if (status !== current.status) changedFields.push("status");
+      if (type !== current.type) changedFields.push("type");
+      if (severity !== current.severity) changedFields.push("severity");
+      if (
+        (geometry?.lon ?? null) !== current.geometry_lon ||
+        (geometry?.lat ?? null) !== current.geometry_lat
+      ) {
+        changedFields.push("geometry");
+      }
+      if (changedFields.length === 0) {
+        throw new ConflictError("Incident is unchanged");
       }
       const result = await client.query<IncidentRow>(
         `UPDATE incidents
-         SET status = $3, version = version + 1, updated_at = now()
-         WHERE id = $1 AND tenant_id = $2 AND version = $4
+         SET status = $3, type = $4, severity = $5,
+             geometry = ST_SetSRID(ST_MakePoint($6::float8, $7::float8), 4326),
+             version = version + 1, updated_at = now()
+         WHERE id = $1 AND tenant_id = $2 AND version = $8
          RETURNING ${COLUMNS}`,
-        [id, context.tenantId, input.status, input.expectedVersion],
+        [
+          id,
+          context.tenantId,
+          status,
+          type,
+          severity,
+          geometry?.lon ?? null,
+          geometry?.lat ?? null,
+          input.expectedVersion,
+        ],
       );
       const row = result.rows[0];
       if (!row) throw new ConflictError("Incident was modified by another request");
       const incident = mapIncident(row);
-      await client.query(
-        `INSERT INTO incident_history
-           (tenant_id, incident_id, action, from_status, to_status, actor_user_id)
-         VALUES ($1, $2, 'status_changed', $3, $4, $5)`,
-        [context.tenantId, incident.id, current.status, incident.status, context.userId],
-      );
+      if (changedFields.includes("status")) {
+        await client.query(
+          `INSERT INTO incident_history
+             (tenant_id, incident_id, action, from_status, to_status, actor_user_id)
+           VALUES ($1, $2, 'status_changed', $3, $4, $5)`,
+          [context.tenantId, incident.id, current.status, incident.status, context.userId],
+        );
+      }
       const event = buildIncidentEvent({
         eventType: "operations.incident.updated",
         tenantId: context.tenantId,
         actorId: context.userId,
         incident,
         correlationId: context.correlationId,
-        changedFields: ["status"],
+        changedFields,
       });
       await client.query(
         "INSERT INTO outbox (tenant_id, event_type, payload) VALUES ($1, $2, $3)",
         [context.tenantId, event.eventType, event],
       );
       return incident;
+    },
+  );
+}
+
+/**
+ * Public pin projection: located incidents that are staff-created (public
+ * immediately, including while reported) or staff-accepted citizen reports
+ * (active). Resolved incidents are never public. The tenant is resolved by
+ * the caller from the host; only the pin fields leave the service.
+ */
+export async function listPublicIncidentPins(
+  pool: Pool,
+  tenantId: string,
+): Promise<PublicIncidentPin[]> {
+  return withTenantTransaction(
+    pool,
+    { tenantId, actorId: SYSTEM_ACTOR_ID },
+    async (client) => {
+      const result = await client.query<{
+        id: string;
+        type: PublicIncidentPin["type"];
+        severity: PublicIncidentPin["severity"];
+        status: PublicIncidentPin["status"];
+        geometry_lon: number;
+        geometry_lat: number;
+        updated_at: Date;
+      }>(
+        `SELECT id, type, severity, status,
+                ST_X(geometry) AS geometry_lon, ST_Y(geometry) AS geometry_lat,
+                updated_at
+         FROM incidents
+         WHERE tenant_id = $1
+           AND geometry IS NOT NULL
+           AND status <> 'resolved'
+           AND (source = 'staff' OR status = 'active')
+         ORDER BY updated_at DESC, id ASC
+         LIMIT 500`,
+        [tenantId],
+      );
+      return result.rows.map((row) => ({
+        reference: row.id,
+        type: row.type,
+        severity: row.severity,
+        status: row.status,
+        geometry: { lon: row.geometry_lon, lat: row.geometry_lat },
+        updatedAt: row.updated_at.toISOString(),
+      }));
     },
   );
 }

@@ -143,6 +143,7 @@
       "fire": "Tulipalo",
       "flood": "Tulva",
       "roadAccident": "Liikenneonnettomuus",
+      "roadClosure": "Tien sulkeminen",
       "medical": "Lääketieteellinen",
       "hazmat": "Vaaralliset aineet",
       "other": "Muu"

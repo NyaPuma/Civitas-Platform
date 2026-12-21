@@ -37,6 +37,7 @@ export const incidentTypeLabels = {
   fire: "incidents.types.fire",
   flood: "incidents.types.flood",
   road_accident: "incidents.types.roadAccident",
+  road_closure: "incidents.types.roadClosure",
   medical: "incidents.types.medical",
   hazmat: "incidents.types.hazmat",
   other: "incidents.types.other",
