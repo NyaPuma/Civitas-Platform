@@ -6,9 +6,7 @@
  * repeatable, even when an assertion fails halfway.
  */
 import { expect, test, type Page } from "@playwright/test";
-
-const PASSWORD: string = process.env.SEED_ADMIN_PASSWORD ?? "";
-if (!PASSWORD) throw new Error("SEED_ADMIN_PASSWORD missing");
+import { login } from "./auth";
 
 const DEFAULT_ACCENT = "#7a2530";
 const DEFAULT_SURFACE = "#f6f1e6";
@@ -26,14 +24,6 @@ const TENANTS = [
   { host: "riverton.localhost", email: "admin@riverton.test" },
   { host: "northport.localhost", email: "admin@northport.test" },
 ] as const;
-
-async function login(page: Page, email: string, host: string) {
-  await page.goto(`http://${host}:3000/login`);
-  await page.getByLabel("Email").fill(email);
-  await page.getByLabel("Password").fill(PASSWORD);
-  await page.getByRole("button", { name: "Sign in" }).click();
-  await page.waitForURL(`http://${host}:3000/workspace`);
-}
 
 async function openSettings(page: Page, email: string, host: string) {
   await login(page, email, host);
