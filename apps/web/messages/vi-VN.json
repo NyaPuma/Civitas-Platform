@@ -138,7 +138,28 @@
     "assignResource": "Phân công tài nguyên",
     "assignFailed": "Không thể phân công tài nguyên",
     "unassignFailed": "Không thể gỡ tài nguyên",
-    "railLabel": "Bản ghi sự cố"
+    "railLabel": "Bản ghi sự cố",
+    "types": {
+      "fire": "Cháy",
+      "flood": "Lũ lụt",
+      "roadAccident": "Tai nạn giao thông",
+      "medical": "Y tế",
+      "hazmat": "Vật liệu nguy hiểm",
+      "other": "Khác"
+    },
+    "severities": {
+      "low": "Thấp",
+      "medium": "Trung bình",
+      "high": "Cao",
+      "critical": "Nghiêm trọng"
+    },
+    "statuses": {
+      "reported": "Đã báo cáo",
+      "active": "Đang hoạt động",
+      "resolved": "Đã giải quyết"
+    },
+    "resourceAssigned": "Đã phân công tài nguyên",
+    "resourceRemoved": "Đã gỡ tài nguyên"
   },
   "resources": {
     "title": "Tài nguyên",
@@ -151,7 +172,18 @@
     "createFailed": "Không thể tạo tài nguyên",
     "statusUpdateFailed": "Không thể cập nhật trạng thái tài nguyên. Hãy làm mới và thử lại.",
     "meta": "{kind} · {category} · SL {quantity}",
-    "statusFor": "Trạng thái của {name}"
+    "statusFor": "Trạng thái của {name}",
+    "kinds": {
+      "vehicle": "Phương tiện",
+      "team": "Đội",
+      "equipment": "Thiết bị",
+      "facility": "Cơ sở"
+    },
+    "statuses": {
+      "available": "Sẵn sàng",
+      "assigned": "Đã phân công",
+      "outOfService": "Ngừng hoạt động"
+    }
   },
   "risks": {
     "catalogueTitle": "Danh mục rủi ro",
@@ -168,6 +200,26 @@
       "probability": "xác suất",
       "severity": "mức độ nghiêm trọng",
       "exposure": "mức độ phơi nhiễm"
+    },
+    "categories": {
+      "flood": "Lũ lụt",
+      "wildfire": "Cháy rừng",
+      "earthquake": "Động đất",
+      "landslide": "Sạt lở đất",
+      "industrial": "Công nghiệp",
+      "coastal": "Ven biển",
+      "other": "Khác"
+    },
+    "levels": {
+      "low": "Thấp",
+      "medium": "Trung bình",
+      "high": "Cao",
+      "critical": "Nghiêm trọng"
+    },
+    "statuses": {
+      "draft": "Bản nháp",
+      "published": "Đã xuất bản",
+      "archived": "Đã lưu trữ"
     }
   },
   "supportPoints": {
@@ -195,7 +247,15 @@
       "other": "Điểm hỗ trợ khác"
     },
     "railLabel": "Chi tiết danh mục",
-    "listed": "Các điểm đã đăng ký"
+    "listed": "Các điểm đã đăng ký",
+    "kindNames": {
+      "shelter": "Nơi trú ẩn",
+      "meetingPoint": "Điểm tập kết",
+      "healthFacility": "Cơ sở y tế",
+      "fireStation": "Trạm cứu hỏa",
+      "policeStation": "Đồn cảnh sát",
+      "other": "Khác"
+    }
   },
   "map": {
     "title": "Bản đồ vận hành",
@@ -214,7 +274,27 @@
     "noLayers": "Chưa có lớp nào. Hãy nhập GeoJSON qua API địa không gian để hiển thị dữ liệu trên bản đồ.",
     "noFeatures": "Không có đối tượng nào trong khung nhìn này.",
     "noProperties": "không có thuộc tính",
-    "railLabel": "Chi tiết bản đồ"
+    "railLabel": "Chi tiết bản đồ",
+    "layerCategories": {
+      "operational": "Vận hành",
+      "risk": "Rủi ro",
+      "territorial": "Lãnh thổ",
+      "reference": "Tham chiếu"
+    },
+    "geometryTypes": {
+      "point": "Điểm",
+      "multiPoint": "Nhiều điểm",
+      "lineString": "Đường",
+      "multiLineString": "Nhiều đường",
+      "polygon": "Đa giác",
+      "multiPolygon": "Nhiều đa giác"
+    },
+    "importJobStatuses": {
+      "queued": "Trong hàng đợi",
+      "running": "Đang chạy",
+      "completed": "Hoàn tất",
+      "failed": "Thất bại"
+    }
   },
   "territorial": {
     "title": "Đánh giá lãnh thổ",
@@ -290,7 +370,12 @@
     "railDraft": "Bản nháp – chưa chọn bản ghi",
     "railAnalysis": "Phân tích",
     "draftTools": "Công cụ vẽ",
-    "lifecycle": "Vòng đời"
+    "lifecycle": "Vòng đời",
+    "assessmentStatuses": {
+      "completed": "Hoàn tất",
+      "reviewed": "Đã xem xét",
+      "archived": "Đã lưu trữ"
+    }
   },
   "documents": {
     "title": "Tài liệu",
@@ -309,7 +394,15 @@
     "public": "công khai",
     "private": "riêng tư",
     "makePrivate": "Chuyển thành riêng tư",
-    "makePublic": "Chuyển thành công khai"
+    "makePublic": "Chuyển thành công khai",
+    "categories": {
+      "notice": "Thông báo",
+      "plan": "Kế hoạch",
+      "report": "Báo cáo",
+      "map": "Bản đồ",
+      "media": "Đa phương tiện",
+      "other": "Khác"
+    }
   },
   "notices": {
     "title": "Thông báo",
@@ -320,7 +413,21 @@
     "createFailed": "Không thể tạo thông báo",
     "updateFailed": "Không thể cập nhật thông báo",
     "createDraft": "Tạo bản nháp",
-    "emptyBoard": "Chưa có thông báo nào cho đô thị này."
+    "emptyBoard": "Chưa có thông báo nào cho đô thị này.",
+    "severities": {
+      "info": "Thông tin",
+      "warning": "Cảnh báo",
+      "danger": "Nguy hiểm"
+    },
+    "visibilities": {
+      "public": "Công khai",
+      "internal": "Nội bộ"
+    },
+    "statuses": {
+      "draft": "Bản nháp",
+      "published": "Đã xuất bản",
+      "archived": "Đã lưu trữ"
+    }
   },
   "team": {
     "title": "Đội ngũ",
@@ -336,7 +443,16 @@
     "inviting": "Đang mời…",
     "invite": "Mời thành viên",
     "you": "bạn",
-    "roleFor": "Vai trò của {email}"
+    "roleFor": "Vai trò của {email}",
+    "roles": {
+      "tenantAdmin": "Quản trị viên đô thị",
+      "operator": "Người vận hành",
+      "viewer": "Người xem"
+    },
+    "memberStatuses": {
+      "active": "Đang hoạt động",
+      "disabled": "Đã vô hiệu hóa"
+    }
   },
   "settings": {
     "title": "Cài đặt",
@@ -394,7 +510,11 @@
     "adminBadge": "quản trị viên nền tảng",
     "tenantMeta": "{slug} · {domains, select, none {không có miền} other {{domains}}} · từ {date}",
     "confirmSuspend": "Tạm ngưng {name}? Các thành viên sẽ bị đăng xuất và không thể đăng nhập.",
-    "updateFailed": "Không thể cập nhật đô thị"
+    "updateFailed": "Không thể cập nhật đô thị",
+    "tenantStatuses": {
+      "active": "Đang hoạt động",
+      "suspended": "Đã tạm ngưng"
+    }
   },
   "audit": {
     "title": "Nhật ký kiểm toán",

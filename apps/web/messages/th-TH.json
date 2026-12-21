@@ -138,7 +138,28 @@
     "assignResource": "มอบหมายทรัพยากร",
     "assignFailed": "ไม่สามารถมอบหมายทรัพยากรได้",
     "unassignFailed": "ไม่สามารถนำทรัพยากรออกได้",
-    "railLabel": "บันทึกเหตุการณ์"
+    "railLabel": "บันทึกเหตุการณ์",
+    "types": {
+      "fire": "ไฟไหม้",
+      "flood": "น้ำท่วม",
+      "roadAccident": "อุบัติเหตุทางถนน",
+      "medical": "เหตุทางการแพทย์",
+      "hazmat": "วัตถุอันตราย",
+      "other": "อื่น ๆ"
+    },
+    "severities": {
+      "low": "ต่ำ",
+      "medium": "ปานกลาง",
+      "high": "สูง",
+      "critical": "วิกฤต"
+    },
+    "statuses": {
+      "reported": "รายงานแล้ว",
+      "active": "ใช้งานอยู่",
+      "resolved": "แก้ไขแล้ว"
+    },
+    "resourceAssigned": "มอบหมายทรัพยากรแล้ว",
+    "resourceRemoved": "นำทรัพยากรออกแล้ว"
   },
   "resources": {
     "title": "ทรัพยากร",
@@ -151,7 +172,18 @@
     "createFailed": "ไม่สามารถสร้างทรัพยากรได้",
     "statusUpdateFailed": "ไม่สามารถอัปเดตสถานะทรัพยากรได้ โปรดรีเฟรชแล้วลองใหม่",
     "meta": "{kind} · {category} · จำนวน {quantity}",
-    "statusFor": "สถานะของ {name}"
+    "statusFor": "สถานะของ {name}",
+    "kinds": {
+      "vehicle": "ยานพาหนะ",
+      "team": "ทีม",
+      "equipment": "อุปกรณ์",
+      "facility": "สถานที่"
+    },
+    "statuses": {
+      "available": "พร้อมใช้งาน",
+      "assigned": "มอบหมายแล้ว",
+      "outOfService": "หยุดให้บริการ"
+    }
   },
   "risks": {
     "catalogueTitle": "แค็ตตาล็อกความเสี่ยง",
@@ -168,6 +200,26 @@
       "probability": "ความน่าจะเป็น",
       "severity": "ความรุนแรง",
       "exposure": "การเปิดรับ"
+    },
+    "categories": {
+      "flood": "น้ำท่วม",
+      "wildfire": "ไฟป่า",
+      "earthquake": "แผ่นดินไหว",
+      "landslide": "ดินถล่ม",
+      "industrial": "อุตสาหกรรม",
+      "coastal": "ชายฝั่ง",
+      "other": "อื่น ๆ"
+    },
+    "levels": {
+      "low": "ต่ำ",
+      "medium": "ปานกลาง",
+      "high": "สูง",
+      "critical": "วิกฤต"
+    },
+    "statuses": {
+      "draft": "ฉบับร่าง",
+      "published": "เผยแพร่แล้ว",
+      "archived": "เก็บถาวรแล้ว"
     }
   },
   "supportPoints": {
@@ -195,7 +247,15 @@
       "other": "จุดสนับสนุนอื่น ๆ"
     },
     "railLabel": "รายละเอียดไดเรกทอรี",
-    "listed": "จุดที่ขึ้นทะเบียน"
+    "listed": "จุดที่ขึ้นทะเบียน",
+    "kindNames": {
+      "shelter": "ศูนย์พักพิง",
+      "meetingPoint": "จุดนัดพบ",
+      "healthFacility": "สถานพยาบาล",
+      "fireStation": "สถานีดับเพลิง",
+      "policeStation": "สถานีตำรวจ",
+      "other": "อื่น ๆ"
+    }
   },
   "map": {
     "title": "แผนที่ปฏิบัติการ",
@@ -214,7 +274,27 @@
     "noLayers": "ยังไม่มีชั้นข้อมูล นำเข้า GeoJSON ผ่าน API เชิงพื้นที่เพื่อเติมข้อมูลในแผนที่",
     "noFeatures": "ไม่มีฟีเจอร์ในมุมมองนี้",
     "noProperties": "ไม่มีคุณสมบัติ",
-    "railLabel": "รายละเอียดแผนที่"
+    "railLabel": "รายละเอียดแผนที่",
+    "layerCategories": {
+      "operational": "ปฏิบัติการ",
+      "risk": "ความเสี่ยง",
+      "territorial": "เชิงพื้นที่",
+      "reference": "อ้างอิง"
+    },
+    "geometryTypes": {
+      "point": "จุด",
+      "multiPoint": "หลายจุด",
+      "lineString": "เส้น",
+      "multiLineString": "หลายเส้น",
+      "polygon": "รูปหลายเหลี่ยม",
+      "multiPolygon": "รูปหลายเหลี่ยมหลายส่วน"
+    },
+    "importJobStatuses": {
+      "queued": "อยู่ในคิว",
+      "running": "กำลังดำเนินการ",
+      "completed": "เสร็จสิ้น",
+      "failed": "ล้มเหลว"
+    }
   },
   "territorial": {
     "title": "การประเมินเชิงพื้นที่",
@@ -290,7 +370,12 @@
     "railDraft": "ฉบับร่าง – ยังไม่ได้เลือกบันทึก",
     "railAnalysis": "การวิเคราะห์",
     "draftTools": "เครื่องมือวาด",
-    "lifecycle": "วงจรชีวิต"
+    "lifecycle": "วงจรชีวิต",
+    "assessmentStatuses": {
+      "completed": "เสร็จสิ้น",
+      "reviewed": "ตรวจสอบแล้ว",
+      "archived": "เก็บถาวรแล้ว"
+    }
   },
   "documents": {
     "title": "เอกสาร",
@@ -309,7 +394,15 @@
     "public": "สาธารณะ",
     "private": "ส่วนตัว",
     "makePrivate": "ทำให้เป็นส่วนตัว",
-    "makePublic": "ทำให้เป็นสาธารณะ"
+    "makePublic": "ทำให้เป็นสาธารณะ",
+    "categories": {
+      "notice": "ประกาศ",
+      "plan": "แผน",
+      "report": "รายงาน",
+      "map": "แผนที่",
+      "media": "สื่อ",
+      "other": "อื่น ๆ"
+    }
   },
   "notices": {
     "title": "ประกาศ",
@@ -320,7 +413,21 @@
     "createFailed": "ไม่สามารถสร้างประกาศได้",
     "updateFailed": "ไม่สามารถอัปเดตประกาศได้",
     "createDraft": "สร้างฉบับร่าง",
-    "emptyBoard": "ยังไม่มีประกาศสำหรับเทศบาลนี้"
+    "emptyBoard": "ยังไม่มีประกาศสำหรับเทศบาลนี้",
+    "severities": {
+      "info": "ข้อมูล",
+      "warning": "คำเตือน",
+      "danger": "อันตราย"
+    },
+    "visibilities": {
+      "public": "สาธารณะ",
+      "internal": "ภายใน"
+    },
+    "statuses": {
+      "draft": "ฉบับร่าง",
+      "published": "เผยแพร่แล้ว",
+      "archived": "เก็บถาวรแล้ว"
+    }
   },
   "team": {
     "title": "ทีม",
@@ -336,7 +443,16 @@
     "inviting": "กำลังเชิญ…",
     "invite": "เชิญสมาชิก",
     "you": "คุณ",
-    "roleFor": "บทบาทของ {email}"
+    "roleFor": "บทบาทของ {email}",
+    "roles": {
+      "tenantAdmin": "ผู้ดูแลเทศบาล",
+      "operator": "ผู้ปฏิบัติงาน",
+      "viewer": "ผู้ชม"
+    },
+    "memberStatuses": {
+      "active": "ใช้งานอยู่",
+      "disabled": "ปิดใช้งาน"
+    }
   },
   "settings": {
     "title": "การตั้งค่า",
@@ -394,7 +510,11 @@
     "adminBadge": "ผู้ดูแลแพลตฟอร์ม",
     "tenantMeta": "{slug} · {domains, select, none {ไม่มีโดเมน} other {{domains}}} · ตั้งแต่ {date}",
     "confirmSuspend": "ระงับ {name} หรือไม่? สมาชิกจะถูกออกจากระบบและไม่สามารถเข้าสู่ระบบได้",
-    "updateFailed": "ไม่สามารถอัปเดตเทศบาลได้"
+    "updateFailed": "ไม่สามารถอัปเดตเทศบาลได้",
+    "tenantStatuses": {
+      "active": "ใช้งานอยู่",
+      "suspended": "ระงับการใช้งาน"
+    }
   },
   "audit": {
     "title": "บันทึกการตรวจสอบ",

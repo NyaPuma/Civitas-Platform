@@ -138,7 +138,28 @@
     "assignResource": "Kaynak ata",
     "assignFailed": "Kaynak atanamadı",
     "unassignFailed": "Kaynak kaldırılamadı",
-    "railLabel": "Olay kaydı"
+    "railLabel": "Olay kaydı",
+    "types": {
+      "fire": "Yangın",
+      "flood": "Sel",
+      "roadAccident": "Trafik kazası",
+      "medical": "Tıbbi",
+      "hazmat": "Tehlikeli maddeler",
+      "other": "Diğer"
+    },
+    "severities": {
+      "low": "Düşük",
+      "medium": "Orta",
+      "high": "Yüksek",
+      "critical": "Kritik"
+    },
+    "statuses": {
+      "reported": "Bildirildi",
+      "active": "Etkin",
+      "resolved": "Çözüldü"
+    },
+    "resourceAssigned": "Kaynak atandı",
+    "resourceRemoved": "Kaynak kaldırıldı"
   },
   "resources": {
     "title": "Kaynaklar",
@@ -151,7 +172,18 @@
     "createFailed": "Kaynak oluşturulamadı",
     "statusUpdateFailed": "Kaynak durumu güncellenemedi. Sayfayı yenileyip tekrar deneyin.",
     "meta": "{kind} · {category} · adet {quantity}",
-    "statusFor": "{name} durumu"
+    "statusFor": "{name} durumu",
+    "kinds": {
+      "vehicle": "Araç",
+      "team": "Ekip",
+      "equipment": "Ekipman",
+      "facility": "Tesis"
+    },
+    "statuses": {
+      "available": "Kullanılabilir",
+      "assigned": "Atandı",
+      "outOfService": "Hizmet dışı"
+    }
   },
   "risks": {
     "catalogueTitle": "Risk kataloğu",
@@ -168,6 +200,26 @@
       "probability": "olasılık",
       "severity": "önem derecesi",
       "exposure": "maruziyet"
+    },
+    "categories": {
+      "flood": "Sel",
+      "wildfire": "Orman yangını",
+      "earthquake": "Deprem",
+      "landslide": "Heyelan",
+      "industrial": "Endüstriyel",
+      "coastal": "Kıyı",
+      "other": "Diğer"
+    },
+    "levels": {
+      "low": "Düşük",
+      "medium": "Orta",
+      "high": "Yüksek",
+      "critical": "Kritik"
+    },
+    "statuses": {
+      "draft": "Taslak",
+      "published": "Yayımlandı",
+      "archived": "Arşivlendi"
     }
   },
   "supportPoints": {
@@ -195,7 +247,15 @@
       "other": "Diğer destek noktaları"
     },
     "railLabel": "Dizin ayrıntıları",
-    "listed": "Listelenen noktalar"
+    "listed": "Listelenen noktalar",
+    "kindNames": {
+      "shelter": "Sığınak",
+      "meetingPoint": "Buluşma noktası",
+      "healthFacility": "Sağlık tesisi",
+      "fireStation": "İtfaiye istasyonu",
+      "policeStation": "Polis karakolu",
+      "other": "Diğer"
+    }
   },
   "map": {
     "title": "Operasyon haritası",
@@ -214,7 +274,27 @@
     "noLayers": "Henüz katman yok. Haritayı doldurmak için jeo-uzamsal API üzerinden GeoJSON içe aktarın.",
     "noFeatures": "Bu görünümde öğe yok.",
     "noProperties": "öznitelik yok",
-    "railLabel": "Harita ayrıntıları"
+    "railLabel": "Harita ayrıntıları",
+    "layerCategories": {
+      "operational": "Operasyonel",
+      "risk": "Risk",
+      "territorial": "Bölgesel",
+      "reference": "Referans"
+    },
+    "geometryTypes": {
+      "point": "Nokta",
+      "multiPoint": "Çoklu nokta",
+      "lineString": "Çizgi",
+      "multiLineString": "Çoklu çizgi",
+      "polygon": "Poligon",
+      "multiPolygon": "Çoklu poligon"
+    },
+    "importJobStatuses": {
+      "queued": "Sırada",
+      "running": "Çalışıyor",
+      "completed": "Tamamlandı",
+      "failed": "Başarısız"
+    }
   },
   "territorial": {
     "title": "Bölgesel değerlendirmeler",
@@ -290,7 +370,12 @@
     "railDraft": "Taslak – kayıt seçilmedi",
     "railAnalysis": "Analiz",
     "draftTools": "Çizim araçları",
-    "lifecycle": "Yaşam döngüsü"
+    "lifecycle": "Yaşam döngüsü",
+    "assessmentStatuses": {
+      "completed": "Tamamlandı",
+      "reviewed": "İncelendi",
+      "archived": "Arşivlendi"
+    }
   },
   "documents": {
     "title": "Belgeler",
@@ -309,7 +394,15 @@
     "public": "herkese açık",
     "private": "özel",
     "makePrivate": "Özel yap",
-    "makePublic": "Herkese açık yap"
+    "makePublic": "Herkese açık yap",
+    "categories": {
+      "notice": "Duyuru",
+      "plan": "Plan",
+      "report": "Rapor",
+      "map": "Harita",
+      "media": "Medya",
+      "other": "Diğer"
+    }
   },
   "notices": {
     "title": "Duyurular",
@@ -320,7 +413,21 @@
     "createFailed": "Duyuru oluşturulamadı",
     "updateFailed": "Duyuru güncellenemedi",
     "createDraft": "Taslak oluştur",
-    "emptyBoard": "Bu belediye için henüz duyuru yok."
+    "emptyBoard": "Bu belediye için henüz duyuru yok.",
+    "severities": {
+      "info": "Bilgi",
+      "warning": "Uyarı",
+      "danger": "Tehlike"
+    },
+    "visibilities": {
+      "public": "Kamuya açık",
+      "internal": "Dahili"
+    },
+    "statuses": {
+      "draft": "Taslak",
+      "published": "Yayımlandı",
+      "archived": "Arşivlendi"
+    }
   },
   "team": {
     "title": "Ekip",
@@ -336,7 +443,16 @@
     "inviting": "Davet ediliyor…",
     "invite": "Üye davet et",
     "you": "siz",
-    "roleFor": "{email} için rol"
+    "roleFor": "{email} için rol",
+    "roles": {
+      "tenantAdmin": "Belediye yöneticisi",
+      "operator": "Operatör",
+      "viewer": "Görüntüleyici"
+    },
+    "memberStatuses": {
+      "active": "Etkin",
+      "disabled": "Devre dışı"
+    }
   },
   "settings": {
     "title": "Ayarlar",
@@ -394,7 +510,11 @@
     "adminBadge": "platform yöneticisi",
     "tenantMeta": "{slug} · {domains, select, none {alan adı yok} other {{domains}}} · {date} tarihinden beri",
     "confirmSuspend": "{name} askıya alınsın mı? Üyeleri oturumdan çıkarılacak ve giriş yapamayacak.",
-    "updateFailed": "Belediye güncellenemedi"
+    "updateFailed": "Belediye güncellenemedi",
+    "tenantStatuses": {
+      "active": "Etkin",
+      "suspended": "Askıya alındı"
+    }
   },
   "audit": {
     "title": "Denetim günlüğü",

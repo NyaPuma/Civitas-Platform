@@ -138,7 +138,28 @@
     "assignResource": "Przypisz zasób",
     "assignFailed": "Nie udało się przypisać zasobu",
     "unassignFailed": "Nie udało się usunąć zasobu",
-    "railLabel": "Rekord zdarzenia"
+    "railLabel": "Rekord zdarzenia",
+    "types": {
+      "fire": "Pożar",
+      "flood": "Powódź",
+      "roadAccident": "Wypadek drogowy",
+      "medical": "Medyczny",
+      "hazmat": "Materiały niebezpieczne",
+      "other": "Inne"
+    },
+    "severities": {
+      "low": "Niska",
+      "medium": "Średnia",
+      "high": "Wysoka",
+      "critical": "Krytyczna"
+    },
+    "statuses": {
+      "reported": "Zgłoszony",
+      "active": "Aktywny",
+      "resolved": "Rozwiązany"
+    },
+    "resourceAssigned": "Przypisano zasób",
+    "resourceRemoved": "Usunięto zasób"
   },
   "resources": {
     "title": "Zasoby",
@@ -151,7 +172,18 @@
     "createFailed": "Nie udało się utworzyć zasobu",
     "statusUpdateFailed": "Nie udało się zaktualizować statusu zasobu. Odśwież i spróbuj ponownie.",
     "meta": "{kind} · {category} · ilość {quantity}",
-    "statusFor": "Status zasobu {name}"
+    "statusFor": "Status zasobu {name}",
+    "kinds": {
+      "vehicle": "Pojazd",
+      "team": "Zespół",
+      "equipment": "Sprzęt",
+      "facility": "Obiekt"
+    },
+    "statuses": {
+      "available": "Dostępny",
+      "assigned": "Przypisany",
+      "outOfService": "Wyłączony z eksploatacji"
+    }
   },
   "risks": {
     "catalogueTitle": "Katalog ryzyk",
@@ -168,6 +200,26 @@
       "probability": "prawdopodobieństwo",
       "severity": "dotkliwość",
       "exposure": "ekspozycja"
+    },
+    "categories": {
+      "flood": "Powódź",
+      "wildfire": "Pożar lasu",
+      "earthquake": "Trzęsienie ziemi",
+      "landslide": "Osuwisko",
+      "industrial": "Przemysłowe",
+      "coastal": "Nadmorskie",
+      "other": "Inne"
+    },
+    "levels": {
+      "low": "Niski",
+      "medium": "Średni",
+      "high": "Wysoki",
+      "critical": "Krytyczny"
+    },
+    "statuses": {
+      "draft": "Wersja robocza",
+      "published": "Opublikowane",
+      "archived": "Zarchiwizowane"
     }
   },
   "supportPoints": {
@@ -195,7 +247,15 @@
       "other": "Inne punkty wsparcia"
     },
     "railLabel": "Szczegóły katalogu",
-    "listed": "Wymienione punkty"
+    "listed": "Wymienione punkty",
+    "kindNames": {
+      "shelter": "Schronienie",
+      "meetingPoint": "Punkt zbiórki",
+      "healthFacility": "Placówka zdrowia",
+      "fireStation": "Remiza straży pożarnej",
+      "policeStation": "Komisariat policji",
+      "other": "Inne"
+    }
   },
   "map": {
     "title": "Mapa operacyjna",
@@ -214,7 +274,27 @@
     "noLayers": "Brak warstw. Zaimportuj GeoJSON przez API geoprzestrzenne, aby wypełnić mapę.",
     "noFeatures": "Brak obiektów w tym obszarze widoku.",
     "noProperties": "brak właściwości",
-    "railLabel": "Szczegóły mapy"
+    "railLabel": "Szczegóły mapy",
+    "layerCategories": {
+      "operational": "Operacyjne",
+      "risk": "Ryzyko",
+      "territorial": "Terytorialne",
+      "reference": "Referencyjne"
+    },
+    "geometryTypes": {
+      "point": "Punkt",
+      "multiPoint": "Wielopunkt",
+      "lineString": "Linia",
+      "multiLineString": "Wielolinia",
+      "polygon": "Poligon",
+      "multiPolygon": "Wielopoligon"
+    },
+    "importJobStatuses": {
+      "queued": "W kolejce",
+      "running": "W toku",
+      "completed": "Zakończone",
+      "failed": "Niepowodzenie"
+    }
   },
   "territorial": {
     "title": "Oceny terytorialne",
@@ -290,7 +370,12 @@
     "railDraft": "Szkic – nie wybrano rekordu",
     "railAnalysis": "Analiza",
     "draftTools": "Narzędzia rysowania",
-    "lifecycle": "Cykl życia"
+    "lifecycle": "Cykl życia",
+    "assessmentStatuses": {
+      "completed": "Zakończona",
+      "reviewed": "Sprawdzona",
+      "archived": "Zarchiwizowana"
+    }
   },
   "documents": {
     "title": "Dokumenty",
@@ -309,7 +394,15 @@
     "public": "publiczny",
     "private": "prywatny",
     "makePrivate": "Ustaw jako prywatny",
-    "makePublic": "Ustaw jako publiczny"
+    "makePublic": "Ustaw jako publiczny",
+    "categories": {
+      "notice": "Komunikat",
+      "plan": "Plan",
+      "report": "Raport",
+      "map": "Mapa",
+      "media": "Media",
+      "other": "Inne"
+    }
   },
   "notices": {
     "title": "Komunikaty",
@@ -320,7 +413,21 @@
     "createFailed": "Nie udało się utworzyć komunikatu",
     "updateFailed": "Nie udało się zaktualizować komunikatu",
     "createDraft": "Utwórz wersję roboczą",
-    "emptyBoard": "Brak komunikatów w tej gminie."
+    "emptyBoard": "Brak komunikatów w tej gminie.",
+    "severities": {
+      "info": "Informacja",
+      "warning": "Ostrzeżenie",
+      "danger": "Niebezpieczeństwo"
+    },
+    "visibilities": {
+      "public": "Publiczny",
+      "internal": "Wewnętrzny"
+    },
+    "statuses": {
+      "draft": "Wersja robocza",
+      "published": "Opublikowany",
+      "archived": "Zarchiwizowany"
+    }
   },
   "team": {
     "title": "Zespół",
@@ -336,7 +443,16 @@
     "inviting": "Zapraszanie…",
     "invite": "Zaproś członka",
     "you": "Ty",
-    "roleFor": "Rola dla {email}"
+    "roleFor": "Rola dla {email}",
+    "roles": {
+      "tenantAdmin": "Administrator gminy",
+      "operator": "Operator",
+      "viewer": "Przeglądający"
+    },
+    "memberStatuses": {
+      "active": "Aktywny",
+      "disabled": "Wyłączony"
+    }
   },
   "settings": {
     "title": "Ustawienia",
@@ -394,7 +510,11 @@
     "adminBadge": "administrator platformy",
     "tenantMeta": "{slug} · {domains, select, none {brak domeny} other {{domains}}} · od {date}",
     "confirmSuspend": "Wstrzymać {name}? Jej członkowie zostaną wylogowani i nie będą mogli się zalogować.",
-    "updateFailed": "Nie udało się zaktualizować gminy"
+    "updateFailed": "Nie udało się zaktualizować gminy",
+    "tenantStatuses": {
+      "active": "Aktywna",
+      "suspended": "Wstrzymana"
+    }
   },
   "audit": {
     "title": "Dziennik audytu",

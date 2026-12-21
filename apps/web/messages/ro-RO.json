@@ -138,7 +138,28 @@
     "assignResource": "Atribuie resursă",
     "assignFailed": "Resursa nu a putut fi atribuită",
     "unassignFailed": "Resursa nu a putut fi eliminată",
-    "railLabel": "Înregistrare incident"
+    "railLabel": "Înregistrare incident",
+    "types": {
+      "fire": "Incendiu",
+      "flood": "Inundație",
+      "roadAccident": "Accident rutier",
+      "medical": "Medical",
+      "hazmat": "Materiale periculoase",
+      "other": "Altele"
+    },
+    "severities": {
+      "low": "Scăzută",
+      "medium": "Medie",
+      "high": "Ridicată",
+      "critical": "Critică"
+    },
+    "statuses": {
+      "reported": "Raportat",
+      "active": "Activ",
+      "resolved": "Rezolvat"
+    },
+    "resourceAssigned": "Resursă alocată",
+    "resourceRemoved": "Resursă eliminată"
   },
   "resources": {
     "title": "Resurse",
@@ -151,7 +172,18 @@
     "createFailed": "Resursa nu a putut fi creată",
     "statusUpdateFailed": "Starea resursei nu a putut fi actualizată. Reîmprospătați și încercați din nou.",
     "meta": "{kind} · {category} · cant. {quantity}",
-    "statusFor": "Starea pentru {name}"
+    "statusFor": "Starea pentru {name}",
+    "kinds": {
+      "vehicle": "Vehicul",
+      "team": "Echipă",
+      "equipment": "Echipament",
+      "facility": "Instalație"
+    },
+    "statuses": {
+      "available": "Disponibil",
+      "assigned": "Alocat",
+      "outOfService": "Scos din uz"
+    }
   },
   "risks": {
     "catalogueTitle": "Catalogul riscurilor",
@@ -168,6 +200,26 @@
       "probability": "probabilitate",
       "severity": "severitate",
       "exposure": "expunere"
+    },
+    "categories": {
+      "flood": "Inundație",
+      "wildfire": "Incendiu de vegetație",
+      "earthquake": "Cutremur",
+      "landslide": "Alunecare de teren",
+      "industrial": "Industrial",
+      "coastal": "Costier",
+      "other": "Altele"
+    },
+    "levels": {
+      "low": "Scăzut",
+      "medium": "Mediu",
+      "high": "Ridicat",
+      "critical": "Critic"
+    },
+    "statuses": {
+      "draft": "Ciornă",
+      "published": "Publicat",
+      "archived": "Arhivat"
     }
   },
   "supportPoints": {
@@ -195,7 +247,15 @@
       "other": "Alte puncte de sprijin"
     },
     "railLabel": "Detalii director",
-    "listed": "Puncte listate"
+    "listed": "Puncte listate",
+    "kindNames": {
+      "shelter": "Adăpost",
+      "meetingPoint": "Punct de întâlnire",
+      "healthFacility": "Unitate sanitară",
+      "fireStation": "Post de pompieri",
+      "policeStation": "Secție de poliție",
+      "other": "Altele"
+    }
   },
   "map": {
     "title": "Hartă operațională",
@@ -214,7 +274,27 @@
     "noLayers": "Încă nu există straturi. Importați GeoJSON prin API-ul geo-spațial pentru a popula harta.",
     "noFeatures": "Niciun element în această zonă vizibilă.",
     "noProperties": "fără proprietăți",
-    "railLabel": "Detalii hartă"
+    "railLabel": "Detalii hartă",
+    "layerCategories": {
+      "operational": "Operațional",
+      "risk": "Risc",
+      "territorial": "Teritorial",
+      "reference": "Referință"
+    },
+    "geometryTypes": {
+      "point": "Punct",
+      "multiPoint": "Multipunct",
+      "lineString": "Linie",
+      "multiLineString": "Multilinie",
+      "polygon": "Poligon",
+      "multiPolygon": "Multipoligon"
+    },
+    "importJobStatuses": {
+      "queued": "În așteptare",
+      "running": "În execuție",
+      "completed": "Finalizat",
+      "failed": "Eșuat"
+    }
   },
   "territorial": {
     "title": "Evaluări teritoriale",
@@ -290,7 +370,12 @@
     "railDraft": "Ciornă – nicio înregistrare selectată",
     "railAnalysis": "Analiză",
     "draftTools": "Instrumente de desenare",
-    "lifecycle": "Ciclu de viață"
+    "lifecycle": "Ciclu de viață",
+    "assessmentStatuses": {
+      "completed": "Finalizată",
+      "reviewed": "Revizuită",
+      "archived": "Arhivată"
+    }
   },
   "documents": {
     "title": "Documente",
@@ -309,7 +394,15 @@
     "public": "public",
     "private": "privat",
     "makePrivate": "Fă privat",
-    "makePublic": "Fă public"
+    "makePublic": "Fă public",
+    "categories": {
+      "notice": "Anunț",
+      "plan": "Plan",
+      "report": "Raport",
+      "map": "Hartă",
+      "media": "Media",
+      "other": "Altele"
+    }
   },
   "notices": {
     "title": "Anunțuri",
@@ -320,7 +413,21 @@
     "createFailed": "Anunțul nu a putut fi creat",
     "updateFailed": "Anunțul nu a putut fi actualizat",
     "createDraft": "Creează ciornă",
-    "emptyBoard": "Încă nu există anunțuri pentru acest municipiu."
+    "emptyBoard": "Încă nu există anunțuri pentru acest municipiu.",
+    "severities": {
+      "info": "Informare",
+      "warning": "Avertisment",
+      "danger": "Pericol"
+    },
+    "visibilities": {
+      "public": "Public",
+      "internal": "Intern"
+    },
+    "statuses": {
+      "draft": "Ciornă",
+      "published": "Publicat",
+      "archived": "Arhivat"
+    }
   },
   "team": {
     "title": "Echipă",
@@ -336,7 +443,16 @@
     "inviting": "Se trimite invitația…",
     "invite": "Invită membru",
     "you": "dumneavoastră",
-    "roleFor": "Rolul pentru {email}"
+    "roleFor": "Rolul pentru {email}",
+    "roles": {
+      "tenantAdmin": "Administrator al municipiului",
+      "operator": "Operator",
+      "viewer": "Vizualizator"
+    },
+    "memberStatuses": {
+      "active": "Activ",
+      "disabled": "Dezactivat"
+    }
   },
   "settings": {
     "title": "Setări",
@@ -394,7 +510,11 @@
     "adminBadge": "administrator al platformei",
     "tenantMeta": "{slug} · {domains, select, none {fără domeniu} other {{domains}}} · din {date}",
     "confirmSuspend": "Suspendați {name}? Membrii săi vor fi deconectați și nu se vor putea autentifica.",
-    "updateFailed": "Municipiul nu a putut fi actualizat"
+    "updateFailed": "Municipiul nu a putut fi actualizat",
+    "tenantStatuses": {
+      "active": "Activ",
+      "suspended": "Suspendat"
+    }
   },
   "audit": {
     "title": "Jurnal de audit",

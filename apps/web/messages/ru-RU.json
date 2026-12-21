@@ -138,7 +138,28 @@
     "assignResource": "Назначить ресурс",
     "assignFailed": "Не удалось назначить ресурс",
     "unassignFailed": "Не удалось убрать ресурс",
-    "railLabel": "Запись происшествия"
+    "railLabel": "Запись происшествия",
+    "types": {
+      "fire": "Пожар",
+      "flood": "Наводнение",
+      "roadAccident": "ДТП",
+      "medical": "Медицинский",
+      "hazmat": "Опасные материалы",
+      "other": "Другое"
+    },
+    "severities": {
+      "low": "Низкая",
+      "medium": "Средняя",
+      "high": "Высокая",
+      "critical": "Критическая"
+    },
+    "statuses": {
+      "reported": "Зарегистрирован",
+      "active": "Активен",
+      "resolved": "Решён"
+    },
+    "resourceAssigned": "Ресурс назначен",
+    "resourceRemoved": "Ресурс удалён"
   },
   "resources": {
     "title": "Ресурсы",
@@ -151,7 +172,18 @@
     "createFailed": "Не удалось создать ресурс",
     "statusUpdateFailed": "Не удалось обновить статус ресурса. Обновите страницу и повторите попытку.",
     "meta": "{kind} · {category} · кол-во {quantity}",
-    "statusFor": "Статус: {name}"
+    "statusFor": "Статус: {name}",
+    "kinds": {
+      "vehicle": "Транспорт",
+      "team": "Группа",
+      "equipment": "Оборудование",
+      "facility": "Объект"
+    },
+    "statuses": {
+      "available": "Доступен",
+      "assigned": "Назначен",
+      "outOfService": "Выведен из эксплуатации"
+    }
   },
   "risks": {
     "catalogueTitle": "Каталог рисков",
@@ -168,6 +200,26 @@
       "probability": "вероятность",
       "severity": "серьёзность",
       "exposure": "подверженность"
+    },
+    "categories": {
+      "flood": "Наводнение",
+      "wildfire": "Лесной пожар",
+      "earthquake": "Землетрясение",
+      "landslide": "Оползень",
+      "industrial": "Промышленный",
+      "coastal": "Прибрежный",
+      "other": "Другое"
+    },
+    "levels": {
+      "low": "Низкий",
+      "medium": "Средний",
+      "high": "Высокий",
+      "critical": "Критический"
+    },
+    "statuses": {
+      "draft": "Черновик",
+      "published": "Опубликован",
+      "archived": "В архиве"
     }
   },
   "supportPoints": {
@@ -195,7 +247,15 @@
       "other": "Другие пункты поддержки"
     },
     "railLabel": "Сведения о справочнике",
-    "listed": "Указанные пункты"
+    "listed": "Указанные пункты",
+    "kindNames": {
+      "shelter": "Убежище",
+      "meetingPoint": "Точка сбора",
+      "healthFacility": "Медицинское учреждение",
+      "fireStation": "Пожарная часть",
+      "policeStation": "Отделение полиции",
+      "other": "Другое"
+    }
   },
   "map": {
     "title": "Оперативная карта",
@@ -214,7 +274,27 @@
     "noLayers": "Слоёв пока нет. Импортируйте GeoJSON через геопространственный API, чтобы наполнить карту.",
     "noFeatures": "В этой области нет объектов.",
     "noProperties": "нет свойств",
-    "railLabel": "Детали карты"
+    "railLabel": "Детали карты",
+    "layerCategories": {
+      "operational": "Операционный",
+      "risk": "Риск",
+      "territorial": "Территориальный",
+      "reference": "Справочный"
+    },
+    "geometryTypes": {
+      "point": "Точка",
+      "multiPoint": "Мультиточка",
+      "lineString": "Линия",
+      "multiLineString": "Мультилиния",
+      "polygon": "Полигон",
+      "multiPolygon": "Мультиполигон"
+    },
+    "importJobStatuses": {
+      "queued": "В очереди",
+      "running": "Выполняется",
+      "completed": "Завершено",
+      "failed": "Ошибка"
+    }
   },
   "territorial": {
     "title": "Территориальные оценки",
@@ -290,7 +370,12 @@
     "railDraft": "Черновик – запись не выбрана",
     "railAnalysis": "Анализ",
     "draftTools": "Инструменты рисования",
-    "lifecycle": "Жизненный цикл"
+    "lifecycle": "Жизненный цикл",
+    "assessmentStatuses": {
+      "completed": "Завершена",
+      "reviewed": "Проверена",
+      "archived": "В архиве"
+    }
   },
   "documents": {
     "title": "Документы",
@@ -309,7 +394,15 @@
     "public": "публичный",
     "private": "приватный",
     "makePrivate": "Сделать приватным",
-    "makePublic": "Сделать публичным"
+    "makePublic": "Сделать публичным",
+    "categories": {
+      "notice": "Уведомление",
+      "plan": "План",
+      "report": "Отчёт",
+      "map": "Карта",
+      "media": "Медиа",
+      "other": "Другое"
+    }
   },
   "notices": {
     "title": "Объявления",
@@ -320,7 +413,21 @@
     "createFailed": "Не удалось создать объявление",
     "updateFailed": "Не удалось обновить объявление",
     "createDraft": "Создать черновик",
-    "emptyBoard": "Для этого муниципалитета объявлений пока нет."
+    "emptyBoard": "Для этого муниципалитета объявлений пока нет.",
+    "severities": {
+      "info": "Информация",
+      "warning": "Предупреждение",
+      "danger": "Опасность"
+    },
+    "visibilities": {
+      "public": "Публичный",
+      "internal": "Внутренний"
+    },
+    "statuses": {
+      "draft": "Черновик",
+      "published": "Опубликован",
+      "archived": "В архиве"
+    }
   },
   "team": {
     "title": "Команда",
@@ -336,7 +443,16 @@
     "inviting": "Приглашение…",
     "invite": "Пригласить участника",
     "you": "вы",
-    "roleFor": "Роль для {email}"
+    "roleFor": "Роль для {email}",
+    "roles": {
+      "tenantAdmin": "Администратор муниципалитета",
+      "operator": "Оператор",
+      "viewer": "Наблюдатель"
+    },
+    "memberStatuses": {
+      "active": "Активен",
+      "disabled": "Отключён"
+    }
   },
   "settings": {
     "title": "Настройки",
@@ -394,7 +510,11 @@
     "adminBadge": "администратор платформы",
     "tenantMeta": "{slug} · {domains, select, none {без домена} other {{domains}}} · с {date}",
     "confirmSuspend": "Приостановить {name}? Участники будут отключены и не смогут войти.",
-    "updateFailed": "Не удалось обновить арендатора"
+    "updateFailed": "Не удалось обновить арендатора",
+    "tenantStatuses": {
+      "active": "Активен",
+      "suspended": "Приостановлен"
+    }
   },
   "audit": {
     "title": "Журнал аудита",
