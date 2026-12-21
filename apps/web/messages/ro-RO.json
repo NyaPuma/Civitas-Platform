@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Platformă pentru operațiuni municipale și informații publice",
+    "skipToContent": "Sari la conținut",
     "signIn": "Autentificare",
     "signOut": "Deconectare",
     "backToDashboard": "Înapoi la panou",
@@ -72,7 +73,6 @@
   },
   "nav": {
     "home": "Acasă",
-    "dashboard": "Panou",
     "map": "Hartă",
     "operationalMap": "Hartă operațională",
     "territorial": "Teritorial",
@@ -85,7 +85,9 @@
     "settings": "Setări",
     "audit": "Audit",
     "platform": "Platformă",
-    "publicList": "Listă publică"
+    "publicList": "Listă publică",
+    "workspace": "Spațiu de lucru",
+    "menu": "Meniu"
   },
   "home": {
     "unknownMunicipalityHint": "Această adresă nu este asociată unui municipiu. Verificați URL-ul sau contactați administratorul municipiului.",
@@ -96,17 +98,24 @@
     "noticeFrom": "Din {date} UTC{endsAt, select, none {} other { · până la {endsAt} UTC}}",
     "publicDocuments": "Documente publice",
     "noPublicDocuments": "Nu a fost publicat încă niciun document.",
-    "download": "Descarcă",
-    "staffArea": "Zona personalului municipal",
-    "staffAreaBody": "Autentificați-vă cu contul municipiului pentru a vedea panoul operațional și actualizările live ale incidentelor."
+    "download": "Descarcă"
   },
   "login": {
     "body": "Utilizați contul emis de municipiul dumneavoastră.",
     "failed": "Autentificare eșuată",
-    "signingIn": "Se autentifică…"
+    "signingIn": "Se autentifică…",
+    "backToPortal": "Înapoi la portalul public"
   },
   "dashboard": {
-    "feedTitle": "Flux operațional"
+    "feedTitle": "Flux operațional",
+    "sections": "Secțiuni",
+    "municipality": "Municipalitate",
+    "activeIncidents": "Incidente active",
+    "pendingAssessments": "Evaluări în așteptare",
+    "incidentsAtLoad": "Incidente la încărcare",
+    "lastUpdate": "Ultima actualizare",
+    "records": "Înregistrări",
+    "members": "Membri"
   },
   "incidents": {
     "title": "Incident",
@@ -128,7 +137,8 @@
     "noAssignments": "Nicio resursă atribuită.",
     "assignResource": "Atribuie resursă",
     "assignFailed": "Resursa nu a putut fi atribuită",
-    "unassignFailed": "Resursa nu a putut fi eliminată"
+    "unassignFailed": "Resursa nu a putut fi eliminată",
+    "railLabel": "Înregistrare incident"
   },
   "resources": {
     "title": "Resurse",
@@ -183,7 +193,9 @@
       "fireStation": "Stații de pompieri",
       "policeStation": "Secții de poliție",
       "other": "Alte puncte de sprijin"
-    }
+    },
+    "railLabel": "Detalii director",
+    "listed": "Puncte listate"
   },
   "map": {
     "title": "Hartă operațională",
@@ -201,7 +213,8 @@
     "featuresHeading": "Elemente în vizualizare",
     "noLayers": "Încă nu există straturi. Importați GeoJSON prin API-ul geo-spațial pentru a popula harta.",
     "noFeatures": "Niciun element în această zonă vizibilă.",
-    "noProperties": "fără proprietăți"
+    "noProperties": "fără proprietăți",
+    "railLabel": "Detalii hartă"
   },
   "territorial": {
     "title": "Evaluări teritoriale",
@@ -271,7 +284,13 @@
     "draftRequired": "Desenați mai întâi cel puțin trei puncte pe hartă sau lipiți un poligon GeoJSON.",
     "createFailed": "Evaluarea nu a putut fi creată",
     "updateFailed": "Evaluarea nu a putut fi actualizată",
-    "retryFailed": "Analiza nu a putut fi reîncercată"
+    "retryFailed": "Analiza nu a putut fi reîncercată",
+    "railLabel": "Înregistrare de evaluare",
+    "railSelection": "Selecție",
+    "railDraft": "Ciornă – nicio înregistrare selectată",
+    "railAnalysis": "Analiză",
+    "draftTools": "Instrumente de desenare",
+    "lifecycle": "Ciclu de viață"
   },
   "documents": {
     "title": "Documente",
@@ -392,6 +411,21 @@
     "unknownMunicipalityBody": "Această adresă nu este asociată unui municipiu.",
     "serviceUnavailable": "Serviciu indisponibil",
     "serviceSuspended": "Platforma acestui municipiu este momentan suspendată.",
-    "networkTryAgain": "Eroare de rețea. Încercați din nou."
+    "networkTryAgain": "Eroare de rețea. Încercați din nou.",
+    "sessionExpired": "Sesiunea dumneavoastră nu a putut fi verificată. Conectați-vă din nou."
+  },
+  "portal": {
+    "frontLabel": "Ediție publicată",
+    "railLabel": "Detalii ediție",
+    "editionDate": "Data ediției",
+    "issuingAuthority": "Autoritate emitentă",
+    "references": "Referințe",
+    "supportTitle": "Sprijin și urgențe",
+    "noContacts": "Nu a fost publicat niciun contact de urgență."
+  },
+  "recordRail": {
+    "version": "Versiune",
+    "viewport": "Zonă de vizualizare",
+    "reference": "Referință"
   }
 }

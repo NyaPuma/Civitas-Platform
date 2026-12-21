@@ -1,18 +1,32 @@
-import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import type { RiskLevel } from "@civitas/contracts";
+import { CivicEmptyState } from "@/components/civic/civic-empty-state";
+import {
+  CivicRecordList,
+  CivicRecordRow,
+} from "@/components/civic/civic-record-list";
+import { CivicStatusStamp } from "@/components/civic/civic-status-stamp";
 import { RiskBoard } from "@/components/risk-board";
+import type { CivicTone } from "@/lib/civic-status";
 import { fetchPublicRisks, fetchRisks } from "@/lib/geospatial";
 import { getAccessToken, getSession } from "@/lib/session";
 import { resolveTenant } from "@/lib/tenant";
 
 export const dynamic = "force-dynamic";
 
+const RISK_TONES: Record<RiskLevel, CivicTone> = {
+  low: "success",
+  medium: "warning",
+  high: "warning",
+  critical: "critical",
+};
+
 export default async function RisksPage() {
   const t = await getTranslations();
   const tenant = await resolveTenant();
   if (!tenant) {
     return (
-      <main className="shell">
+      <main id="main-content" tabIndex={-1} className="shell">
         <section className="card empty-state">
           <h1>{t("errors.unknownMunicipality")}</h1>
           <p>{t("errors.unknownMunicipalityBody")}</p>
@@ -27,54 +41,44 @@ export default async function RisksPage() {
   const risks = token && canRead ? await fetchRisks(token) : [];
 
   return (
-    <main className="shell">
-      <header className="masthead">
-        <div>
-          <p className="eyebrow">{t("common.publicInformation")}</p>
-          <h1>{tenant.name}</h1>
-        </div>
-        <nav className="masthead-actions">
-          <Link className="button ghost" href="/">
-            {t("nav.home")}
-          </Link>
-          {session ? (
-            <Link className="button ghost" href="/map">
-              {t("nav.operationalMap")}
-            </Link>
-          ) : (
-            <Link className="button" href="/login">
-              {t("common.signIn")}
-            </Link>
-          )}
-        </nav>
+    <main id="main-content" tabIndex={-1} className="shell">
+      <header className="edition-head">
+        <p className="eyebrow">{t("common.publicInformation")}</p>
+        <h1>{t("risks.catalogueTitle")}</h1>
+        <p className="edition-subtitle">{t("risks.catalogueBody")}</p>
       </header>
 
-      <section className="card" aria-labelledby="public-risks-heading">
-        <h2 id="public-risks-heading">{t("risks.catalogueTitle")}</h2>
-        <p className="muted">{t("risks.catalogueBody")}</p>
+      <section className="edition-block">
         {publicRisks.items.length === 0 ? (
-          <p className="muted">{t("risks.empty")}</p>
+          <CivicEmptyState title={t("risks.empty")} />
         ) : (
-          <ul className="notice-list">
+          <CivicRecordList>
             {publicRisks.items.map((risk) => (
-              <li key={risk.id} className="notice">
-                <div className="incident-main">
-                  <span className={`severity severity-${risk.riskLevel === "critical" ? "danger" : risk.riskLevel === "high" ? "warning" : "info"}`}>
-                    {risk.riskLevel}
-                  </span>
-                  <strong>{risk.name}</strong>
-                  <span className="badge">{risk.category}</span>
-                  <span className="muted">{risk.geometryType}</span>
-                </div>
-                {risk.mitigation ? <p>{risk.mitigation}</p> : null}
-              </li>
+              <CivicRecordRow
+                key={risk.id}
+                title={risk.name}
+                stamp={
+                  <>
+                    <CivicStatusStamp tone={RISK_TONES[risk.riskLevel]}>
+                      {risk.riskLevel}
+                    </CivicStatusStamp>
+                    <span className="badge">{risk.category}</span>
+                  </>
+                }
+                metadata={
+                  <>
+                    <span>{risk.geometryType}</span>
+                    {risk.mitigation ? <span>{risk.mitigation}</span> : null}
+                  </>
+                }
+              />
             ))}
-          </ul>
+          </CivicRecordList>
         )}
       </section>
 
       {session && canRead ? (
-        <section className="card" aria-labelledby="manage-risks-heading">
+        <section className="card edition-block" aria-labelledby="manage-risks-heading">
           <div className="card-header">
             <div>
               <h2 id="manage-risks-heading">{t("risks.manageTitle")}</h2>

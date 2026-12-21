@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "פלטפורמה לתפעול מוניציפלי ולמידע ציבורי",
+    "skipToContent": "דלג לתוכן",
     "signIn": "התחברות",
     "signOut": "התנתקות",
     "backToDashboard": "חזרה ללוח הבקרה",
@@ -72,7 +73,6 @@
   },
   "nav": {
     "home": "דף הבית",
-    "dashboard": "לוח בקרה",
     "map": "מפה",
     "operationalMap": "מפה תפעולית",
     "territorial": "טריטוריאלי",
@@ -85,7 +85,9 @@
     "settings": "הגדרות",
     "audit": "ביקורת",
     "platform": "פלטפורמה",
-    "publicList": "רשימה ציבורית"
+    "publicList": "רשימה ציבורית",
+    "workspace": "סביבת עבודה",
+    "menu": "תפריט"
   },
   "home": {
     "unknownMunicipalityHint": "הכתובת הזו אינה משויכת לרשות מקומית. בדקו את הכתובת או פנו למנהל הרשות המקומית.",
@@ -96,17 +98,24 @@
     "noticeFrom": "החל מ-{date} UTC{endsAt, select, none {} other { · עד {endsAt} UTC}}",
     "publicDocuments": "מסמכים ציבוריים",
     "noPublicDocuments": "עדיין לא פורסמו מסמכים.",
-    "download": "הורדה",
-    "staffArea": "אזור עובדי הרשות המקומית",
-    "staffAreaBody": "התחברו עם חשבון הרשות המקומית כדי לצפות בלוח הבקרה התפעולי ובעדכוני האירועים בזמן אמת."
+    "download": "הורדה"
   },
   "login": {
     "body": "השתמשו בחשבון שהונפק על ידי הרשות המקומית שלכם.",
     "failed": "ההתחברות נכשלה",
-    "signingIn": "מתחבר…"
+    "signingIn": "מתחבר…",
+    "backToPortal": "חזרה לפורטל הציבורי"
   },
   "dashboard": {
-    "feedTitle": "עדכונים תפעוליים"
+    "feedTitle": "עדכונים תפעוליים",
+    "sections": "מקטעים",
+    "municipality": "רשות מקומית",
+    "activeIncidents": "אירועים פעילים",
+    "pendingAssessments": "הערכות ממתינות",
+    "incidentsAtLoad": "אירועים בעת הטעינה",
+    "lastUpdate": "עדכון אחרון",
+    "records": "רשומות",
+    "members": "חברים"
   },
   "incidents": {
     "title": "אירוע",
@@ -128,7 +137,8 @@
     "noAssignments": "לא הוקצו משאבים.",
     "assignResource": "הקצאת משאב",
     "assignFailed": "לא ניתן היה להקצות את המשאב",
-    "unassignFailed": "לא ניתן היה להסיר את המשאב"
+    "unassignFailed": "לא ניתן היה להסיר את המשאב",
+    "railLabel": "רשומת אירוע"
   },
   "resources": {
     "title": "משאבים",
@@ -183,7 +193,9 @@
       "fireStation": "תחנות כיבוי אש",
       "policeStation": "תחנות משטרה",
       "other": "נקודות תמיכה אחרות"
-    }
+    },
+    "railLabel": "פרטי המדריך",
+    "listed": "נקודות רשומות"
   },
   "map": {
     "title": "מפה תפעולית",
@@ -201,7 +213,8 @@
     "featuresHeading": "ישויות בתצוגה",
     "noLayers": "אין שכבות עדיין. ייבאו GeoJSON דרך ה-API הגיאו-מרחבי כדי לאכלס את המפה.",
     "noFeatures": "אין ישויות באזור התצוגה הזה.",
-    "noProperties": "אין מאפיינים"
+    "noProperties": "אין מאפיינים",
+    "railLabel": "פרטי המפה"
   },
   "territorial": {
     "title": "הערכות טריטוריאליות",
@@ -271,7 +284,13 @@
     "draftRequired": "ציירו לפחות שלוש נקודות על המפה או הדביקו קודם מצולע GeoJSON.",
     "createFailed": "לא ניתן היה ליצור את ההערכה",
     "updateFailed": "לא ניתן היה לעדכן את ההערכה",
-    "retryFailed": "לא ניתן היה לנסות שוב את הניתוח"
+    "retryFailed": "לא ניתן היה לנסות שוב את הניתוח",
+    "railLabel": "רשומת הערכה",
+    "railSelection": "בחירה",
+    "railDraft": "טיוטה – לא נבחרה רשומה",
+    "railAnalysis": "ניתוח",
+    "draftTools": "כלי שרטוט",
+    "lifecycle": "מחזור חיים"
   },
   "documents": {
     "title": "מסמכים",
@@ -392,6 +411,21 @@
     "unknownMunicipalityBody": "הכתובת הזו אינה משויכת לרשות מקומית.",
     "serviceUnavailable": "השירות אינו זמין",
     "serviceSuspended": "הפלטפורמה של הרשות המקומית הזו מושהית כעת.",
-    "networkTryAgain": "שגיאת רשת. נסו שוב."
+    "networkTryAgain": "שגיאת רשת. נסו שוב.",
+    "sessionExpired": "לא ניתן היה לאמת את החיבור שלך. התחבר מחדש."
+  },
+  "portal": {
+    "frontLabel": "מהדורה מפורסמת",
+    "railLabel": "פרטי המהדורה",
+    "editionDate": "תאריך המהדורה",
+    "issuingAuthority": "הרשות המפרסמת",
+    "references": "הפניות",
+    "supportTitle": "תמיכה וחירום",
+    "noContacts": "לא פורסם איש קשר לחירום."
+  },
+  "recordRail": {
+    "version": "גרסה",
+    "viewport": "תצוגה",
+    "reference": "אסמכתא"
   }
 }

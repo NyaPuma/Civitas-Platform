@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Vettvangur sveitarstjórnarstarfsemi og almenningsupplýsinga",
+    "skipToContent": "Fara í efni",
     "signIn": "Skrá inn",
     "signOut": "Skrá út",
     "backToDashboard": "Til baka á stjórnborð",
@@ -72,7 +73,6 @@
   },
   "nav": {
     "home": "Heim",
-    "dashboard": "Stjórnborð",
     "map": "Kort",
     "operationalMap": "Rekstrarkort",
     "territorial": "Svæðisbundið",
@@ -85,7 +85,9 @@
     "settings": "Stillingar",
     "audit": "Endurskoðun",
     "platform": "Platform",
-    "publicList": "Opinber listi"
+    "publicList": "Opinber listi",
+    "workspace": "Vinnusvæði",
+    "menu": "Valmynd"
   },
   "home": {
     "unknownMunicipalityHint": "Þetta veffang er ekki tengt sveitarfélagi. Athugaðu slóðina eða hafðu samband við stjórnanda sveitarfélagsins.",
@@ -96,17 +98,24 @@
     "noticeFrom": "Frá {date} UTC{endsAt, select, none {} other { · til {endsAt} UTC}}",
     "publicDocuments": "Opinber skjöl",
     "noPublicDocuments": "Engin skjöl hafa verið birt ennþá.",
-    "download": "Sækja",
-    "staffArea": "Svæði starfsmanna sveitarfélagsins",
-    "staffAreaBody": "Skráðu þig inn með aðgangi sveitarfélagsins þíns til að sjá rekstrarstjórnborðið og beinar uppfærslur atvika."
+    "download": "Sækja"
   },
   "login": {
     "body": "Notaðu aðganginn sem sveitarfélagið þitt hefur úthlutað.",
     "failed": "Innskráning mistókst",
-    "signingIn": "Skrái inn…"
+    "signingIn": "Skrái inn…",
+    "backToPortal": "Til baka á opinberu gáttina"
   },
   "dashboard": {
-    "feedTitle": "Rekstrarstraumur"
+    "feedTitle": "Rekstrarstraumur",
+    "sections": "Hlutar",
+    "municipality": "Sveitarfélag",
+    "activeIncidents": "Virk atvik",
+    "pendingAssessments": "Mats í bið",
+    "incidentsAtLoad": "Atvik við hleðslu",
+    "lastUpdate": "Síðasta uppfærsla",
+    "records": "Færslur",
+    "members": "Meðlimir"
   },
   "incidents": {
     "title": "Atvik",
@@ -128,7 +137,8 @@
     "noAssignments": "Engum auðlindum úthlutað.",
     "assignResource": "Úthluta auðlind",
     "assignFailed": "Ekki tókst að úthluta auðlindinni",
-    "unassignFailed": "Ekki tókst að fjarlægja auðlindina"
+    "unassignFailed": "Ekki tókst að fjarlægja auðlindina",
+    "railLabel": "Atviksskrá"
   },
   "resources": {
     "title": "Auðlindir",
@@ -183,7 +193,9 @@
       "fireStation": "Slökkvistöðvar",
       "policeStation": "Lögreglustöðvar",
       "other": "Aðrir stuðningsstaðir"
-    }
+    },
+    "railLabel": "Upplýsingar um skrána",
+    "listed": "Skráðir staðir"
   },
   "map": {
     "title": "Rekstrarkort",
@@ -201,7 +213,8 @@
     "featuresHeading": "Einingar í sýn",
     "noLayers": "Engin lög ennþá. Flyttu inn GeoJSON í gegnum landupplýsinga-API-ið til að fylla kortið.",
     "noFeatures": "Engar einingar í þessu sjónsviði.",
-    "noProperties": "engir eiginleikar"
+    "noProperties": "engir eiginleikar",
+    "railLabel": "Kortaupplýsingar"
   },
   "territorial": {
     "title": "Svæðismat",
@@ -271,7 +284,13 @@
     "draftRequired": "Teiknaðu að minnsta kosti þrjá punkta á kortið eða límdu fyrst GeoJSON marghyrning.",
     "createFailed": "Ekki tókst að stofna matið",
     "updateFailed": "Ekki tókst að uppfæra matið",
-    "retryFailed": "Ekki tókst að reyna greiningu aftur"
+    "retryFailed": "Ekki tókst að reyna greiningu aftur",
+    "railLabel": "Matsskrá",
+    "railSelection": "Val",
+    "railDraft": "Drög – engin skrá valin",
+    "railAnalysis": "Greining",
+    "draftTools": "Teikniverkfæri",
+    "lifecycle": "Lífsferill"
   },
   "documents": {
     "title": "Skjöl",
@@ -392,6 +411,21 @@
     "unknownMunicipalityBody": "Þetta veffang er ekki tengt sveitarfélagi.",
     "serviceUnavailable": "Þjónusta ekki tiltæk",
     "serviceSuspended": "Vettvangur þessa sveitarfélags er nú í bið.",
-    "networkTryAgain": "Netvilla. Reyndu aftur."
+    "networkTryAgain": "Netvilla. Reyndu aftur.",
+    "sessionExpired": "Ekki tókst að staðfesta lotuna þína. Skráðu þig inn aftur."
+  },
+  "portal": {
+    "frontLabel": "Útgefin útgáfa",
+    "railLabel": "Upplýsingar um útgáfu",
+    "editionDate": "Útgáfudagur",
+    "issuingAuthority": "Útgefandi",
+    "references": "Tilvísanir",
+    "supportTitle": "Stuðningur og neyðartilvik",
+    "noContacts": "Engin neyðarsímanúmer hafa verið birt."
+  },
+  "recordRail": {
+    "version": "Útgáfa",
+    "viewport": "Sýn",
+    "reference": "Tilvísun"
   }
 }

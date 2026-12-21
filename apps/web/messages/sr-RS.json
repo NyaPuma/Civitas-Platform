@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Платформа за општинско пословање и јавне информације",
+    "skipToContent": "Прескочи на садржај",
     "signIn": "Пријавите се",
     "signOut": "Одјавите се",
     "backToDashboard": "Назад на контролну таблу",
@@ -72,7 +73,6 @@
   },
   "nav": {
     "home": "Почетна",
-    "dashboard": "Контролна табла",
     "map": "Мапа",
     "operationalMap": "Оперативна мапа",
     "territorial": "Територијално",
@@ -85,7 +85,9 @@
     "settings": "Подешавања",
     "audit": "Ревизија",
     "platform": "Платформа",
-    "publicList": "Јавни списак"
+    "publicList": "Јавни списак",
+    "workspace": "Радни простор",
+    "menu": "Мени"
   },
   "home": {
     "unknownMunicipalityHint": "Ова адреса није повезана ни са једном општином. Проверите URL или контактирајте општинског администратора.",
@@ -96,17 +98,24 @@
     "noticeFrom": "Од {date} UTC{endsAt, select, none {} other { · до {endsAt} UTC}}",
     "publicDocuments": "Јавни документи",
     "noPublicDocuments": "Још није објављен ниједан документ.",
-    "download": "Преузми",
-    "staffArea": "Подручје за општинске службенике",
-    "staffAreaBody": "Пријавите се налогом своје општине да бисте видели оперативну контролну таблу и ажурирања инцидената уживо."
+    "download": "Преузми"
   },
   "login": {
     "body": "Користите налог који је издала ваша општина.",
     "failed": "Пријава није успела",
-    "signingIn": "Пријављивање…"
+    "signingIn": "Пријављивање…",
+    "backToPortal": "Назад на јавни портал"
   },
   "dashboard": {
-    "feedTitle": "Оперативни ток"
+    "feedTitle": "Оперативни ток",
+    "sections": "Секције",
+    "municipality": "Општина",
+    "activeIncidents": "Активни инциденти",
+    "pendingAssessments": "Процене на чекању",
+    "incidentsAtLoad": "Инциденти при учитавању",
+    "lastUpdate": "Последње ажурирање",
+    "records": "Записи",
+    "members": "Чланови"
   },
   "incidents": {
     "title": "Инцидент",
@@ -128,7 +137,8 @@
     "noAssignments": "Нема додељених ресурса.",
     "assignResource": "Додели ресурс",
     "assignFailed": "Ресурс није могао бити додељен",
-    "unassignFailed": "Ресурс није могао бити уклоњен"
+    "unassignFailed": "Ресурс није могао бити уклоњен",
+    "railLabel": "Запис инцидента"
   },
   "resources": {
     "title": "Ресурси",
@@ -183,7 +193,9 @@
       "fireStation": "Ватрогасне станице",
       "policeStation": "Полицијске станице",
       "other": "Друге тачке подршке"
-    }
+    },
+    "railLabel": "Детаљи именика",
+    "listed": "Наведене локације"
   },
   "map": {
     "title": "Оперативна мапа",
@@ -201,7 +213,8 @@
     "featuresHeading": "Елементи у приказу",
     "noLayers": "Још нема слојева. Увезите GeoJSON преко геопросторног API-ја да попуните мапу.",
     "noFeatures": "Нема елемената у овој области приказа.",
-    "noProperties": "без својстава"
+    "noProperties": "без својстава",
+    "railLabel": "Детаљи мапе"
   },
   "territorial": {
     "title": "Територијалне процене",
@@ -271,7 +284,13 @@
     "draftRequired": "Прво нацртајте најмање три тачке на мапи или налепите GeoJSON полигон.",
     "createFailed": "Процена није могла бити креирана",
     "updateFailed": "Процена није могла бити ажурирана",
-    "retryFailed": "Анализа није могла бити поновљена"
+    "retryFailed": "Анализа није могла бити поновљена",
+    "railLabel": "Запис процене",
+    "railSelection": "Избор",
+    "railDraft": "Нацрт – није изабран запис",
+    "railAnalysis": "Анализа",
+    "draftTools": "Алати за цртање",
+    "lifecycle": "Животни циклус"
   },
   "documents": {
     "title": "Документи",
@@ -392,6 +411,21 @@
     "unknownMunicipalityBody": "Ова адреса није повезана ни са једном општином.",
     "serviceUnavailable": "Услуга није доступна",
     "serviceSuspended": "Платформа ове општине је тренутно суспендована.",
-    "networkTryAgain": "Мрежна грешка. Покушајте поново."
+    "networkTryAgain": "Мрежна грешка. Покушајте поново.",
+    "sessionExpired": "Ваша сесија није могла бити проверена. Пријавите се поново."
+  },
+  "portal": {
+    "frontLabel": "Објављено издање",
+    "railLabel": "Детаљи издања",
+    "editionDate": "Датум издања",
+    "issuingAuthority": "Издавач",
+    "references": "Референце",
+    "supportTitle": "Подршка и хитни случајеви",
+    "noContacts": "Контакт за хитне случајеве није објављен."
+  },
+  "recordRail": {
+    "version": "Верзија",
+    "viewport": "Приказ",
+    "reference": "Референце"
   }
 }

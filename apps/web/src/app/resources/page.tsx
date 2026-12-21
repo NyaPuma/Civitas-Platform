@@ -1,7 +1,11 @@
 import Link from "next/link";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import type { LocaleCode } from "@civitas/contracts";
+import { CivicMarginRail } from "@/components/civic/civic-margin-rail";
+import { CivicSectionHeader } from "@/components/civic/civic-section-header";
 import { ResourceBoard } from "@/components/resource-board";
 import { realtimePort } from "@/lib/env";
+import { formatDateTime } from "@/lib/format";
 import { fetchResources } from "@/lib/operations";
 import { getAccessToken, getSession } from "@/lib/session";
 import { resolveTenant } from "@/lib/tenant";
@@ -10,10 +14,11 @@ export const dynamic = "force-dynamic";
 
 export default async function ResourcesPage() {
   const t = await getTranslations();
+  const locale = (await getLocale()) as LocaleCode;
   const tenant = await resolveTenant();
   if (!tenant) {
     return (
-      <main className="shell">
+      <main id="main-content" tabIndex={-1} className="shell">
         <section className="card empty-state">
           <h1>{t("errors.unknownMunicipality")}</h1>
           <p>{t("errors.unknownMunicipalityBody")}</p>
@@ -25,7 +30,7 @@ export default async function ResourcesPage() {
   const token = await getAccessToken();
   if (!session || !token) {
     return (
-      <main className="shell narrow">
+      <main id="main-content" tabIndex={-1} className="shell narrow">
         <section className="card">
           <p className="eyebrow">{tenant.name}</p>
           <h1>{t("resources.title")}</h1>
@@ -38,36 +43,47 @@ export default async function ResourcesPage() {
     );
   }
   const resources = await fetchResources(token);
+  const lastUpdate = resources
+    .map((resource) => resource.updatedAt)
+    .sort()
+    .at(-1);
   return (
-    <main className="shell">
-      <header className="masthead">
-        <div>
+    <>
+      <main id="main-content" tabIndex={-1} className="shell">
+        <header className="edition-head">
           <p className="eyebrow">{t("common.municipalOperations")}</p>
           <h1>{tenant.name}</h1>
-        </div>
-        <nav className="masthead-actions">
-          <Link className="button ghost" href="/">
-            {t("nav.dashboard")}
-          </Link>
-          <Link className="button ghost" href="/map">
-            {t("nav.map")}
-          </Link>
-        </nav>
-      </header>
-      <section className="card">
-        <div className="card-header">
-          <div>
-            <h2>{t("resources.boardTitle")}</h2>
-            <p className="muted">{t("resources.boardBody")}</p>
-          </div>
-          <span className="badge">{session.role.replace("_", " ")}</span>
-        </div>
-        <ResourceBoard
-          initialResources={resources}
-          realtimePort={realtimePort()}
-          canWrite={session.permissions.includes("resources:write")}
-        />
-      </section>
-    </main>
+        </header>
+        <section className="card">
+          <CivicSectionHeader
+            title={t("resources.boardTitle")}
+            description={t("resources.boardBody")}
+            actions={
+              <span className="badge">{session.role.replace("_", " ")}</span>
+            }
+          />
+          <ResourceBoard
+            initialResources={resources}
+            realtimePort={realtimePort()}
+            canWrite={session.permissions.includes("resources:write")}
+          />
+        </section>
+      </main>
+      <CivicMarginRail
+        label={t("resources.title")}
+        entries={[
+          { label: t("dashboard.municipality"), value: tenant.name },
+          { label: t("fields.role"), value: session.role.replace("_", " ") },
+          {
+            label: t("dashboard.lastUpdate"),
+            value: lastUpdate
+              ? t("common.utcDateTime", {
+                  date: formatDateTime(locale, new Date(lastUpdate), "UTC"),
+                })
+              : "—",
+          },
+        ]}
+      />
+    </>
   );
 }

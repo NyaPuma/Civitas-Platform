@@ -39,7 +39,8 @@ npm run db:seed
 npm run dev
 ```
 
-Then open `http://riverton.localhost:3000` and sign in with
+Then open `http://riverton.localhost:3000`. `/` is the public portal; the
+operational workspace is `/workspace`, reached after signing in with
 `admin@riverton.test` / `dev-only-admin-password` (development fixtures).
 
 Run everything in containers instead:
@@ -58,7 +59,10 @@ npm run e2e -w @civitas/web   # browser tests: infra up, seed applied, stack run
 
 `npm test` runs the Vitest suites of every workspace, including integration
 tests that need the Docker infrastructure and `.env`. Playwright tests live in
-`apps/web/e2e/` and are never collected by Vitest.
+`apps/web/e2e/` and are never collected by Vitest; the suite includes the axe
+accessibility scans (`e2e/a11y.spec.ts`) and the visual regression matrix
+(`e2e/visual.spec.ts`), and [testing.md](docs/operations/testing.md) records
+their focused commands.
 
 Security boundaries are tested explicitly: RLS isolation as the restricted
 database role, cross-tenant API access, socket subscription authorization
@@ -70,14 +74,19 @@ dependency updates, security reporting) is documented in
 
 ## Documentation
 
+- [Design system](DESIGN.md): the Civic Record philosophy, tokens, components,
+  portal/workspace split, Margin Rail, branding boundaries, responsive and RTL
+  rules, accessibility and how to extend it.
 - [Tenant branding](docs/architecture/tenant-branding.md): ownership,
   isolation, the four tokens, logo limits, contrast rules, routes and caching.
 - [Design tokens](docs/architecture/design-tokens.md): `--brand-*`, the aliases
-  they feed, the MapLibre mirror and the Civitas-owned severity palette.
-- [Accessibility](docs/architecture/accessibility.md): contrast, focus,
-  keyboard, RTL, non-Latin scripts and form announcements.
+  they feed, the scales, the MapLibre mirror and the Civitas-owned severity
+  palette.
+- [Accessibility](docs/architecture/accessibility.md): automated scans,
+  contrast, focus, keyboard, RTL, non-Latin scripts and form announcements.
 - [Testing](docs/operations/testing.md): commands, infrastructure, seeded
-  tenants, branding coverage and the machine-translation caveat.
+  tenants, branding and Civic Record coverage, axe and visual regression, and
+  the machine-translation caveat.
 
 ## Principles
 

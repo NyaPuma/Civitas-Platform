@@ -1,16 +1,26 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import type { LocaleCode } from "@civitas/contracts";
-import { formatDateTime } from "@/lib/format";
-import { realtimePort } from "@/lib/env";
-import { fetchIncidents } from "@/lib/operations";
+import type { LocaleCode, NoticeSeverity, PublicNotice } from "@civitas/contracts";
+import { CivicMarginRail } from "@/components/civic/civic-margin-rail";
+import {
+  CivicRecordList,
+  CivicRecordRow,
+} from "@/components/civic/civic-record-list";
+import { CivicSectionHeader } from "@/components/civic/civic-section-header";
+import { CivicStatusStamp } from "@/components/civic/civic-status-stamp";
+import type { CivicTone } from "@/lib/civic-status";
 import { fetchPublicDocuments, fetchPublicNotices } from "@/lib/content";
+import { formatDate, formatDateTime, formatNumber } from "@/lib/format";
 import { fetchPublicTenantInfo } from "@/lib/identity";
-import { canWrite, getAccessToken, getSession } from "@/lib/session";
 import { resolveTenant } from "@/lib/tenant";
-import { OperationalFeed } from "@/components/operational-feed";
 
 export const dynamic = "force-dynamic";
+
+const NOTICE_TONES: Record<NoticeSeverity, CivicTone> = {
+  info: "info",
+  warning: "warning",
+  danger: "critical",
+};
 
 export default async function HomePage() {
   const t = await getTranslations();
@@ -18,7 +28,7 @@ export default async function HomePage() {
   const tenant = await resolveTenant();
   if (!tenant) {
     return (
-      <main className="shell">
+      <main id="main-content" tabIndex={-1} className="shell">
         <section className="card empty-state">
           <p className="eyebrow">Civitas</p>
           <h1>{t("errors.unknownMunicipality")}</h1>
@@ -29,7 +39,7 @@ export default async function HomePage() {
   }
   if (tenant.status !== "active") {
     return (
-      <main className="shell">
+      <main id="main-content" tabIndex={-1} className="shell">
         <section className="card empty-state">
           <p className="eyebrow">{tenant.name}</p>
           <h1>{t("errors.serviceUnavailable")}</h1>
@@ -39,176 +49,182 @@ export default async function HomePage() {
     );
   }
 
-  const session = await getSession();
-  const token = await getAccessToken();
-  const incidents = session && token ? await fetchIncidents(token) : [];
-  const publicNotices = await fetchPublicNotices();
-  const publicDocuments = await fetchPublicDocuments();
-  const tenantInfo = await fetchPublicTenantInfo();
+  const [publicNotices, publicDocuments, tenantInfo] = await Promise.all([
+    fetchPublicNotices(),
+    fetchPublicDocuments(),
+    fetchPublicTenantInfo(),
+  ]);
   const noticeDate = (value: string) =>
     formatDateTime(locale, new Date(value), "UTC");
+  const dateLine = (notice: PublicNotice) =>
+    notice.publishedAt
+      ? t("home.noticePublished", {
+          date: noticeDate(notice.publishedAt),
+          endsAt: notice.endsAt ? noticeDate(notice.endsAt) : "none",
+        })
+      : t("home.noticeFrom", {
+          date: noticeDate(notice.startsAt),
+          endsAt: notice.endsAt ? noticeDate(notice.endsAt) : "none",
+        });
+  const [leadNotice, ...otherNotices] = publicNotices.items;
+  const editionDate = new Date();
+  const hasContacts = Boolean(
+    tenantInfo?.emergencyPhone ||
+      tenantInfo?.email ||
+      tenantInfo?.website ||
+      tenantInfo?.address,
+  );
 
   return (
-    <main className="shell">
-      <header className="masthead">
-        <div>
-          <p className="eyebrow">{t("common.municipalOperations")}</p>
+    <>
+      <main id="main-content" tabIndex={-1} className="shell">
+        <header className="edition-head">
+          <p className="eyebrow">{t("portal.frontLabel")}</p>
           <h1>{tenant.name}</h1>
-          {tenantInfo?.emergencyPhone || tenantInfo?.email ? (
-            <p className="muted">
-              {t("home.emergency", {
-                phone: tenantInfo.emergencyPhone ?? "none",
-                email: tenantInfo.email ?? "none",
-              })}
-            </p>
-          ) : null}
-        </div>
-        <nav className="masthead-actions">
-          <Link className="button ghost" href="/support-points">
-            {t("nav.supportPoints")}
-          </Link>
-          <Link className="button ghost" href="/risks">
-            {t("nav.risks")}
-          </Link>
-          {session ? (
-            <>
-              <Link className="button ghost" href="/map">
-                {t("nav.operationalMap")}
-              </Link>
-              {session.permissions.includes("territorial:read") ? (
-                <Link className="button ghost" href="/territorial">
-                  {t("nav.territorial")}
-                </Link>
-              ) : null}
-              <Link className="button ghost" href="/resources">
-                {t("nav.resources")}
-              </Link>
-              <Link className="button ghost" href="/notices">
-                {t("nav.notices")}
-              </Link>
-              <Link className="button ghost" href="/documents">
-                {t("nav.documents")}
-              </Link>
-              {session.permissions.includes("support-points:read") ? (
-                <Link className="button ghost" href="/support-points/manage">
-                  {t("nav.supportPoints")}
-                </Link>
-              ) : null}
-              {session.permissions.includes("admin:manage") ? (
-                <Link className="button ghost" href="/team">
-                  {t("nav.team")}
-                </Link>
-              ) : null}
-              {session.permissions.includes("admin:manage") ? (
-                <>
-                  <Link className="button ghost" href="/settings">
-                    {t("nav.settings")}
-                  </Link>
-                  <Link className="button ghost" href="/audit">
-                    {t("nav.audit")}
-                  </Link>
-                </>
-              ) : null}
-              {session.platformAdmin ? (
-                <Link className="button ghost" href="/platform">
-                  {t("nav.platform")}
-                </Link>
-              ) : null}
-              <form action="/api/auth/logout" method="post">
-                <button className="button ghost" type="submit">
-                  {t("common.signOut")}
-                </button>
-              </form>
-            </>
-          ) : (
-            <Link className="button" href="/login">
-              {t("common.signIn")}
-            </Link>
-          )}
-        </nav>
-      </header>
+        </header>
 
-      <section className="card" aria-labelledby="notices-heading">
-        <h2 id="notices-heading">{t("home.publicNotices")}</h2>
-        {publicNotices.items.length === 0 ? (
-          <p className="muted">{t("home.noPublicNotices")}</p>
-        ) : (
-          <ul className="notice-list">
-            {publicNotices.items.map((notice) => (
-              <li key={notice.id} className="notice">
-                <div className="incident-main">
-                  <span className={`severity severity-${notice.severity}`}>
-                    {notice.severity}
-                  </span>
-                  <strong>{notice.title}</strong>
-                </div>
-                <p>{notice.body}</p>
-                <span className="muted">
-                  {notice.publishedAt
-                    ? t("home.noticePublished", {
-                        date: noticeDate(notice.publishedAt),
-                        endsAt: notice.endsAt
-                          ? noticeDate(notice.endsAt)
-                          : "none",
-                      })
-                    : t("home.noticeFrom", {
-                        date: noticeDate(notice.startsAt),
-                        endsAt: notice.endsAt
-                          ? noticeDate(notice.endsAt)
-                          : "none",
-                      })}
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-
-      <section className="card" aria-labelledby="public-documents-heading">
-        <h2 id="public-documents-heading">{t("home.publicDocuments")}</h2>
-        {publicDocuments.items.length === 0 ? (
-          <p className="muted">{t("home.noPublicDocuments")}</p>
-        ) : (
-          <ul className="resource-list">
-            {publicDocuments.items.map((document) => (
-              <li key={document.id} className="resource-item">
-                <div className="resource-main">
-                  <span className="badge">{document.category}</span>
-                  <strong>{document.title}</strong>
-                  <span className="muted">{document.filename}</span>
-                </div>
-                <a className="button ghost" href={document.url}>
-                  {t("home.download")}
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-
-      {session ? (
-        <section className="card">
-          <div className="card-header">
-            <div>
-              <h2>{t("dashboard.feedTitle")}</h2>
-              <p className="muted">
-                {session.displayName} · {session.email}
+        <section className="edition-block">
+          <CivicSectionHeader title={t("home.publicNotices")} />
+          {leadNotice ? (
+            <article className="lead-record">
+              <div className="record-heading">
+                <h3 className="lead-title">{leadNotice.title}</h3>
+                <CivicStatusStamp tone={NOTICE_TONES[leadNotice.severity]}>
+                  {leadNotice.severity}
+                </CivicStatusStamp>
+              </div>
+              <p className="lead-body">{leadNotice.body}</p>
+              <p className="record-byline">
+                <span>{tenant.name}</span>
+                <span>{dateLine(leadNotice)}</span>
               </p>
-            </div>
-            <span className="badge">{session.role.replace("_", " ")}</span>
-          </div>
-          <OperationalFeed
-            initialIncidents={incidents}
-            realtimePort={realtimePort()}
-            canWrite={canWrite(session)}
+            </article>
+          ) : null}
+          {otherNotices.length > 0 ? (
+            <ul className="article-list">
+              {otherNotices.map((notice) => (
+                <li key={notice.id}>
+                  <article className="ruled-article">
+                    <div className="record-heading">
+                      <h3>{notice.title}</h3>
+                      <CivicStatusStamp tone={NOTICE_TONES[notice.severity]}>
+                        {notice.severity}
+                      </CivicStatusStamp>
+                    </div>
+                    <p>{notice.body}</p>
+                    <p className="record-byline">
+                      <span>{tenant.name}</span>
+                      <span>{dateLine(notice)}</span>
+                    </p>
+                  </article>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {leadNotice ? null : (
+            <p className="muted">{t("home.noPublicNotices")}</p>
+          )}
+        </section>
+
+        <section className="edition-block">
+          <CivicSectionHeader title={t("home.publicDocuments")} />
+          {publicDocuments.items.length === 0 ? (
+            <p className="muted">{t("home.noPublicDocuments")}</p>
+          ) : (
+            <CivicRecordList>
+              {publicDocuments.items.map((document) => (
+                <CivicRecordRow
+                  key={document.id}
+                  title={document.title}
+                  stamp={
+                    <CivicStatusStamp tone="neutral">
+                      {document.category}
+                    </CivicStatusStamp>
+                  }
+                  metadata={document.filename}
+                  actions={
+                    <a className="button ghost" href={document.url}>
+                      {t("home.download")}
+                    </a>
+                  }
+                />
+              ))}
+            </CivicRecordList>
+          )}
+        </section>
+
+        <section className="edition-block">
+          <CivicSectionHeader
+            title={t("portal.supportTitle")}
+            description={t("supportPoints.publicBody")}
           />
+          {hasContacts ? (
+            <dl className="support-contacts">
+              {tenantInfo?.emergencyPhone ? (
+                <div>
+                  <dt>{t("fields.emergencyPhone")}</dt>
+                  <dd>
+                    <a href={`tel:${tenantInfo.emergencyPhone}`}>
+                      {tenantInfo.emergencyPhone}
+                    </a>
+                  </dd>
+                </div>
+              ) : null}
+              {tenantInfo?.email ? (
+                <div>
+                  <dt>{t("fields.publicEmail")}</dt>
+                  <dd>
+                    <a href={`mailto:${tenantInfo.email}`}>
+                      {tenantInfo.email}
+                    </a>
+                  </dd>
+                </div>
+              ) : null}
+              {tenantInfo?.website ? (
+                <div>
+                  <dt>{t("fields.website")}</dt>
+                  <dd>
+                    <a href={tenantInfo.website}>{tenantInfo.website}</a>
+                  </dd>
+                </div>
+              ) : null}
+              {tenantInfo?.address ? (
+                <div>
+                  <dt>{t("fields.address")}</dt>
+                  <dd>{tenantInfo.address}</dd>
+                </div>
+              ) : null}
+            </dl>
+          ) : (
+            <p className="muted">{t("portal.noContacts")}</p>
+          )}
+          <p className="edition-links">
+            <Link href="/support-points">{t("supportPoints.title")}</Link>
+            <Link href="/risks">{t("risks.catalogueTitle")}</Link>
+          </p>
         </section>
-      ) : (
-        <section className="card">
-          <h2>{t("home.staffArea")}</h2>
-          <p>{t("home.staffAreaBody")}</p>
-        </section>
-      )}
-    </main>
+      </main>
+      <CivicMarginRail
+        label={t("portal.railLabel")}
+        entries={[
+          {
+            label: t("portal.editionDate"),
+            value: (
+              <time dateTime={editionDate.toISOString()}>
+                {formatDate(locale, editionDate)}
+              </time>
+            ),
+          },
+          { label: t("portal.issuingAuthority"), value: tenant.name },
+          {
+            label: t("portal.references"),
+            value: formatNumber(
+              locale,
+              publicNotices.items.length + publicDocuments.items.length,
+            ),
+          },
+        ]}
+      />
+    </>
   );
 }

@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Pašvaldības operāciju un sabiedriskās informācijas platforma",
+    "skipToContent": "Pāriet uz saturu",
     "signIn": "Pierakstīties",
     "signOut": "Izrakstīties",
     "backToDashboard": "Atpakaļ uz vadības paneli",
@@ -72,7 +73,6 @@
   },
   "nav": {
     "home": "Sākums",
-    "dashboard": "Vadības panelis",
     "map": "Karte",
     "operationalMap": "Operatīvā karte",
     "territorial": "Teritoriālais",
@@ -85,7 +85,9 @@
     "settings": "Iestatījumi",
     "audit": "Audits",
     "platform": "Platforma",
-    "publicList": "Publiskais saraksts"
+    "publicList": "Publiskais saraksts",
+    "workspace": "Darbvieta",
+    "menu": "Izvēlne"
   },
   "home": {
     "unknownMunicipalityHint": "Šī adrese nav saistīta ar nevienu pašvaldību. Pārbaudiet URL vai sazinieties ar pašvaldības administratoru.",
@@ -96,17 +98,24 @@
     "noticeFrom": "No {date} UTC{endsAt, select, none {} other { · līdz {endsAt} UTC}}",
     "publicDocuments": "Publiskie dokumenti",
     "noPublicDocuments": "Vēl neviens dokuments nav publicēts.",
-    "download": "Lejupielādēt",
-    "staffArea": "Pašvaldības darbinieku zona",
-    "staffAreaBody": "Pierakstieties ar savas pašvaldības kontu, lai skatītu operatīvo paneli un tiešraides incidentu atjauninājumus."
+    "download": "Lejupielādēt"
   },
   "login": {
     "body": "Izmantojiet savas pašvaldības izsniegto kontu.",
     "failed": "Pierakstīšanās neizdevās",
-    "signingIn": "Pierakstās…"
+    "signingIn": "Pierakstās…",
+    "backToPortal": "Atgriezties uz publisko portālu"
   },
   "dashboard": {
-    "feedTitle": "Operatīvā plūsma"
+    "feedTitle": "Operatīvā plūsma",
+    "sections": "Sadaļas",
+    "municipality": "Pašvaldība",
+    "activeIncidents": "Aktīvie incidenti",
+    "pendingAssessments": "Gaidošie novērtējumi",
+    "incidentsAtLoad": "Incidenti ielādes laikā",
+    "lastUpdate": "Pēdējais atjauninājums",
+    "records": "Ieraksti",
+    "members": "Dalībnieki"
   },
   "incidents": {
     "title": "Incidents",
@@ -128,7 +137,8 @@
     "noAssignments": "Nav piešķirtu resursu.",
     "assignResource": "Piešķirt resursu",
     "assignFailed": "Neizdevās piešķirt resursu",
-    "unassignFailed": "Neizdevās noņemt resursu"
+    "unassignFailed": "Neizdevās noņemt resursu",
+    "railLabel": "Notikuma ieraksts"
   },
   "resources": {
     "title": "Resursi",
@@ -183,7 +193,9 @@
       "fireStation": "Ugunsdzēsēju depo",
       "policeStation": "Policijas iecirkņi",
       "other": "Citi atbalsta punkti"
-    }
+    },
+    "railLabel": "Kataloga informācija",
+    "listed": "Uzskaitītās vietas"
   },
   "map": {
     "title": "Operatīvā karte",
@@ -201,7 +213,8 @@
     "featuresHeading": "Skata logā redzamie elementi",
     "noLayers": "Vēl nav slāņu. Importējiet GeoJSON, izmantojot ģeotelpisko API, lai aizpildītu karti.",
     "noFeatures": "Šajā skata logā nav elementu.",
-    "noProperties": "nav īpašību"
+    "noProperties": "nav īpašību",
+    "railLabel": "Kartes informācija"
   },
   "territorial": {
     "title": "Teritoriālie novērtējumi",
@@ -271,7 +284,13 @@
     "draftRequired": "Vispirms uzzīmējiet kartē vismaz trīs punktus vai ielīmējiet GeoJSON daudzstūri.",
     "createFailed": "Neizdevās izveidot novērtējumu",
     "updateFailed": "Neizdevās atjaunināt novērtējumu",
-    "retryFailed": "Neizdevās atkārtot analīzi"
+    "retryFailed": "Neizdevās atkārtot analīzi",
+    "railLabel": "Novērtējuma ieraksts",
+    "railSelection": "Atlase",
+    "railDraft": "Melnraksts – ieraksts nav atlasīts",
+    "railAnalysis": "Analīze",
+    "draftTools": "Zīmēšanas rīki",
+    "lifecycle": "Dzīves cikls"
   },
   "documents": {
     "title": "Dokumenti",
@@ -392,6 +411,21 @@
     "unknownMunicipalityBody": "Šī adrese nav saistīta ar pašvaldību.",
     "serviceUnavailable": "Pakalpojums nav pieejams",
     "serviceSuspended": "Šīs pašvaldības platforma pašlaik ir apturēta.",
-    "networkTryAgain": "Tīkla kļūda. Mēģiniet vēlreiz."
+    "networkTryAgain": "Tīkla kļūda. Mēģiniet vēlreiz.",
+    "sessionExpired": "Jūsu sesiju neizdevās pārbaudīt. Pierakstieties vēlreiz."
+  },
+  "portal": {
+    "frontLabel": "Publicētais izdevums",
+    "railLabel": "Izdevuma informācija",
+    "editionDate": "Izdevuma datums",
+    "issuingAuthority": "Izdevējs",
+    "references": "Atsauces",
+    "supportTitle": "Atbalsts un ārkārtas situācijas",
+    "noContacts": "Ārkārtas kontakts nav publicēts."
+  },
+  "recordRail": {
+    "version": "Versija",
+    "viewport": "Skats",
+    "reference": "Atsauce"
   }
 }

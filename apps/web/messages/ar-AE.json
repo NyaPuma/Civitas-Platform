@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "منصة العمليات البلدية والمعلومات العامة",
+    "skipToContent": "تخطَّ إلى المحتوى",
     "signIn": "تسجيل الدخول",
     "signOut": "تسجيل الخروج",
     "backToDashboard": "العودة إلى لوحة التحكم",
@@ -72,7 +73,6 @@
   },
   "nav": {
     "home": "الرئيسية",
-    "dashboard": "لوحة التحكم",
     "map": "الخريطة",
     "operationalMap": "الخريطة التشغيلية",
     "territorial": "الإقليمي",
@@ -85,7 +85,9 @@
     "settings": "الإعدادات",
     "audit": "التدقيق",
     "platform": "المنصة",
-    "publicList": "القائمة العامة"
+    "publicList": "القائمة العامة",
+    "workspace": "مساحة العمل",
+    "menu": "القائمة"
   },
   "home": {
     "unknownMunicipalityHint": "هذا العنوان غير مرتبط بأي بلدية. تحقق من عنوان URL أو اتصل بمسؤول البلدية.",
@@ -96,17 +98,24 @@
     "noticeFrom": "من {date} UTC{endsAt, select, none {} other { · حتى {endsAt} UTC}}",
     "publicDocuments": "المستندات العامة",
     "noPublicDocuments": "لم تُنشر أي مستندات بعد.",
-    "download": "تنزيل",
-    "staffArea": "منطقة موظفي البلدية",
-    "staffAreaBody": "سجّل الدخول بحساب البلدية الخاص بك لعرض لوحة العمليات والتحديثات المباشرة للحوادث."
+    "download": "تنزيل"
   },
   "login": {
     "body": "استخدم الحساب الذي أصدرته بلديتك.",
     "failed": "فشل تسجيل الدخول",
-    "signingIn": "جارٍ تسجيل الدخول…"
+    "signingIn": "جارٍ تسجيل الدخول…",
+    "backToPortal": "العودة إلى البوابة العامة"
   },
   "dashboard": {
-    "feedTitle": "موجز العمليات"
+    "feedTitle": "موجز العمليات",
+    "sections": "الأقسام",
+    "municipality": "البلدية",
+    "activeIncidents": "الحوادث النشطة",
+    "pendingAssessments": "التقييمات قيد الانتظار",
+    "incidentsAtLoad": "الحوادث عند التحميل",
+    "lastUpdate": "آخر تحديث",
+    "records": "السجلات",
+    "members": "الأعضاء"
   },
   "incidents": {
     "title": "الحادث",
@@ -128,7 +137,8 @@
     "noAssignments": "لم تُخصَّص أي موارد.",
     "assignResource": "تعيين مورد",
     "assignFailed": "تعذّر تعيين المورد",
-    "unassignFailed": "تعذّر إزالة المورد"
+    "unassignFailed": "تعذّر إزالة المورد",
+    "railLabel": "سجل الحادث"
   },
   "resources": {
     "title": "الموارد",
@@ -183,7 +193,9 @@
       "fireStation": "محطات الإطفاء",
       "policeStation": "مراكز الشرطة",
       "other": "نقاط دعم أخرى"
-    }
+    },
+    "railLabel": "تفاصيل الدليل",
+    "listed": "النقاط المدرجة"
   },
   "map": {
     "title": "الخريطة التشغيلية",
@@ -201,7 +213,8 @@
     "featuresHeading": "المعالم في العرض",
     "noLayers": "لا توجد طبقات بعد. استورد GeoJSON عبر واجهة API الجغرافية لملء الخريطة.",
     "noFeatures": "لا توجد معالم في إطار العرض هذا.",
-    "noProperties": "لا خصائص"
+    "noProperties": "لا خصائص",
+    "railLabel": "تفاصيل الخريطة"
   },
   "territorial": {
     "title": "التقييمات الإقليمية",
@@ -271,7 +284,13 @@
     "draftRequired": "ارسم ثلاث نقاط على الأقل على الخريطة أو الصق مضلع GeoJSON أولًا.",
     "createFailed": "تعذّر إنشاء التقييم",
     "updateFailed": "تعذّر تحديث التقييم",
-    "retryFailed": "تعذّرت إعادة محاولة التحليل"
+    "retryFailed": "تعذّرت إعادة محاولة التحليل",
+    "railLabel": "سجل التقييم",
+    "railSelection": "التحديد",
+    "railDraft": "مسودة – لم يتم تحديد سجل",
+    "railAnalysis": "التحليل",
+    "draftTools": "أدوات الرسم",
+    "lifecycle": "دورة الحياة"
   },
   "documents": {
     "title": "المستندات",
@@ -392,6 +411,21 @@
     "unknownMunicipalityBody": "هذا العنوان غير مرتبط بأي بلدية.",
     "serviceUnavailable": "الخدمة غير متاحة",
     "serviceSuspended": "منصة هذه البلدية معلّقة حاليًا.",
-    "networkTryAgain": "خطأ في الشبكة. حاول مجددًا."
+    "networkTryAgain": "خطأ في الشبكة. حاول مجددًا.",
+    "sessionExpired": "تعذّر التحقق من جلستك. سجّل الدخول مرة أخرى."
+  },
+  "portal": {
+    "frontLabel": "النسخة المنشورة",
+    "railLabel": "تفاصيل الإصدار",
+    "editionDate": "تاريخ الإصدار",
+    "issuingAuthority": "الجهة المُصدِرة",
+    "references": "المراجع",
+    "supportTitle": "الدعم والطوارئ",
+    "noContacts": "لم يتم نشر أي جهة اتصال للطوارئ."
+  },
+  "recordRail": {
+    "version": "الإصدار",
+    "viewport": "نطاق العرض",
+    "reference": "المرجع"
   }
 }

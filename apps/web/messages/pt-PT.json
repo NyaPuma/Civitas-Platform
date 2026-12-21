@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Plataforma de operações municipais e informação pública",
+    "skipToContent": "Saltar para o conteúdo",
     "signIn": "Iniciar sessão",
     "signOut": "Terminar sessão",
     "backToDashboard": "Voltar ao painel",
@@ -72,7 +73,6 @@
   },
   "nav": {
     "home": "Início",
-    "dashboard": "Painel",
     "map": "Mapa",
     "operationalMap": "Mapa operacional",
     "territorial": "Territorial",
@@ -85,7 +85,9 @@
     "settings": "Definições",
     "audit": "Auditoria",
     "platform": "Plataforma",
-    "publicList": "Lista pública"
+    "publicList": "Lista pública",
+    "workspace": "Espaço de trabalho",
+    "menu": "Menu"
   },
   "home": {
     "unknownMunicipalityHint": "Este endereço não está associado a um município. Verifique o URL ou contacte o administrador municipal.",
@@ -96,17 +98,24 @@
     "noticeFrom": "Desde {date} UTC{endsAt, select, none {} other { · até {endsAt} UTC}}",
     "publicDocuments": "Documentos públicos",
     "noPublicDocuments": "Ainda não foi publicado qualquer documento.",
-    "download": "Transferir",
-    "staffArea": "Área reservada aos serviços municipais",
-    "staffAreaBody": "Inicie sessão com a conta do seu município para ver o painel operacional e as atualizações de incidentes em tempo real."
+    "download": "Transferir"
   },
   "login": {
     "body": "Utilize a conta emitida pelo seu município.",
     "failed": "Não foi possível iniciar sessão",
-    "signingIn": "A iniciar sessão…"
+    "signingIn": "A iniciar sessão…",
+    "backToPortal": "Voltar ao portal público"
   },
   "dashboard": {
-    "feedTitle": "Fluxo operacional"
+    "feedTitle": "Fluxo operacional",
+    "sections": "Secções",
+    "municipality": "Município",
+    "activeIncidents": "Incidentes ativos",
+    "pendingAssessments": "Avaliações pendentes",
+    "incidentsAtLoad": "Incidentes no carregamento",
+    "lastUpdate": "Última atualização",
+    "records": "Registos",
+    "members": "Membros"
   },
   "incidents": {
     "title": "Incidente",
@@ -128,7 +137,8 @@
     "noAssignments": "Não existem recursos atribuídos.",
     "assignResource": "Atribuir recurso",
     "assignFailed": "Não foi possível atribuir o recurso",
-    "unassignFailed": "Não foi possível remover o recurso"
+    "unassignFailed": "Não foi possível remover o recurso",
+    "railLabel": "Registo de incidente"
   },
   "resources": {
     "title": "Recursos",
@@ -183,7 +193,9 @@
       "fireStation": "Quartéis de bombeiros",
       "policeStation": "Esquadras de polícia",
       "other": "Outros pontos de apoio"
-    }
+    },
+    "railLabel": "Detalhes do diretório",
+    "listed": "Pontos listados"
   },
   "map": {
     "title": "Mapa operacional",
@@ -201,7 +213,8 @@
     "featuresHeading": "Elementos em vista",
     "noLayers": "Ainda não existem camadas. Importe GeoJSON através da API geoespacial para preencher o mapa.",
     "noFeatures": "Não existem elementos nesta área visível.",
-    "noProperties": "sem propriedades"
+    "noProperties": "sem propriedades",
+    "railLabel": "Detalhes do mapa"
   },
   "territorial": {
     "title": "Avaliações territoriais",
@@ -271,7 +284,13 @@
     "draftRequired": "Desenhe pelo menos três pontos no mapa ou cole primeiro um polígono GeoJSON.",
     "createFailed": "Não foi possível criar a avaliação",
     "updateFailed": "Não foi possível atualizar a avaliação",
-    "retryFailed": "Não foi possível repetir a análise"
+    "retryFailed": "Não foi possível repetir a análise",
+    "railLabel": "Registo de avaliação",
+    "railSelection": "Seleção",
+    "railDraft": "Rascunho – nenhum registo selecionado",
+    "railAnalysis": "Análise",
+    "draftTools": "Ferramentas de desenho",
+    "lifecycle": "Ciclo de vida"
   },
   "documents": {
     "title": "Documentos",
@@ -392,6 +411,21 @@
     "unknownMunicipalityBody": "Este endereço não está associado a um município.",
     "serviceUnavailable": "Serviço indisponível",
     "serviceSuspended": "A plataforma deste município está atualmente suspensa.",
-    "networkTryAgain": "Erro de rede. Tente novamente."
+    "networkTryAgain": "Erro de rede. Tente novamente.",
+    "sessionExpired": "Não foi possível validar a sua sessão. Volte a iniciar sessão."
+  },
+  "portal": {
+    "frontLabel": "Edição publicada",
+    "railLabel": "Detalhes da edição",
+    "editionDate": "Data da edição",
+    "issuingAuthority": "Autoridade emissora",
+    "references": "Referências",
+    "supportTitle": "Apoio e emergência",
+    "noContacts": "Não foi publicado nenhum contacto de emergência."
+  },
+  "recordRail": {
+    "version": "Versão",
+    "viewport": "Área de visualização",
+    "reference": "Referência"
   }
 }

@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Plattform för kommunal verksamhet och offentlig information",
+    "skipToContent": "Hoppa till innehåll",
     "signIn": "Logga in",
     "signOut": "Logga ut",
     "backToDashboard": "Tillbaka till instrumentpanelen",
@@ -72,7 +73,6 @@
   },
   "nav": {
     "home": "Hem",
-    "dashboard": "Instrumentpanel",
     "map": "Karta",
     "operationalMap": "Operativ karta",
     "territorial": "Territorial",
@@ -85,7 +85,9 @@
     "settings": "Inställningar",
     "audit": "Revision",
     "platform": "Plattform",
-    "publicList": "Offentlig lista"
+    "publicList": "Offentlig lista",
+    "workspace": "Arbetsyta",
+    "menu": "Meny"
   },
   "home": {
     "unknownMunicipalityHint": "Den här adressen är inte kopplad till en kommun. Kontrollera webbadressen eller kontakta kommunens administratör.",
@@ -96,17 +98,24 @@
     "noticeFrom": "Från {date} UTC{endsAt, select, none {} other { · till {endsAt} UTC}}",
     "publicDocuments": "Offentliga dokument",
     "noPublicDocuments": "Inga dokument har publicerats ännu.",
-    "download": "Ladda ned",
-    "staffArea": "Område för kommunens personal",
-    "staffAreaBody": "Logga in med ditt kommunala konto för att se den operativa instrumentpanelen och direkta incidentuppdateringar."
+    "download": "Ladda ned"
   },
   "login": {
     "body": "Använd kontot som din kommun har utfärdat.",
     "failed": "Inloggningen misslyckades",
-    "signingIn": "Loggar in…"
+    "signingIn": "Loggar in…",
+    "backToPortal": "Tillbaka till den offentliga portalen"
   },
   "dashboard": {
-    "feedTitle": "Operativt flöde"
+    "feedTitle": "Operativt flöde",
+    "sections": "Avsnitt",
+    "municipality": "Kommun",
+    "activeIncidents": "Aktiva incidenter",
+    "pendingAssessments": "Väntande bedömningar",
+    "incidentsAtLoad": "Incidenter vid inläsning",
+    "lastUpdate": "Senaste uppdatering",
+    "records": "Poster",
+    "members": "Medlemmar"
   },
   "incidents": {
     "title": "Incident",
@@ -128,7 +137,8 @@
     "noAssignments": "Inga resurser tilldelade.",
     "assignResource": "Tilldela resurs",
     "assignFailed": "Det gick inte att tilldela resursen",
-    "unassignFailed": "Det gick inte att ta bort resursen"
+    "unassignFailed": "Det gick inte att ta bort resursen",
+    "railLabel": "Händelsepost"
   },
   "resources": {
     "title": "Resurser",
@@ -183,7 +193,9 @@
       "fireStation": "Brandstationer",
       "policeStation": "Polisstationer",
       "other": "Andra stödpunkter"
-    }
+    },
+    "railLabel": "Uppgifter om katalogen",
+    "listed": "Listade platser"
   },
   "map": {
     "title": "Operativ karta",
@@ -201,7 +213,8 @@
     "featuresHeading": "Objekt i vyn",
     "noLayers": "Inga lager ännu. Importera GeoJSON via det geospatiala API:et för att fylla kartan.",
     "noFeatures": "Inga objekt i det här visningsområdet.",
-    "noProperties": "inga egenskaper"
+    "noProperties": "inga egenskaper",
+    "railLabel": "Kartinformation"
   },
   "territorial": {
     "title": "Territoriella bedömningar",
@@ -271,7 +284,13 @@
     "draftRequired": "Rita minst tre punkter på kartan eller klistra in en GeoJSON-polygon först.",
     "createFailed": "Det gick inte att skapa bedömningen",
     "updateFailed": "Det gick inte att uppdatera bedömningen",
-    "retryFailed": "Det gick inte att göra om analysen"
+    "retryFailed": "Det gick inte att göra om analysen",
+    "railLabel": "Bedömningspost",
+    "railSelection": "Val",
+    "railDraft": "Utkast – ingen post vald",
+    "railAnalysis": "Analys",
+    "draftTools": "Ritverktyg",
+    "lifecycle": "Livscykel"
   },
   "documents": {
     "title": "Dokument",
@@ -392,6 +411,21 @@
     "unknownMunicipalityBody": "Den här adressen är inte kopplad till någon kommun.",
     "serviceUnavailable": "Tjänsten är otillgänglig",
     "serviceSuspended": "Den här kommunens plattform är för närvarande avstängd.",
-    "networkTryAgain": "Nätverksfel. Försök igen."
+    "networkTryAgain": "Nätverksfel. Försök igen.",
+    "sessionExpired": "Din session kunde inte verifieras. Logga in igen."
+  },
+  "portal": {
+    "frontLabel": "Publicerad utgåva",
+    "railLabel": "Utgåvauppgifter",
+    "editionDate": "Utgåvdatum",
+    "issuingAuthority": "Utgivare",
+    "references": "Referenser",
+    "supportTitle": "Stöd och nödsituationer",
+    "noContacts": "Ingen nödkontakt har publicerats."
+  },
+  "recordRail": {
+    "version": "Version",
+    "viewport": "Vy",
+    "reference": "Referens"
   }
 }

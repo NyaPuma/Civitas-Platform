@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Plataforma d'operacions municipals i informació pública",
+    "skipToContent": "Vés al contingut",
     "signIn": "Inicia la sessió",
     "signOut": "Tanca la sessió",
     "backToDashboard": "Torna al tauler",
@@ -72,7 +73,6 @@
   },
   "nav": {
     "home": "Inici",
-    "dashboard": "Tauler",
     "map": "Mapa",
     "operationalMap": "Mapa operatiu",
     "territorial": "Territori",
@@ -85,7 +85,9 @@
     "settings": "Configuració",
     "audit": "Auditoria",
     "platform": "Plataforma",
-    "publicList": "Llista pública"
+    "publicList": "Llista pública",
+    "workspace": "Espai de treball",
+    "menu": "Menú"
   },
   "home": {
     "unknownMunicipalityHint": "Aquesta adreça no està vinculada a cap municipi. Comprova l'URL o contacta amb l'administrador municipal.",
@@ -96,17 +98,24 @@
     "noticeFrom": "Des de {date} UTC{endsAt, select, none {} other { · fins a {endsAt} UTC}}",
     "publicDocuments": "Documents públics",
     "noPublicDocuments": "Encara no s'ha publicat cap document.",
-    "download": "Descarrega",
-    "staffArea": "Àrea per al personal municipal",
-    "staffAreaBody": "Inicia la sessió amb el compte del teu municipi per veure el tauler operatiu i les actualitzacions d'incidents en directe."
+    "download": "Descarrega"
   },
   "login": {
     "body": "Utilitza el compte emès pel teu municipi.",
     "failed": "No s'ha pogut iniciar la sessió",
-    "signingIn": "S'està iniciant la sessió…"
+    "signingIn": "S'està iniciant la sessió…",
+    "backToPortal": "Torna al portal públic"
   },
   "dashboard": {
-    "feedTitle": "Fil operatiu"
+    "feedTitle": "Fil operatiu",
+    "sections": "Seccions",
+    "municipality": "Municipi",
+    "activeIncidents": "Incidents actius",
+    "pendingAssessments": "Avaluacions pendents",
+    "incidentsAtLoad": "Incidents en carregar",
+    "lastUpdate": "Darrera actualització",
+    "records": "Registres",
+    "members": "Membres"
   },
   "incidents": {
     "title": "Incident",
@@ -128,7 +137,8 @@
     "noAssignments": "No hi ha cap recurs assignat.",
     "assignResource": "Assigna un recurs",
     "assignFailed": "No s'ha pogut assignar el recurs",
-    "unassignFailed": "No s'ha pogut eliminar el recurs"
+    "unassignFailed": "No s'ha pogut eliminar el recurs",
+    "railLabel": "Registre d'incident"
   },
   "resources": {
     "title": "Recursos",
@@ -183,7 +193,9 @@
       "fireStation": "Parcs de bombers",
       "policeStation": "Comissaries de policia",
       "other": "Altres punts de suport"
-    }
+    },
+    "railLabel": "Detalls del directori",
+    "listed": "Punts llistats"
   },
   "map": {
     "title": "Mapa operatiu",
@@ -201,7 +213,8 @@
     "featuresHeading": "Elements a la vista",
     "noLayers": "Encara no hi ha capes. Importa GeoJSON a través de l'API geoespacial per omplir el mapa.",
     "noFeatures": "No hi ha elements en aquesta finestra.",
-    "noProperties": "sense propietats"
+    "noProperties": "sense propietats",
+    "railLabel": "Detalls del mapa"
   },
   "territorial": {
     "title": "Avaluacions territorials",
@@ -271,7 +284,13 @@
     "draftRequired": "Dibuixa almenys tres punts al mapa o enganxa primer un polígon GeoJSON.",
     "createFailed": "No s'ha pogut crear l'avaluació",
     "updateFailed": "No s'ha pogut actualitzar l'avaluació",
-    "retryFailed": "No s'ha pogut tornar a provar l'anàlisi"
+    "retryFailed": "No s'ha pogut tornar a provar l'anàlisi",
+    "railLabel": "Registre d'avaluació",
+    "railSelection": "Selecció",
+    "railDraft": "Esborrany – cap registre seleccionat",
+    "railAnalysis": "Anàlisi",
+    "draftTools": "Eines de dibuix",
+    "lifecycle": "Cicle de vida"
   },
   "documents": {
     "title": "Documents",
@@ -392,6 +411,21 @@
     "unknownMunicipalityBody": "Aquesta adreça no està vinculada a cap municipi.",
     "serviceUnavailable": "Servei no disponible",
     "serviceSuspended": "La plataforma d'aquest municipi està suspesa actualment.",
-    "networkTryAgain": "Error de xarxa. Torna-ho a provar."
+    "networkTryAgain": "Error de xarxa. Torna-ho a provar.",
+    "sessionExpired": "No s'ha pogut verificar la sessió. Inicieu la sessió de nou."
+  },
+  "portal": {
+    "frontLabel": "Edició publicada",
+    "railLabel": "Detalls de l'edició",
+    "editionDate": "Data de l'edició",
+    "issuingAuthority": "Autoritat emissora",
+    "references": "Referències",
+    "supportTitle": "Suport i emergències",
+    "noContacts": "No s'ha publicat cap contacte d'emergència."
+  },
+  "recordRail": {
+    "version": "Versió",
+    "viewport": "Àrea de visualització",
+    "reference": "Referència"
   }
 }

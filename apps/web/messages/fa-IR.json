@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "پلتفرم عملیات شهرداری و اطلاعات عمومی",
+    "skipToContent": "رفتن به محتوا",
     "signIn": "ورود",
     "signOut": "خروج",
     "backToDashboard": "بازگشت به داشبورد",
@@ -72,7 +73,6 @@
   },
   "nav": {
     "home": "خانه",
-    "dashboard": "داشبورد",
     "map": "نقشه",
     "operationalMap": "نقشه عملیاتی",
     "territorial": "سرزمینی",
@@ -85,7 +85,9 @@
     "settings": "تنظیمات",
     "audit": "حسابرسی",
     "platform": "پلتفرم",
-    "publicList": "فهرست عمومی"
+    "publicList": "فهرست عمومی",
+    "workspace": "فضای کاری",
+    "menu": "منو"
   },
   "home": {
     "unknownMunicipalityHint": "این نشانی به هیچ شهرداری مرتبط نیست. نشانی اینترنتی را بررسی کنید یا با مدیر شهرداری تماس بگیرید.",
@@ -96,17 +98,24 @@
     "noticeFrom": "از {date} UTC{endsAt, select, none {} other { · تا {endsAt} UTC}}",
     "publicDocuments": "اسناد عمومی",
     "noPublicDocuments": "هنوز هیچ سندی منتشر نشده است.",
-    "download": "دانلود",
-    "staffArea": "بخش کارکنان شهرداری",
-    "staffAreaBody": "با حساب شهرداری خود وارد شوید تا داشبورد عملیاتی و به‌روزرسانی‌های زنده حوادث را ببینید."
+    "download": "دانلود"
   },
   "login": {
     "body": "از حسابی استفاده کنید که شهرداری شما صادر کرده است.",
     "failed": "ورود ناموفق بود",
-    "signingIn": "در حال ورود…"
+    "signingIn": "در حال ورود…",
+    "backToPortal": "بازگشت به درگاه عمومی"
   },
   "dashboard": {
-    "feedTitle": "خوراک عملیاتی"
+    "feedTitle": "خوراک عملیاتی",
+    "sections": "بخش‌ها",
+    "municipality": "شهرداری",
+    "activeIncidents": "حوادث فعال",
+    "pendingAssessments": "ارزیابی‌های در انتظار",
+    "incidentsAtLoad": "حوادث هنگام بارگذاری",
+    "lastUpdate": "آخرین به‌روزرسانی",
+    "records": "سوابق",
+    "members": "اعضا"
   },
   "incidents": {
     "title": "حادثه",
@@ -128,7 +137,8 @@
     "noAssignments": "هیچ منبعی تخصیص داده نشده است.",
     "assignResource": "تخصیص منبع",
     "assignFailed": "منبع تخصیص داده نشد",
-    "unassignFailed": "منبع حذف نشد"
+    "unassignFailed": "منبع حذف نشد",
+    "railLabel": "سابقه حادثه"
   },
   "resources": {
     "title": "منابع",
@@ -183,7 +193,9 @@
       "fireStation": "ایستگاه‌های آتش‌نشانی",
       "policeStation": "کلانتری‌ها",
       "other": "سایر نقاط پشتیبانی"
-    }
+    },
+    "railLabel": "جزئیات فهرست",
+    "listed": "نقاط فهرست‌شده"
   },
   "map": {
     "title": "نقشه عملیاتی",
@@ -201,7 +213,8 @@
     "featuresHeading": "عارضه‌های در نما",
     "noLayers": "هنوز لایه‌ای وجود ندارد. برای پر کردن نقشه، GeoJSON را از طریق API مکانی وارد کنید.",
     "noFeatures": "هیچ عارضه‌ای در این محدوده نما وجود ندارد.",
-    "noProperties": "بدون ویژگی"
+    "noProperties": "بدون ویژگی",
+    "railLabel": "جزئیات نقشه"
   },
   "territorial": {
     "title": "ارزیابی‌های سرزمینی",
@@ -271,7 +284,13 @@
     "draftRequired": "ابتدا حداقل سه نقطه روی نقشه رسم کنید یا یک چندضلعی GeoJSON جای‌گذاری کنید.",
     "createFailed": "ارزیابی ایجاد نشد",
     "updateFailed": "ارزیابی به‌روزرسانی نشد",
-    "retryFailed": "تلاش مجدد تحلیل انجام نشد"
+    "retryFailed": "تلاش مجدد تحلیل انجام نشد",
+    "railLabel": "سابقه ارزیابی",
+    "railSelection": "انتخاب",
+    "railDraft": "پیش‌نویس – هیچ سابقه‌ای انتخاب نشده است",
+    "railAnalysis": "تحلیل",
+    "draftTools": "ابزارهای ترسیم",
+    "lifecycle": "چرخه عمر"
   },
   "documents": {
     "title": "اسناد",
@@ -392,6 +411,21 @@
     "unknownMunicipalityBody": "این نشانی به هیچ شهرداری مرتبط نیست.",
     "serviceUnavailable": "سرویس در دسترس نیست",
     "serviceSuspended": "پلتفرم این شهرداری در حال حاضر معلق است.",
-    "networkTryAgain": "خطای شبکه. دوباره تلاش کنید."
+    "networkTryAgain": "خطای شبکه. دوباره تلاش کنید.",
+    "sessionExpired": "نشست شما تأیید نشد. دوباره وارد شوید."
+  },
+  "portal": {
+    "frontLabel": "نسخه منتشرشده",
+    "railLabel": "جزئیات نسخه",
+    "editionDate": "تاریخ نسخه",
+    "issuingAuthority": "مرجع صادرکننده",
+    "references": "منابع",
+    "supportTitle": "پشتیبانی و اضطراری",
+    "noContacts": "هیچ تماس اضطراری منتشر نشده است."
+  },
+  "recordRail": {
+    "version": "نسخه",
+    "viewport": "نما",
+    "reference": "مرجع"
   }
 }

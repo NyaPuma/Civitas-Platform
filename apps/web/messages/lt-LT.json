@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Savivaldybės operacijų ir viešosios informacijos platforma",
+    "skipToContent": "Pereiti prie turinio",
     "signIn": "Prisijungti",
     "signOut": "Atsijungti",
     "backToDashboard": "Atgal į skydelį",
@@ -72,7 +73,6 @@
   },
   "nav": {
     "home": "Pradžia",
-    "dashboard": "Skydelis",
     "map": "Žemėlapis",
     "operationalMap": "Operacinis žemėlapis",
     "territorial": "Teritorinis",
@@ -85,7 +85,9 @@
     "settings": "Nustatymai",
     "audit": "Auditas",
     "platform": "Platforma",
-    "publicList": "Viešas sąrašas"
+    "publicList": "Viešas sąrašas",
+    "workspace": "Darbo sritis",
+    "menu": "Meniu"
   },
   "home": {
     "unknownMunicipalityHint": "Šis adresas nesusietas su jokia savivaldybe. Patikrinkite URL arba susisiekite su savivaldybės administratoriumi.",
@@ -96,17 +98,24 @@
     "noticeFrom": "Nuo {date} UTC{endsAt, select, none {} other { · iki {endsAt} UTC}}",
     "publicDocuments": "Viešieji dokumentai",
     "noPublicDocuments": "Kol kas nepaskelbta jokių dokumentų.",
-    "download": "Atsisiųsti",
-    "staffArea": "Savivaldybės darbuotojų sritis",
-    "staffAreaBody": "Prisijunkite savo savivaldybės paskyra, kad matytumėte operacijų skydelį ir tiesioginius incidentų atnaujinimus."
+    "download": "Atsisiųsti"
   },
   "login": {
     "body": "Naudokite savo savivaldybės išduotą paskyrą.",
     "failed": "Prisijungti nepavyko",
-    "signingIn": "Prisijungiama…"
+    "signingIn": "Prisijungiama…",
+    "backToPortal": "Grįžti į viešą portalą"
   },
   "dashboard": {
-    "feedTitle": "Operacijų srautas"
+    "feedTitle": "Operacijų srautas",
+    "sections": "Skiltys",
+    "municipality": "Savivaldybė",
+    "activeIncidents": "Aktyvūs incidentai",
+    "pendingAssessments": "Laukiantys vertinimai",
+    "incidentsAtLoad": "Incidentai įkeliant",
+    "lastUpdate": "Paskutinis atnaujinimas",
+    "records": "Įrašai",
+    "members": "Nariai"
   },
   "incidents": {
     "title": "Incidentas",
@@ -128,7 +137,8 @@
     "noAssignments": "Nepriskirta jokių išteklių.",
     "assignResource": "Priskirti išteklių",
     "assignFailed": "Ištekliaus priskirti nepavyko",
-    "unassignFailed": "Ištekliaus pašalinti nepavyko"
+    "unassignFailed": "Ištekliaus pašalinti nepavyko",
+    "railLabel": "Įvykio įrašas"
   },
   "resources": {
     "title": "Ištekliai",
@@ -183,7 +193,9 @@
       "fireStation": "Ugniagesių stotys",
       "policeStation": "Policijos nuovados",
       "other": "Kiti paramos punktai"
-    }
+    },
+    "railLabel": "Katalogo informacija",
+    "listed": "Įrašyti punktai"
   },
   "map": {
     "title": "Operacinis žemėlapis",
@@ -201,7 +213,8 @@
     "featuresHeading": "Rodinio elementai",
     "noLayers": "Sluoksnių dar nėra. Importuokite GeoJSON per geoplokštinę API, kad užpildytumėte žemėlapį.",
     "noFeatures": "Šiame rodinyje nėra elementų.",
-    "noProperties": "nėra savybių"
+    "noProperties": "nėra savybių",
+    "railLabel": "Žemėlapio informacija"
   },
   "territorial": {
     "title": "Teritoriniai vertinimai",
@@ -271,7 +284,13 @@
     "draftRequired": "Pirmiausia nubrėžkite žemėlapyje bent tris taškus arba įklijuokite GeoJSON daugiakampį.",
     "createFailed": "Vertinimo sukurti nepavyko",
     "updateFailed": "Vertinimo atnaujinti nepavyko",
-    "retryFailed": "Analizės kartoti nepavyko"
+    "retryFailed": "Analizės kartoti nepavyko",
+    "railLabel": "Vertinimo įrašas",
+    "railSelection": "Pasirinkimas",
+    "railDraft": "Juodraštis – įrašas nepasirinktas",
+    "railAnalysis": "Analizė",
+    "draftTools": "Piešimo įrankiai",
+    "lifecycle": "Gyvavimo ciklas"
   },
   "documents": {
     "title": "Dokumentai",
@@ -392,6 +411,21 @@
     "unknownMunicipalityBody": "Šis adresas nesusietas su jokia savivaldybe.",
     "serviceUnavailable": "Paslauga nepasiekiama",
     "serviceSuspended": "Šios savivaldybės platforma šiuo metu sustabdyta.",
-    "networkTryAgain": "Tinklo klaida. Bandykite dar kartą."
+    "networkTryAgain": "Tinklo klaida. Bandykite dar kartą.",
+    "sessionExpired": "Nepavyko patvirtinti jūsų sesijos. Prisijunkite iš naujo."
+  },
+  "portal": {
+    "frontLabel": "Paskelbtas leidimas",
+    "railLabel": "Leidimo informacija",
+    "editionDate": "Leidimo data",
+    "issuingAuthority": "Leidėjas",
+    "references": "Nuorodos",
+    "supportTitle": "Pagalba ir ekstremalios situacijos",
+    "noContacts": "Ekstremalios situacijos kontaktas nepaskelbtas."
+  },
+  "recordRail": {
+    "version": "Versija",
+    "viewport": "Rodinys",
+    "reference": "Nuoroda"
   }
 }

@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Platforma za općinske operacije i javne informacije",
+    "skipToContent": "Preskoči na sadržaj",
     "signIn": "Prijaviti se",
     "signOut": "Odjaviti se",
     "backToDashboard": "Nazad na nadzornu ploču",
@@ -72,7 +73,6 @@
   },
   "nav": {
     "home": "Početna",
-    "dashboard": "Nadzorna ploča",
     "map": "Mapa",
     "operationalMap": "Operativna mapa",
     "territorial": "Teritorijalno",
@@ -85,7 +85,9 @@
     "settings": "Postavke",
     "audit": "Revizija",
     "platform": "Platforma",
-    "publicList": "Javni spisak"
+    "publicList": "Javni spisak",
+    "workspace": "Radni prostor",
+    "menu": "Meni"
   },
   "home": {
     "unknownMunicipalityHint": "Ova adresa nije povezana s općinom. Provjerite URL ili kontaktirajte općinsku upravu.",
@@ -96,17 +98,24 @@
     "noticeFrom": "Od {date} UTC{endsAt, select, none {} other { · do {endsAt} UTC}}",
     "publicDocuments": "Javni dokumenti",
     "noPublicDocuments": "Još nisu objavljeni dokumenti.",
-    "download": "Preuzeti",
-    "staffArea": "Oblast za općinsko osoblje",
-    "staffAreaBody": "Prijavite se računom svoje općine da biste vidjeli operativnu nadzornu ploču i ažuriranja incidenata uživo."
+    "download": "Preuzeti"
   },
   "login": {
     "body": "Koristite račun koji je izdala vaša općina.",
     "failed": "Prijava nije uspjela",
-    "signingIn": "Prijavljivanje…"
+    "signingIn": "Prijavljivanje…",
+    "backToPortal": "Nazad na javni portal"
   },
   "dashboard": {
-    "feedTitle": "Operativni pregled"
+    "feedTitle": "Operativni pregled",
+    "sections": "Sekcije",
+    "municipality": "Općina",
+    "activeIncidents": "Aktivni incidenti",
+    "pendingAssessments": "Procjene na čekanju",
+    "incidentsAtLoad": "Incidenti pri učitavanju",
+    "lastUpdate": "Posljednje ažuriranje",
+    "records": "Zapisi",
+    "members": "Članovi"
   },
   "incidents": {
     "title": "Incident",
@@ -128,7 +137,8 @@
     "noAssignments": "Nema dodijeljenih resursa.",
     "assignResource": "Dodijeliti resurs",
     "assignFailed": "Resurs nije moguće dodijeliti",
-    "unassignFailed": "Resurs nije moguće ukloniti"
+    "unassignFailed": "Resurs nije moguće ukloniti",
+    "railLabel": "Zapis incidenta"
   },
   "resources": {
     "title": "Resursi",
@@ -183,7 +193,9 @@
       "fireStation": "Vatrogasne stanice",
       "policeStation": "Policijske stanice",
       "other": "Druge tačke podrške"
-    }
+    },
+    "railLabel": "Detalji imenika",
+    "listed": "Navedene lokacije"
   },
   "map": {
     "title": "Operativna mapa",
@@ -201,7 +213,8 @@
     "featuresHeading": "Elementi u prikazu",
     "noLayers": "Još nema slojeva. Uvezite GeoJSON putem geoprostornog API-ja da biste napunili mapu.",
     "noFeatures": "Nema elemenata u ovom prikazu.",
-    "noProperties": "nema svojstava"
+    "noProperties": "nema svojstava",
+    "railLabel": "Detalji karte"
   },
   "territorial": {
     "title": "Teritorijalne procjene",
@@ -271,7 +284,13 @@
     "draftRequired": "Prvo nacrtajte najmanje tri tačke na mapi ili zalijepite GeoJSON poligon.",
     "createFailed": "Procjenu nije moguće kreirati",
     "updateFailed": "Procjenu nije moguće ažurirati",
-    "retryFailed": "Analizu nije moguće ponoviti"
+    "retryFailed": "Analizu nije moguće ponoviti",
+    "railLabel": "Zapis procjene",
+    "railSelection": "Odabir",
+    "railDraft": "Nacrt – nije odabran zapis",
+    "railAnalysis": "Analiza",
+    "draftTools": "Alati za crtanje",
+    "lifecycle": "Životni ciklus"
   },
   "documents": {
     "title": "Dokumenti",
@@ -392,6 +411,21 @@
     "unknownMunicipalityBody": "Ova adresa nije povezana s općinom.",
     "serviceUnavailable": "Usluga nedostupna",
     "serviceSuspended": "Platforma ove općine je trenutno suspendovana.",
-    "networkTryAgain": "Mrežna greška. Pokušajte ponovo."
+    "networkTryAgain": "Mrežna greška. Pokušajte ponovo.",
+    "sessionExpired": "Vaša sesija nije mogla biti provjerena. Prijavite se ponovo."
+  },
+  "portal": {
+    "frontLabel": "Objavljeno izdanje",
+    "railLabel": "Detalji izdanja",
+    "editionDate": "Datum izdanja",
+    "issuingAuthority": "Izdavač",
+    "references": "Reference",
+    "supportTitle": "Podrška i hitne službe",
+    "noContacts": "Nije objavljen kontakt za hitne slučajeve."
+  },
+  "recordRail": {
+    "version": "Verzija",
+    "viewport": "Prikaz",
+    "reference": "Referenca"
   }
 }

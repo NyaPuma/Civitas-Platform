@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Plattform for kommunale operasjoner og offentlig informasjon",
+    "skipToContent": "Gå til innhold",
     "signIn": "Logg inn",
     "signOut": "Logg ut",
     "backToDashboard": "Tilbake til dashbordet",
@@ -72,7 +73,6 @@
   },
   "nav": {
     "home": "Hjem",
-    "dashboard": "Dashbord",
     "map": "Kart",
     "operationalMap": "Operasjonskart",
     "territorial": "Territorial",
@@ -85,7 +85,9 @@
     "settings": "Innstillinger",
     "audit": "Revisjon",
     "platform": "Plattform",
-    "publicList": "Offentlig liste"
+    "publicList": "Offentlig liste",
+    "workspace": "Arbeidsområde",
+    "menu": "Meny"
   },
   "home": {
     "unknownMunicipalityHint": "Denne adressen er ikke knyttet til noen kommune. Sjekk URL-en eller kontakt kommunens administrator.",
@@ -96,17 +98,24 @@
     "noticeFrom": "Fra {date} UTC{endsAt, select, none {} other { · til {endsAt} UTC}}",
     "publicDocuments": "Offentlige dokumenter",
     "noPublicDocuments": "Ingen dokumenter er publisert ennå.",
-    "download": "Last ned",
-    "staffArea": "Område for kommunalt ansatte",
-    "staffAreaBody": "Logg inn med kommunekontoen din for å se driftsdashbordet og direkteoppdateringer om hendelser."
+    "download": "Last ned"
   },
   "login": {
     "body": "Bruk kontoen som er utstedt av kommunen din.",
     "failed": "Innlogging mislyktes",
-    "signingIn": "Logger inn …"
+    "signingIn": "Logger inn …",
+    "backToPortal": "Tilbake til den offentlige portalen"
   },
   "dashboard": {
-    "feedTitle": "Driftsstrøm"
+    "feedTitle": "Driftsstrøm",
+    "sections": "Seksjoner",
+    "municipality": "Kommune",
+    "activeIncidents": "Aktive hendelser",
+    "pendingAssessments": "Ventende vurderinger",
+    "incidentsAtLoad": "Hendelser ved innlasting",
+    "lastUpdate": "Siste oppdatering",
+    "records": "Oppføringer",
+    "members": "Medlemmer"
   },
   "incidents": {
     "title": "Hendelse",
@@ -128,7 +137,8 @@
     "noAssignments": "Ingen ressurser tildelt.",
     "assignResource": "Tildel ressurs",
     "assignFailed": "Kunne ikke tildele ressursen",
-    "unassignFailed": "Kunne ikke fjerne ressursen"
+    "unassignFailed": "Kunne ikke fjerne ressursen",
+    "railLabel": "Hendelsespost"
   },
   "resources": {
     "title": "Ressurser",
@@ -183,7 +193,9 @@
       "fireStation": "Brannstasjoner",
       "policeStation": "Politistasjoner",
       "other": "Andre støttepunkter"
-    }
+    },
+    "railLabel": "Detaljer om katalogen",
+    "listed": "Oppførte steder"
   },
   "map": {
     "title": "Operasjonskart",
@@ -201,7 +213,8 @@
     "featuresHeading": "Funksjoner i visningen",
     "noLayers": "Ingen lag ennå. Importer GeoJSON via det geospatiale API-et for å fylle kartet.",
     "noFeatures": "Ingen funksjoner i dette visningsområdet.",
-    "noProperties": "ingen egenskaper"
+    "noProperties": "ingen egenskaper",
+    "railLabel": "Kartdetaljer"
   },
   "territorial": {
     "title": "Territoriale vurderinger",
@@ -271,7 +284,13 @@
     "draftRequired": "Tegn minst tre punkter på kartet eller lim inn en GeoJSON-polygon først.",
     "createFailed": "Kunne ikke opprette vurderingen",
     "updateFailed": "Kunne ikke oppdatere vurderingen",
-    "retryFailed": "Kunne ikke prøve analysen på nytt"
+    "retryFailed": "Kunne ikke prøve analysen på nytt",
+    "railLabel": "Vurderingspost",
+    "railSelection": "Valg",
+    "railDraft": "Utkast – ingen post valgt",
+    "railAnalysis": "Analyse",
+    "draftTools": "Tegneverktøy",
+    "lifecycle": "Livssyklus"
   },
   "documents": {
     "title": "Dokumenter",
@@ -392,6 +411,21 @@
     "unknownMunicipalityBody": "Denne adressen er ikke knyttet til noen kommune.",
     "serviceUnavailable": "Tjenesten er utilgjengelig",
     "serviceSuspended": "Plattformen for denne kommunen er for øyeblikket suspendert.",
-    "networkTryAgain": "Nettverksfeil. Prøv igjen."
+    "networkTryAgain": "Nettverksfeil. Prøv igjen.",
+    "sessionExpired": "Økten din kunne ikke bekreftes. Logg inn igjen."
+  },
+  "portal": {
+    "frontLabel": "Publisert utgave",
+    "railLabel": "Utgavedetaljer",
+    "editionDate": "Utgavedato",
+    "issuingAuthority": "Utgiver",
+    "references": "Referanser",
+    "supportTitle": "Støtte og beredskap",
+    "noContacts": "Ingen beredskapskontakt er publisert."
+  },
+  "recordRail": {
+    "version": "Versjon",
+    "viewport": "Visningsområde",
+    "reference": "Referanse"
   }
 }

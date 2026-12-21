@@ -32,6 +32,34 @@
   --severity-info: var(--ok);
   --severity-warning: var(--warn);
   --severity-danger: var(--danger);
+
+  /* Civic Record scales. Tones alias the severity tokens above: a status
+     tone is a meaning, never a new hue. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1.02rem;
+  --text-lg: 1.2rem;
+  --text-xl: 1.45rem;
+  --text-2xl: 2rem;
+  --text-3xl: 2.9rem;
+  --measure: 68ch;
+  --rule: 1px solid var(--line);
+  --rule-strong: 1.5px solid var(--line-strong);
+  --surface-sunken: color-mix(in srgb, var(--surface) 70%, var(--bg));
+  --tone-neutral: var(--ink-soft);
+  --tone-info: var(--severity-info);
+  --tone-success: var(--ok);
+  --tone-warning: var(--severity-warning);
+  --tone-critical: var(--severity-critical);
+
   --radius: 3px;
   --shadow: 0 1px 2px rgb(26 23 19 / 0.05), 0 16px 40px -18px rgb(26 23 19 / 0.28);
 
@@ -146,15 +174,34 @@ a:hover {
   color: var(--ink);
 }
 
-.app-header {
+/* Keyboard users land here first: hidden until focused, then pinned above
+   the masthead. */
+.skip-link {
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  inset-block-start: -4rem;
+  inset-inline-start: 1rem;
+  padding: var(--space-2) var(--space-4);
+  position: absolute;
+  z-index: 100;
+}
+
+.skip-link:focus-visible {
+  inset-block-start: 1rem;
+}
+
+.civic-masthead {
   align-items: center;
-  border-bottom: 4px double var(--ink);
+  border-block-end: 4px double var(--ink);
   display: flex;
-  gap: 0.75rem 1.25rem;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
   justify-content: space-between;
-  margin: 0 auto;
-  max-width: 1160px;
-  padding: 0.85rem 1.25rem 0.8rem;
+  margin-inline: auto;
+  max-inline-size: 1160px;
+  padding-block: 0.85rem 0.8rem;
+  padding-inline: 1.25rem;
 }
 
 .app-identity {
@@ -236,6 +283,118 @@ a:hover {
   padding: 0.35rem 0.5rem;
 }
 
+/* The masthead's sign-out: a quiet text control, always reachable at 44 px. */
+.masthead-signout {
+  margin: 0;
+}
+
+.masthead-signout button {
+  background: none;
+  border: 0;
+  color: var(--ink-soft);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  min-block-size: 44px;
+  padding: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.masthead-signout button:hover {
+  color: var(--ink);
+}
+
+.civic-masthead-nav {
+  display: none;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.civic-nav ul {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.civic-nav a {
+  align-items: center;
+  color: var(--ink-soft);
+  display: inline-flex;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  min-block-size: 44px;
+  text-decoration: none;
+}
+
+.civic-nav a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.civic-nav a[aria-current="page"] {
+  border-block-end: 2px solid var(--accent);
+  color: var(--ink);
+}
+
+.civic-menu {
+  display: block;
+  flex-basis: 100%;
+  order: 3;
+}
+
+.civic-menu summary {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  gap: var(--space-2);
+  list-style: none;
+  min-block-size: 44px;
+}
+
+.civic-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.civic-menu summary::after {
+  content: "▾";
+  font-size: 0.7em;
+}
+
+.civic-menu[open] summary::after {
+  content: "▴";
+}
+
+.civic-menu .civic-nav {
+  border-block-start: var(--rule);
+  padding-block: var(--space-3);
+}
+
+.civic-menu .civic-nav ul {
+  align-items: stretch;
+  flex-direction: column;
+  gap: 0;
+}
+
+@media (min-width: 1024px) {
+  .civic-masthead-nav {
+    display: block;
+  }
+
+  .civic-menu {
+    display: none;
+  }
+}
+
 .shell {
   margin: 0 auto;
   max-width: 1160px;
@@ -245,6 +404,67 @@ a:hover {
 .shell.narrow {
   max-width: 480px;
   padding-top: 6rem;
+}
+
+/* The shell's content grid: one column until a page supplies a rail. */
+.civic-grid {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: minmax(0, 1fr);
+  margin-inline: auto;
+  max-inline-size: 1160px;
+}
+
+@media (min-width: 1024px) {
+  .civic-grid:has(> .civic-rail) {
+    grid-template-columns: minmax(0, 1fr) 260px;
+  }
+}
+
+.civic-rail {
+  align-self: start;
+  border-inline-start: var(--rule);
+  font-size: var(--text-sm);
+  padding-block: var(--space-1);
+  padding-inline: var(--space-4) 0;
+  position: sticky;
+  top: var(--space-4);
+}
+
+.civic-rail dl {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.civic-rail dd {
+  font-variant-numeric: tabular-nums;
+  margin: var(--space-1) 0 0;
+  overflow-wrap: anywhere;
+}
+
+/* Below the rail breakpoint the rail is a horizontal metadata strip above
+   the content, aligned with the shell's inline padding. */
+@media (max-width: 1023.98px) {
+  .civic-rail {
+    border-block-end: var(--rule);
+    border-block-start: 0;
+    border-inline-start: 0;
+    order: -1;
+    padding-block: 0 var(--space-3);
+    padding-inline: 1.25rem;
+    position: static;
+  }
+
+  .civic-rail dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+  }
+
+  .civic-rail-entry {
+    min-inline-size: 0;
+  }
 }
 
 .masthead {
@@ -519,6 +739,7 @@ a:hover {
 .incident-meta {
   align-items: center;
   display: flex;
+  flex-wrap: wrap;
   font-variant-numeric: tabular-nums;
   gap: 0.6rem;
   white-space: nowrap;
@@ -567,9 +788,8 @@ a:hover {
 }
 
 @media (max-width: 640px) {
-  .app-header {
+  .civic-masthead {
     align-items: flex-start;
-    flex-wrap: wrap;
   }
 
   .masthead {
@@ -639,6 +859,7 @@ a:hover {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   display: flex;
+  flex-wrap: wrap;
   gap: 0.6rem;
   padding: 0.45rem 0.65rem;
 }
@@ -664,6 +885,7 @@ a:hover {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
   justify-content: space-between;
   padding: 0.65rem 1rem;
@@ -808,14 +1030,14 @@ a:hover {
   font-family: var(--font-display);
   font-style: italic;
   padding-bottom: 0.4rem;
-  text-align: left;
+  text-align: start;
 }
 
 .data-table th,
 .data-table td {
   border-bottom: 1px solid var(--line);
   padding: 0.55rem 0.6rem;
-  text-align: left;
+  text-align: start;
   vertical-align: top;
 }
 
@@ -838,4 +1060,390 @@ dt {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+/* Civic Record primitives: shared layout pieces for every page. */
+.civic-section-header {
+  align-items: start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+}
+
+.civic-section-header h2,
+.civic-section-header h3 {
+  margin: 0;
+}
+
+.civic-section-description {
+  color: var(--muted);
+  margin: var(--space-1) 0 0;
+  max-width: var(--measure);
+}
+
+.civic-section-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.civic-metadata {
+  display: grid;
+  gap: var(--space-3) var(--space-5);
+  grid-template-columns: repeat(auto-fit, minmax(9rem, max-content));
+  margin: 0;
+}
+
+.civic-metadata dd {
+  margin: 0;
+}
+
+.civic-stamp {
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  display: inline-block;
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.1rem 0.45rem;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.civic-stamp-neutral {
+  background: var(--row-alt);
+  color: var(--tone-neutral);
+}
+
+.civic-stamp-info {
+  background: color-mix(in srgb, var(--tone-info) 12%, var(--surface));
+  color: var(--tone-info);
+}
+
+.civic-stamp-success {
+  background: color-mix(in srgb, var(--tone-success) 12%, var(--surface));
+  color: var(--tone-success);
+}
+
+.civic-stamp-warning {
+  background: color-mix(in srgb, var(--tone-warning) 12%, var(--surface));
+  color: var(--tone-warning);
+}
+
+.civic-stamp-critical {
+  background: color-mix(in srgb, var(--tone-critical) 12%, var(--surface));
+  color: var(--tone-critical);
+}
+
+.civic-empty-state {
+  background: var(--surface-sunken);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--muted);
+  padding: var(--space-5);
+  text-align: center;
+}
+
+.civic-empty-state-title {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  margin: 0;
+}
+
+.civic-empty-state-body {
+  margin-top: var(--space-2);
+}
+
+/* Summary strip: headline figures as a ruled ledger row. */
+.civic-summary-strip {
+  display: grid;
+  gap: var(--space-3) var(--space-5);
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  margin: 0 0 var(--space-5);
+}
+
+.civic-summary-cell {
+  border-block-start: var(--rule-strong);
+  padding-block-start: var(--space-2);
+}
+
+.civic-summary-cell dt {
+  color: var(--muted);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.civic-summary-cell dd {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-variant-numeric: tabular-nums;
+  margin: var(--space-1) 0 0;
+  overflow-wrap: anywhere;
+}
+
+.civic-summary-neutral dd {
+  color: var(--tone-neutral);
+}
+
+.civic-summary-info dd {
+  color: var(--tone-info);
+}
+
+.civic-summary-success dd {
+  color: var(--tone-success);
+}
+
+.civic-summary-warning dd {
+  color: var(--tone-warning);
+}
+
+.civic-summary-critical dd {
+  color: var(--tone-critical);
+}
+
+.civic-summary-breakdown {
+  display: flex;
+  flex-wrap: wrap;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  gap: var(--space-1) var(--space-3);
+}
+
+/* Quick links: a plain index of record boards. */
+.quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.quick-links a {
+  display: inline-block;
+  padding-block: var(--space-1);
+}
+
+/* Published edition: the public portal composed as an official journal. */
+.edition-head {
+  border-block-end: 4px double var(--ink);
+  margin-block-end: var(--space-5);
+  max-inline-size: var(--measure);
+  padding-block-end: var(--space-3);
+}
+
+.edition-head h1 {
+  margin-block: 0;
+}
+
+.edition-subtitle {
+  color: var(--muted);
+  margin-block: var(--space-1) 0;
+  max-inline-size: var(--measure);
+}
+
+.edition-block {
+  margin-block-start: var(--space-6);
+}
+
+.edition-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin-block-start: var(--space-3);
+}
+
+/* Ruled articles: the lead notice opens the edition, the rest follow in a column. */
+.lead-record {
+  border-block-end: var(--rule-strong);
+  padding-block-end: var(--space-5);
+}
+
+.record-heading {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+}
+
+.lead-title {
+  font-size: var(--text-2xl);
+  margin: 0;
+}
+
+.lead-body {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  margin-block: var(--space-3);
+  max-inline-size: var(--measure);
+}
+
+.record-byline {
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--text-sm);
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+}
+
+.article-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ruled-article {
+  border-block-end: var(--rule);
+  padding-block: var(--space-4);
+}
+
+.article-list > li:last-child .ruled-article {
+  border-block-end: 0;
+}
+
+.ruled-article p {
+  max-inline-size: var(--measure);
+}
+
+/* Record rows: a register, one ruled line per record. */
+.civic-record-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.civic-record-row {
+  align-items: start;
+  border-block-end: var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+  justify-content: space-between;
+  padding-block: var(--space-3);
+}
+
+.civic-record-list > .civic-record-row:first-child {
+  border-block-start: var(--rule);
+}
+
+.civic-record-main {
+  flex: 1 1 16rem;
+  min-inline-size: 0;
+}
+
+.civic-record-heading {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+}
+
+.civic-record-title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.civic-record-stamp {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.civic-record-meta {
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--text-sm);
+  gap: var(--space-1) var(--space-3);
+  margin-block-start: var(--space-1);
+  overflow-wrap: anywhere;
+}
+
+.civic-record-actions {
+  align-items: center;
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Record detail: identity header above the record's tables and history. */
+.civic-record-detail-head {
+  border-block-end: var(--rule);
+  display: grid;
+  gap: var(--space-2);
+  margin-block-end: var(--space-4);
+  padding-block-end: var(--space-3);
+}
+
+.civic-record-detail-title {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  justify-content: space-between;
+}
+
+.civic-record-detail-title h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.civic-record-detail-meta {
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--text-sm);
+  gap: var(--space-1) var(--space-3);
+}
+
+.support-contacts {
+  display: grid;
+  gap: var(--space-3) var(--space-5);
+  grid-template-columns: repeat(auto-fit, minmax(12rem, max-content));
+  margin: 0;
+}
+
+.support-contacts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Sign-in: a narrow Read surface; the masthead keeps identity and language,
+   not the section navigation, and there is no rail. */
+body:has(.login-page) .civic-masthead-nav,
+body:has(.login-page) .civic-menu {
+  display: none;
+}
+
+.shell.login-page {
+  padding-block-start: var(--space-6);
+}
+
+.login-card {
+  border-block-start: 4px double var(--ink);
+  box-shadow: none;
+}
+
+.login-back {
+  margin-block-start: var(--space-4);
+}
+
+/* Hover transitions are 140 ms colour/shadow only, but honour the user's
+   reduced-motion preference anyway. */
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .incident {
+    transition: none;
+  }
 }

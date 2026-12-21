@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Platform operasi perbandaran dan maklumat awam",
+    "skipToContent": "Langkau ke kandungan",
     "signIn": "Log masuk",
     "signOut": "Log keluar",
     "backToDashboard": "Kembali ke papan pemuka",
@@ -72,7 +73,6 @@
   },
   "nav": {
     "home": "Utama",
-    "dashboard": "Papan pemuka",
     "map": "Peta",
     "operationalMap": "Peta operasi",
     "territorial": "Wilayah",
@@ -85,7 +85,9 @@
     "settings": "Tetapan",
     "audit": "Audit",
     "platform": "Platform",
-    "publicList": "Senarai awam"
+    "publicList": "Senarai awam",
+    "workspace": "Ruang kerja",
+    "menu": "Menu"
   },
   "home": {
     "unknownMunicipalityHint": "Alamat ini tidak dikaitkan dengan mana-mana perbandaran. Semak URL atau hubungi pentadbir perbandaran anda.",
@@ -96,17 +98,24 @@
     "noticeFrom": "Dari {date} UTC{endsAt, select, none {} other { · sehingga {endsAt} UTC}}",
     "publicDocuments": "Dokumen awam",
     "noPublicDocuments": "Belum ada dokumen diterbitkan.",
-    "download": "Muat turun",
-    "staffArea": "Kawasan kakitangan perbandaran",
-    "staffAreaBody": "Log masuk dengan akaun perbandaran anda untuk melihat papan pemuka operasi dan kemas kini insiden langsung."
+    "download": "Muat turun"
   },
   "login": {
     "body": "Gunakan akaun yang dikeluarkan oleh perbandaran anda.",
     "failed": "Log masuk gagal",
-    "signingIn": "Sedang log masuk…"
+    "signingIn": "Sedang log masuk…",
+    "backToPortal": "Kembali ke portal awam"
   },
   "dashboard": {
-    "feedTitle": "Suapan operasi"
+    "feedTitle": "Suapan operasi",
+    "sections": "Bahagian",
+    "municipality": "Perbandaran",
+    "activeIncidents": "Insiden aktif",
+    "pendingAssessments": "Penilaian tertunda",
+    "incidentsAtLoad": "Insiden semasa dimuatkan",
+    "lastUpdate": "Kemas kini terakhir",
+    "records": "Rekod",
+    "members": "Ahli"
   },
   "incidents": {
     "title": "Insiden",
@@ -128,7 +137,8 @@
     "noAssignments": "Tiada sumber ditetapkan.",
     "assignResource": "Tetapkan sumber",
     "assignFailed": "Tidak dapat menetapkan sumber",
-    "unassignFailed": "Tidak dapat mengalih keluar sumber"
+    "unassignFailed": "Tidak dapat mengalih keluar sumber",
+    "railLabel": "Rekod insiden"
   },
   "resources": {
     "title": "Sumber",
@@ -183,7 +193,9 @@
       "fireStation": "Balai bomba",
       "policeStation": "Balai polis",
       "other": "Titik sokongan lain"
-    }
+    },
+    "railLabel": "Butiran direktori",
+    "listed": "Lokasi tersenarai"
   },
   "map": {
     "title": "Peta operasi",
@@ -201,7 +213,8 @@
     "featuresHeading": "Ciri dalam paparan",
     "noLayers": "Belum ada lapisan. Import GeoJSON melalui API geospatial untuk mengisi peta.",
     "noFeatures": "Tiada ciri dalam kawasan pandangan ini.",
-    "noProperties": "tiada sifat"
+    "noProperties": "tiada sifat",
+    "railLabel": "Butiran peta"
   },
   "territorial": {
     "title": "Penilaian wilayah",
@@ -271,7 +284,13 @@
     "draftRequired": "Lukis sekurang-kurangnya tiga titik pada peta atau tampal poligon GeoJSON dahulu.",
     "createFailed": "Tidak dapat mencipta penilaian",
     "updateFailed": "Tidak dapat mengemas kini penilaian",
-    "retryFailed": "Tidak dapat mencuba semula analisis"
+    "retryFailed": "Tidak dapat mencuba semula analisis",
+    "railLabel": "Rekod penilaian",
+    "railSelection": "Pilihan",
+    "railDraft": "Draf – tiada rekod dipilih",
+    "railAnalysis": "Analisis",
+    "draftTools": "Alat lukisan",
+    "lifecycle": "Kitaran hayat"
   },
   "documents": {
     "title": "Dokumen",
@@ -392,6 +411,21 @@
     "unknownMunicipalityBody": "Alamat ini tidak dikaitkan dengan mana-mana perbandaran.",
     "serviceUnavailable": "Perkhidmatan tidak tersedia",
     "serviceSuspended": "Platform perbandaran ini sedang digantung.",
-    "networkTryAgain": "Ralat rangkaian. Cuba lagi."
+    "networkTryAgain": "Ralat rangkaian. Cuba lagi.",
+    "sessionExpired": "Sesi anda tidak dapat disahkan. Log masuk semula."
+  },
+  "portal": {
+    "frontLabel": "Edisi diterbitkan",
+    "railLabel": "Butiran edisi",
+    "editionDate": "Tarikh edisi",
+    "issuingAuthority": "Pihak berkuasa penerbit",
+    "references": "Rujukan",
+    "supportTitle": "Sokongan dan kecemasan",
+    "noContacts": "Tiada hubungan kecemasan telah diterbitkan."
+  },
+  "recordRail": {
+    "version": "Versi",
+    "viewport": "Paparan",
+    "reference": "Rujukan"
   }
 }

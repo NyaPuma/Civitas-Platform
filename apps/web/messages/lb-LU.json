@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Plattform fir Gemengebetrieb an ëffentlech Informatioun",
+    "skipToContent": "Zum Inhalt sprangen",
     "signIn": "Umellen",
     "signOut": "Ofmelden",
     "backToDashboard": "Zréck zum Dashboard",
@@ -72,7 +73,6 @@
   },
   "nav": {
     "home": "Start",
-    "dashboard": "Dashboard",
     "map": "Kaart",
     "operationalMap": "Operativ Kaart",
     "territorial": "Territorial",
@@ -85,7 +85,9 @@
     "settings": "Astellungen",
     "audit": "Audit",
     "platform": "Plattform",
-    "publicList": "Ëffentlech Lëscht"
+    "publicList": "Ëffentlech Lëscht",
+    "workspace": "Aarbechtsberäich",
+    "menu": "Menü"
   },
   "home": {
     "unknownMunicipalityHint": "Dës Adress ass net mat enger Gemeng verbonnen. Iwwerpréift d'URL oder kontaktéiert Ären kommunale Administrateur.",
@@ -96,17 +98,24 @@
     "noticeFrom": "Vum {date} UTC{endsAt, select, none {} other { · bis {endsAt} UTC}}",
     "publicDocuments": "Ëffentlech Dokumenter",
     "noPublicDocuments": "Nach keng Dokumenter publizéiert.",
-    "download": "Eroflueden",
-    "staffArea": "Beräich fir Gemengepersonal",
-    "staffAreaBody": "Mellt Iech mat Ärem Gemengekont un, fir den operativen Dashboard an d'Live-Aktualiséierunge vun den Tëschefäll ze gesinn."
+    "download": "Eroflueden"
   },
   "login": {
     "body": "Benotzt de Kont, deen Är Gemeng ausginn huet.",
     "failed": "Umeldung feelgeschloen",
-    "signingIn": "Gëtt agemellt…"
+    "signingIn": "Gëtt agemellt…",
+    "backToPortal": "Zréck op de publike Portal"
   },
   "dashboard": {
-    "feedTitle": "Operativen Feed"
+    "feedTitle": "Operativen Feed",
+    "sections": "Sektiounen",
+    "municipality": "Gemeng",
+    "activeIncidents": "Aktiv Tëschefäll",
+    "pendingAssessments": "Ausstoend Bewäertungen",
+    "incidentsAtLoad": "Tëschefäll beim Lueden",
+    "lastUpdate": "Lescht Aktualiséierung",
+    "records": "Opzeechnungen",
+    "members": "Memberen"
   },
   "incidents": {
     "title": "Tëschefall",
@@ -128,7 +137,8 @@
     "noAssignments": "Keng Ressourcen zougewisen.",
     "assignResource": "Ressource zouweisen",
     "assignFailed": "D'Ressource konnt net zougewise ginn",
-    "unassignFailed": "D'Ressource konnt net ewechgeholl ginn"
+    "unassignFailed": "D'Ressource konnt net ewechgeholl ginn",
+    "railLabel": "Virfallsfich"
   },
   "resources": {
     "title": "Ressourcen",
@@ -183,7 +193,9 @@
       "fireStation": "Pompjeeswachen",
       "policeStation": "Polizeistatiounen",
       "other": "Aner Ënnerstëtzungspunkten"
-    }
+    },
+    "railLabel": "Detailer vum Verzeichnis",
+    "listed": "Opgeféiert Plazen"
   },
   "map": {
     "title": "Operativ Kaart",
@@ -201,7 +213,8 @@
     "featuresHeading": "Elementer an der Vue",
     "noLayers": "Nach keng Schichten. Importéiert GeoJSON iwwer d'geospatial API, fir d'Kaart ze fëllen.",
     "noFeatures": "Keng Elementer an dësem Sichtberäich.",
-    "noProperties": "keng Eegenschaften"
+    "noProperties": "keng Eegenschaften",
+    "railLabel": "Kaartendetailer"
   },
   "territorial": {
     "title": "Territorial Bewäertungen",
@@ -271,7 +284,13 @@
     "draftRequired": "Zeechent mindestens dräi Punkten op d'Kaart oder füügt éischt en GeoJSON-Polygon an.",
     "createFailed": "D'Bewäertung konnt net erstallt ginn",
     "updateFailed": "D'Bewäertung konnt net aktualiséiert ginn",
-    "retryFailed": "D'Analyse konnt net nei probéiert ginn"
+    "retryFailed": "D'Analyse konnt net nei probéiert ginn",
+    "railLabel": "Bewäertungsfiche",
+    "railSelection": "Auswiel",
+    "railDraft": "Entworf – keng Fiche ausgewielt",
+    "railAnalysis": "Analyse",
+    "draftTools": "Zeechnungsinstrumenter",
+    "lifecycle": "Liewenszyklus"
   },
   "documents": {
     "title": "Dokumenter",
@@ -392,6 +411,21 @@
     "unknownMunicipalityBody": "Dës Adress ass net mat enger Gemeng verbonnen.",
     "serviceUnavailable": "Service net verfügbar",
     "serviceSuspended": "D'Plattform vun dëser Gemeng ass momentan suspendéiert.",
-    "networkTryAgain": "Netzwierkfeeler. Probéiert nach eng Kéier."
+    "networkTryAgain": "Netzwierkfeeler. Probéiert nach eng Kéier.",
+    "sessionExpired": "Är Sitzung konnt net iwwerpréift ginn. Mellt Iech erëm un."
+  },
+  "portal": {
+    "frontLabel": "Veröffentlicht Ausgab",
+    "railLabel": "Detailer vun der Ausgab",
+    "editionDate": "Datum vun der Ausgab",
+    "issuingAuthority": "Erausginn vun",
+    "references": "Referenzen",
+    "supportTitle": "Hëllef an Noutfall",
+    "noContacts": "Et gouf keen Noutfallskontakt veröffentlicht."
+  },
+  "recordRail": {
+    "version": "Versioun",
+    "viewport": "Usiicht",
+    "reference": "Referenz"
   }
 }

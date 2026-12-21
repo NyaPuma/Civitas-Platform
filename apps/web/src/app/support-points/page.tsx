@@ -1,8 +1,16 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import type { PublicSupportPoint, LocaleCode } from "@civitas/contracts";
+import type { LocaleCode, PublicSupportPoint } from "@civitas/contracts";
+import { CivicEmptyState } from "@/components/civic/civic-empty-state";
+import { CivicMarginRail } from "@/components/civic/civic-margin-rail";
+import {
+  CivicRecordList,
+  CivicRecordRow,
+} from "@/components/civic/civic-record-list";
+import { CivicSectionHeader } from "@/components/civic/civic-section-header";
 import { formatNumber } from "@/lib/format";
 import { fetchPublicSupportPoints } from "@/lib/geospatial";
+import { getSession } from "@/lib/session";
 import { resolveTenant } from "@/lib/tenant";
 
 export const dynamic = "force-dynamic";
@@ -31,7 +39,7 @@ export default async function SupportPointsPage() {
   const tenant = await resolveTenant();
   if (!tenant) {
     return (
-      <main className="shell">
+      <main id="main-content" tabIndex={-1} className="shell">
         <section className="card empty-state">
           <h1>{t("errors.unknownMunicipality")}</h1>
           <p>{t("errors.unknownMunicipalityBody")}</p>
@@ -39,6 +47,7 @@ export default async function SupportPointsPage() {
       </main>
     );
   }
+  const session = await getSession();
   const data = await fetchPublicSupportPoints();
   const grouped = new Map<string, PublicSupportPoint[]>();
   for (const point of data.items) {
@@ -51,39 +60,37 @@ export default async function SupportPointsPage() {
   );
 
   return (
-    <main className="shell">
-      <header className="masthead">
-        <div>
+    <>
+      <main id="main-content" tabIndex={-1} className="shell">
+        <header className="edition-head">
           <p className="eyebrow">{t("common.publicInformation")}</p>
-          <h1>{tenant.name}</h1>
-        </div>
-        <nav className="masthead-actions">
-          <Link className="button ghost" href="/">
-            {t("nav.home")}
-          </Link>
-          <Link className="button" href="/login">
-            {t("common.signIn")}
-          </Link>
-        </nav>
-      </header>
-      <section className="card" aria-labelledby="support-heading">
-        <h2 id="support-heading">{t("supportPoints.title")}</h2>
-        <p className="muted">{t("supportPoints.publicBody")}</p>
+          <h1>{t("supportPoints.title")}</h1>
+          <p className="edition-subtitle">{t("supportPoints.publicBody")}</p>
+          {session?.permissions.includes("support-points:read") ? (
+            <p>
+              <Link className="button ghost" href="/support-points/manage">
+                {t("common.municipalAdministration")}
+              </Link>
+            </p>
+          ) : null}
+        </header>
+
         {data.items.length === 0 ? (
-          <p className="muted">{t("supportPoints.empty")}</p>
+          <CivicEmptyState title={t("supportPoints.empty")} />
         ) : (
-          <div className="stack">
-            {kinds.map((kind) => {
-              const labelKey = KIND_LABELS[kind];
-              return (
-                <section key={kind} aria-labelledby={`kind-${kind}`}>
-                  <h3 id={`kind-${kind}`}>{labelKey ? t(labelKey) : kind}</h3>
-                  <ul className="resource-list">
-                    {(grouped.get(kind) ?? []).map((point) => (
-                      <li key={point.id} className="resource-item">
-                        <div className="resource-main">
-                          <strong>{point.name}</strong>
-                          <span className="muted">
+          kinds.map((kind) => {
+            const labelKey = KIND_LABELS[kind];
+            return (
+              <section className="edition-block" key={kind}>
+                <CivicSectionHeader title={labelKey ? t(labelKey) : kind} />
+                <CivicRecordList>
+                  {(grouped.get(kind) ?? []).map((point) => (
+                    <CivicRecordRow
+                      key={point.id}
+                      title={point.name}
+                      metadata={
+                        <>
+                          <span>
                             {t("supportPoints.pointMeta", {
                               address: point.address ?? "none",
                               capacity:
@@ -92,19 +99,29 @@ export default async function SupportPointsPage() {
                                   : "none",
                             })}
                           </span>
-                        </div>
-                        <span className="muted">
-                          {point.lat.toFixed(4)}, {point.lon.toFixed(4)}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              );
-            })}
-          </div>
+                          <span>
+                            {point.lat.toFixed(4)}, {point.lon.toFixed(4)}
+                          </span>
+                        </>
+                      }
+                    />
+                  ))}
+                </CivicRecordList>
+              </section>
+            );
+          })
         )}
-      </section>
-    </main>
+      </main>
+      <CivicMarginRail
+        label={t("supportPoints.railLabel")}
+        entries={[
+          {
+            label: t("supportPoints.listed"),
+            value: formatNumber(locale, data.items.length),
+          },
+          { label: t("dashboard.municipality"), value: tenant.name },
+        ]}
+      />
+    </>
   );
 }

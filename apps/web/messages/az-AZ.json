@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Bələdiyyə əməliyyatları və ictimai məlumat platforması",
+    "skipToContent": "Məzmuna keç",
     "signIn": "Daxil ol",
     "signOut": "Çıxış",
     "backToDashboard": "İdarə panelinə qayıt",
@@ -72,7 +73,6 @@
   },
   "nav": {
     "home": "Ana səhifə",
-    "dashboard": "İdarə paneli",
     "map": "Xəritə",
     "operationalMap": "Əməliyyat xəritəsi",
     "territorial": "Ərazi",
@@ -85,7 +85,9 @@
     "settings": "Parametrlər",
     "audit": "Audit",
     "platform": "Platforma",
-    "publicList": "İctimai siyahı"
+    "publicList": "İctimai siyahı",
+    "workspace": "İş sahəsi",
+    "menu": "Menyu"
   },
   "home": {
     "unknownMunicipalityHint": "Bu ünvan heç bir bələdiyyəyə bağlı deyil. URL-i yoxlayın və ya bələdiyyə administratorunuzla əlaqə saxlayın.",
@@ -96,17 +98,24 @@
     "noticeFrom": "{date} UTC tarixindən{endsAt, select, none {} other { · {endsAt} UTC tarixinə qədər}}",
     "publicDocuments": "İctimai sənədlər",
     "noPublicDocuments": "Hələ heç bir sənəd dərc edilməyib.",
-    "download": "Endir",
-    "staffArea": "Bələdiyyə əməkdaşları sahəsi",
-    "staffAreaBody": "Əməliyyat panelini və hadisələrin canlı yeniləmələrini görmək üçün bələdiyyə hesabınızla daxil olun."
+    "download": "Endir"
   },
   "login": {
     "body": "Bələdiyyənizin verdiyi hesabdan istifadə edin.",
     "failed": "Giriş alınmadı",
-    "signingIn": "Daxil olur…"
+    "signingIn": "Daxil olur…",
+    "backToPortal": "İctimai portala qayıt"
   },
   "dashboard": {
-    "feedTitle": "Əməliyyat axını"
+    "feedTitle": "Əməliyyat axını",
+    "sections": "Bölmələr",
+    "municipality": "Bələdiyyə",
+    "activeIncidents": "Aktiv hadisələr",
+    "pendingAssessments": "Gözləyən qiymətləndirmələr",
+    "incidentsAtLoad": "Yükləmə zamanı hadisələr",
+    "lastUpdate": "Son yenilənmə",
+    "records": "Qeydlər",
+    "members": "Üzvlər"
   },
   "incidents": {
     "title": "Hadisə",
@@ -128,7 +137,8 @@
     "noAssignments": "Heç bir resurs təyin edilməyib.",
     "assignResource": "Resurs təyin et",
     "assignFailed": "Resurs təyin edilə bilmədi",
-    "unassignFailed": "Resurs çıxarıla bilmədi"
+    "unassignFailed": "Resurs çıxarıla bilmədi",
+    "railLabel": "Hadisə qeydi"
   },
   "resources": {
     "title": "Resurslar",
@@ -183,7 +193,9 @@
       "fireStation": "Yanğınsöndürmə stansiyaları",
       "policeStation": "Polis idarələri",
       "other": "Digər dəstək məntəqələri"
-    }
+    },
+    "railLabel": "Kataloq təfərrüatları",
+    "listed": "Siyahıda olan məntəqələr"
   },
   "map": {
     "title": "Əməliyyat xəritəsi",
@@ -201,7 +213,8 @@
     "featuresHeading": "Görünüşdəki obyektlər",
     "noLayers": "Hələ qat yoxdur. Xəritəni doldurmaq üçün GeoJSON-u geofəza API-si vasitəsilə idxal edin.",
     "noFeatures": "Bu görünüş sahəsində obyekt yoxdur.",
-    "noProperties": "xüsusiyyət yoxdur"
+    "noProperties": "xüsusiyyət yoxdur",
+    "railLabel": "Xəritə təfərrüatları"
   },
   "territorial": {
     "title": "Ərazi qiymətləndirmələri",
@@ -271,7 +284,13 @@
     "draftRequired": "Əvvəlcə xəritədə ən azı üç nöqtə çəkin və ya GeoJSON poliqonu yapışdırın.",
     "createFailed": "Qiymətləndirmə yaradıla bilmədi",
     "updateFailed": "Qiymətləndirmə yenilənə bilmədi",
-    "retryFailed": "Analiz yenidən cəhd edilə bilmədi"
+    "retryFailed": "Analiz yenidən cəhd edilə bilmədi",
+    "railLabel": "Qiymətləndirmə qeydi",
+    "railSelection": "Seçim",
+    "railDraft": "Qaralama – qeyd seçilməyib",
+    "railAnalysis": "Təhlil",
+    "draftTools": "Rəsm alətləri",
+    "lifecycle": "Həyat dövrü"
   },
   "documents": {
     "title": "Sənədlər",
@@ -392,6 +411,21 @@
     "unknownMunicipalityBody": "Bu ünvan heç bir bələdiyyəyə bağlı deyil.",
     "serviceUnavailable": "Xidmət əlçatan deyil",
     "serviceSuspended": "Bu bələdiyyənin platforması hazırda dayandırılıb.",
-    "networkTryAgain": "Şəbəkə xətası. Yenidən cəhd edin."
+    "networkTryAgain": "Şəbəkə xətası. Yenidən cəhd edin.",
+    "sessionExpired": "Sessiyanız yoxlanıla bilmədi. Yenidən daxil olun."
+  },
+  "portal": {
+    "frontLabel": "Nəşr olunmuş buraxılış",
+    "railLabel": "Buraxılış təfərrüatları",
+    "editionDate": "Buraxılış tarixi",
+    "issuingAuthority": "Nəşr edən qurum",
+    "references": "İstinadlar",
+    "supportTitle": "Dəstək və təcili yardım",
+    "noContacts": "Heç bir təcili əlaqə dərci olunmayıb."
+  },
+  "recordRail": {
+    "version": "Versiya",
+    "viewport": "Görünüş sahəsi",
+    "reference": "İstinad"
   }
 }

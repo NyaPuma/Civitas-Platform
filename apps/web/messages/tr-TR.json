@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Belediye operasyonları ve kamu bilgilendirme platformu",
+    "skipToContent": "İçeriğe geç",
     "signIn": "Giriş yap",
     "signOut": "Çıkış yap",
     "backToDashboard": "Panoya dön",
@@ -72,7 +73,6 @@
   },
   "nav": {
     "home": "Ana sayfa",
-    "dashboard": "Pano",
     "map": "Harita",
     "operationalMap": "Operasyon haritası",
     "territorial": "Bölgesel",
@@ -85,7 +85,9 @@
     "settings": "Ayarlar",
     "audit": "Denetim",
     "platform": "Platform",
-    "publicList": "Kamu listesi"
+    "publicList": "Kamu listesi",
+    "workspace": "Çalışma alanı",
+    "menu": "Menü"
   },
   "home": {
     "unknownMunicipalityHint": "Bu adres bir belediyeye bağlı değil. URL adresini kontrol edin veya belediye yöneticinizle iletişime geçin.",
@@ -96,17 +98,24 @@
     "noticeFrom": "Başlangıç {date} UTC{endsAt, select, none {} other { · {endsAt} UTC tarihine kadar}}",
     "publicDocuments": "Kamu belgeleri",
     "noPublicDocuments": "Henüz belge yayımlanmadı.",
-    "download": "İndir",
-    "staffArea": "Belediye personel alanı",
-    "staffAreaBody": "Operasyon panosunu ve canlı olay güncellemelerini görmek için belediye hesabınızla giriş yapın."
+    "download": "İndir"
   },
   "login": {
     "body": "Belediyeniz tarafından verilen hesabı kullanın.",
     "failed": "Giriş başarısız",
-    "signingIn": "Giriş yapılıyor…"
+    "signingIn": "Giriş yapılıyor…",
+    "backToPortal": "Genel portala dön"
   },
   "dashboard": {
-    "feedTitle": "Operasyon akışı"
+    "feedTitle": "Operasyon akışı",
+    "sections": "Bölümler",
+    "municipality": "Belediye",
+    "activeIncidents": "Etkin olaylar",
+    "pendingAssessments": "Bekleyen değerlendirmeler",
+    "incidentsAtLoad": "Yüklemedeki olaylar",
+    "lastUpdate": "Son güncelleme",
+    "records": "Kayıtlar",
+    "members": "Üyeler"
   },
   "incidents": {
     "title": "Olay",
@@ -128,7 +137,8 @@
     "noAssignments": "Atanmış kaynak yok.",
     "assignResource": "Kaynak ata",
     "assignFailed": "Kaynak atanamadı",
-    "unassignFailed": "Kaynak kaldırılamadı"
+    "unassignFailed": "Kaynak kaldırılamadı",
+    "railLabel": "Olay kaydı"
   },
   "resources": {
     "title": "Kaynaklar",
@@ -183,7 +193,9 @@
       "fireStation": "İtfaiye istasyonları",
       "policeStation": "Polis karakolları",
       "other": "Diğer destek noktaları"
-    }
+    },
+    "railLabel": "Dizin ayrıntıları",
+    "listed": "Listelenen noktalar"
   },
   "map": {
     "title": "Operasyon haritası",
@@ -201,7 +213,8 @@
     "featuresHeading": "Görünümdeki öğeler",
     "noLayers": "Henüz katman yok. Haritayı doldurmak için jeo-uzamsal API üzerinden GeoJSON içe aktarın.",
     "noFeatures": "Bu görünümde öğe yok.",
-    "noProperties": "öznitelik yok"
+    "noProperties": "öznitelik yok",
+    "railLabel": "Harita ayrıntıları"
   },
   "territorial": {
     "title": "Bölgesel değerlendirmeler",
@@ -271,7 +284,13 @@
     "draftRequired": "Önce haritaya en az üç nokta çizin veya bir GeoJSON poligonu yapıştırın.",
     "createFailed": "Değerlendirme oluşturulamadı",
     "updateFailed": "Değerlendirme güncellenemedi",
-    "retryFailed": "Analiz yeniden denenemedi"
+    "retryFailed": "Analiz yeniden denenemedi",
+    "railLabel": "Değerlendirme kaydı",
+    "railSelection": "Seçim",
+    "railDraft": "Taslak – kayıt seçilmedi",
+    "railAnalysis": "Analiz",
+    "draftTools": "Çizim araçları",
+    "lifecycle": "Yaşam döngüsü"
   },
   "documents": {
     "title": "Belgeler",
@@ -392,6 +411,21 @@
     "unknownMunicipalityBody": "Bu adres bir belediyeye bağlı değil.",
     "serviceUnavailable": "Hizmet kullanılamıyor",
     "serviceSuspended": "Bu belediyenin platformu şu anda askıya alınmış durumda.",
-    "networkTryAgain": "Ağ hatası. Tekrar deneyin."
+    "networkTryAgain": "Ağ hatası. Tekrar deneyin.",
+    "sessionExpired": "Oturumunuz doğrulanamadı. Tekrar giriş yapın."
+  },
+  "portal": {
+    "frontLabel": "Yayımlanmış baskı",
+    "railLabel": "Baskı ayrıntıları",
+    "editionDate": "Baskı tarihi",
+    "issuingAuthority": "Yayımlayan kurum",
+    "references": "Kaynaklar",
+    "supportTitle": "Destek ve acil durum",
+    "noContacts": "Acil durum iletişim bilgisi yayımlanmamış."
+  },
+  "recordRail": {
+    "version": "Sürüm",
+    "viewport": "Görünüm",
+    "reference": "Başvuru"
   }
 }

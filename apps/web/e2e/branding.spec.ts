@@ -6,9 +6,7 @@
  * repeatable, even when an assertion fails halfway.
  */
 import { expect, test, type Page } from "@playwright/test";
-
-const PASSWORD: string = process.env.SEED_ADMIN_PASSWORD ?? "";
-if (!PASSWORD) throw new Error("SEED_ADMIN_PASSWORD missing");
+import { login } from "./auth";
 
 const DEFAULT_ACCENT = "#7a2530";
 const DEFAULT_SURFACE = "#f6f1e6";
@@ -26,14 +24,6 @@ const TENANTS = [
   { host: "riverton.localhost", email: "admin@riverton.test" },
   { host: "northport.localhost", email: "admin@northport.test" },
 ] as const;
-
-async function login(page: Page, email: string, host: string) {
-  await page.goto(`http://${host}:3000/login`);
-  await page.getByLabel("Email").fill(email);
-  await page.getByLabel("Password").fill(PASSWORD);
-  await page.getByRole("button", { name: "Sign in" }).click();
-  await page.waitForURL(`http://${host}:3000/`);
-}
 
 async function openSettings(page: Page, email: string, host: string) {
   await login(page, email, host);
@@ -92,7 +82,7 @@ async function expectNoHorizontalOverflow(page: Page): Promise<void> {
         };
         return {
           page: document.documentElement.scrollWidth - window.innerWidth,
-          header: overflow("header.app-header"),
+          header: overflow("header.civic-masthead"),
           preview: overflow(".branding-preview"),
           contrast: overflow(".contrast-check"),
         };
@@ -125,14 +115,14 @@ test("a tenant admin can brand one tenant without touching another", async ({ pa
 
   // The public header belongs to Riverton and carries its saved accent.
   await page.goto("http://riverton.localhost:3000/");
-  await expect(page.locator("header.app-header .app-tenant-name")).toHaveText("Riverton");
+  await expect(page.locator("header.civic-masthead .app-tenant-name")).toHaveText("Riverton");
   await expect
     .poll(() => page.evaluate(() => getComputedStyle(document.body).backgroundImage))
     .toContain("rgb(53, 80, 107)");
 
   await page.context().clearCookies();
   await login(page, "admin@northport.test", "northport.localhost");
-  await expect(page.locator("header.app-header .app-tenant-name")).toHaveText("Northport");
+  await expect(page.locator("header.civic-masthead .app-tenant-name")).toHaveText("Northport");
   await expect(page.locator("html")).not.toHaveAttribute("style", /#35506b/);
   expect(await page.evaluate(() => getComputedStyle(document.body).backgroundImage)).not.toContain(
     "rgb(53, 80, 107)",
@@ -188,7 +178,7 @@ test("the identity service still rejects an inaccessible accent when the client 
 
 test("a logo uploaded in Settings shows in the header and preview until removed", async ({ page }) => {
   await openSettings(page, "admin@riverton.test", "riverton.localhost");
-  const header = page.locator("header.app-header");
+  const header = page.locator("header.civic-masthead");
   await expect(header.locator(".tenant-wordmark")).toHaveText("Civitas");
   await expect(header.locator("img")).toHaveCount(0);
 
@@ -206,14 +196,14 @@ test("a logo uploaded in Settings shows in the header and preview until removed"
   await expect(preview.locator(".tenant-wordmark")).toHaveCount(0);
 
   await page.reload();
-  await expect(page.locator("header.app-header img")).toHaveAttribute("alt", LOGO_ALT);
-  await expect(page.locator("header.app-header .tenant-wordmark")).toHaveCount(0);
+  await expect(page.locator("header.civic-masthead img")).toHaveAttribute("alt", LOGO_ALT);
+  await expect(page.locator("header.civic-masthead .tenant-wordmark")).toHaveCount(0);
 
   await page.getByRole("button", { name: "Remove logo" }).click();
   await expect(page.getByText("Logo removed.")).toBeVisible();
   await page.reload();
-  await expect(page.locator("header.app-header .tenant-wordmark")).toHaveText("Civitas");
-  await expect(page.locator("header.app-header img")).toHaveCount(0);
+  await expect(page.locator("header.civic-masthead .tenant-wordmark")).toHaveText("Civitas");
+  await expect(page.locator("header.civic-masthead img")).toHaveCount(0);
 });
 
 test("changing the brand font restyles the preview heading", async ({ page }) => {
@@ -270,10 +260,10 @@ test("the public portal and the backoffice show the same tenant identity", async
   await expect(page.locator("html")).toHaveAttribute("style", /--brand-accent:\s*#35506b/);
 
   const snapshot = async () => ({
-    tenant: await page.locator("header.app-header .app-tenant-name").innerText(),
-    logo: (await page.locator("header.app-header .tenant-wordmark").count())
+    tenant: await page.locator("header.civic-masthead .app-tenant-name").innerText(),
+    logo: (await page.locator("header.civic-masthead .tenant-wordmark").count())
       ? "wordmark"
-      : await page.locator("header.app-header img").getAttribute("alt"),
+      : await page.locator("header.civic-masthead img").getAttribute("alt"),
     // Resolved token values: the raw style attribute is serialized differently
     // by the server and by React after a client refresh.
     tokens: await page.evaluate(() => {
@@ -304,7 +294,7 @@ test("Arabic renders the header and preview right-to-left without overflow", asy
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   await expect
     .poll(() =>
-      page.locator("header.app-header").evaluate((element) => getComputedStyle(element).direction),
+      page.locator("header.civic-masthead").evaluate((element) => getComputedStyle(element).direction),
     )
     .toBe("rtl");
   await expect

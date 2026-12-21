@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Municipal operations and public information platform",
+    "skipToContent": "Skip to content",
     "signIn": "Sign in",
     "signOut": "Sign out",
     "backToDashboard": "Back to dashboard",
@@ -72,7 +73,6 @@
   },
   "nav": {
     "home": "Home",
-    "dashboard": "Dashboard",
     "map": "Map",
     "operationalMap": "Operational map",
     "territorial": "Territorial",
@@ -85,7 +85,9 @@
     "settings": "Settings",
     "audit": "Audit",
     "platform": "Platform",
-    "publicList": "Public list"
+    "publicList": "Public list",
+    "workspace": "Workspace",
+    "menu": "Menu"
   },
   "home": {
     "unknownMunicipalityHint": "This address is not linked to a municipality. Check the URL or contact your municipal administrator.",
@@ -96,17 +98,24 @@
     "noticeFrom": "From {date} UTC{endsAt, select, none {} other { · until {endsAt} UTC}}",
     "publicDocuments": "Public documents",
     "noPublicDocuments": "No documents have been published yet.",
-    "download": "Download",
-    "staffArea": "Municipal staff area",
-    "staffAreaBody": "Sign in with your municipality account to view the operational dashboard and live incident updates."
+    "download": "Download"
   },
   "login": {
     "body": "Use the account issued by your municipality.",
     "failed": "Sign in failed",
-    "signingIn": "Signing in…"
+    "signingIn": "Signing in…",
+    "backToPortal": "Back to the public portal"
   },
   "dashboard": {
-    "feedTitle": "Operational feed"
+    "feedTitle": "Operational feed",
+    "sections": "Sections",
+    "municipality": "Municipality",
+    "activeIncidents": "Active incidents",
+    "pendingAssessments": "Pending assessments",
+    "incidentsAtLoad": "Incidents at load",
+    "lastUpdate": "Last update",
+    "records": "Records",
+    "members": "Members"
   },
   "incidents": {
     "title": "Incident",
@@ -128,7 +137,8 @@
     "noAssignments": "No resources assigned.",
     "assignResource": "Assign resource",
     "assignFailed": "Could not assign the resource",
-    "unassignFailed": "Could not remove the resource"
+    "unassignFailed": "Could not remove the resource",
+    "railLabel": "Incident record"
   },
   "resources": {
     "title": "Resources",
@@ -183,7 +193,9 @@
       "fireStation": "Fire stations",
       "policeStation": "Police stations",
       "other": "Other support points"
-    }
+    },
+    "railLabel": "Directory details",
+    "listed": "Listed points"
   },
   "map": {
     "title": "Operational map",
@@ -201,7 +213,8 @@
     "featuresHeading": "Features in view",
     "noLayers": "No layers yet. Import GeoJSON through the geospatial API to populate the map.",
     "noFeatures": "No features in this viewport.",
-    "noProperties": "no properties"
+    "noProperties": "no properties",
+    "railLabel": "Map details"
   },
   "territorial": {
     "title": "Territorial assessments",
@@ -271,7 +284,13 @@
     "draftRequired": "Draw at least three points on the map or paste a GeoJSON polygon first.",
     "createFailed": "Could not create the assessment",
     "updateFailed": "Could not update the assessment",
-    "retryFailed": "Could not retry the analysis"
+    "retryFailed": "Could not retry the analysis",
+    "railLabel": "Assessment record",
+    "railSelection": "Selection",
+    "railDraft": "Draft – no record selected",
+    "railAnalysis": "Analysis",
+    "draftTools": "Drawing tools",
+    "lifecycle": "Lifecycle"
   },
   "documents": {
     "title": "Documents",
@@ -392,6 +411,21 @@
     "unknownMunicipalityBody": "This address is not linked to a municipality.",
     "serviceUnavailable": "Service unavailable",
     "serviceSuspended": "This municipality's platform is currently suspended.",
-    "networkTryAgain": "Network error. Try again."
+    "networkTryAgain": "Network error. Try again.",
+    "sessionExpired": "Your session could not be verified. Sign in again."
+  },
+  "portal": {
+    "frontLabel": "Published edition",
+    "railLabel": "Edition details",
+    "editionDate": "Edition date",
+    "issuingAuthority": "Issuing authority",
+    "references": "References",
+    "supportTitle": "Support and emergency",
+    "noContacts": "No emergency contact has been published."
+  },
+  "recordRail": {
+    "version": "Version",
+    "viewport": "Viewport",
+    "reference": "Reference"
   }
 }

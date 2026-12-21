@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Platforma pro provoz obce a veřejné informace",
+    "skipToContent": "Přeskočit na obsah",
     "signIn": "Přihlásit se",
     "signOut": "Odhlásit se",
     "backToDashboard": "Zpět na řídicí panel",
@@ -72,7 +73,6 @@
   },
   "nav": {
     "home": "Domů",
-    "dashboard": "Přehled",
     "map": "Mapa",
     "operationalMap": "Operační mapa",
     "territorial": "Území",
@@ -85,7 +85,9 @@
     "settings": "Nastavení",
     "audit": "Audit",
     "platform": "Platforma",
-    "publicList": "Veřejný seznam"
+    "publicList": "Veřejný seznam",
+    "workspace": "Pracovní prostor",
+    "menu": "Menu"
   },
   "home": {
     "unknownMunicipalityHint": "Tato adresa není propojena s žádnou obcí. Zkontrolujte URL nebo kontaktujte správce obce.",
@@ -96,17 +98,24 @@
     "noticeFrom": "Od {date} UTC{endsAt, select, none {} other { · do {endsAt} UTC}}",
     "publicDocuments": "Veřejné dokumenty",
     "noPublicDocuments": "Zatím nebyly zveřejněny žádné dokumenty.",
-    "download": "Stáhnout",
-    "staffArea": "Oblast pro zaměstnance obce",
-    "staffAreaBody": "Přihlaste se účtem své obce a zobrazte si provozní přehled a živé aktualizace incidentů."
+    "download": "Stáhnout"
   },
   "login": {
     "body": "Použijte účet vydaný vaší obcí.",
     "failed": "Přihlášení se nezdařilo",
-    "signingIn": "Přihlašování…"
+    "signingIn": "Přihlašování…",
+    "backToPortal": "Zpět na veřejný portál"
   },
   "dashboard": {
-    "feedTitle": "Provozní přehled"
+    "feedTitle": "Provozní přehled",
+    "sections": "Sekce",
+    "municipality": "Město",
+    "activeIncidents": "Aktivní incidenty",
+    "pendingAssessments": "Čekající hodnocení",
+    "incidentsAtLoad": "Incidenty při načtení",
+    "lastUpdate": "Poslední aktualizace",
+    "records": "Záznamy",
+    "members": "Členové"
   },
   "incidents": {
     "title": "Incident",
@@ -128,7 +137,8 @@
     "noAssignments": "Nejsou přiřazeny žádné prostředky.",
     "assignResource": "Přiřadit prostředek",
     "assignFailed": "Prostředek se nepodařilo přiřadit",
-    "unassignFailed": "Prostředek se nepodařilo odebrat"
+    "unassignFailed": "Prostředek se nepodařilo odebrat",
+    "railLabel": "Záznam incidentu"
   },
   "resources": {
     "title": "Prostředky",
@@ -183,7 +193,9 @@
       "fireStation": "Hasičské stanice",
       "policeStation": "Policejní stanice",
       "other": "Jiná podpůrná místa"
-    }
+    },
+    "railLabel": "Podrobnosti adresáře",
+    "listed": "Uvedená místa"
   },
   "map": {
     "title": "Operační mapa",
@@ -201,7 +213,8 @@
     "featuresHeading": "Prvky v zobrazení",
     "noLayers": "Zatím žádné vrstvy. Importujte GeoJSON přes geoprostorové API a naplňte mapu.",
     "noFeatures": "V tomto zobrazení nejsou žádné prvky.",
-    "noProperties": "žádné vlastnosti"
+    "noProperties": "žádné vlastnosti",
+    "railLabel": "Podrobnosti mapy"
   },
   "territorial": {
     "title": "Územní hodnocení",
@@ -271,7 +284,13 @@
     "draftRequired": "Nejprve nakreslete na mapě alespoň tři body nebo vložte polygon GeoJSON.",
     "createFailed": "Hodnocení se nepodařilo vytvořit",
     "updateFailed": "Hodnocení se nepodařilo aktualizovat",
-    "retryFailed": "Analýzu se nepodařilo zopakovat"
+    "retryFailed": "Analýzu se nepodařilo zopakovat",
+    "railLabel": "Záznam hodnocení",
+    "railSelection": "Výběr",
+    "railDraft": "Koncept – není vybrán žádný záznam",
+    "railAnalysis": "Analýza",
+    "draftTools": "Nástroje kreslení",
+    "lifecycle": "Životní cyklus"
   },
   "documents": {
     "title": "Dokumenty",
@@ -392,6 +411,21 @@
     "unknownMunicipalityBody": "Tato adresa není propojena s žádnou obcí.",
     "serviceUnavailable": "Služba není dostupná",
     "serviceSuspended": "Platforma této obce je aktuálně pozastavena.",
-    "networkTryAgain": "Síťová chyba. Zkuste to znovu."
+    "networkTryAgain": "Síťová chyba. Zkuste to znovu.",
+    "sessionExpired": "Vaši relaci se nepodařilo ověřit. Přihlaste se znovu."
+  },
+  "portal": {
+    "frontLabel": "Zveřejněné vydání",
+    "railLabel": "Podrobnosti vydání",
+    "editionDate": "Datum vydání",
+    "issuingAuthority": "Vydávající orgán",
+    "references": "Odkazy",
+    "supportTitle": "Podpora a tísňové služby",
+    "noContacts": "Nebyl zveřejněn žádný tísňový kontakt."
+  },
+  "recordRail": {
+    "version": "Verze",
+    "viewport": "Zobrazená oblast",
+    "reference": "Odkaz"
   }
 }

@@ -16,8 +16,9 @@ import type {
   TerritorialAssessment,
   TerritorialAssessmentStatus,
   TerritorialAssessmentSummary,
+  TerritorialAnalysisStatus,
 } from "@civitas/contracts";
-import { formatNumber, formatPercent } from "@/lib/format";
+import { formatDateTime, formatNumber, formatPercent } from "@/lib/format";
 import { MAP_COLORS } from "@/lib/palette.ts";
 import { useRealtime } from "@/lib/use-realtime";
 import {
@@ -25,6 +26,13 @@ import {
   hasPendingAnalysis,
 } from "@/lib/territorial-lifecycle";
 import type { BasemapConfig } from "@/lib/env.ts";
+import { CivicDataTable } from "./civic/civic-data-table.tsx";
+import { CivicMarginRail } from "./civic/civic-margin-rail.tsx";
+import { CivicRecordDetail } from "./civic/civic-record-detail.tsx";
+import { CivicSectionHeader } from "./civic/civic-section-header.tsx";
+import { CivicStatusStamp } from "./civic/civic-status-stamp.tsx";
+import { CivicTimeline } from "./civic/civic-timeline.tsx";
+import { statusTone } from "@/lib/civic-status";
 
 type Position = [number, number];
 
@@ -71,6 +79,8 @@ export interface TerritorialWorkspaceProps {
   canWrite: boolean;
   basemap: BasemapConfig | null;
   realtimePort: string | null;
+  tenantName: string;
+  role: string;
 }
 
 export function TerritorialWorkspace({
@@ -78,6 +88,8 @@ export function TerritorialWorkspace({
   canWrite,
   basemap,
   realtimePort,
+  tenantName,
+  role,
 }: TerritorialWorkspaceProps) {
   const t = useTranslations();
   const locale = useLocale() as LocaleCode;
@@ -469,9 +481,54 @@ export function TerritorialWorkspace({
     geometry ?? (vertices.length >= 3 ? polygonFromVertices(vertices) : null);
   const detailAnalysis = selected?.analysis ?? null;
   const detailCentroid = selected?.centroid ?? null;
+  const phaseLabel = (status: TerritorialAnalysisStatus) =>
+    t(`territorial.analysisStatus.${status}`);
+  const lifecycleEntries = selected?.status
+    ? [
+        {
+          key: "analysis",
+          stamp: (
+            <CivicStatusStamp tone={statusTone(selected.analysisStatus)}>
+              {phaseLabel(selected.analysisStatus)}
+            </CivicStatusStamp>
+          ),
+          title: t("territorial.railAnalysis"),
+        },
+        {
+          key: "review",
+          stamp: (
+            <CivicStatusStamp tone={statusTone(selected.status)}>
+              {selected.status}
+            </CivicStatusStamp>
+          ),
+          title: t("fields.status"),
+          meta: t("common.version", { version: selected.version }),
+        },
+      ]
+    : [];
 
   return (
-    <div className="stack">
+    <>
+      <main id="main-content" tabIndex={-1} className="shell">
+        <header className="edition-head">
+          <p className="eyebrow">{t("common.territorialIntelligence")}</p>
+          <h1>{tenantName}</h1>
+        </header>
+
+        <section
+          className="card"
+          id="draft-tools"
+          aria-labelledby="draft-tools-heading"
+        >
+          <CivicSectionHeader
+            title={
+              <span id="draft-tools-heading">{t("territorial.title")}</span>
+            }
+            description={t("territorial.body")}
+            actions={<span className="badge">{role.replace("_", " ")}</span>}
+          />
+
+          <div className="stack">
       <div className="map-toolbar">
         <div className="feed-status">
           <span
@@ -595,8 +652,14 @@ export function TerritorialWorkspace({
           </div>
         </form>
       ) : null}
+          </div>
+        </section>
 
-      <section aria-labelledby="assessments-heading">
+      <section
+        id="assessments"
+        className="edition-block"
+        aria-labelledby="assessments-heading"
+      >
         <div className="card-header">
           <div>
             <h3 id="assessments-heading">{t("territorial.assessmentsHeading")}</h3>
@@ -650,18 +713,24 @@ export function TerritorialWorkspace({
       </section>
 
       {selected ? (
-        <section className="card" aria-labelledby="assessment-detail-heading">
-          <div className="card-header">
-            <div>
-              <p className="eyebrow">{selected.reference}</p>
-              <h2 id="assessment-detail-heading">{selected.title}</h2>
-            </div>
-            <span className="badge">
-              {selected.status ??
-                t(`territorial.analysisStatus.${selected.analysisStatus}`)}
+        <CivicRecordDetail
+          id="assessment-detail"
+          eyebrow={selected.reference}
+          title={selected.title}
+          stamp={
+            <CivicStatusStamp
+              tone={statusTone(selected.status ?? selected.analysisStatus)}
+            >
+              {selected.status ?? phaseLabel(selected.analysisStatus)}
+            </CivicStatusStamp>
+          }
+          metadata={
+            <span>
+              {t("dashboard.lastUpdate")}:{" "}
+              {formatDateTime(locale, new Date(selected.updatedAt), "UTC")}
             </span>
-          </div>
-
+          }
+        >
           {detailAnalysis === null ? (
             <div className="stack" role="status" aria-live="polite">
               <p>
@@ -752,39 +821,28 @@ export function TerritorialWorkspace({
             {detailAnalysis.layerIntersections.length === 0 ? (
               <p className="muted">{t("territorial.noLayerOverlaps")}</p>
             ) : (
-              <div
-                className="table-scroll"
-                role="region"
-                aria-label={t("territorial.layerTableLabel")}
-                tabIndex={0}
-              >
-                <table className="data-table">
-                  <caption className="sr-only">
-                    {t("territorial.layerTableCaption")}
-                  </caption>
-                  <thead>
-                    <tr>
-                      <th scope="col">{t("fields.layer")}</th>
-                      <th scope="col">{t("territorial.columnFeature")}</th>
-                      <th scope="col">{t("territorial.columnArea")}</th>
-                      <th scope="col">{t("territorial.columnShare")}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {detailAnalysis.layerIntersections.map((hit) => (
-                      <tr key={`${hit.layerId}:${hit.featureId}`}>
-                        <td>
-                          {hit.layerName}{" "}
-                          <span className="muted">({hit.layerCategory})</span>
-                        </td>
-                        <td>{hit.label ?? hit.featureId.slice(0, 8)}</td>
-                        <td>{formatNumber(locale, hit.areaM2)}</td>
-                        <td>{formatPercent(locale, hit.percent)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <CivicDataTable
+                label={t("territorial.layerTableLabel")}
+                caption={t("territorial.layerTableCaption")}
+                columns={[
+                  { key: "layer", header: t("fields.layer") },
+                  { key: "feature", header: t("territorial.columnFeature") },
+                  { key: "area", header: t("territorial.columnArea") },
+                  { key: "share", header: t("territorial.columnShare") },
+                ]}
+                rows={detailAnalysis.layerIntersections.map((hit) => ({
+                  key: `${hit.layerId}:${hit.featureId}`,
+                  cells: [
+                    <>
+                      {hit.layerName}{" "}
+                      <span className="muted">({hit.layerCategory})</span>
+                    </>,
+                    hit.label ?? hit.featureId.slice(0, 8),
+                    formatNumber(locale, hit.areaM2),
+                    formatPercent(locale, hit.percent),
+                  ],
+                }))}
+              />
             )}
           </section>
 
@@ -802,44 +860,32 @@ export function TerritorialWorkspace({
             {detailAnalysis.riskIntersections.length === 0 ? (
               <p className="muted">{t("territorial.noRiskOverlaps")}</p>
             ) : (
-              <div
-                className="table-scroll"
-                role="region"
-                aria-label={t("territorial.riskTableLabel")}
-                tabIndex={0}
-              >
-                <table className="data-table">
-                  <caption className="sr-only">
-                    {t("territorial.riskTableCaption")}
-                  </caption>
-                  <thead>
-                    <tr>
-                      <th scope="col">{t("territorial.columnRisk")}</th>
-                      <th scope="col">{t("fields.category")}</th>
-                      <th scope="col">{t("territorial.columnLevel")}</th>
-                      <th scope="col">{t("territorial.columnArea")}</th>
-                      <th scope="col">{t("territorial.columnShare")}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {detailAnalysis.riskIntersections.map((hit) => (
-                      <tr key={hit.riskId}>
-                        <td>{hit.name}</td>
-                        <td>{hit.category}</td>
-                        <td>
-                          <span
-                            className={`severity severity-${hit.riskLevel === "critical" ? "critical" : hit.riskLevel === "high" ? "high" : hit.riskLevel === "medium" ? "medium" : "low"}`}
-                          >
-                            {hit.riskLevel}
-                          </span>
-                        </td>
-                        <td>{formatNumber(locale, hit.areaM2)}</td>
-                        <td>{formatPercent(locale, hit.percent)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <CivicDataTable
+                label={t("territorial.riskTableLabel")}
+                caption={t("territorial.riskTableCaption")}
+                columns={[
+                  { key: "risk", header: t("territorial.columnRisk") },
+                  { key: "category", header: t("fields.category") },
+                  { key: "level", header: t("territorial.columnLevel") },
+                  { key: "area", header: t("territorial.columnArea") },
+                  { key: "share", header: t("territorial.columnShare") },
+                ]}
+                rows={detailAnalysis.riskIntersections.map((hit) => ({
+                  key: hit.riskId,
+                  cells: [
+                    hit.name,
+                    hit.category,
+                    <span
+                      key="level"
+                      className={`severity severity-${hit.riskLevel === "critical" ? "critical" : hit.riskLevel === "high" ? "high" : hit.riskLevel === "medium" ? "medium" : "low"}`}
+                    >
+                      {hit.riskLevel}
+                    </span>,
+                    formatNumber(locale, hit.areaM2),
+                    formatPercent(locale, hit.percent),
+                  ],
+                }))}
+              />
             )}
           </section>
             </>
@@ -899,8 +945,51 @@ export function TerritorialWorkspace({
               </div>
             </div>
           ) : null}
-        </section>
+
+          <CivicTimeline
+            label={t("territorial.lifecycle")}
+            entries={lifecycleEntries}
+          />
+        </CivicRecordDetail>
       ) : null}
-    </div>
+      </main>
+      <CivicMarginRail
+        label={t("territorial.railLabel")}
+        entries={[
+          {
+            label: t("dashboard.sections"),
+            value: (
+              <>
+                <a href="#draft-tools">{t("territorial.draftTools")}</a>
+                {" · "}
+                <a href="#assessments">
+                  {t("territorial.assessmentsHeading")}
+                </a>
+                {selected ? (
+                  <>
+                    {" · "}
+                    <a href="#assessment-detail">{selected.reference}</a>
+                  </>
+                ) : null}
+              </>
+            ),
+          },
+          {
+            label: t("territorial.railSelection"),
+            value: selected
+              ? `${selected.reference} · ${selected.title}`
+              : t("territorial.railDraft"),
+          },
+          {
+            label: t("recordRail.version"),
+            value: selected ? selected.version : "–",
+          },
+          {
+            label: t("territorial.railAnalysis"),
+            value: selected ? phaseLabel(selected.analysisStatus) : "–",
+          },
+        ]}
+      />
+    </>
   );
 }

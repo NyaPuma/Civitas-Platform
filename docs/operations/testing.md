@@ -14,6 +14,8 @@ Vitest owns unit and component tests; Playwright owns the browser tests under
 | `npm run check` | `typecheck` + `lint` + `test` | As for `npm test` |
 | `npm run build` | Production build of every workspace | Installed dependencies |
 | `npm run e2e -w @civitas/web` | Playwright browser tests | Full stack, seed data and `SEED_ADMIN_PASSWORD` |
+| `npm run e2e -w @civitas/web -- e2e/a11y.spec.ts` | Axe scans and the workspace keyboard walk | Full stack, seed data and `SEED_ADMIN_PASSWORD` |
+| `npm run e2e -w @civitas/web -- e2e/visual.spec.ts` | Visual regression matrix | Full stack, seed data, `SEED_ADMIN_PASSWORD` and the Linux baselines |
 
 Focused runs while working on branding:
 
@@ -93,6 +95,59 @@ The branding browser spec covers:
 The spec is repeatable: `afterEach` restores colours, font, logo and locale for
 both tenants even when an assertion fails, and the logo test uses a 1×1 PNG.
 
+## Civic Record coverage
+
+The shell, navigation and design system (documented in
+[DESIGN.md](../../DESIGN.md)) are covered at three levels:
+
+| Layer | File | What it proves |
+|---|---|---|
+| Web unit | `apps/web/src/lib/navigation.test.ts` | Anonymous visitors get only public destinations; members get the operational sections; Team and Audit require `admin:manage`; Platform requires `platformAdmin` |
+| Web unit | `apps/web/src/components/civic/*.test.ts(x)` | The primitives render their semantics: stamps and tones, metadata lists, record rows, summary cells, rail labelling and empty rail, masthead identity and sign-out |
+| Browser | `apps/web/e2e/workspace.spec.ts` | The live workspace feed and rail, the Team section for an administrator, the record rail, the mobile menu disclosure and right-to-left rendering without overflow at 390 px |
+| Browser | `apps/web/e2e/portal.spec.ts` | `/` is the public edition: notices, issuing authority, edition rail, and no incident text |
+| Browser | `apps/web/e2e/locale.spec.ts` | `/` never renders the operational feed; anonymous `/workspace` redirects to `/login`; sign-in lands on `/workspace`; German at 390 px does not overflow |
+| Browser | `apps/web/e2e/a11y.spec.ts` | Axe scans and the workspace keyboard walk |
+| Browser | `apps/web/e2e/visual.spec.ts` | The visual regression matrix |
+
+### The `/` and `/workspace` split
+
+`/` is the public portal for everyone, including staff. `/workspace` is the
+authenticated operational home: an anonymous request is redirected to
+`/login`, an already signed-in visitor to `/login` is redirected to
+`/workspace`, and the sign-in form navigates there on success. The navigation
+list is derived from the session, but every page keeps its own authorization
+guard; hiding a link is never the security boundary.
+
+### Accessibility scans
+
+```bash
+npm run e2e -w @civitas/web -- e2e/a11y.spec.ts
+```
+
+axe-core runs with the `wcag2a`, `wcag2aa` and `wcag22aa` tags on `/`,
+`/login`, `/` in Arabic, and, signed in, `/workspace`, `/settings`,
+`/territorial` and `/platform`. Only serious and critical violations fail the
+test. The same spec walks the `/workspace` tab order: the skip link is the first
+stop, every masthead link is reachable, every stop draws a visible focus
+indicator, and the rail does not trap focus.
+
+### Visual regression
+
+```bash
+npm run e2e -w @civitas/web -- e2e/visual.spec.ts
+```
+
+Playwright compares 15 committed captures with `maxDiffPixelRatio: 0.01`,
+animations disabled and dynamic regions (dates, connection dots, tenant
+creation times) masked: ten views (portal, login, workspace, incident detail,
+map, territorial, settings and platform at 1366×900, plus the portal and the
+workspace at 390×844) and the portal in `pt-PT`, `de-DE`, `ar-AE`, `fa-IR` and
+`he-IL`. The spec creates its own tenant and fixed records with SQL, signs in,
+and removes them afterwards, so unrelated development data never reaches a
+capture. Baselines are committed for Linux only, the CI platform; a local run on
+another platform will differ and must not update them.
+
 ## Translation caveat
 
 The web app has 53 locale catalogs. `en-GB.json` is the source and `pt-PT.json`
@@ -104,8 +159,12 @@ and ICU-placeholder parity across all catalogs, including the branding strings.
 
 ## Not automated
 
-- No axe-core or other accessibility scanner runs in the suite; manual
-  keyboard and screen-reader review is still required.
-- Right-to-left rendering is exercised with Arabic only, not every RTL locale.
+- axe asserts serious and critical WCAG 2.x A/AA violations only, on the
+  scanned pages. Moderate and minor findings are not asserted, and focus order
+  beyond the one workspace walk, reduced motion, touch-target sizing, zoom and
+  screen-reader output still need manual review.
+- Right-to-left behaviour is asserted with Arabic only. The visual matrix also
+  captures the portal in `fa-IR` and `he-IL`, but compares pixels rather than
+  behaviour.
 - Contrast is verified for the three configured pairs, not as a full-page
   audit.

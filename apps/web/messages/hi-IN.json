@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "नगरपालिका संचालन और सार्वजनिक सूचना मंच",
+    "skipToContent": "सामग्री पर जाएँ",
     "signIn": "साइन इन करें",
     "signOut": "साइन आउट करें",
     "backToDashboard": "डैशबोर्ड पर वापस जाएँ",
@@ -72,7 +73,6 @@
   },
   "nav": {
     "home": "होम",
-    "dashboard": "डैशबोर्ड",
     "map": "मानचित्र",
     "operationalMap": "परिचालन मानचित्र",
     "territorial": "क्षेत्रीय",
@@ -85,7 +85,9 @@
     "settings": "सेटिंग्स",
     "audit": "ऑडिट",
     "platform": "प्लेटफ़ॉर्म",
-    "publicList": "सार्वजनिक सूची"
+    "publicList": "सार्वजनिक सूची",
+    "workspace": "कार्यक्षेत्र",
+    "menu": "मेनू"
   },
   "home": {
     "unknownMunicipalityHint": "यह पता किसी नगरपालिका से जुड़ा नहीं है। URL जाँचें या अपने नगरपालिका प्रशासक से संपर्क करें।",
@@ -96,17 +98,24 @@
     "noticeFrom": "{date} UTC से{endsAt, select, none {} other { · {endsAt} UTC तक}}",
     "publicDocuments": "सार्वजनिक दस्तावेज़",
     "noPublicDocuments": "अभी तक कोई दस्तावेज़ प्रकाशित नहीं हुआ है।",
-    "download": "डाउनलोड करें",
-    "staffArea": "नगरपालिका कर्मचारी क्षेत्र",
-    "staffAreaBody": "परिचालन डैशबोर्ड और लाइव घटना अपडेट देखने के लिए अपने नगरपालिका खाते से साइन इन करें।"
+    "download": "डाउनलोड करें"
   },
   "login": {
     "body": "अपनी नगरपालिका द्वारा जारी खाते का उपयोग करें।",
     "failed": "साइन इन विफल रहा",
-    "signingIn": "साइन इन हो रहा है…"
+    "signingIn": "साइन इन हो रहा है…",
+    "backToPortal": "सार्वजनिक पोर्टल पर वापस जाएँ"
   },
   "dashboard": {
-    "feedTitle": "परिचालन फ़ीड"
+    "feedTitle": "परिचालन फ़ीड",
+    "sections": "अनुभाग",
+    "municipality": "नगरपालिका",
+    "activeIncidents": "सक्रिय घटनाएँ",
+    "pendingAssessments": "लंबित मूल्यांकन",
+    "incidentsAtLoad": "लोड के समय घटनाएँ",
+    "lastUpdate": "अंतिम अपडेट",
+    "records": "रिकॉर्ड",
+    "members": "सदस्य"
   },
   "incidents": {
     "title": "घटना",
@@ -128,7 +137,8 @@
     "noAssignments": "कोई संसाधन आवंटित नहीं है।",
     "assignResource": "संसाधन आवंटित करें",
     "assignFailed": "संसाधन आवंटित नहीं किया जा सका",
-    "unassignFailed": "संसाधन हटाया नहीं जा सका"
+    "unassignFailed": "संसाधन हटाया नहीं जा सका",
+    "railLabel": "घटना रिकॉर्ड"
   },
   "resources": {
     "title": "संसाधन",
@@ -183,7 +193,9 @@
       "fireStation": "अग्निशमन केंद्र",
       "policeStation": "पुलिस थाने",
       "other": "अन्य सहायता केंद्र"
-    }
+    },
+    "railLabel": "निर्देशिका विवरण",
+    "listed": "सूचीबद्ध स्थान"
   },
   "map": {
     "title": "परिचालन मानचित्र",
@@ -201,7 +213,8 @@
     "featuresHeading": "दृश्य में फ़ीचर",
     "noLayers": "अभी कोई लेयर नहीं। मानचित्र भरने के लिए भू-स्थानिक API के माध्यम से GeoJSON आयात करें।",
     "noFeatures": "इस दृश्य क्षेत्र में कोई फ़ीचर नहीं।",
-    "noProperties": "कोई प्रॉपर्टी नहीं"
+    "noProperties": "कोई प्रॉपर्टी नहीं",
+    "railLabel": "मानचित्र विवरण"
   },
   "territorial": {
     "title": "क्षेत्रीय मूल्यांकन",
@@ -271,7 +284,13 @@
     "draftRequired": "मानचित्र पर कम से कम तीन बिंदु बनाएँ या पहले GeoJSON बहुभुज चिपकाएँ।",
     "createFailed": "मूल्यांकन नहीं बनाया जा सका",
     "updateFailed": "मूल्यांकन अद्यतन नहीं किया जा सका",
-    "retryFailed": "विश्लेषण का पुनः प्रयास नहीं किया जा सका"
+    "retryFailed": "विश्लेषण का पुनः प्रयास नहीं किया जा सका",
+    "railLabel": "मूल्यांकन रिकॉर्ड",
+    "railSelection": "चयन",
+    "railDraft": "मसौदा – कोई रिकॉर्ड चयनित नहीं",
+    "railAnalysis": "विश्लेषण",
+    "draftTools": "आरेखण उपकरण",
+    "lifecycle": "जीवन चक्र"
   },
   "documents": {
     "title": "दस्तावेज़",
@@ -392,6 +411,21 @@
     "unknownMunicipalityBody": "यह पता किसी नगरपालिका से जुड़ा नहीं है।",
     "serviceUnavailable": "सेवा अनुपलब्ध",
     "serviceSuspended": "इस नगरपालिका का प्लेटफ़ॉर्म अभी निलंबित है।",
-    "networkTryAgain": "नेटवर्क त्रुटि। पुनः प्रयास करें।"
+    "networkTryAgain": "नेटवर्क त्रुटि। पुनः प्रयास करें।",
+    "sessionExpired": "आपका सत्र सत्यापित नहीं हो सका। फिर से साइन इन करें।"
+  },
+  "portal": {
+    "frontLabel": "प्रकाशित संस्करण",
+    "railLabel": "संस्करण विवरण",
+    "editionDate": "संस्करण तिथि",
+    "issuingAuthority": "जारीकर्ता प्राधिकरण",
+    "references": "संदर्भ",
+    "supportTitle": "सहायता और आपातकाल",
+    "noContacts": "कोई आपातकालीन संपर्क प्रकाशित नहीं किया गया है।"
+  },
+  "recordRail": {
+    "version": "संस्करण",
+    "viewport": "दृश्य क्षेत्र",
+    "reference": "संदर्भ"
   }
 }

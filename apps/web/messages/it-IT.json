@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Piattaforma per le operazioni comunali e l'informazione pubblica",
+    "skipToContent": "Vai al contenuto",
     "signIn": "Accedi",
     "signOut": "Esci",
     "backToDashboard": "Torna alla dashboard",
@@ -72,7 +73,6 @@
   },
   "nav": {
     "home": "Home",
-    "dashboard": "Dashboard",
     "map": "Mappa",
     "operationalMap": "Mappa operativa",
     "territorial": "Territorio",
@@ -85,7 +85,9 @@
     "settings": "Impostazioni",
     "audit": "Audit",
     "platform": "Piattaforma",
-    "publicList": "Elenco pubblico"
+    "publicList": "Elenco pubblico",
+    "workspace": "Area di lavoro",
+    "menu": "Menu"
   },
   "home": {
     "unknownMunicipalityHint": "Questo indirizzo non è collegato a un comune. Controlla l'URL o contatta l'amministratore comunale.",
@@ -96,17 +98,24 @@
     "noticeFrom": "Dal {date} UTC{endsAt, select, none {} other { · fino a {endsAt} UTC}}",
     "publicDocuments": "Documenti pubblici",
     "noPublicDocuments": "Nessun documento è stato ancora pubblicato.",
-    "download": "Scarica",
-    "staffArea": "Area riservata al personale comunale",
-    "staffAreaBody": "Accedi con il tuo account comunale per visualizzare la dashboard operativa e gli aggiornamenti in tempo reale sugli incidenti."
+    "download": "Scarica"
   },
   "login": {
     "body": "Usa l'account rilasciato dal tuo comune.",
     "failed": "Accesso non riuscito",
-    "signingIn": "Accesso in corso…"
+    "signingIn": "Accesso in corso…",
+    "backToPortal": "Torna al portale pubblico"
   },
   "dashboard": {
-    "feedTitle": "Flusso operativo"
+    "feedTitle": "Flusso operativo",
+    "sections": "Sezioni",
+    "municipality": "Comune",
+    "activeIncidents": "Incidenti attivi",
+    "pendingAssessments": "Valutazioni in sospeso",
+    "incidentsAtLoad": "Incidenti al caricamento",
+    "lastUpdate": "Ultimo aggiornamento",
+    "records": "Registrazioni",
+    "members": "Membri"
   },
   "incidents": {
     "title": "Incidente",
@@ -128,7 +137,8 @@
     "noAssignments": "Nessuna risorsa assegnata.",
     "assignResource": "Assegna risorsa",
     "assignFailed": "Impossibile assegnare la risorsa",
-    "unassignFailed": "Impossibile rimuovere la risorsa"
+    "unassignFailed": "Impossibile rimuovere la risorsa",
+    "railLabel": "Scheda incidente"
   },
   "resources": {
     "title": "Risorse",
@@ -183,7 +193,9 @@
       "fireStation": "Caserme dei vigili del fuoco",
       "policeStation": "Stazioni di polizia",
       "other": "Altri punti di supporto"
-    }
+    },
+    "railLabel": "Dettagli della directory",
+    "listed": "Punti elencati"
   },
   "map": {
     "title": "Mappa operativa",
@@ -201,7 +213,8 @@
     "featuresHeading": "Elementi nella vista",
     "noLayers": "Ancora nessun livello. Importa GeoJSON tramite l'API geospaziale per popolare la mappa.",
     "noFeatures": "Nessun elemento in questa area.",
-    "noProperties": "nessuna proprietà"
+    "noProperties": "nessuna proprietà",
+    "railLabel": "Dettagli mappa"
   },
   "territorial": {
     "title": "Valutazioni territoriali",
@@ -271,7 +284,13 @@
     "draftRequired": "Disegna almeno tre punti sulla mappa o incolla prima un poligono GeoJSON.",
     "createFailed": "Impossibile creare la valutazione",
     "updateFailed": "Impossibile aggiornare la valutazione",
-    "retryFailed": "Impossibile riprovare l'analisi"
+    "retryFailed": "Impossibile riprovare l'analisi",
+    "railLabel": "Scheda di valutazione",
+    "railSelection": "Selezione",
+    "railDraft": "Bozza – nessuna scheda selezionata",
+    "railAnalysis": "Analisi",
+    "draftTools": "Strumenti di disegno",
+    "lifecycle": "Ciclo di vita"
   },
   "documents": {
     "title": "Documenti",
@@ -392,6 +411,21 @@
     "unknownMunicipalityBody": "Questo indirizzo non è collegato a un comune.",
     "serviceUnavailable": "Servizio non disponibile",
     "serviceSuspended": "La piattaforma di questo comune è attualmente sospesa.",
-    "networkTryAgain": "Errore di rete. Riprova."
+    "networkTryAgain": "Errore di rete. Riprova.",
+    "sessionExpired": "Impossibile verificare la sessione. Accedi di nuovo."
+  },
+  "portal": {
+    "frontLabel": "Edizione pubblicata",
+    "railLabel": "Dettagli dell'edizione",
+    "editionDate": "Data dell'edizione",
+    "issuingAuthority": "Autorità emittente",
+    "references": "Riferimenti",
+    "supportTitle": "Supporto ed emergenze",
+    "noContacts": "Nessun contatto di emergenza è stato pubblicato."
+  },
+  "recordRail": {
+    "version": "Versione",
+    "viewport": "Area visibile",
+    "reference": "Riferimento"
   }
 }

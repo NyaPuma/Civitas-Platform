@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Platform voor gemeentelijke operaties en openbare informatie",
+    "skipToContent": "Naar de inhoud",
     "signIn": "Inloggen",
     "signOut": "Uitloggen",
     "backToDashboard": "Terug naar dashboard",
@@ -72,7 +73,6 @@
   },
   "nav": {
     "home": "Home",
-    "dashboard": "Dashboard",
     "map": "Kaart",
     "operationalMap": "Operationele kaart",
     "territorial": "Territoriaal",
@@ -85,7 +85,9 @@
     "settings": "Instellingen",
     "audit": "Audit",
     "platform": "Platform",
-    "publicList": "Openbare lijst"
+    "publicList": "Openbare lijst",
+    "workspace": "Werkruimte",
+    "menu": "Menu"
   },
   "home": {
     "unknownMunicipalityHint": "Dit adres is niet gekoppeld aan een gemeente. Controleer de URL of neem contact op met uw gemeentelijke beheerder.",
@@ -96,17 +98,24 @@
     "noticeFrom": "Van {date} UTC{endsAt, select, none {} other { · tot {endsAt} UTC}}",
     "publicDocuments": "Openbare documenten",
     "noPublicDocuments": "Er zijn nog geen documenten gepubliceerd.",
-    "download": "Downloaden",
-    "staffArea": "Gemeentelijk medewerkersgedeelte",
-    "staffAreaBody": "Log in met uw gemeenteaccount om het operationele dashboard en live incidentupdates te bekijken."
+    "download": "Downloaden"
   },
   "login": {
     "body": "Gebruik het account dat door uw gemeente is verstrekt.",
     "failed": "Inloggen mislukt",
-    "signingIn": "Inloggen…"
+    "signingIn": "Inloggen…",
+    "backToPortal": "Terug naar het openbare portaal"
   },
   "dashboard": {
-    "feedTitle": "Operationele feed"
+    "feedTitle": "Operationele feed",
+    "sections": "Secties",
+    "municipality": "Gemeente",
+    "activeIncidents": "Actieve incidenten",
+    "pendingAssessments": "Openstaande beoordelingen",
+    "incidentsAtLoad": "Incidenten bij laden",
+    "lastUpdate": "Laatste update",
+    "records": "Registraties",
+    "members": "Leden"
   },
   "incidents": {
     "title": "Incident",
@@ -128,7 +137,8 @@
     "noAssignments": "Geen middelen toegewezen.",
     "assignResource": "Middel toewijzen",
     "assignFailed": "Het middel kon niet worden toegewezen",
-    "unassignFailed": "Het middel kon niet worden verwijderd"
+    "unassignFailed": "Het middel kon niet worden verwijderd",
+    "railLabel": "Incidentrecord"
   },
   "resources": {
     "title": "Middelen",
@@ -183,7 +193,9 @@
       "fireStation": "Brandweerkazernes",
       "policeStation": "Politiebureaus",
       "other": "Andere steunpunten"
-    }
+    },
+    "railLabel": "Details van de gids",
+    "listed": "Vermelde locaties"
   },
   "map": {
     "title": "Operationele kaart",
@@ -201,7 +213,8 @@
     "featuresHeading": "Objecten in beeld",
     "noLayers": "Nog geen lagen. Importeer GeoJSON via de geospatiale API om de kaart te vullen.",
     "noFeatures": "Geen objecten in dit viewport.",
-    "noProperties": "geen eigenschappen"
+    "noProperties": "geen eigenschappen",
+    "railLabel": "Kaartdetails"
   },
   "territorial": {
     "title": "Territoriale beoordelingen",
@@ -271,7 +284,13 @@
     "draftRequired": "Teken eerst minstens drie punten op de kaart of plak een GeoJSON-polygoon.",
     "createFailed": "De beoordeling kon niet worden aangemaakt",
     "updateFailed": "De beoordeling kon niet worden bijgewerkt",
-    "retryFailed": "De analyse kon niet opnieuw worden geprobeerd"
+    "retryFailed": "De analyse kon niet opnieuw worden geprobeerd",
+    "railLabel": "Beoordelingsrecord",
+    "railSelection": "Selectie",
+    "railDraft": "Concept – geen record geselecteerd",
+    "railAnalysis": "Analyse",
+    "draftTools": "Tekenhulpmiddelen",
+    "lifecycle": "Levenscyclus"
   },
   "documents": {
     "title": "Documenten",
@@ -392,6 +411,21 @@
     "unknownMunicipalityBody": "Dit adres is niet gekoppeld aan een gemeente.",
     "serviceUnavailable": "Dienst niet beschikbaar",
     "serviceSuspended": "Het platform van deze gemeente is momenteel opgeschort.",
-    "networkTryAgain": "Netwerkfout. Probeer het opnieuw."
+    "networkTryAgain": "Netwerkfout. Probeer het opnieuw.",
+    "sessionExpired": "Je sessie kon niet worden geverifieerd. Log opnieuw in."
+  },
+  "portal": {
+    "frontLabel": "Gepubliceerde editie",
+    "railLabel": "Editiedetails",
+    "editionDate": "Editiedatum",
+    "issuingAuthority": "Uitgevende instantie",
+    "references": "Referenties",
+    "supportTitle": "Ondersteuning en noodgevallen",
+    "noContacts": "Er is geen noodcontact gepubliceerd."
+  },
+  "recordRail": {
+    "version": "Versie",
+    "viewport": "Weergave",
+    "reference": "Referentie"
   }
 }

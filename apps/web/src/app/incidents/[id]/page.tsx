@@ -4,6 +4,11 @@ import { getLocale, getTranslations } from "next-intl/server";
 import type { LocaleCode } from "@civitas/contracts";
 import { IncidentStatusControls } from "@/components/incident-status-controls";
 import { IncidentAssignments } from "@/components/incident-assignments";
+import { CivicMarginRail } from "@/components/civic/civic-margin-rail";
+import { CivicRecordDetail } from "@/components/civic/civic-record-detail";
+import { CivicStatusStamp } from "@/components/civic/civic-status-stamp";
+import { CivicTimeline } from "@/components/civic/civic-timeline";
+import { statusTone } from "@/lib/civic-status";
 import { formatDateTime } from "@/lib/format";
 import {
   fetchAssignments,
@@ -28,7 +33,7 @@ export default async function IncidentPage({
   const token = await getAccessToken();
   if (!tenant || !session || !token) {
     return (
-      <main className="shell narrow">
+      <main id="main-content" tabIndex={-1} className="shell narrow">
         <section className="card">
           <h1>{t("incidents.title")}</h1>
           <p>{t("incidents.signInToView")}</p>
@@ -46,80 +51,115 @@ export default async function IncidentPage({
   const assignments = await fetchAssignments(token, id);
   const resources = await fetchResources(token);
 
+  const reference = `INC-${incident.id.slice(0, 8).toUpperCase()}`;
+
   return (
-    <main className="shell">
-      <header className="masthead">
-        <div>
+    <>
+      <main id="main-content" tabIndex={-1} className="shell">
+        <header className="edition-head">
           <p className="eyebrow">{tenant.name}</p>
           <h1>{incident.title}</h1>
-        </div>
-        <nav className="masthead-actions">
-          <Link className="button ghost" href="/">
-            {t("nav.dashboard")}
-          </Link>
-        </nav>
-      </header>
-      <section className="card" aria-labelledby="incident-heading">
-        <div className="card-header">
-          <div>
-            <h2 id="incident-heading">{t("incidents.details")}</h2>
-            <p className="muted">
-              {incident.type.replace("_", " ")}
-              {incident.location ? ` · ${incident.location}` : ""}
-            </p>
-          </div>
-          <div className="incident-meta">
-            <span className={`severity severity-${incident.severity}`}>
-              {incident.severity}
-            </span>
-            <span className={`badge status-${incident.status}`}>
-              {incident.status}
-            </span>
-          </div>
-        </div>
-        {incident.description ? <p>{incident.description}</p> : null}
-        <p className="muted">
-          {t("incidents.reported", {
-            date: formatDateTime(locale, new Date(incident.occurredAt), "UTC"),
-            version: incident.version,
-          })}
-        </p>
+        </header>
 
-        {session.permissions.includes("incidents:write") ? (
-          <IncidentStatusControls incident={incident} />
-        ) : null}
-
-        <IncidentAssignments
-          incidentId={incident.id}
-          incidentVersion={incident.version}
-          assignments={assignments}
-          resources={resources}
-          canWrite={session.permissions.includes("incidents:write")}
-        />
-
-        <h3>{t("incidents.history")}</h3>
-        <ol className="timeline">
-          {history.map((entry) => (
-            <li key={entry.id} className="timeline-entry">
-              <span className={`badge status-${entry.toStatus ?? "reported"}`}>
-                {entry.action === "created"
-                  ? t("incidents.created")
-                  : t("incidents.statusChanged")}
+        <CivicRecordDetail
+          id="incident"
+          eyebrow={reference}
+          title={t("incidents.details")}
+          stamp={
+            <>
+              <CivicStatusStamp tone={statusTone(incident.status)}>
+                {incident.status}
+              </CivicStatusStamp>
+              <span className={`severity severity-${incident.severity}`}>
+                {incident.severity}
               </span>
+            </>
+          }
+          metadata={
+            <>
+              <span>{incident.type.replace("_", " ")}</span>
+              {incident.location ? <span>{incident.location}</span> : null}
               <span>
-                {entry.fromStatus ? `${entry.fromStatus} → ` : ""}
-                {entry.toStatus ?? t("incidents.unknownStatus")}
-              </span>
-              <span className="muted">
-                {t("incidents.historyMeta", {
-                  date: formatDateTime(locale, new Date(entry.occurredAt), "UTC"),
-                  actor: entry.actorUserId.slice(0, 8),
+                {t("incidents.reported", {
+                  date: formatDateTime(
+                    locale,
+                    new Date(incident.occurredAt),
+                    "UTC",
+                  ),
+                  version: incident.version,
                 })}
               </span>
-            </li>
-          ))}
-        </ol>
-      </section>
-    </main>
+            </>
+          }
+        >
+          {incident.description ? <p>{incident.description}</p> : null}
+
+          {session.permissions.includes("incidents:write") ? (
+            <IncidentStatusControls incident={incident} />
+          ) : null}
+
+          <IncidentAssignments
+            incidentId={incident.id}
+            incidentVersion={incident.version}
+            assignments={assignments}
+            resources={resources}
+            canWrite={session.permissions.includes("incidents:write")}
+          />
+
+          <h3>{t("incidents.history")}</h3>
+          <CivicTimeline
+            label={t("incidents.history")}
+            entries={history.map((entry) => ({
+              key: entry.id,
+              stamp: (
+                <CivicStatusStamp
+                  tone={statusTone(entry.toStatus ?? "reported")}
+                >
+                  {entry.toStatus ?? t("incidents.unknownStatus")}
+                </CivicStatusStamp>
+              ),
+              title:
+                entry.action === "created"
+                  ? t("incidents.created")
+                  : t("incidents.statusChanged"),
+              meta: t("incidents.historyMeta", {
+                date: formatDateTime(
+                  locale,
+                  new Date(entry.occurredAt),
+                  "UTC",
+                ),
+                actor: entry.actorUserId.slice(0, 8),
+              }),
+            }))}
+          />
+        </CivicRecordDetail>
+      </main>
+      <CivicMarginRail
+        label={t("incidents.railLabel")}
+        entries={[
+          { label: t("recordRail.reference"), value: reference },
+          {
+            label: t("fields.status"),
+            value: (
+              <CivicStatusStamp tone={statusTone(incident.status)}>
+                {incident.status}
+              </CivicStatusStamp>
+            ),
+          },
+          { label: t("recordRail.version"), value: incident.version },
+          {
+            label: t("dashboard.lastUpdate"),
+            value: formatDateTime(locale, new Date(incident.updatedAt), "UTC"),
+          },
+          {
+            label: t("incidents.assignedResources"),
+            value:
+              assignments.length === 0
+                ? t("incidents.noAssignments")
+                : assignments.map((assignment) => assignment.resourceName).join(" · "),
+          },
+        ]}
+      />
+    </>
   );
 }

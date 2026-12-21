@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "自治体の業務運営と公共情報のプラットフォーム",
+    "skipToContent": "コンテンツへスキップ",
     "signIn": "サインイン",
     "signOut": "サインアウト",
     "backToDashboard": "ダッシュボードに戻る",
@@ -72,7 +73,6 @@
   },
   "nav": {
     "home": "ホーム",
-    "dashboard": "ダッシュボード",
     "map": "マップ",
     "operationalMap": "運用マップ",
     "territorial": "地域",
@@ -85,7 +85,9 @@
     "settings": "設定",
     "audit": "監査",
     "platform": "プラットフォーム",
-    "publicList": "公開一覧"
+    "publicList": "公開一覧",
+    "workspace": "ワークスペース",
+    "menu": "メニュー"
   },
   "home": {
     "unknownMunicipalityHint": "このアドレスはどの自治体にも紐付けられていません。URL を確認するか、自治体の管理者に連絡してください。",
@@ -96,17 +98,24 @@
     "noticeFrom": "{date} UTC から{endsAt, select, none {} other { · {endsAt} UTC まで}}",
     "publicDocuments": "公開文書",
     "noPublicDocuments": "まだ文書が公開されていません。",
-    "download": "ダウンロード",
-    "staffArea": "自治体職員向けエリア",
-    "staffAreaBody": "自治体のアカウントでサインインすると、運用ダッシュボードとインシデントのリアルタイム更新を閲覧できます。"
+    "download": "ダウンロード"
   },
   "login": {
     "body": "自治体から発行されたアカウントを使用してください。",
     "failed": "サインインに失敗しました",
-    "signingIn": "サインイン中…"
+    "signingIn": "サインイン中…",
+    "backToPortal": "公開ポータルに戻る"
   },
   "dashboard": {
-    "feedTitle": "運用フィード"
+    "feedTitle": "運用フィード",
+    "sections": "セクション",
+    "municipality": "自治体",
+    "activeIncidents": "アクティブなインシデント",
+    "pendingAssessments": "保留中の評価",
+    "incidentsAtLoad": "読み込み時のインシデント",
+    "lastUpdate": "最終更新",
+    "records": "記録",
+    "members": "メンバー"
   },
   "incidents": {
     "title": "インシデント",
@@ -128,7 +137,8 @@
     "noAssignments": "割り当てられたリソースはありません。",
     "assignResource": "リソースを割り当て",
     "assignFailed": "リソースを割り当てできませんでした",
-    "unassignFailed": "リソースを解除できませんでした"
+    "unassignFailed": "リソースを解除できませんでした",
+    "railLabel": "インシデント記録"
   },
   "resources": {
     "title": "リソース",
@@ -183,7 +193,9 @@
       "fireStation": "消防署",
       "policeStation": "警察署",
       "other": "その他の支援拠点"
-    }
+    },
+    "railLabel": "ディレクトリの詳細",
+    "listed": "登録地点"
   },
   "map": {
     "title": "運用マップ",
@@ -201,7 +213,8 @@
     "featuresHeading": "表示中のフィーチャー",
     "noLayers": "レイヤーはまだありません。地理空間 API で GeoJSON をインポートしてマップに表示してください。",
     "noFeatures": "この表示範囲にフィーチャーはありません。",
-    "noProperties": "プロパティなし"
+    "noProperties": "プロパティなし",
+    "railLabel": "地図の詳細"
   },
   "territorial": {
     "title": "地域評価",
@@ -271,7 +284,13 @@
     "draftRequired": "先にマップ上に少なくとも 3 つのポイントを描くか、GeoJSON ポリゴンを貼り付けてください。",
     "createFailed": "評価を作成できませんでした",
     "updateFailed": "評価を更新できませんでした",
-    "retryFailed": "分析を再試行できませんでした"
+    "retryFailed": "分析を再試行できませんでした",
+    "railLabel": "評価レコード",
+    "railSelection": "選択",
+    "railDraft": "下書き – レコード未選択",
+    "railAnalysis": "分析",
+    "draftTools": "描画ツール",
+    "lifecycle": "ライフサイクル"
   },
   "documents": {
     "title": "文書",
@@ -392,6 +411,21 @@
     "unknownMunicipalityBody": "このアドレスはどの自治体にも紐付けられていません。",
     "serviceUnavailable": "サービスを利用できません",
     "serviceSuspended": "この自治体のプラットフォームは現在一時停止されています。",
-    "networkTryAgain": "ネットワークエラーです。もう一度お試しください。"
+    "networkTryAgain": "ネットワークエラーです。もう一度お試しください。",
+    "sessionExpired": "セッションを確認できませんでした。もう一度サインインしてください。"
+  },
+  "portal": {
+    "frontLabel": "公開版",
+    "railLabel": "版の詳細",
+    "editionDate": "版の日付",
+    "issuingAuthority": "発行機関",
+    "references": "参照",
+    "supportTitle": "サポートと緊急情報",
+    "noContacts": "緊急連絡先は公開されていません。"
+  },
+  "recordRail": {
+    "version": "バージョン",
+    "viewport": "表示範囲",
+    "reference": "参照"
   }
 }

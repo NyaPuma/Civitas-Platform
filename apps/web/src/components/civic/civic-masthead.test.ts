@@ -1,5 +1,7 @@
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { identityModel } from "./app-header.tsx";
+import { identityModel, MastheadSignOut } from "./civic-masthead.tsx";
 
 const tenant = {
   tenantId: "6f9619ff-8b86-4d01-b42d-00cf4fc964ff",
@@ -23,5 +25,24 @@ describe("identity model", () => {
 
   it("falls back to Civitas on an unknown host", () => {
     expect(identityModel(null)).toMatchObject({ name: "Civitas", showWordmark: true });
+  });
+});
+
+describe("masthead sign-out", () => {
+  it("renders the logout form for a session", () => {
+    const html = renderToStaticMarkup(
+      createElement(MastheadSignOut, { signedIn: true, label: "Sign out" }),
+    );
+    expect(html).toContain('action="/api/auth/logout"');
+    expect(html).toContain('method="post"');
+    expect(html).toContain("Sign out");
+  });
+
+  it("renders nothing for an anonymous visitor", () => {
+    expect(
+      renderToStaticMarkup(
+        createElement(MastheadSignOut, { signedIn: false, label: "Sign out" }),
+      ),
+    ).toBe("");
   });
 });

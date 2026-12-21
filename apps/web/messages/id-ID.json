@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Platform operasional kota dan informasi publik",
+    "skipToContent": "Lompat ke konten",
     "signIn": "Masuk",
     "signOut": "Keluar",
     "backToDashboard": "Kembali ke dasbor",
@@ -72,7 +73,6 @@
   },
   "nav": {
     "home": "Beranda",
-    "dashboard": "Dasbor",
     "map": "Peta",
     "operationalMap": "Peta operasional",
     "territorial": "Wilayah",
@@ -85,7 +85,9 @@
     "settings": "Pengaturan",
     "audit": "Audit",
     "platform": "Platform",
-    "publicList": "Daftar publik"
+    "publicList": "Daftar publik",
+    "workspace": "Ruang kerja",
+    "menu": "Menu"
   },
   "home": {
     "unknownMunicipalityHint": "Alamat ini tidak tertaut ke kota mana pun. Periksa URL atau hubungi administrator kota Anda.",
@@ -96,17 +98,24 @@
     "noticeFrom": "Sejak {date} UTC{endsAt, select, none {} other { · hingga {endsAt} UTC}}",
     "publicDocuments": "Dokumen publik",
     "noPublicDocuments": "Belum ada dokumen yang diterbitkan.",
-    "download": "Unduh",
-    "staffArea": "Area staf kota",
-    "staffAreaBody": "Masuk dengan akun kota Anda untuk melihat dasbor operasional dan pembaruan insiden langsung."
+    "download": "Unduh"
   },
   "login": {
     "body": "Gunakan akun yang diterbitkan oleh kota Anda.",
     "failed": "Gagal masuk",
-    "signingIn": "Masuk…"
+    "signingIn": "Masuk…",
+    "backToPortal": "Kembali ke portal publik"
   },
   "dashboard": {
-    "feedTitle": "Umpan operasional"
+    "feedTitle": "Umpan operasional",
+    "sections": "Bagian",
+    "municipality": "Kotamadya",
+    "activeIncidents": "Insiden aktif",
+    "pendingAssessments": "Penilaian tertunda",
+    "incidentsAtLoad": "Insiden saat dimuat",
+    "lastUpdate": "Pembaruan terakhir",
+    "records": "Catatan",
+    "members": "Anggota"
   },
   "incidents": {
     "title": "Insiden",
@@ -128,7 +137,8 @@
     "noAssignments": "Tidak ada sumber daya yang ditetapkan.",
     "assignResource": "Tetapkan sumber daya",
     "assignFailed": "Gagal menetapkan sumber daya",
-    "unassignFailed": "Gagal menghapus sumber daya"
+    "unassignFailed": "Gagal menghapus sumber daya",
+    "railLabel": "Catatan insiden"
   },
   "resources": {
     "title": "Sumber daya",
@@ -183,7 +193,9 @@
       "fireStation": "Pos pemadam kebakaran",
       "policeStation": "Kantor polisi",
       "other": "Titik dukungan lainnya"
-    }
+    },
+    "railLabel": "Detail direktori",
+    "listed": "Titik terdaftar"
   },
   "map": {
     "title": "Peta operasional",
@@ -201,7 +213,8 @@
     "featuresHeading": "Fitur dalam tampilan",
     "noLayers": "Belum ada lapisan. Impor GeoJSON melalui API geospasial untuk mengisi peta.",
     "noFeatures": "Tidak ada fitur di area tampilan ini.",
-    "noProperties": "tanpa properti"
+    "noProperties": "tanpa properti",
+    "railLabel": "Detail peta"
   },
   "territorial": {
     "title": "Penilaian wilayah",
@@ -271,7 +284,13 @@
     "draftRequired": "Gambar setidaknya tiga titik di peta atau tempel poligon GeoJSON terlebih dahulu.",
     "createFailed": "Gagal membuat penilaian",
     "updateFailed": "Gagal memperbarui penilaian",
-    "retryFailed": "Gagal mencoba ulang analisis"
+    "retryFailed": "Gagal mencoba ulang analisis",
+    "railLabel": "Catatan penilaian",
+    "railSelection": "Pilihan",
+    "railDraft": "Draf – tidak ada catatan yang dipilih",
+    "railAnalysis": "Analisis",
+    "draftTools": "Alat gambar",
+    "lifecycle": "Siklus hidup"
   },
   "documents": {
     "title": "Dokumen",
@@ -392,6 +411,21 @@
     "unknownMunicipalityBody": "Alamat ini tidak tertaut ke kota mana pun.",
     "serviceUnavailable": "Layanan tidak tersedia",
     "serviceSuspended": "Platform kota ini saat ini ditangguhkan.",
-    "networkTryAgain": "Kesalahan jaringan. Coba lagi."
+    "networkTryAgain": "Kesalahan jaringan. Coba lagi.",
+    "sessionExpired": "Sesi Anda tidak dapat diverifikasi. Masuk kembali."
+  },
+  "portal": {
+    "frontLabel": "Edisi terbit",
+    "railLabel": "Detail edisi",
+    "editionDate": "Tanggal edisi",
+    "issuingAuthority": "Penerbit",
+    "references": "Referensi",
+    "supportTitle": "Dukungan dan darurat",
+    "noContacts": "Belum ada kontak darurat yang diterbitkan."
+  },
+  "recordRail": {
+    "version": "Versi",
+    "viewport": "Area tampilan",
+    "reference": "Referensi"
   }
 }

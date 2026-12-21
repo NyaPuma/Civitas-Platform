@@ -13,6 +13,8 @@ import { useRealtime } from "@/lib/use-realtime";
 import type { BasemapConfig } from "@/lib/env.ts";
 import { supportPointColor, supportPointKindKey } from "@/lib/support-points-map";
 import { MapCanvas, type Viewport } from "./map-canvas";
+import { CivicMarginRail } from "./civic/civic-margin-rail.tsx";
+import { CivicSectionHeader } from "./civic/civic-section-header.tsx";
 
 interface MapFeature {
   type: "Feature";
@@ -26,6 +28,8 @@ export interface MapExplorerProps {
   supportPoints: SupportPoint[];
   basemap: BasemapConfig | null;
   realtimePort: string | null;
+  tenantName: string;
+  role: string;
 }
 
 export function MapExplorer({
@@ -33,6 +37,8 @@ export function MapExplorer({
   supportPoints,
   basemap,
   realtimePort,
+  tenantName,
+  role,
 }: MapExplorerProps) {
   const t = useTranslations();
   const locale = useLocale() as LocaleCode;
@@ -131,7 +137,21 @@ export function MapExplorer({
   });
 
   return (
-    <div className="stack">
+    <>
+      <main id="main-content" tabIndex={-1} className="shell">
+        <header className="edition-head">
+          <p className="eyebrow">{t("common.municipalOperations")}</p>
+          <h1>{tenantName}</h1>
+        </header>
+
+        <section className="card" aria-labelledby="map-heading">
+          <CivicSectionHeader
+            title={<span id="map-heading">{t("map.title")}</span>}
+            description={t("map.body")}
+            actions={<span className="badge">{role.replace("_", " ")}</span>}
+          />
+
+          <div className="stack">
       <div className="map-toolbar">
         <label className="field">
           <span>{t("fields.layer")}</span>
@@ -253,6 +273,39 @@ export function MapExplorer({
           </>
         )}
       </section>
-    </div>
+          </div>
+        </section>
+      </main>
+      <CivicMarginRail
+        label={t("map.railLabel")}
+        entries={[
+          {
+            label: t("fields.layer"),
+            value: selectedLayer
+              ? `${selectedLayer.name} (${selectedLayer.featureCount})`
+              : t("map.noLayersOption"),
+          },
+          {
+            label: t("recordRail.viewport"),
+            value: viewport
+              ? `z${viewport.zoom} · ${viewport.bbox
+                  .map((value) => value.toFixed(3))
+                  .join(", ")}`
+              : "–",
+          },
+          {
+            label: t("map.featuresHeading"),
+            value: t("map.featuresInView", {
+              count: features.length,
+              truncated: truncated ? "yes" : "no",
+            }),
+          },
+          {
+            label: t("supportPoints.title"),
+            value: supportPointsState.length,
+          },
+        ]}
+      />
+    </>
   );
 }

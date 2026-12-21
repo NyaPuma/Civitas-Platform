@@ -32,7 +32,7 @@ export function LoginForm() {
         setPending(false);
         return;
       }
-      router.replace("/");
+      router.replace("/workspace");
       router.refresh();
     } catch {
       setError(t("errors.networkTryAgain"));

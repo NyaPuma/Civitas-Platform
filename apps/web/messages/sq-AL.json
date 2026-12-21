@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Platformë për operacione bashkiake dhe informacion publik",
+    "skipToContent": "Kalo te përmbajtja",
     "signIn": "Hyni",
     "signOut": "Dilni",
     "backToDashboard": "Kthehu te paneli",
@@ -72,7 +73,6 @@
   },
   "nav": {
     "home": "Kryefaqja",
-    "dashboard": "Paneli",
     "map": "Harta",
     "operationalMap": "Harta operacionale",
     "territorial": "Territoriale",
@@ -85,7 +85,9 @@
     "settings": "Cilësimet",
     "audit": "Auditimi",
     "platform": "Platforma",
-    "publicList": "Lista publike"
+    "publicList": "Lista publike",
+    "workspace": "Hapësira e punës",
+    "menu": "Menuja"
   },
   "home": {
     "unknownMunicipalityHint": "Kjo adresë nuk është e lidhur me ndonjë bashki. Kontrolloni URL-në ose kontaktoni administratorin e bashkisë.",
@@ -96,17 +98,24 @@
     "noticeFrom": "Nga {date} UTC{endsAt, select, none {} other { · deri më {endsAt} UTC}}",
     "publicDocuments": "Dokumente publike",
     "noPublicDocuments": "Nuk është publikuar ende asnjë dokument.",
-    "download": "Shkarko",
-    "staffArea": "Zona e stafit bashkiak",
-    "staffAreaBody": "Hyni me llogarinë e bashkisë tuaj për të parë panelin operacional dhe përditësimet e incidenteve në kohë reale."
+    "download": "Shkarko"
   },
   "login": {
     "body": "Përdorni llogarinë e lëshuar nga bashkia juaj.",
     "failed": "Hyrja dështoi",
-    "signingIn": "Po hyni…"
+    "signingIn": "Po hyni…",
+    "backToPortal": "Kthehu në portalin publik"
   },
   "dashboard": {
-    "feedTitle": "Rrjedha operacionale"
+    "feedTitle": "Rrjedha operacionale",
+    "sections": "Seksionet",
+    "municipality": "Bashkia",
+    "activeIncidents": "Incidente aktive",
+    "pendingAssessments": "Vlerësime në pritje",
+    "incidentsAtLoad": "Incidente gjatë ngarkimit",
+    "lastUpdate": "Përditësimi i fundit",
+    "records": "Regjistrime",
+    "members": "Anëtarë"
   },
   "incidents": {
     "title": "Incidenti",
@@ -128,7 +137,8 @@
     "noAssignments": "Nuk ka burime të caktuara.",
     "assignResource": "Cakto burim",
     "assignFailed": "Burimi nuk mund të caktohej",
-    "unassignFailed": "Burimi nuk mund të hiqej"
+    "unassignFailed": "Burimi nuk mund të hiqej",
+    "railLabel": "Regjistri i incidentit"
   },
   "resources": {
     "title": "Burimet",
@@ -183,7 +193,9 @@
       "fireStation": "Stacione të zjarrfikësve",
       "policeStation": "Stacione policie",
       "other": "Pika të tjera mbështetjeje"
-    }
+    },
+    "railLabel": "Detajet e drejtorisë",
+    "listed": "Pikat e listuara"
   },
   "map": {
     "title": "Harta operacionale",
@@ -201,7 +213,8 @@
     "featuresHeading": "Elementet në pamje",
     "noLayers": "Nuk ka ende shtresa. Importoni GeoJSON përmes API-së gjeohapësinore për të mbushur hartën.",
     "noFeatures": "Nuk ka elemente në këtë zonë shikimi.",
-    "noProperties": "pa veti"
+    "noProperties": "pa veti",
+    "railLabel": "Detajet e hartës"
   },
   "territorial": {
     "title": "Vlerësime territoriale",
@@ -271,7 +284,13 @@
     "draftRequired": "Vizatoni fillimisht të paktën tre pika në hartë ose ngjitni një poligon GeoJSON.",
     "createFailed": "Vlerësimi nuk mund të krijohej",
     "updateFailed": "Vlerësimi nuk mund të përditësohej",
-    "retryFailed": "Analiza nuk mund të ripërpiqej"
+    "retryFailed": "Analiza nuk mund të ripërpiqej",
+    "railLabel": "Regjistri i vlerësimit",
+    "railSelection": "Përzgjedhja",
+    "railDraft": "Skicë – asnjë regjistër i zgjedhur",
+    "railAnalysis": "Analiza",
+    "draftTools": "Mjetet e vizatimit",
+    "lifecycle": "Cikli i jetës"
   },
   "documents": {
     "title": "Dokumentet",
@@ -392,6 +411,21 @@
     "unknownMunicipalityBody": "Kjo adresë nuk është e lidhur me ndonjë bashki.",
     "serviceUnavailable": "Shërbimi nuk është i disponueshëm",
     "serviceSuspended": "Platforma e kësaj bashkie është aktualisht e pezulluar.",
-    "networkTryAgain": "Gabim rrjeti. Provoni përsëri."
+    "networkTryAgain": "Gabim rrjeti. Provoni përsëri.",
+    "sessionExpired": "Sesioni juaj nuk mund të verifikohej. Hyni përsëri."
+  },
+  "portal": {
+    "frontLabel": "Botim i publikuar",
+    "railLabel": "Detajet e botimit",
+    "editionDate": "Data e botimit",
+    "issuingAuthority": "Autoriteti botues",
+    "references": "Referencat",
+    "supportTitle": "Mbështetje dhe urgjenca",
+    "noContacts": "Nuk është publikuar asnjë kontakt urgjence."
+  },
+  "recordRail": {
+    "version": "Versioni",
+    "viewport": "Pamja",
+    "reference": "Referenca"
   }
 }

@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "市政运营与公共信息平台",
+    "skipToContent": "跳到主要内容",
     "signIn": "登录",
     "signOut": "退出登录",
     "backToDashboard": "返回仪表板",
@@ -72,7 +73,6 @@
   },
   "nav": {
     "home": "首页",
-    "dashboard": "仪表板",
     "map": "地图",
     "operationalMap": "运营地图",
     "territorial": "区域",
@@ -85,7 +85,9 @@
     "settings": "设置",
     "audit": "审计",
     "platform": "平台",
-    "publicList": "公开列表"
+    "publicList": "公开列表",
+    "workspace": "工作区",
+    "menu": "菜单"
   },
   "home": {
     "unknownMunicipalityHint": "此地址未关联到任何市镇。请检查 URL 或联系您的市政管理员。",
@@ -96,17 +98,24 @@
     "noticeFrom": "自 {date} UTC{endsAt, select, none {} other { · 截至 {endsAt} UTC}}",
     "publicDocuments": "公开文档",
     "noPublicDocuments": "尚未发布任何文档。",
-    "download": "下载",
-    "staffArea": "市政工作人员专区",
-    "staffAreaBody": "使用您的市镇账号登录，以查看运营仪表板和实时事件更新。"
+    "download": "下载"
   },
   "login": {
     "body": "请使用市镇发放的账号。",
     "failed": "登录失败",
-    "signingIn": "正在登录…"
+    "signingIn": "正在登录…",
+    "backToPortal": "返回公共门户"
   },
   "dashboard": {
-    "feedTitle": "运营动态"
+    "feedTitle": "运营动态",
+    "sections": "章节",
+    "municipality": "市政",
+    "activeIncidents": "活跃事件",
+    "pendingAssessments": "待处理评估",
+    "incidentsAtLoad": "加载时事件",
+    "lastUpdate": "最后更新",
+    "records": "记录",
+    "members": "成员"
   },
   "incidents": {
     "title": "事件",
@@ -128,7 +137,8 @@
     "noAssignments": "未分配任何资源。",
     "assignResource": "分配资源",
     "assignFailed": "无法分配资源",
-    "unassignFailed": "无法移除资源"
+    "unassignFailed": "无法移除资源",
+    "railLabel": "事件记录"
   },
   "resources": {
     "title": "资源",
@@ -183,7 +193,9 @@
       "fireStation": "消防站",
       "policeStation": "警察局",
       "other": "其他支援点"
-    }
+    },
+    "railLabel": "目录详情",
+    "listed": "已登记地点"
   },
   "map": {
     "title": "运营地图",
@@ -201,7 +213,8 @@
     "featuresHeading": "视图中的要素",
     "noLayers": "暂无图层。通过地理空间 API 导入 GeoJSON 以填充地图。",
     "noFeatures": "此视口内没有要素。",
-    "noProperties": "无属性"
+    "noProperties": "无属性",
+    "railLabel": "地图详情"
   },
   "territorial": {
     "title": "区域评估",
@@ -271,7 +284,13 @@
     "draftRequired": "请先在地图上绘制至少三个点或粘贴 GeoJSON 多边形。",
     "createFailed": "无法创建评估",
     "updateFailed": "无法更新评估",
-    "retryFailed": "无法重试分析"
+    "retryFailed": "无法重试分析",
+    "railLabel": "评估记录",
+    "railSelection": "选择",
+    "railDraft": "草稿 – 未选择记录",
+    "railAnalysis": "分析",
+    "draftTools": "绘图工具",
+    "lifecycle": "生命周期"
   },
   "documents": {
     "title": "文档",
@@ -392,6 +411,21 @@
     "unknownMunicipalityBody": "此地址未关联到任何市镇。",
     "serviceUnavailable": "服务不可用",
     "serviceSuspended": "该市镇的平台目前已暂停。",
-    "networkTryAgain": "网络错误。请重试。"
+    "networkTryAgain": "网络错误。请重试。",
+    "sessionExpired": "无法验证您的会话，请重新登录。"
+  },
+  "portal": {
+    "frontLabel": "已发布版本",
+    "railLabel": "版本详情",
+    "editionDate": "版本日期",
+    "issuingAuthority": "发布机构",
+    "references": "参考资料",
+    "supportTitle": "支持与紧急情况",
+    "noContacts": "尚未发布紧急联系方式。"
+  },
+  "recordRail": {
+    "version": "版本",
+    "viewport": "视口",
+    "reference": "参考编号"
   }
 }

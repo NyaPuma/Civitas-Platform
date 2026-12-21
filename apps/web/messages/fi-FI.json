@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Kunnallisten toimintojen ja julkisen tiedon alusta",
+    "skipToContent": "Siirry sisältöön",
     "signIn": "Kirjaudu sisään",
     "signOut": "Kirjaudu ulos",
     "backToDashboard": "Takaisin kojelautaan",
@@ -72,7 +73,6 @@
   },
   "nav": {
     "home": "Etusivu",
-    "dashboard": "Kojelauta",
     "map": "Kartta",
     "operationalMap": "Operatiivinen kartta",
     "territorial": "Alueellinen",
@@ -85,7 +85,9 @@
     "settings": "Asetukset",
     "audit": "Tarkastus",
     "platform": "Alusta",
-    "publicList": "Julkinen luettelo"
+    "publicList": "Julkinen luettelo",
+    "workspace": "Työtila",
+    "menu": "Valikko"
   },
   "home": {
     "unknownMunicipalityHint": "Tämä osoite ei ole liitetty kuntaan. Tarkista URL-osoite tai ota yhteyttä kunnan ylläpitäjään.",
@@ -96,17 +98,24 @@
     "noticeFrom": "Alkaen {date} UTC{endsAt, select, none {} other { · kunnes {endsAt} UTC}}",
     "publicDocuments": "Julkiset asiakirjat",
     "noPublicDocuments": "Asiakirjoja ei ole vielä julkaistu.",
-    "download": "Lataa",
-    "staffArea": "Kunnan henkilöstön alue",
-    "staffAreaBody": "Kirjaudu kunnan tililläsi nähdäksesi operatiivisen kojelaudan ja reaaliaikaiset tapauspäivitykset."
+    "download": "Lataa"
   },
   "login": {
     "body": "Käytä kunnaltasi saamaasi tiliä.",
     "failed": "Kirjautuminen epäonnistui",
-    "signingIn": "Kirjaudutaan sisään…"
+    "signingIn": "Kirjaudutaan sisään…",
+    "backToPortal": "Takaisin julkiseen portaaliin"
   },
   "dashboard": {
-    "feedTitle": "Operatiivinen uutisvirta"
+    "feedTitle": "Operatiivinen uutisvirta",
+    "sections": "Osiot",
+    "municipality": "Kunta",
+    "activeIncidents": "Aktiiviset tapaukset",
+    "pendingAssessments": "Odottavat arvioinnit",
+    "incidentsAtLoad": "Tapaukset latautuessa",
+    "lastUpdate": "Viimeisin päivitys",
+    "records": "Tietueet",
+    "members": "Jäsenet"
   },
   "incidents": {
     "title": "Tapaus",
@@ -128,7 +137,8 @@
     "noAssignments": "Resursseja ei ole kohdistettu.",
     "assignResource": "Kohdista resurssi",
     "assignFailed": "Resurssin kohdistus epäonnistui",
-    "unassignFailed": "Resurssin poisto epäonnistui"
+    "unassignFailed": "Resurssin poisto epäonnistui",
+    "railLabel": "Tapausmerkintä"
   },
   "resources": {
     "title": "Resurssit",
@@ -183,7 +193,9 @@
       "fireStation": "Paloasemat",
       "policeStation": "Poliisiasemat",
       "other": "Muut tukipisteet"
-    }
+    },
+    "railLabel": "Hakemiston tiedot",
+    "listed": "Luetteloidut pisteet"
   },
   "map": {
     "title": "Operatiivinen kartta",
@@ -201,7 +213,8 @@
     "featuresHeading": "Näkymän kohteet",
     "noLayers": "Tasoja ei vielä ole. Täytä kartta tuomalla GeoJSON paikkatietorajapinnan kautta.",
     "noFeatures": "Tässä näkymässä ei ole kohteita.",
-    "noProperties": "ei ominaisuuksia"
+    "noProperties": "ei ominaisuuksia",
+    "railLabel": "Kartan tiedot"
   },
   "territorial": {
     "title": "Alueelliset arvioinnit",
@@ -271,7 +284,13 @@
     "draftRequired": "Piirrä kartalle vähintään kolme pistettä tai liitä ensin GeoJSON-monikulmio.",
     "createFailed": "Arvioinnin luonti epäonnistui",
     "updateFailed": "Arvioinnin päivitys epäonnistui",
-    "retryFailed": "Analyysin uudelleenyritys epäonnistui"
+    "retryFailed": "Analyysin uudelleenyritys epäonnistui",
+    "railLabel": "Arviointitietue",
+    "railSelection": "Valinta",
+    "railDraft": "Luonnos – tietuetta ei valittu",
+    "railAnalysis": "Analyysi",
+    "draftTools": "Piirtotyökalut",
+    "lifecycle": "Elinkaari"
   },
   "documents": {
     "title": "Asiakirjat",
@@ -392,6 +411,21 @@
     "unknownMunicipalityBody": "Tämä osoite ei ole liitetty kuntaan.",
     "serviceUnavailable": "Palvelu ei ole saatavilla",
     "serviceSuspended": "Tämän kunnan alusta on tällä hetkellä keskeytetty.",
-    "networkTryAgain": "Verkkovirhe. Yritä uudelleen."
+    "networkTryAgain": "Verkkovirhe. Yritä uudelleen.",
+    "sessionExpired": "Istuntoasi ei voitu vahvistaa. Kirjaudu uudelleen sisään."
+  },
+  "portal": {
+    "frontLabel": "Julkaistu painos",
+    "railLabel": "Painoksen tiedot",
+    "editionDate": "Painoksen päivämäärä",
+    "issuingAuthority": "Julkaisija",
+    "references": "Viitteet",
+    "supportTitle": "Tuki ja hätätilanteet",
+    "noContacts": "Hätäyhteystietoja ei ole julkaistu."
+  },
+  "recordRail": {
+    "version": "Versio",
+    "viewport": "Näkymä",
+    "reference": "Viite"
   }
 }

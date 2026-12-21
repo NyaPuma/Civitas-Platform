@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Nền tảng vận hành đô thị và thông tin công cộng",
+    "skipToContent": "Chuyển đến nội dung",
     "signIn": "Đăng nhập",
     "signOut": "Đăng xuất",
     "backToDashboard": "Quay lại bảng điều khiển",
@@ -72,7 +73,6 @@
   },
   "nav": {
     "home": "Trang chủ",
-    "dashboard": "Bảng điều khiển",
     "map": "Bản đồ",
     "operationalMap": "Bản đồ vận hành",
     "territorial": "Lãnh thổ",
@@ -85,7 +85,9 @@
     "settings": "Cài đặt",
     "audit": "Kiểm toán",
     "platform": "Nền tảng",
-    "publicList": "Danh sách công khai"
+    "publicList": "Danh sách công khai",
+    "workspace": "Không gian làm việc",
+    "menu": "Trình đơn"
   },
   "home": {
     "unknownMunicipalityHint": "Địa chỉ này không được liên kết với một đô thị. Hãy kiểm tra URL hoặc liên hệ quản trị viên đô thị của bạn.",
@@ -96,17 +98,24 @@
     "noticeFrom": "Từ {date} UTC{endsAt, select, none {} other { · đến {endsAt} UTC}}",
     "publicDocuments": "Tài liệu công khai",
     "noPublicDocuments": "Chưa có tài liệu nào được công bố.",
-    "download": "Tải xuống",
-    "staffArea": "Khu vực nhân viên đô thị",
-    "staffAreaBody": "Đăng nhập bằng tài khoản đô thị của bạn để xem bảng điều khiển vận hành và cập nhật sự cố trực tiếp."
+    "download": "Tải xuống"
   },
   "login": {
     "body": "Sử dụng tài khoản do đô thị của bạn cấp.",
     "failed": "Đăng nhập thất bại",
-    "signingIn": "Đang đăng nhập…"
+    "signingIn": "Đang đăng nhập…",
+    "backToPortal": "Quay lại cổng công cộng"
   },
   "dashboard": {
-    "feedTitle": "Bảng tin vận hành"
+    "feedTitle": "Bảng tin vận hành",
+    "sections": "Mục",
+    "municipality": "Ủy ban nhân dân",
+    "activeIncidents": "Sự cố đang hoạt động",
+    "pendingAssessments": "Đánh giá đang chờ",
+    "incidentsAtLoad": "Sự cố khi tải",
+    "lastUpdate": "Cập nhật lần cuối",
+    "records": "Bản ghi",
+    "members": "Thành viên"
   },
   "incidents": {
     "title": "Sự cố",
@@ -128,7 +137,8 @@
     "noAssignments": "Không có tài nguyên nào được phân công.",
     "assignResource": "Phân công tài nguyên",
     "assignFailed": "Không thể phân công tài nguyên",
-    "unassignFailed": "Không thể gỡ tài nguyên"
+    "unassignFailed": "Không thể gỡ tài nguyên",
+    "railLabel": "Bản ghi sự cố"
   },
   "resources": {
     "title": "Tài nguyên",
@@ -183,7 +193,9 @@
       "fireStation": "Trạm cứu hỏa",
       "policeStation": "Đồn cảnh sát",
       "other": "Điểm hỗ trợ khác"
-    }
+    },
+    "railLabel": "Chi tiết danh mục",
+    "listed": "Các điểm đã đăng ký"
   },
   "map": {
     "title": "Bản đồ vận hành",
@@ -201,7 +213,8 @@
     "featuresHeading": "Đối tượng trong khung nhìn",
     "noLayers": "Chưa có lớp nào. Hãy nhập GeoJSON qua API địa không gian để hiển thị dữ liệu trên bản đồ.",
     "noFeatures": "Không có đối tượng nào trong khung nhìn này.",
-    "noProperties": "không có thuộc tính"
+    "noProperties": "không có thuộc tính",
+    "railLabel": "Chi tiết bản đồ"
   },
   "territorial": {
     "title": "Đánh giá lãnh thổ",
@@ -271,7 +284,13 @@
     "draftRequired": "Hãy vẽ ít nhất ba điểm trên bản đồ hoặc dán đa giác GeoJSON trước.",
     "createFailed": "Không thể tạo đánh giá",
     "updateFailed": "Không thể cập nhật đánh giá",
-    "retryFailed": "Không thể thử lại phân tích"
+    "retryFailed": "Không thể thử lại phân tích",
+    "railLabel": "Bản ghi đánh giá",
+    "railSelection": "Lựa chọn",
+    "railDraft": "Bản nháp – chưa chọn bản ghi",
+    "railAnalysis": "Phân tích",
+    "draftTools": "Công cụ vẽ",
+    "lifecycle": "Vòng đời"
   },
   "documents": {
     "title": "Tài liệu",
@@ -392,6 +411,21 @@
     "unknownMunicipalityBody": "Địa chỉ này không được liên kết với một đô thị.",
     "serviceUnavailable": "Dịch vụ không khả dụng",
     "serviceSuspended": "Nền tảng của đô thị này hiện đang bị tạm ngưng.",
-    "networkTryAgain": "Lỗi mạng. Hãy thử lại."
+    "networkTryAgain": "Lỗi mạng. Hãy thử lại.",
+    "sessionExpired": "Không thể xác minh phiên của bạn. Đăng nhập lại."
+  },
+  "portal": {
+    "frontLabel": "Ấn bản đã công bố",
+    "railLabel": "Chi tiết ấn bản",
+    "editionDate": "Ngày ấn bản",
+    "issuingAuthority": "Cơ quan phát hành",
+    "references": "Tài liệu tham chiếu",
+    "supportTitle": "Hỗ trợ và khẩn cấp",
+    "noContacts": "Chưa công bố thông tin liên hệ khẩn cấp."
+  },
+  "recordRail": {
+    "version": "Phiên bản",
+    "viewport": "Vùng hiển thị",
+    "reference": "Tham chiếu"
   }
 }

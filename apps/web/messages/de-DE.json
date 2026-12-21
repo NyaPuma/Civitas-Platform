@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Plattform für kommunale Abläufe und öffentliche Informationen",
+    "skipToContent": "Zum Inhalt springen",
     "signIn": "Anmelden",
     "signOut": "Abmelden",
     "backToDashboard": "Zurück zum Dashboard",
@@ -72,7 +73,6 @@
   },
   "nav": {
     "home": "Startseite",
-    "dashboard": "Dashboard",
     "map": "Karte",
     "operationalMap": "Operative Karte",
     "territorial": "Territorial",
@@ -85,7 +85,9 @@
     "settings": "Einstellungen",
     "audit": "Audit",
     "platform": "Plattform",
-    "publicList": "Öffentliche Liste"
+    "publicList": "Öffentliche Liste",
+    "workspace": "Arbeitsbereich",
+    "menu": "Menü"
   },
   "home": {
     "unknownMunicipalityHint": "Diese Adresse ist keiner Kommune zugeordnet. Prüfen Sie die URL oder wenden Sie sich an Ihre Kommunalverwaltung.",
@@ -96,17 +98,24 @@
     "noticeFrom": "Seit {date} UTC{endsAt, select, none {} other { · bis {endsAt} UTC}}",
     "publicDocuments": "Öffentliche Dokumente",
     "noPublicDocuments": "Es wurden noch keine Dokumente veröffentlicht.",
-    "download": "Herunterladen",
-    "staffArea": "Bereich für kommunales Personal",
-    "staffAreaBody": "Melden Sie sich mit Ihrem Kommunenkonto an, um das operative Dashboard und Live-Updates zu Vorfällen zu sehen."
+    "download": "Herunterladen"
   },
   "login": {
     "body": "Verwenden Sie das Konto, das Ihnen Ihre Kommune ausgestellt hat.",
     "failed": "Anmeldung fehlgeschlagen",
-    "signingIn": "Anmeldung läuft…"
+    "signingIn": "Anmeldung läuft…",
+    "backToPortal": "Zurück zum öffentlichen Portal"
   },
   "dashboard": {
-    "feedTitle": "Operativer Feed"
+    "feedTitle": "Operativer Feed",
+    "sections": "Abschnitte",
+    "municipality": "Kommune",
+    "activeIncidents": "Aktive Vorfälle",
+    "pendingAssessments": "Ausstehende Bewertungen",
+    "incidentsAtLoad": "Vorfälle beim Laden",
+    "lastUpdate": "Letzte Aktualisierung",
+    "records": "Einträge",
+    "members": "Mitglieder"
   },
   "incidents": {
     "title": "Vorfall",
@@ -128,7 +137,8 @@
     "noAssignments": "Keine Ressourcen zugewiesen.",
     "assignResource": "Ressource zuweisen",
     "assignFailed": "Die Ressource konnte nicht zugewiesen werden",
-    "unassignFailed": "Die Ressource konnte nicht entfernt werden"
+    "unassignFailed": "Die Ressource konnte nicht entfernt werden",
+    "railLabel": "Vorfallsdatensatz"
   },
   "resources": {
     "title": "Ressourcen",
@@ -183,7 +193,9 @@
       "fireStation": "Feuerwachen",
       "policeStation": "Polizeiwachen",
       "other": "Sonstige Anlaufstellen"
-    }
+    },
+    "railLabel": "Angaben zum Verzeichnis",
+    "listed": "Aufgeführte Orte"
   },
   "map": {
     "title": "Operative Karte",
@@ -201,7 +213,8 @@
     "featuresHeading": "Merkmale in der Ansicht",
     "noLayers": "Noch keine Ebenen. Importieren Sie GeoJSON über die Geodaten-API, um die Karte zu füllen.",
     "noFeatures": "Keine Merkmale in diesem Kartenausschnitt.",
-    "noProperties": "keine Eigenschaften"
+    "noProperties": "keine Eigenschaften",
+    "railLabel": "Kartendetails"
   },
   "territorial": {
     "title": "Territoriale Bewertungen",
@@ -271,7 +284,13 @@
     "draftRequired": "Zeichnen Sie mindestens drei Punkte auf der Karte oder fügen Sie zuerst ein GeoJSON-Polygon ein.",
     "createFailed": "Die Bewertung konnte nicht erstellt werden",
     "updateFailed": "Die Bewertung konnte nicht aktualisiert werden",
-    "retryFailed": "Die Analyse konnte nicht wiederholt werden"
+    "retryFailed": "Die Analyse konnte nicht wiederholt werden",
+    "railLabel": "Bewertungsdatensatz",
+    "railSelection": "Auswahl",
+    "railDraft": "Entwurf – kein Datensatz ausgewählt",
+    "railAnalysis": "Analyse",
+    "draftTools": "Zeichenwerkzeuge",
+    "lifecycle": "Lebenszyklus"
   },
   "documents": {
     "title": "Dokumente",
@@ -392,6 +411,21 @@
     "unknownMunicipalityBody": "Diese Adresse ist keiner Kommune zugeordnet.",
     "serviceUnavailable": "Dienst nicht verfügbar",
     "serviceSuspended": "Die Plattform dieser Kommune ist derzeit gesperrt.",
-    "networkTryAgain": "Netzwerkfehler. Versuchen Sie es erneut."
+    "networkTryAgain": "Netzwerkfehler. Versuchen Sie es erneut.",
+    "sessionExpired": "Ihre Sitzung konnte nicht überprüft werden. Melden Sie sich erneut an."
+  },
+  "portal": {
+    "frontLabel": "Veröffentlichte Ausgabe",
+    "railLabel": "Angaben zur Ausgabe",
+    "editionDate": "Ausgabedatum",
+    "issuingAuthority": "Herausgeber",
+    "references": "Referenzen",
+    "supportTitle": "Hilfe und Notfall",
+    "noContacts": "Es wurden keine Notruf-Kontaktdaten veröffentlicht."
+  },
+  "recordRail": {
+    "version": "Version",
+    "viewport": "Ansicht",
+    "reference": "Referenz"
   }
 }

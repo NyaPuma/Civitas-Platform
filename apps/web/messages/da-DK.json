@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Platform for kommunal drift og offentlig information",
+    "skipToContent": "Spring til indhold",
     "signIn": "Log ind",
     "signOut": "Log ud",
     "backToDashboard": "Tilbage til dashboardet",
@@ -72,7 +73,6 @@
   },
   "nav": {
     "home": "Hjem",
-    "dashboard": "Dashboard",
     "map": "Kort",
     "operationalMap": "Operativt kort",
     "territorial": "Territorial",
@@ -85,7 +85,9 @@
     "settings": "Indstillinger",
     "audit": "Auditlog",
     "platform": "Platform",
-    "publicList": "Offentlig liste"
+    "publicList": "Offentlig liste",
+    "workspace": "Arbejdsområde",
+    "menu": "Menu"
   },
   "home": {
     "unknownMunicipalityHint": "Denne adresse er ikke knyttet til en kommune. Kontrollér webadressen, eller kontakt din kommunale administrator.",
@@ -96,17 +98,24 @@
     "noticeFrom": "Fra {date} UTC{endsAt, select, none {} other { · indtil {endsAt} UTC}}",
     "publicDocuments": "Offentlige dokumenter",
     "noPublicDocuments": "Der er endnu ikke offentliggjort dokumenter.",
-    "download": "Download",
-    "staffArea": "Område for kommunale medarbejdere",
-    "staffAreaBody": "Log ind med din kommunekonto for at se det operative dashboard og liveopdateringer om hændelser."
+    "download": "Download"
   },
   "login": {
     "body": "Brug den konto, din kommune har udstedt.",
     "failed": "Login mislykkedes",
-    "signingIn": "Logger ind…"
+    "signingIn": "Logger ind…",
+    "backToPortal": "Tilbage til den offentlige portal"
   },
   "dashboard": {
-    "feedTitle": "Operativt feed"
+    "feedTitle": "Operativt feed",
+    "sections": "Afsnit",
+    "municipality": "Kommune",
+    "activeIncidents": "Aktive hændelser",
+    "pendingAssessments": "Afventende vurderinger",
+    "incidentsAtLoad": "Hændelser ved indlæsning",
+    "lastUpdate": "Seneste opdatering",
+    "records": "Poster",
+    "members": "Medlemmer"
   },
   "incidents": {
     "title": "Hændelse",
@@ -128,7 +137,8 @@
     "noAssignments": "Der er ikke tildelt ressourcer.",
     "assignResource": "Tildel ressource",
     "assignFailed": "Ressourcen kunne ikke tildeles",
-    "unassignFailed": "Ressourcen kunne ikke fjernes"
+    "unassignFailed": "Ressourcen kunne ikke fjernes",
+    "railLabel": "Hændelsespost"
   },
   "resources": {
     "title": "Ressourcer",
@@ -183,7 +193,9 @@
       "fireStation": "Brandstationer",
       "policeStation": "Politistationer",
       "other": "Andre støttepunkter"
-    }
+    },
+    "railLabel": "Oplysninger om fortegnelsen",
+    "listed": "Registrerede steder"
   },
   "map": {
     "title": "Operativt kort",
@@ -201,7 +213,8 @@
     "featuresHeading": "Objekter i visningen",
     "noLayers": "Der er endnu ingen lag. Importér GeoJSON via det geospatiale API for at fylde kortet.",
     "noFeatures": "Der er ingen objekter i dette visningsområde.",
-    "noProperties": "ingen egenskaber"
+    "noProperties": "ingen egenskaber",
+    "railLabel": "Kortdetaljer"
   },
   "territorial": {
     "title": "Territoriale vurderinger",
@@ -271,7 +284,13 @@
     "draftRequired": "Tegn mindst tre punkter på kortet, eller indsæt først en GeoJSON-polygon.",
     "createFailed": "Vurderingen kunne ikke oprettes",
     "updateFailed": "Vurderingen kunne ikke opdateres",
-    "retryFailed": "Analysen kunne ikke køres igen"
+    "retryFailed": "Analysen kunne ikke køres igen",
+    "railLabel": "Vurderingspost",
+    "railSelection": "Valg",
+    "railDraft": "Kladde – ingen post valgt",
+    "railAnalysis": "Analyse",
+    "draftTools": "Tegneværktøjer",
+    "lifecycle": "Livscyklus"
   },
   "documents": {
     "title": "Dokumenter",
@@ -392,6 +411,21 @@
     "unknownMunicipalityBody": "Denne adresse er ikke knyttet til en kommune.",
     "serviceUnavailable": "Tjenesten er ikke tilgængelig",
     "serviceSuspended": "Denne kommunes platform er i øjeblikket suspenderet.",
-    "networkTryAgain": "Netværksfejl. Prøv igen."
+    "networkTryAgain": "Netværksfejl. Prøv igen.",
+    "sessionExpired": "Din session kunne ikke bekræftes. Log ind igen."
+  },
+  "portal": {
+    "frontLabel": "Offentliggjort udgave",
+    "railLabel": "Udgaveoplysninger",
+    "editionDate": "Udgavedato",
+    "issuingAuthority": "Udgiver",
+    "references": "Referencer",
+    "supportTitle": "Støtte og beredskab",
+    "noContacts": "Der er ikke offentliggjort nogen beredskabskontakt."
+  },
+  "recordRail": {
+    "version": "Version",
+    "viewport": "Visningsområde",
+    "reference": "Reference"
   }
 }

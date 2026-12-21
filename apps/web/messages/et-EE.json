@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Kohaliku omavalitsuse operatsioonide ja avaliku teabe platvorm",
+    "skipToContent": "Liigu sisu juurde",
     "signIn": "Logi sisse",
     "signOut": "Logi välja",
     "backToDashboard": "Tagasi juhtpaneelile",
@@ -72,7 +73,6 @@
   },
   "nav": {
     "home": "Avaleht",
-    "dashboard": "Juhtpaneel",
     "map": "Kaart",
     "operationalMap": "Operatiivkaart",
     "territorial": "Territoriaalne",
@@ -85,7 +85,9 @@
     "settings": "Seaded",
     "audit": "Audit",
     "platform": "Platvorm",
-    "publicList": "Avalik nimekiri"
+    "publicList": "Avalik nimekiri",
+    "workspace": "Tööruum",
+    "menu": "Menüü"
   },
   "home": {
     "unknownMunicipalityHint": "See aadress ei ole ühegi omavalitsusega seotud. Kontrollige URL-i või võtke ühendust omavalitsuse administraatoriga.",
@@ -96,17 +98,24 @@
     "noticeFrom": "Alates {date} UTC{endsAt, select, none {} other { · kuni {endsAt} UTC}}",
     "publicDocuments": "Avalikud dokumendid",
     "noPublicDocuments": "Ühtegi dokumenti ei ole veel avaldatud.",
-    "download": "Laadi alla",
-    "staffArea": "Omavalitsuse töötajate ala",
-    "staffAreaBody": "Logige sisse omavalitsuse kontoga, et näha operatiivset juhtpaneeli ja reaalajas juhtumite uuendusi."
+    "download": "Laadi alla"
   },
   "login": {
     "body": "Kasutage oma omavalitsuse väljastatud kontot.",
     "failed": "Sisselogimine ebaõnnestus",
-    "signingIn": "Sisselogimine…"
+    "signingIn": "Sisselogimine…",
+    "backToPortal": "Tagasi avalikku portaali"
   },
   "dashboard": {
-    "feedTitle": "Operatiivvoog"
+    "feedTitle": "Operatiivvoog",
+    "sections": "Jaotised",
+    "municipality": "Omavalitsus",
+    "activeIncidents": "Aktiivsed juhtumid",
+    "pendingAssessments": "Ootel hindamised",
+    "incidentsAtLoad": "Juhtumid laadimisel",
+    "lastUpdate": "Viimane uuendus",
+    "records": "Kirjed",
+    "members": "Liikmed"
   },
   "incidents": {
     "title": "Juhtum",
@@ -128,7 +137,8 @@
     "noAssignments": "Ressursse ei ole määratud.",
     "assignResource": "Määra ressurss",
     "assignFailed": "Ressursi määramine ebaõnnestus",
-    "unassignFailed": "Ressursi eemaldamine ebaõnnestus"
+    "unassignFailed": "Ressursi eemaldamine ebaõnnestus",
+    "railLabel": "Juhtumi kirje"
   },
   "resources": {
     "title": "Ressursid",
@@ -183,7 +193,9 @@
       "fireStation": "Tuletõrjedepood",
       "policeStation": "Politseijaoskonnad",
       "other": "Muud toetuspunktid"
-    }
+    },
+    "railLabel": "Kataloogi andmed",
+    "listed": "Loetletud punktid"
   },
   "map": {
     "title": "Operatiivkaart",
@@ -201,7 +213,8 @@
     "featuresHeading": "Vaates olevad objektid",
     "noLayers": "Kihte veel ei ole. Importige GeoJSON ruumiandmete API kaudu, et kaarti täita.",
     "noFeatures": "Selles vaateaknas ei ole objekte.",
-    "noProperties": "omadusi ei ole"
+    "noProperties": "omadusi ei ole",
+    "railLabel": "Kaardi üksikasjad"
   },
   "territorial": {
     "title": "Territoriaalsed hindamised",
@@ -271,7 +284,13 @@
     "draftRequired": "Joonistage kaardile vähemalt kolm punkti või kleepige esmalt GeoJSON-hulknurk.",
     "createFailed": "Hindamise loomine ebaõnnestus",
     "updateFailed": "Hindamise uuendamine ebaõnnestus",
-    "retryFailed": "Analüüsi kordamine ebaõnnestus"
+    "retryFailed": "Analüüsi kordamine ebaõnnestus",
+    "railLabel": "Hinnangu kirje",
+    "railSelection": "Valik",
+    "railDraft": "Mustand – kirjet pole valitud",
+    "railAnalysis": "Analüüs",
+    "draftTools": "Joonistamisriistad",
+    "lifecycle": "Elutsükkel"
   },
   "documents": {
     "title": "Dokumendid",
@@ -392,6 +411,21 @@
     "unknownMunicipalityBody": "See aadress ei ole ühegi omavalitsusega seotud.",
     "serviceUnavailable": "Teenus pole saadaval",
     "serviceSuspended": "Selle omavalitsuse platvorm on praegu peatatud.",
-    "networkTryAgain": "Võrgutõrge. Proovige uuesti."
+    "networkTryAgain": "Võrgutõrge. Proovige uuesti.",
+    "sessionExpired": "Sinu seanssi ei õnnestunud kinnitada. Logi uuesti sisse."
+  },
+  "portal": {
+    "frontLabel": "Avaldatud väljaanne",
+    "railLabel": "Väljaande andmed",
+    "editionDate": "Väljaande kuupäev",
+    "issuingAuthority": "Väljaandja",
+    "references": "Viited",
+    "supportTitle": "Tugi ja hädaolukord",
+    "noContacts": "Hädaabikontakti ei ole avaldatud."
+  },
+  "recordRail": {
+    "version": "Versioon",
+    "viewport": "Vaade",
+    "reference": "Viide"
   }
 }

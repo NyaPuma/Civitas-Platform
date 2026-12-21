@@ -1,6 +1,7 @@
 {
   "common": {
     "appDescription": "Platforma operacji samorządowych i informacji publicznej",
+    "skipToContent": "Przejdź do treści",
     "signIn": "Zaloguj się",
     "signOut": "Wyloguj się",
     "backToDashboard": "Wróć do pulpitu",
@@ -72,7 +73,6 @@
   },
   "nav": {
     "home": "Strona główna",
-    "dashboard": "Pulpit",
     "map": "Mapa",
     "operationalMap": "Mapa operacyjna",
     "territorial": "Analiza terytorialna",
@@ -85,7 +85,9 @@
     "settings": "Ustawienia",
     "audit": "Audyt",
     "platform": "Platforma",
-    "publicList": "Lista publiczna"
+    "publicList": "Lista publiczna",
+    "workspace": "Obszar roboczy",
+    "menu": "Menu"
   },
   "home": {
     "unknownMunicipalityHint": "Ten adres nie jest powiązany z żadną gminą. Sprawdź URL lub skontaktuj się z administratorem gminy.",
@@ -96,17 +98,24 @@
     "noticeFrom": "Od {date} UTC{endsAt, select, none {} other { · do {endsAt} UTC}}",
     "publicDocuments": "Dokumenty publiczne",
     "noPublicDocuments": "Nie opublikowano jeszcze żadnych dokumentów.",
-    "download": "Pobierz",
-    "staffArea": "Obszar dla pracowników gminy",
-    "staffAreaBody": "Zaloguj się na konto swojej gminy, aby zobaczyć panel operacyjny i aktualizacje incydentów na żywo."
+    "download": "Pobierz"
   },
   "login": {
     "body": "Użyj konta wydanego przez swoją gminę.",
     "failed": "Logowanie nie powiodło się",
-    "signingIn": "Logowanie…"
+    "signingIn": "Logowanie…",
+    "backToPortal": "Powrót do portalu publicznego"
   },
   "dashboard": {
-    "feedTitle": "Kanał operacyjny"
+    "feedTitle": "Kanał operacyjny",
+    "sections": "Sekcje",
+    "municipality": "Gmina",
+    "activeIncidents": "Aktywne incydenty",
+    "pendingAssessments": "Oczekujące oceny",
+    "incidentsAtLoad": "Incydenty przy wczytaniu",
+    "lastUpdate": "Ostatnia aktualizacja",
+    "records": "Wpisy",
+    "members": "Członkowie"
   },
   "incidents": {
     "title": "Incydent",
@@ -128,7 +137,8 @@
     "noAssignments": "Brak przypisanych zasobów.",
     "assignResource": "Przypisz zasób",
     "assignFailed": "Nie udało się przypisać zasobu",
-    "unassignFailed": "Nie udało się usunąć zasobu"
+    "unassignFailed": "Nie udało się usunąć zasobu",
+    "railLabel": "Rekord zdarzenia"
   },
   "resources": {
     "title": "Zasoby",
@@ -183,7 +193,9 @@
       "fireStation": "Remizy straży pożarnej",
       "policeStation": "Komisariaty policji",
       "other": "Inne punkty wsparcia"
-    }
+    },
+    "railLabel": "Szczegóły katalogu",
+    "listed": "Wymienione punkty"
   },
   "map": {
     "title": "Mapa operacyjna",
@@ -201,7 +213,8 @@
     "featuresHeading": "Obiekty w widoku",
     "noLayers": "Brak warstw. Zaimportuj GeoJSON przez API geoprzestrzenne, aby wypełnić mapę.",
     "noFeatures": "Brak obiektów w tym obszarze widoku.",
-    "noProperties": "brak właściwości"
+    "noProperties": "brak właściwości",
+    "railLabel": "Szczegóły mapy"
   },
   "territorial": {
     "title": "Oceny terytorialne",
@@ -271,7 +284,13 @@
     "draftRequired": "Najpierw narysuj co najmniej trzy punkty na mapie lub wklej poligon GeoJSON.",
     "createFailed": "Nie udało się utworzyć oceny",
     "updateFailed": "Nie udało się zaktualizować oceny",
-    "retryFailed": "Nie udało się ponowić analizy"
+    "retryFailed": "Nie udało się ponowić analizy",
+    "railLabel": "Rekord oceny",
+    "railSelection": "Wybór",
+    "railDraft": "Szkic – nie wybrano rekordu",
+    "railAnalysis": "Analiza",
+    "draftTools": "Narzędzia rysowania",
+    "lifecycle": "Cykl życia"
   },
   "documents": {
     "title": "Dokumenty",
@@ -392,6 +411,21 @@
     "unknownMunicipalityBody": "Ten adres nie jest powiązany z żadną gminą.",
     "serviceUnavailable": "Usługa niedostępna",
     "serviceSuspended": "Platforma tej gminy jest obecnie wstrzymana.",
-    "networkTryAgain": "Błąd sieci. Spróbuj ponownie."
+    "networkTryAgain": "Błąd sieci. Spróbuj ponownie.",
+    "sessionExpired": "Nie udało się zweryfikować sesji. Zaloguj się ponownie."
+  },
+  "portal": {
+    "frontLabel": "Opublikowane wydanie",
+    "railLabel": "Szczegóły wydania",
+    "editionDate": "Data wydania",
+    "issuingAuthority": "Organ wydający",
+    "references": "Odnośniki",
+    "supportTitle": "Wsparcie i sytuacje awaryjne",
+    "noContacts": "Nie opublikowano kontaktu alarmowego."
+  },
+  "recordRail": {
+    "version": "Wersja",
+    "viewport": "Widok",
+    "reference": "Odniesienie"
   }
 }

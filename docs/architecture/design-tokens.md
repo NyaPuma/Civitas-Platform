@@ -3,7 +3,8 @@
 `apps/web/src/app/globals.css` is the source of truth for the CSS tokens.
 `apps/web/src/lib/palette.ts` is the single TypeScript mirror of the colours
 that reach MapLibre styles, because MapLibre draws in WebGL and cannot read CSS
-custom properties.
+custom properties. The design system that composes these tokens is documented
+in [DESIGN.md](../../DESIGN.md).
 
 Tokens fall into three groups: the four tenant brand tokens, the aliases they
 feed, and Civitas-owned semantic tokens that tenant branding never changes.
@@ -84,6 +85,26 @@ tenant accent cannot redefine severity, warning or success.
 Paper, ink, line and surface tokens (`--surface`, `--ink`, `--ink-soft`,
 `--muted`, `--line`, `--line-strong`, `--radius`, `--shadow`) are likewise
 Civitas-owned and not tenant-editable.
+
+## Civic Record scales
+
+The visual identity is built on layout and semantic scales in the same `:root`
+block. They are fixed platform values, never tenant-editable.
+
+| Group | Tokens | Values |
+|---|---|---|
+| Spacing | `--space-1` … `--space-8` | `4px`, `8px`, `12px`, `16px`, `24px`, `32px`, `48px`, `64px` |
+| Type | `--text-xs` … `--text-3xl` | `0.75rem`, `0.875rem`, `1.02rem`, `1.2rem`, `1.45rem`, `2rem`, `2.9rem` |
+| Measure | `--measure` | `68ch` |
+| Rules | `--rule`, `--rule-strong` | `1px solid var(--line)`, `1.5px solid var(--line-strong)` |
+| Surfaces | `--surface-sunken` | `color-mix(in srgb, var(--surface) 70%, var(--bg))` |
+| Tones | `--tone-neutral`, `--tone-info`, `--tone-success`, `--tone-warning`, `--tone-critical` | `var(--ink-soft)` and the severity tokens above |
+| Shape | `--radius`, `--shadow` | `3px`; `0 1px 2px rgb(26 23 19 / 0.05), 0 16px 40px -18px rgb(26 23 19 / 0.28)` |
+
+The `--tone-*` aliases mean a status tone is a meaning, never a new hue: a tone
+resolves to a Civitas-owned colour (the severity vocabulary or ink), so tenant
+branding cannot recolour it. `body` also draws the page's seal band from the
+brand tokens: an 8 px `--brand-accent` band over a 2 px `--ink` rule on `--bg`.
 
 ## MapLibre mirror (`palette.ts`)
 
