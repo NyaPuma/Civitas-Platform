@@ -22,9 +22,9 @@ spec walks the `/workspace` tab order from the skip link: the first stop is the
 skip link to `#main-content`, every masthead link is reachable, every stop has a
 visible focus indicator, and the Margin Rail takes focus and hands it on again.
 
-axe covers machine-checkable rules only. Moderate and minor findings are
-reported but not asserted, and focus order, reduced motion, touch-target
-sizing, zoom and screen-reader output still need human review.
+axe covers machine-checkable rules only. Findings below the serious impact
+level are filtered out rather than asserted, and focus order, reduced motion,
+touch-target sizing, zoom and screen-reader output still need human review.
 
 ## Contrast
 

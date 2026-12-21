@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "होम",
-    "dashboard": "डैशबोर्ड",
     "map": "मानचित्र",
     "operationalMap": "परिचालन मानचित्र",
     "territorial": "क्षेत्रीय",
@@ -99,9 +98,7 @@
     "noticeFrom": "{date} UTC से{endsAt, select, none {} other { · {endsAt} UTC तक}}",
     "publicDocuments": "सार्वजनिक दस्तावेज़",
     "noPublicDocuments": "अभी तक कोई दस्तावेज़ प्रकाशित नहीं हुआ है।",
-    "download": "डाउनलोड करें",
-    "staffArea": "नगरपालिका कर्मचारी क्षेत्र",
-    "staffAreaBody": "परिचालन डैशबोर्ड और लाइव घटना अपडेट देखने के लिए अपने नगरपालिका खाते से साइन इन करें।"
+    "download": "डाउनलोड करें"
   },
   "login": {
     "body": "अपनी नगरपालिका द्वारा जारी खाते का उपयोग करें।",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "परिचालन फ़ीड",
     "sections": "अनुभाग",
-    "liveState": "लाइव स्थिति",
-    "incidentCount": "{count} घटनाएँ",
     "municipality": "नगरपालिका",
     "activeIncidents": "सक्रिय घटनाएँ",
     "pendingAssessments": "लंबित मूल्यांकन",

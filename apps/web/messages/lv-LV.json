@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "Sākums",
-    "dashboard": "Vadības panelis",
     "map": "Karte",
     "operationalMap": "Operatīvā karte",
     "territorial": "Teritoriālais",
@@ -99,9 +98,7 @@
     "noticeFrom": "No {date} UTC{endsAt, select, none {} other { · līdz {endsAt} UTC}}",
     "publicDocuments": "Publiskie dokumenti",
     "noPublicDocuments": "Vēl neviens dokuments nav publicēts.",
-    "download": "Lejupielādēt",
-    "staffArea": "Pašvaldības darbinieku zona",
-    "staffAreaBody": "Pierakstieties ar savas pašvaldības kontu, lai skatītu operatīvo paneli un tiešraides incidentu atjauninājumus."
+    "download": "Lejupielādēt"
   },
   "login": {
     "body": "Izmantojiet savas pašvaldības izsniegto kontu.",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "Operatīvā plūsma",
     "sections": "Sadaļas",
-    "liveState": "Tiešraides statuss",
-    "incidentCount": "{count} incidentu",
     "municipality": "Pašvaldība",
     "activeIncidents": "Aktīvie incidenti",
     "pendingAssessments": "Gaidošie novērtējumi",

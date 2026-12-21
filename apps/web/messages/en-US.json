@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "Home",
-    "dashboard": "Dashboard",
     "map": "Map",
     "operationalMap": "Operational map",
     "territorial": "Territorial",
@@ -99,9 +98,7 @@
     "noticeFrom": "From {date} UTC{endsAt, select, none {} other { · until {endsAt} UTC}}",
     "publicDocuments": "Public documents",
     "noPublicDocuments": "No documents have been published yet.",
-    "download": "Download",
-    "staffArea": "Municipal staff area",
-    "staffAreaBody": "Sign in with your municipality account to view the operational dashboard and live incident updates."
+    "download": "Download"
   },
   "login": {
     "body": "Use the account issued by your municipality.",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "Operational feed",
     "sections": "Sections",
-    "liveState": "Live state",
-    "incidentCount": "{count, plural, one {# incident} other {# incidents}}",
     "municipality": "Municipality",
     "activeIncidents": "Active incidents",
     "pendingAssessments": "Pending assessments",

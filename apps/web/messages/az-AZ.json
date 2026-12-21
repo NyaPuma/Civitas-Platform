@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "Ana səhifə",
-    "dashboard": "İdarə paneli",
     "map": "Xəritə",
     "operationalMap": "Əməliyyat xəritəsi",
     "territorial": "Ərazi",
@@ -99,9 +98,7 @@
     "noticeFrom": "{date} UTC tarixindən{endsAt, select, none {} other { · {endsAt} UTC tarixinə qədər}}",
     "publicDocuments": "İctimai sənədlər",
     "noPublicDocuments": "Hələ heç bir sənəd dərc edilməyib.",
-    "download": "Endir",
-    "staffArea": "Bələdiyyə əməkdaşları sahəsi",
-    "staffAreaBody": "Əməliyyat panelini və hadisələrin canlı yeniləmələrini görmək üçün bələdiyyə hesabınızla daxil olun."
+    "download": "Endir"
   },
   "login": {
     "body": "Bələdiyyənizin verdiyi hesabdan istifadə edin.",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "Əməliyyat axını",
     "sections": "Bölmələr",
-    "liveState": "Canlı vəziyyət",
-    "incidentCount": "{count} hadisə",
     "municipality": "Bələdiyyə",
     "activeIncidents": "Aktiv hadisələr",
     "pendingAssessments": "Gözləyən qiymətləndirmələr",

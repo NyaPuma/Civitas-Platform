@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "Home",
-    "dashboard": "Dashboard",
     "map": "Kaart",
     "operationalMap": "Operationele kaart",
     "territorial": "Territoriaal",
@@ -99,9 +98,7 @@
     "noticeFrom": "Van {date} UTC{endsAt, select, none {} other { · tot {endsAt} UTC}}",
     "publicDocuments": "Openbare documenten",
     "noPublicDocuments": "Er zijn nog geen documenten gepubliceerd.",
-    "download": "Downloaden",
-    "staffArea": "Gemeentelijk medewerkersgedeelte",
-    "staffAreaBody": "Log in met uw gemeenteaccount om het operationele dashboard en live incidentupdates te bekijken."
+    "download": "Downloaden"
   },
   "login": {
     "body": "Gebruik het account dat door uw gemeente is verstrekt.",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "Operationele feed",
     "sections": "Secties",
-    "liveState": "Live-status",
-    "incidentCount": "{count} incidenten",
     "municipality": "Gemeente",
     "activeIncidents": "Actieve incidenten",
     "pendingAssessments": "Openstaande beoordelingen",

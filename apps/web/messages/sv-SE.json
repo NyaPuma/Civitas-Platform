@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "Hem",
-    "dashboard": "Instrumentpanel",
     "map": "Karta",
     "operationalMap": "Operativ karta",
     "territorial": "Territorial",
@@ -99,9 +98,7 @@
     "noticeFrom": "Från {date} UTC{endsAt, select, none {} other { · till {endsAt} UTC}}",
     "publicDocuments": "Offentliga dokument",
     "noPublicDocuments": "Inga dokument har publicerats ännu.",
-    "download": "Ladda ned",
-    "staffArea": "Område för kommunens personal",
-    "staffAreaBody": "Logga in med ditt kommunala konto för att se den operativa instrumentpanelen och direkta incidentuppdateringar."
+    "download": "Ladda ned"
   },
   "login": {
     "body": "Använd kontot som din kommun har utfärdat.",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "Operativt flöde",
     "sections": "Avsnitt",
-    "liveState": "Live-läge",
-    "incidentCount": "{count} händelser",
     "municipality": "Kommun",
     "activeIncidents": "Aktiva incidenter",
     "pendingAssessments": "Väntande bedömningar",

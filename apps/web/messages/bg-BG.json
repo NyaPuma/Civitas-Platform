@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "Начало",
-    "dashboard": "Табло",
     "map": "Карта",
     "operationalMap": "Оперативна карта",
     "territorial": "Териториално",
@@ -99,9 +98,7 @@
     "noticeFrom": "От {date} UTC{endsAt, select, none {} other { · до {endsAt} UTC}}",
     "publicDocuments": "Публични документи",
     "noPublicDocuments": "Все още не са публикувани документи.",
-    "download": "Изтегли",
-    "staffArea": "Зона за общински служители",
-    "staffAreaBody": "Влезте с профила си за общината, за да видите оперативното табло и актуализациите за инциденти на живо."
+    "download": "Изтегли"
   },
   "login": {
     "body": "Използвайте профила, издаден от вашата община.",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "Оперативен поток",
     "sections": "Секции",
-    "liveState": "Състояние на живо",
-    "incidentCount": "{count} инцидента",
     "municipality": "Община",
     "activeIncidents": "Активни инциденти",
     "pendingAssessments": "Чакащи оценки",

@@ -187,7 +187,7 @@ children, never fetch.
 
 `CivicStatusStamp` takes its tone from `statusTone`
 (`apps/web/src/lib/civic-status.ts`): `reported` and `assigned` are warning,
-`active` and `out_of_service` are critical, `resolved`, `available`,
+`active`, `out_of_service` and `failed` are critical, `resolved`, `available`,
 `completed` and `reviewed` are success, `queued` and `processing` are info,
 `archived` is neutral, and an unknown value is neutral. Severity is a separate
 vocabulary (`.severity-*`) and never appears as a state.
@@ -320,8 +320,9 @@ captures both sizes.
   `CivicDataTable` adds the region role and accessible label.
 - **Targets.** Controls are at least 44 px high; the language select is the one
   documented exception at 40 px.
-- **No horizontal overflow** is asserted at 390 px in the workspace, locale
-  and visual suites, including German and right-to-left.
+- **No horizontal overflow** is asserted at 390 px in the workspace and
+  locale suites, including German and right-to-left; the visual suite
+  captures the same widths as screenshots.
 
 ## Accessibility requirements
 
@@ -368,9 +369,9 @@ captures both sizes.
   with `inset-inline-start`.
 - Verified: the Arabic axe scan in `a11y.spec.ts`, the Arabic branding check
   (right-to-left computed direction in header and preview), the Arabic
-  workspace and locale checks (`dir="rtl"` and no horizontal overflow at
-  390 px), and the committed portal visual captures for `ar-AE`, `fa-IR` and
-  `he-IL`.
+  `dir="rtl"` check in `locale.spec.ts`, the Arabic portal overflow check at
+  390 px in `workspace.spec.ts`, and the committed portal visual captures for
+  `ar-AE`, `fa-IR` and `he-IL`.
 
 ## Extending the system
 

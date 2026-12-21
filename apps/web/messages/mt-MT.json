@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "Bidu",
-    "dashboard": "Dashboard",
     "map": "Mappa",
     "operationalMap": "Mappa operattiva",
     "territorial": "Territorjali",
@@ -99,9 +98,7 @@
     "noticeFrom": "Minn {date} UTC{endsAt, select, none {} other { · sa {endsAt} UTC}}",
     "publicDocuments": "Dokumenti pubbliċi",
     "noPublicDocuments": "Għadhom ma ġew ippubblikati l-ebda dokumenti.",
-    "download": "Niżżel",
-    "staffArea": "Żona tal-persunal muniċipali",
-    "staffAreaBody": "Idħol bil-kont tal-muniċipalità tiegħek biex tara d-dashboard operattiv u l-aġġornamenti ħajjin tal-inċidenti."
+    "download": "Niżżel"
   },
   "login": {
     "body": "Uża l-kont maħruġ mill-muniċipalità tiegħek.",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "Feed operattiv",
     "sections": "Taqsimiet",
-    "liveState": "Stat fil-ħin reali",
-    "incidentCount": "{count} inċidenti",
     "municipality": "Munikipalità",
     "activeIncidents": "Inċidenti attivi",
     "pendingAssessments": "Valutazzjonijiet pendenti",

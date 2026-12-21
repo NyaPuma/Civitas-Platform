@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "خانه",
-    "dashboard": "داشبورد",
     "map": "نقشه",
     "operationalMap": "نقشه عملیاتی",
     "territorial": "سرزمینی",
@@ -99,9 +98,7 @@
     "noticeFrom": "از {date} UTC{endsAt, select, none {} other { · تا {endsAt} UTC}}",
     "publicDocuments": "اسناد عمومی",
     "noPublicDocuments": "هنوز هیچ سندی منتشر نشده است.",
-    "download": "دانلود",
-    "staffArea": "بخش کارکنان شهرداری",
-    "staffAreaBody": "با حساب شهرداری خود وارد شوید تا داشبورد عملیاتی و به‌روزرسانی‌های زنده حوادث را ببینید."
+    "download": "دانلود"
   },
   "login": {
     "body": "از حسابی استفاده کنید که شهرداری شما صادر کرده است.",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "خوراک عملیاتی",
     "sections": "بخش‌ها",
-    "liveState": "وضعیت زنده",
-    "incidentCount": "{count} حادثه",
     "municipality": "شهرداری",
     "activeIncidents": "حوادث فعال",
     "pendingAssessments": "ارزیابی‌های در انتظار",

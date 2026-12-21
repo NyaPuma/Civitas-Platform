@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "Главная",
-    "dashboard": "Панель",
     "map": "Карта",
     "operationalMap": "Оперативная карта",
     "territorial": "Территориальные",
@@ -99,9 +98,7 @@
     "noticeFrom": "С {date} UTC{endsAt, select, none {} other { · до {endsAt} UTC}}",
     "publicDocuments": "Публичные документы",
     "noPublicDocuments": "Документы пока не опубликованы.",
-    "download": "Скачать",
-    "staffArea": "Зона муниципальных сотрудников",
-    "staffAreaBody": "Войдите с учётной записью муниципалитета, чтобы увидеть оперативную панель и обновления об инцидентах в реальном времени."
+    "download": "Скачать"
   },
   "login": {
     "body": "Используйте учётную запись, выданную вашим муниципалитетом.",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "Оперативная лента",
     "sections": "Разделы",
-    "liveState": "Текущее состояние",
-    "incidentCount": "{count} происшествий",
     "municipality": "Муниципалитет",
     "activeIncidents": "Активные инциденты",
     "pendingAssessments": "Оценки в ожидании",

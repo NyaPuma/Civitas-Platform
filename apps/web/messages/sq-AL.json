@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "Kryefaqja",
-    "dashboard": "Paneli",
     "map": "Harta",
     "operationalMap": "Harta operacionale",
     "territorial": "Territoriale",
@@ -99,9 +98,7 @@
     "noticeFrom": "Nga {date} UTC{endsAt, select, none {} other { · deri më {endsAt} UTC}}",
     "publicDocuments": "Dokumente publike",
     "noPublicDocuments": "Nuk është publikuar ende asnjë dokument.",
-    "download": "Shkarko",
-    "staffArea": "Zona e stafit bashkiak",
-    "staffAreaBody": "Hyni me llogarinë e bashkisë tuaj për të parë panelin operacional dhe përditësimet e incidenteve në kohë reale."
+    "download": "Shkarko"
   },
   "login": {
     "body": "Përdorni llogarinë e lëshuar nga bashkia juaj.",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "Rrjedha operacionale",
     "sections": "Seksionet",
-    "liveState": "Gjendja drejtpërdrejt",
-    "incidentCount": "{count} incidente",
     "municipality": "Bashkia",
     "activeIncidents": "Incidente aktive",
     "pendingAssessments": "Vlerësime në pritje",

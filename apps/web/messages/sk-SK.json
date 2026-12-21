@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "Domov",
-    "dashboard": "Prehľad",
     "map": "Mapa",
     "operationalMap": "Operačná mapa",
     "territorial": "Územné",
@@ -99,9 +98,7 @@
     "noticeFrom": "Od {date} UTC{endsAt, select, none {} other { · do {endsAt} UTC}}",
     "publicDocuments": "Verejné dokumenty",
     "noPublicDocuments": "Zatiaľ neboli zverejnené žiadne dokumenty.",
-    "download": "Prevziať",
-    "staffArea": "Oblasť pre zamestnancov obce",
-    "staffAreaBody": "Prihláste sa účtom svojej obce, aby ste videli prevádzkový prehľad a živé aktualizácie incidentov."
+    "download": "Prevziať"
   },
   "login": {
     "body": "Použite účet vydaný vašou obcou.",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "Prevádzkový kanál",
     "sections": "Sekcie",
-    "liveState": "Živý stav",
-    "incidentCount": "{count} incidentov",
     "municipality": "Mesto",
     "activeIncidents": "Aktívne incidenty",
     "pendingAssessments": "Čakajúce hodnotenia",

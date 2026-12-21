@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "Início",
-    "dashboard": "Painel",
     "map": "Mapa",
     "operationalMap": "Mapa operacional",
     "territorial": "Territorial",
@@ -99,9 +98,7 @@
     "noticeFrom": "Desde {date} UTC{endsAt, select, none {} other { · até {endsAt} UTC}}",
     "publicDocuments": "Documentos públicos",
     "noPublicDocuments": "Nenhum documento foi publicado ainda.",
-    "download": "Baixar",
-    "staffArea": "Área da equipe municipal",
-    "staffAreaBody": "Entre com sua conta do município para acessar o painel operacional e as atualizações de incidentes ao vivo."
+    "download": "Baixar"
   },
   "login": {
     "body": "Use a conta emitida pelo seu município.",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "Fluxo operacional",
     "sections": "Seções",
-    "liveState": "Estado ao vivo",
-    "incidentCount": "{count} incidentes",
     "municipality": "Município",
     "activeIncidents": "Incidentes ativos",
     "pendingAssessments": "Avaliações pendentes",

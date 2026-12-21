@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "Utama",
-    "dashboard": "Papan pemuka",
     "map": "Peta",
     "operationalMap": "Peta operasi",
     "territorial": "Wilayah",
@@ -99,9 +98,7 @@
     "noticeFrom": "Dari {date} UTC{endsAt, select, none {} other { · sehingga {endsAt} UTC}}",
     "publicDocuments": "Dokumen awam",
     "noPublicDocuments": "Belum ada dokumen diterbitkan.",
-    "download": "Muat turun",
-    "staffArea": "Kawasan kakitangan perbandaran",
-    "staffAreaBody": "Log masuk dengan akaun perbandaran anda untuk melihat papan pemuka operasi dan kemas kini insiden langsung."
+    "download": "Muat turun"
   },
   "login": {
     "body": "Gunakan akaun yang dikeluarkan oleh perbandaran anda.",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "Suapan operasi",
     "sections": "Bahagian",
-    "liveState": "Status langsung",
-    "incidentCount": "{count} insiden",
     "municipality": "Perbandaran",
     "activeIncidents": "Insiden aktif",
     "pendingAssessments": "Penilaian tertunda",

@@ -7,6 +7,7 @@
 import { randomUUID } from "node:crypto";
 import { expect, test, type Page } from "@playwright/test";
 import pg from "pg";
+import { login } from "./auth";
 
 const RUN = randomUUID().slice(0, 8);
 const LAYER_SLUG = `e2e-territorial-${RUN}`;
@@ -45,14 +46,6 @@ async function tenantSql(sql: string, values: unknown[] = []): Promise<pg.QueryR
   }
 }
 
-async function uiLogin(page: Page, email: string, host: string) {
-  await page.goto(`http://${host}:3000/login`);
-  await page.getByLabel("Email").fill(email);
-  await page.getByLabel("Password").fill(PASSWORD!);
-  await page.getByRole("button", { name: "Sign in" }).click();
-  await page.waitForURL(`http://${host}:3000/workspace`);
-}
-
 test.describe.configure({ mode: "serial" });
 
 test.describe("territorial analysis lifecycle", () => {
@@ -61,13 +54,13 @@ test.describe("territorial analysis lifecycle", () => {
       connectionString: process.env.GEOSPATIAL_MIGRATION_URL,
     });
     await db.connect();
-    const login = await fetch("http://riverton.localhost:3000/api/auth/login", {
+    const response = await fetch("http://riverton.localhost:3000/api/auth/login", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ email: "admin@riverton.test", password: PASSWORD }),
     });
-    expect(login.ok).toBe(true);
-    const session = (await login.json()) as { id: string; tenantId: string };
+    expect(response.ok).toBe(true);
+    const session = (await response.json()) as { id: string; tenantId: string };
     tenantId = session.tenantId;
     userId = session.id;
     await tenantSql(
@@ -118,7 +111,7 @@ test.describe("territorial analysis lifecycle", () => {
   });
 
   async function openTerritorial(page: Page) {
-    await uiLogin(page, "admin@riverton.test", "riverton.localhost");
+    await login(page, "admin@riverton.test", "riverton.localhost");
     await page
       .getByRole("navigation")
       .getByRole("link", { name: "Territorial" })
@@ -222,7 +215,7 @@ test.describe("territorial analysis lifecycle", () => {
   });
 
   test("failed analysis shows a bounded error and can be retried", async ({ page }) => {
-    await uiLogin(page, "admin@riverton.test", "riverton.localhost");
+    await login(page, "admin@riverton.test", "riverton.localhost");
     await page.goto("http://riverton.localhost:3000/territorial");
     const created = await page.evaluate(async (geometry) => {
       const response = await fetch("/api/territorial-assessments", {
@@ -256,7 +249,7 @@ test.describe("territorial analysis lifecycle", () => {
   });
 
   test("viewer is read-only and tenants cannot read each other", async ({ page, browser }) => {
-    await uiLogin(page, "viewer@riverton.test", "riverton.localhost");
+    await login(page, "viewer@riverton.test", "riverton.localhost");
     await page.goto("http://riverton.localhost:3000/territorial");
     await expect(
       page.getByText("You have read-only access to territorial assessments."),
@@ -265,7 +258,7 @@ test.describe("territorial analysis lifecycle", () => {
 
     const north = await browser.newContext();
     const northPage = await north.newPage();
-    await uiLogin(northPage, "admin@northport.test", "northport.localhost");
+    await login(northPage, "admin@northport.test", "northport.localhost");
     await northPage.goto("http://northport.localhost:3000/territorial");
     await expect(northPage.getByText("No territorial assessments yet.")).toBeVisible();
     const crossStatus = await northPage.evaluate(async () => {
@@ -282,7 +275,7 @@ test.describe("territorial analysis lifecycle", () => {
   });
 
   test("mobile layout keeps controls accessible", async ({ page }) => {
-    await uiLogin(page, "admin@riverton.test", "riverton.localhost");
+    await login(page, "admin@riverton.test", "riverton.localhost");
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("http://riverton.localhost:3000/territorial");
     const overflow = await page.evaluate(

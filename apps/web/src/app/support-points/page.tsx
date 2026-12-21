@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { LocaleCode, PublicSupportPoint } from "@civitas/contracts";
 import { CivicEmptyState } from "@/components/civic/civic-empty-state";
@@ -9,6 +10,7 @@ import {
 import { CivicSectionHeader } from "@/components/civic/civic-section-header";
 import { formatNumber } from "@/lib/format";
 import { fetchPublicSupportPoints } from "@/lib/geospatial";
+import { getSession } from "@/lib/session";
 import { resolveTenant } from "@/lib/tenant";
 
 export const dynamic = "force-dynamic";
@@ -45,6 +47,7 @@ export default async function SupportPointsPage() {
       </main>
     );
   }
+  const session = await getSession();
   const data = await fetchPublicSupportPoints();
   const grouped = new Map<string, PublicSupportPoint[]>();
   for (const point of data.items) {
@@ -63,6 +66,13 @@ export default async function SupportPointsPage() {
           <p className="eyebrow">{t("common.publicInformation")}</p>
           <h1>{t("supportPoints.title")}</h1>
           <p className="edition-subtitle">{t("supportPoints.publicBody")}</p>
+          {session?.permissions.includes("support-points:read") ? (
+            <p>
+              <Link className="button ghost" href="/support-points/manage">
+                {t("common.municipalAdministration")}
+              </Link>
+            </p>
+          ) : null}
         </header>
 
         {data.items.length === 0 ? (

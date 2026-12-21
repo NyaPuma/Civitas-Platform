@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "Kezdőlap",
-    "dashboard": "Irányítópult",
     "map": "Térkép",
     "operationalMap": "Műveleti térkép",
     "territorial": "Területi",
@@ -99,9 +98,7 @@
     "noticeFrom": "Ettől: {date} UTC{endsAt, select, none {} other { · {endsAt} UTC-ig}}",
     "publicDocuments": "Nyilvános dokumentumok",
     "noPublicDocuments": "Még nem tettek közzé dokumentumot.",
-    "download": "Letöltés",
-    "staffArea": "Önkormányzati munkatársak felülete",
-    "staffAreaBody": "Jelentkezzen be önkormányzati fiókjával a műveleti irányítópult és az élő eseményfrissítések megtekintéséhez."
+    "download": "Letöltés"
   },
   "login": {
     "body": "Használja az önkormányzata által kiadott fiókot.",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "Műveleti hírfolyam",
     "sections": "Szakaszok",
-    "liveState": "Élő állapot",
-    "incidentCount": "{count} esemény",
     "municipality": "Önkormányzat",
     "activeIncidents": "Aktív események",
     "pendingAssessments": "Függőben lévő értékelések",

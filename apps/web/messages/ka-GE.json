@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "მთავარი",
-    "dashboard": "პანელი",
     "map": "რუკა",
     "operationalMap": "ოპერაციული რუკა",
     "territorial": "ტერიტორიული",
@@ -99,9 +98,7 @@
     "noticeFrom": "{date} UTC-დან{endsAt, select, none {} other { · {endsAt} UTC-მდე}}",
     "publicDocuments": "საჯარო დოკუმენტები",
     "noPublicDocuments": "დოკუმენტები ჯერ არ გამოქვეყნებულა.",
-    "download": "ჩამოტვირთვა",
-    "staffArea": "მუნიციპალიტეტის თანამშრომლების არეალი",
-    "staffAreaBody": "შედით მუნიციპალიტეტის ანგარიშით, რომ ნახოთ ოპერაციული პანელი და ინციდენტების ცოცხალი განახლებები."
+    "download": "ჩამოტვირთვა"
   },
   "login": {
     "body": "გამოიყენეთ თქვენი მუნიციპალიტეტის მიერ გაცემული ანგარიში.",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "ოპერაციული ნაკადი",
     "sections": "სექციები",
-    "liveState": "ცოცხალი მდგომარეობა",
-    "incidentCount": "{count} ინციდენტი",
     "municipality": "მუნიციპალიტეტი",
     "activeIncidents": "აქტიური ინციდენტები",
     "pendingAssessments": "მოლოდინში მყოფი შეფასებები",

@@ -3,17 +3,7 @@
  * local stack. Requires: infra up, migrations + seed applied, `npm run dev`.
  */
 import { expect, test, type Page } from "@playwright/test";
-
-const PASSWORD: string = process.env.SEED_ADMIN_PASSWORD ?? "";
-if (!PASSWORD) throw new Error("SEED_ADMIN_PASSWORD missing");
-
-async function uiLogin(page: Page, email: string, host: string) {
-  await page.goto(`http://${host}:3000/login`);
-  await page.getByLabel("Email").fill(email);
-  await page.getByLabel("Password").fill(PASSWORD);
-  await page.getByRole("button", { name: "Sign in" }).click();
-  await page.waitForURL(`http://${host}:3000/workspace`);
-}
+import { login } from "./auth";
 
 /** Switches via the locale bar and waits for the preference to be stored. */
 async function switchLocale(page: Page, code: string) {
@@ -27,7 +17,7 @@ async function switchLocale(page: Page, code: string) {
 }
 
 test("the workspace shows live operational state and the admin sections are gated", async ({ page }) => {
-  await uiLogin(page, "admin@riverton.test", "riverton.localhost");
+  await login(page, "admin@riverton.test", "riverton.localhost");
   await expect(page.getByRole("heading", { name: "Operational feed" })).toBeVisible();
   await expect(page.getByRole("complementary", { name: /workspace/i })).toBeVisible();
   await page.getByRole("link", { name: "Team" }).click();
@@ -35,14 +25,14 @@ test("the workspace shows live operational state and the admin sections are gate
 });
 
 test("record pages carry their reference and state in the rail", async ({ page }) => {
-  await uiLogin(page, "admin@riverton.test", "riverton.localhost");
+  await login(page, "admin@riverton.test", "riverton.localhost");
   await page.goto("http://riverton.localhost:3000/territorial");
   await expect(page.getByRole("complementary", { name: /record/i })).toBeVisible();
   await expect(page.getByRole("complementary", { name: /record/i })).toContainText(/TA-|draft/i);
 });
 
 test("mobile and RTL keep the shell usable", async ({ page }) => {
-  await uiLogin(page, "admin@riverton.test", "riverton.localhost");
+  await login(page, "admin@riverton.test", "riverton.localhost");
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("http://riverton.localhost:3000/workspace");
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -63,4 +53,20 @@ test("mobile and RTL keep the shell usable", async ({ page }) => {
     // rewrites the cookie and, when signed in, the saved user preference.
     await switchLocale(page, "en-GB");
   }
+});
+
+test("the support directory links staff to the management board", async ({ page }) => {
+  await login(page, "admin@riverton.test", "riverton.localhost");
+  await page.goto("http://riverton.localhost:3000/support-points");
+  await page.getByRole("link", { name: "Municipal administration" }).click();
+  await expect(page).toHaveURL("http://riverton.localhost:3000/support-points/manage");
+  await expect(page.getByRole("heading", { name: "Support points" })).toBeVisible();
+});
+
+test("signing out from the masthead clears the session", async ({ page }) => {
+  await login(page, "admin@riverton.test", "riverton.localhost");
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await expect(page).toHaveURL(/\/login$/);
+  await page.goto("http://riverton.localhost:3000/workspace");
+  await expect(page).toHaveURL(/\/login/);
 });

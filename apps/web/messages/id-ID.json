@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "Beranda",
-    "dashboard": "Dasbor",
     "map": "Peta",
     "operationalMap": "Peta operasional",
     "territorial": "Wilayah",
@@ -99,9 +98,7 @@
     "noticeFrom": "Sejak {date} UTC{endsAt, select, none {} other { · hingga {endsAt} UTC}}",
     "publicDocuments": "Dokumen publik",
     "noPublicDocuments": "Belum ada dokumen yang diterbitkan.",
-    "download": "Unduh",
-    "staffArea": "Area staf kota",
-    "staffAreaBody": "Masuk dengan akun kota Anda untuk melihat dasbor operasional dan pembaruan insiden langsung."
+    "download": "Unduh"
   },
   "login": {
     "body": "Gunakan akun yang diterbitkan oleh kota Anda.",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "Umpan operasional",
     "sections": "Bagian",
-    "liveState": "Status langsung",
-    "incidentCount": "{count} insiden",
     "municipality": "Kotamadya",
     "activeIncidents": "Insiden aktif",
     "pendingAssessments": "Penilaian tertunda",

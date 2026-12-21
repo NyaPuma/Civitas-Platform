@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "Domov",
-    "dashboard": "Nadzorna plošča",
     "map": "Zemljevid",
     "operationalMap": "Operacijski zemljevid",
     "territorial": "Prostorsko",
@@ -99,9 +98,7 @@
     "noticeFrom": "Od {date} UTC{endsAt, select, none {} other { · do {endsAt} UTC}}",
     "publicDocuments": "Javni dokumenti",
     "noPublicDocuments": "Dokumenti še niso bili objavljeni.",
-    "download": "Prenesi",
-    "staffArea": "Območje za občinske uslužbence",
-    "staffAreaBody": "Prijavite se z računom svoje občine, da si ogledate operacijsko nadzorno ploščo in posodobitve incidentov v živo."
+    "download": "Prenesi"
   },
   "login": {
     "body": "Uporabite račun, ki ga je izdala vaša občina.",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "Operacijski tok",
     "sections": "Razdelki",
-    "liveState": "Stanje v živo",
-    "incidentCount": "{count} incidentov",
     "municipality": "Občina",
     "activeIncidents": "Aktivni incidenti",
     "pendingAssessments": "Čakajoče presoje",

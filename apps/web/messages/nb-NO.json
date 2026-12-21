@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "Hjem",
-    "dashboard": "Dashbord",
     "map": "Kart",
     "operationalMap": "Operasjonskart",
     "territorial": "Territorial",
@@ -99,9 +98,7 @@
     "noticeFrom": "Fra {date} UTC{endsAt, select, none {} other { · til {endsAt} UTC}}",
     "publicDocuments": "Offentlige dokumenter",
     "noPublicDocuments": "Ingen dokumenter er publisert ennå.",
-    "download": "Last ned",
-    "staffArea": "Område for kommunalt ansatte",
-    "staffAreaBody": "Logg inn med kommunekontoen din for å se driftsdashbordet og direkteoppdateringer om hendelser."
+    "download": "Last ned"
   },
   "login": {
     "body": "Bruk kontoen som er utstedt av kommunen din.",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "Driftsstrøm",
     "sections": "Seksjoner",
-    "liveState": "Sanntidsstatus",
-    "incidentCount": "{count} hendelser",
     "municipality": "Kommune",
     "activeIncidents": "Aktive hendelser",
     "pendingAssessments": "Ventende vurderinger",

@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "홈",
-    "dashboard": "대시보드",
     "map": "지도",
     "operationalMap": "운영 지도",
     "territorial": "지역",
@@ -99,9 +98,7 @@
     "noticeFrom": "{date} UTC부터{endsAt, select, none {} other { · {endsAt} UTC까지}}",
     "publicDocuments": "공개 문서",
     "noPublicDocuments": "아직 게시된 문서가 없습니다.",
-    "download": "다운로드",
-    "staffArea": "지자체 직원 구역",
-    "staffAreaBody": "지자체 계정으로 로그인하면 운영 대시보드와 실시간 사건 업데이트를 볼 수 있습니다."
+    "download": "다운로드"
   },
   "login": {
     "body": "지방자치단체에서 발급한 계정을 사용하세요.",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "운영 피드",
     "sections": "섹션",
-    "liveState": "실시간 상태",
-    "incidentCount": "사건 {count}건",
     "municipality": "지방자치단체",
     "activeIncidents": "활성 사건",
     "pendingAssessments": "대기 중인 평가",

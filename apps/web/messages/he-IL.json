@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "דף הבית",
-    "dashboard": "לוח בקרה",
     "map": "מפה",
     "operationalMap": "מפה תפעולית",
     "territorial": "טריטוריאלי",
@@ -99,9 +98,7 @@
     "noticeFrom": "החל מ-{date} UTC{endsAt, select, none {} other { · עד {endsAt} UTC}}",
     "publicDocuments": "מסמכים ציבוריים",
     "noPublicDocuments": "עדיין לא פורסמו מסמכים.",
-    "download": "הורדה",
-    "staffArea": "אזור עובדי הרשות המקומית",
-    "staffAreaBody": "התחברו עם חשבון הרשות המקומית כדי לצפות בלוח הבקרה התפעולי ובעדכוני האירועים בזמן אמת."
+    "download": "הורדה"
   },
   "login": {
     "body": "השתמשו בחשבון שהונפק על ידי הרשות המקומית שלכם.",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "עדכונים תפעוליים",
     "sections": "מקטעים",
-    "liveState": "מצב חי",
-    "incidentCount": "{count} אירועים",
     "municipality": "רשות מקומית",
     "activeIncidents": "אירועים פעילים",
     "pendingAssessments": "הערכות ממתינות",

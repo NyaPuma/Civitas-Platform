@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "الرئيسية",
-    "dashboard": "لوحة التحكم",
     "map": "الخريطة",
     "operationalMap": "الخريطة التشغيلية",
     "territorial": "الإقليمي",
@@ -99,9 +98,7 @@
     "noticeFrom": "من {date} UTC{endsAt, select, none {} other { · حتى {endsAt} UTC}}",
     "publicDocuments": "المستندات العامة",
     "noPublicDocuments": "لم تُنشر أي مستندات بعد.",
-    "download": "تنزيل",
-    "staffArea": "منطقة موظفي البلدية",
-    "staffAreaBody": "سجّل الدخول بحساب البلدية الخاص بك لعرض لوحة العمليات والتحديثات المباشرة للحوادث."
+    "download": "تنزيل"
   },
   "login": {
     "body": "استخدم الحساب الذي أصدرته بلديتك.",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "موجز العمليات",
     "sections": "الأقسام",
-    "liveState": "الحالة المباشرة",
-    "incidentCount": "{count} حادثة",
     "municipality": "البلدية",
     "activeIncidents": "الحوادث النشطة",
     "pendingAssessments": "التقييمات قيد الانتظار",

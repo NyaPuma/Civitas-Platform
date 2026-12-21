@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "Domů",
-    "dashboard": "Přehled",
     "map": "Mapa",
     "operationalMap": "Operační mapa",
     "territorial": "Území",
@@ -99,9 +98,7 @@
     "noticeFrom": "Od {date} UTC{endsAt, select, none {} other { · do {endsAt} UTC}}",
     "publicDocuments": "Veřejné dokumenty",
     "noPublicDocuments": "Zatím nebyly zveřejněny žádné dokumenty.",
-    "download": "Stáhnout",
-    "staffArea": "Oblast pro zaměstnance obce",
-    "staffAreaBody": "Přihlaste se účtem své obce a zobrazte si provozní přehled a živé aktualizace incidentů."
+    "download": "Stáhnout"
   },
   "login": {
     "body": "Použijte účet vydaný vaší obcí.",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "Provozní přehled",
     "sections": "Sekce",
-    "liveState": "Živý stav",
-    "incidentCount": "{count} incidentů",
     "municipality": "Město",
     "activeIncidents": "Aktivní incidenty",
     "pendingAssessments": "Čekající hodnocení",

@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "首頁",
-    "dashboard": "儀表板",
     "map": "地圖",
     "operationalMap": "營運地圖",
     "territorial": "區域",
@@ -99,9 +98,7 @@
     "noticeFrom": "自 {date} UTC{endsAt, select, none {} other { · 至 {endsAt} UTC}}",
     "publicDocuments": "公開文件",
     "noPublicDocuments": "尚未發佈任何文件。",
-    "download": "下載",
-    "staffArea": "市政工作人員專區",
-    "staffAreaBody": "使用您的市鎮帳號登入，以查看營運儀表板和即時事件更新。"
+    "download": "下載"
   },
   "login": {
     "body": "請使用市鎮核發的帳號。",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "營運動態",
     "sections": "章節",
-    "liveState": "即時狀態",
-    "incidentCount": "{count} 起事件",
     "municipality": "市政",
     "activeIncidents": "作用中事件",
     "pendingAssessments": "待處理評估",

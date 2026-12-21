@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "Pradžia",
-    "dashboard": "Skydelis",
     "map": "Žemėlapis",
     "operationalMap": "Operacinis žemėlapis",
     "territorial": "Teritorinis",
@@ -99,9 +98,7 @@
     "noticeFrom": "Nuo {date} UTC{endsAt, select, none {} other { · iki {endsAt} UTC}}",
     "publicDocuments": "Viešieji dokumentai",
     "noPublicDocuments": "Kol kas nepaskelbta jokių dokumentų.",
-    "download": "Atsisiųsti",
-    "staffArea": "Savivaldybės darbuotojų sritis",
-    "staffAreaBody": "Prisijunkite savo savivaldybės paskyra, kad matytumėte operacijų skydelį ir tiesioginius incidentų atnaujinimus."
+    "download": "Atsisiųsti"
   },
   "login": {
     "body": "Naudokite savo savivaldybės išduotą paskyrą.",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "Operacijų srautas",
     "sections": "Skiltys",
-    "liveState": "Tiesioginė būsena",
-    "incidentCount": "{count} incidentų",
     "municipality": "Savivaldybė",
     "activeIncidents": "Aktyvūs incidentai",
     "pendingAssessments": "Laukiantys vertinimai",

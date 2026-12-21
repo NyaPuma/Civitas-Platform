@@ -6,20 +6,10 @@
  * later suites keep the unchanged en-GB default.
  */
 import { expect, test, type Page } from "@playwright/test";
-
-const PASSWORD: string = process.env.SEED_ADMIN_PASSWORD ?? "";
-if (!PASSWORD) throw new Error("SEED_ADMIN_PASSWORD missing");
+import { login } from "./auth";
 
 const HOST = "http://riverton.localhost:3000";
 const ADMIN = "admin@riverton.test";
-
-async function login(page: Page) {
-  await page.goto(`${HOST}/login`);
-  await page.getByLabel("Email").fill(ADMIN);
-  await page.getByLabel("Password").fill(PASSWORD);
-  await page.getByRole("button", { name: "Sign in" }).click();
-  await page.waitForURL(`${HOST}/workspace`);
-}
 
 /** Switches via the locale bar using the option value (locale code). */
 async function switchLocale(page: Page, code: string) {
@@ -67,7 +57,7 @@ test("the switcher translates the interface and flips direction", async ({ page 
 });
 
 test("a signed-in language choice is stored on the user", async ({ page, context }) => {
-  await login(page);
+  await login(page, ADMIN);
   await switchLocale(page, "pt-PT");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("lang", "pt-PT");
@@ -79,7 +69,7 @@ test("a signed-in language choice is stored on the user", async ({ page, context
 });
 
 test("German at 390 px does not overflow horizontally", async ({ page }) => {
-  await login(page);
+  await login(page, ADMIN);
   await switchLocale(page, "de-DE");
   await page.setViewportSize({ width: 390, height: 844 });
 
@@ -106,7 +96,7 @@ test("splits the public portal from the staff workspace", async ({ page, context
   await expect(anonymous).toHaveURL(/\/login/);
   await anonymous.close();
 
-  await login(page);
+  await login(page, ADMIN);
   await expect(page).toHaveURL(`${HOST}/workspace`);
   await expect(page.getByRole("heading", { name: "Operational feed" })).toBeVisible();
 });

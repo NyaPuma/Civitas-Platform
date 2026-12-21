@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "Inici",
-    "dashboard": "Tauler",
     "map": "Mapa",
     "operationalMap": "Mapa operatiu",
     "territorial": "Territori",
@@ -99,9 +98,7 @@
     "noticeFrom": "Des de {date} UTC{endsAt, select, none {} other { · fins a {endsAt} UTC}}",
     "publicDocuments": "Documents públics",
     "noPublicDocuments": "Encara no s'ha publicat cap document.",
-    "download": "Descarrega",
-    "staffArea": "Àrea per al personal municipal",
-    "staffAreaBody": "Inicia la sessió amb el compte del teu municipi per veure el tauler operatiu i les actualitzacions d'incidents en directe."
+    "download": "Descarrega"
   },
   "login": {
     "body": "Utilitza el compte emès pel teu municipi.",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "Fil operatiu",
     "sections": "Seccions",
-    "liveState": "Estat en directe",
-    "incidentCount": "{count} incidents",
     "municipality": "Municipi",
     "activeIncidents": "Incidents actius",
     "pendingAssessments": "Avaluacions pendents",

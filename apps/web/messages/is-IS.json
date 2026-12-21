@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "Heim",
-    "dashboard": "Stjórnborð",
     "map": "Kort",
     "operationalMap": "Rekstrarkort",
     "territorial": "Svæðisbundið",
@@ -99,9 +98,7 @@
     "noticeFrom": "Frá {date} UTC{endsAt, select, none {} other { · til {endsAt} UTC}}",
     "publicDocuments": "Opinber skjöl",
     "noPublicDocuments": "Engin skjöl hafa verið birt ennþá.",
-    "download": "Sækja",
-    "staffArea": "Svæði starfsmanna sveitarfélagsins",
-    "staffAreaBody": "Skráðu þig inn með aðgangi sveitarfélagsins þíns til að sjá rekstrarstjórnborðið og beinar uppfærslur atvika."
+    "download": "Sækja"
   },
   "login": {
     "body": "Notaðu aðganginn sem sveitarfélagið þitt hefur úthlutað.",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "Rekstrarstraumur",
     "sections": "Hlutar",
-    "liveState": "Staða í beinni",
-    "incidentCount": "{count} atvik",
     "municipality": "Sveitarfélag",
     "activeIncidents": "Virk atvik",
     "pendingAssessments": "Mats í bið",

@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "Почетна",
-    "dashboard": "Контролна табла",
     "map": "Мапа",
     "operationalMap": "Оперативна мапа",
     "territorial": "Територијално",
@@ -99,9 +98,7 @@
     "noticeFrom": "Од {date} UTC{endsAt, select, none {} other { · до {endsAt} UTC}}",
     "publicDocuments": "Јавни документи",
     "noPublicDocuments": "Још није објављен ниједан документ.",
-    "download": "Преузми",
-    "staffArea": "Подручје за општинске службенике",
-    "staffAreaBody": "Пријавите се налогом своје општине да бисте видели оперативну контролну таблу и ажурирања инцидената уживо."
+    "download": "Преузми"
   },
   "login": {
     "body": "Користите налог који је издала ваша општина.",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "Оперативни ток",
     "sections": "Секције",
-    "liveState": "Стање уживо",
-    "incidentCount": "{count} инцидената",
     "municipality": "Општина",
     "activeIncidents": "Активни инциденти",
     "pendingAssessments": "Процене на чекању",

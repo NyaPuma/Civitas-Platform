@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "Ana sayfa",
-    "dashboard": "Pano",
     "map": "Harita",
     "operationalMap": "Operasyon haritası",
     "territorial": "Bölgesel",
@@ -99,9 +98,7 @@
     "noticeFrom": "Başlangıç {date} UTC{endsAt, select, none {} other { · {endsAt} UTC tarihine kadar}}",
     "publicDocuments": "Kamu belgeleri",
     "noPublicDocuments": "Henüz belge yayımlanmadı.",
-    "download": "İndir",
-    "staffArea": "Belediye personel alanı",
-    "staffAreaBody": "Operasyon panosunu ve canlı olay güncellemelerini görmek için belediye hesabınızla giriş yapın."
+    "download": "İndir"
   },
   "login": {
     "body": "Belediyeniz tarafından verilen hesabı kullanın.",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "Operasyon akışı",
     "sections": "Bölümler",
-    "liveState": "Canlı durum",
-    "incidentCount": "{count} olay",
     "municipality": "Belediye",
     "activeIncidents": "Etkin olaylar",
     "pendingAssessments": "Bekleyen değerlendirmeler",

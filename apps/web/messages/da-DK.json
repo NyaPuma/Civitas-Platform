@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "Hjem",
-    "dashboard": "Dashboard",
     "map": "Kort",
     "operationalMap": "Operativt kort",
     "territorial": "Territorial",
@@ -99,9 +98,7 @@
     "noticeFrom": "Fra {date} UTC{endsAt, select, none {} other { · indtil {endsAt} UTC}}",
     "publicDocuments": "Offentlige dokumenter",
     "noPublicDocuments": "Der er endnu ikke offentliggjort dokumenter.",
-    "download": "Download",
-    "staffArea": "Område for kommunale medarbejdere",
-    "staffAreaBody": "Log ind med din kommunekonto for at se det operative dashboard og liveopdateringer om hændelser."
+    "download": "Download"
   },
   "login": {
     "body": "Brug den konto, din kommune har udstedt.",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "Operativt feed",
     "sections": "Afsnit",
-    "liveState": "Live-status",
-    "incidentCount": "{count} hændelser",
     "municipality": "Kommune",
     "activeIncidents": "Aktive hændelser",
     "pendingAssessments": "Afventende vurderinger",

@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "Acasă",
-    "dashboard": "Panou",
     "map": "Hartă",
     "operationalMap": "Hartă operațională",
     "territorial": "Teritorial",
@@ -99,9 +98,7 @@
     "noticeFrom": "Din {date} UTC{endsAt, select, none {} other { · până la {endsAt} UTC}}",
     "publicDocuments": "Documente publice",
     "noPublicDocuments": "Nu a fost publicat încă niciun document.",
-    "download": "Descarcă",
-    "staffArea": "Zona personalului municipal",
-    "staffAreaBody": "Autentificați-vă cu contul municipiului pentru a vedea panoul operațional și actualizările live ale incidentelor."
+    "download": "Descarcă"
   },
   "login": {
     "body": "Utilizați contul emis de municipiul dumneavoastră.",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "Flux operațional",
     "sections": "Secțiuni",
-    "liveState": "Stare live",
-    "incidentCount": "{count} incidente",
     "municipality": "Municipalitate",
     "activeIncidents": "Incidente active",
     "pendingAssessments": "Evaluări în așteptare",

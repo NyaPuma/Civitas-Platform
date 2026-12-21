@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "Početna",
-    "dashboard": "Kontrolna tabla",
     "map": "Mapa",
     "operationalMap": "Operativna mapa",
     "territorial": "Teritorijalno",
@@ -99,9 +98,7 @@
     "noticeFrom": "Od {date} UTC{endsAt, select, none {} other { · do {endsAt} UTC}}",
     "publicDocuments": "Javni dokumenti",
     "noPublicDocuments": "Još nijesu objavljeni dokumenti.",
-    "download": "Preuzeti",
-    "staffArea": "Oblast za opštinsko osoblje",
-    "staffAreaBody": "Prijavite se nalogom svoje opštine da biste vidjeli operativnu kontrolnu tablu i ažuriranja incidenata uživo."
+    "download": "Preuzeti"
   },
   "login": {
     "body": "Koristite nalog koji je izdala vaša opština.",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "Operativni pregled",
     "sections": "Sekcije",
-    "liveState": "Stanje uživo",
-    "incidentCount": "{count} incidenata",
     "municipality": "Opština",
     "activeIncidents": "Aktivni incidenti",
     "pendingAssessments": "Procjene na čekanju",

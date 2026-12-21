@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "Etusivu",
-    "dashboard": "Kojelauta",
     "map": "Kartta",
     "operationalMap": "Operatiivinen kartta",
     "territorial": "Alueellinen",
@@ -99,9 +98,7 @@
     "noticeFrom": "Alkaen {date} UTC{endsAt, select, none {} other { · kunnes {endsAt} UTC}}",
     "publicDocuments": "Julkiset asiakirjat",
     "noPublicDocuments": "Asiakirjoja ei ole vielä julkaistu.",
-    "download": "Lataa",
-    "staffArea": "Kunnan henkilöstön alue",
-    "staffAreaBody": "Kirjaudu kunnan tililläsi nähdäksesi operatiivisen kojelaudan ja reaaliaikaiset tapauspäivitykset."
+    "download": "Lataa"
   },
   "login": {
     "body": "Käytä kunnaltasi saamaasi tiliä.",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "Operatiivinen uutisvirta",
     "sections": "Osiot",
-    "liveState": "Reaaliaikatila",
-    "incidentCount": "{count} tapahtumaa",
     "municipality": "Kunta",
     "activeIncidents": "Aktiiviset tapaukset",
     "pendingAssessments": "Odottavat arvioinnit",

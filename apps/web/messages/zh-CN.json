@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "首页",
-    "dashboard": "仪表板",
     "map": "地图",
     "operationalMap": "运营地图",
     "territorial": "区域",
@@ -99,9 +98,7 @@
     "noticeFrom": "自 {date} UTC{endsAt, select, none {} other { · 截至 {endsAt} UTC}}",
     "publicDocuments": "公开文档",
     "noPublicDocuments": "尚未发布任何文档。",
-    "download": "下载",
-    "staffArea": "市政工作人员专区",
-    "staffAreaBody": "使用您的市镇账号登录，以查看运营仪表板和实时事件更新。"
+    "download": "下载"
   },
   "login": {
     "body": "请使用市镇发放的账号。",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "运营动态",
     "sections": "章节",
-    "liveState": "实时状态",
-    "incidentCount": "{count} 起事件",
     "municipality": "市政",
     "activeIncidents": "活跃事件",
     "pendingAssessments": "待处理评估",

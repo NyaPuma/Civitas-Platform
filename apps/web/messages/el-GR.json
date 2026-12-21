@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "Αρχική",
-    "dashboard": "Πίνακας ελέγχου",
     "map": "Χάρτης",
     "operationalMap": "Επιχειρησιακός χάρτης",
     "territorial": "Εδαφικά",
@@ -99,9 +98,7 @@
     "noticeFrom": "Από {date} UTC{endsAt, select, none {} other { · έως {endsAt} UTC}}",
     "publicDocuments": "Δημόσια έγγραφα",
     "noPublicDocuments": "Δεν έχει δημοσιευτεί ακόμη κανένα έγγραφο.",
-    "download": "Λήψη",
-    "staffArea": "Χώρος δημοτικού προσωπικού",
-    "staffAreaBody": "Συνδεθείτε με τον λογαριασμό του δήμου σας για να δείτε τον επιχειρησιακό πίνακα ελέγχου και τις ζωντανές ενημερώσεις συμβάντων."
+    "download": "Λήψη"
   },
   "login": {
     "body": "Χρησιμοποιήστε τον λογαριασμό που σας έχει εκδώσει ο δήμος σας.",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "Επιχειρησιακή ροή",
     "sections": "Ενότητες",
-    "liveState": "Ζωντανή κατάσταση",
-    "incidentCount": "{count} περιστατικά",
     "municipality": "Δήμος",
     "activeIncidents": "Ενεργά περιστατικά",
     "pendingAssessments": "Εκκρεμείς αξιολογήσεις",

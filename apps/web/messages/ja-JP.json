@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "ホーム",
-    "dashboard": "ダッシュボード",
     "map": "マップ",
     "operationalMap": "運用マップ",
     "territorial": "地域",
@@ -99,9 +98,7 @@
     "noticeFrom": "{date} UTC から{endsAt, select, none {} other { · {endsAt} UTC まで}}",
     "publicDocuments": "公開文書",
     "noPublicDocuments": "まだ文書が公開されていません。",
-    "download": "ダウンロード",
-    "staffArea": "自治体職員向けエリア",
-    "staffAreaBody": "自治体のアカウントでサインインすると、運用ダッシュボードとインシデントのリアルタイム更新を閲覧できます。"
+    "download": "ダウンロード"
   },
   "login": {
     "body": "自治体から発行されたアカウントを使用してください。",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "運用フィード",
     "sections": "セクション",
-    "liveState": "ライブ状態",
-    "incidentCount": "インシデント {count} 件",
     "municipality": "自治体",
     "activeIncidents": "アクティブなインシデント",
     "pendingAssessments": "保留中の評価",

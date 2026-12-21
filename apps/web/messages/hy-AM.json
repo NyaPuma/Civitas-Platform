@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "Գլխավոր",
-    "dashboard": "Վահանակ",
     "map": "Քարտեզ",
     "operationalMap": "Գործառնական քարտեզ",
     "territorial": "Տարածքային",
@@ -99,9 +98,7 @@
     "noticeFrom": "Սկսած {date} UTC{endsAt, select, none {} other { · մինչև {endsAt} UTC}}",
     "publicDocuments": "Հանրային փաստաթղթեր",
     "noPublicDocuments": "Դեռ ոչ մի փաստաթուղթ չի հրապարակվել։",
-    "download": "Ներբեռնել",
-    "staffArea": "Համայնքի աշխատակիցների բաժին",
-    "staffAreaBody": "Մուտք գործեք ձեր համայնքի հաշվով՝ գործառնական վահանակը և միջադեպերի կենդանի թարմացումները տեսնելու համար։"
+    "download": "Ներբեռնել"
   },
   "login": {
     "body": "Օգտագործեք ձեր համայնքի տրամադրած հաշիվը։",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "Գործառնական հոսք",
     "sections": "Բաժիններ",
-    "liveState": "Կենդանի վիճակ",
-    "incidentCount": "{count} դեպք",
     "municipality": "Համայնքապետարան",
     "activeIncidents": "Ակտիվ միջադեպեր",
     "pendingAssessments": "Սպասող գնահատումներ",

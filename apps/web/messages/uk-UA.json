@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "Головна",
-    "dashboard": "Панель",
     "map": "Карта",
     "operationalMap": "Оперативна карта",
     "territorial": "Територіальне",
@@ -99,9 +98,7 @@
     "noticeFrom": "Від {date} UTC{endsAt, select, none {} other { · до {endsAt} UTC}}",
     "publicDocuments": "Публічні документи",
     "noPublicDocuments": "Документи ще не опубліковано.",
-    "download": "Скачати",
-    "staffArea": "Зона для співробітників муніципалітету",
-    "staffAreaBody": "Увійдіть за допомогою облікового запису муніципалітету, щоб переглянути оперативну панель і оновлення інцидентів у реальному часі."
+    "download": "Скачати"
   },
   "login": {
     "body": "Використовуйте обліковий запис, виданий вашим муніципалітетом.",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "Оперативна стрічка",
     "sections": "Розділи",
-    "liveState": "Поточний стан",
-    "incidentCount": "{count} інцидентів",
     "municipality": "Муніципалітет",
     "activeIncidents": "Активні інциденти",
     "pendingAssessments": "Оцінювання в очікуванні",

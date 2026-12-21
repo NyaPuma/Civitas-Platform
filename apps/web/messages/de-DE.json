@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "Startseite",
-    "dashboard": "Dashboard",
     "map": "Karte",
     "operationalMap": "Operative Karte",
     "territorial": "Territorial",
@@ -99,9 +98,7 @@
     "noticeFrom": "Seit {date} UTC{endsAt, select, none {} other { · bis {endsAt} UTC}}",
     "publicDocuments": "Öffentliche Dokumente",
     "noPublicDocuments": "Es wurden noch keine Dokumente veröffentlicht.",
-    "download": "Herunterladen",
-    "staffArea": "Bereich für kommunales Personal",
-    "staffAreaBody": "Melden Sie sich mit Ihrem Kommunenkonto an, um das operative Dashboard und Live-Updates zu Vorfällen zu sehen."
+    "download": "Herunterladen"
   },
   "login": {
     "body": "Verwenden Sie das Konto, das Ihnen Ihre Kommune ausgestellt hat.",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "Operativer Feed",
     "sections": "Abschnitte",
-    "liveState": "Live-Status",
-    "incidentCount": "{count} Vorfälle",
     "municipality": "Kommune",
     "activeIncidents": "Aktive Vorfälle",
     "pendingAssessments": "Ausstehende Bewertungen",

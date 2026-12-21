@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "Avaleht",
-    "dashboard": "Juhtpaneel",
     "map": "Kaart",
     "operationalMap": "Operatiivkaart",
     "territorial": "Territoriaalne",
@@ -99,9 +98,7 @@
     "noticeFrom": "Alates {date} UTC{endsAt, select, none {} other { · kuni {endsAt} UTC}}",
     "publicDocuments": "Avalikud dokumendid",
     "noPublicDocuments": "Ühtegi dokumenti ei ole veel avaldatud.",
-    "download": "Laadi alla",
-    "staffArea": "Omavalitsuse töötajate ala",
-    "staffAreaBody": "Logige sisse omavalitsuse kontoga, et näha operatiivset juhtpaneeli ja reaalajas juhtumite uuendusi."
+    "download": "Laadi alla"
   },
   "login": {
     "body": "Kasutage oma omavalitsuse väljastatud kontot.",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "Operatiivvoog",
     "sections": "Jaotised",
-    "liveState": "Reaalajas olek",
-    "incidentCount": "{count} juhtumit",
     "municipality": "Omavalitsus",
     "activeIncidents": "Aktiivsed juhtumid",
     "pendingAssessments": "Ootel hindamised",

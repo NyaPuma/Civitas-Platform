@@ -6,20 +6,11 @@
  */
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { login } from "./auth";
 
 const HOST = "http://riverton.localhost:3000";
 const ADMIN = "admin@riverton.test";
 const PLATFORM_ADMIN = "platform@civitas.test";
-const PASSWORD: string = process.env.SEED_ADMIN_PASSWORD ?? "";
-if (!PASSWORD) throw new Error("SEED_ADMIN_PASSWORD missing");
-
-async function login(page: Page, email: string) {
-  await page.goto(`${HOST}/login`);
-  await page.getByLabel("Email").fill(email);
-  await page.getByLabel("Password").fill(PASSWORD);
-  await page.getByRole("button", { name: "Sign in" }).click();
-  await page.waitForURL(`${HOST}/workspace`);
-}
 
 /** WCAG 2.x A/AA violations axe rates serious or critical, with targets. */
 async function seriousViolations(page: Page) {

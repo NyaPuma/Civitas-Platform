@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "Галоўная",
-    "dashboard": "Панэль",
     "map": "Карта",
     "operationalMap": "Аперацыйная карта",
     "territorial": "Тэрытарыяльнае",
@@ -99,9 +98,7 @@
     "noticeFrom": "З {date} UTC{endsAt, select, none {} other { · да {endsAt} UTC}}",
     "publicDocuments": "Публічныя дакументы",
     "noPublicDocuments": "Пакуль не апублікавана ніводнага дакумента.",
-    "download": "Спампаваць",
-    "staffArea": "Зона супрацоўнікаў муніцыпалітэта",
-    "staffAreaBody": "Увайдзіце праз свой уліковы запіс муніцыпалітэта, каб убачыць аперацыйную панэль і жывыя абнаўленні інцыдэнтаў."
+    "download": "Спампаваць"
   },
   "login": {
     "body": "Выкарыстоўвайце ўліковы запіс, выдадзены вашым муніцыпалітэтам.",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "Аперацыйная стужка",
     "sections": "Раздзелы",
-    "liveState": "Бягучы стан",
-    "incidentCount": "{count} інцыдэнтаў",
     "municipality": "Муніцыпалітэт",
     "activeIncidents": "Актыўныя інцыдэнты",
     "pendingAssessments": "Ацэнкі ў чаканні",

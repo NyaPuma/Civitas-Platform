@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "Accueil",
-    "dashboard": "Tableau de bord",
     "map": "Carte",
     "operationalMap": "Carte opérationnelle",
     "territorial": "Territorial",
@@ -99,9 +98,7 @@
     "noticeFrom": "Depuis le {date} UTC{endsAt, select, none {} other { · jusqu'au {endsAt} UTC}}",
     "publicDocuments": "Documents publics",
     "noPublicDocuments": "Aucun document n'a encore été publié.",
-    "download": "Télécharger",
-    "staffArea": "Espace réservé au personnel municipal",
-    "staffAreaBody": "Connectez-vous avec votre compte municipal pour consulter le tableau de bord opérationnel et les mises à jour des incidents en direct."
+    "download": "Télécharger"
   },
   "login": {
     "body": "Utilisez le compte fourni par votre municipalité.",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "Flux opérationnel",
     "sections": "Sections",
-    "liveState": "État en direct",
-    "incidentCount": "{count} incidents",
     "municipality": "Municipalité",
     "activeIncidents": "Incidents actifs",
     "pendingAssessments": "Évaluations en attente",

@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "Strona główna",
-    "dashboard": "Pulpit",
     "map": "Mapa",
     "operationalMap": "Mapa operacyjna",
     "territorial": "Analiza terytorialna",
@@ -99,9 +98,7 @@
     "noticeFrom": "Od {date} UTC{endsAt, select, none {} other { · do {endsAt} UTC}}",
     "publicDocuments": "Dokumenty publiczne",
     "noPublicDocuments": "Nie opublikowano jeszcze żadnych dokumentów.",
-    "download": "Pobierz",
-    "staffArea": "Obszar dla pracowników gminy",
-    "staffAreaBody": "Zaloguj się na konto swojej gminy, aby zobaczyć panel operacyjny i aktualizacje incydentów na żywo."
+    "download": "Pobierz"
   },
   "login": {
     "body": "Użyj konta wydanego przez swoją gminę.",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "Kanał operacyjny",
     "sections": "Sekcje",
-    "liveState": "Stan na żywo",
-    "incidentCount": "{count} zdarzeń",
     "municipality": "Gmina",
     "activeIncidents": "Aktywne incydenty",
     "pendingAssessments": "Oczekujące oceny",

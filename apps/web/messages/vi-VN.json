@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "Trang chủ",
-    "dashboard": "Bảng điều khiển",
     "map": "Bản đồ",
     "operationalMap": "Bản đồ vận hành",
     "territorial": "Lãnh thổ",
@@ -99,9 +98,7 @@
     "noticeFrom": "Từ {date} UTC{endsAt, select, none {} other { · đến {endsAt} UTC}}",
     "publicDocuments": "Tài liệu công khai",
     "noPublicDocuments": "Chưa có tài liệu nào được công bố.",
-    "download": "Tải xuống",
-    "staffArea": "Khu vực nhân viên đô thị",
-    "staffAreaBody": "Đăng nhập bằng tài khoản đô thị của bạn để xem bảng điều khiển vận hành và cập nhật sự cố trực tiếp."
+    "download": "Tải xuống"
   },
   "login": {
     "body": "Sử dụng tài khoản do đô thị của bạn cấp.",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "Bảng tin vận hành",
     "sections": "Mục",
-    "liveState": "Trạng thái trực tiếp",
-    "incidentCount": "{count} sự cố",
     "municipality": "Ủy ban nhân dân",
     "activeIncidents": "Sự cố đang hoạt động",
     "pendingAssessments": "Đánh giá đang chờ",

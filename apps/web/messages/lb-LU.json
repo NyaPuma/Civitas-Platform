@@ -73,7 +73,6 @@
   },
   "nav": {
     "home": "Start",
-    "dashboard": "Dashboard",
     "map": "Kaart",
     "operationalMap": "Operativ Kaart",
     "territorial": "Territorial",
@@ -99,9 +98,7 @@
     "noticeFrom": "Vum {date} UTC{endsAt, select, none {} other { · bis {endsAt} UTC}}",
     "publicDocuments": "Ëffentlech Dokumenter",
     "noPublicDocuments": "Nach keng Dokumenter publizéiert.",
-    "download": "Eroflueden",
-    "staffArea": "Beräich fir Gemengepersonal",
-    "staffAreaBody": "Mellt Iech mat Ärem Gemengekont un, fir den operativen Dashboard an d'Live-Aktualiséierunge vun den Tëschefäll ze gesinn."
+    "download": "Eroflueden"
   },
   "login": {
     "body": "Benotzt de Kont, deen Är Gemeng ausginn huet.",
@@ -112,8 +109,6 @@
   "dashboard": {
     "feedTitle": "Operativen Feed",
     "sections": "Sektiounen",
-    "liveState": "Live-Status",
-    "incidentCount": "{count} Tëschefäll",
     "municipality": "Gemeng",
     "activeIncidents": "Aktiv Tëschefäll",
     "pendingAssessments": "Ausstoend Bewäertungen",
