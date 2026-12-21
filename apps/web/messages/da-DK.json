@@ -138,7 +138,28 @@
     "assignResource": "Tildel ressource",
     "assignFailed": "Ressourcen kunne ikke tildeles",
     "unassignFailed": "Ressourcen kunne ikke fjernes",
-    "railLabel": "Hændelsespost"
+    "railLabel": "Hændelsespost",
+    "types": {
+      "fire": "Brand",
+      "flood": "Oversvømmelse",
+      "roadAccident": "Færdselsuheld",
+      "medical": "Medicinsk",
+      "hazmat": "Farlige stoffer",
+      "other": "Andet"
+    },
+    "severities": {
+      "low": "Lav",
+      "medium": "Mellem",
+      "high": "Høj",
+      "critical": "Kritisk"
+    },
+    "statuses": {
+      "reported": "Indberettet",
+      "active": "Aktiv",
+      "resolved": "Løst"
+    },
+    "resourceAssigned": "Ressource tildelt",
+    "resourceRemoved": "Ressource fjernet"
   },
   "resources": {
     "title": "Ressourcer",
@@ -151,7 +172,18 @@
     "createFailed": "Ressourcen kunne ikke oprettes",
     "statusUpdateFailed": "Ressourcens status kunne ikke opdateres. Genindlæs og prøv igen.",
     "meta": "{kind} · {category} · antal {quantity}",
-    "statusFor": "Status for {name}"
+    "statusFor": "Status for {name}",
+    "kinds": {
+      "vehicle": "Køretøj",
+      "team": "Team",
+      "equipment": "Udstyr",
+      "facility": "Facilitet"
+    },
+    "statuses": {
+      "available": "Tilgængelig",
+      "assigned": "Tildelt",
+      "outOfService": "Ude af drift"
+    }
   },
   "risks": {
     "catalogueTitle": "Risikokatalog",
@@ -168,6 +200,26 @@
       "probability": "sandsynlighed",
       "severity": "alvorlighed",
       "exposure": "eksponering"
+    },
+    "categories": {
+      "flood": "Oversvømmelse",
+      "wildfire": "Naturbrand",
+      "earthquake": "Jordskælv",
+      "landslide": "Jordskred",
+      "industrial": "Industriel",
+      "coastal": "Kystnær",
+      "other": "Andet"
+    },
+    "levels": {
+      "low": "Lav",
+      "medium": "Mellem",
+      "high": "Høj",
+      "critical": "Kritisk"
+    },
+    "statuses": {
+      "draft": "Kladde",
+      "published": "Offentliggjort",
+      "archived": "Arkiveret"
     }
   },
   "supportPoints": {
@@ -195,7 +247,15 @@
       "other": "Andre støttepunkter"
     },
     "railLabel": "Oplysninger om fortegnelsen",
-    "listed": "Registrerede steder"
+    "listed": "Registrerede steder",
+    "kindNames": {
+      "shelter": "Tilflugtssted",
+      "meetingPoint": "Mødepunkt",
+      "healthFacility": "Sundhedsfacilitet",
+      "fireStation": "Brandstation",
+      "policeStation": "Politistation",
+      "other": "Andet"
+    }
   },
   "map": {
     "title": "Operativt kort",
@@ -214,7 +274,27 @@
     "noLayers": "Der er endnu ingen lag. Importér GeoJSON via det geospatiale API for at fylde kortet.",
     "noFeatures": "Der er ingen objekter i dette visningsområde.",
     "noProperties": "ingen egenskaber",
-    "railLabel": "Kortdetaljer"
+    "railLabel": "Kortdetaljer",
+    "layerCategories": {
+      "operational": "Operativ",
+      "risk": "Risiko",
+      "territorial": "Territorial",
+      "reference": "Reference"
+    },
+    "geometryTypes": {
+      "point": "Punkt",
+      "multiPoint": "Multipunkt",
+      "lineString": "Linje",
+      "multiLineString": "Multilinje",
+      "polygon": "Polygon",
+      "multiPolygon": "Multipolygon"
+    },
+    "importJobStatuses": {
+      "queued": "I kø",
+      "running": "Kører",
+      "completed": "Fuldført",
+      "failed": "Mislykkedes"
+    }
   },
   "territorial": {
     "title": "Territoriale vurderinger",
@@ -290,7 +370,12 @@
     "railDraft": "Kladde – ingen post valgt",
     "railAnalysis": "Analyse",
     "draftTools": "Tegneværktøjer",
-    "lifecycle": "Livscyklus"
+    "lifecycle": "Livscyklus",
+    "assessmentStatuses": {
+      "completed": "Fuldført",
+      "reviewed": "Gennemgået",
+      "archived": "Arkiveret"
+    }
   },
   "documents": {
     "title": "Dokumenter",
@@ -309,7 +394,15 @@
     "public": "offentligt",
     "private": "privat",
     "makePrivate": "Gør privat",
-    "makePublic": "Gør offentligt"
+    "makePublic": "Gør offentligt",
+    "categories": {
+      "notice": "Meddelelse",
+      "plan": "Plan",
+      "report": "Rapport",
+      "map": "Kort",
+      "media": "Medier",
+      "other": "Andet"
+    }
   },
   "notices": {
     "title": "Meddelelser",
@@ -320,7 +413,21 @@
     "createFailed": "Meddelelsen kunne ikke oprettes",
     "updateFailed": "Meddelelsen kunne ikke opdateres",
     "createDraft": "Opret kladde",
-    "emptyBoard": "Der er endnu ingen meddelelser for denne kommune."
+    "emptyBoard": "Der er endnu ingen meddelelser for denne kommune.",
+    "severities": {
+      "info": "Info",
+      "warning": "Advarsel",
+      "danger": "Fare"
+    },
+    "visibilities": {
+      "public": "Offentlig",
+      "internal": "Intern"
+    },
+    "statuses": {
+      "draft": "Kladde",
+      "published": "Offentliggjort",
+      "archived": "Arkiveret"
+    }
   },
   "team": {
     "title": "Team",
@@ -336,7 +443,16 @@
     "inviting": "Inviterer…",
     "invite": "Inviter medlem",
     "you": "dig",
-    "roleFor": "Rolle for {email}"
+    "roleFor": "Rolle for {email}",
+    "roles": {
+      "tenantAdmin": "Kommunal administrator",
+      "operator": "Operatør",
+      "viewer": "Læser"
+    },
+    "memberStatuses": {
+      "active": "Aktiv",
+      "disabled": "Deaktiveret"
+    }
   },
   "settings": {
     "title": "Indstillinger",
@@ -394,7 +510,11 @@
     "adminBadge": "platformadmin",
     "tenantMeta": "{slug} · {domains, select, none {intet domæne} other {{domains}}} · siden {date}",
     "confirmSuspend": "Suspendér {name}? Medlemmerne logges ud og kan ikke logge ind.",
-    "updateFailed": "Kommunen kunne ikke opdateres"
+    "updateFailed": "Kommunen kunne ikke opdateres",
+    "tenantStatuses": {
+      "active": "Aktiv",
+      "suspended": "Suspenderet"
+    }
   },
   "audit": {
     "title": "Auditlog",

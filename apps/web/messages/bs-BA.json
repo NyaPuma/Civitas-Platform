@@ -138,7 +138,28 @@
     "assignResource": "Dodijeliti resurs",
     "assignFailed": "Resurs nije moguće dodijeliti",
     "unassignFailed": "Resurs nije moguće ukloniti",
-    "railLabel": "Zapis incidenta"
+    "railLabel": "Zapis incidenta",
+    "types": {
+      "fire": "Požar",
+      "flood": "Poplava",
+      "roadAccident": "Saobraćajna nesreća",
+      "medical": "Medicinski",
+      "hazmat": "Opasne materije",
+      "other": "Ostalo"
+    },
+    "severities": {
+      "low": "Nizak",
+      "medium": "Srednji",
+      "high": "Visok",
+      "critical": "Kritičan"
+    },
+    "statuses": {
+      "reported": "Prijavljeno",
+      "active": "Aktivno",
+      "resolved": "Riješeno"
+    },
+    "resourceAssigned": "Resurs dodijeljen",
+    "resourceRemoved": "Resurs uklonjen"
   },
   "resources": {
     "title": "Resursi",
@@ -151,7 +172,18 @@
     "createFailed": "Resurs nije moguće kreirati",
     "statusUpdateFailed": "Status resursa nije moguće ažurirati. Osvježite i pokušajte ponovo.",
     "meta": "{kind} · {category} · kol. {quantity}",
-    "statusFor": "Status za {name}"
+    "statusFor": "Status za {name}",
+    "kinds": {
+      "vehicle": "Vozilo",
+      "team": "Tim",
+      "equipment": "Oprema",
+      "facility": "Objekat"
+    },
+    "statuses": {
+      "available": "Dostupno",
+      "assigned": "Dodijeljeno",
+      "outOfService": "Van upotrebe"
+    }
   },
   "risks": {
     "catalogueTitle": "Katalog rizika",
@@ -168,6 +200,26 @@
       "probability": "vjerovatnoća",
       "severity": "ozbiljnost",
       "exposure": "izloženost"
+    },
+    "categories": {
+      "flood": "Poplava",
+      "wildfire": "Šumski požar",
+      "earthquake": "Zemljotres",
+      "landslide": "Klizište",
+      "industrial": "Industrijski",
+      "coastal": "Obalni",
+      "other": "Ostalo"
+    },
+    "levels": {
+      "low": "Nizak",
+      "medium": "Srednji",
+      "high": "Visok",
+      "critical": "Kritičan"
+    },
+    "statuses": {
+      "draft": "Nacrt",
+      "published": "Objavljeno",
+      "archived": "Arhivirano"
     }
   },
   "supportPoints": {
@@ -195,7 +247,15 @@
       "other": "Druge tačke podrške"
     },
     "railLabel": "Detalji imenika",
-    "listed": "Navedene lokacije"
+    "listed": "Navedene lokacije",
+    "kindNames": {
+      "shelter": "Sklonište",
+      "meetingPoint": "Mjesto okupljanja",
+      "healthFacility": "Zdravstvena ustanova",
+      "fireStation": "Vatrogasna stanica",
+      "policeStation": "Policijska stanica",
+      "other": "Ostalo"
+    }
   },
   "map": {
     "title": "Operativna mapa",
@@ -214,7 +274,27 @@
     "noLayers": "Još nema slojeva. Uvezite GeoJSON putem geoprostornog API-ja da biste napunili mapu.",
     "noFeatures": "Nema elemenata u ovom prikazu.",
     "noProperties": "nema svojstava",
-    "railLabel": "Detalji karte"
+    "railLabel": "Detalji karte",
+    "layerCategories": {
+      "operational": "Operativni",
+      "risk": "Rizik",
+      "territorial": "Teritorijalni",
+      "reference": "Referentni"
+    },
+    "geometryTypes": {
+      "point": "Tačka",
+      "multiPoint": "Više tačaka",
+      "lineString": "Linija",
+      "multiLineString": "Više linija",
+      "polygon": "Poligon",
+      "multiPolygon": "Više poligona"
+    },
+    "importJobStatuses": {
+      "queued": "U redu čekanja",
+      "running": "U toku",
+      "completed": "Završeno",
+      "failed": "Neuspješno"
+    }
   },
   "territorial": {
     "title": "Teritorijalne procjene",
@@ -290,7 +370,12 @@
     "railDraft": "Nacrt – nije odabran zapis",
     "railAnalysis": "Analiza",
     "draftTools": "Alati za crtanje",
-    "lifecycle": "Životni ciklus"
+    "lifecycle": "Životni ciklus",
+    "assessmentStatuses": {
+      "completed": "Završeno",
+      "reviewed": "Pregledano",
+      "archived": "Arhivirano"
+    }
   },
   "documents": {
     "title": "Dokumenti",
@@ -309,7 +394,15 @@
     "public": "javno",
     "private": "privatno",
     "makePrivate": "Učiniti privatnim",
-    "makePublic": "Učiniti javnim"
+    "makePublic": "Učiniti javnim",
+    "categories": {
+      "notice": "Obavještenje",
+      "plan": "Plan",
+      "report": "Izvještaj",
+      "map": "Karta",
+      "media": "Mediji",
+      "other": "Ostalo"
+    }
   },
   "notices": {
     "title": "Obavještenja",
@@ -320,7 +413,21 @@
     "createFailed": "Obavještenje nije moguće kreirati",
     "updateFailed": "Obavještenje nije moguće ažurirati",
     "createDraft": "Kreirati nacrt",
-    "emptyBoard": "Još nema obavještenja za ovu općinu."
+    "emptyBoard": "Još nema obavještenja za ovu općinu.",
+    "severities": {
+      "info": "Informacija",
+      "warning": "Upozorenje",
+      "danger": "Opasnost"
+    },
+    "visibilities": {
+      "public": "Javno",
+      "internal": "Interno"
+    },
+    "statuses": {
+      "draft": "Nacrt",
+      "published": "Objavljeno",
+      "archived": "Arhivirano"
+    }
   },
   "team": {
     "title": "Tim",
@@ -336,7 +443,16 @@
     "inviting": "Pozivanje…",
     "invite": "Pozvati člana",
     "you": "vi",
-    "roleFor": "Uloga za {email}"
+    "roleFor": "Uloga za {email}",
+    "roles": {
+      "tenantAdmin": "Administrator općine",
+      "operator": "Operator",
+      "viewer": "Pregledač"
+    },
+    "memberStatuses": {
+      "active": "Aktivan",
+      "disabled": "Onemogućen"
+    }
   },
   "settings": {
     "title": "Postavke",
@@ -394,7 +510,11 @@
     "adminBadge": "administrator platforme",
     "tenantMeta": "{slug} · {domains, select, none {nema domena} other {{domains}}} · od {date}",
     "confirmSuspend": "Suspendovati {name}? Njeni članovi će biti odjavljeni i neće se moći prijaviti.",
-    "updateFailed": "Općinu nije moguće ažurirati"
+    "updateFailed": "Općinu nije moguće ažurirati",
+    "tenantStatuses": {
+      "active": "Aktivan",
+      "suspended": "Suspendovan"
+    }
   },
   "audit": {
     "title": "Dnevnik revizije",

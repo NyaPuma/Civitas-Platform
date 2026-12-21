@@ -138,7 +138,28 @@
     "assignResource": "Přiřadit prostředek",
     "assignFailed": "Prostředek se nepodařilo přiřadit",
     "unassignFailed": "Prostředek se nepodařilo odebrat",
-    "railLabel": "Záznam incidentu"
+    "railLabel": "Záznam incidentu",
+    "types": {
+      "fire": "Požár",
+      "flood": "Povodeň",
+      "roadAccident": "Dopravní nehoda",
+      "medical": "Zdravotní",
+      "hazmat": "Nebezpečné látky",
+      "other": "Jiné"
+    },
+    "severities": {
+      "low": "Nízká",
+      "medium": "Střední",
+      "high": "Vysoká",
+      "critical": "Kritická"
+    },
+    "statuses": {
+      "reported": "Nahlášeno",
+      "active": "Aktivní",
+      "resolved": "Vyřešeno"
+    },
+    "resourceAssigned": "Prostředek přiřazen",
+    "resourceRemoved": "Prostředek odebrán"
   },
   "resources": {
     "title": "Prostředky",
@@ -151,7 +172,18 @@
     "createFailed": "Prostředek se nepodařilo vytvořit",
     "statusUpdateFailed": "Stav prostředku se nepodařilo aktualizovat. Obnovte stránku a zkuste to znovu.",
     "meta": "{kind} · {category} · množství {quantity}",
-    "statusFor": "Stav: {name}"
+    "statusFor": "Stav: {name}",
+    "kinds": {
+      "vehicle": "Vozidlo",
+      "team": "Tým",
+      "equipment": "Vybavení",
+      "facility": "Zařízení"
+    },
+    "statuses": {
+      "available": "Dostupný",
+      "assigned": "Přiřazený",
+      "outOfService": "Mimo provoz"
+    }
   },
   "risks": {
     "catalogueTitle": "Katalog rizik",
@@ -168,6 +200,26 @@
       "probability": "pravděpodobnost",
       "severity": "závažnost",
       "exposure": "expozice"
+    },
+    "categories": {
+      "flood": "Povodeň",
+      "wildfire": "Požár v přírodě",
+      "earthquake": "Zemětřesení",
+      "landslide": "Sesuv půdy",
+      "industrial": "Průmyslové",
+      "coastal": "Pobřežní",
+      "other": "Jiné"
+    },
+    "levels": {
+      "low": "Nízká",
+      "medium": "Střední",
+      "high": "Vysoká",
+      "critical": "Kritická"
+    },
+    "statuses": {
+      "draft": "Koncept",
+      "published": "Zveřejněné",
+      "archived": "Archivované"
     }
   },
   "supportPoints": {
@@ -195,7 +247,15 @@
       "other": "Jiná podpůrná místa"
     },
     "railLabel": "Podrobnosti adresáře",
-    "listed": "Uvedená místa"
+    "listed": "Uvedená místa",
+    "kindNames": {
+      "shelter": "Úkryt",
+      "meetingPoint": "Shromažďovací místo",
+      "healthFacility": "Zdravotnické zařízení",
+      "fireStation": "Hasičská stanice",
+      "policeStation": "Policejní stanice",
+      "other": "Jiné"
+    }
   },
   "map": {
     "title": "Operační mapa",
@@ -214,7 +274,27 @@
     "noLayers": "Zatím žádné vrstvy. Importujte GeoJSON přes geoprostorové API a naplňte mapu.",
     "noFeatures": "V tomto zobrazení nejsou žádné prvky.",
     "noProperties": "žádné vlastnosti",
-    "railLabel": "Podrobnosti mapy"
+    "railLabel": "Podrobnosti mapy",
+    "layerCategories": {
+      "operational": "Provozní",
+      "risk": "Riziko",
+      "territorial": "Územní",
+      "reference": "Referenční"
+    },
+    "geometryTypes": {
+      "point": "Bod",
+      "multiPoint": "Více bodů",
+      "lineString": "Linie",
+      "multiLineString": "Více linií",
+      "polygon": "Polygon",
+      "multiPolygon": "Více polygonů"
+    },
+    "importJobStatuses": {
+      "queued": "Ve frontě",
+      "running": "Probíhá",
+      "completed": "Dokončeno",
+      "failed": "Nezdařilo se"
+    }
   },
   "territorial": {
     "title": "Územní hodnocení",
@@ -290,7 +370,12 @@
     "railDraft": "Koncept – není vybrán žádný záznam",
     "railAnalysis": "Analýza",
     "draftTools": "Nástroje kreslení",
-    "lifecycle": "Životní cyklus"
+    "lifecycle": "Životní cyklus",
+    "assessmentStatuses": {
+      "completed": "Dokončeno",
+      "reviewed": "Zkontrolováno",
+      "archived": "Archivováno"
+    }
   },
   "documents": {
     "title": "Dokumenty",
@@ -309,7 +394,15 @@
     "public": "veřejné",
     "private": "soukromé",
     "makePrivate": "Nastavit jako soukromé",
-    "makePublic": "Nastavit jako veřejné"
+    "makePublic": "Nastavit jako veřejné",
+    "categories": {
+      "notice": "Oznámení",
+      "plan": "Plán",
+      "report": "Zpráva",
+      "map": "Mapa",
+      "media": "Média",
+      "other": "Jiné"
+    }
   },
   "notices": {
     "title": "Oznámení",
@@ -320,7 +413,21 @@
     "createFailed": "Oznámení se nepodařilo vytvořit",
     "updateFailed": "Oznámení se nepodařilo aktualizovat",
     "createDraft": "Vytvořit koncept",
-    "emptyBoard": "Pro tuto obec zatím nejsou žádná oznámení."
+    "emptyBoard": "Pro tuto obec zatím nejsou žádná oznámení.",
+    "severities": {
+      "info": "Informace",
+      "warning": "Upozornění",
+      "danger": "Nebezpečí"
+    },
+    "visibilities": {
+      "public": "Veřejné",
+      "internal": "Interní"
+    },
+    "statuses": {
+      "draft": "Koncept",
+      "published": "Zveřejněné",
+      "archived": "Archivované"
+    }
   },
   "team": {
     "title": "Tým",
@@ -336,7 +443,16 @@
     "inviting": "Pozvánka…",
     "invite": "Pozvat člena",
     "you": "vy",
-    "roleFor": "Role pro {email}"
+    "roleFor": "Role pro {email}",
+    "roles": {
+      "tenantAdmin": "Správce obce",
+      "operator": "Operátor",
+      "viewer": "Čtenář"
+    },
+    "memberStatuses": {
+      "active": "Aktivní",
+      "disabled": "Deaktivovaný"
+    }
   },
   "settings": {
     "title": "Nastavení",
@@ -394,7 +510,11 @@
     "adminBadge": "správce platformy",
     "tenantMeta": "{slug} · {domains, select, none {bez domény} other {{domains}}} · od {date}",
     "confirmSuspend": "Pozastavit {name}? Jeho členové budou odhlášeni a nebudou se moci přihlásit.",
-    "updateFailed": "Obci se nepodařilo aktualizovat"
+    "updateFailed": "Obci se nepodařilo aktualizovat",
+    "tenantStatuses": {
+      "active": "Aktivní",
+      "suspended": "Pozastavený"
+    }
   },
   "audit": {
     "title": "Protokol auditu",

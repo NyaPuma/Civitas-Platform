@@ -138,7 +138,28 @@
     "assignResource": "Назначи ресурс",
     "assignFailed": "Ресурсът не можа да бъде назначен",
     "unassignFailed": "Ресурсът не можа да бъде премахнат",
-    "railLabel": "Запис на инцидента"
+    "railLabel": "Запис на инцидента",
+    "types": {
+      "fire": "Пожар",
+      "flood": "Наводнение",
+      "roadAccident": "Пътнотранспортно произшествие",
+      "medical": "Медицински",
+      "hazmat": "Опасни вещества",
+      "other": "Друго"
+    },
+    "severities": {
+      "low": "Нисък",
+      "medium": "Среден",
+      "high": "Висок",
+      "critical": "Критичен"
+    },
+    "statuses": {
+      "reported": "Докладван",
+      "active": "Активен",
+      "resolved": "Решен"
+    },
+    "resourceAssigned": "Назначен ресурс",
+    "resourceRemoved": "Премахнат ресурс"
   },
   "resources": {
     "title": "Ресурси",
@@ -151,7 +172,18 @@
     "createFailed": "Ресурсът не можа да бъде създаден",
     "statusUpdateFailed": "Статусът на ресурса не можа да бъде актуализиран. Презаредете и опитайте отново.",
     "meta": "{kind} · {category} · количество {quantity}",
-    "statusFor": "Статус за {name}"
+    "statusFor": "Статус за {name}",
+    "kinds": {
+      "vehicle": "Превозно средство",
+      "team": "Екип",
+      "equipment": "Оборудване",
+      "facility": "Обект"
+    },
+    "statuses": {
+      "available": "Наличен",
+      "assigned": "Назначен",
+      "outOfService": "Извън експлоатация"
+    }
   },
   "risks": {
     "catalogueTitle": "Каталог на рисковете",
@@ -168,6 +200,26 @@
       "probability": "вероятност",
       "severity": "тежест",
       "exposure": "експозиция"
+    },
+    "categories": {
+      "flood": "Наводнение",
+      "wildfire": "Горски пожар",
+      "earthquake": "Земетресение",
+      "landslide": "Свлачище",
+      "industrial": "Промишлен",
+      "coastal": "Крайбрежен",
+      "other": "Друго"
+    },
+    "levels": {
+      "low": "Нисък",
+      "medium": "Среден",
+      "high": "Висок",
+      "critical": "Критичен"
+    },
+    "statuses": {
+      "draft": "Чернова",
+      "published": "Публикуван",
+      "archived": "Архивиран"
     }
   },
   "supportPoints": {
@@ -195,7 +247,15 @@
       "other": "Други точки за подкрепа"
     },
     "railLabel": "Данни за указателя",
-    "listed": "Изброени точки"
+    "listed": "Изброени точки",
+    "kindNames": {
+      "shelter": "Убежище",
+      "meetingPoint": "Сборна точка",
+      "healthFacility": "Здравен обект",
+      "fireStation": "Пожарна станция",
+      "policeStation": "Полицейско управление",
+      "other": "Друго"
+    }
   },
   "map": {
     "title": "Оперативна карта",
@@ -214,7 +274,27 @@
     "noLayers": "Все още няма слоеве. Импортирайте GeoJSON през геопространствения API, за да запълните картата.",
     "noFeatures": "Няма обекти в тази видима област.",
     "noProperties": "няма свойства",
-    "railLabel": "Детайли на картата"
+    "railLabel": "Детайли на картата",
+    "layerCategories": {
+      "operational": "Оперативен",
+      "risk": "Риск",
+      "territorial": "Териториален",
+      "reference": "Справочен"
+    },
+    "geometryTypes": {
+      "point": "Точка",
+      "multiPoint": "Множество точки",
+      "lineString": "Линия",
+      "multiLineString": "Множество линии",
+      "polygon": "Полигон",
+      "multiPolygon": "Множество полигони"
+    },
+    "importJobStatuses": {
+      "queued": "На опашка",
+      "running": "Изпълнява се",
+      "completed": "Завършен",
+      "failed": "Неуспешен"
+    }
   },
   "territorial": {
     "title": "Териториални оценки",
@@ -290,7 +370,12 @@
     "railDraft": "Чернова – няма избран запис",
     "railAnalysis": "Анализ",
     "draftTools": "Инструменти за рисуване",
-    "lifecycle": "Жизнен цикъл"
+    "lifecycle": "Жизнен цикъл",
+    "assessmentStatuses": {
+      "completed": "Завършен",
+      "reviewed": "Прегледан",
+      "archived": "Архивиран"
+    }
   },
   "documents": {
     "title": "Документи",
@@ -309,7 +394,15 @@
     "public": "публичен",
     "private": "поверителен",
     "makePrivate": "Направи поверителен",
-    "makePublic": "Направи публичен"
+    "makePublic": "Направи публичен",
+    "categories": {
+      "notice": "Известие",
+      "plan": "План",
+      "report": "Доклад",
+      "map": "Карта",
+      "media": "Медия",
+      "other": "Друго"
+    }
   },
   "notices": {
     "title": "Съобщения",
@@ -320,7 +413,21 @@
     "createFailed": "Съобщението не можа да бъде създадено",
     "updateFailed": "Съобщението не можа да бъде актуализирано",
     "createDraft": "Създай чернова",
-    "emptyBoard": "Все още няма съобщения за тази община."
+    "emptyBoard": "Все още няма съобщения за тази община.",
+    "severities": {
+      "info": "Информация",
+      "warning": "Предупреждение",
+      "danger": "Опасност"
+    },
+    "visibilities": {
+      "public": "Публичен",
+      "internal": "Вътрешен"
+    },
+    "statuses": {
+      "draft": "Чернова",
+      "published": "Публикуван",
+      "archived": "Архивиран"
+    }
   },
   "team": {
     "title": "Екип",
@@ -336,7 +443,16 @@
     "inviting": "Поканване…",
     "invite": "Покани член",
     "you": "вие",
-    "roleFor": "Роля за {email}"
+    "roleFor": "Роля за {email}",
+    "roles": {
+      "tenantAdmin": "Администратор на наемателя",
+      "operator": "Оператор",
+      "viewer": "Наблюдател"
+    },
+    "memberStatuses": {
+      "active": "Активен",
+      "disabled": "Деактивиран"
+    }
   },
   "settings": {
     "title": "Настройки",
@@ -394,7 +510,11 @@
     "adminBadge": "администратор на платформата",
     "tenantMeta": "{slug} · {domains, select, none {без домейн} other {{domains}}} · от {date}",
     "confirmSuspend": "Да се спре ли {name}? Членовете ѝ ще бъдат изписани и няма да могат да влязат.",
-    "updateFailed": "Наемателят не можа да бъде актуализиран"
+    "updateFailed": "Наемателят не можа да бъде актуализиран",
+    "tenantStatuses": {
+      "active": "Активен",
+      "suspended": "Спрян"
+    }
   },
   "audit": {
     "title": "Одитен дневник",

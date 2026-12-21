@@ -138,7 +138,28 @@
     "assignResource": "הקצאת משאב",
     "assignFailed": "לא ניתן היה להקצות את המשאב",
     "unassignFailed": "לא ניתן היה להסיר את המשאב",
-    "railLabel": "רשומת אירוע"
+    "railLabel": "רשומת אירוע",
+    "types": {
+      "fire": "שריפה",
+      "flood": "הצפה",
+      "roadAccident": "תאונת דרכים",
+      "medical": "רפואי",
+      "hazmat": "חומרים מסוכנים",
+      "other": "אחר"
+    },
+    "severities": {
+      "low": "נמוכה",
+      "medium": "בינונית",
+      "high": "גבוהה",
+      "critical": "קריטית"
+    },
+    "statuses": {
+      "reported": "דווח",
+      "active": "פעיל",
+      "resolved": "נפתר"
+    },
+    "resourceAssigned": "משאב הוקצה",
+    "resourceRemoved": "משאב הוסר"
   },
   "resources": {
     "title": "משאבים",
@@ -151,7 +172,18 @@
     "createFailed": "לא ניתן היה ליצור את המשאב",
     "statusUpdateFailed": "לא ניתן היה לעדכן את סטטוס המשאב. רעננו ונסו שוב.",
     "meta": "{kind} · {category} · כמות {quantity}",
-    "statusFor": "סטטוס של {name}"
+    "statusFor": "סטטוס של {name}",
+    "kinds": {
+      "vehicle": "רכב",
+      "team": "צוות",
+      "equipment": "ציוד",
+      "facility": "מתקן"
+    },
+    "statuses": {
+      "available": "זמין",
+      "assigned": "מוקצה",
+      "outOfService": "מחוץ לשירות"
+    }
   },
   "risks": {
     "catalogueTitle": "קטלוג סיכונים",
@@ -168,6 +200,26 @@
       "probability": "הסתברות",
       "severity": "חומרה",
       "exposure": "חשיפה"
+    },
+    "categories": {
+      "flood": "הצפה",
+      "wildfire": "שריפת יער",
+      "earthquake": "רעידת אדמה",
+      "landslide": "מפולת קרקע",
+      "industrial": "תעשייתי",
+      "coastal": "חופי",
+      "other": "אחר"
+    },
+    "levels": {
+      "low": "נמוכה",
+      "medium": "בינונית",
+      "high": "גבוהה",
+      "critical": "קריטית"
+    },
+    "statuses": {
+      "draft": "טיוטה",
+      "published": "פורסם",
+      "archived": "בארכיון"
     }
   },
   "supportPoints": {
@@ -195,7 +247,15 @@
       "other": "נקודות תמיכה אחרות"
     },
     "railLabel": "פרטי המדריך",
-    "listed": "נקודות רשומות"
+    "listed": "נקודות רשומות",
+    "kindNames": {
+      "shelter": "מקלט",
+      "meetingPoint": "נקודת התכנסות",
+      "healthFacility": "מתקן בריאות",
+      "fireStation": "תחנת כיבוי אש",
+      "policeStation": "תחנת משטרה",
+      "other": "אחר"
+    }
   },
   "map": {
     "title": "מפה תפעולית",
@@ -214,7 +274,27 @@
     "noLayers": "אין שכבות עדיין. ייבאו GeoJSON דרך ה-API הגיאו-מרחבי כדי לאכלס את המפה.",
     "noFeatures": "אין ישויות באזור התצוגה הזה.",
     "noProperties": "אין מאפיינים",
-    "railLabel": "פרטי המפה"
+    "railLabel": "פרטי המפה",
+    "layerCategories": {
+      "operational": "מבצעי",
+      "risk": "סיכון",
+      "territorial": "טריטוריאלי",
+      "reference": "אסמכתא"
+    },
+    "geometryTypes": {
+      "point": "נקודה",
+      "multiPoint": "ריבוי נקודות",
+      "lineString": "קו",
+      "multiLineString": "ריבוי קווים",
+      "polygon": "מצולע",
+      "multiPolygon": "ריבוי מצולעים"
+    },
+    "importJobStatuses": {
+      "queued": "בתור",
+      "running": "פועל",
+      "completed": "הושלם",
+      "failed": "נכשל"
+    }
   },
   "territorial": {
     "title": "הערכות טריטוריאליות",
@@ -290,7 +370,12 @@
     "railDraft": "טיוטה – לא נבחרה רשומה",
     "railAnalysis": "ניתוח",
     "draftTools": "כלי שרטוט",
-    "lifecycle": "מחזור חיים"
+    "lifecycle": "מחזור חיים",
+    "assessmentStatuses": {
+      "completed": "הושלמה",
+      "reviewed": "נסקרה",
+      "archived": "בארכיון"
+    }
   },
   "documents": {
     "title": "מסמכים",
@@ -309,7 +394,15 @@
     "public": "ציבורי",
     "private": "פרטי",
     "makePrivate": "הפיכה לפרטי",
-    "makePublic": "הפיכה לציבורי"
+    "makePublic": "הפיכה לציבורי",
+    "categories": {
+      "notice": "הודעה",
+      "plan": "תוכנית",
+      "report": "דוח",
+      "map": "מפה",
+      "media": "מדיה",
+      "other": "אחר"
+    }
   },
   "notices": {
     "title": "הודעות",
@@ -320,7 +413,21 @@
     "createFailed": "לא ניתן היה ליצור את ההודעה",
     "updateFailed": "לא ניתן היה לעדכן את ההודעה",
     "createDraft": "יצירת טיוטה",
-    "emptyBoard": "אין הודעות עדיין ברשות המקומית הזו."
+    "emptyBoard": "אין הודעות עדיין ברשות המקומית הזו.",
+    "severities": {
+      "info": "מידע",
+      "warning": "אזהרה",
+      "danger": "סכנה"
+    },
+    "visibilities": {
+      "public": "ציבורי",
+      "internal": "פנימי"
+    },
+    "statuses": {
+      "draft": "טיוטה",
+      "published": "פורסם",
+      "archived": "בארכיון"
+    }
   },
   "team": {
     "title": "צוות",
@@ -336,7 +443,16 @@
     "inviting": "מזמין…",
     "invite": "הזמנת חבר",
     "you": "אתם",
-    "roleFor": "תפקיד של {email}"
+    "roleFor": "תפקיד של {email}",
+    "roles": {
+      "tenantAdmin": "מנהל הרשות",
+      "operator": "מפעיל",
+      "viewer": "צופה"
+    },
+    "memberStatuses": {
+      "active": "פעיל",
+      "disabled": "מושבת"
+    }
   },
   "settings": {
     "title": "הגדרות",
@@ -394,7 +510,11 @@
     "adminBadge": "מנהל פלטפורמה",
     "tenantMeta": "{slug} · {domains, select, none {ללא דומיין} other {{domains}}} · מאז {date}",
     "confirmSuspend": "להשהות את {name}? החברים שלה ינותקו ולא יוכלו להתחבר.",
-    "updateFailed": "לא ניתן היה לעדכן את הרשות המקומית"
+    "updateFailed": "לא ניתן היה לעדכן את הרשות המקומית",
+    "tenantStatuses": {
+      "active": "פעיל",
+      "suspended": "מושהה"
+    }
   },
   "audit": {
     "title": "יומן ביקורת",

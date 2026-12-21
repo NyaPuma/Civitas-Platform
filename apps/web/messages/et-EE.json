@@ -138,7 +138,28 @@
     "assignResource": "Määra ressurss",
     "assignFailed": "Ressursi määramine ebaõnnestus",
     "unassignFailed": "Ressursi eemaldamine ebaõnnestus",
-    "railLabel": "Juhtumi kirje"
+    "railLabel": "Juhtumi kirje",
+    "types": {
+      "fire": "Tulekahju",
+      "flood": "Üleujutus",
+      "roadAccident": "Liiklusõnnetus",
+      "medical": "Meditsiiniline",
+      "hazmat": "Ohtlikud materjalid",
+      "other": "Muu"
+    },
+    "severities": {
+      "low": "Madal",
+      "medium": "Keskmine",
+      "high": "Kõrge",
+      "critical": "Kriitiline"
+    },
+    "statuses": {
+      "reported": "Registreeritud",
+      "active": "Aktiivne",
+      "resolved": "Lahendatud"
+    },
+    "resourceAssigned": "Ressurss määratud",
+    "resourceRemoved": "Ressurss eemaldatud"
   },
   "resources": {
     "title": "Ressursid",
@@ -151,7 +172,18 @@
     "createFailed": "Ressursi loomine ebaõnnestus",
     "statusUpdateFailed": "Ressursi staatuse uuendamine ebaõnnestus. Värskendage ja proovige uuesti.",
     "meta": "{kind} · {category} · kogus {quantity}",
-    "statusFor": "{name} staatus"
+    "statusFor": "{name} staatus",
+    "kinds": {
+      "vehicle": "Sõiduk",
+      "team": "Meeskond",
+      "equipment": "Varustus",
+      "facility": "Rajatis"
+    },
+    "statuses": {
+      "available": "Saadaval",
+      "assigned": "Määratud",
+      "outOfService": "Kasutusest väljas"
+    }
   },
   "risks": {
     "catalogueTitle": "Riskikataloog",
@@ -168,6 +200,26 @@
       "probability": "tõenäosus",
       "severity": "tõsidus",
       "exposure": "kokkupuude"
+    },
+    "categories": {
+      "flood": "Üleujutus",
+      "wildfire": "Metsapõleng",
+      "earthquake": "Maavärin",
+      "landslide": "Maalihe",
+      "industrial": "Tööstuslik",
+      "coastal": "Rannikualane",
+      "other": "Muu"
+    },
+    "levels": {
+      "low": "Madal",
+      "medium": "Keskmine",
+      "high": "Kõrge",
+      "critical": "Kriitiline"
+    },
+    "statuses": {
+      "draft": "Mustand",
+      "published": "Avaldatud",
+      "archived": "Arhiveeritud"
     }
   },
   "supportPoints": {
@@ -195,7 +247,15 @@
       "other": "Muud toetuspunktid"
     },
     "railLabel": "Kataloogi andmed",
-    "listed": "Loetletud punktid"
+    "listed": "Loetletud punktid",
+    "kindNames": {
+      "shelter": "Varjupaik",
+      "meetingPoint": "Kogunemispunkt",
+      "healthFacility": "Tervishoiuasutus",
+      "fireStation": "Tuletõrjedepoo",
+      "policeStation": "Politseijaoskond",
+      "other": "Muu"
+    }
   },
   "map": {
     "title": "Operatiivkaart",
@@ -214,7 +274,27 @@
     "noLayers": "Kihte veel ei ole. Importige GeoJSON ruumiandmete API kaudu, et kaarti täita.",
     "noFeatures": "Selles vaateaknas ei ole objekte.",
     "noProperties": "omadusi ei ole",
-    "railLabel": "Kaardi üksikasjad"
+    "railLabel": "Kaardi üksikasjad",
+    "layerCategories": {
+      "operational": "Operatiivne",
+      "risk": "Risk",
+      "territorial": "Territoriaalne",
+      "reference": "Viide"
+    },
+    "geometryTypes": {
+      "point": "Punkt",
+      "multiPoint": "Mitmikpunkt",
+      "lineString": "Joon",
+      "multiLineString": "Mitmikjoon",
+      "polygon": "Hulknurk",
+      "multiPolygon": "Mitmikhulknurk"
+    },
+    "importJobStatuses": {
+      "queued": "Järjekorras",
+      "running": "Töötab",
+      "completed": "Lõpetatud",
+      "failed": "Ebaõnnestus"
+    }
   },
   "territorial": {
     "title": "Territoriaalsed hindamised",
@@ -290,7 +370,12 @@
     "railDraft": "Mustand – kirjet pole valitud",
     "railAnalysis": "Analüüs",
     "draftTools": "Joonistamisriistad",
-    "lifecycle": "Elutsükkel"
+    "lifecycle": "Elutsükkel",
+    "assessmentStatuses": {
+      "completed": "Lõpetatud",
+      "reviewed": "Üle vaadatud",
+      "archived": "Arhiveeritud"
+    }
   },
   "documents": {
     "title": "Dokumendid",
@@ -309,7 +394,15 @@
     "public": "avalik",
     "private": "privaatne",
     "makePrivate": "Muuda privaatseks",
-    "makePublic": "Muuda avalikuks"
+    "makePublic": "Muuda avalikuks",
+    "categories": {
+      "notice": "Teadaanne",
+      "plan": "Plaan",
+      "report": "Aruanne",
+      "map": "Kaart",
+      "media": "Meedia",
+      "other": "Muu"
+    }
   },
   "notices": {
     "title": "Teated",
@@ -320,7 +413,21 @@
     "createFailed": "Teate loomine ebaõnnestus",
     "updateFailed": "Teate uuendamine ebaõnnestus",
     "createDraft": "Loo mustand",
-    "emptyBoard": "Selle omavalitsuse kohta ei ole veel teateid."
+    "emptyBoard": "Selle omavalitsuse kohta ei ole veel teateid.",
+    "severities": {
+      "info": "Info",
+      "warning": "Hoiatus",
+      "danger": "Oht"
+    },
+    "visibilities": {
+      "public": "Avalik",
+      "internal": "Sisemine"
+    },
+    "statuses": {
+      "draft": "Mustand",
+      "published": "Avaldatud",
+      "archived": "Arhiveeritud"
+    }
   },
   "team": {
     "title": "Meeskond",
@@ -336,7 +443,16 @@
     "inviting": "Kutsumine…",
     "invite": "Kutsu liige",
     "you": "teie",
-    "roleFor": "{email} roll"
+    "roleFor": "{email} roll",
+    "roles": {
+      "tenantAdmin": "Omavalitsuse administraator",
+      "operator": "Operaator",
+      "viewer": "Vaataja"
+    },
+    "memberStatuses": {
+      "active": "Aktiivne",
+      "disabled": "Keelatud"
+    }
   },
   "settings": {
     "title": "Seaded",
@@ -394,7 +510,11 @@
     "adminBadge": "platvormi administraator",
     "tenantMeta": "{slug} · {domains, select, none {domeen puudub} other {{domains}}} · alates {date}",
     "confirmSuspend": "Kas peatada {name}? Selle liikmed logitakse välja ega saa sisse logida.",
-    "updateFailed": "Rentniku uuendamine ebaõnnestus"
+    "updateFailed": "Rentniku uuendamine ebaõnnestus",
+    "tenantStatuses": {
+      "active": "Aktiivne",
+      "suspended": "Peatatud"
+    }
   },
   "audit": {
     "title": "Auditilogi",
