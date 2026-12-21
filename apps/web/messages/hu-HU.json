@@ -138,7 +138,28 @@
     "assignResource": "Erőforrás hozzárendelése",
     "assignFailed": "Nem sikerült hozzárendelni az erőforrást",
     "unassignFailed": "Nem sikerült eltávolítani az erőforrást",
-    "railLabel": "Incidensrekord"
+    "railLabel": "Incidensrekord",
+    "types": {
+      "fire": "Tűz",
+      "flood": "Árvíz",
+      "roadAccident": "Közúti baleset",
+      "medical": "Orvosi",
+      "hazmat": "Veszélyes anyagok",
+      "other": "Egyéb"
+    },
+    "severities": {
+      "low": "Alacsony",
+      "medium": "Közepes",
+      "high": "Magas",
+      "critical": "Kritikus"
+    },
+    "statuses": {
+      "reported": "Bejelentve",
+      "active": "Aktív",
+      "resolved": "Megoldva"
+    },
+    "resourceAssigned": "Erőforrás hozzárendelve",
+    "resourceRemoved": "Erőforrás eltávolítva"
   },
   "resources": {
     "title": "Erőforrások",
@@ -151,7 +172,18 @@
     "createFailed": "Nem sikerült létrehozni az erőforrást",
     "statusUpdateFailed": "Nem sikerült frissíteni az erőforrás állapotát. Töltse újra, és próbálja meg újra.",
     "meta": "{kind} · {category} · db {quantity}",
-    "statusFor": "{name} állapota"
+    "statusFor": "{name} állapota",
+    "kinds": {
+      "vehicle": "Jármű",
+      "team": "Csapat",
+      "equipment": "Felszerelés",
+      "facility": "Létesítmény"
+    },
+    "statuses": {
+      "available": "Elérhető",
+      "assigned": "Hozzárendelve",
+      "outOfService": "Üzemen kívül"
+    }
   },
   "risks": {
     "catalogueTitle": "Kockázati katalógus",
@@ -168,6 +200,26 @@
       "probability": "valószínűség",
       "severity": "súlyosság",
       "exposure": "kitettség"
+    },
+    "categories": {
+      "flood": "Árvíz",
+      "wildfire": "Erdőtűz",
+      "earthquake": "Földrengés",
+      "landslide": "Földcsuszamlás",
+      "industrial": "Ipari",
+      "coastal": "Parti",
+      "other": "Egyéb"
+    },
+    "levels": {
+      "low": "Alacsony",
+      "medium": "Közepes",
+      "high": "Magas",
+      "critical": "Kritikus"
+    },
+    "statuses": {
+      "draft": "Piszkozat",
+      "published": "Közzétéve",
+      "archived": "Archiválva"
     }
   },
   "supportPoints": {
@@ -195,7 +247,15 @@
       "other": "Egyéb támogató pontok"
     },
     "railLabel": "Névjegyzék részletei",
-    "listed": "Felsorolt helyszínek"
+    "listed": "Felsorolt helyszínek",
+    "kindNames": {
+      "shelter": "Óvóhely",
+      "meetingPoint": "Gyülekezési pont",
+      "healthFacility": "Egészségügyi intézmény",
+      "fireStation": "Tűzoltóság",
+      "policeStation": "Rendőrség",
+      "other": "Egyéb"
+    }
   },
   "map": {
     "title": "Műveleti térkép",
@@ -214,7 +274,27 @@
     "noLayers": "Még nincsenek rétegek. Importáljon GeoJSON-t a térinformatikai API-n keresztül a térkép feltöltéséhez.",
     "noFeatures": "Nincsenek elemek ebben a nézetablakban.",
     "noProperties": "nincsenek tulajdonságok",
-    "railLabel": "Térkép részletei"
+    "railLabel": "Térkép részletei",
+    "layerCategories": {
+      "operational": "Műveleti",
+      "risk": "Kockázati",
+      "territorial": "Területi",
+      "reference": "Referencia"
+    },
+    "geometryTypes": {
+      "point": "Pont",
+      "multiPoint": "Több pont",
+      "lineString": "Vonal",
+      "multiLineString": "Több vonal",
+      "polygon": "Sokszög",
+      "multiPolygon": "Több sokszög"
+    },
+    "importJobStatuses": {
+      "queued": "Sorban áll",
+      "running": "Fut",
+      "completed": "Befejezve",
+      "failed": "Sikertelen"
+    }
   },
   "territorial": {
     "title": "Területi értékelések",
@@ -290,7 +370,12 @@
     "railDraft": "Piszkozat – nincs kijelölt rekord",
     "railAnalysis": "Elemzés",
     "draftTools": "Rajzeszközök",
-    "lifecycle": "Életciklus"
+    "lifecycle": "Életciklus",
+    "assessmentStatuses": {
+      "completed": "Befejezve",
+      "reviewed": "Felülvizsgálva",
+      "archived": "Archiválva"
+    }
   },
   "documents": {
     "title": "Dokumentumok",
@@ -309,7 +394,15 @@
     "public": "nyilvános",
     "private": "privát",
     "makePrivate": "Priváttá tétele",
-    "makePublic": "Nyilvánossá tétele"
+    "makePublic": "Nyilvánossá tétele",
+    "categories": {
+      "notice": "Közlemény",
+      "plan": "Terv",
+      "report": "Jelentés",
+      "map": "Térkép",
+      "media": "Média",
+      "other": "Egyéb"
+    }
   },
   "notices": {
     "title": "Közlemények",
@@ -320,7 +413,21 @@
     "createFailed": "Nem sikerült létrehozni a közleményt",
     "updateFailed": "Nem sikerült frissíteni a közleményt",
     "createDraft": "Piszkozat létrehozása",
-    "emptyBoard": "Még nincsenek közlemények ehhez az önkormányzathoz."
+    "emptyBoard": "Még nincsenek közlemények ehhez az önkormányzathoz.",
+    "severities": {
+      "info": "Információ",
+      "warning": "Figyelmeztetés",
+      "danger": "Veszély"
+    },
+    "visibilities": {
+      "public": "Nyilvános",
+      "internal": "Belső"
+    },
+    "statuses": {
+      "draft": "Piszkozat",
+      "published": "Közzétéve",
+      "archived": "Archiválva"
+    }
   },
   "team": {
     "title": "Csapat",
@@ -336,7 +443,16 @@
     "inviting": "Meghívás…",
     "invite": "Tag meghívása",
     "you": "Ön",
-    "roleFor": "{email} szerepköre"
+    "roleFor": "{email} szerepköre",
+    "roles": {
+      "tenantAdmin": "Önkormányzati adminisztrátor",
+      "operator": "Kezelő",
+      "viewer": "Megtekintő"
+    },
+    "memberStatuses": {
+      "active": "Aktív",
+      "disabled": "Letiltva"
+    }
   },
   "settings": {
     "title": "Beállítások",
@@ -394,7 +510,11 @@
     "adminBadge": "platformadminisztrátor",
     "tenantMeta": "{slug} · {domains, select, none {nincs domain} other {{domains}}} · {date} óta",
     "confirmSuspend": "Felfüggeszti: {name}? A tagjai kijelentkeznek, és nem tudnak bejelentkezni.",
-    "updateFailed": "Nem sikerült frissíteni a bérlőt"
+    "updateFailed": "Nem sikerült frissíteni a bérlőt",
+    "tenantStatuses": {
+      "active": "Aktív",
+      "suspended": "Felfüggesztve"
+    }
   },
   "audit": {
     "title": "Auditnapló",

@@ -138,7 +138,28 @@
     "assignResource": "Նշանակել ռեսուրս",
     "assignFailed": "Չհաջողվեց նշանակել ռեսուրսը",
     "unassignFailed": "Չհաջողվեց հեռացնել ռեսուրսը",
-    "railLabel": "Միջադեպի գրառում"
+    "railLabel": "Միջադեպի գրառում",
+    "types": {
+      "fire": "Հրդեհ",
+      "flood": "Ջրհեղեղ",
+      "roadAccident": "Ճանապարհատրանսպորտային պատահար",
+      "medical": "Բժշկական",
+      "hazmat": "Վտանգավոր նյութեր",
+      "other": "Այլ"
+    },
+    "severities": {
+      "low": "Ցածր",
+      "medium": "Միջին",
+      "high": "Բարձր",
+      "critical": "Կրիտիկական"
+    },
+    "statuses": {
+      "reported": "Հաղորդված",
+      "active": "Ակտիվ",
+      "resolved": "Լուծված"
+    },
+    "resourceAssigned": "Ռեսուրսը նշանակված է",
+    "resourceRemoved": "Ռեսուրսը հեռացված է"
   },
   "resources": {
     "title": "Ռեսուրսներ",
@@ -151,7 +172,18 @@
     "createFailed": "Չհաջողվեց ստեղծել ռեսուրսը",
     "statusUpdateFailed": "Չհաջողվեց թարմացնել ռեսուրսի կարգավիճակը։ Թարմացրեք էջը և կրկնեք։",
     "meta": "{kind} · {category} · քանակ {quantity}",
-    "statusFor": "{name} կարգավիճակը"
+    "statusFor": "{name} կարգավիճակը",
+    "kinds": {
+      "vehicle": "Տրանսպորտային միջոց",
+      "team": "Թիմ",
+      "equipment": "Սարքավորում",
+      "facility": "Հաստատություն"
+    },
+    "statuses": {
+      "available": "Հասանելի",
+      "assigned": "Նշանակված",
+      "outOfService": "Շահագործումից դուրս"
+    }
   },
   "risks": {
     "catalogueTitle": "Ռիսկերի կատալոգ",
@@ -168,6 +200,26 @@
       "probability": "հավանականություն",
       "severity": "լրջություն",
       "exposure": "ազդեցություն"
+    },
+    "categories": {
+      "flood": "Ջրհեղեղ",
+      "wildfire": "Անտառային հրդեհ",
+      "earthquake": "Երկրաշարժ",
+      "landslide": "Սողանք",
+      "industrial": "Արդյունաբերական",
+      "coastal": "Ափամերձ",
+      "other": "Այլ"
+    },
+    "levels": {
+      "low": "Ցածր",
+      "medium": "Միջին",
+      "high": "Բարձր",
+      "critical": "Կրիտիկական"
+    },
+    "statuses": {
+      "draft": "Սևագիր",
+      "published": "Հրապարակված",
+      "archived": "Արխիվացված"
     }
   },
   "supportPoints": {
@@ -195,7 +247,15 @@
       "other": "Այլ աջակցման կետեր"
     },
     "railLabel": "Ցանկի մանրամասներ",
-    "listed": "Ցանկում ընդգրկված կետեր"
+    "listed": "Ցանկում ընդգրկված կետեր",
+    "kindNames": {
+      "shelter": "Ապաստարան",
+      "meetingPoint": "Հավաքատեղի",
+      "healthFacility": "Առողջապահական հաստատություն",
+      "fireStation": "Հրշեջ կայան",
+      "policeStation": "Ոստիկանական բաժանմունք",
+      "other": "Այլ"
+    }
   },
   "map": {
     "title": "Գործառնական քարտեզ",
@@ -214,7 +274,27 @@
     "noLayers": "Դեռ շերտեր չկան։ Ներմուծեք GeoJSON տարածական API-ի միջոցով՝ քարտեզը լցնելու համար։",
     "noFeatures": "Այս դիտակետում օբյեկտներ չկան։",
     "noProperties": "հատկություններ չկան",
-    "railLabel": "Քարտեզի մանրամասներ"
+    "railLabel": "Քարտեզի մանրամասներ",
+    "layerCategories": {
+      "operational": "Օպերատիվ",
+      "risk": "Ռիսկային",
+      "territorial": "Տարածքային",
+      "reference": "Հղումային"
+    },
+    "geometryTypes": {
+      "point": "Կետ",
+      "multiPoint": "Բազմակետ",
+      "lineString": "Գիծ",
+      "multiLineString": "Բազմագիծ",
+      "polygon": "Բազմանկյուն",
+      "multiPolygon": "Բազմաբազմանկյուն"
+    },
+    "importJobStatuses": {
+      "queued": "Հերթում",
+      "running": "Ընթացքի մեջ",
+      "completed": "Ավարտված",
+      "failed": "Ձախողված"
+    }
   },
   "territorial": {
     "title": "Տարածքային գնահատումներ",
@@ -290,7 +370,12 @@
     "railDraft": "Սևագիր – գրառում ընտրված չէ",
     "railAnalysis": "Վերլուծություն",
     "draftTools": "Նկարչական գործիքներ",
-    "lifecycle": "Կենսացիկլ"
+    "lifecycle": "Կենսացիկլ",
+    "assessmentStatuses": {
+      "completed": "Ավարտված",
+      "reviewed": "Վերանայված",
+      "archived": "Արխիվացված"
+    }
   },
   "documents": {
     "title": "Փաստաթղթեր",
@@ -309,7 +394,15 @@
     "public": "հանրային",
     "private": "փակ",
     "makePrivate": "Դարձնել փակ",
-    "makePublic": "Դարձնել հանրային"
+    "makePublic": "Դարձնել հանրային",
+    "categories": {
+      "notice": "Ծանուցում",
+      "plan": "Պլան",
+      "report": "Հաշվետվություն",
+      "map": "Քարտեզ",
+      "media": "Մեդիա",
+      "other": "Այլ"
+    }
   },
   "notices": {
     "title": "Ծանուցումներ",
@@ -320,7 +413,21 @@
     "createFailed": "Չհաջողվեց ստեղծել ծանուցումը",
     "updateFailed": "Չհաջողվեց թարմացնել ծանուցումը",
     "createDraft": "Ստեղծել սևագիր",
-    "emptyBoard": "Այս համայնքի համար դեռ ծանուցումներ չկան։"
+    "emptyBoard": "Այս համայնքի համար դեռ ծանուցումներ չկան։",
+    "severities": {
+      "info": "Տեղեկատվություն",
+      "warning": "Զգուշացում",
+      "danger": "Վտանգ"
+    },
+    "visibilities": {
+      "public": "Հանրային",
+      "internal": "Ներքին"
+    },
+    "statuses": {
+      "draft": "Սևագիր",
+      "published": "Հրապարակված",
+      "archived": "Արխիվացված"
+    }
   },
   "team": {
     "title": "Թիմ",
@@ -336,7 +443,16 @@
     "inviting": "Հրավիրվում է…",
     "invite": "Հրավիրել անդամ",
     "you": "դուք",
-    "roleFor": "{email}-ի դերը"
+    "roleFor": "{email}-ի դերը",
+    "roles": {
+      "tenantAdmin": "Համայնքի ադմինիստրատոր",
+      "operator": "Օպերատոր",
+      "viewer": "Դիտորդ"
+    },
+    "memberStatuses": {
+      "active": "Ակտիվ",
+      "disabled": "Անջատված"
+    }
   },
   "settings": {
     "title": "Կարգավորումներ",
@@ -394,7 +510,11 @@
     "adminBadge": "հարթակի ադմինիստրատոր",
     "tenantMeta": "{slug} · {domains, select, none {դոմեն չկա} other {{domains}}} · {date}-ից",
     "confirmSuspend": "Կասեցնե՞լ {name}-ը։ Նրա անդամները դուրս կհանվեն և չեն կարողանա մուտք գործել։",
-    "updateFailed": "Չհաջողվեց թարմացնել վարձակալին"
+    "updateFailed": "Չհաջողվեց թարմացնել վարձակալին",
+    "tenantStatuses": {
+      "active": "Ակտիվ",
+      "suspended": "Կասեցված"
+    }
   },
   "audit": {
     "title": "Աուդիտի մատյան",

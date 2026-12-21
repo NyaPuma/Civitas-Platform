@@ -138,7 +138,28 @@
     "assignResource": "Úthluta auðlind",
     "assignFailed": "Ekki tókst að úthluta auðlindinni",
     "unassignFailed": "Ekki tókst að fjarlægja auðlindina",
-    "railLabel": "Atviksskrá"
+    "railLabel": "Atviksskrá",
+    "types": {
+      "fire": "Bruni",
+      "flood": "Flóð",
+      "roadAccident": "Umferðarslys",
+      "medical": "Læknisaðstoð",
+      "hazmat": "Hættuleg efni",
+      "other": "Annað"
+    },
+    "severities": {
+      "low": "Lágt",
+      "medium": "Miðlungs",
+      "high": "Hátt",
+      "critical": "Alvarlegt"
+    },
+    "statuses": {
+      "reported": "Tilkynnt",
+      "active": "Virkt",
+      "resolved": "Leyst"
+    },
+    "resourceAssigned": "Tilfang úthlutað",
+    "resourceRemoved": "Tilfang fjarlægt"
   },
   "resources": {
     "title": "Auðlindir",
@@ -151,7 +172,18 @@
     "createFailed": "Ekki tókst að stofna auðlindina",
     "statusUpdateFailed": "Ekki tókst að uppfæra stöðu auðlindarinnar. Endurhlaðaðu og reyndu aftur.",
     "meta": "{kind} · {category} · magn {quantity}",
-    "statusFor": "Staða fyrir {name}"
+    "statusFor": "Staða fyrir {name}",
+    "kinds": {
+      "vehicle": "Farartæki",
+      "team": "Teymi",
+      "equipment": "Búnaður",
+      "facility": "Aðstaða"
+    },
+    "statuses": {
+      "available": "Laus",
+      "assigned": "Úthlutað",
+      "outOfService": "Ekki í notkun"
+    }
   },
   "risks": {
     "catalogueTitle": "Áhættuskrá",
@@ -168,6 +200,26 @@
       "probability": "líkur",
       "severity": "alvarleiki",
       "exposure": "útsetning"
+    },
+    "categories": {
+      "flood": "Flóð",
+      "wildfire": "Villieldur",
+      "earthquake": "Jarðskjálfti",
+      "landslide": "Skriða",
+      "industrial": "Iðnaður",
+      "coastal": "Strandsvæði",
+      "other": "Annað"
+    },
+    "levels": {
+      "low": "Lágt",
+      "medium": "Miðlungs",
+      "high": "Hátt",
+      "critical": "Alvarlegt"
+    },
+    "statuses": {
+      "draft": "Drög",
+      "published": "Birt",
+      "archived": "Geymt"
     }
   },
   "supportPoints": {
@@ -195,7 +247,15 @@
       "other": "Aðrir stuðningsstaðir"
     },
     "railLabel": "Upplýsingar um skrána",
-    "listed": "Skráðir staðir"
+    "listed": "Skráðir staðir",
+    "kindNames": {
+      "shelter": "Skýli",
+      "meetingPoint": "Samkomustaður",
+      "healthFacility": "Heilbrigðisaðstaða",
+      "fireStation": "Slökkvistöð",
+      "policeStation": "Lögreglustöð",
+      "other": "Annað"
+    }
   },
   "map": {
     "title": "Rekstrarkort",
@@ -214,7 +274,27 @@
     "noLayers": "Engin lög ennþá. Flyttu inn GeoJSON í gegnum landupplýsinga-API-ið til að fylla kortið.",
     "noFeatures": "Engar einingar í þessu sjónsviði.",
     "noProperties": "engir eiginleikar",
-    "railLabel": "Kortaupplýsingar"
+    "railLabel": "Kortaupplýsingar",
+    "layerCategories": {
+      "operational": "Rekstur",
+      "risk": "Áhætta",
+      "territorial": "Landsvæði",
+      "reference": "Tilvísun"
+    },
+    "geometryTypes": {
+      "point": "Punktur",
+      "multiPoint": "Margir punktar",
+      "lineString": "Lína",
+      "multiLineString": "Margar línur",
+      "polygon": "Marghyrningur",
+      "multiPolygon": "Margir marghyrningar"
+    },
+    "importJobStatuses": {
+      "queued": "Í biðröð",
+      "running": "Í vinnslu",
+      "completed": "Lokið",
+      "failed": "Mistókst"
+    }
   },
   "territorial": {
     "title": "Svæðismat",
@@ -290,7 +370,12 @@
     "railDraft": "Drög – engin skrá valin",
     "railAnalysis": "Greining",
     "draftTools": "Teikniverkfæri",
-    "lifecycle": "Lífsferill"
+    "lifecycle": "Lífsferill",
+    "assessmentStatuses": {
+      "completed": "Lokið",
+      "reviewed": "Yfirfarið",
+      "archived": "Geymt"
+    }
   },
   "documents": {
     "title": "Skjöl",
@@ -309,7 +394,15 @@
     "public": "opinbert",
     "private": "lokað",
     "makePrivate": "Gera lokað",
-    "makePublic": "Gera opinbert"
+    "makePublic": "Gera opinbert",
+    "categories": {
+      "notice": "Tilkynning",
+      "plan": "Áætlun",
+      "report": "Skýrsla",
+      "map": "Kort",
+      "media": "Miðlar",
+      "other": "Annað"
+    }
   },
   "notices": {
     "title": "Tilkynningar",
@@ -320,7 +413,21 @@
     "createFailed": "Ekki tókst að stofna tilkynninguna",
     "updateFailed": "Ekki tókst að uppfæra tilkynninguna",
     "createDraft": "Stofna drög",
-    "emptyBoard": "Engar tilkynningar ennþá fyrir þetta sveitarfélag."
+    "emptyBoard": "Engar tilkynningar ennþá fyrir þetta sveitarfélag.",
+    "severities": {
+      "info": "Upplýsingar",
+      "warning": "Viðvörun",
+      "danger": "Hætta"
+    },
+    "visibilities": {
+      "public": "Opinbert",
+      "internal": "Innra"
+    },
+    "statuses": {
+      "draft": "Drög",
+      "published": "Birt",
+      "archived": "Geymt"
+    }
   },
   "team": {
     "title": "Teymi",
@@ -336,7 +443,16 @@
     "inviting": "Bjóða…",
     "invite": "Bjóða meðlim",
     "you": "þú",
-    "roleFor": "Hlutverk fyrir {email}"
+    "roleFor": "Hlutverk fyrir {email}",
+    "roles": {
+      "tenantAdmin": "Leigjandastjóri",
+      "operator": "Stjórnandi",
+      "viewer": "Skoðandi"
+    },
+    "memberStatuses": {
+      "active": "Virkt",
+      "disabled": "Óvirkt"
+    }
   },
   "settings": {
     "title": "Stillingar",
@@ -394,7 +510,11 @@
     "adminBadge": "vettvangsstjórnandi",
     "tenantMeta": "{slug} · {domains, select, none {ekkert lén} other {{domains}}} · frá {date}",
     "confirmSuspend": "Stöðva {name}? Meðlimir þess verða skráðir út og geta ekki skráð sig inn.",
-    "updateFailed": "Ekki tókst að uppfæra leigjandann"
+    "updateFailed": "Ekki tókst að uppfæra leigjandann",
+    "tenantStatuses": {
+      "active": "Virkt",
+      "suspended": "Í bið"
+    }
   },
   "audit": {
     "title": "Endurskoðunarskrá",

@@ -138,7 +138,28 @@
     "assignResource": "Priskirti išteklių",
     "assignFailed": "Ištekliaus priskirti nepavyko",
     "unassignFailed": "Ištekliaus pašalinti nepavyko",
-    "railLabel": "Įvykio įrašas"
+    "railLabel": "Įvykio įrašas",
+    "types": {
+      "fire": "Gaisras",
+      "flood": "Potvynis",
+      "roadAccident": "Eismo įvykis",
+      "medical": "Medicina",
+      "hazmat": "Pavojingos medžiagos",
+      "other": "Kita"
+    },
+    "severities": {
+      "low": "Žemas",
+      "medium": "Vidutinis",
+      "high": "Aukštas",
+      "critical": "Kritinis"
+    },
+    "statuses": {
+      "reported": "Praneštas",
+      "active": "Aktyvus",
+      "resolved": "Išspręstas"
+    },
+    "resourceAssigned": "Išteklius priskirtas",
+    "resourceRemoved": "Išteklius pašalintas"
   },
   "resources": {
     "title": "Ištekliai",
@@ -151,7 +172,18 @@
     "createFailed": "Ištekliaus sukurti nepavyko",
     "statusUpdateFailed": "Ištekliaus būsenos atnaujinti nepavyko. Atnaujinkite ir bandykite dar kartą.",
     "meta": "{kind} · {category} · kiekis {quantity}",
-    "statusFor": "{name} būsena"
+    "statusFor": "{name} būsena",
+    "kinds": {
+      "vehicle": "Transporto priemonė",
+      "team": "Komanda",
+      "equipment": "Įranga",
+      "facility": "Objektas"
+    },
+    "statuses": {
+      "available": "Prieinamas",
+      "assigned": "Priskirtas",
+      "outOfService": "Neveikiantis"
+    }
   },
   "risks": {
     "catalogueTitle": "Rizikų katalogas",
@@ -168,6 +200,26 @@
       "probability": "tikimybė",
       "severity": "sunkumas",
       "exposure": "ekspozicija"
+    },
+    "categories": {
+      "flood": "Potvynis",
+      "wildfire": "Miškų gaisras",
+      "earthquake": "Žemės drebėjimas",
+      "landslide": "Nuošliauža",
+      "industrial": "Pramoninis",
+      "coastal": "Pakrantės",
+      "other": "Kita"
+    },
+    "levels": {
+      "low": "Žemas",
+      "medium": "Vidutinis",
+      "high": "Aukštas",
+      "critical": "Kritinis"
+    },
+    "statuses": {
+      "draft": "Juodraštis",
+      "published": "Paskelbta",
+      "archived": "Archyvuota"
     }
   },
   "supportPoints": {
@@ -195,7 +247,15 @@
       "other": "Kiti paramos punktai"
     },
     "railLabel": "Katalogo informacija",
-    "listed": "Įrašyti punktai"
+    "listed": "Įrašyti punktai",
+    "kindNames": {
+      "shelter": "Prieglauda",
+      "meetingPoint": "Susirinkimo vieta",
+      "healthFacility": "Sveikatos įstaiga",
+      "fireStation": "Ugniagesių stotis",
+      "policeStation": "Policijos nuovada",
+      "other": "Kita"
+    }
   },
   "map": {
     "title": "Operacinis žemėlapis",
@@ -214,7 +274,27 @@
     "noLayers": "Sluoksnių dar nėra. Importuokite GeoJSON per geoplokštinę API, kad užpildytumėte žemėlapį.",
     "noFeatures": "Šiame rodinyje nėra elementų.",
     "noProperties": "nėra savybių",
-    "railLabel": "Žemėlapio informacija"
+    "railLabel": "Žemėlapio informacija",
+    "layerCategories": {
+      "operational": "Operacinis",
+      "risk": "Rizika",
+      "territorial": "Teritorinis",
+      "reference": "Nuoroda"
+    },
+    "geometryTypes": {
+      "point": "Taškas",
+      "multiPoint": "Keli taškai",
+      "lineString": "Linija",
+      "multiLineString": "Kelios linijos",
+      "polygon": "Daugiakampis",
+      "multiPolygon": "Keli daugiakampiai"
+    },
+    "importJobStatuses": {
+      "queued": "Eilėje",
+      "running": "Vykdoma",
+      "completed": "Baigta",
+      "failed": "Nepavyko"
+    }
   },
   "territorial": {
     "title": "Teritoriniai vertinimai",
@@ -290,7 +370,12 @@
     "railDraft": "Juodraštis – įrašas nepasirinktas",
     "railAnalysis": "Analizė",
     "draftTools": "Piešimo įrankiai",
-    "lifecycle": "Gyvavimo ciklas"
+    "lifecycle": "Gyvavimo ciklas",
+    "assessmentStatuses": {
+      "completed": "Baigtas",
+      "reviewed": "Peržiūrėtas",
+      "archived": "Archyvuotas"
+    }
   },
   "documents": {
     "title": "Dokumentai",
@@ -309,7 +394,15 @@
     "public": "viešas",
     "private": "privatus",
     "makePrivate": "Padaryti privatų",
-    "makePublic": "Padaryti viešą"
+    "makePublic": "Padaryti viešą",
+    "categories": {
+      "notice": "Pranešimas",
+      "plan": "Planas",
+      "report": "Ataskaita",
+      "map": "Žemėlapis",
+      "media": "Medija",
+      "other": "Kita"
+    }
   },
   "notices": {
     "title": "Pranešimai",
@@ -320,7 +413,21 @@
     "createFailed": "Pranešimo sukurti nepavyko",
     "updateFailed": "Pranešimo atnaujinti nepavyko",
     "createDraft": "Sukurti juodraštį",
-    "emptyBoard": "Šiai savivaldybei pranešimų dar nėra."
+    "emptyBoard": "Šiai savivaldybei pranešimų dar nėra.",
+    "severities": {
+      "info": "Informacija",
+      "warning": "Įspėjimas",
+      "danger": "Pavojus"
+    },
+    "visibilities": {
+      "public": "Viešas",
+      "internal": "Vidinis"
+    },
+    "statuses": {
+      "draft": "Juodraštis",
+      "published": "Paskelbtas",
+      "archived": "Archyvuotas"
+    }
   },
   "team": {
     "title": "Komanda",
@@ -336,7 +443,16 @@
     "inviting": "Kviečiama…",
     "invite": "Pakviesti narį",
     "you": "jūs",
-    "roleFor": "{email} vaidmuo"
+    "roleFor": "{email} vaidmuo",
+    "roles": {
+      "tenantAdmin": "Nuomininko administratorius",
+      "operator": "Operatorius",
+      "viewer": "Stebėtojas"
+    },
+    "memberStatuses": {
+      "active": "Aktyvus",
+      "disabled": "Išjungtas"
+    }
   },
   "settings": {
     "title": "Nustatymai",
@@ -394,7 +510,11 @@
     "adminBadge": "platformos administratorius",
     "tenantMeta": "{slug} · {domains, select, none {nėra domeno} other {{domains}}} · nuo {date}",
     "confirmSuspend": "Sustabdyti {name}? Jos nariai bus atjungti ir negalės prisijungti.",
-    "updateFailed": "Nuomininko atnaujinti nepavyko"
+    "updateFailed": "Nuomininko atnaujinti nepavyko",
+    "tenantStatuses": {
+      "active": "Aktyvi",
+      "suspended": "Sustabdyta"
+    }
   },
   "audit": {
     "title": "Audito žurnalas",

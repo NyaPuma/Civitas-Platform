@@ -138,7 +138,28 @@
     "assignResource": "Tetapkan sumber",
     "assignFailed": "Tidak dapat menetapkan sumber",
     "unassignFailed": "Tidak dapat mengalih keluar sumber",
-    "railLabel": "Rekod insiden"
+    "railLabel": "Rekod insiden",
+    "types": {
+      "fire": "Kebakaran",
+      "flood": "Banjir",
+      "roadAccident": "Kemalangan jalan raya",
+      "medical": "Perubatan",
+      "hazmat": "Bahan berbahaya",
+      "other": "Lain-lain"
+    },
+    "severities": {
+      "low": "Rendah",
+      "medium": "Sederhana",
+      "high": "Tinggi",
+      "critical": "Kritikal"
+    },
+    "statuses": {
+      "reported": "Dilaporkan",
+      "active": "Aktif",
+      "resolved": "Selesai"
+    },
+    "resourceAssigned": "Sumber ditugaskan",
+    "resourceRemoved": "Sumber dialih keluar"
   },
   "resources": {
     "title": "Sumber",
@@ -151,7 +172,18 @@
     "createFailed": "Tidak dapat mencipta sumber",
     "statusUpdateFailed": "Tidak dapat mengemas kini status sumber. Muat semula dan cuba lagi.",
     "meta": "{kind} · {category} · kuantiti {quantity}",
-    "statusFor": "Status untuk {name}"
+    "statusFor": "Status untuk {name}",
+    "kinds": {
+      "vehicle": "Kenderaan",
+      "team": "Pasukan",
+      "equipment": "Peralatan",
+      "facility": "Kemudahan"
+    },
+    "statuses": {
+      "available": "Tersedia",
+      "assigned": "Ditugaskan",
+      "outOfService": "Tidak beroperasi"
+    }
   },
   "risks": {
     "catalogueTitle": "Katalog risiko",
@@ -168,6 +200,26 @@
       "probability": "kebarangkalian",
       "severity": "keterukan",
       "exposure": "pendedahan"
+    },
+    "categories": {
+      "flood": "Banjir",
+      "wildfire": "Kebakaran hutan",
+      "earthquake": "Gempa bumi",
+      "landslide": "Tanah runtuh",
+      "industrial": "Perindustrian",
+      "coastal": "Pesisir",
+      "other": "Lain-lain"
+    },
+    "levels": {
+      "low": "Rendah",
+      "medium": "Sederhana",
+      "high": "Tinggi",
+      "critical": "Kritikal"
+    },
+    "statuses": {
+      "draft": "Draf",
+      "published": "Diterbitkan",
+      "archived": "Diarkibkan"
     }
   },
   "supportPoints": {
@@ -195,7 +247,15 @@
       "other": "Titik sokongan lain"
     },
     "railLabel": "Butiran direktori",
-    "listed": "Lokasi tersenarai"
+    "listed": "Lokasi tersenarai",
+    "kindNames": {
+      "shelter": "Tempat perlindungan",
+      "meetingPoint": "Titik pertemuan",
+      "healthFacility": "Kemudahan kesihatan",
+      "fireStation": "Balai bomba",
+      "policeStation": "Balai polis",
+      "other": "Lain-lain"
+    }
   },
   "map": {
     "title": "Peta operasi",
@@ -214,7 +274,27 @@
     "noLayers": "Belum ada lapisan. Import GeoJSON melalui API geospatial untuk mengisi peta.",
     "noFeatures": "Tiada ciri dalam kawasan pandangan ini.",
     "noProperties": "tiada sifat",
-    "railLabel": "Butiran peta"
+    "railLabel": "Butiran peta",
+    "layerCategories": {
+      "operational": "Operasi",
+      "risk": "Risiko",
+      "territorial": "Wilayah",
+      "reference": "Rujukan"
+    },
+    "geometryTypes": {
+      "point": "Titik",
+      "multiPoint": "Berbilang titik",
+      "lineString": "Garisan",
+      "multiLineString": "Berbilang garisan",
+      "polygon": "Poligon",
+      "multiPolygon": "Berbilang poligon"
+    },
+    "importJobStatuses": {
+      "queued": "Dalam baris gilir",
+      "running": "Sedang berjalan",
+      "completed": "Selesai",
+      "failed": "Gagal"
+    }
   },
   "territorial": {
     "title": "Penilaian wilayah",
@@ -290,7 +370,12 @@
     "railDraft": "Draf – tiada rekod dipilih",
     "railAnalysis": "Analisis",
     "draftTools": "Alat lukisan",
-    "lifecycle": "Kitaran hayat"
+    "lifecycle": "Kitaran hayat",
+    "assessmentStatuses": {
+      "completed": "Selesai",
+      "reviewed": "Disemak",
+      "archived": "Diarkibkan"
+    }
   },
   "documents": {
     "title": "Dokumen",
@@ -309,7 +394,15 @@
     "public": "awam",
     "private": "peribadi",
     "makePrivate": "Jadikan peribadi",
-    "makePublic": "Jadikan awam"
+    "makePublic": "Jadikan awam",
+    "categories": {
+      "notice": "Notis",
+      "plan": "Pelan",
+      "report": "Laporan",
+      "map": "Peta",
+      "media": "Media",
+      "other": "Lain-lain"
+    }
   },
   "notices": {
     "title": "Notis",
@@ -320,7 +413,21 @@
     "createFailed": "Tidak dapat mencipta notis",
     "updateFailed": "Tidak dapat mengemas kini notis",
     "createDraft": "Cipta draf",
-    "emptyBoard": "Belum ada notis untuk perbandaran ini."
+    "emptyBoard": "Belum ada notis untuk perbandaran ini.",
+    "severities": {
+      "info": "Maklumat",
+      "warning": "Amaran",
+      "danger": "Bahaya"
+    },
+    "visibilities": {
+      "public": "Awam",
+      "internal": "Dalaman"
+    },
+    "statuses": {
+      "draft": "Draf",
+      "published": "Diterbitkan",
+      "archived": "Diarkibkan"
+    }
   },
   "team": {
     "title": "Pasukan",
@@ -336,7 +443,16 @@
     "inviting": "Menjemput…",
     "invite": "Jemput ahli",
     "you": "anda",
-    "roleFor": "Peranan untuk {email}"
+    "roleFor": "Peranan untuk {email}",
+    "roles": {
+      "tenantAdmin": "Pentadbir penyewa",
+      "operator": "Operator",
+      "viewer": "Pelihat"
+    },
+    "memberStatuses": {
+      "active": "Aktif",
+      "disabled": "Dinyahdayakan"
+    }
   },
   "settings": {
     "title": "Tetapan",
@@ -394,7 +510,11 @@
     "adminBadge": "pentadbir platform",
     "tenantMeta": "{slug} · {domains, select, none {tiada domain} other {{domains}}} · sejak {date}",
     "confirmSuspend": "Gantung {name}? Ahlinya akan dilog keluar dan tidak boleh log masuk.",
-    "updateFailed": "Tidak dapat mengemas kini penyewa"
+    "updateFailed": "Tidak dapat mengemas kini penyewa",
+    "tenantStatuses": {
+      "active": "Aktif",
+      "suspended": "Digantung"
+    }
   },
   "audit": {
     "title": "Log audit",

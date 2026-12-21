@@ -138,7 +138,28 @@
     "assignResource": "Додели ресурс",
     "assignFailed": "Ресурсот не можеше да се додели",
     "unassignFailed": "Ресурсот не можеше да се отстрани",
-    "railLabel": "Запис за инцидент"
+    "railLabel": "Запис за инцидент",
+    "types": {
+      "fire": "Пожар",
+      "flood": "Поплава",
+      "roadAccident": "Сообраќајна несреќа",
+      "medical": "Медицински",
+      "hazmat": "Опасни материи",
+      "other": "Друго"
+    },
+    "severities": {
+      "low": "Низок",
+      "medium": "Среден",
+      "high": "Висок",
+      "critical": "Критичен"
+    },
+    "statuses": {
+      "reported": "Пријавено",
+      "active": "Активно",
+      "resolved": "Решено"
+    },
+    "resourceAssigned": "Ресурсот е доделен",
+    "resourceRemoved": "Ресурсот е отстранет"
   },
   "resources": {
     "title": "Ресурси",
@@ -151,7 +172,18 @@
     "createFailed": "Ресурсот не можеше да се создаде",
     "statusUpdateFailed": "Статусот на ресурсот не можеше да се ажурира. Освежете и обидете се повторно.",
     "meta": "{kind} · {category} · количина {quantity}",
-    "statusFor": "Статус за {name}"
+    "statusFor": "Статус за {name}",
+    "kinds": {
+      "vehicle": "Возило",
+      "team": "Тим",
+      "equipment": "Опрема",
+      "facility": "Објект"
+    },
+    "statuses": {
+      "available": "Достапно",
+      "assigned": "Доделено",
+      "outOfService": "Вон употреба"
+    }
   },
   "risks": {
     "catalogueTitle": "Каталог на ризици",
@@ -168,6 +200,26 @@
       "probability": "веројатност",
       "severity": "тежина",
       "exposure": "изложеност"
+    },
+    "categories": {
+      "flood": "Поплава",
+      "wildfire": "Шумски пожар",
+      "earthquake": "Земјотрес",
+      "landslide": "Лизгање на земјиштето",
+      "industrial": "Индустриски",
+      "coastal": "Крајбрежен",
+      "other": "Друго"
+    },
+    "levels": {
+      "low": "Низок",
+      "medium": "Среден",
+      "high": "Висок",
+      "critical": "Критичен"
+    },
+    "statuses": {
+      "draft": "Нацрт",
+      "published": "Објавен",
+      "archived": "Архивиран"
     }
   },
   "supportPoints": {
@@ -195,7 +247,15 @@
       "other": "Други точки за поддршка"
     },
     "railLabel": "Детали за именикот",
-    "listed": "Наведени локации"
+    "listed": "Наведени локации",
+    "kindNames": {
+      "shelter": "Засолниште",
+      "meetingPoint": "Собирно место",
+      "healthFacility": "Здравствена установа",
+      "fireStation": "Противпожарна станица",
+      "policeStation": "Полициска станица",
+      "other": "Друго"
+    }
   },
   "map": {
     "title": "Оперативна карта",
@@ -214,7 +274,27 @@
     "noLayers": "Сè уште нема слоеви. Увезете GeoJSON преку геопросторниот API за да ја наполните картата.",
     "noFeatures": "Нема елементи во ова видливо поле.",
     "noProperties": "нема својства",
-    "railLabel": "Детали за картата"
+    "railLabel": "Детали за картата",
+    "layerCategories": {
+      "operational": "Оперативен",
+      "risk": "Ризик",
+      "territorial": "Територијален",
+      "reference": "Референтен"
+    },
+    "geometryTypes": {
+      "point": "Точка",
+      "multiPoint": "Повеќе точки",
+      "lineString": "Линија",
+      "multiLineString": "Повеќе линии",
+      "polygon": "Полигон",
+      "multiPolygon": "Повеќе полигони"
+    },
+    "importJobStatuses": {
+      "queued": "Во ред",
+      "running": "Во тек",
+      "completed": "Завршено",
+      "failed": "Неуспешно"
+    }
   },
   "territorial": {
     "title": "Територијални проценки",
@@ -290,7 +370,12 @@
     "railDraft": "Нацрт – не е избран запис",
     "railAnalysis": "Анализа",
     "draftTools": "Алатки за цртање",
-    "lifecycle": "Животен циклус"
+    "lifecycle": "Животен циклус",
+    "assessmentStatuses": {
+      "completed": "Завршено",
+      "reviewed": "Прегледано",
+      "archived": "Архивирано"
+    }
   },
   "documents": {
     "title": "Документи",
@@ -309,7 +394,15 @@
     "public": "јавен",
     "private": "приватен",
     "makePrivate": "Направи приватен",
-    "makePublic": "Направи јавен"
+    "makePublic": "Направи јавен",
+    "categories": {
+      "notice": "Известување",
+      "plan": "План",
+      "report": "Извештај",
+      "map": "Карта",
+      "media": "Медиуми",
+      "other": "Друго"
+    }
   },
   "notices": {
     "title": "Соопштенија",
@@ -320,7 +413,21 @@
     "createFailed": "Соопштението не можеше да се создаде",
     "updateFailed": "Соопштението не можеше да се ажурира",
     "createDraft": "Создај нацрт",
-    "emptyBoard": "Сè уште нема соопштенија за оваа општина."
+    "emptyBoard": "Сè уште нема соопштенија за оваа општина.",
+    "severities": {
+      "info": "Информација",
+      "warning": "Предупредување",
+      "danger": "Опасност"
+    },
+    "visibilities": {
+      "public": "Јавно",
+      "internal": "Внатрешно"
+    },
+    "statuses": {
+      "draft": "Нацрт",
+      "published": "Објавено",
+      "archived": "Архивирано"
+    }
   },
   "team": {
     "title": "Тим",
@@ -336,7 +443,16 @@
     "inviting": "Се кани…",
     "invite": "Покани член",
     "you": "вие",
-    "roleFor": "Улога за {email}"
+    "roleFor": "Улога за {email}",
+    "roles": {
+      "tenantAdmin": "Администратор на закупецот",
+      "operator": "Оператор",
+      "viewer": "Прегледувач"
+    },
+    "memberStatuses": {
+      "active": "Активно",
+      "disabled": "Деактивирано"
+    }
   },
   "settings": {
     "title": "Поставки",
@@ -394,7 +510,11 @@
     "adminBadge": "администратор на платформата",
     "tenantMeta": "{slug} · {domains, select, none {нема домен} other {{domains}}} · од {date}",
     "confirmSuspend": "Да се суспендира {name}? Нејзините членови ќе бидат одјавени и нема да можат да се најават.",
-    "updateFailed": "Закупецот не можеше да се ажурира"
+    "updateFailed": "Закупецот не можеше да се ажурира",
+    "tenantStatuses": {
+      "active": "Активно",
+      "suspended": "Суспендирано"
+    }
   },
   "audit": {
     "title": "Ревизорски дневник",

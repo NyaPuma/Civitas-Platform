@@ -138,7 +138,28 @@
     "assignResource": "Middel toewijzen",
     "assignFailed": "Het middel kon niet worden toegewezen",
     "unassignFailed": "Het middel kon niet worden verwijderd",
-    "railLabel": "Incidentrecord"
+    "railLabel": "Incidentrecord",
+    "types": {
+      "fire": "Brand",
+      "flood": "Overstroming",
+      "roadAccident": "Verkeersongeval",
+      "medical": "Medisch",
+      "hazmat": "Gevaarlijke stoffen",
+      "other": "Overig"
+    },
+    "severities": {
+      "low": "Laag",
+      "medium": "Gemiddeld",
+      "high": "Hoog",
+      "critical": "Kritiek"
+    },
+    "statuses": {
+      "reported": "Gemeld",
+      "active": "Actief",
+      "resolved": "Opgelost"
+    },
+    "resourceAssigned": "Middel toegewezen",
+    "resourceRemoved": "Middel verwijderd"
   },
   "resources": {
     "title": "Middelen",
@@ -151,7 +172,18 @@
     "createFailed": "Het middel kon niet worden aangemaakt",
     "statusUpdateFailed": "De status van het middel kon niet worden bijgewerkt. Vernieuw en probeer opnieuw.",
     "meta": "{kind} · {category} · aantal {quantity}",
-    "statusFor": "Status voor {name}"
+    "statusFor": "Status voor {name}",
+    "kinds": {
+      "vehicle": "Voertuig",
+      "team": "Team",
+      "equipment": "Uitrusting",
+      "facility": "Voorziening"
+    },
+    "statuses": {
+      "available": "Beschikbaar",
+      "assigned": "Toegewezen",
+      "outOfService": "Buiten dienst"
+    }
   },
   "risks": {
     "catalogueTitle": "Risicocatalogus",
@@ -168,6 +200,26 @@
       "probability": "waarschijnlijkheid",
       "severity": "ernst",
       "exposure": "blootstelling"
+    },
+    "categories": {
+      "flood": "Overstroming",
+      "wildfire": "Natuurbrand",
+      "earthquake": "Aardbeving",
+      "landslide": "Aardverschuiving",
+      "industrial": "Industrieel",
+      "coastal": "Kust",
+      "other": "Overig"
+    },
+    "levels": {
+      "low": "Laag",
+      "medium": "Gemiddeld",
+      "high": "Hoog",
+      "critical": "Kritiek"
+    },
+    "statuses": {
+      "draft": "Concept",
+      "published": "Gepubliceerd",
+      "archived": "Gearchiveerd"
     }
   },
   "supportPoints": {
@@ -195,7 +247,15 @@
       "other": "Andere steunpunten"
     },
     "railLabel": "Details van de gids",
-    "listed": "Vermelde locaties"
+    "listed": "Vermelde locaties",
+    "kindNames": {
+      "shelter": "Opvanglocatie",
+      "meetingPoint": "Verzamelpunt",
+      "healthFacility": "Zorgvoorziening",
+      "fireStation": "Brandweerkazerne",
+      "policeStation": "Politiebureau",
+      "other": "Overig"
+    }
   },
   "map": {
     "title": "Operationele kaart",
@@ -214,7 +274,27 @@
     "noLayers": "Nog geen lagen. Importeer GeoJSON via de geospatiale API om de kaart te vullen.",
     "noFeatures": "Geen objecten in dit viewport.",
     "noProperties": "geen eigenschappen",
-    "railLabel": "Kaartdetails"
+    "railLabel": "Kaartdetails",
+    "layerCategories": {
+      "operational": "Operationeel",
+      "risk": "Risico",
+      "territorial": "Territoriaal",
+      "reference": "Referentie"
+    },
+    "geometryTypes": {
+      "point": "Punt",
+      "multiPoint": "Multipunt",
+      "lineString": "Lijn",
+      "multiLineString": "Multilijn",
+      "polygon": "Polygoon",
+      "multiPolygon": "Multipolygoon"
+    },
+    "importJobStatuses": {
+      "queued": "In wachtrij",
+      "running": "Bezig",
+      "completed": "Voltooid",
+      "failed": "Mislukt"
+    }
   },
   "territorial": {
     "title": "Territoriale beoordelingen",
@@ -290,7 +370,12 @@
     "railDraft": "Concept – geen record geselecteerd",
     "railAnalysis": "Analyse",
     "draftTools": "Tekenhulpmiddelen",
-    "lifecycle": "Levenscyclus"
+    "lifecycle": "Levenscyclus",
+    "assessmentStatuses": {
+      "completed": "Voltooid",
+      "reviewed": "Beoordeeld",
+      "archived": "Gearchiveerd"
+    }
   },
   "documents": {
     "title": "Documenten",
@@ -309,7 +394,15 @@
     "public": "openbaar",
     "private": "privé",
     "makePrivate": "Privé maken",
-    "makePublic": "Openbaar maken"
+    "makePublic": "Openbaar maken",
+    "categories": {
+      "notice": "Mededeling",
+      "plan": "Plan",
+      "report": "Rapport",
+      "map": "Kaart",
+      "media": "Media",
+      "other": "Overig"
+    }
   },
   "notices": {
     "title": "Mededelingen",
@@ -320,7 +413,21 @@
     "createFailed": "De mededeling kon niet worden aangemaakt",
     "updateFailed": "De mededeling kon niet worden bijgewerkt",
     "createDraft": "Concept aanmaken",
-    "emptyBoard": "Nog geen mededelingen voor deze gemeente."
+    "emptyBoard": "Nog geen mededelingen voor deze gemeente.",
+    "severities": {
+      "info": "Info",
+      "warning": "Waarschuwing",
+      "danger": "Gevaar"
+    },
+    "visibilities": {
+      "public": "Openbaar",
+      "internal": "Intern"
+    },
+    "statuses": {
+      "draft": "Concept",
+      "published": "Gepubliceerd",
+      "archived": "Gearchiveerd"
+    }
   },
   "team": {
     "title": "Team",
@@ -336,7 +443,16 @@
     "inviting": "Uitnodigen…",
     "invite": "Lid uitnodigen",
     "you": "u",
-    "roleFor": "Rol voor {email}"
+    "roleFor": "Rol voor {email}",
+    "roles": {
+      "tenantAdmin": "Tenantbeheerder",
+      "operator": "Operator",
+      "viewer": "Lezer"
+    },
+    "memberStatuses": {
+      "active": "Actief",
+      "disabled": "Uitgeschakeld"
+    }
   },
   "settings": {
     "title": "Instellingen",
@@ -394,7 +510,11 @@
     "adminBadge": "platformbeheerder",
     "tenantMeta": "{slug} · {domains, select, none {geen domein} other {{domains}}} · sinds {date}",
     "confirmSuspend": "{name} opschorten? De leden worden uitgelogd en kunnen niet inloggen.",
-    "updateFailed": "De tenant kon niet worden bijgewerkt"
+    "updateFailed": "De tenant kon niet worden bijgewerkt",
+    "tenantStatuses": {
+      "active": "Actief",
+      "suspended": "Opgeschort"
+    }
   },
   "audit": {
     "title": "Auditlogboek",
