@@ -19,9 +19,10 @@ web
 
 Civitas is a multi-tenant municipal operations platform: a public information
 portal and an operational backoffice for civil protection and municipal teams,
-with live updates. Success means a municipality can run its operational picture
-and public communication from one tenant-isolated system, on desktop and in the
-field, without leaking one municipality's data into another's.
+with live updates. The public portal is `/`; the authenticated operational
+home is `/workspace`. Success means a municipality can run its operational
+picture and public communication from one tenant-isolated system, on desktop
+and in the field, without leaking one municipality's data into another's.
 
 ## Positioning
 
@@ -47,9 +48,14 @@ refetch, never the source of truth. Public pages are read anonymously.
 - The interface must support 53 locales (one variant per language; Portuguese,
   English and Chinese have regional variants), including right-to-left
   languages (Arabic, Hebrew, Persian) and non-Latin scripts.
-- Each municipality tenant is fully brandable from Settings (logo, accent
-  colour, surface tint, typography) with a live preview and contrast-checked
-  colours; the Civitas identity is the default when a tenant has no branding.
+- Each municipality tenant is brandable from Settings (logo, accent colour,
+  surface tint, typography) with a live preview and contrast-checked colours;
+  branding is limited to four tokens and the Civitas identity is the default
+  when a tenant has none.
+- One Civic Record design system (DESIGN.md) across both editions: a shared
+  shell, masthead navigation, Margin Rail, tokens and civic primitives. The
+  portal reads as the published edition; the workspace operates the same
+  record.
 - Maps use MapLibre; document downloads use scoped signed URLs.
 - Node.js 24, TypeScript, React 19.
 
@@ -67,8 +73,11 @@ refetch, never the source of truth. Public pages are read anonymously.
 
 ## Evidence on Hand
 
-- `README.md`, `docs/architecture/`, `docs/operations/` and the workspace
-  `AGENTS.md` describe the system and its constraints.
+- `README.md`, `DESIGN.md`, `docs/architecture/`, `docs/operations/` and the
+  workspace `AGENTS.md` describe the system and its constraints.
+- `apps/web/e2e/a11y.spec.ts` and `apps/web/e2e/visual.spec.ts` are the
+  accessibility and visual regression evidence; the rest of `apps/web/e2e/`
+  covers the portal/workspace split, branding, locales and territorial flows.
 - Seed tenants Riverton and Northport exercise two municipalities.
 - Integration and Playwright tests exercise tenant isolation, permissions,
   realtime reconciliation and document access.
@@ -90,4 +99,7 @@ refetch, never the source of truth. Public pages are read anonymously.
 WCAG-conscious interface: semantic HTML, labels, keyboard operation, visible
 focus and sufficient contrast. Right-to-left layouts and long translated strings
 must remain usable. Emergency and severity information must not rely on colour
-alone.
+alone. The browser suite runs axe scans on the portal, sign-in, workspace,
+settings, territorial and platform surfaces in both directions, walks the
+workspace keyboard order, and keeps committed visual captures at 1366×900 and
+390×844.

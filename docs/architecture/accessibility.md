@@ -1,8 +1,30 @@
-# Accessibility: tenant branding
+# Accessibility
 
 This document records what the shipped interface does for accessibility. It is
-not a certification, and there is no automated axe-core scan in the test suite;
-manual keyboard and screen-reader review is still required.
+not a certification. Automated axe scans and one keyboard walk run in the
+Playwright suite; manual keyboard, zoom and screen-reader review is still
+required. The design system behind these rules is documented in
+[DESIGN.md](../../DESIGN.md).
+
+## Automated scans
+
+`apps/web/e2e/a11y.spec.ts` runs axe-core (`@axe-core/playwright`) against the
+real local stack, tagged for WCAG 2.x A/AA, and fails on serious or critical
+violations only:
+
+```bash
+npm run e2e -w @civitas/web -- e2e/a11y.spec.ts
+```
+
+Scanned surfaces: `/`, `/login`, `/` with the browser advertising Arabic, and,
+signed in, `/workspace`, `/settings`, `/territorial` and `/platform`. The same
+spec walks the `/workspace` tab order from the skip link: the first stop is the
+skip link to `#main-content`, every masthead link is reachable, every stop has a
+visible focus indicator, and the Margin Rail takes focus and hands it on again.
+
+axe covers machine-checkable rules only. Moderate and minor findings are
+reported but not asserted, and focus order, reduced motion, touch-target
+sizing, zoom and screen-reader output still need human review.
 
 ## Contrast
 
@@ -56,11 +78,15 @@ Tenant colours are checked against three pairs before they can be saved:
 
 - `<html dir>` comes from the negotiated locale (`isRtlLocale`; Arabic, Hebrew
   and Persian are right-to-left), and `lang` carries the locale code.
-- The header and locale bar use logical spacing (`margin-inline-start`), so they
-  mirror without a separate RTL stylesheet.
-- The Arabic browser test (`ar-AE`) asserts `dir="rtl"`, right-to-left computed
-  direction in the header and the preview, and no horizontal overflow at
-  390×844.
+- The shell, masthead, rail and locale bar use logical properties
+  (`margin-inline-start`, `border-inline-start`, `inset-inline-start`,
+  `padding-block`), so they mirror without a separate RTL stylesheet.
+- The Arabic browser tests (`ar-AE`) assert `dir="rtl"`, right-to-left computed
+  direction in the header and the preview, the translated navigation, and no
+  horizontal overflow at 390×844. The a11y spec also scans the Arabic portal
+  with axe.
+- The portal visual matrix commits captures for `ar-AE`, `fa-IR` and `he-IL`,
+  so the three right-to-left locales are compared pixel by pixel as well.
 
 ## Non-Latin scripts and type
 
@@ -107,3 +133,8 @@ input, the server-side rejection when the client gate is bypassed, logo alt
 text in the header and preview, the read-only viewer form, mobile width
 (390 px), and Arabic right-to-left rendering. Contrast math itself is covered by
 unit tests in `@civitas/contracts`.
+
+`apps/web/e2e/a11y.spec.ts` adds the axe scans and the keyboard walk described
+above. The visual regression suite compares screenshots; it detects visual
+change, not accessibility, and a passing baseline is not evidence that a page is
+accessible.
