@@ -8,6 +8,7 @@ import { fetchSupportPoints } from "@/lib/geospatial";
 import { formatDateTime } from "@/lib/format";
 import { getAccessToken, getSession } from "@/lib/session";
 import { resolveTenant } from "@/lib/tenant";
+import { domainLabel } from "@/lib/domain-labels";
 
 export const dynamic = "force-dynamic";
 
@@ -68,7 +69,7 @@ export default async function ManageSupportPointsPage() {
             title={t("supportPoints.title")}
             description={t("supportPoints.manageBody")}
             actions={
-              <span className="badge">{session.role.replace("_", " ")}</span>
+              <span className="badge">{domainLabel(t, "role", session.role)}</span>
             }
           />
           <SupportPointBoard
@@ -81,7 +82,7 @@ export default async function ManageSupportPointsPage() {
         label={t("supportPoints.title")}
         entries={[
           { label: t("dashboard.municipality"), value: tenant.name },
-          { label: t("fields.role"), value: session.role.replace("_", " ") },
+          { label: t("fields.role"), value: domainLabel(t, "role", session.role) },
           {
             label: t("dashboard.lastUpdate"),
             value: lastUpdate

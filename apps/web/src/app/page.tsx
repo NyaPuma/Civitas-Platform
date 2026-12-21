@@ -11,6 +11,7 @@ import { CivicStatusStamp } from "@/components/civic/civic-status-stamp";
 import type { CivicTone } from "@/lib/civic-status";
 import { fetchPublicDocuments, fetchPublicNotices } from "@/lib/content";
 import { formatDate, formatDateTime, formatNumber } from "@/lib/format";
+import { domainLabel } from "@/lib/domain-labels";
 import { fetchPublicTenantInfo } from "@/lib/identity";
 import { resolveTenant } from "@/lib/tenant";
 
@@ -90,7 +91,7 @@ export default async function HomePage() {
               <div className="record-heading">
                 <h3 className="lead-title">{leadNotice.title}</h3>
                 <CivicStatusStamp tone={NOTICE_TONES[leadNotice.severity]}>
-                  {leadNotice.severity}
+                  {domainLabel(t, "noticeSeverity", leadNotice.severity)}
                 </CivicStatusStamp>
               </div>
               <p className="lead-body">{leadNotice.body}</p>
@@ -108,7 +109,7 @@ export default async function HomePage() {
                     <div className="record-heading">
                       <h3>{notice.title}</h3>
                       <CivicStatusStamp tone={NOTICE_TONES[notice.severity]}>
-                        {notice.severity}
+                        {domainLabel(t, "noticeSeverity", notice.severity)}
                       </CivicStatusStamp>
                     </div>
                     <p>{notice.body}</p>
@@ -138,7 +139,7 @@ export default async function HomePage() {
                   title={document.title}
                   stamp={
                     <CivicStatusStamp tone="neutral">
-                      {document.category}
+                      {domainLabel(t, "documentCategory", document.category)}
                     </CivicStatusStamp>
                   }
                   metadata={document.filename}

@@ -18,6 +18,7 @@ import {
 } from "@/lib/operations";
 import { getAccessToken, getSession } from "@/lib/session";
 import { resolveTenant } from "@/lib/tenant";
+import { domainLabel } from "@/lib/domain-labels";
 
 export const dynamic = "force-dynamic";
 
@@ -68,16 +69,16 @@ export default async function IncidentPage({
           stamp={
             <>
               <CivicStatusStamp tone={statusTone(incident.status)}>
-                {incident.status}
+                {domainLabel(t, "incidentStatus", incident.status)}
               </CivicStatusStamp>
               <span className={`severity severity-${incident.severity}`}>
-                {incident.severity}
+                {domainLabel(t, "incidentSeverity", incident.severity)}
               </span>
             </>
           }
           metadata={
             <>
-              <span>{incident.type.replace("_", " ")}</span>
+              <span>{domainLabel(t, "incidentType", incident.type)}</span>
               {incident.location ? <span>{incident.location}</span> : null}
               <span>
                 {t("incidents.reported", {
@@ -115,7 +116,9 @@ export default async function IncidentPage({
                 <CivicStatusStamp
                   tone={statusTone(entry.toStatus ?? "reported")}
                 >
-                  {entry.toStatus ?? t("incidents.unknownStatus")}
+                  {entry.toStatus
+                    ? domainLabel(t, "incidentStatus", entry.toStatus)
+                    : t("incidents.unknownStatus")}
                 </CivicStatusStamp>
               ),
               title:
@@ -142,7 +145,7 @@ export default async function IncidentPage({
             label: t("fields.status"),
             value: (
               <CivicStatusStamp tone={statusTone(incident.status)}>
-                {incident.status}
+                {domainLabel(t, "incidentStatus", incident.status)}
               </CivicStatusStamp>
             ),
           },

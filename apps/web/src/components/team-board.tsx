@@ -3,6 +3,7 @@
 import { useCallback, useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import type { ListMembersResponse, Member } from "@civitas/contracts";
+import { domainLabel } from "@/lib/domain-labels";
 
 const ROLES: Member["role"][] = ["tenant_admin", "operator", "viewer"];
 
@@ -106,7 +107,7 @@ export function TeamBoard({ initialMembers, currentUserId }: TeamBoardProps) {
           <select name="role" defaultValue="viewer">
             {ROLES.map((role) => (
               <option key={role} value={role}>
-                {role.replace("_", " ")}
+                {domainLabel(t, "role", role)}
               </option>
             ))}
           </select>
@@ -136,7 +137,9 @@ export function TeamBoard({ initialMembers, currentUserId }: TeamBoardProps) {
                 <span className="badge">{t("team.you")}</span>
               ) : null}
               {member.status !== "active" ? (
-                <span className="badge status-out_of_service">{member.status}</span>
+                <span className="badge status-out_of_service">
+                  {domainLabel(t, "memberStatus", member.status)}
+                </span>
               ) : null}
             </div>
             <div className="resource-main">
@@ -153,7 +156,7 @@ export function TeamBoard({ initialMembers, currentUserId }: TeamBoardProps) {
                 >
                   {ROLES.map((role) => (
                     <option key={role} value={role}>
-                      {role.replace("_", " ")}
+                      {domainLabel(t, "role", role)}
                     </option>
                   ))}
                 </select>

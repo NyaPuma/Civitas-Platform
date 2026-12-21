@@ -7,6 +7,7 @@ import type {
   IncidentResourceAssignment,
   Resource,
 } from "@civitas/contracts";
+import { domainLabel } from "@/lib/domain-labels";
 
 export interface IncidentAssignmentsProps {
   incidentId: string;
@@ -86,9 +87,13 @@ export function IncidentAssignments({
           {assignments.map((assignment) => (
             <li key={assignment.id} className="resource-item">
               <div className="resource-main">
-                <span className="badge">{assignment.resourceKind}</span>
+                <span className="badge">
+                  {domainLabel(t, "resourceKind", assignment.resourceKind)}
+                </span>
                 <strong>{assignment.resourceName}</strong>
-                <span className="muted">{assignment.resourceStatus}</span>
+                <span className="muted">
+                  {domainLabel(t, "resourceStatus", assignment.resourceStatus)}
+                </span>
               </div>
               {canWrite ? (
                 <button
@@ -115,7 +120,8 @@ export function IncidentAssignments({
             >
               {resources.map((resource) => (
                 <option key={resource.id} value={resource.id}>
-                  {resource.name} ({resource.kind} · {resource.status})
+                  {resource.name} ({domainLabel(t, "resourceKind", resource.kind)} ·{" "}
+                  {domainLabel(t, "resourceStatus", resource.status)})
                 </option>
               ))}
             </select>

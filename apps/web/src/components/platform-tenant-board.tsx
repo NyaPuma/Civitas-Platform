@@ -8,6 +8,7 @@ import type {
   PlatformTenant,
 } from "@civitas/contracts";
 import { formatDate } from "@/lib/format";
+import { domainLabel } from "@/lib/domain-labels";
 
 export interface PlatformTenantBoardProps {
   initialTenants: PlatformTenant[];
@@ -76,7 +77,7 @@ export function PlatformTenantBoard({
               <span
                 className={`badge ${tenant.status === "active" ? "status-available" : "status-out_of_service"}`}
               >
-                {tenant.status}
+                {domainLabel(t, "platformTenantStatus", tenant.status)}
               </span>
               <strong>{tenant.name}</strong>
               <span className="muted">

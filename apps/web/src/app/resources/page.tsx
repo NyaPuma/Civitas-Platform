@@ -6,6 +6,7 @@ import { CivicSectionHeader } from "@/components/civic/civic-section-header";
 import { ResourceBoard } from "@/components/resource-board";
 import { realtimePort } from "@/lib/env";
 import { formatDateTime } from "@/lib/format";
+import { domainLabel } from "@/lib/domain-labels";
 import { fetchResources } from "@/lib/operations";
 import { getAccessToken, getSession } from "@/lib/session";
 import { resolveTenant } from "@/lib/tenant";
@@ -59,7 +60,7 @@ export default async function ResourcesPage() {
             title={t("resources.boardTitle")}
             description={t("resources.boardBody")}
             actions={
-              <span className="badge">{session.role.replace("_", " ")}</span>
+              <span className="badge">{domainLabel(t, "role", session.role)}</span>
             }
           />
           <ResourceBoard
@@ -73,7 +74,7 @@ export default async function ResourcesPage() {
         label={t("resources.title")}
         entries={[
           { label: t("dashboard.municipality"), value: tenant.name },
-          { label: t("fields.role"), value: session.role.replace("_", " ") },
+          { label: t("fields.role"), value: domainLabel(t, "role", session.role) },
           {
             label: t("dashboard.lastUpdate"),
             value: lastUpdate
