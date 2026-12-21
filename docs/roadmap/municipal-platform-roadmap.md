@@ -1,0 +1,281 @@
+# Roadmap Extensivo da Plataforma Municipal Civitas
+
+Versão: 1.0 · Data: 2026-12-21  
+Âmbito: Produto, UX/UI, Operações Municipais, Território, Dados Abertos, Interoperabilidade, Segurança, Infraestrutura e Mobile.
+
+> **Nota de rigor operacional:** as funcionalidades marcadas como **Disponível** correspondem a capacidades já implementadas no repositório Civitas. Todas as restantes estão marcadas como **Parcial** ou **Planeado** e não devem exibir dados fictícios como informação oficial.
+
+---
+
+## Visão Estratégica
+
+Transformar a Civitas numa **plataforma municipal multi-inquilino completa**, capaz de servir desde pequenas câmaras municipais e juntas de freguesia até grandes municípios e Comunidades Intermunicipais (CIM) / Áreas Metropolitanas, com uma única base arquitetural modular:
+
+1. **Portal do Cidadão** (informação pública, serviços digitais, transparência, participação e alertas).
+2. **Sala de Operações & Proteção Civil** (ocorrências em tempo real, despacho, meios, GIS operacional, planos de emergência).
+3. **Gestão Territorial & Urbanismo** (SIG municipal, PDM/PO, avaliações territoriais, licenciamento, cadastro e obras).
+4. **Governação & Backoffice Municipal** (processos internos, recursos humanos de campo, frotas, inventário patrimonial, finanças/contratação e auditoria).
+5. **Plataforma SaaS Multi-Inquilino** (administração global separada da administração municipal, isolamento RLS, observabilidade, quotas justas e integrações).
+
+---
+
+## Legenda de Estado e Prioridade
+
+- **Estado:** `✅ Disponível` | `🟡 Parcial` | `📋 Planeado`
+- **Prioridade:** `P0` (essencial imediato) · `P1` (alto impacto) · `P2` (expansão estratégica) · `P3` (inovação / escala)
+- **Horizonte:**
+  - **H1 (0–3 meses):** Fundações UX, fiabilidade e MVP municipal operacional completo
+  - **H2 (3–6 meses):** Balcão do Cidadão, 311, alertas multicanal e SIG operacional
+  - **H3 (6–12 meses):** Licenciamento, ambiente/resíduos, mobilidade, transparência e participação
+  - **H4 (12–18 meses):** Smart City/IoT, social/habitação/educação/cultura, frotas/ativos e interoperabilidade nacional/EU
+  - **H5 (18–24 meses):** IA assistiva com governação, gémeo digital municipal e escala intermunicipal/CIM
+
+---
+
+## Domínio 1 — Portal do Cidadão & Comunicação Pública
+
+| Capacidade | Estado | Prioridade | Horizonte | Descrição |
+|---|---|---|---|---|
+| Avisos e editais públicos com severidade | ✅ Disponível | P0 | H1 | Publicação com `info`, `warning`, `danger`, vigência e autoria |
+| Documentos públicos com download assinado | ✅ Disponível | P0 | H1 | Biblioteca categorizada com URLs assinados de curto prazo |
+| Contactos de emergência e morada do município | ✅ Disponível | P0 | H1 | Apresentados publicamente quando configurados pelo administrador |
+| Identidade visual por município (logo, cores, fonte) | ✅ Disponível | P0 | H1 | Com validação de contraste WCAG 2.2 AA |
+| Portal público com pesquisa unificada | 📋 Planeado | P0 | H1 | Pesquisa em avisos, documentos, serviços, pontos de apoio, riscos e FAQ |
+| Banner global de alerta de proteção civil | 🟡 Parcial | P0 | H1 | Faixa destacada com timestamp, área afetada e orientações oficiais |
+| Diretório de Serviços Municipais (A–Z) | 📋 Planeado | P0 | H2 | Fichas por serviço: requisitos, taxas, prazos, horários e link de submissão |
+| Agenda Cultural, Desportiva e Institucional | 📋 Planeado | P1 | H2 | Calendário com filtros por freguesia, tema, acessibilidade e iCal |
+| Notícias, Comunicados e Galeria de Imprensa | 📋 Planeado | P1 | H2 | Fluxo editorial com rascunho, revisão, agendamento e arquivo histórico |
+| Subscrição de alertas por freguesia/tema | 📋 Planeado | P1 | H2 | Email, SMS, WhatsApp Business e Web Push com consentimento RGPD |
+| Guia de Perguntas Frequentes (FAQ) e Assistente | 📋 Planeado | P2 | H3 | Base de conhecimento pesquisável com revisão humana |
+| Microsites de Juntas de Freguesia | 📋 Planeado | P2 | H3 | Subdomínios ou secções delegadas com isolamento de permissões |
+| Página de estado dos serviços municipais | 📋 Planeado | P1 | H2 | Estado real de abastecimento, recolha, equipamentos e sistemas digitais |
+| Arquivo de editais e certidão de afixação | 📋 Planeado | P1 | H3 | Histórico imutável com hash, datas de publicação/retirada e PDF |
+| Modo de baixo consumo de dados / impressão | 📋 Planeado | P2 | H2 | Folha de estilo otimizada para emergência e conexões lentas |
+
+---
+
+## Domínio 2 — Atendimento ao Cidadão & "O Meu Município" (Open311)
+
+| Capacidade | Estado | Prioridade | Horizonte | Descrição |
+|---|---|---|---|---|
+| Reporte de anomalias na via pública (311) | 📋 Planeado | P0 | H2 | Iluminação, buracos, resíduos, árvores, água, sinalização, ruído, vandalismo |
+| Geolocalização e fotos no reporte | 📋 Planeado | P0 | H2 | Pin no mapa, GPS, múltiplas fotos com remoção de metadados EXIF |
+| Deduplicação espacial de reportes | 📋 Planeado | P1 | H2 | Agrupar automaticamente alertas semelhantes próximos e somar "também vi" |
+| Acompanhamento público por código e mapa | 📋 Planeado | P1 | H2 | Timeline pública anonimizada: submetido → em triagem → encaminhado → resolvido |
+| Balcão Único Digital (Requerimentos) | 📋 Planeado | P0 | H2 | Formulários dinâmicos versionados, rascunhos, anexos e comprovativo PDF |
+| Autenticação de cidadão (Chave Móvel Digital / OIDC) | 📋 Planeado | P0 | H2 | Separação estrita entre contas de cidadão e contas de funcionários |
+| Agendamento de atendimento presencial e vídeo | 📋 Planeado | P1 | H2 | Marcações por balcão, fila virtual, check-in por QR e lembretes SMS/email |
+| Pagamentos municipais (MB / MB Way / Ref. / Cartão) | 📋 Planeado | P1 | H3 | Taxas de licenciamento, mercados, cemitérios, desporto e água |
+| Gestão de Reclamações, Sugestões e Elogios | 📋 Planeado | P1 | H2 | SLA legal, encaminhamento por unidade orgânica e métricas de resposta |
+| Sondagens e questionários de satisfação (CSAT) | 📋 Planeado | P2 | H3 | Inquérito automático pós-fecho de pedido ou atendimento |
+| Caixa de notificações e mensagens bidirecionais | 📋 Planeado | P1 | H2 | Pedido de elementos em falta com prazo e registo auditável |
+| Procuração e representação de empresas/entidades | 📋 Planeado | P2 | H3 | Submissão em nome de empresas, associações ou familiares |
+| Integração API Open311 v2 | 📋 Planeado | P2 | H3 | Interoperabilidade com apps móveis e parceiros cívicos |
+
+---
+
+## Domínio 3 — Proteção Civil, Emergência & Operações de Campo
+
+| Capacidade | Estado | Prioridade | Horizonte | Descrição |
+|---|---|---|---|---|
+| Registo e ciclo de vida de ocorrências | ✅ Disponível | P0 | H1 | Estados, severidade, versão otimista e histórico de transições |
+| Feed operacional em tempo real (WebSocket) | ✅ Disponível | P0 | H1 | Notificações tenant-scoped com reconciliação pela API |
+| Gestão de meios e afetação a ocorrências | ✅ Disponível | P0 | H1 | Estado disponível/alocado/fora de serviço e histórico de despacho |
+| Catálogo de pontos de apoio (abrigos, saúde, etc.) | ✅ Disponível | P0 | H1 | Listagem pública agrupada e gestão interna com coordenadas |
+| Catálogo de riscos municipais | ✅ Disponível | P0 | H1 | Riscos públicos e gestão interna com níveis e mitigação |
+| Filtros, pesquisa, ordenação e vista Kanban/Tabela | 🟡 Parcial | P0 | H1 | Incluído no novo front-end `apps/portal` com paginação server-side no roadmap |
+| Diário de operações (log cronológico estruturado) | 📋 Planeado | P0 | H2 | Notas, decisões, anexos, menções a utilizadores e exportação PDF para pós-ação |
+| Planos de Emergência (PMEPC, incêndio, cheias) | 📋 Planeado | P0 | H2 | Ativação por níveis (alerta, contingência, emergência) e checklists por cargo |
+| Sala de Crise / Centro de Operações Municipal (COM) | 📋 Planeado | P1 | H2 | Modo wallboard de alto contraste, turnos, organograma de comando e briefing |
+| Alertas CAP (Common Alerting Protocol 1.2) | 📋 Planeado | P1 | H2 | Interoperabilidade com sistemas nacionais e europeus de aviso à população |
+| Gestão de Turnos, Escalas e Prontidão | 📋 Planeado | P1 | H3 | Bombeiros municipais, polícia municipal, sapadores e voluntariado |
+| Gestão de Abrigos e Vagas em Tempo Real | 📋 Planeado | P1 | H2 | Lotação, acessibilidade, camas, animais de companhia e bens essenciais |
+| Gestão de Logística Humanitária e Donativos | 📋 Planeado | P2 | H3 | Armazéns, kits de emergência, validades, distribuição e rastreio |
+| Gestão de Voluntariado de Proteção Civil | 📋 Planeado | P2 | H3 | Registo, certificações, seguros, mobilização e horas de serviço |
+| Relatórios Pós-Incidente (After-Action Review) | 📋 Planeado | P1 | H3 | Linha temporal, tempos médios de resposta, lições aprendidas e anexos |
+| Meteorologia, Risco de Incêndio e Hidrometria | 📋 Planeado | P1 | H2 | Feeds oficiais IPMA, níveis de rios/barragens, qualidade do ar e alertas |
+| Reunião automática de contactos vulneráveis | 📋 Planeado | P2 | H4 | Com base legal/consentimento: planos de evacuação para cidadãos dependentes |
+| Modo offline de campo (PWA + sincronização) | 📋 Planeado | P1 | H3 | Consulta de ocorrências, checklists e registo de notas sem rede móvel |
+| Rastreamento GPS opcional de meios e equipas | 📋 Planeado | P2 | H3 | Com privacidade por turno, geocercas e alertas de segurança do trabalhador |
+
+---
+
+## Domínio 4 — SIG Municipal, Território & Urbanismo
+
+| Capacidade | Estado | Prioridade | Horizonte | Descrição |
+|---|---|---|---|---|
+| Camadas geoespaciais tenant-scoped e vector tiles MVT | ✅ Disponível | P0 | H1 | PostGIS + endpoint de viewport e tiles vetoriais |
+| Avaliações territoriais assíncronas com desenho de polígono | ✅ Disponível | P0 | H1 | Pipeline durável com worker justo por inquilino e deteção de sobreposições |
+| Mapa público interativo (sem exigir login) | 🟡 Parcial | P0 | H1 | Nova rota pública `/mapa` em `apps/portal` com pontos de apoio e riscos |
+| UI de importação de GeoJSON / Shapefile / GeoPackage | 📋 Planeado | P0 | H1 | Assistente de validação, CRS/ETRS89 (PT-TM06), pré-visualização e progresso |
+| Mapa de base configurável + ortofotomapas DGT | 📋 Planeado | P0 | H1 | Suporte para OSM/PMTiles offline, WMS/WMTS e alternância claro/satélite/topográfico |
+| Consulta de PDM / Plantas de Ordenamento e Condicionantes | 📋 Planeado | P0 | H2 | Emissão automática de planta de localização e extratos regulamentares em PDF |
+| Licenciamento Urbanístico e Obras Particulares | 📋 Planeado | P1 | H3 | RJUE: comunicação prévia, licenciamento, vistorias, prazos e taxas |
+| Fiscalização Municipal e Autos de Contraordenação | 📋 Planeado | P1 | H3 | App móvel com fotos geolocalizadas, prazos, notificações e seguimento jurídico |
+| Gestão de Toponímia e Números de Polícia | 📋 Planeado | P1 | H3 | Atribuição, alteração, histórico de ruas e sincronização com CTT/cadastro |
+| Cadastro Patrimonial e Terrenos Municipais | 📋 Planeado | P1 | H3 | Parcelas, confrontações, ónus, arrendamentos e estado de conservação |
+| Análise de Rede (isócronas, rotas e cobertura) | 📋 Planeado | P2 | H4 | Distância a escolas, farmácias, abrigos, hidrantes e centros de saúde |
+| Comparador temporal de ortofotomapas (swipe) | 📋 Planeado | P2 | H4 | Deteção visual de expansão urbana, alterações florestais e obras ilegais |
+| Publicação WMS / WFS / OGC API Features | 📋 Planeado | P2 | H4 | Conformidade INSPIRE / SNIG para organismos públicos e cidadãos |
+| Modelos 3D / Gémeo Digital Urbano (CityGML / 3D Tiles) | 📋 Planeado | P3 | H5 | Estudos de sombreamento, impacto visual e simulação de cheias |
+
+---
+
+## Domínio 5 — Mobilidade, Transportes & Espaço Público
+
+| Capacidade | Estado | Prioridade | Horizonte | Descrição |
+|---|---|---|---|---|
+| Cortes de estrada e condicionamentos de trânsito | 📋 Planeado | P0 | H2 | Datas, desvios no mapa, motivo (obras/evento/emergência) e aviso automático |
+| Transportes públicos (GTFS / GTFS-RT) | 📋 Planeado | P1 | H3 | Horários, paragens, posição em tempo real e alertas de perturbação |
+| Estacionamento municipal e zonas tarifadas | 📋 Planeado | P1 | H3 | Vagas em tempo real, dísticos de residente, parques e pagamentos |
+| Mobilidade suave (ciclovias, bike-sharing, pontos EV) | 📋 Planeado | P2 | H3 | Mapa de rede ciclável, carregadores elétricos e disponibilidade |
+| Transporte escolar e a pedido (zonas rurais) | 📋 Planeado | P2 | H4 | Rotas, reservas telefónicas/app e acessibilidade para mobilidade reduzida |
+| Gestão de obras na via pública (coordenação) | 📋 Planeado | P1 | H3 | Evitar reaberturas repetidas da mesma rua entre água, gás, telecom e câmara |
+| Ocupação de espaço público (esplanadas, feiras, andaimes) | 📋 Planeado | P1 | H3 | Pedidos online, plantas, licenças com QR para fiscalização e renovações |
+| Iluminação pública inteligente e semáforos | 📋 Planeado | P2 | H4 | Inventário de luminárias, reportes de avaria, consumo LED e regulação horária |
+| Acessibilidade urbana (barreiras, rampas, passadeiras) | 📋 Planeado | P1 | H3 | Mapa inclusivo de rotas acessíveis e plano de eliminação de barreiras |
+
+---
+
+## Domínio 6 — Ambiente, Resíduos, Água & Energia
+
+| Capacidade | Estado | Prioridade | Horizonte | Descrição |
+|---|---|---|---|---|
+| Calendário de recolha de resíduos por rua/freguesia | 📋 Planeado | P0 | H2 | Indiferenciado, reciclagem, biorresíduos, monstros e alertas de alteração |
+| Mapa de ecopontos, oleões, pilhas e ecocentros | 📋 Planeado | P1 | H2 | Estado de enchimento (quando IoT disponível), morada e tipos aceites |
+| Pedido de recolha de monos / resíduos verdes | 📋 Planeado | P0 | H2 | Agendamento online, seleção de itens, foto opcional e janela horária |
+| Gestão de limpeza urbana e espaços verdes | 📋 Planeado | P1 | H3 | Planos de varredura, rega, podas, manutenção de parques e ordens de trabalho |
+| Bem-estar animal e adoção municipal (CRO) | 📋 Planeado | P1 | H3 | Animais disponíveis, perdidos/achados, esterilizações e marcações |
+| Monitorização de água, saneamento e cortes | 📋 Planeado | P1 | H3 | Avisos de interrupção, qualidade da água, leituras de contador e fugas |
+| Eficiência energética e comunidades de energia | 📋 Planeado | P2 | H4 | Consumos por edifício municipal, painéis solares, autoconsumo e CO₂ evitado |
+| Gestão florestal, faixas de combustível e queimadas | 📋 Planeado | P0 | H2 | Pedidos de queima/queimada, estado ICNF, cadastro de limpeza e alertas |
+| Sensores ambientais e qualidade do ar/ruído | 📋 Planeado | P2 | H4 | Estações IoT, séries temporais, limiares legais e publicação em dados abertos |
+| Biodiversidade, pragas e espécies invasoras | 📋 Planeado | P2 | H4 | Reportes cidadãos (ex.: vespa velutina), campanhas e monitorização costeira/fluvial |
+| Adaptação climática e ilhas de calor | 📋 Planeado | P3 | H5 | Mapas térmicos, refúgios climáticos e planeamento de arborização |
+
+---
+
+## Domínio 7 — Transparência, Participação Cívica & Governação
+
+| Capacidade | Estado | Prioridade | Horizonte | Descrição |
+|---|---|---|---|---|
+| Registo de auditoria interno | ✅ Disponível | P0 | H1 | Eventos persistidos e consultáveis por administradores |
+| Portal da Transparência Municipal | 📋 Planeado | P0 | H2 | Orçamento, execução, dívida, contratos públicos, subsídios e RH agregados |
+| Atas, Ordens do Dia e Deliberações (CM / AM) | 📋 Planeado | P0 | H2 | Reuniões de Câmara e Assembleia Municipal com vídeo, votações e documentos |
+| Orçamento Participativo | 📋 Planeado | P1 | H3 | Submissão de propostas, validação técnica, votação segura e rastreio de obras |
+| Consultas Públicas e Debates | 📋 Planeado | P1 | H3 | Comentários associados a documentos/mapas (ex.: revisão do PDM) com moderação |
+| Portal de Dados Abertos (DCAT-AP / CKAN) | 📋 Planeado | P1 | H3 | Conjuntos de dados em CSV/JSON/GeoJSON, licença aberta, API e metadados |
+| Indicadores de Desempenho (KPIs / ODS ONU) | 📋 Planeado | P2 | H3 | Metas anuais, evolução trimestral e alinhamento com ODS / Plano Municipal |
+| Contratação Pública e Fornecedores | 📋 Planeado | P2 | H4 | Ligação ao portal BASE, concursos, adjudicações, prazos e execução contratual |
+| Canal de Denúncias (RGPC / Lei 93/2021) | 📋 Planeado | P1 | H3 | Submissão anónima/confidencial, encriptação ponta-a-ponta e prazos legais |
+| Carta de Compromissos e Execução de Programa | 📋 Planeado | P2 | H4 | Painel público de projetos municipais com georreferenciação e estado financeiro |
+| Integridade e Pedido de Acesso a Informação (LADA) | 📋 Planeado | P2 | H4 | Workflow com prazos legais de resposta e anonimização de dados pessoais |
+
+---
+
+## Domínio 8 — Ação Social, Habitação, Educação, Cultura & Economia
+
+| Capacidade | Estado | Prioridade | Horizonte | Descrição |
+|---|---|---|---|---|
+| Apoio Social e Acompanhamento de Processos | 📋 Planeado | P1 | H3 | Acesso altamente restrito, benefícios, banco alimentar, teleassistência e encaminhamento |
+| Habitação Municipal e Renda Apoiada | 📋 Planeado | P1 | H3 | Candidaturas, lista ordenada, fogos, manutenção, contratos e programas jovens |
+| Educação (Inscrições, Refeições, AEC, Transportes) | 📋 Planeado | P1 | H3 | Portal do encarregado de educação, reservas, alergias e faturas |
+| Bibliotecas, Museus, Teatros e Desporto | 📋 Planeado | P1 | H3 | Reservas de espaços/campos, bilheteira, inscrições em aulas e empréstimos |
+| Associativismo e Apoio a Coletividades | 📋 Planeado | P1 | H3 | Diretório de associações, candidaturas a subsídios e prestação de contas |
+| Saúde Local e Rede de Cuidados / Farmácias | 📋 Planeado | P2 | H3 | Centros de saúde, farmácias de serviço, campanhas de vacinação e rastreios |
+| Turismo, Património e Rotas Culturais | 📋 Planeado | P2 | H4 | Pontos de interesse, percursos pedestres GPX, alojamentos e guia multilingue |
+| Comércio Local, Feiras, Mercados e Emprego | 📋 Planeado | P2 | H4 | Licenças de bancas, bolsa de lojas vagas, eventos de mercado e oportunidades |
+| Apoio ao Investidor e Empresas (Balcão do Empreendedor) | 📋 Planeado | P2 | H4 | Zonas industriais, incentivos fiscais, licenciamento económico e estatísticas |
+| Gestão de Cemitérios Municipais | 📋 Planeado | P2 | H4 | Jazigos, inumações, concessões, renovações e localização no mapa |
+
+---
+
+## Domínio 9 — Backoffice Operacional, Ativos, Frotas & Work Orders
+
+| Capacidade | Estado | Prioridade | Horizonte | Descrição |
+|---|---|---|---|---|
+| Gestão de equipa e papéis (RBAC por inquilino) | ✅ Disponível | P0 | H1 | Convites, alteração de papéis, remoção com auditoria |
+| Perfil institucional e branding por município | ✅ Disponível | P0 | H1 | Contactos, notas internas privadas, idioma e identidade visual |
+| Ordens de Trabalho (Work Orders) e Manutenção | 📋 Planeado | P0 | H2 | Ligação automática de reportes 311 e ocorrências a equipas de obra/manutenção |
+| Inventário de Ativos Municipais (EAM/CMMS) | 📋 Planeado | P1 | H3 | Edifícios, viaturas, geradores, hidrantes, parques, escolas e manutenção preventiva |
+| Gestão de Frotas e Combustível | 📋 Planeado | P1 | H3 | Inspeções, seguros, revisões, consumo, reservas internas e alertas |
+| Gestão de Armazéns, Stocks e Materiais | 📋 Planeado | P2 | H4 | Entradas/saídas, custos por ordem de trabalho e limiares de reposição |
+| Gestão Documental Eletrónica (GED) e Arquivo | 🟡 Parcial | P1 | H2 | Hoje suporta upload e visibilidade; evoluir para pastas, versões, OCR, retenção e assinatura digital |
+| Workflow e Assinatura Digital Qualificada | 📋 Planeado | P1 | H3 | Aprovações internas, despachos, carimbo temporal e assinatura (CMD / eIDAS) |
+| Tesouraria, Taxas e Conciliação Bancária | 📋 Planeado | P2 | H4 | Integração ERP/SNC-AP, faturas, planos prestacionais e cobrança coerciva |
+| Gestão de Contratos e Alertas de Renovação | 📋 Planeado | P2 | H3 | Prazos, garantias, gestores de contrato, faturas associadas e avisos |
+| Portal do Trabalhador Municipal | 📋 Planeado | P2 | H4 | Turnos, férias, formação, comunicados internos e reportes de segurança no trabalho |
+| Business Intelligence e Relatórios Agendados | 📋 Planeado | P1 | H3 | Dashboards exportáveis em PDF/CSV/Excel, KPIs de SLA e envio semanal automático |
+
+---
+
+## Domínio 10 — Plataforma SaaS, Multi-Tenancy, Segurança & Interoperabilidade
+
+| Capacidade | Estado | Prioridade | Horizonte | Descrição |
+|---|---|---|---|---|
+| Isolamento RLS por inquilino em todas as BD | ✅ Disponível | P0 | H1 | PostgreSQL com papel restrito e resolução server-side |
+| Administração global de municípios (suspender/ativar) | ✅ Disponível | P0 | H1 | Separada explicitamente da administração de inquilino |
+| Escalamento justo de tarefas assíncronas (worker) | ✅ Disponível | P0 | H1 | Quotas e bulkhead por inquilino (ADR-0011) |
+| 53 catálogos de idiomas + RTL em `apps/web` | 🟡 Parcial | P1 | H2 | `en-GB` e `pt-PT` revistos; 51 em revisão nativa pendente |
+| Autenticação forte (MFA/TOTP, WebAuthn/Passkeys, SSO) | 📋 Planeado | P0 | H2 | Obrigatória para administradores de plataforma e proteção civil |
+| Gestão de sessões ativas e revogação seletiva | 📋 Planeado | P1 | H2 | Lista de dispositivos por utilizador e término remoto |
+| Encriptação por campo para dados sensíveis (RGPD) | 📋 Planeado | P0 | H2 | Especialmente ação social, contactos vulneráveis e canal de denúncias |
+| Direitos RGPD automatizados (portabilidade, esquecimento, consentimentos) | 📋 Planeado | P0 | H2 | Painel DPO, prazos legais e registo de atividades de tratamento |
+| Provisionamento self-service / onboarding assistido | 📋 Planeado | P1 | H3 | Wizard de criação de município, domínios TLS, DNS e importação inicial |
+| Domínios personalizados (custom domains) por câmara | 📋 Planeado | P1 | H2 | Gestão automatizada de certificados e verificação de DNS |
+| Escala intermunicipal (CIM / federação de municípios) | 📋 Planeado | P2 | H4 | Partilha controlada e consentida de meios/camadas entre municípios vizinhos em emergência |
+| Conectores nacionais/europeus | 📋 Planeado | P1 | H3–H4 | Autenticação.gov (CMD), iAP/AMA, Portal BASE, IPMA, DGT, ICNF, ANEPC, SNIG/INSPIRE, ERP municipais |
+| Webhooks de saída assinados (HMAC) e API pública OAuth2 | 📋 Planeado | P1 | H3 | Integração com fornecedores externos e parceiros cívicos |
+| Notificações fiáveis (Email, SMS, Push, WhatsApp) | 📋 Planeado | P0 | H2 | Templates por idioma, throttling, bounce handling e registo de entrega |
+| Retenção, backups testados e recuperação de desastre (DR) | 📋 Planeado | P0 | H1 | Testes trimestrais de restauro por serviço, RPO/RTO definidos |
+| Observabilidade completa (OTel, métricas, alertas SLO) | 🟡 Parcial | P0 | H1 | Dashboards Grafana, alertas de latência/erro/fila DLQ e tracing distribuído |
+| Testes de carga, caos e acessibilidade contínua | 🟡 Parcial | P0 | H1 | Playwright + axe-core, testes k6/load existentes, revisão manual com leitor de ecrã |
+| App móvel nativa / PWA instalável (Cidadão + Campo) | 📋 Planeado | P1 | H3 | Offline-first, notificações push, câmara, GPS e autenticação biométrica |
+| Copiloto de IA municipal com governação | 📋 Planeado | P3 | H5 | Resumo de atas/editais, triagem assistida de reportes, tradução assistida e pesquisa RAG — sempre com revisão humana e auditoria |
+
+---
+
+## Sequenciamento Recomendado (Próximas Entregas Concretas)
+
+### Fase 1 — Consolidação & Novo Front-End (Imediato · H1)
+1. Adotar `apps/portal` como novo front-end de referência (ou migrar os seus componentes e sistema de design para substituir `apps/web` após aprovação e atualização dos snapshots visuais).
+2. Corrigir falhas silenciosas nos clientes BFF (distinguir **erro/indisponível** de **lista vazia** em todo o stack).
+3. Implementar ciclo de refresh/backoff limitado em `useRealtime` e multiplexar tópicos num único WebSocket por sessão.
+4. Corrigir bidi RTL (`<bdi dir="ltr">`) em telefones, emails, URLs, códigos e coordenadas; adicionar fuso horário configurável por município (`Europe/Lisbon` por omissão em PT).
+5. Adicionar mapa base configurável e UI de importação GeoJSON/CSV no serviço geoespacial.
+6. Publicar testes E2E Playwright e axe-core para `apps/portal` com stack completo ativo.
+
+### Fase 2 — Balcão Cívico & Sala de Operações (H2)
+1. **Reportes 311 + Balcão Único** (submissão pública, fotos, pin no mapa, tracking por código, SLA e triagem).
+2. **Diário de Operações & Planos de Emergência** (checklists, anexos, histórico de decisões, alertas multicanal Email/SMS/Push).
+3. **Agendamentos & Notificações** (atendimento presencial, filas, subscrição por freguesia/tema).
+4. **MFA/Passkeys & Conformidade RGPD** (painel DPO, consentimentos e exportação de dados).
+5. **Calendário de Resíduos & Recolha de Monos** (impacto imediato no uso diário pelos munícipes).
+
+### Fase 3 — Governação, Urbanismo & Transparência (H3)
+1. **Portal da Transparência & Dados Abertos (DCAT-AP)** + **Atas/Deliberações**.
+2. **Orçamento Participativo & Consultas Públicas**.
+3. **Ordens de Trabalho (Work Orders) & Fiscalização Municipal**.
+4. **Pagamentos Municipais & Licenciamento / Ocupação de Espaço Público**.
+5. **App PWA / Campo Offline** e **Canal de Denúncias encriptado**.
+
+### Fase 4 — Município Inteligente & Intermunicipal (H4–H5)
+1. **EAM/Ativos, Frotas, Armazéns** e **Ação Social/Habitação/Educação/Cultura**.
+2. **Integração IoT (água, ar, ruído, estacionamento, resíduos, iluminação)** via pipeline assíncrono durável.
+3. **Interoperabilidade nacional/europeia** (CMD, BASE, IPMA, DGT, ICNF, SNIG/INSPIRE, CAP, Open311, GTFS).
+4. **Federação Intermunicipal (CIM)** com partilha controlada de recursos e layers em emergências regionais.
+5. **IA Assistiva Auditável** (RAG sobre regulamentos/atas, triagem sugerida e resumos com revisão humana obrigatória).
+
+---
+
+## Métricas de Sucesso do Produto
+
+| Dimensão | Indicador | Meta Inicial |
+|---|---|---|
+| Experiência Cidadão | Tempo para encontrar contacto/aviso/abrigo | < 10 s (mobile e desktop) |
+| Acessibilidade | Violações WCAG 2.2 AA sérias/críticas | 0 em todas as rotas principais |
+| Fiabilidade Operacional | Falsos "sem dados" em falha de serviço | 0 (estado degradado explícito) |
+| Tempo Real | Latência de invalidação UI após evento | < 1,5 s (p95) |
+| Performance Web | LCP em 4G mobile (portal público) | < 2,5 s |
+| Isolamento Multi-Inquilino | Fugas entre inquilinos em testes automatizados | 0 |
+| Adoção Municipal | Resolução de reportes 311 dentro do SLA | ≥ 85% |
