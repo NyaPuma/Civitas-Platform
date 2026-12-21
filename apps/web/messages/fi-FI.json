@@ -69,7 +69,8 @@
     "offlineUpdates": "Reaaliaikaiset päivitykset offline-tilassa – yhdistetään uudelleen",
     "liveAvailability": "Reaaliaikaiset saatavuuspäivitykset",
     "liveLayers": "Reaaliaikaiset tasopäivitykset",
-    "liveAssessments": "Reaaliaikaiset arviointipäivitykset"
+    "liveAssessments": "Reaaliaikaiset arviointipäivitykset",
+    "liveMapUpdates": "Reaaliaikaisen kartan päivitykset"
   },
   "nav": {
     "home": "Etusivu",
@@ -296,6 +297,15 @@
       "completed": "Valmis",
       "failed": "Epäonnistui"
     }
+  },
+  "liveMap": {
+    "title": "Reaaliaikainen kartta",
+    "body": "Tämän kunnan julkaistut hälytykset ja sulkemiset, päivittyvät tapahtumien mukaan.",
+    "registerTitle": "Tapahtuu nyt",
+    "noPins": "Kartalla ei ole juuri nyt mitään.",
+    "canvasLabel": "Vuorovaikutteinen reaaliaikainen kartta. Kartan vieressä oleva luettelo on saavutettava vaihtoehto.",
+    "updatedAt": "Päivitetty {date} UTC",
+    "loadFailed": "Reaaliaikaista karttaa ei voitu ladata juuri nyt."
   },
   "territorial": {
     "title": "Alueelliset arvioinnit",

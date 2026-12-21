@@ -69,7 +69,8 @@
     "offlineUpdates": "Përditësimet në kohë reale janë jashtë linje – po rilidhet",
     "liveAvailability": "Përditësime të disponueshmërisë në kohë reale",
     "liveLayers": "Përditësime të shtresave në kohë reale",
-    "liveAssessments": "Përditësime të vlerësimeve në kohë reale"
+    "liveAssessments": "Përditësime të vlerësimeve në kohë reale",
+    "liveMapUpdates": "Përditësimet e hartës së drejtpërdrejtë"
   },
   "nav": {
     "home": "Kryefaqja",
@@ -296,6 +297,15 @@
       "completed": "Përfunduar",
       "failed": "Dështuar"
     }
+  },
+  "liveMap": {
+    "title": "Harta e drejtpërdrejtë",
+    "body": "Paralajmërimet dhe mbylljet e publikuara të kësaj komune, përditësohen ndërsa ndodhin.",
+    "registerTitle": "Po ndodh tani",
+    "noPins": "Momentalisht nuk shfaqet asgjë në hartë.",
+    "canvasLabel": "Hartë interaktive e drejtpërdrejtë. Lista pranë hartës është alternativa e aksesueshme.",
+    "updatedAt": "Përditësuar {date} UTC",
+    "loadFailed": "Harta e drejtpërdrejtë nuk u ngarkua dot në këtë moment."
   },
   "territorial": {
     "title": "Vlerësime territoriale",

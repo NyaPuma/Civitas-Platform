@@ -69,7 +69,8 @@
     "offlineUpdates": "Tiešraides atjauninājumi bezsaistē – atkārtoti savienojas",
     "liveAvailability": "Tiešsaistes pieejamības atjauninājumi",
     "liveLayers": "Tiešsaistes slāņu atjauninājumi",
-    "liveAssessments": "Tiešsaistes novērtējumu atjauninājumi"
+    "liveAssessments": "Tiešsaistes novērtējumu atjauninājumi",
+    "liveMapUpdates": "Tiešraides kartes atjauninājumi"
   },
   "nav": {
     "home": "Sākums",
@@ -296,6 +297,15 @@
       "completed": "Pabeigts",
       "failed": "Neizdevās"
     }
+  },
+  "liveMap": {
+    "title": "Tiešraides karte",
+    "body": "Šīs pašvaldības publicētie brīdinājumi un slēgšanas, atjauninās notikumu gaitā.",
+    "registerTitle": "Notiek tagad",
+    "noPins": "Pašlaik kartē nekas netiek rādīts.",
+    "canvasLabel": "Interaktīva tiešraides karte. Karte blakus esošais saraksts ir pieejamā alternatīva.",
+    "updatedAt": "Atjaunināts {date} UTC",
+    "loadFailed": "Tiešraides karti šobrīd neizdevās ielādēt."
   },
   "territorial": {
     "title": "Teritoriālie novērtējumi",

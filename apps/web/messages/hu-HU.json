@@ -69,7 +69,8 @@
     "offlineUpdates": "Élő frissítések kapcsolat nélkül – újracsatlakozás",
     "liveAvailability": "Élő elérhetőségi frissítések",
     "liveLayers": "Élő rétegfrissítések",
-    "liveAssessments": "Élő értékelési frissítések"
+    "liveAssessments": "Élő értékelési frissítések",
+    "liveMapUpdates": "Élő térkép frissítései"
   },
   "nav": {
     "home": "Kezdőlap",
@@ -296,6 +297,15 @@
       "completed": "Befejezve",
       "failed": "Sikertelen"
     }
+  },
+  "liveMap": {
+    "title": "Élő térkép",
+    "body": "Ennek az önkormányzatnak a közzétett riasztásai és lezárásai, folyamatosan frissülnek.",
+    "registerTitle": "Most történik",
+    "noPins": "Jelenleg semmi sem jelenik meg a térképen.",
+    "canvasLabel": "Interaktív élő térkép. A térkép melletti lista a hozzáférhető alternatíva.",
+    "updatedAt": "Frissítve: {date} UTC",
+    "loadFailed": "Az élő térképet jelenleg nem sikerült betölteni."
   },
   "territorial": {
     "title": "Területi értékelések",

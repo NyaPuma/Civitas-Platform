@@ -69,7 +69,8 @@
     "offlineUpdates": "Ažuriranja uživo izvan mreže - ponovno povezivanje",
     "liveAvailability": "Ažuriranja dostupnosti uživo",
     "liveLayers": "Ažuriranja slojeva uživo",
-    "liveAssessments": "Ažuriranja procjena uživo"
+    "liveAssessments": "Ažuriranja procjena uživo",
+    "liveMapUpdates": "Ažuriranja karte uživo"
   },
   "nav": {
     "home": "Početna",
@@ -296,6 +297,15 @@
       "completed": "Dovršeno",
       "failed": "Neuspješno"
     }
+  },
+  "liveMap": {
+    "title": "Karta uživo",
+    "body": "Objavljena upozorenja i zatvaranja ove općine, ažuriraju se tijekom događanja.",
+    "registerTitle": "Događa se sada",
+    "noPins": "Trenutačno na karti nema ničega.",
+    "canvasLabel": "Interaktivna karta uživo. Popis pokraj karte pristupačna je alternativa.",
+    "updatedAt": "Ažurirano {date} UTC",
+    "loadFailed": "Kartu uživo trenutačno nije moguće učitati."
   },
   "territorial": {
     "title": "Teritorijalne procjene",

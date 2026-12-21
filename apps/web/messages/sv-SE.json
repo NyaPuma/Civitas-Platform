@@ -69,7 +69,8 @@
     "offlineUpdates": "Liveuppdateringar offline – återansluter",
     "liveAvailability": "Tillgänglighet i realtid",
     "liveLayers": "Lager i realtid",
-    "liveAssessments": "Bedömningar i realtid"
+    "liveAssessments": "Bedömningar i realtid",
+    "liveMapUpdates": "Uppdateringar av livekartan"
   },
   "nav": {
     "home": "Hem",
@@ -296,6 +297,15 @@
       "completed": "Klar",
       "failed": "Misslyckades"
     }
+  },
+  "liveMap": {
+    "title": "Livekarta",
+    "body": "Publicerade varningar och avstängningar för denna kommun, uppdateras löpande.",
+    "registerTitle": "Händer nu",
+    "noPins": "Ingenting visas på kartan just nu.",
+    "canvasLabel": "Interaktiv livekarta. Listan bredvid kartan är det tillgängliga alternativet.",
+    "updatedAt": "Uppdaterad {date} UTC",
+    "loadFailed": "Livekartan kunde inte läsas in just nu."
   },
   "territorial": {
     "title": "Territoriella bedömningar",

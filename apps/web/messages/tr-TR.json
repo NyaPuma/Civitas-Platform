@@ -69,7 +69,8 @@
     "offlineUpdates": "Canlı güncellemeler çevrimdışı - yeniden bağlanıyor",
     "liveAvailability": "Canlı kullanılabilirlik",
     "liveLayers": "Canlı katmanlar",
-    "liveAssessments": "Canlı değerlendirmeler"
+    "liveAssessments": "Canlı değerlendirmeler",
+    "liveMapUpdates": "Canlı harita güncellemeleri"
   },
   "nav": {
     "home": "Ana sayfa",
@@ -296,6 +297,15 @@
       "completed": "Tamamlandı",
       "failed": "Başarısız"
     }
+  },
+  "liveMap": {
+    "title": "Canlı harita",
+    "body": "Bu belediyenin yayımlanan uyarı ve kapanışları, olaylar yaşandıkça güncellenir.",
+    "registerTitle": "Şimdi oluyor",
+    "noPins": "Şu anda haritada hiçbir şey gösterilmiyor.",
+    "canvasLabel": "Etkileşimli canlı harita. Haritanın yanındaki liste erişilebilir alternatiftir.",
+    "updatedAt": "{date} UTC'de güncellendi",
+    "loadFailed": "Canlı harita şu anda yüklenemedi."
   },
   "territorial": {
     "title": "Bölgesel değerlendirmeler",

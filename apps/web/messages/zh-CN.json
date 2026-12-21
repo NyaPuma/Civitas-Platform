@@ -69,7 +69,8 @@
     "offlineUpdates": "实时更新离线 - 正在重新连接",
     "liveAvailability": "实时可用性更新",
     "liveLayers": "实时图层更新",
-    "liveAssessments": "实时评估更新"
+    "liveAssessments": "实时评估更新",
+    "liveMapUpdates": "实时地图更新"
   },
   "nav": {
     "home": "首页",
@@ -296,6 +297,15 @@
       "completed": "已完成",
       "failed": "失败"
     }
+  },
+  "liveMap": {
+    "title": "实时地图",
+    "body": "该市已发布的警报和关闭情况，随事件发生实时更新。",
+    "registerTitle": "正在发生",
+    "noPins": "目前地图上没有显示任何内容。",
+    "canvasLabel": "交互式实时地图。地图旁的列表是无障碍替代方案。",
+    "updatedAt": "已于 {date} UTC 更新",
+    "loadFailed": "目前无法加载实时地图。"
   },
   "territorial": {
     "title": "区域评估",

@@ -69,7 +69,8 @@
     "offlineUpdates": "Actualitzacions en directe fora de línia - s'està reconnectant",
     "liveAvailability": "Disponibilitat en directe",
     "liveLayers": "Actualitzacions de capes en directe",
-    "liveAssessments": "Actualitzacions d'avaluacions en directe"
+    "liveAssessments": "Actualitzacions d'avaluacions en directe",
+    "liveMapUpdates": "Actualitzacions del mapa en viu"
   },
   "nav": {
     "home": "Inici",
@@ -296,6 +297,15 @@
       "completed": "Completat",
       "failed": "Fallit"
     }
+  },
+  "liveMap": {
+    "title": "Mapa en viu",
+    "body": "Avisos i tancaments publicats d'aquest municipi, actualitzats a mesura que succeeixen.",
+    "registerTitle": "Passa ara",
+    "noPins": "Ara mateix no hi ha res al mapa.",
+    "canvasLabel": "Mapa en viu interactiu. La llista al costat del mapa és l'alternativa accessible.",
+    "updatedAt": "Actualitzat {date} UTC",
+    "loadFailed": "No s'ha pogut carregar el mapa en viu ara mateix."
   },
   "territorial": {
     "title": "Avaluacions territorials",

@@ -69,7 +69,8 @@
     "offlineUpdates": "Actualizări live offline – se reconectează",
     "liveAvailability": "Disponibilitate live",
     "liveLayers": "Actualizări de straturi live",
-    "liveAssessments": "Actualizări de evaluări live"
+    "liveAssessments": "Actualizări de evaluări live",
+    "liveMapUpdates": "Actualizări ale hărții în direct"
   },
   "nav": {
     "home": "Acasă",
@@ -296,6 +297,15 @@
       "completed": "Finalizat",
       "failed": "Eșuat"
     }
+  },
+  "liveMap": {
+    "title": "Hartă în direct",
+    "body": "Alerte și închideri publicate ale acestui municipiu, actualizate pe măsură ce se întâmplă.",
+    "registerTitle": "Se întâmplă acum",
+    "noPins": "Momentan nu se afișează nimic pe hartă.",
+    "canvasLabel": "Hartă în direct interactivă. Lista de lângă hartă este alternativa accesibilă.",
+    "updatedAt": "Actualizat {date} UTC",
+    "loadFailed": "Harta în direct nu a putut fi încărcată momentan."
   },
   "territorial": {
     "title": "Evaluări teritoriale",

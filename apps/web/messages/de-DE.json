@@ -69,7 +69,8 @@
     "offlineUpdates": "Live-Updates offline – erneuter Verbindungsaufbau",
     "liveAvailability": "Live-Updates zur Verfügbarkeit",
     "liveLayers": "Live-Updates zu Ebenen",
-    "liveAssessments": "Live-Updates zu Bewertungen"
+    "liveAssessments": "Live-Updates zu Bewertungen",
+    "liveMapUpdates": "Aktualisierungen der Live-Karte"
   },
   "nav": {
     "home": "Startseite",
@@ -296,6 +297,15 @@
       "completed": "Abgeschlossen",
       "failed": "Fehlgeschlagen"
     }
+  },
+  "liveMap": {
+    "title": "Live-Karte",
+    "body": "Veröffentlichte Warnungen und Sperrungen dieser Gemeinde, laufend aktualisiert.",
+    "registerTitle": "Gerade aktuell",
+    "noPins": "Gerade wird nichts auf der Karte angezeigt.",
+    "canvasLabel": "Interaktive Live-Karte. Die Liste neben der Karte ist die zugängliche Alternative.",
+    "updatedAt": "Aktualisiert {date} UTC",
+    "loadFailed": "Die Live-Karte konnte gerade nicht geladen werden."
   },
   "territorial": {
     "title": "Territoriale Bewertungen",

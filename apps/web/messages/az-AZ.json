@@ -69,7 +69,8 @@
     "offlineUpdates": "Canlı yeniləmələr oflayn - yenidən qoşulur",
     "liveAvailability": "Canlı mövcudluq yeniləmələri",
     "liveLayers": "Canlı qat yeniləmələri",
-    "liveAssessments": "Canlı qiymətləndirmə yeniləmələri"
+    "liveAssessments": "Canlı qiymətləndirmə yeniləmələri",
+    "liveMapUpdates": "Canlı xəritə yeniləmələri"
   },
   "nav": {
     "home": "Ana səhifə",
@@ -296,6 +297,15 @@
       "completed": "Tamamlandı",
       "failed": "Uğursuz"
     }
+  },
+  "liveMap": {
+    "title": "Canlı xəritə",
+    "body": "Bu bələdiyyənin dərc olunmuş xəbərdarlıqları və bağlanmaları, baş verdikcə yenilənir.",
+    "registerTitle": "İndi baş verənlər",
+    "noPins": "Hazırda xəritədə heç nə göstərilmir.",
+    "canvasLabel": "İnteraktiv canlı xəritə. Xəritənin yanındakı siyahı əlçatan alternativdir.",
+    "updatedAt": "{date} UTC-də yeniləndi",
+    "loadFailed": "Canlı xəritəni hazırda yükləmək mümkün olmadı."
   },
   "territorial": {
     "title": "Ərazi qiymətləndirmələri",

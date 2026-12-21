@@ -69,7 +69,8 @@
     "offlineUpdates": "Pembaruan langsung luring - menghubungkan ulang",
     "liveAvailability": "Pembaruan ketersediaan langsung",
     "liveLayers": "Pembaruan lapisan langsung",
-    "liveAssessments": "Pembaruan penilaian langsung"
+    "liveAssessments": "Pembaruan penilaian langsung",
+    "liveMapUpdates": "Pembaruan peta langsung"
   },
   "nav": {
     "home": "Beranda",
@@ -296,6 +297,15 @@
       "completed": "Selesai",
       "failed": "Gagal"
     }
+  },
+  "liveMap": {
+    "title": "Peta langsung",
+    "body": "Peringatan dan penutupan yang diterbitkan oleh kotamadya ini, diperbarui saat terjadi.",
+    "registerTitle": "Terjadi sekarang",
+    "noPins": "Saat ini tidak ada apa pun di peta.",
+    "canvasLabel": "Peta langsung interaktif. Daftar di samping peta adalah alternatif yang dapat diakses.",
+    "updatedAt": "Diperbarui {date} UTC",
+    "loadFailed": "Peta langsung tidak dapat dimuat saat ini."
   },
   "territorial": {
     "title": "Penilaian wilayah",

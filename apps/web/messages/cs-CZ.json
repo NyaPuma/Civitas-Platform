@@ -69,7 +69,8 @@
     "offlineUpdates": "Živé aktualizace offline – opětovné připojování",
     "liveAvailability": "Živá dostupnost",
     "liveLayers": "Živé aktualizace vrstev",
-    "liveAssessments": "Živé aktualizace hodnocení"
+    "liveAssessments": "Živé aktualizace hodnocení",
+    "liveMapUpdates": "Aktualizace živé mapy"
   },
   "nav": {
     "home": "Domů",
@@ -296,6 +297,15 @@
       "completed": "Dokončeno",
       "failed": "Nezdařilo se"
     }
+  },
+  "liveMap": {
+    "title": "Živá mapa",
+    "body": "Zveřejněná upozornění a uzavírky této obce, aktualizované průběžně.",
+    "registerTitle": "Děje se teď",
+    "noPins": "Na mapě teď nic není.",
+    "canvasLabel": "Interaktivní živá mapa. Seznam vedle mapy je přístupnou alternativou.",
+    "updatedAt": "Aktualizováno {date} UTC",
+    "loadFailed": "Živou mapu se teď nepodařilo načíst."
   },
   "territorial": {
     "title": "Územní hodnocení",

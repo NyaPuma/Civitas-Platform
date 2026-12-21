@@ -69,7 +69,8 @@
     "offlineUpdates": "Posodobitve v živo so brez povezave – ponovno povezovanje",
     "liveAvailability": "Posodobitve razpoložljivosti v živo",
     "liveLayers": "Posodobitve slojev v živo",
-    "liveAssessments": "Posodobitve presoj v živo"
+    "liveAssessments": "Posodobitve presoj v živo",
+    "liveMapUpdates": "Posodobitve zemljevida v živo"
   },
   "nav": {
     "home": "Domov",
@@ -296,6 +297,15 @@
       "completed": "Zaključeno",
       "failed": "Neuspešno"
     }
+  },
+  "liveMap": {
+    "title": "Zemljevid v živo",
+    "body": "Objavljena opozorila in zaprtja te občine, se posodabljajo sproti.",
+    "registerTitle": "Dogaja se zdaj",
+    "noPins": "Trenutno na zemljevidu ni ničesar.",
+    "canvasLabel": "Interaktivni zemljevid v živo. Seznam ob zemljevidu je dostopna alternativa.",
+    "updatedAt": "Posodobljeno {date} UTC",
+    "loadFailed": "Zemljevida v živo trenutno ni bilo mogoče naložiti."
   },
   "territorial": {
     "title": "Prostorske presoje",

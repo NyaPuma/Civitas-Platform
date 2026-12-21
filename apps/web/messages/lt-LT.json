@@ -69,7 +69,8 @@
     "offlineUpdates": "Tiesioginiai atnaujinimai neprisijungę – jungiamasi iš naujo",
     "liveAvailability": "Tiesioginiai prieinamumo atnaujinimai",
     "liveLayers": "Tiesioginiai sluoksnių atnaujinimai",
-    "liveAssessments": "Tiesioginiai vertinimų atnaujinimai"
+    "liveAssessments": "Tiesioginiai vertinimų atnaujinimai",
+    "liveMapUpdates": "Tiesioginio žemėlapio naujinimai"
   },
   "nav": {
     "home": "Pradžia",
@@ -296,6 +297,15 @@
       "completed": "Baigta",
       "failed": "Nepavyko"
     }
+  },
+  "liveMap": {
+    "title": "Tiesioginis žemėlapis",
+    "body": "Šios savivaldybės paskelbti įspėjimai ir uždarymai, atnaujinami įvykiams vykstant.",
+    "registerTitle": "Vyksta dabar",
+    "noPins": "Šiuo metu žemėlapyje nieko nerodoma.",
+    "canvasLabel": "Interaktyvus tiesioginis žemėlapis. Šalia žemėlapio esantis sąrašas yra pasiekiama alternatyva.",
+    "updatedAt": "Atnaujinta {date} UTC",
+    "loadFailed": "Tiesioginio žemėlapio dabar nepavyko įkelti."
   },
   "territorial": {
     "title": "Teritoriniai vertinimai",

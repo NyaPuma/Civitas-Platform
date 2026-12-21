@@ -69,7 +69,8 @@
     "offlineUpdates": "Direkteoppdateringer frakoblet - kobler til på nytt",
     "liveAvailability": "Direkteoppdateringer for tilgjengelighet",
     "liveLayers": "Direkteoppdateringer for lag",
-    "liveAssessments": "Direkteoppdateringer for vurderinger"
+    "liveAssessments": "Direkteoppdateringer for vurderinger",
+    "liveMapUpdates": "Oppdateringer av direktekartet"
   },
   "nav": {
     "home": "Hjem",
@@ -296,6 +297,15 @@
       "completed": "Fullført",
       "failed": "Mislyktes"
     }
+  },
+  "liveMap": {
+    "title": "Direktekart",
+    "body": "Publiserte varsler og stenginger for denne kommunen, oppdatert løpende.",
+    "registerTitle": "Skjer nå",
+    "noPins": "Ingenting vises på kartet akkurat nå.",
+    "canvasLabel": "Interaktivt direktekart. Listen ved siden av kartet er det tilgjengelige alternativet.",
+    "updatedAt": "Oppdatert {date} UTC",
+    "loadFailed": "Direktekartet kunne ikke lastes inn akkurat nå."
   },
   "territorial": {
     "title": "Territoriale vurderinger",

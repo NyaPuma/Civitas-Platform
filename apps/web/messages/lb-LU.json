@@ -69,7 +69,8 @@
     "offlineUpdates": "Live-Aktualiséierunge offline – nei Verbindung",
     "liveAvailability": "Live-Aktualiséierunge vun der Disponibilitéit",
     "liveLayers": "Live-Aktualiséierunge vun de Schichten",
-    "liveAssessments": "Live-Aktualiséierunge vun de Bewäertungen"
+    "liveAssessments": "Live-Aktualiséierunge vun de Bewäertungen",
+    "liveMapUpdates": "Aktualiséierunge vun der Live-Kaart"
   },
   "nav": {
     "home": "Start",
@@ -296,6 +297,15 @@
       "completed": "Fäerdeg",
       "failed": "Feelgeschloen"
     }
+  },
+  "liveMap": {
+    "title": "Live-Kaart",
+    "body": "Publizéiert Warnungen a Sperrungen vun dëser Gemeng, lafend aktualiséiert.",
+    "registerTitle": "Geschitt elo",
+    "noPins": "Elo gëtt näischt op der Kaart gewisen.",
+    "canvasLabel": "Interaktiv Live-Kaart. D'Lëscht nieft der Kaart ass déi zougänglech Alternativ.",
+    "updatedAt": "Aktualiséiert {date} UTC",
+    "loadFailed": "D'Live-Kaart konnt elo net gelueden ginn."
   },
   "territorial": {
     "title": "Territorial Bewäertungen",

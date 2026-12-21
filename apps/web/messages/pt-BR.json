@@ -69,7 +69,8 @@
     "offlineUpdates": "Atualizações ao vivo offline - reconectando",
     "liveAvailability": "Disponibilidade ao vivo",
     "liveLayers": "Atualizações de camadas ao vivo",
-    "liveAssessments": "Atualizações de avaliações ao vivo"
+    "liveAssessments": "Atualizações de avaliações ao vivo",
+    "liveMapUpdates": "Atualizações do mapa ao vivo"
   },
   "nav": {
     "home": "Início",
@@ -296,6 +297,15 @@
       "completed": "Concluído",
       "failed": "Falhou"
     }
+  },
+  "liveMap": {
+    "title": "Mapa ao vivo",
+    "body": "Alertas e fechamentos publicados deste município, atualizados conforme acontecem.",
+    "registerTitle": "Acontecendo agora",
+    "noPins": "Nada está marcado no mapa agora.",
+    "canvasLabel": "Mapa ao vivo interativo. A lista ao lado do mapa é a alternativa acessível.",
+    "updatedAt": "Atualizado em {date} UTC",
+    "loadFailed": "Não foi possível carregar o mapa ao vivo agora."
   },
   "territorial": {
     "title": "Avaliações territoriais",

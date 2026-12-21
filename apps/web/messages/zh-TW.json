@@ -69,7 +69,8 @@
     "offlineUpdates": "即時更新離線 - 正在重新連線",
     "liveAvailability": "即時可用性更新",
     "liveLayers": "即時圖層更新",
-    "liveAssessments": "即時評估更新"
+    "liveAssessments": "即時評估更新",
+    "liveMapUpdates": "即時地圖更新"
   },
   "nav": {
     "home": "首頁",
@@ -296,6 +297,15 @@
       "completed": "已完成",
       "failed": "失敗"
     }
+  },
+  "liveMap": {
+    "title": "即時地圖",
+    "body": "此市已發布的警報與關閉情況，隨事件發生即時更新。",
+    "registerTitle": "正在發生的事",
+    "noPins": "目前地圖上沒有顯示任何內容。",
+    "canvasLabel": "互動式即時地圖。地圖旁的清單是無障礙替代方案。",
+    "updatedAt": "已於 {date} UTC 更新",
+    "loadFailed": "目前無法載入即時地圖。"
   },
   "territorial": {
     "title": "區域評估",

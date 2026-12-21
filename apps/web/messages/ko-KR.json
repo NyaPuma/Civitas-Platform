@@ -69,7 +69,8 @@
     "offlineUpdates": "실시간 업데이트 오프라인 - 다시 연결 중",
     "liveAvailability": "실시간 가용성 업데이트",
     "liveLayers": "실시간 레이어 업데이트",
-    "liveAssessments": "실시간 평가 업데이트"
+    "liveAssessments": "실시간 평가 업데이트",
+    "liveMapUpdates": "실시간 지도 업데이트"
   },
   "nav": {
     "home": "홈",
@@ -296,6 +297,15 @@
       "completed": "완료됨",
       "failed": "실패함"
     }
+  },
+  "liveMap": {
+    "title": "실시간 지도",
+    "body": "이 지자체가 게시한 경고와 폐쇄로, 발생에 따라 업데이트됩니다.",
+    "registerTitle": "지금 일어나고 있습니다",
+    "noPins": "현재 지도에는 아무것도 표시되지 않습니다.",
+    "canvasLabel": "인터랙티브 실시간 지도. 지도 옆 목록이 접근 가능한 대안입니다.",
+    "updatedAt": "{date} UTC 업데이트",
+    "loadFailed": "실시간 지도를 지금 로드할 수 없었습니다."
   },
   "territorial": {
     "title": "지역 평가",

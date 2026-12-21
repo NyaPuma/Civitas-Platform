@@ -69,7 +69,8 @@
     "offlineUpdates": "Liveopdateringer offline – genopretter forbindelse",
     "liveAvailability": "Liveopdateringer om tilgængelighed",
     "liveLayers": "Liveopdateringer om lag",
-    "liveAssessments": "Liveopdateringer om vurderinger"
+    "liveAssessments": "Liveopdateringer om vurderinger",
+    "liveMapUpdates": "Opdateringer af livekortet"
   },
   "nav": {
     "home": "Hjem",
@@ -296,6 +297,15 @@
       "completed": "Fuldført",
       "failed": "Mislykkedes"
     }
+  },
+  "liveMap": {
+    "title": "Livekort",
+    "body": "Publicerede advarsler og lukninger for denne kommune, opdateret løbende.",
+    "registerTitle": "Sker nu",
+    "noPins": "Der vises intet på kortet lige nu.",
+    "canvasLabel": "Interaktivt livekort. Listen ved siden af kortet er det tilgængelige alternativ.",
+    "updatedAt": "Opdateret {date} UTC",
+    "loadFailed": "Livekortet kunne ikke indlæses lige nu."
   },
   "territorial": {
     "title": "Territoriale vurderinger",

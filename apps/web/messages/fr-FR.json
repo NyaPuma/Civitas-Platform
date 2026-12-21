@@ -69,7 +69,8 @@
     "offlineUpdates": "Mises à jour en direct hors ligne - reconnexion",
     "liveAvailability": "Disponibilité en direct",
     "liveLayers": "Couches en direct",
-    "liveAssessments": "Évaluations en direct"
+    "liveAssessments": "Évaluations en direct",
+    "liveMapUpdates": "Mises à jour de la carte en direct"
   },
   "nav": {
     "home": "Accueil",
@@ -296,6 +297,15 @@
       "completed": "Terminé",
       "failed": "Échoué"
     }
+  },
+  "liveMap": {
+    "title": "Carte en direct",
+    "body": "Alertes et fermetures publiées de cette commune, mises à jour au fur et à mesure.",
+    "registerTitle": "Se passe maintenant",
+    "noPins": "Rien ne s'affiche sur la carte pour le moment.",
+    "canvasLabel": "Carte en direct interactive. La liste à côté de la carte est l'alternative accessible.",
+    "updatedAt": "Mis à jour {date} UTC",
+    "loadFailed": "Impossible de charger la carte en direct pour le moment."
   },
   "territorial": {
     "title": "Évaluations territoriales",

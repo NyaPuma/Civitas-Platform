@@ -69,7 +69,8 @@
     "offlineUpdates": "Reaalajas uuendused võrguühenduseta – taasühendamine",
     "liveAvailability": "Reaalajas saadavuse uuendused",
     "liveLayers": "Reaalajas kihtide uuendused",
-    "liveAssessments": "Reaalajas hindamiste uuendused"
+    "liveAssessments": "Reaalajas hindamiste uuendused",
+    "liveMapUpdates": "Reaalajas kaardi värskendused"
   },
   "nav": {
     "home": "Avaleht",
@@ -296,6 +297,15 @@
       "completed": "Lõpetatud",
       "failed": "Ebaõnnestus"
     }
+  },
+  "liveMap": {
+    "title": "Reaalajas kaart",
+    "body": "Selle omavalitsuse avaldatud hoiatused ja sulgemised, värskendatakse jooksvalt.",
+    "registerTitle": "Toimub praegu",
+    "noPins": "Praegu ei kuvata kaardil midagi.",
+    "canvasLabel": "Interaktiivne reaalajas kaart. Kaardi kõrval olev loend on juurdepääsetav alternatiiv.",
+    "updatedAt": "Värskendatud {date} UTC",
+    "loadFailed": "Reaalajas kaarti ei õnnestunud praegu laadida."
   },
   "territorial": {
     "title": "Territoriaalsed hindamised",

@@ -69,7 +69,8 @@
     "offlineUpdates": "リアルタイム更新オフライン - 再接続中",
     "liveAvailability": "リアルタイムの可用性更新",
     "liveLayers": "リアルタイムのレイヤー更新",
-    "liveAssessments": "リアルタイムの評価更新"
+    "liveAssessments": "リアルタイムの評価更新",
+    "liveMapUpdates": "ライブマップの更新"
   },
   "nav": {
     "home": "ホーム",
@@ -296,6 +297,15 @@
       "completed": "完了",
       "failed": "失敗"
     }
+  },
+  "liveMap": {
+    "title": "ライブマップ",
+    "body": "この自治体が公開した警報と閉鎖で、発生に合わせて更新されます。",
+    "registerTitle": "今起きています",
+    "noPins": "現在マップには何も表示されていません。",
+    "canvasLabel": "インタラクティブなライブマップ。マップの横の一覧がアクセシブルな代替手段です。",
+    "updatedAt": "{date} UTC に更新",
+    "loadFailed": "ライブマップを現在読み込めませんでした。"
   },
   "territorial": {
     "title": "地域評価",

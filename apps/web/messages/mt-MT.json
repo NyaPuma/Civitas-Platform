@@ -69,7 +69,8 @@
     "offlineUpdates": "Aġġornamenti ħajjin offline - qed jerġa' jikkonnettja",
     "liveAvailability": "Aġġornamenti ħajjin tad-disponibbiltà",
     "liveLayers": "Aġġornamenti ħajjin tas-saffi",
-    "liveAssessments": "Aġġornamenti ħajjin tal-valutazzjonijiet"
+    "liveAssessments": "Aġġornamenti ħajjin tal-valutazzjonijiet",
+    "liveMapUpdates": "Aġġornamenti tal-mappa diretta"
   },
   "nav": {
     "home": "Bidu",
@@ -296,6 +297,15 @@
       "completed": "Komplut",
       "failed": "Fallut"
     }
+  },
+  "liveMap": {
+    "title": "Mappa diretta",
+    "body": "Twissijiet u għeluq ippubblikati ta' dan il-muniċipalità, aġġornati hekk kif jiġru.",
+    "registerTitle": "Qed jiġri issa",
+    "noPins": "Issa ma jintwera xejn fuq il-mappa.",
+    "canvasLabel": "Mappa diretta interattiva. Il-lista ħdejn il-mappa hija l-alternattiva aċċessibbli.",
+    "updatedAt": "Aġġornat {date} UTC",
+    "loadFailed": "Il-mappa diretta ma setgħetx titgħabba issa."
   },
   "territorial": {
     "title": "Valutazzjonijiet territorjali",

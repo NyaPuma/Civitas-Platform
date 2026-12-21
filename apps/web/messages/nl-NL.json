@@ -69,7 +69,8 @@
     "offlineUpdates": "Live-updates offline - opnieuw verbinden",
     "liveAvailability": "Live-updates over beschikbaarheid",
     "liveLayers": "Live-updates over lagen",
-    "liveAssessments": "Live-updates over beoordelingen"
+    "liveAssessments": "Live-updates over beoordelingen",
+    "liveMapUpdates": "Updates van de livekaart"
   },
   "nav": {
     "home": "Home",
@@ -296,6 +297,15 @@
       "completed": "Voltooid",
       "failed": "Mislukt"
     }
+  },
+  "liveMap": {
+    "title": "Livekaart",
+    "body": "Gepubliceerde waarschuwingen en sluitingen van deze gemeente, bijgewerkt zodra ze gebeuren.",
+    "registerTitle": "Gebeurt nu",
+    "noPins": "Er wordt momenteel niets op de kaart weergegeven.",
+    "canvasLabel": "Interactieve livekaart. De lijst naast de kaart is het toegankelijke alternatief.",
+    "updatedAt": "Bijgewerkt {date} UTC",
+    "loadFailed": "De livekaart kon momenteel niet worden geladen."
   },
   "territorial": {
     "title": "Territoriale beoordelingen",

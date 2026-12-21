@@ -69,7 +69,8 @@
     "offlineUpdates": "Cập nhật trực tiếp ngoại tuyến - đang kết nối lại",
     "liveAvailability": "Cập nhật tình trạng sẵn có trực tiếp",
     "liveLayers": "Cập nhật lớp trực tiếp",
-    "liveAssessments": "Cập nhật đánh giá trực tiếp"
+    "liveAssessments": "Cập nhật đánh giá trực tiếp",
+    "liveMapUpdates": "Cập nhật bản đồ trực tiếp"
   },
   "nav": {
     "home": "Trang chủ",
@@ -296,6 +297,15 @@
       "completed": "Hoàn tất",
       "failed": "Thất bại"
     }
+  },
+  "liveMap": {
+    "title": "Bản đồ trực tiếp",
+    "body": "Các cảnh báo và việc đóng cửa đã công bố của đô thị này, được cập nhật khi xảy ra.",
+    "registerTitle": "Đang diễn ra",
+    "noPins": "Hiện không có gì hiển thị trên bản đồ.",
+    "canvasLabel": "Bản đồ trực tiếp tương tác. Danh sách bên cạnh bản đồ là phương án thay thế dễ tiếp cận.",
+    "updatedAt": "Đã cập nhật {date} UTC",
+    "loadFailed": "Không thể tải bản đồ trực tiếp lúc này."
   },
   "territorial": {
     "title": "Đánh giá lãnh thổ",
