@@ -19,7 +19,14 @@ export interface RealtimeTestContext {
   hostB: string;
 }
 
-export async function createRealtimeTestContext(): Promise<RealtimeTestContext> {
+export interface RealtimeTestContextOverrides {
+  maxConnectionsPerTenant?: number;
+  maxAnonConnectionsPerTenant?: number;
+}
+
+export async function createRealtimeTestContext(
+  overrides: RealtimeTestContextOverrides = {},
+): Promise<RealtimeTestContext> {
   const keys = await createTestKeys();
   const tenantA = randomUUID();
   const tenantB = randomUUID();
@@ -32,7 +39,8 @@ export async function createRealtimeTestContext(): Promise<RealtimeTestContext> 
     identityUrl: "http://127.0.0.1:1",
     allowedOrigins: ["http://*.test:3000"],
     trustProxy: false,
-    maxConnectionsPerTenant: 5,
+    maxConnectionsPerTenant: overrides.maxConnectionsPerTenant ?? 5,
+    maxAnonConnectionsPerTenant: overrides.maxAnonConnectionsPerTenant ?? 200,
     heartbeatSeconds: 30,
   };
   const built = await buildRealtimeApp({

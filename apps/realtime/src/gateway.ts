@@ -56,6 +56,7 @@ export async function startRealtimeGateway(
   const { config, verifyToken, resolveTenant, metrics, logger } = options;
   const rooms = new LocalRooms();
   const connectionsByTenant = new Map<string, number>();
+  const anonConnectionsByTenant = new Map<string, number>();
 
   const handshakes = metrics.counter(
     "realtime_handshakes_total",
@@ -139,6 +140,7 @@ export async function startRealtimeGateway(
     input: {
       tenantId: string;
       userId: string;
+      anonymous: boolean;
       permissions: readonly string[];
       expiresAt: number;
     },
@@ -146,6 +148,7 @@ export async function startRealtimeGateway(
     const meta: SocketMeta = {
       tenantId: input.tenantId,
       userId: input.userId,
+      anonymous: input.anonymous,
       permissions: input.permissions,
       topics: new Set(),
       isAlive: true,
@@ -155,21 +158,30 @@ export async function startRealtimeGateway(
       rateViolations: 0,
     };
     rooms.add(ws, meta);
-    connectionsByTenant.set(
-      input.tenantId,
-      (connectionsByTenant.get(input.tenantId) ?? 0) + 1,
-    );
+    const quotaMap = input.anonymous
+      ? anonConnectionsByTenant
+      : connectionsByTenant;
+    quotaMap.set(input.tenantId, (quotaMap.get(input.tenantId) ?? 0) + 1);
     connections.add(1);
-    send(ws, { type: "ready", tenantId: input.tenantId, userId: input.userId });
+    send(ws, {
+      type: "ready",
+      tenantId: input.tenantId,
+      userId: input.userId,
+      anonymous: input.anonymous,
+    });
 
-    const expiry = setTimeout(
-      () => {
-        send(ws, { type: "session-expired" });
-        ws.close(4401, "session expired");
-      },
-      Math.max(0, input.expiresAt - Date.now()),
-    );
-    expiry.unref();
+    // Anonymous connections have no session to expire; the heartbeat and
+    // idle checks still apply.
+    const expiry = input.anonymous
+      ? null
+      : setTimeout(
+          () => {
+            send(ws, { type: "session-expired" });
+            ws.close(4401, "session expired");
+          },
+          Math.max(0, input.expiresAt - Date.now()),
+        );
+    expiry?.unref();
 
     ws.on("pong", () => {
       meta.isAlive = true;
@@ -198,8 +210,12 @@ export async function startRealtimeGateway(
           send(ws, { type: "pong" });
           break;
         case "subscribe": {
+          if (meta.anonymous && message.topic !== "public-map") {
+            sendError(ws, "forbidden", "Missing permission for topic");
+            break;
+          }
           const permission = TOPIC_PERMISSIONS[message.topic];
-          if (!meta.permissions.includes(permission)) {
+          if (permission !== null && !meta.permissions.includes(permission)) {
             sendError(ws, "forbidden", "Missing permission for topic");
             break;
           }
@@ -219,12 +235,15 @@ export async function startRealtimeGateway(
     });
 
     ws.on("close", () => {
-      clearTimeout(expiry);
+      if (expiry) clearTimeout(expiry);
       rooms.remove(ws);
       connections.add(-1);
-      const remaining = (connectionsByTenant.get(input.tenantId) ?? 1) - 1;
-      if (remaining <= 0) connectionsByTenant.delete(input.tenantId);
-      else connectionsByTenant.set(input.tenantId, remaining);
+      const quotaMap = input.anonymous
+        ? anonConnectionsByTenant
+        : connectionsByTenant;
+      const remaining = (quotaMap.get(input.tenantId) ?? 1) - 1;
+      if (remaining <= 0) quotaMap.delete(input.tenantId);
+      else quotaMap.set(input.tenantId, remaining);
     });
 
     ws.on("error", (error) => {
@@ -265,18 +284,8 @@ export async function startRealtimeGateway(
       handshakes.inc({ result: "origin_rejected" });
       return reject(socket, 403, "Origin not allowed");
     }
-    const token = cookieValue(req.headers.cookie, ACCESS_COOKIE);
-    if (!token) {
-      handshakes.inc({ result: "unauthenticated" });
-      return reject(socket, 401, "Unauthorized");
-    }
-    let claims;
-    try {
-      claims = await verifyToken(token);
-    } catch {
-      handshakes.inc({ result: "invalid_token" });
-      return reject(socket, 401, "Unauthorized");
-    }
+    // The tenant always comes from the host (fail closed on unknown hosts),
+    // for authenticated and anonymous connections alike.
     let tenant;
     try {
       tenant = await resolveTenant(host);
@@ -292,6 +301,37 @@ export async function startRealtimeGateway(
     if (tenant.status !== "active") {
       handshakes.inc({ result: "tenant_suspended" });
       return reject(socket, 403, "Tenant is not active");
+    }
+    const token = cookieValue(req.headers.cookie, ACCESS_COOKIE);
+    if (!token) {
+      // No access cookie: anonymous public-map connection for this host's
+      // tenant only, counted against the separate anonymous quota. A present
+      // but invalid token below still fails closed instead of downgrading.
+      if (
+        (anonConnectionsByTenant.get(tenant.tenantId) ?? 0) >=
+        config.maxAnonConnectionsPerTenant
+      ) {
+        handshakes.inc({ result: "quota_exceeded" });
+        return reject(socket, 429, "Connection quota exceeded");
+      }
+      handshakes.inc({ result: "anonymous" });
+      wss.handleUpgrade(req, socket, head, (ws) => {
+        onConnection(ws, {
+          tenantId: tenant.tenantId,
+          userId: "",
+          anonymous: true,
+          permissions: [],
+          expiresAt: Number.POSITIVE_INFINITY,
+        });
+      });
+      return;
+    }
+    let claims;
+    try {
+      claims = await verifyToken(token);
+    } catch {
+      handshakes.inc({ result: "invalid_token" });
+      return reject(socket, 401, "Unauthorized");
     }
     if (tenant.tenantId !== claims.tid) {
       handshakes.inc({ result: "tenant_mismatch" });
@@ -309,6 +349,7 @@ export async function startRealtimeGateway(
       onConnection(ws, {
         tenantId: claims.tid,
         userId: claims.sub,
+        anonymous: false,
         permissions: claims.perms,
         expiresAt: claims.exp * 1000,
       });

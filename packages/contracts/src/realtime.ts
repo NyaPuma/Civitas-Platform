@@ -9,10 +9,16 @@ export const REALTIME_TOPICS = [
   "resources",
   "territorial",
   "admin",
+  "public-map",
 ] as const;
 export type RealtimeTopic = (typeof REALTIME_TOPICS)[number];
 
-export const TOPIC_PERMISSIONS: Record<RealtimeTopic, Permission> = {
+/**
+ * Permission required per topic; `null` means none (public-map is reachable
+ * by anonymous host-scoped connections and carries hints only - clients
+ * refetch the sanitized public projection).
+ */
+export const TOPIC_PERMISSIONS: Record<RealtimeTopic, Permission | null> = {
   "operational-feed": "incidents:read",
   "geospatial-layers": "layers:read",
   "support-points": "support-points:read",
@@ -20,6 +26,7 @@ export const TOPIC_PERMISSIONS: Record<RealtimeTopic, Permission> = {
   resources: "resources:read",
   territorial: "territorial:read",
   admin: "admin:manage",
+  "public-map": null,
 };
 
 export const realtimeClientMessageSchema = z.discriminatedUnion("type", [
@@ -57,7 +64,7 @@ export const realtimeNotificationSchema = z.object({
 export type RealtimeNotification = z.infer<typeof realtimeNotificationSchema>;
 
 export type RealtimeServerMessage =
-  | { type: "ready"; tenantId: string; userId: string }
+  | { type: "ready"; tenantId: string; userId: string; anonymous?: boolean }
   | { type: "subscribed"; topic: RealtimeTopic }
   | { type: "unsubscribed"; topic: RealtimeTopic }
   | { type: "pong" }

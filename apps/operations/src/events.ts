@@ -46,6 +46,8 @@ export function buildIncidentEvent(input: IncidentEventInput): EventEnvelope {
     data: {
       status: input.incident.status,
       severity: input.incident.severity,
+      // Lets the worker forward a public-map hint only for located incidents.
+      located: input.incident.geometry !== null,
       ...(input.changedFields ? { changedFields: input.changedFields } : {}),
       ...(input.resourceId ? { resourceId: input.resourceId } : {}),
     },

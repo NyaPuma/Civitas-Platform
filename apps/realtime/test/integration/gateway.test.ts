@@ -60,6 +60,15 @@ describe.skipIf(!integrationEnabled)("realtime gateway", () => {
     return socket.next();
   }
 
+  async function openAnonymous(host: string): Promise<SocketClient> {
+    const socket = await connect(
+      { host, origin: `http://${host}:3000` },
+      ctx.port,
+    );
+    sockets.push(socket);
+    return socket;
+  }
+
   async function publish(tenantId: string, topic = "operational-feed") {
     await ctx.redis.publish(
       realtimeChannel(tenantId),
@@ -144,10 +153,153 @@ describe.skipIf(!integrationEnabled)("realtime gateway", () => {
     ).rejects.toThrow(/403|handshake/);
   });
 
-  it("rejects a connection without a token", async () => {
-    await expect(connect({ host: ctx.hostA }, ctx.port)).rejects.toThrow(
-      /401|handshake/,
-    );
+  it("accepts an anonymous connection for a known host (public-map only)", async () => {
+    const socket = await openAnonymous(ctx.hostA);
+    expect(await socket.next()).toMatchObject({
+      type: "ready",
+      tenantId: ctx.tenantA,
+      userId: "",
+      anonymous: true,
+    });
+    expect(await subscribe(socket, "public-map")).toMatchObject({
+      type: "subscribed",
+      topic: "public-map",
+    });
+    await publish(ctx.tenantA, "public-map");
+    expect(await socket.next()).toMatchObject({
+      type: "event",
+      topic: "public-map",
+      eventType: "operations.incident.created",
+    });
+  });
+
+  it("rejects anonymous subscriptions to authenticated topics", async () => {
+    const socket = await openAnonymous(ctx.hostA);
+    expect((await socket.next()).type).toBe("ready");
+    expect(await subscribe(socket, "operational-feed")).toMatchObject({
+      type: "error",
+      code: "forbidden",
+    });
+    expect(await subscribe(socket, "admin")).toMatchObject({
+      type: "error",
+      code: "forbidden",
+    });
+    // Nothing was joined: an operational hint must not reach the socket.
+    await publish(ctx.tenantA, "operational-feed");
+    expect(await socket.expectNone(300)).toBe(true);
+  });
+
+  it("never delivers one tenant's public-map hint to another tenant", async () => {
+    const socketA = await openAnonymous(ctx.hostA);
+    await socketA.next();
+    await subscribe(socketA, "public-map");
+    const socketB = await openAnonymous(ctx.hostB);
+    await socketB.next();
+    await subscribe(socketB, "public-map");
+
+    await publish(ctx.tenantA, "public-map");
+    expect(await socketA.next()).toMatchObject({
+      type: "event",
+      topic: "public-map",
+    });
+    expect(await socketB.expectNone(300)).toBe(true);
+
+    await publish(ctx.tenantB, "public-map");
+    expect(await socketB.next()).toMatchObject({ type: "event" });
+  });
+
+  it("rejects an anonymous connection for an unknown or suspended host", async () => {
+    await expect(
+      connect(
+        { host: "unknown.test", origin: "http://unknown.test:3000" },
+        ctx.port,
+      ),
+    ).rejects.toThrow(/404|handshake/);
+    await expect(
+      connect(
+        { host: "suspended.test", origin: "http://suspended.test:3000" },
+        ctx.port,
+      ),
+    ).rejects.toThrow(/403|handshake/);
+  });
+
+  it("still rejects an invalid access token instead of downgrading", async () => {
+    await expect(
+      connect(
+        {
+          host: ctx.hostA,
+          origin: `http://${ctx.hostA}:3000`,
+          token: "not-a-valid-token",
+        },
+        ctx.port,
+      ),
+    ).rejects.toThrow(/401|handshake/);
+  });
+
+  it("lets staff subscribe to public-map without a topic permission", async () => {
+    const socket = await open({
+      host: ctx.hostA,
+      tenantId: ctx.tenantA,
+      permissions: ["documents:read"],
+    });
+    expect(await socket.next()).toMatchObject({
+      type: "ready",
+      anonymous: false,
+    });
+    expect(await subscribe(socket, "public-map")).toMatchObject({
+      type: "subscribed",
+      topic: "public-map",
+    });
+    await publish(ctx.tenantA, "public-map");
+    expect(await socket.next()).toMatchObject({
+      type: "event",
+      topic: "public-map",
+    });
+  });
+
+  it("counts anonymous connections against their own quota, not staff quota", async () => {
+    const quotaCtx = await createRealtimeTestContext({
+      maxAnonConnectionsPerTenant: 2,
+    });
+    const local: SocketClient[] = [];
+    try {
+      const origin = `http://${quotaCtx.hostA}:3000`;
+      local.push(
+        await connect({ host: quotaCtx.hostA, origin }, quotaCtx.port),
+      );
+      local.push(
+        await connect({ host: quotaCtx.hostA, origin }, quotaCtx.port),
+      );
+      for (const socket of local) {
+        expect(await socket.next()).toMatchObject({ anonymous: true });
+      }
+      await expect(
+        connect({ host: quotaCtx.hostA, origin }, quotaCtx.port),
+      ).rejects.toThrow(/429|handshake/);
+
+      // The exhausted anonymous quota must not block a staff connection.
+      const signed = await quotaCtx.keys.signer({
+        userId: randomUUID(),
+        tenantId: quotaCtx.tenantA,
+        sessionId: randomUUID(),
+        role: "operator",
+        permissions: ["incidents:read"],
+      });
+      const staff = await connect(
+        { host: quotaCtx.hostA, origin, token: signed.token },
+        quotaCtx.port,
+      );
+      local.push(staff);
+      expect(await staff.next()).toMatchObject({
+        type: "ready",
+        tenantId: quotaCtx.tenantA,
+        anonymous: false,
+      });
+    } finally {
+      for (const socket of local) socket.ws.terminate();
+      await quotaCtx.built.app.close();
+      if (quotaCtx.redis.isOpen) await quotaCtx.redis.quit();
+    }
   });
 
   it("rejects malformed frames without dropping the connection", async () => {
