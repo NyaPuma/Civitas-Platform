@@ -99,12 +99,12 @@ export const riskStatusLabels = {
 } as const satisfies Record<RiskStatus, string>;
 
 export const supportPointKindLabels = {
-  shelter: "supportPoints.kinds.shelter",
-  meeting_point: "supportPoints.kinds.meetingPoint",
-  health_facility: "supportPoints.kinds.healthFacility",
-  fire_station: "supportPoints.kinds.fireStation",
-  police_station: "supportPoints.kinds.policeStation",
-  other: "supportPoints.kinds.other",
+  shelter: "supportPoints.kindNames.shelter",
+  meeting_point: "supportPoints.kindNames.meetingPoint",
+  health_facility: "supportPoints.kindNames.healthFacility",
+  fire_station: "supportPoints.kindNames.fireStation",
+  police_station: "supportPoints.kindNames.policeStation",
+  other: "supportPoints.kindNames.other",
 } as const satisfies Record<SupportPointKind, string>;
 
 export const roleLabels = {
