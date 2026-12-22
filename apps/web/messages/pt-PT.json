@@ -42,7 +42,10 @@
     "emergencyPhone": "Telefone de emergência",
     "publicEmail": "Email público",
     "website": "Sítio web",
-    "internalNotes": "Notas internas (nunca públicas)"
+    "internalNotes": "Notas internas (nunca públicas)",
+    "startsAt": "Início",
+    "endsAt": "Fim",
+    "placeLabel": "Local"
   },
   "actions": {
     "saving": "A guardar…",
@@ -88,7 +91,8 @@
     "platform": "Plataforma",
     "publicList": "Lista pública",
     "workspace": "Espaço de trabalho",
-    "menu": "Menu"
+    "menu": "Menu",
+    "events": "Eventos"
   },
   "home": {
     "unknownMunicipalityHint": "Este endereço não está associado a um município. Verifique o URL ou contacte o administrador municipal.",
@@ -305,7 +309,8 @@
     "noPins": "Nada está assinalado no mapa neste momento.",
     "canvasLabel": "Mapa ao vivo interativo. A lista ao lado do mapa é a alternativa acessível.",
     "updatedAt": "Atualizado em {date} UTC",
-    "loadFailed": "Não foi possível carregar o mapa ao vivo neste momento."
+    "loadFailed": "Não foi possível carregar o mapa ao vivo neste momento.",
+    "eventsTitle": "Próximos eventos"
   },
   "territorial": {
     "title": "Avaliações territoriais",
@@ -433,6 +438,33 @@
     "visibilities": {
       "public": "Público",
       "internal": "Interno"
+    },
+    "statuses": {
+      "draft": "Rascunho",
+      "published": "Publicado",
+      "archived": "Arquivado"
+    }
+  },
+  "events": {
+    "title": "Agenda municipal de eventos",
+    "body": "Eventos futuros publicados por este município.",
+    "boardTitle": "Quadro de eventos",
+    "boardBody": "Os rascunhos são privados. Apenas os eventos futuros publicados aparecem na agenda pública e no mapa ao vivo.",
+    "agendaTitle": "Próximos eventos",
+    "noPublicEvents": "De momento não há eventos futuros publicados.",
+    "emptyBoard": "Ainda não existem eventos neste município.",
+    "createFailed": "Não foi possível criar o evento",
+    "updateFailed": "Não foi possível atualizar o evento",
+    "createDraft": "Criar rascunho",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Cultura",
+      "sport": "Desporto",
+      "market": "Mercado",
+      "meeting": "Reunião",
+      "festival": "Festival",
+      "other": "Outro"
     },
     "statuses": {
       "draft": "Rascunho",

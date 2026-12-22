@@ -42,7 +42,10 @@
     "emergencyPhone": "Nødtelefon",
     "publicEmail": "Offentlig e-post",
     "website": "Nettsted",
-    "internalNotes": "Interne notater (aldri offentlige)"
+    "internalNotes": "Interne notater (aldri offentlige)",
+    "startsAt": "Start",
+    "endsAt": "Slutt",
+    "placeLabel": "Sted"
   },
   "actions": {
     "saving": "Lagrer …",
@@ -88,7 +91,8 @@
     "platform": "Plattform",
     "publicList": "Offentlig liste",
     "workspace": "Arbeidsområde",
-    "menu": "Meny"
+    "menu": "Meny",
+    "events": "Hendelser"
   },
   "home": {
     "unknownMunicipalityHint": "Denne adressen er ikke knyttet til noen kommune. Sjekk URL-en eller kontakt kommunens administrator.",
@@ -305,7 +309,8 @@
     "noPins": "Ingenting vises på kartet akkurat nå.",
     "canvasLabel": "Interaktivt direktekart. Listen ved siden av kartet er det tilgjengelige alternativet.",
     "updatedAt": "Oppdatert {date} UTC",
-    "loadFailed": "Direktekartet kunne ikke lastes inn akkurat nå."
+    "loadFailed": "Direktekartet kunne ikke lastes inn akkurat nå.",
+    "eventsTitle": "Kommende hendelser"
   },
   "territorial": {
     "title": "Territoriale vurderinger",
@@ -433,6 +438,33 @@
     "visibilities": {
       "public": "Offentlig",
       "internal": "Intern"
+    },
+    "statuses": {
+      "draft": "Utkast",
+      "published": "Publisert",
+      "archived": "Arkivert"
+    }
+  },
+  "events": {
+    "title": "Kommunens hendelseskalender",
+    "body": "Kommende hendelser publisert av denne kommunen.",
+    "boardTitle": "Hendelsestavle",
+    "boardBody": "Kladdene er private. Bare publiserte kommende hendelser vises i den offentlige kalenderen og på det levende kartet.",
+    "agendaTitle": "Kommende hendelser",
+    "noPublicEvents": "Ingen kommende hendelser er publisert akkurat nå.",
+    "emptyBoard": "Ingen hendelser for denne kommunen ennå.",
+    "createFailed": "Hendelsen kunne ikke opprettes",
+    "updateFailed": "Hendelsen kunne ikke oppdateres",
+    "createDraft": "Opprett utkast",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Kultur",
+      "sport": "Sport",
+      "market": "Marked",
+      "meeting": "Møte",
+      "festival": "Festival",
+      "other": "Annet"
     },
     "statuses": {
       "draft": "Utkast",

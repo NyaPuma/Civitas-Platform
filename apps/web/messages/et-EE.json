@@ -42,7 +42,10 @@
     "emergencyPhone": "Hädaabinumber",
     "publicEmail": "Avalik e-post",
     "website": "Veebisait",
-    "internalNotes": "Sisemised märkused (kunagi avalikud)"
+    "internalNotes": "Sisemised märkused (kunagi avalikud)",
+    "startsAt": "Algus",
+    "endsAt": "Lõpp",
+    "placeLabel": "Koht"
   },
   "actions": {
     "saving": "Salvestamine…",
@@ -88,7 +91,8 @@
     "platform": "Platvorm",
     "publicList": "Avalik nimekiri",
     "workspace": "Tööruum",
-    "menu": "Menüü"
+    "menu": "Menüü",
+    "events": "Sündmused"
   },
   "home": {
     "unknownMunicipalityHint": "See aadress ei ole ühegi omavalitsusega seotud. Kontrollige URL-i või võtke ühendust omavalitsuse administraatoriga.",
@@ -305,7 +309,8 @@
     "noPins": "Praegu ei kuvata kaardil midagi.",
     "canvasLabel": "Interaktiivne reaalajas kaart. Kaardi kõrval olev loend on juurdepääsetav alternatiiv.",
     "updatedAt": "Värskendatud {date} UTC",
-    "loadFailed": "Reaalajas kaarti ei õnnestunud praegu laadida."
+    "loadFailed": "Reaalajas kaarti ei õnnestunud praegu laadida.",
+    "eventsTitle": "Eelseisvad sündmused"
   },
   "territorial": {
     "title": "Territoriaalsed hindamised",
@@ -433,6 +438,33 @@
     "visibilities": {
       "public": "Avalik",
       "internal": "Sisemine"
+    },
+    "statuses": {
+      "draft": "Mustand",
+      "published": "Avaldatud",
+      "archived": "Arhiveeritud"
+    }
+  },
+  "events": {
+    "title": "Valla sündmuste kalender",
+    "body": "Selle valla avaldatud eelseisvad sündmused.",
+    "boardTitle": "Sündmuste tahvel",
+    "boardBody": "Mustandid on privaatsed. Avalikus kalendris ja reaalajas kaardil kuvatakse ainult avaldatud eelseisvad sündmused.",
+    "agendaTitle": "Eelseisvad sündmused",
+    "noPublicEvents": "Praegu ei ole avaldatud eelseisvaid sündmusi.",
+    "emptyBoard": "Selles vallas pole veel sündmusi.",
+    "createFailed": "Sündmust ei saanud luua",
+    "updateFailed": "Sündmust ei saanud värskendada",
+    "createDraft": "Loo mustand",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Kultuur",
+      "sport": "Sport",
+      "market": "Turg",
+      "meeting": "Koosolek",
+      "festival": "Festival",
+      "other": "Muu"
     },
     "statuses": {
       "draft": "Mustand",

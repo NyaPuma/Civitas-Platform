@@ -1,5 +1,7 @@
 import type {
   DocumentCategory,
+  EventCategory,
+  EventStatus,
   GeometryType,
   ImportJobStatus,
   IncidentHistoryEntry,
@@ -145,6 +147,21 @@ export const noticeStatusLabels = {
   archived: "notices.statuses.archived",
 } as const satisfies Record<NoticeStatus, string>;
 
+export const eventCategoryLabels = {
+  culture: "events.categories.culture",
+  sport: "events.categories.sport",
+  market: "events.categories.market",
+  meeting: "events.categories.meeting",
+  festival: "events.categories.festival",
+  other: "events.categories.other",
+} as const satisfies Record<EventCategory, string>;
+
+export const eventStatusLabels = {
+  draft: "events.statuses.draft",
+  published: "events.statuses.published",
+  archived: "events.statuses.archived",
+} as const satisfies Record<EventStatus, string>;
+
 /** Review state of a completed assessment. */
 export const territorialAssessmentStatusLabels = {
   completed: "territorial.assessmentStatuses.completed",
@@ -205,6 +222,8 @@ export const domainLabels = {
   noticeSeverity: noticeSeverityLabels,
   noticeVisibility: noticeVisibilityLabels,
   noticeStatus: noticeStatusLabels,
+  eventCategory: eventCategoryLabels,
+  eventStatus: eventStatusLabels,
   territorialAssessmentStatus: territorialAssessmentStatusLabels,
   territorialAnalysisStatus: territorialAnalysisStatusLabels,
   layerCategory: layerCategoryLabels,

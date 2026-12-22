@@ -42,7 +42,10 @@
     "emergencyPhone": "Acil telefon",
     "publicEmail": "Kamu e-postası",
     "website": "Web sitesi",
-    "internalNotes": "Dahili notlar (asla kamuya açık değildir)"
+    "internalNotes": "Dahili notlar (asla kamuya açık değildir)",
+    "startsAt": "Başlangıç",
+    "endsAt": "Bitiş",
+    "placeLabel": "Yer"
   },
   "actions": {
     "saving": "Kaydediliyor…",
@@ -88,7 +91,8 @@
     "platform": "Platform",
     "publicList": "Kamu listesi",
     "workspace": "Çalışma alanı",
-    "menu": "Menü"
+    "menu": "Menü",
+    "events": "Etkinlikler"
   },
   "home": {
     "unknownMunicipalityHint": "Bu adres bir belediyeye bağlı değil. URL adresini kontrol edin veya belediye yöneticinizle iletişime geçin.",
@@ -305,7 +309,8 @@
     "noPins": "Şu anda haritada hiçbir şey gösterilmiyor.",
     "canvasLabel": "Etkileşimli canlı harita. Haritanın yanındaki liste erişilebilir alternatiftir.",
     "updatedAt": "{date} UTC'de güncellendi",
-    "loadFailed": "Canlı harita şu anda yüklenemedi."
+    "loadFailed": "Canlı harita şu anda yüklenemedi.",
+    "eventsTitle": "Yaklaşan etkinlikler"
   },
   "territorial": {
     "title": "Bölgesel değerlendirmeler",
@@ -433,6 +438,33 @@
     "visibilities": {
       "public": "Kamuya açık",
       "internal": "Dahili"
+    },
+    "statuses": {
+      "draft": "Taslak",
+      "published": "Yayımlandı",
+      "archived": "Arşivlendi"
+    }
+  },
+  "events": {
+    "title": "Belediye etkinlik takvimi",
+    "body": "Bu belediye tarafından yayımlanan yaklaşan etkinlikler.",
+    "boardTitle": "Etkinlik panosu",
+    "boardBody": "Taslaklar özeldir. Yalnızca yayımlanan yaklaşan etkinlikler genel takvimde ve canlı haritada görünür.",
+    "agendaTitle": "Yaklaşan etkinlikler",
+    "noPublicEvents": "Şu anda yayımlanmış yaklaşan etkinlik yok.",
+    "emptyBoard": "Bu belediye için henüz etkinlik yok.",
+    "createFailed": "Etkinlik oluşturulamadı",
+    "updateFailed": "Etkinlik güncellenemedi",
+    "createDraft": "Taslak oluştur",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Kültür",
+      "sport": "Spor",
+      "market": "Pazar",
+      "meeting": "Toplantı",
+      "festival": "Festival",
+      "other": "Diğer"
     },
     "statuses": {
       "draft": "Taslak",

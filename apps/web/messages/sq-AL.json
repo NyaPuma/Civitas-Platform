@@ -42,7 +42,10 @@
     "emergencyPhone": "Telefoni i urgjencës",
     "publicEmail": "Email publik",
     "website": "Faqja e internetit",
-    "internalNotes": "Shënime të brendshme (kurrë publike)"
+    "internalNotes": "Shënime të brendshme (kurrë publike)",
+    "startsAt": "Fillimi",
+    "endsAt": "Mbarimi",
+    "placeLabel": "Vendi"
   },
   "actions": {
     "saving": "Po ruhet…",
@@ -88,7 +91,8 @@
     "platform": "Platforma",
     "publicList": "Lista publike",
     "workspace": "Hapësira e punës",
-    "menu": "Menuja"
+    "menu": "Menuja",
+    "events": "Ngjarje"
   },
   "home": {
     "unknownMunicipalityHint": "Kjo adresë nuk është e lidhur me ndonjë bashki. Kontrolloni URL-në ose kontaktoni administratorin e bashkisë.",
@@ -305,7 +309,8 @@
     "noPins": "Momentalisht nuk shfaqet asgjë në hartë.",
     "canvasLabel": "Hartë interaktive e drejtpërdrejtë. Lista pranë hartës është alternativa e aksesueshme.",
     "updatedAt": "Përditësuar {date} UTC",
-    "loadFailed": "Harta e drejtpërdrejtë nuk u ngarkua dot në këtë moment."
+    "loadFailed": "Harta e drejtpërdrejtë nuk u ngarkua dot në këtë moment.",
+    "eventsTitle": "Ngjarjet e ardhshme"
   },
   "territorial": {
     "title": "Vlerësime territoriale",
@@ -433,6 +438,33 @@
     "visibilities": {
       "public": "Publik",
       "internal": "I brendshëm"
+    },
+    "statuses": {
+      "draft": "Skicë",
+      "published": "Publikuar",
+      "archived": "Arkivuar"
+    }
+  },
+  "events": {
+    "title": "Agjenda e ngjarjeve bashkiake",
+    "body": "Ngjarjet e ardhshme të publikuara nga kjo komunë.",
+    "boardTitle": "Tabela e ngjarjeve",
+    "boardBody": "Draftet janë private. Vetëm ngjarjet e ardhshme të publikuara shfaqen në agjendën publike dhe në hartën direkte.",
+    "agendaTitle": "Ngjarjet e ardhshme",
+    "noPublicEvents": "Aktualisht nuk ka ngjarje të ardhshme të publikuara.",
+    "emptyBoard": "Ende nuk ka ngjarje për këtë komunë.",
+    "createFailed": "Ngjarja nuk mund të krijohej",
+    "updateFailed": "Ngjarja nuk mund të përditësohej",
+    "createDraft": "Krijo skicë",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Kulturë",
+      "sport": "Sport",
+      "market": "Treg",
+      "meeting": "Takim",
+      "festival": "Festival",
+      "other": "Tjetër"
     },
     "statuses": {
       "draft": "Skicë",

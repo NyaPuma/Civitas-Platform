@@ -42,7 +42,10 @@
     "emergencyPhone": "Telefon alarmowy",
     "publicEmail": "Publiczny adres e-mail",
     "website": "Strona internetowa",
-    "internalNotes": "Notatki wewnętrzne (nigdy publiczne)"
+    "internalNotes": "Notatki wewnętrzne (nigdy publiczne)",
+    "startsAt": "Początek",
+    "endsAt": "Koniec",
+    "placeLabel": "Miejsce"
   },
   "actions": {
     "saving": "Zapisywanie…",
@@ -88,7 +91,8 @@
     "platform": "Platforma",
     "publicList": "Lista publiczna",
     "workspace": "Obszar roboczy",
-    "menu": "Menu"
+    "menu": "Menu",
+    "events": "Wydarzenia"
   },
   "home": {
     "unknownMunicipalityHint": "Ten adres nie jest powiązany z żadną gminą. Sprawdź URL lub skontaktuj się z administratorem gminy.",
@@ -305,7 +309,8 @@
     "noPins": "W tej chwili na mapie nic nie widać.",
     "canvasLabel": "Interaktywna mapa na żywo. Lista obok mapy jest dostępną alternatywą.",
     "updatedAt": "Zaktualizowano {date} UTC",
-    "loadFailed": "Nie udało się teraz załadować mapy na żywo."
+    "loadFailed": "Nie udało się teraz załadować mapy na żywo.",
+    "eventsTitle": "Nadchodzące wydarzenia"
   },
   "territorial": {
     "title": "Oceny terytorialne",
@@ -433,6 +438,33 @@
     "visibilities": {
       "public": "Publiczny",
       "internal": "Wewnętrzny"
+    },
+    "statuses": {
+      "draft": "Wersja robocza",
+      "published": "Opublikowany",
+      "archived": "Zarchiwizowany"
+    }
+  },
+  "events": {
+    "title": "Agenda wydarzeń miejskich",
+    "body": "Nadchodzące wydarzenia opublikowane przez tę gminę.",
+    "boardTitle": "Tablica wydarzeń",
+    "boardBody": "Szkice są prywatne. Tylko opublikowane nadchodzące wydarzenia pojawiają się w publicznej agendzie i na mapie na żywo.",
+    "agendaTitle": "Nadchodzące wydarzenia",
+    "noPublicEvents": "Obecnie nie opublikowano żadnych nadchodzących wydarzeń.",
+    "emptyBoard": "Brak wydarzeń dla tej gminy.",
+    "createFailed": "Nie udało się utworzyć wydarzenia",
+    "updateFailed": "Nie udało się zaktualizować wydarzenia",
+    "createDraft": "Utwórz wersję roboczą",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Kultura",
+      "sport": "Sport",
+      "market": "Targ",
+      "meeting": "Spotkanie",
+      "festival": "Festiwal",
+      "other": "Inne"
     },
     "statuses": {
       "draft": "Wersja robocza",

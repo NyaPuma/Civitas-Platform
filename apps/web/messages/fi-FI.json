@@ -42,7 +42,10 @@
     "emergencyPhone": "Hätäpuhelinnumero",
     "publicEmail": "Julkinen sähköposti",
     "website": "Verkkosivusto",
-    "internalNotes": "Sisäiset muistiinpanot (eivät koskaan julkisia)"
+    "internalNotes": "Sisäiset muistiinpanot (eivät koskaan julkisia)",
+    "startsAt": "Alku",
+    "endsAt": "Loppu",
+    "placeLabel": "Paikka"
   },
   "actions": {
     "saving": "Tallennetaan…",
@@ -88,7 +91,8 @@
     "platform": "Alusta",
     "publicList": "Julkinen luettelo",
     "workspace": "Työtila",
-    "menu": "Valikko"
+    "menu": "Valikko",
+    "events": "Tapahtumat"
   },
   "home": {
     "unknownMunicipalityHint": "Tämä osoite ei ole liitetty kuntaan. Tarkista URL-osoite tai ota yhteyttä kunnan ylläpitäjään.",
@@ -305,7 +309,8 @@
     "noPins": "Kartalla ei ole juuri nyt mitään.",
     "canvasLabel": "Vuorovaikutteinen reaaliaikainen kartta. Kartan vieressä oleva luettelo on saavutettava vaihtoehto.",
     "updatedAt": "Päivitetty {date} UTC",
-    "loadFailed": "Reaaliaikaista karttaa ei voitu ladata juuri nyt."
+    "loadFailed": "Reaaliaikaista karttaa ei voitu ladata juuri nyt.",
+    "eventsTitle": "Tulevat tapahtumat"
   },
   "territorial": {
     "title": "Alueelliset arvioinnit",
@@ -433,6 +438,33 @@
     "visibilities": {
       "public": "Julkinen",
       "internal": "Sisäinen"
+    },
+    "statuses": {
+      "draft": "Luonnos",
+      "published": "Julkaistu",
+      "archived": "Arkistoitu"
+    }
+  },
+  "events": {
+    "title": "Kunnan tapahtumakalenteri",
+    "body": "Tämän kunnan julkaisemat tulevat tapahtumat.",
+    "boardTitle": "Tapahtumataulu",
+    "boardBody": "Luonnokset ovat yksityisiä. Vain julkaistut tulevat tapahtumat näkyvät julkisessa kalenterissa ja elävässä kartassa.",
+    "agendaTitle": "Tulevat tapahtumat",
+    "noPublicEvents": "Tällä hetkellä ei ole julkaistuja tulevia tapahtumia.",
+    "emptyBoard": "Tällä kunnalla ei ole vielä tapahtumia.",
+    "createFailed": "Tapahtumaa ei voitu luoda",
+    "updateFailed": "Tapahtumaa ei voitu päivittää",
+    "createDraft": "Luo luonnos",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Kulttuuri",
+      "sport": "Urheilu",
+      "market": "Tori",
+      "meeting": "Kokous",
+      "festival": "Festivaali",
+      "other": "Muu"
     },
     "statuses": {
       "draft": "Luonnos",

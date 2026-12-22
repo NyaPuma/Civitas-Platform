@@ -1541,6 +1541,12 @@ body:has(.login-page) .civic-menu {
   background: var(--severity-critical);
 }
 
+/* Event pins are static markers in the accent colour: no pulse ring. */
+.live-pin-event .live-pin-dot {
+  background: var(--accent);
+  border-radius: 3px;
+}
+
 .live-pin-ring {
   animation: live-pin-pulse 1.8s ease-out infinite;
   border: 2px solid var(--severity-high);

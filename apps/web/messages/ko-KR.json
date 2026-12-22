@@ -42,7 +42,10 @@
     "emergencyPhone": "긴급 전화",
     "publicEmail": "공개 이메일",
     "website": "웹사이트",
-    "internalNotes": "내부 메모 (절대 공개되지 않음)"
+    "internalNotes": "내부 메모 (절대 공개되지 않음)",
+    "startsAt": "시작",
+    "endsAt": "종료",
+    "placeLabel": "장소"
   },
   "actions": {
     "saving": "저장 중…",
@@ -88,7 +91,8 @@
     "platform": "플랫폼",
     "publicList": "공개 목록",
     "workspace": "작업 공간",
-    "menu": "메뉴"
+    "menu": "메뉴",
+    "events": "행사"
   },
   "home": {
     "unknownMunicipalityHint": "이 주소는 어떤 지방자치단체와도 연결되어 있지 않습니다. URL을 확인하거나 지자체 관리자에게 문의하세요.",
@@ -305,7 +309,8 @@
     "noPins": "현재 지도에는 아무것도 표시되지 않습니다.",
     "canvasLabel": "인터랙티브 실시간 지도. 지도 옆 목록이 접근 가능한 대안입니다.",
     "updatedAt": "{date} UTC 업데이트",
-    "loadFailed": "실시간 지도를 지금 로드할 수 없었습니다."
+    "loadFailed": "실시간 지도를 지금 로드할 수 없었습니다.",
+    "eventsTitle": "예정 행사"
   },
   "territorial": {
     "title": "지역 평가",
@@ -433,6 +438,33 @@
     "visibilities": {
       "public": "공개",
       "internal": "내부"
+    },
+    "statuses": {
+      "draft": "초안",
+      "published": "게시됨",
+      "archived": "보관됨"
+    }
+  },
+  "events": {
+    "title": "지방자치단체 행사 일정",
+    "body": "이 지자체에서 게시한 예정 행사입니다.",
+    "boardTitle": "행사 게시판",
+    "boardBody": "초안은 비공개입니다. 게시된 예정 행사만 공개 일정과 실시간 지도에 표시됩니다.",
+    "agendaTitle": "예정 행사",
+    "noPublicEvents": "현재 게시된 예정 행사가 없습니다.",
+    "emptyBoard": "이 지자체의 행사가 아직 없습니다.",
+    "createFailed": "행사를 만들 수 없습니다",
+    "updateFailed": "행사를 업데이트할 수 없습니다",
+    "createDraft": "초안 만들기",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "문화",
+      "sport": "스포츠",
+      "market": "시장",
+      "meeting": "회의",
+      "festival": "축제",
+      "other": "기타"
     },
     "statuses": {
       "draft": "초안",

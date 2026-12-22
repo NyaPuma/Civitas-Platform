@@ -42,7 +42,10 @@
     "emergencyPhone": "Téléphone d'urgence",
     "publicEmail": "E-mail public",
     "website": "Site web",
-    "internalNotes": "Notes internes (jamais publiques)"
+    "internalNotes": "Notes internes (jamais publiques)",
+    "startsAt": "Début",
+    "endsAt": "Fin",
+    "placeLabel": "Lieu"
   },
   "actions": {
     "saving": "Enregistrement…",
@@ -88,7 +91,8 @@
     "platform": "Plateforme",
     "publicList": "Liste publique",
     "workspace": "Espace de travail",
-    "menu": "Menu"
+    "menu": "Menu",
+    "events": "Événements"
   },
   "home": {
     "unknownMunicipalityHint": "Cette adresse n'est associée à aucune municipalité. Vérifiez l'URL ou contactez votre administrateur municipal.",
@@ -305,7 +309,8 @@
     "noPins": "Rien ne s'affiche sur la carte pour le moment.",
     "canvasLabel": "Carte en direct interactive. La liste à côté de la carte est l'alternative accessible.",
     "updatedAt": "Mis à jour {date} UTC",
-    "loadFailed": "Impossible de charger la carte en direct pour le moment."
+    "loadFailed": "Impossible de charger la carte en direct pour le moment.",
+    "eventsTitle": "Événements à venir"
   },
   "territorial": {
     "title": "Évaluations territoriales",
@@ -433,6 +438,33 @@
     "visibilities": {
       "public": "Public",
       "internal": "Interne"
+    },
+    "statuses": {
+      "draft": "Brouillon",
+      "published": "Publié",
+      "archived": "Archivé"
+    }
+  },
+  "events": {
+    "title": "Agenda municipal des événements",
+    "body": "Événements à venir publiés par cette municipalité.",
+    "boardTitle": "Tableau des événements",
+    "boardBody": "Les brouillons sont privés. Seuls les événements à venir publiés apparaissent dans l’agenda public et sur la carte en direct.",
+    "agendaTitle": "Événements à venir",
+    "noPublicEvents": "Aucun événement à venir n’est publié pour le moment.",
+    "emptyBoard": "Aucun événement pour cette municipalité pour le moment.",
+    "createFailed": "Impossible de créer l’événement",
+    "updateFailed": "Impossible de mettre à jour l’événement",
+    "createDraft": "Créer un brouillon",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Culture",
+      "sport": "Sport",
+      "market": "Marché",
+      "meeting": "Réunion",
+      "festival": "Festival",
+      "other": "Autre"
     },
     "statuses": {
       "draft": "Brouillon",

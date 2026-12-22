@@ -42,7 +42,10 @@
     "emergencyPhone": "Təcili telefon",
     "publicEmail": "İctimai e-poçt",
     "website": "Veb sayt",
-    "internalNotes": "Daxili qeydlər (heç vaxt ictimai olmur)"
+    "internalNotes": "Daxili qeydlər (heç vaxt ictimai olmur)",
+    "startsAt": "Başlanğıc",
+    "endsAt": "Son",
+    "placeLabel": "Yer"
   },
   "actions": {
     "saving": "Yadda saxlanılır…",
@@ -88,7 +91,8 @@
     "platform": "Platforma",
     "publicList": "İctimai siyahı",
     "workspace": "İş sahəsi",
-    "menu": "Menyu"
+    "menu": "Menyu",
+    "events": "Tədbirlər"
   },
   "home": {
     "unknownMunicipalityHint": "Bu ünvan heç bir bələdiyyəyə bağlı deyil. URL-i yoxlayın və ya bələdiyyə administratorunuzla əlaqə saxlayın.",
@@ -305,7 +309,8 @@
     "noPins": "Hazırda xəritədə heç nə göstərilmir.",
     "canvasLabel": "İnteraktiv canlı xəritə. Xəritənin yanındakı siyahı əlçatan alternativdir.",
     "updatedAt": "{date} UTC-də yeniləndi",
-    "loadFailed": "Canlı xəritəni hazırda yükləmək mümkün olmadı."
+    "loadFailed": "Canlı xəritəni hazırda yükləmək mümkün olmadı.",
+    "eventsTitle": "Qarşıdakı tədbirlər"
   },
   "territorial": {
     "title": "Ərazi qiymətləndirmələri",
@@ -433,6 +438,33 @@
     "visibilities": {
       "public": "İctimai",
       "internal": "Daxili"
+    },
+    "statuses": {
+      "draft": "Qaralama",
+      "published": "Dərc edilib",
+      "archived": "Arxivləşdirilib"
+    }
+  },
+  "events": {
+    "title": "Bələdiyyə tədbirlər təqvimi",
+    "body": "Bu bələdiyyə tərəfindən dərc olunan qarşıdakı tədbirlər.",
+    "boardTitle": "Tədbirlər lövhəsi",
+    "boardBody": "Qaralamalar şəxsidir. Yalnız dərc olunan qarşıdakı tədbirlər ictimai təqvimdə və canlı xəritədə görünür.",
+    "agendaTitle": "Qarşıdakı tədbirlər",
+    "noPublicEvents": "Hazırda dərc olunan qarşıdakı tədbir yoxdur.",
+    "emptyBoard": "Bu bələdiyyə üçün hələ tədbir yoxdur.",
+    "createFailed": "Tədbir yaradıla bilmədi",
+    "updateFailed": "Tədbir yenilənə bilmədi",
+    "createDraft": "Qaralama yarat",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Mədəniyyət",
+      "sport": "İdman",
+      "market": "Bazar",
+      "meeting": "İclas",
+      "festival": "Festival",
+      "other": "Digər"
     },
     "statuses": {
       "draft": "Qaralama",

@@ -42,7 +42,10 @@
     "emergencyPhone": "Telepon darurat",
     "publicEmail": "Email publik",
     "website": "Situs web",
-    "internalNotes": "Catatan internal (tidak pernah publik)"
+    "internalNotes": "Catatan internal (tidak pernah publik)",
+    "startsAt": "Mulai",
+    "endsAt": "Berakhir",
+    "placeLabel": "Tempat"
   },
   "actions": {
     "saving": "Menyimpan…",
@@ -88,7 +91,8 @@
     "platform": "Platform",
     "publicList": "Daftar publik",
     "workspace": "Ruang kerja",
-    "menu": "Menu"
+    "menu": "Menu",
+    "events": "Acara"
   },
   "home": {
     "unknownMunicipalityHint": "Alamat ini tidak tertaut ke kota mana pun. Periksa URL atau hubungi administrator kota Anda.",
@@ -305,7 +309,8 @@
     "noPins": "Saat ini tidak ada apa pun di peta.",
     "canvasLabel": "Peta langsung interaktif. Daftar di samping peta adalah alternatif yang dapat diakses.",
     "updatedAt": "Diperbarui {date} UTC",
-    "loadFailed": "Peta langsung tidak dapat dimuat saat ini."
+    "loadFailed": "Peta langsung tidak dapat dimuat saat ini.",
+    "eventsTitle": "Acara mendatang"
   },
   "territorial": {
     "title": "Penilaian wilayah",
@@ -433,6 +438,33 @@
     "visibilities": {
       "public": "Publik",
       "internal": "Internal"
+    },
+    "statuses": {
+      "draft": "Draf",
+      "published": "Dipublikasikan",
+      "archived": "Diarsipkan"
+    }
+  },
+  "events": {
+    "title": "Agenda acara kotamadya",
+    "body": "Acara mendatang yang diterbitkan oleh kotamadya ini.",
+    "boardTitle": "Papan acara",
+    "boardBody": "Draf bersifat pribadi. Hanya acara mendatang yang diterbitkan yang muncul di agenda publik dan peta langsung.",
+    "agendaTitle": "Acara mendatang",
+    "noPublicEvents": "Tidak ada acara mendatang yang diterbitkan saat ini.",
+    "emptyBoard": "Belum ada acara untuk kotamadya ini.",
+    "createFailed": "Acara tidak dapat dibuat",
+    "updateFailed": "Acara tidak dapat diperbarui",
+    "createDraft": "Buat draf",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Budaya",
+      "sport": "Olahraga",
+      "market": "Pasar",
+      "meeting": "Rapat",
+      "festival": "Festival",
+      "other": "Lainnya"
     },
     "statuses": {
       "draft": "Draf",

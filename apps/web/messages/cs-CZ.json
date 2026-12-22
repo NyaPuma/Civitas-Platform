@@ -42,7 +42,10 @@
     "emergencyPhone": "Tísňový telefon",
     "publicEmail": "Veřejný e-mail",
     "website": "Webová stránka",
-    "internalNotes": "Interní poznámky (nikdy veřejné)"
+    "internalNotes": "Interní poznámky (nikdy veřejné)",
+    "startsAt": "Začátek",
+    "endsAt": "Konec",
+    "placeLabel": "Místo"
   },
   "actions": {
     "saving": "Ukládání…",
@@ -88,7 +91,8 @@
     "platform": "Platforma",
     "publicList": "Veřejný seznam",
     "workspace": "Pracovní prostor",
-    "menu": "Menu"
+    "menu": "Menu",
+    "events": "Události"
   },
   "home": {
     "unknownMunicipalityHint": "Tato adresa není propojena s žádnou obcí. Zkontrolujte URL nebo kontaktujte správce obce.",
@@ -305,7 +309,8 @@
     "noPins": "Na mapě teď nic není.",
     "canvasLabel": "Interaktivní živá mapa. Seznam vedle mapy je přístupnou alternativou.",
     "updatedAt": "Aktualizováno {date} UTC",
-    "loadFailed": "Živou mapu se teď nepodařilo načíst."
+    "loadFailed": "Živou mapu se teď nepodařilo načíst.",
+    "eventsTitle": "Nadcházející události"
   },
   "territorial": {
     "title": "Územní hodnocení",
@@ -433,6 +438,33 @@
     "visibilities": {
       "public": "Veřejné",
       "internal": "Interní"
+    },
+    "statuses": {
+      "draft": "Koncept",
+      "published": "Zveřejněné",
+      "archived": "Archivované"
+    }
+  },
+  "events": {
+    "title": "Městská agenda událostí",
+    "body": "Nadcházející události zveřejněné touto obcí.",
+    "boardTitle": "Nástěnka událostí",
+    "boardBody": "Koncepty jsou soukromé. Veřejnou agendu a živou mapu zobrazují pouze zveřejněné nadcházející události.",
+    "agendaTitle": "Nadcházející události",
+    "noPublicEvents": "Aktuálně nejsou zveřejněny žádné nadcházející události.",
+    "emptyBoard": "Pro tuto obec zatím nejsou žádné události.",
+    "createFailed": "Událost se nepodařilo vytvořit",
+    "updateFailed": "Událost se nepodařilo aktualizovat",
+    "createDraft": "Vytvořit koncept",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Kultura",
+      "sport": "Sport",
+      "market": "Trh",
+      "meeting": "Schůze",
+      "festival": "Festival",
+      "other": "Jiné"
     },
     "statuses": {
       "draft": "Koncept",

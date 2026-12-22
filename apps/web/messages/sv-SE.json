@@ -42,7 +42,10 @@
     "emergencyPhone": "Nödnummer",
     "publicEmail": "Offentlig e-post",
     "website": "Webbplats",
-    "internalNotes": "Interna anteckningar (aldrig offentliga)"
+    "internalNotes": "Interna anteckningar (aldrig offentliga)",
+    "startsAt": "Start",
+    "endsAt": "Slut",
+    "placeLabel": "Plats"
   },
   "actions": {
     "saving": "Sparar…",
@@ -88,7 +91,8 @@
     "platform": "Plattform",
     "publicList": "Offentlig lista",
     "workspace": "Arbetsyta",
-    "menu": "Meny"
+    "menu": "Meny",
+    "events": "Evenemang"
   },
   "home": {
     "unknownMunicipalityHint": "Den här adressen är inte kopplad till en kommun. Kontrollera webbadressen eller kontakta kommunens administratör.",
@@ -305,7 +309,8 @@
     "noPins": "Ingenting visas på kartan just nu.",
     "canvasLabel": "Interaktiv livekarta. Listan bredvid kartan är det tillgängliga alternativet.",
     "updatedAt": "Uppdaterad {date} UTC",
-    "loadFailed": "Livekartan kunde inte läsas in just nu."
+    "loadFailed": "Livekartan kunde inte läsas in just nu.",
+    "eventsTitle": "Kommande evenemang"
   },
   "territorial": {
     "title": "Territoriella bedömningar",
@@ -433,6 +438,33 @@
     "visibilities": {
       "public": "Offentlig",
       "internal": "Intern"
+    },
+    "statuses": {
+      "draft": "Utkast",
+      "published": "Publicerad",
+      "archived": "Arkiverad"
+    }
+  },
+  "events": {
+    "title": "Kommunens evenemangskalender",
+    "body": "Kommande evenemang som publiceras av denna kommun.",
+    "boardTitle": "Evenemangstavla",
+    "boardBody": "Utkast är privata. Endast publicerade kommande evenemang visas i den offentliga kalendern och på den levande kartan.",
+    "agendaTitle": "Kommande evenemang",
+    "noPublicEvents": "Inga kommande evenemang är publicerade just nu.",
+    "emptyBoard": "Inga evenemang för denna kommun ännu.",
+    "createFailed": "Det gick inte att skapa evenemanget",
+    "updateFailed": "Det gick inte att uppdatera evenemanget",
+    "createDraft": "Skapa utkast",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Kultur",
+      "sport": "Sport",
+      "market": "Marknad",
+      "meeting": "Möte",
+      "festival": "Festival",
+      "other": "Övrigt"
     },
     "statuses": {
       "draft": "Utkast",

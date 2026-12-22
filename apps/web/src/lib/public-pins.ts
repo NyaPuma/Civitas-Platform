@@ -1,6 +1,8 @@
 import {
+  listPublicEventsResponseSchema,
   publicIncidentPinsResponseSchema,
   type IncidentSeverity,
+  type PublicEvent,
   type PublicIncidentPin,
 } from "@civitas/contracts";
 
@@ -84,6 +86,66 @@ export function visiblePublicPins(
       if (rank !== 0) return rank;
       return b.updatedAt.localeCompare(a.updatedAt);
     });
+}
+
+/**
+ * Flattened view of one located public event. Event pins are static (they
+ * never pulse): the public list is refreshed on load, focus and reconnect
+ * only - there is no content outbox in this phase.
+ */
+export interface EventPinView {
+  id: string;
+  title: string;
+  category: PublicEvent["category"];
+  lon: number;
+  lat: number;
+  startsAt: string;
+}
+
+export const EVENT_PIN_CLASS = "live-pin live-pin-event";
+
+export function visibleEventPins(
+  events: readonly PublicEvent[],
+): EventPinView[] {
+  const views: EventPinView[] = [];
+  for (const event of events) {
+    const geometry = event.geometry;
+    if (
+      !geometry ||
+      !Number.isFinite(geometry.lon) ||
+      !Number.isFinite(geometry.lat) ||
+      geometry.lon < -180 ||
+      geometry.lon > 180 ||
+      geometry.lat < -90 ||
+      geometry.lat > 90
+    ) {
+      continue;
+    }
+    views.push({
+      id: event.id,
+      title: event.title,
+      category: event.category,
+      lon: geometry.lon,
+      lat: geometry.lat,
+      startsAt: event.startsAt,
+    });
+  }
+  return views;
+}
+
+/** Client read path for the public events BFF proxy; null on any failure. */
+export async function fetchPublicEventPins(): Promise<EventPinView[] | null> {
+  try {
+    const response = await fetch("/api/public/events", { cache: "no-store" });
+    if (!response.ok) return null;
+    const parsed = listPublicEventsResponseSchema.safeParse(
+      await response.json(),
+    );
+    if (!parsed.success) return null;
+    return visibleEventPins(parsed.data.items);
+  } catch {
+    return null;
+  }
 }
 
 /**

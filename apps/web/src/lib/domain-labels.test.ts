@@ -3,6 +3,8 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   DOCUMENT_CATEGORIES,
+  EVENT_CATEGORIES,
+  EVENT_STATUSES,
   GEOMETRY_TYPES,
   INCIDENT_SEVERITIES,
   INCIDENT_STATUSES,
@@ -71,6 +73,8 @@ const vocabularyCases: Array<[DomainVocabulary, readonly string[]]> = [
   ["noticeSeverity", NOTICE_SEVERITIES],
   ["noticeVisibility", NOTICE_VISIBILITIES],
   ["noticeStatus", NOTICE_STATUSES],
+  ["eventCategory", EVENT_CATEGORIES],
+  ["eventStatus", EVENT_STATUSES],
   ["territorialAssessmentStatus", TERRITORIAL_ASSESSMENT_STATUSES],
   ["territorialAnalysisStatus", TERRITORIAL_ANALYSIS_STATUSES],
   ["layerCategory", LAYER_CATEGORIES],

@@ -42,7 +42,10 @@
     "emergencyPhone": "Noodtelefoon",
     "publicEmail": "Openbaar e-mailadres",
     "website": "Website",
-    "internalNotes": "Interne notities (nooit openbaar)"
+    "internalNotes": "Interne notities (nooit openbaar)",
+    "startsAt": "Begint",
+    "endsAt": "Eindigt",
+    "placeLabel": "Plaats"
   },
   "actions": {
     "saving": "Opslaan…",
@@ -88,7 +91,8 @@
     "platform": "Platform",
     "publicList": "Openbare lijst",
     "workspace": "Werkruimte",
-    "menu": "Menu"
+    "menu": "Menu",
+    "events": "Evenementen"
   },
   "home": {
     "unknownMunicipalityHint": "Dit adres is niet gekoppeld aan een gemeente. Controleer de URL of neem contact op met uw gemeentelijke beheerder.",
@@ -305,7 +309,8 @@
     "noPins": "Er wordt momenteel niets op de kaart weergegeven.",
     "canvasLabel": "Interactieve livekaart. De lijst naast de kaart is het toegankelijke alternatief.",
     "updatedAt": "Bijgewerkt {date} UTC",
-    "loadFailed": "De livekaart kon momenteel niet worden geladen."
+    "loadFailed": "De livekaart kon momenteel niet worden geladen.",
+    "eventsTitle": "Aankomende evenementen"
   },
   "territorial": {
     "title": "Territoriale beoordelingen",
@@ -433,6 +438,33 @@
     "visibilities": {
       "public": "Openbaar",
       "internal": "Intern"
+    },
+    "statuses": {
+      "draft": "Concept",
+      "published": "Gepubliceerd",
+      "archived": "Gearchiveerd"
+    }
+  },
+  "events": {
+    "title": "Gemeentelijke evenementenagenda",
+    "body": "Aankomende evenementen gepubliceerd door deze gemeente.",
+    "boardTitle": "Evenementenbord",
+    "boardBody": "Concepten zijn privé. Alleen gepubliceerde aankomende evenementen verschijnen in de openbare agenda en op de livekaart.",
+    "agendaTitle": "Aankomende evenementen",
+    "noPublicEvents": "Er zijn momenteel geen aankomende evenementen gepubliceerd.",
+    "emptyBoard": "Nog geen evenementen voor deze gemeente.",
+    "createFailed": "Het evenement kon niet worden aangemaakt",
+    "updateFailed": "Het evenement kon niet worden bijgewerkt",
+    "createDraft": "Concept aanmaken",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Cultuur",
+      "sport": "Sport",
+      "market": "Markt",
+      "meeting": "Vergadering",
+      "festival": "Festival",
+      "other": "Overig"
     },
     "statuses": {
       "draft": "Concept",

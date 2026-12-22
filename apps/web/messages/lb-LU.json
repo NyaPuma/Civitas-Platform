@@ -42,7 +42,10 @@
     "emergencyPhone": "Noutruffnummer",
     "publicEmail": "Ëffentlech E-Mail",
     "website": "Websäit",
-    "internalNotes": "Intern Notizen (ni ëffentlech)"
+    "internalNotes": "Intern Notizen (ni ëffentlech)",
+    "startsAt": "Ufank",
+    "endsAt": "Enn",
+    "placeLabel": "Plaz"
   },
   "actions": {
     "saving": "Späicheren…",
@@ -88,7 +91,8 @@
     "platform": "Plattform",
     "publicList": "Ëffentlech Lëscht",
     "workspace": "Aarbechtsberäich",
-    "menu": "Menü"
+    "menu": "Menü",
+    "events": "Evenementer"
   },
   "home": {
     "unknownMunicipalityHint": "Dës Adress ass net mat enger Gemeng verbonnen. Iwwerpréift d'URL oder kontaktéiert Ären kommunale Administrateur.",
@@ -305,7 +309,8 @@
     "noPins": "Elo gëtt näischt op der Kaart gewisen.",
     "canvasLabel": "Interaktiv Live-Kaart. D'Lëscht nieft der Kaart ass déi zougänglech Alternativ.",
     "updatedAt": "Aktualiséiert {date} UTC",
-    "loadFailed": "D'Live-Kaart konnt elo net gelueden ginn."
+    "loadFailed": "D'Live-Kaart konnt elo net gelueden ginn.",
+    "eventsTitle": "Komend Evenementer"
   },
   "territorial": {
     "title": "Territorial Bewäertungen",
@@ -433,6 +438,33 @@
     "visibilities": {
       "public": "Ëffentlech",
       "internal": "Intern"
+    },
+    "statuses": {
+      "draft": "Entworf",
+      "published": "Publizéiert",
+      "archived": "Archivéiert"
+    }
+  },
+  "events": {
+    "title": "Gemengevenementer Agenda",
+    "body": "Komend Evenementer publizéiert vun dëser Gemeng.",
+    "boardTitle": "Evenementer Bord",
+    "boardBody": "Entwërf si privat. Nëmmen publizéiert komend Evenementer erschéngen am ëffentlechen Agenda an op der Live-Kaart.",
+    "agendaTitle": "Komend Evenementer",
+    "noPublicEvents": "Aktuell sinn keng komend Evenementer publizéiert.",
+    "emptyBoard": "Nach keng Evenementer fir dës Gemeng.",
+    "createFailed": "Evenement konnt net erstallt ginn",
+    "updateFailed": "Evenement konnt net aktualiséiert ginn",
+    "createDraft": "Entworf erstellen",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Kultur",
+      "sport": "Sport",
+      "market": "Maart",
+      "meeting": "Sëtzung",
+      "festival": "Festival",
+      "other": "Aneres"
     },
     "statuses": {
       "draft": "Entworf",

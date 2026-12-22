@@ -42,7 +42,10 @@
     "emergencyPhone": "Telefon za hitne slučajeve",
     "publicEmail": "Javni email",
     "website": "Web stranica",
-    "internalNotes": "Interne bilješke (nikad javne)"
+    "internalNotes": "Interne bilješke (nikad javne)",
+    "startsAt": "Početak",
+    "endsAt": "Kraj",
+    "placeLabel": "Mjesto"
   },
   "actions": {
     "saving": "Čuvanje…",
@@ -88,7 +91,8 @@
     "platform": "Platforma",
     "publicList": "Javni spisak",
     "workspace": "Radni prostor",
-    "menu": "Meni"
+    "menu": "Meni",
+    "events": "Događaji"
   },
   "home": {
     "unknownMunicipalityHint": "Ova adresa nije povezana s općinom. Provjerite URL ili kontaktirajte općinsku upravu.",
@@ -305,7 +309,8 @@
     "noPins": "Trenutno na mapi nema ničega.",
     "canvasLabel": "Interaktivna mapa uživo. Lista pored mape je pristupačna alternativa.",
     "updatedAt": "Ažurirano {date} UTC",
-    "loadFailed": "Mapa uživo trenutno se nije mogla učitati."
+    "loadFailed": "Mapa uživo trenutno se nije mogla učitati.",
+    "eventsTitle": "Nadolazeći događaji"
   },
   "territorial": {
     "title": "Teritorijalne procjene",
@@ -433,6 +438,33 @@
     "visibilities": {
       "public": "Javno",
       "internal": "Interno"
+    },
+    "statuses": {
+      "draft": "Nacrt",
+      "published": "Objavljeno",
+      "archived": "Arhivirano"
+    }
+  },
+  "events": {
+    "title": "Općinska agenda događaja",
+    "body": "Nadolazeći događaji koje je objavila ova općina.",
+    "boardTitle": "Oglasna tabla događaja",
+    "boardBody": "Skice su privatne. Samo objavljeni nadolazeći događaji prikazuju se u javnoj agendi i na karti uživo.",
+    "agendaTitle": "Nadolazeći događaji",
+    "noPublicEvents": "Trenutno nema objavljenih nadolazećih događaja.",
+    "emptyBoard": "Za ovu općinu još nema događaja.",
+    "createFailed": "Događaj se nije mogao kreirati",
+    "updateFailed": "Događaj se nije mogao ažurirati",
+    "createDraft": "Kreirati nacrt",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Kultura",
+      "sport": "Sport",
+      "market": "Pijaca",
+      "meeting": "Sastanak",
+      "festival": "Festival",
+      "other": "Ostalo"
     },
     "statuses": {
       "draft": "Nacrt",

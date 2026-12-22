@@ -42,7 +42,10 @@
     "emergencyPhone": "Teléfono de emergencia",
     "publicEmail": "Correo electrónico público",
     "website": "Sitio web",
-    "internalNotes": "Notas internas (nunca públicas)"
+    "internalNotes": "Notas internas (nunca públicas)",
+    "startsAt": "Inicio",
+    "endsAt": "Fin",
+    "placeLabel": "Lugar"
   },
   "actions": {
     "saving": "Guardando…",
@@ -88,7 +91,8 @@
     "platform": "Plataforma",
     "publicList": "Lista pública",
     "workspace": "Espacio de trabajo",
-    "menu": "Menú"
+    "menu": "Menú",
+    "events": "Eventos"
   },
   "home": {
     "unknownMunicipalityHint": "Esta dirección no está vinculada a ningún municipio. Compruebe la URL o contacte con su administrador municipal.",
@@ -305,7 +309,8 @@
     "noPins": "Ahora mismo no hay nada en el mapa.",
     "canvasLabel": "Mapa en directo interactivo. La lista junto al mapa es la alternativa accesible.",
     "updatedAt": "Actualizado {date} UTC",
-    "loadFailed": "No se pudo cargar el mapa en directo ahora mismo."
+    "loadFailed": "No se pudo cargar el mapa en directo ahora mismo.",
+    "eventsTitle": "Próximos eventos"
   },
   "territorial": {
     "title": "Evaluaciones territoriales",
@@ -433,6 +438,33 @@
     "visibilities": {
       "public": "Público",
       "internal": "Interno"
+    },
+    "statuses": {
+      "draft": "Borrador",
+      "published": "Publicado",
+      "archived": "Archivado"
+    }
+  },
+  "events": {
+    "title": "Agenda municipal de eventos",
+    "body": "Próximos eventos publicados por este municipio.",
+    "boardTitle": "Tablero de eventos",
+    "boardBody": "Los borradores son privados. Solo los eventos futuros publicados aparecen en la agenda pública y en el mapa en directo.",
+    "agendaTitle": "Próximos eventos",
+    "noPublicEvents": "No hay próximos eventos publicados en este momento.",
+    "emptyBoard": "Todavía no hay eventos en este municipio.",
+    "createFailed": "No se pudo crear el evento",
+    "updateFailed": "No se pudo actualizar el evento",
+    "createDraft": "Crear borrador",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Cultura",
+      "sport": "Deporte",
+      "market": "Mercado",
+      "meeting": "Reunión",
+      "festival": "Festival",
+      "other": "Otro"
     },
     "statuses": {
       "draft": "Borrador",

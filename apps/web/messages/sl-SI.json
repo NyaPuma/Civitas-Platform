@@ -42,7 +42,10 @@
     "emergencyPhone": "Telefon za nujne primere",
     "publicEmail": "Javna e-pošta",
     "website": "Spletna stran",
-    "internalNotes": "Interne opombe (nikoli javne)"
+    "internalNotes": "Interne opombe (nikoli javne)",
+    "startsAt": "Začetek",
+    "endsAt": "Konec",
+    "placeLabel": "Kraj"
   },
   "actions": {
     "saving": "Shranjevanje…",
@@ -88,7 +91,8 @@
     "platform": "Platforma",
     "publicList": "Javni seznam",
     "workspace": "Delovni prostor",
-    "menu": "Meni"
+    "menu": "Meni",
+    "events": "Dogodki"
   },
   "home": {
     "unknownMunicipalityHint": "Ta naslov ni povezan z nobeno občino. Preverite URL ali se obrnite na občinskega administratorja.",
@@ -305,7 +309,8 @@
     "noPins": "Trenutno na zemljevidu ni ničesar.",
     "canvasLabel": "Interaktivni zemljevid v živo. Seznam ob zemljevidu je dostopna alternativa.",
     "updatedAt": "Posodobljeno {date} UTC",
-    "loadFailed": "Zemljevida v živo trenutno ni bilo mogoče naložiti."
+    "loadFailed": "Zemljevida v živo trenutno ni bilo mogoče naložiti.",
+    "eventsTitle": "Prihajajoči dogodki"
   },
   "territorial": {
     "title": "Prostorske presoje",
@@ -433,6 +438,33 @@
     "visibilities": {
       "public": "Javno",
       "internal": "Interno"
+    },
+    "statuses": {
+      "draft": "Osnutek",
+      "published": "Objavljeno",
+      "archived": "Arhivirano"
+    }
+  },
+  "events": {
+    "title": "Občinska agenda dogodkov",
+    "body": "Prihajajoči dogodki, ki jih je objavila ta občina.",
+    "boardTitle": "Oglasna deska dogodkov",
+    "boardBody": "Osnutki so zasebni. V javni agendi in na zemljevidu v živo se prikažejo samo objavljeni prihajajoči dogodki.",
+    "agendaTitle": "Prihajajoči dogodki",
+    "noPublicEvents": "Trenutno ni objavljenih prihajajočih dogodkov.",
+    "emptyBoard": "Za to občino še ni dogodkov.",
+    "createFailed": "Dogodka ni bilo mogoče ustvariti",
+    "updateFailed": "Dogodka ni bilo mogoče posodobiti",
+    "createDraft": "Ustvari osnutek",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Kultura",
+      "sport": "Šport",
+      "market": "Tržnica",
+      "meeting": "Sestanek",
+      "festival": "Festival",
+      "other": "Drugo"
     },
     "statuses": {
       "draft": "Osnutek",

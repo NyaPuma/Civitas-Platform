@@ -42,7 +42,10 @@
     "emergencyPhone": "Neyðarsímanúmer",
     "publicEmail": "Opinber tölvupóstur",
     "website": "Vefsíða",
-    "internalNotes": "Innri athugasemdir (aldrei opinberar)"
+    "internalNotes": "Innri athugasemdir (aldrei opinberar)",
+    "startsAt": "Byrjar",
+    "endsAt": "Endar",
+    "placeLabel": "Staður"
   },
   "actions": {
     "saving": "Vista…",
@@ -88,7 +91,8 @@
     "platform": "Platform",
     "publicList": "Opinber listi",
     "workspace": "Vinnusvæði",
-    "menu": "Valmynd"
+    "menu": "Valmynd",
+    "events": "Viðburðir"
   },
   "home": {
     "unknownMunicipalityHint": "Þetta veffang er ekki tengt sveitarfélagi. Athugaðu slóðina eða hafðu samband við stjórnanda sveitarfélagsins.",
@@ -305,7 +309,8 @@
     "noPins": "Ekkert er sýnt á kortinu í augnablikinu.",
     "canvasLabel": "Gagnvirkt beint kort. Listinn við hliðina á kortinu er aðgengilegur valkostur.",
     "updatedAt": "Uppfært {date} UTC",
-    "loadFailed": "Ekki tókst að hlaða beinu kortinu í augnablikinu."
+    "loadFailed": "Ekki tókst að hlaða beinu kortinu í augnablikinu.",
+    "eventsTitle": "Væntanlegir viðburðir"
   },
   "territorial": {
     "title": "Svæðismat",
@@ -433,6 +438,33 @@
     "visibilities": {
       "public": "Opinbert",
       "internal": "Innra"
+    },
+    "statuses": {
+      "draft": "Drög",
+      "published": "Birt",
+      "archived": "Geymt"
+    }
+  },
+  "events": {
+    "title": "Viðburðadagskrá sveitarfélagsins",
+    "body": "Væntanlegir viðburðir sem þetta sveitarfélag birtir.",
+    "boardTitle": "Viðburðatafla",
+    "boardBody": "Drög eru einkamál. Aðeins birtir væntanlegir viðburðir birtast á opinberri dagskrá og lifandi kortinu.",
+    "agendaTitle": "Væntanlegir viðburðir",
+    "noPublicEvents": "Engir væntanlegir viðburðir eru birtir eins og er.",
+    "emptyBoard": "Engir viðburðir enn fyrir þetta sveitarfélag.",
+    "createFailed": "Ekki tókst að búa til viðburðinn",
+    "updateFailed": "Ekki tókst að uppfæra viðburðinn",
+    "createDraft": "Stofna drög",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Menning",
+      "sport": "Íþróttir",
+      "market": "Markaður",
+      "meeting": "Fundur",
+      "festival": "Hátíð",
+      "other": "Annað"
     },
     "statuses": {
       "draft": "Drög",

@@ -73,3 +73,86 @@ export const listPublicNoticesResponseSchema = z.object({
 export type ListPublicNoticesResponse = z.infer<
   typeof listPublicNoticesResponseSchema
 >;
+
+export const EVENT_CATEGORIES = [
+  "culture",
+  "sport",
+  "market",
+  "meeting",
+  "festival",
+  "other",
+] as const;
+export type EventCategory = (typeof EVENT_CATEGORIES)[number];
+
+export const EVENT_STATUSES = ["draft", "published", "archived"] as const;
+export type EventStatus = (typeof EVENT_STATUSES)[number];
+
+/** A WGS84 point, bounded before it reaches PostGIS. */
+export const eventGeometrySchema = z.object({
+  lon: z.number().finite().min(-180).max(180),
+  lat: z.number().finite().min(-90).max(90),
+});
+export type EventGeometry = z.infer<typeof eventGeometrySchema>;
+
+export const createEventRequestSchema = z
+  .object({
+    title: z.string().trim().min(3).max(200),
+    body: z.string().trim().min(3).max(20_000),
+    category: z.enum(EVENT_CATEGORIES),
+    startsAt: z.string().datetime(),
+    endsAt: z.string().datetime(),
+    placeLabel: z.string().trim().max(200).optional(),
+    geometry: eventGeometrySchema.optional(),
+  })
+  .refine((value) => new Date(value.endsAt) > new Date(value.startsAt), {
+    message: "endsAt must be after startsAt",
+  });
+export type CreateEventRequest = z.infer<typeof createEventRequestSchema>;
+
+export const updateEventRequestSchema = z.object({
+  status: z.enum(["published", "archived"]),
+  expectedVersion: z.number().int().positive(),
+});
+export type UpdateEventRequest = z.infer<typeof updateEventRequestSchema>;
+
+export const eventItemSchema = z.object({
+  id: z.string().uuid(),
+  title: z.string(),
+  body: z.string(),
+  category: z.enum(EVENT_CATEGORIES),
+  startsAt: z.string(),
+  endsAt: z.string(),
+  placeLabel: z.string().nullable(),
+  geometry: eventGeometrySchema.nullable(),
+  status: z.enum(EVENT_STATUSES),
+  version: z.number().int().positive(),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+});
+export type EventItem = z.infer<typeof eventItemSchema>;
+
+export const listEventsResponseSchema = z.object({
+  items: z.array(eventItemSchema),
+});
+export type ListEventsResponse = z.infer<typeof listEventsResponseSchema>;
+
+/** Public projection: no workflow state, version or authorship. */
+export const publicEventSchema = z.object({
+  id: z.string().uuid(),
+  title: z.string(),
+  body: z.string(),
+  category: z.enum(EVENT_CATEGORIES),
+  startsAt: z.string(),
+  endsAt: z.string(),
+  placeLabel: z.string().nullable(),
+  geometry: eventGeometrySchema.nullable(),
+});
+export type PublicEvent = z.infer<typeof publicEventSchema>;
+
+export const listPublicEventsResponseSchema = z.object({
+  tenantName: z.string(),
+  items: z.array(publicEventSchema),
+});
+export type ListPublicEventsResponse = z.infer<
+  typeof listPublicEventsResponseSchema
+>;

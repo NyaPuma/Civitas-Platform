@@ -42,7 +42,10 @@
     "emergencyPhone": "Điện thoại khẩn cấp",
     "publicEmail": "Email công khai",
     "website": "Trang web",
-    "internalNotes": "Ghi chú nội bộ (không bao giờ công khai)"
+    "internalNotes": "Ghi chú nội bộ (không bao giờ công khai)",
+    "startsAt": "Bắt đầu",
+    "endsAt": "Kết thúc",
+    "placeLabel": "Địa điểm"
   },
   "actions": {
     "saving": "Đang lưu…",
@@ -88,7 +91,8 @@
     "platform": "Nền tảng",
     "publicList": "Danh sách công khai",
     "workspace": "Không gian làm việc",
-    "menu": "Trình đơn"
+    "menu": "Trình đơn",
+    "events": "Sự kiện"
   },
   "home": {
     "unknownMunicipalityHint": "Địa chỉ này không được liên kết với một đô thị. Hãy kiểm tra URL hoặc liên hệ quản trị viên đô thị của bạn.",
@@ -305,7 +309,8 @@
     "noPins": "Hiện không có gì hiển thị trên bản đồ.",
     "canvasLabel": "Bản đồ trực tiếp tương tác. Danh sách bên cạnh bản đồ là phương án thay thế dễ tiếp cận.",
     "updatedAt": "Đã cập nhật {date} UTC",
-    "loadFailed": "Không thể tải bản đồ trực tiếp lúc này."
+    "loadFailed": "Không thể tải bản đồ trực tiếp lúc này.",
+    "eventsTitle": "Sự kiện sắp tới"
   },
   "territorial": {
     "title": "Đánh giá lãnh thổ",
@@ -433,6 +438,33 @@
     "visibilities": {
       "public": "Công khai",
       "internal": "Nội bộ"
+    },
+    "statuses": {
+      "draft": "Bản nháp",
+      "published": "Đã xuất bản",
+      "archived": "Đã lưu trữ"
+    }
+  },
+  "events": {
+    "title": "Lịch sự kiện của đô thị",
+    "body": "Các sự kiện sắp tới do đô thị này công bố.",
+    "boardTitle": "Bảng sự kiện",
+    "boardBody": "Bản nháp là riêng tư. Chỉ các sự kiện sắp tới đã công bố mới xuất hiện trong lịch công khai và trên bản đồ trực tiếp.",
+    "agendaTitle": "Sự kiện sắp tới",
+    "noPublicEvents": "Hiện không có sự kiện sắp tới nào được công bố.",
+    "emptyBoard": "Chưa có sự kiện nào cho đô thị này.",
+    "createFailed": "Không thể tạo sự kiện",
+    "updateFailed": "Không thể cập nhật sự kiện",
+    "createDraft": "Tạo bản nháp",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Văn hóa",
+      "sport": "Thể thao",
+      "market": "Chợ",
+      "meeting": "Cuộc họp",
+      "festival": "Lễ hội",
+      "other": "Khác"
     },
     "statuses": {
       "draft": "Bản nháp",

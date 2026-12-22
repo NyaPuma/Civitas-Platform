@@ -42,7 +42,10 @@
     "emergencyPhone": "Segélyhívó telefonszám",
     "publicEmail": "Nyilvános e-mail",
     "website": "Weboldal",
-    "internalNotes": "Belső megjegyzések (soha nem nyilvános)"
+    "internalNotes": "Belső megjegyzések (soha nem nyilvános)",
+    "startsAt": "Kezdés",
+    "endsAt": "Vége",
+    "placeLabel": "Helyszín"
   },
   "actions": {
     "saving": "Mentés…",
@@ -88,7 +91,8 @@
     "platform": "Platform",
     "publicList": "Nyilvános lista",
     "workspace": "Munkaterület",
-    "menu": "Menü"
+    "menu": "Menü",
+    "events": "Események"
   },
   "home": {
     "unknownMunicipalityHint": "Ez a cím nincs önkormányzathoz társítva. Ellenőrizze az URL-t, vagy forduljon az önkormányzati adminisztrátorhoz.",
@@ -305,7 +309,8 @@
     "noPins": "Jelenleg semmi sem jelenik meg a térképen.",
     "canvasLabel": "Interaktív élő térkép. A térkép melletti lista a hozzáférhető alternatíva.",
     "updatedAt": "Frissítve: {date} UTC",
-    "loadFailed": "Az élő térképet jelenleg nem sikerült betölteni."
+    "loadFailed": "Az élő térképet jelenleg nem sikerült betölteni.",
+    "eventsTitle": "Közelgő események"
   },
   "territorial": {
     "title": "Területi értékelések",
@@ -433,6 +438,33 @@
     "visibilities": {
       "public": "Nyilvános",
       "internal": "Belső"
+    },
+    "statuses": {
+      "draft": "Piszkozat",
+      "published": "Közzétéve",
+      "archived": "Archiválva"
+    }
+  },
+  "events": {
+    "title": "Önkormányzati eseménynaptár",
+    "body": "Az önkormányzat által közzétett közelgő események.",
+    "boardTitle": "Eseménytábla",
+    "boardBody": "A piszkozatok magánjellegűek. Csak a közzétett közelgő események jelennek meg a nyilvános naptárban és az élő térképen.",
+    "agendaTitle": "Közelgő események",
+    "noPublicEvents": "Jelenleg nincsenek közzétett közelgő események.",
+    "emptyBoard": "Ehhez az önkormányzathoz még nincsenek események.",
+    "createFailed": "Az esemény nem hozható létre",
+    "updateFailed": "Az esemény nem frissíthető",
+    "createDraft": "Piszkozat létrehozása",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Kultúra",
+      "sport": "Sport",
+      "market": "Piac",
+      "meeting": "Találkozó",
+      "festival": "Fesztivál",
+      "other": "Egyéb"
     },
     "statuses": {
       "draft": "Piszkozat",

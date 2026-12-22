@@ -42,7 +42,10 @@
     "emergencyPhone": "紧急电话",
     "publicEmail": "公共邮箱",
     "website": "网站",
-    "internalNotes": "内部备注（绝不公开）"
+    "internalNotes": "内部备注（绝不公开）",
+    "startsAt": "开始",
+    "endsAt": "结束",
+    "placeLabel": "地点"
   },
   "actions": {
     "saving": "正在保存…",
@@ -88,7 +91,8 @@
     "platform": "平台",
     "publicList": "公开列表",
     "workspace": "工作区",
-    "menu": "菜单"
+    "menu": "菜单",
+    "events": "活动"
   },
   "home": {
     "unknownMunicipalityHint": "此地址未关联到任何市镇。请检查 URL 或联系您的市政管理员。",
@@ -305,7 +309,8 @@
     "noPins": "目前地图上没有显示任何内容。",
     "canvasLabel": "交互式实时地图。地图旁的列表是无障碍替代方案。",
     "updatedAt": "已于 {date} UTC 更新",
-    "loadFailed": "目前无法加载实时地图。"
+    "loadFailed": "目前无法加载实时地图。",
+    "eventsTitle": "即将举行的活动"
   },
   "territorial": {
     "title": "区域评估",
@@ -433,6 +438,33 @@
     "visibilities": {
       "public": "公开",
       "internal": "内部"
+    },
+    "statuses": {
+      "draft": "草稿",
+      "published": "已发布",
+      "archived": "已归档"
+    }
+  },
+  "events": {
+    "title": "市政活动日历",
+    "body": "该市政府发布的即将举行的活动。",
+    "boardTitle": "活动公告板",
+    "boardBody": "草稿为私有。只有已发布的即将举行的活动才会显示在公开日历和实时地图上。",
+    "agendaTitle": "即将举行的活动",
+    "noPublicEvents": "目前没有已发布的即将举行的活动。",
+    "emptyBoard": "该市政府暂无活动。",
+    "createFailed": "无法创建活动",
+    "updateFailed": "无法更新活动",
+    "createDraft": "创建草稿",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "文化",
+      "sport": "体育",
+      "market": "市场",
+      "meeting": "会议",
+      "festival": "节庆",
+      "other": "其他"
     },
     "statuses": {
       "draft": "草稿",

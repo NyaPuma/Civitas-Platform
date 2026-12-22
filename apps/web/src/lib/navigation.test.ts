@@ -12,7 +12,7 @@ const hrefs = (session: SessionUser | null) => navigationFor(session).map((item)
 
 describe("navigationFor", () => {
   it("gives anonymous visitors only public destinations", () => {
-    expect(hrefs(null)).toEqual(["/", "/support-points", "/risks", "/map", "/documents", "/login"]);
+    expect(hrefs(null)).toEqual(["/", "/support-points", "/risks", "/map", "/documents", "/events", "/login"]);
   });
   it("gives members the operational sections", () => {
     const items = hrefs(base);

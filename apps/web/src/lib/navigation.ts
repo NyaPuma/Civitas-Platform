@@ -12,6 +12,7 @@ const anonymousNavigation: NavItem[] = [
   { href: "/risks", labelKey: "nav.risks" },
   { href: "/map", labelKey: "nav.map" },
   { href: "/documents", labelKey: "nav.documents" },
+  { href: "/events", labelKey: "nav.events" },
   { href: "/login", labelKey: "common.signIn" },
 ];
 
@@ -29,6 +30,7 @@ export function navigationFor(session: SessionUser | null): NavItem[] {
     { href: "/support-points", labelKey: "nav.supportPoints" },
     { href: "/map", labelKey: "nav.map" },
     { href: "/notices", labelKey: "nav.notices" },
+    { href: "/events", labelKey: "nav.events" },
     { href: "/documents", labelKey: "nav.documents" },
     { href: "/settings", labelKey: "nav.settings" },
   ];

@@ -42,7 +42,10 @@
     "emergencyPhone": "Telèfon d'emergències",
     "publicEmail": "Correu electrònic públic",
     "website": "Lloc web",
-    "internalNotes": "Notes internes (mai públiques)"
+    "internalNotes": "Notes internes (mai públiques)",
+    "startsAt": "Inici",
+    "endsAt": "Fi",
+    "placeLabel": "Lloc"
   },
   "actions": {
     "saving": "S'està desant…",
@@ -88,7 +91,8 @@
     "platform": "Plataforma",
     "publicList": "Llista pública",
     "workspace": "Espai de treball",
-    "menu": "Menú"
+    "menu": "Menú",
+    "events": "Esdeveniments"
   },
   "home": {
     "unknownMunicipalityHint": "Aquesta adreça no està vinculada a cap municipi. Comprova l'URL o contacta amb l'administrador municipal.",
@@ -305,7 +309,8 @@
     "noPins": "Ara mateix no hi ha res al mapa.",
     "canvasLabel": "Mapa en viu interactiu. La llista al costat del mapa és l'alternativa accessible.",
     "updatedAt": "Actualitzat {date} UTC",
-    "loadFailed": "No s'ha pogut carregar el mapa en viu ara mateix."
+    "loadFailed": "No s'ha pogut carregar el mapa en viu ara mateix.",
+    "eventsTitle": "Propers esdeveniments"
   },
   "territorial": {
     "title": "Avaluacions territorials",
@@ -433,6 +438,33 @@
     "visibilities": {
       "public": "Públic",
       "internal": "Intern"
+    },
+    "statuses": {
+      "draft": "Esborrany",
+      "published": "Publicat",
+      "archived": "Arxivat"
+    }
+  },
+  "events": {
+    "title": "Agenda municipal d’esdeveniments",
+    "body": "Esdeveniments futurs publicats per aquest municipi.",
+    "boardTitle": "Tauler d’esdeveniments",
+    "boardBody": "Els esborranys són privats. Només els esdeveniments futurs publicats apareixen a l’agenda pública i al mapa en directe.",
+    "agendaTitle": "Propers esdeveniments",
+    "noPublicEvents": "No hi ha cap esdeveniment futur publicat en aquest moment.",
+    "emptyBoard": "Encara no hi ha esdeveniments en aquest municipi.",
+    "createFailed": "No s’ha pogut crear l’esdeveniment",
+    "updateFailed": "No s’ha pogut actualitzar l’esdeveniment",
+    "createDraft": "Crea un esborrany",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Cultura",
+      "sport": "Esport",
+      "market": "Mercat",
+      "meeting": "Reunió",
+      "festival": "Festival",
+      "other": "Altres"
     },
     "statuses": {
       "draft": "Esborrany",

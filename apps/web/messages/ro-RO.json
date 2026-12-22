@@ -42,7 +42,10 @@
     "emergencyPhone": "Telefon de urgență",
     "publicEmail": "E-mail public",
     "website": "Site web",
-    "internalNotes": "Note interne (niciodată publice)"
+    "internalNotes": "Note interne (niciodată publice)",
+    "startsAt": "Începe",
+    "endsAt": "Se termină",
+    "placeLabel": "Loc"
   },
   "actions": {
     "saving": "Se salvează…",
@@ -88,7 +91,8 @@
     "platform": "Platformă",
     "publicList": "Listă publică",
     "workspace": "Spațiu de lucru",
-    "menu": "Meniu"
+    "menu": "Meniu",
+    "events": "Evenimente"
   },
   "home": {
     "unknownMunicipalityHint": "Această adresă nu este asociată unui municipiu. Verificați URL-ul sau contactați administratorul municipiului.",
@@ -305,7 +309,8 @@
     "noPins": "Momentan nu se afișează nimic pe hartă.",
     "canvasLabel": "Hartă în direct interactivă. Lista de lângă hartă este alternativa accesibilă.",
     "updatedAt": "Actualizat {date} UTC",
-    "loadFailed": "Harta în direct nu a putut fi încărcată momentan."
+    "loadFailed": "Harta în direct nu a putut fi încărcată momentan.",
+    "eventsTitle": "Evenimente viitoare"
   },
   "territorial": {
     "title": "Evaluări teritoriale",
@@ -433,6 +438,33 @@
     "visibilities": {
       "public": "Public",
       "internal": "Intern"
+    },
+    "statuses": {
+      "draft": "Ciornă",
+      "published": "Publicat",
+      "archived": "Arhivat"
+    }
+  },
+  "events": {
+    "title": "Agenda municipală de evenimente",
+    "body": "Evenimente viitoare publicate de această municipalitate.",
+    "boardTitle": "Panou de evenimente",
+    "boardBody": "Ciornele sunt private. Doar evenimentele viitoare publicate apar în agenda publică și pe harta live.",
+    "agendaTitle": "Evenimente viitoare",
+    "noPublicEvents": "Nu sunt publicate evenimente viitoare în acest moment.",
+    "emptyBoard": "Încă nu există evenimente pentru această municipalitate.",
+    "createFailed": "Evenimentul nu a putut fi creat",
+    "updateFailed": "Evenimentul nu a putut fi actualizat",
+    "createDraft": "Creează ciornă",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Cultură",
+      "sport": "Sport",
+      "market": "Piață",
+      "meeting": "Întâlnire",
+      "festival": "Festival",
+      "other": "Altele"
     },
     "statuses": {
       "draft": "Ciornă",

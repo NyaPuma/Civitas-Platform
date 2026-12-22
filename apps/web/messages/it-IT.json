@@ -42,7 +42,10 @@
     "emergencyPhone": "Telefono di emergenza",
     "publicEmail": "Email pubblica",
     "website": "Sito web",
-    "internalNotes": "Note interne (mai pubbliche)"
+    "internalNotes": "Note interne (mai pubbliche)",
+    "startsAt": "Inizio",
+    "endsAt": "Fine",
+    "placeLabel": "Luogo"
   },
   "actions": {
     "saving": "Salvataggio…",
@@ -88,7 +91,8 @@
     "platform": "Piattaforma",
     "publicList": "Elenco pubblico",
     "workspace": "Area di lavoro",
-    "menu": "Menu"
+    "menu": "Menu",
+    "events": "Eventi"
   },
   "home": {
     "unknownMunicipalityHint": "Questo indirizzo non è collegato a un comune. Controlla l'URL o contatta l'amministratore comunale.",
@@ -305,7 +309,8 @@
     "noPins": "Al momento sulla mappa non c'è nulla.",
     "canvasLabel": "Mappa dal vivo interattiva. L'elenco accanto alla mappa è l'alternativa accessibile.",
     "updatedAt": "Aggiornato {date} UTC",
-    "loadFailed": "Impossibile caricare la mappa dal vivo al momento."
+    "loadFailed": "Impossibile caricare la mappa dal vivo al momento.",
+    "eventsTitle": "Prossimi eventi"
   },
   "territorial": {
     "title": "Valutazioni territoriali",
@@ -433,6 +438,33 @@
     "visibilities": {
       "public": "Pubblico",
       "internal": "Interno"
+    },
+    "statuses": {
+      "draft": "Bozza",
+      "published": "Pubblicato",
+      "archived": "Archiviato"
+    }
+  },
+  "events": {
+    "title": "Agenda comunale degli eventi",
+    "body": "Eventi futuri pubblicati da questo comune.",
+    "boardTitle": "Bacheca degli eventi",
+    "boardBody": "Le bozze sono private. Solo gli eventi futuri pubblicati compaiono nell’agenda pubblica e sulla mappa dal vivo.",
+    "agendaTitle": "Prossimi eventi",
+    "noPublicEvents": "Al momento non ci sono eventi futuri pubblicati.",
+    "emptyBoard": "Nessun evento per questo comune.",
+    "createFailed": "Impossibile creare l’evento",
+    "updateFailed": "Impossibile aggiornare l’evento",
+    "createDraft": "Crea bozza",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Cultura",
+      "sport": "Sport",
+      "market": "Mercato",
+      "meeting": "Riunione",
+      "festival": "Festival",
+      "other": "Altro"
     },
     "statuses": {
       "draft": "Bozza",

@@ -42,7 +42,10 @@
     "emergencyPhone": "Ārkārtas tālrunis",
     "publicEmail": "Publiskais e-pasts",
     "website": "Tīmekļa vietne",
-    "internalNotes": "Iekšējās piezīmes (nekad publiskas)"
+    "internalNotes": "Iekšējās piezīmes (nekad publiskas)",
+    "startsAt": "Sākums",
+    "endsAt": "Beigas",
+    "placeLabel": "Vieta"
   },
   "actions": {
     "saving": "Saglabā…",
@@ -88,7 +91,8 @@
     "platform": "Platforma",
     "publicList": "Publiskais saraksts",
     "workspace": "Darbvieta",
-    "menu": "Izvēlne"
+    "menu": "Izvēlne",
+    "events": "Pasākumi"
   },
   "home": {
     "unknownMunicipalityHint": "Šī adrese nav saistīta ar nevienu pašvaldību. Pārbaudiet URL vai sazinieties ar pašvaldības administratoru.",
@@ -305,7 +309,8 @@
     "noPins": "Pašlaik kartē nekas netiek rādīts.",
     "canvasLabel": "Interaktīva tiešraides karte. Karte blakus esošais saraksts ir pieejamā alternatīva.",
     "updatedAt": "Atjaunināts {date} UTC",
-    "loadFailed": "Tiešraides karti šobrīd neizdevās ielādēt."
+    "loadFailed": "Tiešraides karti šobrīd neizdevās ielādēt.",
+    "eventsTitle": "Gaidāmie pasākumi"
   },
   "territorial": {
     "title": "Teritoriālie novērtējumi",
@@ -433,6 +438,33 @@
     "visibilities": {
       "public": "Publisks",
       "internal": "Iekšējs"
+    },
+    "statuses": {
+      "draft": "Melnraksts",
+      "published": "Publicēts",
+      "archived": "Arhivēts"
+    }
+  },
+  "events": {
+    "title": "Pašvaldības pasākumu kalendārs",
+    "body": "Šīs pašvaldības publicētie gaidāmie pasākumi.",
+    "boardTitle": "Pasākumu dēlis",
+    "boardBody": "Melnraksti ir privāti. Tikai publicētie gaidāmie pasākumi parādās publiskajā kalendārā un tiešraides kartē.",
+    "agendaTitle": "Gaidāmie pasākumi",
+    "noPublicEvents": "Pašlaik nav publicētu gaidāmo pasākumu.",
+    "emptyBoard": "Šai pašvaldībai vēl nav pasākumu.",
+    "createFailed": "Pasākumu neizdevās izveidot",
+    "updateFailed": "Pasākumu neizdevās atjaunināt",
+    "createDraft": "Izveidot melnrakstu",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Kultūra",
+      "sport": "Sports",
+      "market": "Tirgus",
+      "meeting": "Tikšanās",
+      "festival": "Festivāls",
+      "other": "Cits"
     },
     "statuses": {
       "draft": "Melnraksts",

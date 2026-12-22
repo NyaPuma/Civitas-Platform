@@ -1,10 +1,11 @@
-import type { FastifyInstance } from "fastify";
+import type { FastifyInstance, FastifyRequest } from "fastify";
 import type { Pool } from "@civitas/db";
 import {
   NotFoundError,
 } from "@civitas/service-kit";
 import { requestHost, type TenantResolver } from "@civitas/tenancy";
 import { listPublicNotices } from "../notices.ts";
+import { listPublicEvents } from "../events.ts";
 
 export interface PublicRouteDeps {
   pool: Pool;
@@ -20,7 +21,7 @@ export function registerPublicRoutes(
   app: FastifyInstance,
   deps: PublicRouteDeps,
 ): void {
-  app.get("/public/notices", async (request, reply) => {
+  async function resolveHostTenant(request: FastifyRequest) {
     const host = requestHost({
       host: request.headers.host,
       forwardedHost: request.headers["x-forwarded-host"] as string | undefined,
@@ -36,7 +37,21 @@ export function registerPublicRoutes(
     if (!tenant || tenant.status !== "active") {
       throw new NotFoundError("Unknown tenant");
     }
+    return tenant;
+  }
+
+  app.get("/public/notices", async (request, reply) => {
+    const tenant = await resolveHostTenant(request);
     const items = await listPublicNotices(deps.pool, tenant.tenantId);
+    return reply
+      .code(200)
+      .header("cache-control", "public, max-age=30")
+      .send({ tenantName: tenant.name ?? tenant.slug ?? "", items });
+  });
+
+  app.get("/public/events", async (request, reply) => {
+    const tenant = await resolveHostTenant(request);
+    const items = await listPublicEvents(deps.pool, tenant.tenantId);
     return reply
       .code(200)
       .header("cache-control", "public, max-age=30")

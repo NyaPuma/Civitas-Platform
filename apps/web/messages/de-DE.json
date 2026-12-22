@@ -42,7 +42,10 @@
     "emergencyPhone": "Notrufnummer",
     "publicEmail": "Öffentliche E-Mail",
     "website": "Website",
-    "internalNotes": "Interne Notizen (niemals öffentlich)"
+    "internalNotes": "Interne Notizen (niemals öffentlich)",
+    "startsAt": "Beginn",
+    "endsAt": "Ende",
+    "placeLabel": "Ort"
   },
   "actions": {
     "saving": "Wird gespeichert…",
@@ -88,7 +91,8 @@
     "platform": "Plattform",
     "publicList": "Öffentliche Liste",
     "workspace": "Arbeitsbereich",
-    "menu": "Menü"
+    "menu": "Menü",
+    "events": "Veranstaltungen"
   },
   "home": {
     "unknownMunicipalityHint": "Diese Adresse ist keiner Kommune zugeordnet. Prüfen Sie die URL oder wenden Sie sich an Ihre Kommunalverwaltung.",
@@ -305,7 +309,8 @@
     "noPins": "Gerade wird nichts auf der Karte angezeigt.",
     "canvasLabel": "Interaktive Live-Karte. Die Liste neben der Karte ist die zugängliche Alternative.",
     "updatedAt": "Aktualisiert {date} UTC",
-    "loadFailed": "Die Live-Karte konnte gerade nicht geladen werden."
+    "loadFailed": "Die Live-Karte konnte gerade nicht geladen werden.",
+    "eventsTitle": "Anstehende Veranstaltungen"
   },
   "territorial": {
     "title": "Territoriale Bewertungen",
@@ -433,6 +438,33 @@
     "visibilities": {
       "public": "Öffentlich",
       "internal": "Intern"
+    },
+    "statuses": {
+      "draft": "Entwurf",
+      "published": "Veröffentlicht",
+      "archived": "Archiviert"
+    }
+  },
+  "events": {
+    "title": "Städtischer Veranstaltungskalender",
+    "body": "Anstehende Veranstaltungen dieser Gemeinde.",
+    "boardTitle": "Veranstaltungen",
+    "boardBody": "Entwürfe sind privat. Nur veröffentlichte künftige Veranstaltungen erscheinen im öffentlichen Kalender und auf der Live-Karte.",
+    "agendaTitle": "Anstehende Veranstaltungen",
+    "noPublicEvents": "Es sind derzeit keine anstehenden Veranstaltungen veröffentlicht.",
+    "emptyBoard": "Noch keine Veranstaltungen für diese Gemeinde.",
+    "createFailed": "Die Veranstaltung konnte nicht erstellt werden",
+    "updateFailed": "Die Veranstaltung konnte nicht aktualisiert werden",
+    "createDraft": "Entwurf erstellen",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Kultur",
+      "sport": "Sport",
+      "market": "Markt",
+      "meeting": "Sitzung",
+      "festival": "Festival",
+      "other": "Sonstige"
     },
     "statuses": {
       "draft": "Entwurf",

@@ -42,7 +42,10 @@
     "emergencyPhone": "Pagalbos telefonas",
     "publicEmail": "Viešasis el. paštas",
     "website": "Svetainė",
-    "internalNotes": "Vidinės pastabos (niekada viešos)"
+    "internalNotes": "Vidinės pastabos (niekada viešos)",
+    "startsAt": "Pradžia",
+    "endsAt": "Pabaiga",
+    "placeLabel": "Vieta"
   },
   "actions": {
     "saving": "Išsaugoma…",
@@ -88,7 +91,8 @@
     "platform": "Platforma",
     "publicList": "Viešas sąrašas",
     "workspace": "Darbo sritis",
-    "menu": "Meniu"
+    "menu": "Meniu",
+    "events": "Renginiai"
   },
   "home": {
     "unknownMunicipalityHint": "Šis adresas nesusietas su jokia savivaldybe. Patikrinkite URL arba susisiekite su savivaldybės administratoriumi.",
@@ -305,7 +309,8 @@
     "noPins": "Šiuo metu žemėlapyje nieko nerodoma.",
     "canvasLabel": "Interaktyvus tiesioginis žemėlapis. Šalia žemėlapio esantis sąrašas yra pasiekiama alternatyva.",
     "updatedAt": "Atnaujinta {date} UTC",
-    "loadFailed": "Tiesioginio žemėlapio dabar nepavyko įkelti."
+    "loadFailed": "Tiesioginio žemėlapio dabar nepavyko įkelti.",
+    "eventsTitle": "Būsimi renginiai"
   },
   "territorial": {
     "title": "Teritoriniai vertinimai",
@@ -433,6 +438,33 @@
     "visibilities": {
       "public": "Viešas",
       "internal": "Vidinis"
+    },
+    "statuses": {
+      "draft": "Juodraštis",
+      "published": "Paskelbtas",
+      "archived": "Archyvuotas"
+    }
+  },
+  "events": {
+    "title": "Savivaldybės renginių kalendorius",
+    "body": "Šios savivaldybės skelbiami būsimi renginiai.",
+    "boardTitle": "Renginių lenta",
+    "boardBody": "Juodraščiai yra privatūs. Viešajame kalendoriuje ir tiesioginiame žemėlapyje rodomi tik paskelbti būsimi renginiai.",
+    "agendaTitle": "Būsimi renginiai",
+    "noPublicEvents": "Šiuo metu nepaskelbta jokių būsimų renginių.",
+    "emptyBoard": "Šiai savivaldybei dar nėra renginių.",
+    "createFailed": "Renginio nepavyko sukurti",
+    "updateFailed": "Renginio nepavyko atnaujinti",
+    "createDraft": "Sukurti juodraštį",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Kultūra",
+      "sport": "Sportas",
+      "market": "Turgus",
+      "meeting": "Susitikimas",
+      "festival": "Festivalis",
+      "other": "Kita"
     },
     "statuses": {
       "draft": "Juodraštis",

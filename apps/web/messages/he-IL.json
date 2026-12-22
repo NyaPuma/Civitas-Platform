@@ -42,7 +42,10 @@
     "emergencyPhone": "טלפון חירום",
     "publicEmail": "דוא״ל ציבורי",
     "website": "אתר אינטרנט",
-    "internalNotes": "הערות פנימיות (לעולם לא פומביות)"
+    "internalNotes": "הערות פנימיות (לעולם לא פומביות)",
+    "startsAt": "התחלה",
+    "endsAt": "סיום",
+    "placeLabel": "מקום"
   },
   "actions": {
     "saving": "שומר…",
@@ -88,7 +91,8 @@
     "platform": "פלטפורמה",
     "publicList": "רשימה ציבורית",
     "workspace": "סביבת עבודה",
-    "menu": "תפריט"
+    "menu": "תפריט",
+    "events": "אירועים"
   },
   "home": {
     "unknownMunicipalityHint": "הכתובת הזו אינה משויכת לרשות מקומית. בדקו את הכתובת או פנו למנהל הרשות המקומית.",
@@ -305,7 +309,8 @@
     "noPins": "כרגע אין דבר על המפה.",
     "canvasLabel": "מפה חיה אינטראקטיבית. הרשימה שליד המפה היא החלופה הנגישה.",
     "updatedAt": "עודכן {date} UTC",
-    "loadFailed": "לא ניתן לטעון את המפה החיה כרגע."
+    "loadFailed": "לא ניתן לטעון את המפה החיה כרגע.",
+    "eventsTitle": "אירועים קרובים"
   },
   "territorial": {
     "title": "הערכות טריטוריאליות",
@@ -433,6 +438,33 @@
     "visibilities": {
       "public": "ציבורי",
       "internal": "פנימי"
+    },
+    "statuses": {
+      "draft": "טיוטה",
+      "published": "פורסם",
+      "archived": "בארכיון"
+    }
+  },
+  "events": {
+    "title": "לוח אירועי העירייה",
+    "body": "אירועים קרובים שפורסמו על ידי עירייה זו.",
+    "boardTitle": "לוח אירועים",
+    "boardBody": "טיוטות הן פרטיות. רק אירועים קרובים שפורסמו מופיעים בלוח הציבורי ובמפה החיה.",
+    "agendaTitle": "אירועים קרובים",
+    "noPublicEvents": "אין כרגע אירועים קרובים שפורסמו.",
+    "emptyBoard": "עדיין אין אירועים לעירייה זו.",
+    "createFailed": "לא ניתן ליצור את האירוע",
+    "updateFailed": "לא ניתן לעדכן את האירוע",
+    "createDraft": "יצירת טיוטה",
+    "meta": "{date} UTC · גרסה {version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "תרבות",
+      "sport": "ספורט",
+      "market": "שוק",
+      "meeting": "פגישה",
+      "festival": "פסטיבל",
+      "other": "אחר"
     },
     "statuses": {
       "draft": "טיוטה",

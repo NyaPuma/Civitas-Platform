@@ -42,7 +42,10 @@
     "emergencyPhone": "Tiesňový telefón",
     "publicEmail": "Verejný e-mail",
     "website": "Webová stránka",
-    "internalNotes": "Interné poznámky (nikdy nie verejné)"
+    "internalNotes": "Interné poznámky (nikdy nie verejné)",
+    "startsAt": "Začiatok",
+    "endsAt": "Koniec",
+    "placeLabel": "Miesto"
   },
   "actions": {
     "saving": "Ukladá sa…",
@@ -88,7 +91,8 @@
     "platform": "Platforma",
     "publicList": "Verejný zoznam",
     "workspace": "Pracovný priestor",
-    "menu": "Menu"
+    "menu": "Menu",
+    "events": "Udalosti"
   },
   "home": {
     "unknownMunicipalityHint": "Táto adresa nie je prepojená so žiadnou obcou. Skontrolujte URL alebo kontaktujte správcu obce.",
@@ -305,7 +309,8 @@
     "noPins": "Na mape sa práve nič nezobrazuje.",
     "canvasLabel": "Interaktívna živá mapa. Zoznam vedľa mapy je prístupnou alternatívou.",
     "updatedAt": "Aktualizované {date} UTC",
-    "loadFailed": "Živú mapu sa momentálne nepodarilo načítať."
+    "loadFailed": "Živú mapu sa momentálne nepodarilo načítať.",
+    "eventsTitle": "Nadchádzajúce udalosti"
   },
   "territorial": {
     "title": "Územné hodnotenia",
@@ -433,6 +438,33 @@
     "visibilities": {
       "public": "Verejné",
       "internal": "Interné"
+    },
+    "statuses": {
+      "draft": "Koncept",
+      "published": "Publikované",
+      "archived": "Archivované"
+    }
+  },
+  "events": {
+    "title": "Mestská agenda udalostí",
+    "body": "Nadchádzajúce udalosti zverejnené touto obcou.",
+    "boardTitle": "Nástenka udalostí",
+    "boardBody": "Koncepty sú súkromné. Vo verejnej agende a na živej mape sa zobrazujú iba zverejnené nadchádzajúce udalosti.",
+    "agendaTitle": "Nadchádzajúce udalosti",
+    "noPublicEvents": "Aktuálne nie sú zverejnené žiadne nadchádzajúce udalosti.",
+    "emptyBoard": "Pre túto obec zatiaľ nie sú žiadne udalosti.",
+    "createFailed": "Udalosť sa nepodarilo vytvoriť",
+    "updateFailed": "Udalosť sa nepodarilo aktualizovať",
+    "createDraft": "Vytvoriť koncept",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Kultúra",
+      "sport": "Šport",
+      "market": "Trh",
+      "meeting": "Stretnutie",
+      "festival": "Festival",
+      "other": "Iné"
     },
     "statuses": {
       "draft": "Koncept",

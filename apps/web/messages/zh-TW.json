@@ -42,7 +42,10 @@
     "emergencyPhone": "緊急電話",
     "publicEmail": "公開電子郵件",
     "website": "網站",
-    "internalNotes": "內部備註（絕不對外公開）"
+    "internalNotes": "內部備註（絕不對外公開）",
+    "startsAt": "開始",
+    "endsAt": "結束",
+    "placeLabel": "地點"
   },
   "actions": {
     "saving": "儲存中…",
@@ -88,7 +91,8 @@
     "platform": "平台",
     "publicList": "公開清單",
     "workspace": "工作區",
-    "menu": "選單"
+    "menu": "選單",
+    "events": "活動"
   },
   "home": {
     "unknownMunicipalityHint": "此網址未連結至任何市鎮。請檢查 URL 或聯絡您的市政管理員。",
@@ -305,7 +309,8 @@
     "noPins": "目前地圖上沒有顯示任何內容。",
     "canvasLabel": "互動式即時地圖。地圖旁的清單是無障礙替代方案。",
     "updatedAt": "已於 {date} UTC 更新",
-    "loadFailed": "目前無法載入即時地圖。"
+    "loadFailed": "目前無法載入即時地圖。",
+    "eventsTitle": "即將舉行的活動"
   },
   "territorial": {
     "title": "區域評估",
@@ -433,6 +438,33 @@
     "visibilities": {
       "public": "公開",
       "internal": "內部"
+    },
+    "statuses": {
+      "draft": "草稿",
+      "published": "已發布",
+      "archived": "已封存"
+    }
+  },
+  "events": {
+    "title": "市政活動行事曆",
+    "body": "此市政府發布的即將舉行的活動。",
+    "boardTitle": "活動公告板",
+    "boardBody": "草稿為私有。只有已發布的即將舉行的活動會顯示在公開行事曆和即時地圖上。",
+    "agendaTitle": "即將舉行的活動",
+    "noPublicEvents": "目前沒有已發布的即將舉行的活動。",
+    "emptyBoard": "此市政府尚無活動。",
+    "createFailed": "無法建立活動",
+    "updateFailed": "無法更新活動",
+    "createDraft": "建立草稿",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "文化",
+      "sport": "體育",
+      "market": "市場",
+      "meeting": "會議",
+      "festival": "節慶",
+      "other": "其他"
     },
     "statuses": {
       "draft": "草稿",

@@ -29,7 +29,7 @@ export async function resetContentTestDatabase(): Promise<void> {
   const client = new pg.Client({ connectionString: migrationUrl });
   await client.connect();
   try {
-    await client.query("TRUNCATE TABLE notices");
+    await client.query("TRUNCATE TABLE notices, events");
   } finally {
     await client.end();
   }

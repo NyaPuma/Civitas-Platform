@@ -42,7 +42,10 @@
     "emergencyPhone": "Telefon kecemasan",
     "publicEmail": "E-mel awam",
     "website": "Laman web",
-    "internalNotes": "Nota dalaman (tidak pernah awam)"
+    "internalNotes": "Nota dalaman (tidak pernah awam)",
+    "startsAt": "Mula",
+    "endsAt": "Tamat",
+    "placeLabel": "Tempat"
   },
   "actions": {
     "saving": "Menyimpan…",
@@ -88,7 +91,8 @@
     "platform": "Platform",
     "publicList": "Senarai awam",
     "workspace": "Ruang kerja",
-    "menu": "Menu"
+    "menu": "Menu",
+    "events": "Acara"
   },
   "home": {
     "unknownMunicipalityHint": "Alamat ini tidak dikaitkan dengan mana-mana perbandaran. Semak URL atau hubungi pentadbir perbandaran anda.",
@@ -305,7 +309,8 @@
     "noPins": "Tiada apa-apa dipaparkan pada peta sekarang.",
     "canvasLabel": "Peta langsung interaktif. Senarai di sebelah peta ialah alternatif yang boleh diakses.",
     "updatedAt": "Dikemas kini {date} UTC",
-    "loadFailed": "Peta langsung tidak dapat dimuatkan sekarang."
+    "loadFailed": "Peta langsung tidak dapat dimuatkan sekarang.",
+    "eventsTitle": "Acara akan datang"
   },
   "territorial": {
     "title": "Penilaian wilayah",
@@ -433,6 +438,33 @@
     "visibilities": {
       "public": "Awam",
       "internal": "Dalaman"
+    },
+    "statuses": {
+      "draft": "Draf",
+      "published": "Diterbitkan",
+      "archived": "Diarkibkan"
+    }
+  },
+  "events": {
+    "title": "Agenda acara perbandaran",
+    "body": "Acara akan datang yang diterbitkan oleh pihak berkuasa tempatan ini.",
+    "boardTitle": "Papan acara",
+    "boardBody": "Draf adalah peribadi. Hanya acara akan datang yang diterbitkan muncul dalam agenda awam dan peta langsung.",
+    "agendaTitle": "Acara akan datang",
+    "noPublicEvents": "Tiada acara akan datang diterbitkan pada masa ini.",
+    "emptyBoard": "Belum ada acara untuk pihak berkuasa tempatan ini.",
+    "createFailed": "Acara tidak dapat dibuat",
+    "updateFailed": "Acara tidak dapat dikemas kini",
+    "createDraft": "Cipta draf",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Budaya",
+      "sport": "Sukan",
+      "market": "Pasaran",
+      "meeting": "Mesyuarat",
+      "festival": "Festival",
+      "other": "Lain-lain"
     },
     "statuses": {
       "draft": "Draf",
