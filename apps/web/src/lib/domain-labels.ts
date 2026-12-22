@@ -1,0 +1,244 @@
+import type {
+  DocumentCategory,
+  GeometryType,
+  ImportJobStatus,
+  IncidentHistoryEntry,
+  IncidentSeverity,
+  IncidentStatus,
+  IncidentType,
+  LayerCategory,
+  Member,
+  NoticeSeverity,
+  NoticeStatus,
+  NoticeVisibility,
+  PlatformTenant,
+  ResourceKind,
+  ResourceStatus,
+  RiskCategory,
+  RiskLevel,
+  RiskStatus,
+  Role,
+  SupportPointKind,
+  TerritorialAnalysisStatus,
+  TerritorialAssessmentStatus,
+} from "@civitas/contracts";
+
+/**
+ * One place that maps finite API values to message keys. Every vocabulary is
+ * pinned with `satisfies Record<ContractType, string>`, so adding a value to a
+ * contract fails typecheck until it gets a label here.
+ *
+ * These maps are presentation only: the API and database keep the canonical
+ * identifiers (`out_of_service`, `tenant_admin`, ...). Never send a translated
+ * label to a service.
+ */
+
+export const incidentTypeLabels = {
+  fire: "incidents.types.fire",
+  flood: "incidents.types.flood",
+  road_accident: "incidents.types.roadAccident",
+  medical: "incidents.types.medical",
+  hazmat: "incidents.types.hazmat",
+  other: "incidents.types.other",
+} as const satisfies Record<IncidentType, string>;
+
+export const incidentSeverityLabels = {
+  low: "incidents.severities.low",
+  medium: "incidents.severities.medium",
+  high: "incidents.severities.high",
+  critical: "incidents.severities.critical",
+} as const satisfies Record<IncidentSeverity, string>;
+
+export const incidentStatusLabels = {
+  reported: "incidents.statuses.reported",
+  active: "incidents.statuses.active",
+  resolved: "incidents.statuses.resolved",
+} as const satisfies Record<IncidentStatus, string>;
+
+export const incidentHistoryActionLabels = {
+  created: "incidents.created",
+  status_changed: "incidents.statusChanged",
+  resource_assigned: "incidents.resourceAssigned",
+  resource_removed: "incidents.resourceRemoved",
+} as const satisfies Record<IncidentHistoryEntry["action"], string>;
+
+export const resourceKindLabels = {
+  vehicle: "resources.kinds.vehicle",
+  team: "resources.kinds.team",
+  equipment: "resources.kinds.equipment",
+  facility: "resources.kinds.facility",
+} as const satisfies Record<ResourceKind, string>;
+
+export const resourceStatusLabels = {
+  available: "resources.statuses.available",
+  assigned: "resources.statuses.assigned",
+  out_of_service: "resources.statuses.outOfService",
+} as const satisfies Record<ResourceStatus, string>;
+
+export const riskCategoryLabels = {
+  flood: "risks.categories.flood",
+  wildfire: "risks.categories.wildfire",
+  earthquake: "risks.categories.earthquake",
+  landslide: "risks.categories.landslide",
+  industrial: "risks.categories.industrial",
+  coastal: "risks.categories.coastal",
+  other: "risks.categories.other",
+} as const satisfies Record<RiskCategory, string>;
+
+export const riskLevelLabels = {
+  low: "risks.levels.low",
+  medium: "risks.levels.medium",
+  high: "risks.levels.high",
+  critical: "risks.levels.critical",
+} as const satisfies Record<RiskLevel, string>;
+
+export const riskStatusLabels = {
+  draft: "risks.statuses.draft",
+  published: "risks.statuses.published",
+  archived: "risks.statuses.archived",
+} as const satisfies Record<RiskStatus, string>;
+
+export const supportPointKindLabels = {
+  shelter: "supportPoints.kindNames.shelter",
+  meeting_point: "supportPoints.kindNames.meetingPoint",
+  health_facility: "supportPoints.kindNames.healthFacility",
+  fire_station: "supportPoints.kindNames.fireStation",
+  police_station: "supportPoints.kindNames.policeStation",
+  other: "supportPoints.kindNames.other",
+} as const satisfies Record<SupportPointKind, string>;
+
+export const roleLabels = {
+  tenant_admin: "team.roles.tenantAdmin",
+  operator: "team.roles.operator",
+  viewer: "team.roles.viewer",
+} as const satisfies Record<Role, string>;
+
+export const memberStatusLabels = {
+  active: "team.memberStatuses.active",
+  disabled: "team.memberStatuses.disabled",
+} as const satisfies Record<Member["status"], string>;
+
+export const documentCategoryLabels = {
+  notice: "documents.categories.notice",
+  plan: "documents.categories.plan",
+  report: "documents.categories.report",
+  map: "documents.categories.map",
+  media: "documents.categories.media",
+  other: "documents.categories.other",
+} as const satisfies Record<DocumentCategory, string>;
+
+export const noticeSeverityLabels = {
+  info: "notices.severities.info",
+  warning: "notices.severities.warning",
+  danger: "notices.severities.danger",
+} as const satisfies Record<NoticeSeverity, string>;
+
+export const noticeVisibilityLabels = {
+  public: "notices.visibilities.public",
+  internal: "notices.visibilities.internal",
+} as const satisfies Record<NoticeVisibility, string>;
+
+export const noticeStatusLabels = {
+  draft: "notices.statuses.draft",
+  published: "notices.statuses.published",
+  archived: "notices.statuses.archived",
+} as const satisfies Record<NoticeStatus, string>;
+
+/** Review state of a completed assessment. */
+export const territorialAssessmentStatusLabels = {
+  completed: "territorial.assessmentStatuses.completed",
+  reviewed: "territorial.assessmentStatuses.reviewed",
+  archived: "territorial.assessmentStatuses.archived",
+} as const satisfies Record<TerritorialAssessmentStatus, string>;
+
+/** Worker phase of the analysis pipeline - a different concept from the assessment state above. */
+export const territorialAnalysisStatusLabels = {
+  queued: "territorial.analysisStatus.queued",
+  processing: "territorial.analysisStatus.processing",
+  completed: "territorial.analysisStatus.completed",
+  failed: "territorial.analysisStatus.failed",
+} as const satisfies Record<TerritorialAnalysisStatus, string>;
+
+export const layerCategoryLabels = {
+  operational: "map.layerCategories.operational",
+  risk: "map.layerCategories.risk",
+  territorial: "map.layerCategories.territorial",
+  reference: "map.layerCategories.reference",
+} as const satisfies Record<LayerCategory, string>;
+
+export const geometryTypeLabels = {
+  Point: "map.geometryTypes.point",
+  MultiPoint: "map.geometryTypes.multiPoint",
+  LineString: "map.geometryTypes.lineString",
+  MultiLineString: "map.geometryTypes.multiLineString",
+  Polygon: "map.geometryTypes.polygon",
+  MultiPolygon: "map.geometryTypes.multiPolygon",
+} as const satisfies Record<GeometryType, string>;
+
+export const importJobStatusLabels = {
+  queued: "map.importJobStatuses.queued",
+  running: "map.importJobStatuses.running",
+  completed: "map.importJobStatuses.completed",
+  failed: "map.importJobStatuses.failed",
+} as const satisfies Record<ImportJobStatus, string>;
+
+export const platformTenantStatusLabels = {
+  active: "platform.tenantStatuses.active",
+  suspended: "platform.tenantStatuses.suspended",
+} as const satisfies Record<PlatformTenant["status"], string>;
+
+export const domainLabels = {
+  incidentType: incidentTypeLabels,
+  incidentSeverity: incidentSeverityLabels,
+  incidentStatus: incidentStatusLabels,
+  incidentHistoryAction: incidentHistoryActionLabels,
+  resourceKind: resourceKindLabels,
+  resourceStatus: resourceStatusLabels,
+  riskCategory: riskCategoryLabels,
+  riskLevel: riskLevelLabels,
+  riskStatus: riskStatusLabels,
+  supportPointKind: supportPointKindLabels,
+  role: roleLabels,
+  memberStatus: memberStatusLabels,
+  documentCategory: documentCategoryLabels,
+  noticeSeverity: noticeSeverityLabels,
+  noticeVisibility: noticeVisibilityLabels,
+  noticeStatus: noticeStatusLabels,
+  territorialAssessmentStatus: territorialAssessmentStatusLabels,
+  territorialAnalysisStatus: territorialAnalysisStatusLabels,
+  layerCategory: layerCategoryLabels,
+  geometryType: geometryTypeLabels,
+  importJobStatus: importJobStatusLabels,
+  platformTenantStatus: platformTenantStatusLabels,
+} as const;
+
+export type DomainVocabulary = keyof typeof domainLabels;
+
+/** The message key for a known value, or null for an unexpected one. */
+export function domainLabelKey(
+  vocabulary: DomainVocabulary,
+  value: string,
+): string | null {
+  const labels: Record<string, string> = domainLabels[vocabulary];
+  return Object.hasOwn(labels, value) ? (labels[value] ?? null) : null;
+}
+
+/**
+ * Runtime fallback for values a newer API may return before the contracts are
+ * updated. It is a safety net, not a licence to skip exhaustive mapping: the
+ * typecheck and the vocabulary tests still require every known value.
+ */
+export function humanizeEnum(value: string): string {
+  return value.replaceAll("_", " ").replaceAll("-", " ").trim();
+}
+
+export type Translate = (key: string) => string;
+
+export function domainLabel(
+  t: Translate,
+  vocabulary: DomainVocabulary,
+  value: string,
+): string {
+  const key = domainLabelKey(vocabulary, value);
+  return key ? t(key) : humanizeEnum(value);
+}

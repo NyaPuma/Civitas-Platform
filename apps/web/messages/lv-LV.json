@@ -138,7 +138,28 @@
     "assignResource": "Piešķirt resursu",
     "assignFailed": "Neizdevās piešķirt resursu",
     "unassignFailed": "Neizdevās noņemt resursu",
-    "railLabel": "Notikuma ieraksts"
+    "railLabel": "Notikuma ieraksts",
+    "types": {
+      "fire": "Ugunsgrēks",
+      "flood": "Plūdi",
+      "roadAccident": "Ceļu satiksmes negadījums",
+      "medical": "Medicīnisks",
+      "hazmat": "Bīstamās vielas",
+      "other": "Cits"
+    },
+    "severities": {
+      "low": "Zems",
+      "medium": "Vidējs",
+      "high": "Augsts",
+      "critical": "Kritisks"
+    },
+    "statuses": {
+      "reported": "Ziņots",
+      "active": "Aktīvs",
+      "resolved": "Atrisināts"
+    },
+    "resourceAssigned": "Resurss piešķirts",
+    "resourceRemoved": "Resurss noņemts"
   },
   "resources": {
     "title": "Resursi",
@@ -151,7 +172,18 @@
     "createFailed": "Neizdevās izveidot resursu",
     "statusUpdateFailed": "Neizdevās atjaunināt resursa statusu. Atjauniniet lapu un mēģiniet vēlreiz.",
     "meta": "{kind} · {category} · daudz. {quantity}",
-    "statusFor": "{name} statuss"
+    "statusFor": "{name} statuss",
+    "kinds": {
+      "vehicle": "Transportlīdzeklis",
+      "team": "Komanda",
+      "equipment": "Aprīkojums",
+      "facility": "Objekts"
+    },
+    "statuses": {
+      "available": "Pieejams",
+      "assigned": "Piešķirts",
+      "outOfService": "Nav ekspluatācijā"
+    }
   },
   "risks": {
     "catalogueTitle": "Risku katalogs",
@@ -168,6 +200,26 @@
       "probability": "varbūtība",
       "severity": "smagums",
       "exposure": "ekspozīcija"
+    },
+    "categories": {
+      "flood": "Plūdi",
+      "wildfire": "Meža ugunsgrēks",
+      "earthquake": "Zemestrīce",
+      "landslide": "Zemes nogruvums",
+      "industrial": "Rūpniecisks",
+      "coastal": "Piekrastes",
+      "other": "Cits"
+    },
+    "levels": {
+      "low": "Zems",
+      "medium": "Vidējs",
+      "high": "Augsts",
+      "critical": "Kritisks"
+    },
+    "statuses": {
+      "draft": "Melnraksts",
+      "published": "Publicēts",
+      "archived": "Arhivēts"
     }
   },
   "supportPoints": {
@@ -195,7 +247,15 @@
       "other": "Citi atbalsta punkti"
     },
     "railLabel": "Kataloga informācija",
-    "listed": "Uzskaitītās vietas"
+    "listed": "Uzskaitītās vietas",
+    "kindNames": {
+      "shelter": "Patversme",
+      "meetingPoint": "Sapulču vieta",
+      "healthFacility": "Veselības iestāde",
+      "fireStation": "Ugunsdzēsēju depo",
+      "policeStation": "Policijas iecirknis",
+      "other": "Cits"
+    }
   },
   "map": {
     "title": "Operatīvā karte",
@@ -214,7 +274,27 @@
     "noLayers": "Vēl nav slāņu. Importējiet GeoJSON, izmantojot ģeotelpisko API, lai aizpildītu karti.",
     "noFeatures": "Šajā skata logā nav elementu.",
     "noProperties": "nav īpašību",
-    "railLabel": "Kartes informācija"
+    "railLabel": "Kartes informācija",
+    "layerCategories": {
+      "operational": "Operatīvais",
+      "risk": "Risks",
+      "territorial": "Teritoriālais",
+      "reference": "Atsauces"
+    },
+    "geometryTypes": {
+      "point": "Punkts",
+      "multiPoint": "Vairāki punkti",
+      "lineString": "Līnija",
+      "multiLineString": "Vairākas līnijas",
+      "polygon": "Poligons",
+      "multiPolygon": "Vairāki poligoni"
+    },
+    "importJobStatuses": {
+      "queued": "Rindā",
+      "running": "Notiek",
+      "completed": "Pabeigts",
+      "failed": "Neizdevās"
+    }
   },
   "territorial": {
     "title": "Teritoriālie novērtējumi",
@@ -290,7 +370,12 @@
     "railDraft": "Melnraksts – ieraksts nav atlasīts",
     "railAnalysis": "Analīze",
     "draftTools": "Zīmēšanas rīki",
-    "lifecycle": "Dzīves cikls"
+    "lifecycle": "Dzīves cikls",
+    "assessmentStatuses": {
+      "completed": "Pabeigts",
+      "reviewed": "Pārskatīts",
+      "archived": "Arhivēts"
+    }
   },
   "documents": {
     "title": "Dokumenti",
@@ -309,7 +394,15 @@
     "public": "publisks",
     "private": "privāts",
     "makePrivate": "Padarīt privātu",
-    "makePublic": "Padarīt publisku"
+    "makePublic": "Padarīt publisku",
+    "categories": {
+      "notice": "Paziņojums",
+      "plan": "Plāns",
+      "report": "Ziņojums",
+      "map": "Karte",
+      "media": "Mediji",
+      "other": "Cits"
+    }
   },
   "notices": {
     "title": "Paziņojumi",
@@ -320,7 +413,21 @@
     "createFailed": "Neizdevās izveidot paziņojumu",
     "updateFailed": "Neizdevās atjaunināt paziņojumu",
     "createDraft": "Izveidot melnrakstu",
-    "emptyBoard": "Šai pašvaldībai vēl nav paziņojumu."
+    "emptyBoard": "Šai pašvaldībai vēl nav paziņojumu.",
+    "severities": {
+      "info": "Informācija",
+      "warning": "Brīdinājums",
+      "danger": "Bīstami"
+    },
+    "visibilities": {
+      "public": "Publisks",
+      "internal": "Iekšējs"
+    },
+    "statuses": {
+      "draft": "Melnraksts",
+      "published": "Publicēts",
+      "archived": "Arhivēts"
+    }
   },
   "team": {
     "title": "Komanda",
@@ -336,7 +443,16 @@
     "inviting": "Uzaicina…",
     "invite": "Uzaicināt dalībnieku",
     "you": "jūs",
-    "roleFor": "{email} loma"
+    "roleFor": "{email} loma",
+    "roles": {
+      "tenantAdmin": "Nomnieka administrators",
+      "operator": "Operators",
+      "viewer": "Skatītājs"
+    },
+    "memberStatuses": {
+      "active": "Aktīvs",
+      "disabled": "Atspējots"
+    }
   },
   "settings": {
     "title": "Iestatījumi",
@@ -394,7 +510,11 @@
     "adminBadge": "platformas administrators",
     "tenantMeta": "{slug} · {domains, select, none {nav domēna} other {{domains}}} · kopš {date}",
     "confirmSuspend": "Apturēt {name}? Tās dalībnieki tiks izrakstīti un nevarēs pierakstīties.",
-    "updateFailed": "Neizdevās atjaunināt nomnieku"
+    "updateFailed": "Neizdevās atjaunināt nomnieku",
+    "tenantStatuses": {
+      "active": "Aktīvs",
+      "suspended": "Apturēts"
+    }
   },
   "audit": {
     "title": "Audita žurnāls",

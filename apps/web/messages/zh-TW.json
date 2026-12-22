@@ -138,7 +138,28 @@
     "assignResource": "分配資源",
     "assignFailed": "無法分配資源",
     "unassignFailed": "無法移除資源",
-    "railLabel": "事件紀錄"
+    "railLabel": "事件紀錄",
+    "types": {
+      "fire": "火災",
+      "flood": "水災",
+      "roadAccident": "交通事故",
+      "medical": "醫療",
+      "hazmat": "危險物品",
+      "other": "其他"
+    },
+    "severities": {
+      "low": "低",
+      "medium": "中",
+      "high": "高",
+      "critical": "嚴重"
+    },
+    "statuses": {
+      "reported": "已通報",
+      "active": "作用中",
+      "resolved": "已解決"
+    },
+    "resourceAssigned": "已分配資源",
+    "resourceRemoved": "已移除資源"
   },
   "resources": {
     "title": "資源",
@@ -151,7 +172,18 @@
     "createFailed": "無法建立資源",
     "statusUpdateFailed": "無法更新資源狀態。請重新整理後再試。",
     "meta": "{kind} · {category} · 數量 {quantity}",
-    "statusFor": "{name} 的狀態"
+    "statusFor": "{name} 的狀態",
+    "kinds": {
+      "vehicle": "車輛",
+      "team": "隊伍",
+      "equipment": "裝備",
+      "facility": "設施"
+    },
+    "statuses": {
+      "available": "可用",
+      "assigned": "已分配",
+      "outOfService": "停用"
+    }
   },
   "risks": {
     "catalogueTitle": "風險目錄",
@@ -168,6 +200,26 @@
       "probability": "可能性",
       "severity": "嚴重程度",
       "exposure": "暴露度"
+    },
+    "categories": {
+      "flood": "水災",
+      "wildfire": "野火",
+      "earthquake": "地震",
+      "landslide": "山崩",
+      "industrial": "工業",
+      "coastal": "沿海",
+      "other": "其他"
+    },
+    "levels": {
+      "low": "低",
+      "medium": "中",
+      "high": "高",
+      "critical": "嚴重"
+    },
+    "statuses": {
+      "draft": "草稿",
+      "published": "已發布",
+      "archived": "已封存"
     }
   },
   "supportPoints": {
@@ -195,7 +247,15 @@
       "other": "其他支援點"
     },
     "railLabel": "目錄詳情",
-    "listed": "已登記地點"
+    "listed": "已登記地點",
+    "kindNames": {
+      "shelter": "避難所",
+      "meetingPoint": "集合點",
+      "healthFacility": "醫療設施",
+      "fireStation": "消防隊",
+      "policeStation": "派出所",
+      "other": "其他"
+    }
   },
   "map": {
     "title": "營運地圖",
@@ -214,7 +274,27 @@
     "noLayers": "尚無圖層。透過地理空間 API 匯入 GeoJSON 以充實地圖。",
     "noFeatures": "此視埠內沒有要素。",
     "noProperties": "無屬性",
-    "railLabel": "地圖詳細資料"
+    "railLabel": "地圖詳細資料",
+    "layerCategories": {
+      "operational": "營運",
+      "risk": "風險",
+      "territorial": "區域",
+      "reference": "參考"
+    },
+    "geometryTypes": {
+      "point": "點",
+      "multiPoint": "多點",
+      "lineString": "線",
+      "multiLineString": "多線",
+      "polygon": "多邊形",
+      "multiPolygon": "多重多邊形"
+    },
+    "importJobStatuses": {
+      "queued": "排隊中",
+      "running": "執行中",
+      "completed": "已完成",
+      "failed": "失敗"
+    }
   },
   "territorial": {
     "title": "區域評估",
@@ -290,7 +370,12 @@
     "railDraft": "草稿 – 未選取紀錄",
     "railAnalysis": "分析",
     "draftTools": "繪圖工具",
-    "lifecycle": "生命週期"
+    "lifecycle": "生命週期",
+    "assessmentStatuses": {
+      "completed": "已完成",
+      "reviewed": "已審查",
+      "archived": "已封存"
+    }
   },
   "documents": {
     "title": "文件",
@@ -309,7 +394,15 @@
     "public": "公開",
     "private": "私密",
     "makePrivate": "設為私密",
-    "makePublic": "設為公開"
+    "makePublic": "設為公開",
+    "categories": {
+      "notice": "公告",
+      "plan": "計畫",
+      "report": "報告",
+      "map": "地圖",
+      "media": "媒體",
+      "other": "其他"
+    }
   },
   "notices": {
     "title": "公告",
@@ -320,7 +413,21 @@
     "createFailed": "無法建立公告",
     "updateFailed": "無法更新公告",
     "createDraft": "建立草稿",
-    "emptyBoard": "該市鎮尚無公告。"
+    "emptyBoard": "該市鎮尚無公告。",
+    "severities": {
+      "info": "資訊",
+      "warning": "警告",
+      "danger": "危險"
+    },
+    "visibilities": {
+      "public": "公開",
+      "internal": "內部"
+    },
+    "statuses": {
+      "draft": "草稿",
+      "published": "已發布",
+      "archived": "已封存"
+    }
   },
   "team": {
     "title": "團隊",
@@ -336,7 +443,16 @@
     "inviting": "正在邀請…",
     "invite": "邀請成員",
     "you": "您",
-    "roleFor": "{email} 的角色"
+    "roleFor": "{email} 的角色",
+    "roles": {
+      "tenantAdmin": "市鎮管理員",
+      "operator": "操作員",
+      "viewer": "檢視者"
+    },
+    "memberStatuses": {
+      "active": "啟用",
+      "disabled": "已停用"
+    }
   },
   "settings": {
     "title": "設定",
@@ -394,7 +510,11 @@
     "adminBadge": "平台管理員",
     "tenantMeta": "{slug} · {domains, select, none {無網域} other {{domains}}} · 自 {date}",
     "confirmSuspend": "暫停 {name}？其成員將被登出且無法登入。",
-    "updateFailed": "無法更新市鎮"
+    "updateFailed": "無法更新市鎮",
+    "tenantStatuses": {
+      "active": "啟用中",
+      "suspended": "已暫停"
+    }
   },
   "audit": {
     "title": "稽核紀錄",

@@ -138,7 +138,28 @@
     "assignResource": "リソースを割り当て",
     "assignFailed": "リソースを割り当てできませんでした",
     "unassignFailed": "リソースを解除できませんでした",
-    "railLabel": "インシデント記録"
+    "railLabel": "インシデント記録",
+    "types": {
+      "fire": "火災",
+      "flood": "洪水",
+      "roadAccident": "交通事故",
+      "medical": "医療",
+      "hazmat": "危険物",
+      "other": "その他"
+    },
+    "severities": {
+      "low": "低",
+      "medium": "中",
+      "high": "高",
+      "critical": "重大"
+    },
+    "statuses": {
+      "reported": "報告済み",
+      "active": "対応中",
+      "resolved": "解決済み"
+    },
+    "resourceAssigned": "リソースを割り当てました",
+    "resourceRemoved": "リソースを解除しました"
   },
   "resources": {
     "title": "リソース",
@@ -151,7 +172,18 @@
     "createFailed": "リソースを作成できませんでした",
     "statusUpdateFailed": "リソースのステータスを更新できませんでした。更新して再試行してください。",
     "meta": "{kind} · {category} · 数量 {quantity}",
-    "statusFor": "{name} のステータス"
+    "statusFor": "{name} のステータス",
+    "kinds": {
+      "vehicle": "車両",
+      "team": "チーム",
+      "equipment": "機材",
+      "facility": "施設"
+    },
+    "statuses": {
+      "available": "利用可能",
+      "assigned": "割り当て済み",
+      "outOfService": "運用停止"
+    }
   },
   "risks": {
     "catalogueTitle": "リスクカタログ",
@@ -168,6 +200,26 @@
       "probability": "発生確率",
       "severity": "重大度",
       "exposure": "曝露"
+    },
+    "categories": {
+      "flood": "洪水",
+      "wildfire": "山火事",
+      "earthquake": "地震",
+      "landslide": "地滑り",
+      "industrial": "産業",
+      "coastal": "沿岸",
+      "other": "その他"
+    },
+    "levels": {
+      "low": "低",
+      "medium": "中",
+      "high": "高",
+      "critical": "重大"
+    },
+    "statuses": {
+      "draft": "下書き",
+      "published": "公開済み",
+      "archived": "アーカイブ済み"
     }
   },
   "supportPoints": {
@@ -195,7 +247,15 @@
       "other": "その他の支援拠点"
     },
     "railLabel": "ディレクトリの詳細",
-    "listed": "登録地点"
+    "listed": "登録地点",
+    "kindNames": {
+      "shelter": "避難所",
+      "meetingPoint": "集合場所",
+      "healthFacility": "医療施設",
+      "fireStation": "消防署",
+      "policeStation": "警察署",
+      "other": "その他"
+    }
   },
   "map": {
     "title": "運用マップ",
@@ -214,7 +274,27 @@
     "noLayers": "レイヤーはまだありません。地理空間 API で GeoJSON をインポートしてマップに表示してください。",
     "noFeatures": "この表示範囲にフィーチャーはありません。",
     "noProperties": "プロパティなし",
-    "railLabel": "地図の詳細"
+    "railLabel": "地図の詳細",
+    "layerCategories": {
+      "operational": "運用",
+      "risk": "リスク",
+      "territorial": "地域",
+      "reference": "参照"
+    },
+    "geometryTypes": {
+      "point": "ポイント",
+      "multiPoint": "マルチポイント",
+      "lineString": "ライン",
+      "multiLineString": "マルチライン",
+      "polygon": "ポリゴン",
+      "multiPolygon": "マルチポリゴン"
+    },
+    "importJobStatuses": {
+      "queued": "待機中",
+      "running": "実行中",
+      "completed": "完了",
+      "failed": "失敗"
+    }
   },
   "territorial": {
     "title": "地域評価",
@@ -290,7 +370,12 @@
     "railDraft": "下書き – レコード未選択",
     "railAnalysis": "分析",
     "draftTools": "描画ツール",
-    "lifecycle": "ライフサイクル"
+    "lifecycle": "ライフサイクル",
+    "assessmentStatuses": {
+      "completed": "完了",
+      "reviewed": "確認済み",
+      "archived": "アーカイブ済み"
+    }
   },
   "documents": {
     "title": "文書",
@@ -309,7 +394,15 @@
     "public": "公開",
     "private": "非公開",
     "makePrivate": "非公開にする",
-    "makePublic": "公開する"
+    "makePublic": "公開する",
+    "categories": {
+      "notice": "お知らせ",
+      "plan": "計画",
+      "report": "報告書",
+      "map": "地図",
+      "media": "メディア",
+      "other": "その他"
+    }
   },
   "notices": {
     "title": "お知らせ",
@@ -320,7 +413,21 @@
     "createFailed": "お知らせを作成できませんでした",
     "updateFailed": "お知らせを更新できませんでした",
     "createDraft": "下書きを作成",
-    "emptyBoard": "この自治体のお知らせはまだありません。"
+    "emptyBoard": "この自治体のお知らせはまだありません。",
+    "severities": {
+      "info": "情報",
+      "warning": "警告",
+      "danger": "危険"
+    },
+    "visibilities": {
+      "public": "公開",
+      "internal": "内部"
+    },
+    "statuses": {
+      "draft": "下書き",
+      "published": "公開済み",
+      "archived": "アーカイブ済み"
+    }
   },
   "team": {
     "title": "チーム",
@@ -336,7 +443,16 @@
     "inviting": "招待中…",
     "invite": "メンバーを招待",
     "you": "あなた",
-    "roleFor": "{email} の役割"
+    "roleFor": "{email} の役割",
+    "roles": {
+      "tenantAdmin": "自治体管理者",
+      "operator": "オペレーター",
+      "viewer": "閲覧者"
+    },
+    "memberStatuses": {
+      "active": "有効",
+      "disabled": "無効"
+    }
   },
   "settings": {
     "title": "設定",
@@ -394,7 +510,11 @@
     "adminBadge": "プラットフォーム管理者",
     "tenantMeta": "{slug} · {domains, select, none {ドメインなし} other {{domains}}} · {date} から",
     "confirmSuspend": "{name} を一時停止しますか？メンバーはサインアウトされ、サインインできなくなります。",
-    "updateFailed": "自治体を更新できませんでした"
+    "updateFailed": "自治体を更新できませんでした",
+    "tenantStatuses": {
+      "active": "有効",
+      "suspended": "一時停止"
+    }
   },
   "audit": {
     "title": "監査ログ",

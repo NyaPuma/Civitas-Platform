@@ -138,7 +138,28 @@
     "assignResource": "تخصیص منبع",
     "assignFailed": "منبع تخصیص داده نشد",
     "unassignFailed": "منبع حذف نشد",
-    "railLabel": "سابقه حادثه"
+    "railLabel": "سابقه حادثه",
+    "types": {
+      "fire": "آتش‌سوزی",
+      "flood": "سیل",
+      "roadAccident": "تصادف جاده‌ای",
+      "medical": "پزشکی",
+      "hazmat": "مواد خطرناک",
+      "other": "سایر"
+    },
+    "severities": {
+      "low": "کم",
+      "medium": "متوسط",
+      "high": "زیاد",
+      "critical": "بحرانی"
+    },
+    "statuses": {
+      "reported": "ثبت‌شده",
+      "active": "فعال",
+      "resolved": "حل‌شده"
+    },
+    "resourceAssigned": "منبع اختصاص‌یافته",
+    "resourceRemoved": "منبع حذف‌شده"
   },
   "resources": {
     "title": "منابع",
@@ -151,7 +172,18 @@
     "createFailed": "منبع ایجاد نشد",
     "statusUpdateFailed": "وضعیت منبع به‌روزرسانی نشد. صفحه را تازه کنید و دوباره تلاش کنید.",
     "meta": "{kind} · {category} · تعداد {quantity}",
-    "statusFor": "وضعیت {name}"
+    "statusFor": "وضعیت {name}",
+    "kinds": {
+      "vehicle": "خودرو",
+      "team": "تیم",
+      "equipment": "تجهیزات",
+      "facility": "تأسیسات"
+    },
+    "statuses": {
+      "available": "در دسترس",
+      "assigned": "اختصاص‌یافته",
+      "outOfService": "خارج از سرویس"
+    }
   },
   "risks": {
     "catalogueTitle": "فهرست مخاطرات",
@@ -168,6 +200,26 @@
       "probability": "احتمال",
       "severity": "شدت",
       "exposure": "مواجهه"
+    },
+    "categories": {
+      "flood": "سیل",
+      "wildfire": "آتش‌سوزی جنگلی",
+      "earthquake": "زمین‌لرزه",
+      "landslide": "رانش زمین",
+      "industrial": "صنعتی",
+      "coastal": "ساحلی",
+      "other": "سایر"
+    },
+    "levels": {
+      "low": "کم",
+      "medium": "متوسط",
+      "high": "زیاد",
+      "critical": "بحرانی"
+    },
+    "statuses": {
+      "draft": "پیش‌نویس",
+      "published": "منتشرشده",
+      "archived": "بایگانی‌شده"
     }
   },
   "supportPoints": {
@@ -195,7 +247,15 @@
       "other": "سایر نقاط پشتیبانی"
     },
     "railLabel": "جزئیات فهرست",
-    "listed": "نقاط فهرست‌شده"
+    "listed": "نقاط فهرست‌شده",
+    "kindNames": {
+      "shelter": "پناهگاه",
+      "meetingPoint": "نقطه تجمع",
+      "healthFacility": "مرکز درمانی",
+      "fireStation": "ایستگاه آتش‌نشانی",
+      "policeStation": "کلانتری",
+      "other": "سایر"
+    }
   },
   "map": {
     "title": "نقشه عملیاتی",
@@ -214,7 +274,27 @@
     "noLayers": "هنوز لایه‌ای وجود ندارد. برای پر کردن نقشه، GeoJSON را از طریق API مکانی وارد کنید.",
     "noFeatures": "هیچ عارضه‌ای در این محدوده نما وجود ندارد.",
     "noProperties": "بدون ویژگی",
-    "railLabel": "جزئیات نقشه"
+    "railLabel": "جزئیات نقشه",
+    "layerCategories": {
+      "operational": "عملیاتی",
+      "risk": "ریسک",
+      "territorial": "سرزمینی",
+      "reference": "مرجع"
+    },
+    "geometryTypes": {
+      "point": "نقطه",
+      "multiPoint": "چندنقطه",
+      "lineString": "خط",
+      "multiLineString": "چندخط",
+      "polygon": "چندضلعی",
+      "multiPolygon": "چندضلعی چندگانه"
+    },
+    "importJobStatuses": {
+      "queued": "در صف",
+      "running": "در حال اجرا",
+      "completed": "تکمیل‌شده",
+      "failed": "ناموفق"
+    }
   },
   "territorial": {
     "title": "ارزیابی‌های سرزمینی",
@@ -290,7 +370,12 @@
     "railDraft": "پیش‌نویس – هیچ سابقه‌ای انتخاب نشده است",
     "railAnalysis": "تحلیل",
     "draftTools": "ابزارهای ترسیم",
-    "lifecycle": "چرخه عمر"
+    "lifecycle": "چرخه عمر",
+    "assessmentStatuses": {
+      "completed": "تکمیل‌شده",
+      "reviewed": "بازبینی‌شده",
+      "archived": "بایگانی‌شده"
+    }
   },
   "documents": {
     "title": "اسناد",
@@ -309,7 +394,15 @@
     "public": "عمومی",
     "private": "خصوصی",
     "makePrivate": "خصوصی کردن",
-    "makePublic": "عمومی کردن"
+    "makePublic": "عمومی کردن",
+    "categories": {
+      "notice": "اطلاعیه",
+      "plan": "طرح",
+      "report": "گزارش",
+      "map": "نقشه",
+      "media": "رسانه",
+      "other": "سایر"
+    }
   },
   "notices": {
     "title": "اطلاعیه‌ها",
@@ -320,7 +413,21 @@
     "createFailed": "اطلاعیه ایجاد نشد",
     "updateFailed": "اطلاعیه به‌روزرسانی نشد",
     "createDraft": "ایجاد پیش‌نویس",
-    "emptyBoard": "هنوز هیچ اطلاعیه‌ای برای این شهرداری وجود ندارد."
+    "emptyBoard": "هنوز هیچ اطلاعیه‌ای برای این شهرداری وجود ندارد.",
+    "severities": {
+      "info": "اطلاع",
+      "warning": "هشدار",
+      "danger": "خطر"
+    },
+    "visibilities": {
+      "public": "عمومی",
+      "internal": "داخلی"
+    },
+    "statuses": {
+      "draft": "پیش‌نویس",
+      "published": "منتشرشده",
+      "archived": "بایگانی‌شده"
+    }
   },
   "team": {
     "title": "تیم",
@@ -336,7 +443,16 @@
     "inviting": "در حال دعوت…",
     "invite": "دعوت عضو",
     "you": "شما",
-    "roleFor": "نقش {email}"
+    "roleFor": "نقش {email}",
+    "roles": {
+      "tenantAdmin": "مدیر شهرداری",
+      "operator": "اپراتور",
+      "viewer": "مشاهده‌گر"
+    },
+    "memberStatuses": {
+      "active": "فعال",
+      "disabled": "غیرفعال"
+    }
   },
   "settings": {
     "title": "تنظیمات",
@@ -394,7 +510,11 @@
     "adminBadge": "مدیر پلتفرم",
     "tenantMeta": "{slug} · {domains, select, none {بدون دامنه} other {{domains}}} · از {date}",
     "confirmSuspend": "{name} تعلیق شود؟ اعضای آن خارج شده و نمی‌توانند وارد شوند.",
-    "updateFailed": "شهرداری به‌روزرسانی نشد"
+    "updateFailed": "شهرداری به‌روزرسانی نشد",
+    "tenantStatuses": {
+      "active": "فعال",
+      "suspended": "تعلیق‌شده"
+    }
   },
   "audit": {
     "title": "گزارش حسابرسی",

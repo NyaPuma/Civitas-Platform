@@ -138,7 +138,28 @@
     "assignResource": "संसाधन आवंटित करें",
     "assignFailed": "संसाधन आवंटित नहीं किया जा सका",
     "unassignFailed": "संसाधन हटाया नहीं जा सका",
-    "railLabel": "घटना रिकॉर्ड"
+    "railLabel": "घटना रिकॉर्ड",
+    "types": {
+      "fire": "आग",
+      "flood": "बाढ़",
+      "roadAccident": "सड़क दुर्घटना",
+      "medical": "चिकित्सा",
+      "hazmat": "खतरनाक सामग्री",
+      "other": "अन्य"
+    },
+    "severities": {
+      "low": "निम्न",
+      "medium": "मध्यम",
+      "high": "उच्च",
+      "critical": "गंभीर"
+    },
+    "statuses": {
+      "reported": "दर्ज",
+      "active": "सक्रिय",
+      "resolved": "हल किया गया"
+    },
+    "resourceAssigned": "संसाधन आवंटित",
+    "resourceRemoved": "संसाधन हटाया गया"
   },
   "resources": {
     "title": "संसाधन",
@@ -151,7 +172,18 @@
     "createFailed": "संसाधन नहीं बनाया जा सका",
     "statusUpdateFailed": "संसाधन की स्थिति अद्यतन नहीं की जा सकी। रीफ़्रेश करें और पुनः प्रयास करें।",
     "meta": "{kind} · {category} · मात्रा {quantity}",
-    "statusFor": "{name} की स्थिति"
+    "statusFor": "{name} की स्थिति",
+    "kinds": {
+      "vehicle": "वाहन",
+      "team": "टीम",
+      "equipment": "उपकरण",
+      "facility": "सुविधा"
+    },
+    "statuses": {
+      "available": "उपलब्ध",
+      "assigned": "आवंटित",
+      "outOfService": "सेवा से बाहर"
+    }
   },
   "risks": {
     "catalogueTitle": "जोखिम सूची",
@@ -168,6 +200,26 @@
       "probability": "संभावना",
       "severity": "गंभीरता",
       "exposure": "एक्सपोज़र"
+    },
+    "categories": {
+      "flood": "बाढ़",
+      "wildfire": "वनाग्नि",
+      "earthquake": "भूकंप",
+      "landslide": "भूस्खलन",
+      "industrial": "औद्योगिक",
+      "coastal": "तटीय",
+      "other": "अन्य"
+    },
+    "levels": {
+      "low": "निम्न",
+      "medium": "मध्यम",
+      "high": "उच्च",
+      "critical": "गंभीर"
+    },
+    "statuses": {
+      "draft": "ड्राफ़्ट",
+      "published": "प्रकाशित",
+      "archived": "संग्रहीत"
     }
   },
   "supportPoints": {
@@ -195,7 +247,15 @@
       "other": "अन्य सहायता केंद्र"
     },
     "railLabel": "निर्देशिका विवरण",
-    "listed": "सूचीबद्ध स्थान"
+    "listed": "सूचीबद्ध स्थान",
+    "kindNames": {
+      "shelter": "आश्रय",
+      "meetingPoint": "बैठक स्थल",
+      "healthFacility": "स्वास्थ्य सुविधा",
+      "fireStation": "अग्निशमन केंद्र",
+      "policeStation": "पुलिस थाना",
+      "other": "अन्य"
+    }
   },
   "map": {
     "title": "परिचालन मानचित्र",
@@ -214,7 +274,27 @@
     "noLayers": "अभी कोई लेयर नहीं। मानचित्र भरने के लिए भू-स्थानिक API के माध्यम से GeoJSON आयात करें।",
     "noFeatures": "इस दृश्य क्षेत्र में कोई फ़ीचर नहीं।",
     "noProperties": "कोई प्रॉपर्टी नहीं",
-    "railLabel": "मानचित्र विवरण"
+    "railLabel": "मानचित्र विवरण",
+    "layerCategories": {
+      "operational": "परिचालन",
+      "risk": "जोखिम",
+      "territorial": "क्षेत्रीय",
+      "reference": "संदर्भ"
+    },
+    "geometryTypes": {
+      "point": "बिंदु",
+      "multiPoint": "बहु-बिंदु",
+      "lineString": "रेखा",
+      "multiLineString": "बहु-रेखा",
+      "polygon": "बहुभुज",
+      "multiPolygon": "बहु-बहुभुज"
+    },
+    "importJobStatuses": {
+      "queued": "कतार में",
+      "running": "चल रहा है",
+      "completed": "पूर्ण",
+      "failed": "विफल"
+    }
   },
   "territorial": {
     "title": "क्षेत्रीय मूल्यांकन",
@@ -290,7 +370,12 @@
     "railDraft": "मसौदा – कोई रिकॉर्ड चयनित नहीं",
     "railAnalysis": "विश्लेषण",
     "draftTools": "आरेखण उपकरण",
-    "lifecycle": "जीवन चक्र"
+    "lifecycle": "जीवन चक्र",
+    "assessmentStatuses": {
+      "completed": "पूर्ण",
+      "reviewed": "समीक्षित",
+      "archived": "संग्रहीत"
+    }
   },
   "documents": {
     "title": "दस्तावेज़",
@@ -309,7 +394,15 @@
     "public": "सार्वजनिक",
     "private": "निजी",
     "makePrivate": "निजी बनाएँ",
-    "makePublic": "सार्वजनिक बनाएँ"
+    "makePublic": "सार्वजनिक बनाएँ",
+    "categories": {
+      "notice": "सूचना",
+      "plan": "योजना",
+      "report": "रिपोर्ट",
+      "map": "मानचित्र",
+      "media": "मीडिया",
+      "other": "अन्य"
+    }
   },
   "notices": {
     "title": "सूचनाएँ",
@@ -320,7 +413,21 @@
     "createFailed": "सूचना नहीं बनाई जा सकी",
     "updateFailed": "सूचना अद्यतन नहीं की जा सकी",
     "createDraft": "ड्राफ़्ट बनाएँ",
-    "emptyBoard": "इस नगरपालिका के लिए अभी कोई सूचना नहीं।"
+    "emptyBoard": "इस नगरपालिका के लिए अभी कोई सूचना नहीं।",
+    "severities": {
+      "info": "जानकारी",
+      "warning": "चेतावनी",
+      "danger": "खतरा"
+    },
+    "visibilities": {
+      "public": "सार्वजनिक",
+      "internal": "आंतरिक"
+    },
+    "statuses": {
+      "draft": "ड्राफ़्ट",
+      "published": "प्रकाशित",
+      "archived": "संग्रहीत"
+    }
   },
   "team": {
     "title": "टीम",
@@ -336,7 +443,16 @@
     "inviting": "आमंत्रित हो रहा है…",
     "invite": "सदस्य आमंत्रित करें",
     "you": "आप",
-    "roleFor": "{email} की भूमिका"
+    "roleFor": "{email} की भूमिका",
+    "roles": {
+      "tenantAdmin": "नगरपालिका प्रशासक",
+      "operator": "ऑपरेटर",
+      "viewer": "दर्शक"
+    },
+    "memberStatuses": {
+      "active": "सक्रिय",
+      "disabled": "अक्षम"
+    }
   },
   "settings": {
     "title": "सेटिंग्स",
@@ -394,7 +510,11 @@
     "adminBadge": "प्लेटफ़ॉर्म प्रशासक",
     "tenantMeta": "{slug} · {domains, select, none {कोई डोमेन नहीं} other {{domains}}} · {date} से",
     "confirmSuspend": "{name} को निलंबित करें? इसके सदस्य साइन आउट हो जाएँगे और साइन इन नहीं कर पाएँगे।",
-    "updateFailed": "नगरपालिका अद्यतन नहीं की जा सकी"
+    "updateFailed": "नगरपालिका अद्यतन नहीं की जा सकी",
+    "tenantStatuses": {
+      "active": "सक्रिय",
+      "suspended": "निलंबित"
+    }
   },
   "audit": {
     "title": "ऑडिट लॉग",

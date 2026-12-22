@@ -138,7 +138,28 @@
     "assignResource": "Cakto burim",
     "assignFailed": "Burimi nuk mund të caktohej",
     "unassignFailed": "Burimi nuk mund të hiqej",
-    "railLabel": "Regjistri i incidentit"
+    "railLabel": "Regjistri i incidentit",
+    "types": {
+      "fire": "Zjarr",
+      "flood": "Përmbytje",
+      "roadAccident": "Aksident rrugor",
+      "medical": "Mjekësor",
+      "hazmat": "Materiale të rrezikshme",
+      "other": "Tjetër"
+    },
+    "severities": {
+      "low": "I ulët",
+      "medium": "Mesatar",
+      "high": "I lartë",
+      "critical": "Kritik"
+    },
+    "statuses": {
+      "reported": "Raportuar",
+      "active": "Aktiv",
+      "resolved": "Zgjidhur"
+    },
+    "resourceAssigned": "Burimi u caktua",
+    "resourceRemoved": "Burimi u hoq"
   },
   "resources": {
     "title": "Burimet",
@@ -151,7 +172,18 @@
     "createFailed": "Burimi nuk mund të krijohej",
     "statusUpdateFailed": "Statusi i burimit nuk mund të përditësohej. Rifreskoni dhe provoni përsëri.",
     "meta": "{kind} · {category} · sasia {quantity}",
-    "statusFor": "Statusi për {name}"
+    "statusFor": "Statusi për {name}",
+    "kinds": {
+      "vehicle": "Automjet",
+      "team": "Ekip",
+      "equipment": "Pajisje",
+      "facility": "Objekt"
+    },
+    "statuses": {
+      "available": "I disponueshëm",
+      "assigned": "I caktuar",
+      "outOfService": "Jashtë shërbimit"
+    }
   },
   "risks": {
     "catalogueTitle": "Katalogu i rreziqeve",
@@ -168,6 +200,26 @@
       "probability": "probabiliteti",
       "severity": "ashpërsia",
       "exposure": "ekspozimi"
+    },
+    "categories": {
+      "flood": "Përmbytje",
+      "wildfire": "Zjarr në natyrë",
+      "earthquake": "Tërmet",
+      "landslide": "Rrëshqitje dheu",
+      "industrial": "Industrial",
+      "coastal": "Bregdetar",
+      "other": "Tjetër"
+    },
+    "levels": {
+      "low": "I ulët",
+      "medium": "Mesatar",
+      "high": "I lartë",
+      "critical": "Kritik"
+    },
+    "statuses": {
+      "draft": "Skicë",
+      "published": "Publikuar",
+      "archived": "Arkivuar"
     }
   },
   "supportPoints": {
@@ -195,7 +247,15 @@
       "other": "Pika të tjera mbështetjeje"
     },
     "railLabel": "Detajet e drejtorisë",
-    "listed": "Pikat e listuara"
+    "listed": "Pikat e listuara",
+    "kindNames": {
+      "shelter": "Strehimore",
+      "meetingPoint": "Pikë takimi",
+      "healthFacility": "Strukturë shëndetësore",
+      "fireStation": "Stacion zjarrfikësish",
+      "policeStation": "Stacion policie",
+      "other": "Tjetër"
+    }
   },
   "map": {
     "title": "Harta operacionale",
@@ -214,7 +274,27 @@
     "noLayers": "Nuk ka ende shtresa. Importoni GeoJSON përmes API-së gjeohapësinore për të mbushur hartën.",
     "noFeatures": "Nuk ka elemente në këtë zonë shikimi.",
     "noProperties": "pa veti",
-    "railLabel": "Detajet e hartës"
+    "railLabel": "Detajet e hartës",
+    "layerCategories": {
+      "operational": "Operacional",
+      "risk": "Rrezik",
+      "territorial": "Territorial",
+      "reference": "Referencë"
+    },
+    "geometryTypes": {
+      "point": "Pikë",
+      "multiPoint": "Pikë e shumëfishtë",
+      "lineString": "Vijë",
+      "multiLineString": "Vijë e shumëfishtë",
+      "polygon": "Poligon",
+      "multiPolygon": "Poligon i shumëfishtë"
+    },
+    "importJobStatuses": {
+      "queued": "Në radhë",
+      "running": "Në ekzekutim",
+      "completed": "Përfunduar",
+      "failed": "Dështuar"
+    }
   },
   "territorial": {
     "title": "Vlerësime territoriale",
@@ -290,7 +370,12 @@
     "railDraft": "Skicë – asnjë regjistër i zgjedhur",
     "railAnalysis": "Analiza",
     "draftTools": "Mjetet e vizatimit",
-    "lifecycle": "Cikli i jetës"
+    "lifecycle": "Cikli i jetës",
+    "assessmentStatuses": {
+      "completed": "Përfunduar",
+      "reviewed": "Shqyrtuar",
+      "archived": "Arkivuar"
+    }
   },
   "documents": {
     "title": "Dokumentet",
@@ -309,7 +394,15 @@
     "public": "publik",
     "private": "privat",
     "makePrivate": "Bëje privat",
-    "makePublic": "Bëje publik"
+    "makePublic": "Bëje publik",
+    "categories": {
+      "notice": "Njoftim",
+      "plan": "Plan",
+      "report": "Raport",
+      "map": "Hartë",
+      "media": "Media",
+      "other": "Tjetër"
+    }
   },
   "notices": {
     "title": "Njoftimet",
@@ -320,7 +413,21 @@
     "createFailed": "Njoftimi nuk mund të krijohej",
     "updateFailed": "Njoftimi nuk mund të përditësohej",
     "createDraft": "Krijo skicë",
-    "emptyBoard": "Nuk ka ende njoftime për këtë bashki."
+    "emptyBoard": "Nuk ka ende njoftime për këtë bashki.",
+    "severities": {
+      "info": "Informacion",
+      "warning": "Paralajmërim",
+      "danger": "Rrezik"
+    },
+    "visibilities": {
+      "public": "Publik",
+      "internal": "I brendshëm"
+    },
+    "statuses": {
+      "draft": "Skicë",
+      "published": "Publikuar",
+      "archived": "Arkivuar"
+    }
   },
   "team": {
     "title": "Ekipi",
@@ -336,7 +443,16 @@
     "inviting": "Po ftohet…",
     "invite": "Fto anëtar",
     "you": "ju",
-    "roleFor": "Roli për {email}"
+    "roleFor": "Roli për {email}",
+    "roles": {
+      "tenantAdmin": "Administrator i bashkisë",
+      "operator": "Operator",
+      "viewer": "Vëzhgues"
+    },
+    "memberStatuses": {
+      "active": "Aktiv",
+      "disabled": "Çaktivizuar"
+    }
   },
   "settings": {
     "title": "Cilësimet",
@@ -394,7 +510,11 @@
     "adminBadge": "administrator platforme",
     "tenantMeta": "{slug} · {domains, select, none {pa domen} other {{domains}}} · nga {date}",
     "confirmSuspend": "Të pezullohet {name}? Anëtarët e saj do të shkëputen dhe nuk do të mund të hyjnë.",
-    "updateFailed": "Bashkia nuk mund të përditësohej"
+    "updateFailed": "Bashkia nuk mund të përditësohej",
+    "tenantStatuses": {
+      "active": "Aktiv",
+      "suspended": "Pezulluar"
+    }
   },
   "audit": {
     "title": "Regjistri i auditimit",

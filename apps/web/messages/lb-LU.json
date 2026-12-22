@@ -138,7 +138,28 @@
     "assignResource": "Ressource zouweisen",
     "assignFailed": "D'Ressource konnt net zougewise ginn",
     "unassignFailed": "D'Ressource konnt net ewechgeholl ginn",
-    "railLabel": "Virfallsfich"
+    "railLabel": "Virfallsfich",
+    "types": {
+      "fire": "Feier",
+      "flood": "Iwwerschwemmung",
+      "roadAccident": "Verkehrsaccident",
+      "medical": "Medezinesch",
+      "hazmat": "Geféierlech Matière",
+      "other": "Aneres"
+    },
+    "severities": {
+      "low": "Niddereg",
+      "medium": "Mëttel",
+      "high": "Héich",
+      "critical": "Kritesch"
+    },
+    "statuses": {
+      "reported": "Gemellt",
+      "active": "Aktiv",
+      "resolved": "Geléist"
+    },
+    "resourceAssigned": "Ressource zougewisen",
+    "resourceRemoved": "Ressource ewechgeholl"
   },
   "resources": {
     "title": "Ressourcen",
@@ -151,7 +172,18 @@
     "createFailed": "D'Ressource konnt net erstallt ginn",
     "statusUpdateFailed": "De Status vun der Ressource konnt net aktualiséiert ginn. Aktualiséiert a probéiert nach eng Kéier.",
     "meta": "{kind} · {category} · Qté {quantity}",
-    "statusFor": "Status fir {name}"
+    "statusFor": "Status fir {name}",
+    "kinds": {
+      "vehicle": "Fahrzeug",
+      "team": "Ekipp",
+      "equipment": "Ausrüstung",
+      "facility": "Ariichtung"
+    },
+    "statuses": {
+      "available": "Disponibel",
+      "assigned": "Zougewisen",
+      "outOfService": "Ausser Betrib"
+    }
   },
   "risks": {
     "catalogueTitle": "Risikokatalog",
@@ -168,6 +200,26 @@
       "probability": "Wahrscheinlechkeet",
       "severity": "Schwéiergrad",
       "exposure": "Expositioun"
+    },
+    "categories": {
+      "flood": "Iwwerschwemmung",
+      "wildfire": "Waldbrand",
+      "earthquake": "Äerdbiewen",
+      "landslide": "Äerdrutsch",
+      "industrial": "Industriell",
+      "coastal": "Küst",
+      "other": "Aneres"
+    },
+    "levels": {
+      "low": "Niddereg",
+      "medium": "Mëttel",
+      "high": "Héich",
+      "critical": "Kritesch"
+    },
+    "statuses": {
+      "draft": "Entworf",
+      "published": "Publizéiert",
+      "archived": "Archivéiert"
     }
   },
   "supportPoints": {
@@ -195,7 +247,15 @@
       "other": "Aner Ënnerstëtzungspunkten"
     },
     "railLabel": "Detailer vum Verzeichnis",
-    "listed": "Opgeféiert Plazen"
+    "listed": "Opgeféiert Plazen",
+    "kindNames": {
+      "shelter": "Ënnerkomm",
+      "meetingPoint": "Sammelpunkt",
+      "healthFacility": "Gesondheetsariichtung",
+      "fireStation": "Pompjeeswache",
+      "policeStation": "Polizeistatioun",
+      "other": "Aneres"
+    }
   },
   "map": {
     "title": "Operativ Kaart",
@@ -214,7 +274,27 @@
     "noLayers": "Nach keng Schichten. Importéiert GeoJSON iwwer d'geospatial API, fir d'Kaart ze fëllen.",
     "noFeatures": "Keng Elementer an dësem Sichtberäich.",
     "noProperties": "keng Eegenschaften",
-    "railLabel": "Kaartendetailer"
+    "railLabel": "Kaartendetailer",
+    "layerCategories": {
+      "operational": "Operativ",
+      "risk": "Risiko",
+      "territorial": "Territorial",
+      "reference": "Referenz"
+    },
+    "geometryTypes": {
+      "point": "Punkt",
+      "multiPoint": "Multi-Punkt",
+      "lineString": "Linn",
+      "multiLineString": "Multi-Linn",
+      "polygon": "Polygon",
+      "multiPolygon": "Multi-Polygon"
+    },
+    "importJobStatuses": {
+      "queued": "An der Queue",
+      "running": "Leeft",
+      "completed": "Fäerdeg",
+      "failed": "Feelgeschloen"
+    }
   },
   "territorial": {
     "title": "Territorial Bewäertungen",
@@ -290,7 +370,12 @@
     "railDraft": "Entworf – keng Fiche ausgewielt",
     "railAnalysis": "Analyse",
     "draftTools": "Zeechnungsinstrumenter",
-    "lifecycle": "Liewenszyklus"
+    "lifecycle": "Liewenszyklus",
+    "assessmentStatuses": {
+      "completed": "Fäerdeg",
+      "reviewed": "Iwwerpréift",
+      "archived": "Archivéiert"
+    }
   },
   "documents": {
     "title": "Dokumenter",
@@ -309,7 +394,15 @@
     "public": "ëffentlech",
     "private": "privat",
     "makePrivate": "Privat maachen",
-    "makePublic": "Ëffentlech maachen"
+    "makePublic": "Ëffentlech maachen",
+    "categories": {
+      "notice": "Matdeelung",
+      "plan": "Plang",
+      "report": "Rapport",
+      "map": "Kaart",
+      "media": "Medien",
+      "other": "Aneres"
+    }
   },
   "notices": {
     "title": "Matdeelungen",
@@ -320,7 +413,21 @@
     "createFailed": "D'Matdeelung konnt net erstallt ginn",
     "updateFailed": "D'Matdeelung konnt net aktualiséiert ginn",
     "createDraft": "Entworf erstellen",
-    "emptyBoard": "Nach keng Matdeelungen fir dës Gemeng."
+    "emptyBoard": "Nach keng Matdeelungen fir dës Gemeng.",
+    "severities": {
+      "info": "Info",
+      "warning": "Warnung",
+      "danger": "Gefor"
+    },
+    "visibilities": {
+      "public": "Ëffentlech",
+      "internal": "Intern"
+    },
+    "statuses": {
+      "draft": "Entworf",
+      "published": "Publizéiert",
+      "archived": "Archivéiert"
+    }
   },
   "team": {
     "title": "Ekipp",
@@ -336,7 +443,16 @@
     "inviting": "Gëtt invitéiert…",
     "invite": "Member invitéieren",
     "you": "dir",
-    "roleFor": "Rolle fir {email}"
+    "roleFor": "Rolle fir {email}",
+    "roles": {
+      "tenantAdmin": "Mandantenadministrateur",
+      "operator": "Operateur",
+      "viewer": "Betrachter"
+    },
+    "memberStatuses": {
+      "active": "Aktiv",
+      "disabled": "Deaktivéiert"
+    }
   },
   "settings": {
     "title": "Astellungen",
@@ -394,7 +510,11 @@
     "adminBadge": "Plattform-Admin",
     "tenantMeta": "{slug} · {domains, select, none {keng Domain} other {{domains}}} · zënter {date}",
     "confirmSuspend": "{name} suspendéieren? Seng Membere ginn ofgemellt a kënnen sech net umellen.",
-    "updateFailed": "De Mandant konnt net aktualiséiert ginn"
+    "updateFailed": "De Mandant konnt net aktualiséiert ginn",
+    "tenantStatuses": {
+      "active": "Aktiv",
+      "suspended": "Suspendéiert"
+    }
   },
   "audit": {
     "title": "Audit-Log",

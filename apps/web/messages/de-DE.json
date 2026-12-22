@@ -138,7 +138,28 @@
     "assignResource": "Ressource zuweisen",
     "assignFailed": "Die Ressource konnte nicht zugewiesen werden",
     "unassignFailed": "Die Ressource konnte nicht entfernt werden",
-    "railLabel": "Vorfallsdatensatz"
+    "railLabel": "Vorfallsdatensatz",
+    "types": {
+      "fire": "Brand",
+      "flood": "Hochwasser",
+      "roadAccident": "Verkehrsunfall",
+      "medical": "Medizinisch",
+      "hazmat": "Gefahrstoffe",
+      "other": "Sonstige"
+    },
+    "severities": {
+      "low": "Niedrig",
+      "medium": "Mittel",
+      "high": "Hoch",
+      "critical": "Kritisch"
+    },
+    "statuses": {
+      "reported": "Gemeldet",
+      "active": "Aktiv",
+      "resolved": "Behoben"
+    },
+    "resourceAssigned": "Ressource zugewiesen",
+    "resourceRemoved": "Ressource entfernt"
   },
   "resources": {
     "title": "Ressourcen",
@@ -151,7 +172,18 @@
     "createFailed": "Die Ressource konnte nicht erstellt werden",
     "statusUpdateFailed": "Der Status der Ressource konnte nicht aktualisiert werden. Aktualisieren Sie die Seite und versuchen Sie es erneut.",
     "meta": "{kind} · {category} · Menge {quantity}",
-    "statusFor": "Status für {name}"
+    "statusFor": "Status für {name}",
+    "kinds": {
+      "vehicle": "Fahrzeug",
+      "team": "Team",
+      "equipment": "Ausrüstung",
+      "facility": "Einrichtung"
+    },
+    "statuses": {
+      "available": "Verfügbar",
+      "assigned": "Zugewiesen",
+      "outOfService": "Außer Betrieb"
+    }
   },
   "risks": {
     "catalogueTitle": "Risikokatalog",
@@ -168,6 +200,26 @@
       "probability": "Wahrscheinlichkeit",
       "severity": "Schweregrad",
       "exposure": "Exposition"
+    },
+    "categories": {
+      "flood": "Hochwasser",
+      "wildfire": "Waldbrand",
+      "earthquake": "Erdbeben",
+      "landslide": "Erdrutsch",
+      "industrial": "Industrie",
+      "coastal": "Küste",
+      "other": "Sonstige"
+    },
+    "levels": {
+      "low": "Niedrig",
+      "medium": "Mittel",
+      "high": "Hoch",
+      "critical": "Kritisch"
+    },
+    "statuses": {
+      "draft": "Entwurf",
+      "published": "Veröffentlicht",
+      "archived": "Archiviert"
     }
   },
   "supportPoints": {
@@ -195,7 +247,15 @@
       "other": "Sonstige Anlaufstellen"
     },
     "railLabel": "Angaben zum Verzeichnis",
-    "listed": "Aufgeführte Orte"
+    "listed": "Aufgeführte Orte",
+    "kindNames": {
+      "shelter": "Unterkunft",
+      "meetingPoint": "Sammelpunkt",
+      "healthFacility": "Gesundheitseinrichtung",
+      "fireStation": "Feuerwache",
+      "policeStation": "Polizeiwache",
+      "other": "Sonstige"
+    }
   },
   "map": {
     "title": "Operative Karte",
@@ -214,7 +274,27 @@
     "noLayers": "Noch keine Ebenen. Importieren Sie GeoJSON über die Geodaten-API, um die Karte zu füllen.",
     "noFeatures": "Keine Merkmale in diesem Kartenausschnitt.",
     "noProperties": "keine Eigenschaften",
-    "railLabel": "Kartendetails"
+    "railLabel": "Kartendetails",
+    "layerCategories": {
+      "operational": "Operativ",
+      "risk": "Risiko",
+      "territorial": "Territorial",
+      "reference": "Referenz"
+    },
+    "geometryTypes": {
+      "point": "Punkt",
+      "multiPoint": "Mehrfachpunkt",
+      "lineString": "Linie",
+      "multiLineString": "Mehrfachlinie",
+      "polygon": "Polygon",
+      "multiPolygon": "Mehrfachpolygon"
+    },
+    "importJobStatuses": {
+      "queued": "In Warteschlange",
+      "running": "Läuft",
+      "completed": "Abgeschlossen",
+      "failed": "Fehlgeschlagen"
+    }
   },
   "territorial": {
     "title": "Territoriale Bewertungen",
@@ -290,7 +370,12 @@
     "railDraft": "Entwurf – kein Datensatz ausgewählt",
     "railAnalysis": "Analyse",
     "draftTools": "Zeichenwerkzeuge",
-    "lifecycle": "Lebenszyklus"
+    "lifecycle": "Lebenszyklus",
+    "assessmentStatuses": {
+      "completed": "Abgeschlossen",
+      "reviewed": "Geprüft",
+      "archived": "Archiviert"
+    }
   },
   "documents": {
     "title": "Dokumente",
@@ -309,7 +394,15 @@
     "public": "öffentlich",
     "private": "privat",
     "makePrivate": "Privat machen",
-    "makePublic": "Öffentlich machen"
+    "makePublic": "Öffentlich machen",
+    "categories": {
+      "notice": "Bekanntmachung",
+      "plan": "Plan",
+      "report": "Bericht",
+      "map": "Karte",
+      "media": "Medien",
+      "other": "Sonstige"
+    }
   },
   "notices": {
     "title": "Bekanntmachungen",
@@ -320,7 +413,21 @@
     "createFailed": "Die Bekanntmachung konnte nicht erstellt werden",
     "updateFailed": "Die Bekanntmachung konnte nicht aktualisiert werden",
     "createDraft": "Entwurf erstellen",
-    "emptyBoard": "Für diese Kommune gibt es noch keine Bekanntmachungen."
+    "emptyBoard": "Für diese Kommune gibt es noch keine Bekanntmachungen.",
+    "severities": {
+      "info": "Information",
+      "warning": "Warnung",
+      "danger": "Gefahr"
+    },
+    "visibilities": {
+      "public": "Öffentlich",
+      "internal": "Intern"
+    },
+    "statuses": {
+      "draft": "Entwurf",
+      "published": "Veröffentlicht",
+      "archived": "Archiviert"
+    }
   },
   "team": {
     "title": "Team",
@@ -336,7 +443,16 @@
     "inviting": "Einladung wird gesendet…",
     "invite": "Mitglied einladen",
     "you": "Sie",
-    "roleFor": "Rolle für {email}"
+    "roleFor": "Rolle für {email}",
+    "roles": {
+      "tenantAdmin": "Mandantenadministrator",
+      "operator": "Operator",
+      "viewer": "Betrachter"
+    },
+    "memberStatuses": {
+      "active": "Aktiv",
+      "disabled": "Deaktiviert"
+    }
   },
   "settings": {
     "title": "Einstellungen",
@@ -394,7 +510,11 @@
     "adminBadge": "Plattformadministrator",
     "tenantMeta": "{slug} · {domains, select, none {keine Domain} other {{domains}}} · seit {date}",
     "confirmSuspend": "{name} sperren? Die Mitglieder werden abgemeldet und können sich nicht mehr anmelden.",
-    "updateFailed": "Der Mandant konnte nicht aktualisiert werden"
+    "updateFailed": "Der Mandant konnte nicht aktualisiert werden",
+    "tenantStatuses": {
+      "active": "Aktiv",
+      "suspended": "Gesperrt"
+    }
   },
   "audit": {
     "title": "Audit-Protokoll",

@@ -8,6 +8,7 @@ import type {
   Resource,
 } from "@civitas/contracts";
 import { formatNumber } from "@/lib/format";
+import { domainLabel } from "@/lib/domain-labels";
 import { useRealtime } from "@/lib/use-realtime";
 
 const STATUSES: Resource["status"][] = [
@@ -126,7 +127,7 @@ export function ResourceBoard({
             <select name="kind" defaultValue="vehicle">
               {KINDS.map((kind) => (
                 <option key={kind} value={kind}>
-                  {kind}
+                  {domainLabel(t, "resourceKind", kind)}
                 </option>
               ))}
             </select>
@@ -159,12 +160,12 @@ export function ResourceBoard({
             <li key={resource.id} className="resource-item">
               <div className="resource-main">
                 <span className={`badge status-${resource.status}`}>
-                  {resource.status.replace("_", " ")}
+                  {domainLabel(t, "resourceStatus", resource.status)}
                 </span>
                 <strong>{resource.name}</strong>
                 <span className="muted">
                   {t("resources.meta", {
-                    kind: resource.kind,
+                    kind: domainLabel(t, "resourceKind", resource.kind),
                     category: resource.category,
                     quantity: formatNumber(locale, resource.quantity),
                   })}
@@ -186,7 +187,7 @@ export function ResourceBoard({
                 >
                   {STATUSES.map((status) => (
                     <option key={status} value={status}>
-                      {status.replace("_", " ")}
+                      {domainLabel(t, "resourceStatus", status)}
                     </option>
                   ))}
                 </select>

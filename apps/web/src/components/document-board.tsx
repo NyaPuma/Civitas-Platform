@@ -8,6 +8,7 @@ import type {
   LocaleCode,
 } from "@civitas/contracts";
 import { formatDateTime } from "@/lib/format";
+import { domainLabel } from "@/lib/domain-labels";
 import { useRealtime } from "@/lib/use-realtime";
 
 const CATEGORIES: Document["category"][] = [
@@ -129,7 +130,7 @@ export function DocumentBoard({
             <select name="category" defaultValue="other">
               {CATEGORIES.map((category) => (
                 <option key={category} value={category}>
-                  {category}
+                  {domainLabel(t, "documentCategory", category)}
                 </option>
               ))}
             </select>
@@ -157,7 +158,9 @@ export function DocumentBoard({
           {documents.map((document) => (
             <li key={document.id} className="resource-item">
               <div className="resource-main">
-                <span className="badge">{document.category}</span>
+                <span className="badge">
+                  {domainLabel(t, "documentCategory", document.category)}
+                </span>
                 <span className="badge">
                   {document.public
                     ? t("documents.public")

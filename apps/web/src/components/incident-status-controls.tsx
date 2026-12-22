@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import type { Incident } from "@civitas/contracts";
+import { domainLabel } from "@/lib/domain-labels";
 
 const STATUSES: Incident["status"][] = ["reported", "active", "resolved"];
 
@@ -60,7 +61,7 @@ export function IncidentStatusControls({
           >
             {STATUSES.map((option) => (
               <option key={option} value={option}>
-                {option}
+                {domainLabel(t, "incidentStatus", option)}
               </option>
             ))}
           </select>

@@ -138,7 +138,28 @@
     "assignResource": "Assign resource",
     "assignFailed": "Could not assign the resource",
     "unassignFailed": "Could not remove the resource",
-    "railLabel": "Incident record"
+    "railLabel": "Incident record",
+    "types": {
+      "fire": "Fire",
+      "flood": "Flood",
+      "roadAccident": "Road accident",
+      "medical": "Medical",
+      "hazmat": "Hazardous materials",
+      "other": "Other"
+    },
+    "severities": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High",
+      "critical": "Critical"
+    },
+    "statuses": {
+      "reported": "Reported",
+      "active": "Active",
+      "resolved": "Resolved"
+    },
+    "resourceAssigned": "Resource assigned",
+    "resourceRemoved": "Resource removed"
   },
   "resources": {
     "title": "Resources",
@@ -151,7 +172,18 @@
     "createFailed": "Could not create the resource",
     "statusUpdateFailed": "Could not update the resource status. Refresh and retry.",
     "meta": "{kind} · {category} · qty {quantity}",
-    "statusFor": "Status for {name}"
+    "statusFor": "Status for {name}",
+    "kinds": {
+      "vehicle": "Vehicle",
+      "team": "Team",
+      "equipment": "Equipment",
+      "facility": "Facility"
+    },
+    "statuses": {
+      "available": "Available",
+      "assigned": "Assigned",
+      "outOfService": "Out of service"
+    }
   },
   "risks": {
     "catalogueTitle": "Risk catalogue",
@@ -168,6 +200,26 @@
       "probability": "probability",
       "severity": "severity",
       "exposure": "exposure"
+    },
+    "categories": {
+      "flood": "Flood",
+      "wildfire": "Wildfire",
+      "earthquake": "Earthquake",
+      "landslide": "Landslide",
+      "industrial": "Industrial",
+      "coastal": "Coastal",
+      "other": "Other"
+    },
+    "levels": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High",
+      "critical": "Critical"
+    },
+    "statuses": {
+      "draft": "Draft",
+      "published": "Published",
+      "archived": "Archived"
     }
   },
   "supportPoints": {
@@ -195,7 +247,15 @@
       "other": "Other support points"
     },
     "railLabel": "Directory details",
-    "listed": "Listed points"
+    "listed": "Listed points",
+    "kindNames": {
+      "shelter": "Shelter",
+      "meetingPoint": "Meeting point",
+      "healthFacility": "Health facility",
+      "fireStation": "Fire station",
+      "policeStation": "Police station",
+      "other": "Other"
+    }
   },
   "map": {
     "title": "Operational map",
@@ -214,7 +274,27 @@
     "noLayers": "No layers yet. Import GeoJSON through the geospatial API to populate the map.",
     "noFeatures": "No features in this viewport.",
     "noProperties": "no properties",
-    "railLabel": "Map details"
+    "railLabel": "Map details",
+    "layerCategories": {
+      "operational": "Operational",
+      "risk": "Risk",
+      "territorial": "Territorial",
+      "reference": "Reference"
+    },
+    "geometryTypes": {
+      "point": "Point",
+      "multiPoint": "Multi point",
+      "lineString": "Line",
+      "multiLineString": "Multi line",
+      "polygon": "Polygon",
+      "multiPolygon": "Multi polygon"
+    },
+    "importJobStatuses": {
+      "queued": "Queued",
+      "running": "Running",
+      "completed": "Completed",
+      "failed": "Failed"
+    }
   },
   "territorial": {
     "title": "Territorial assessments",
@@ -290,7 +370,12 @@
     "railDraft": "Draft – no record selected",
     "railAnalysis": "Analysis",
     "draftTools": "Drawing tools",
-    "lifecycle": "Lifecycle"
+    "lifecycle": "Lifecycle",
+    "assessmentStatuses": {
+      "completed": "Completed",
+      "reviewed": "Reviewed",
+      "archived": "Archived"
+    }
   },
   "documents": {
     "title": "Documents",
@@ -309,7 +394,15 @@
     "public": "public",
     "private": "private",
     "makePrivate": "Make private",
-    "makePublic": "Make public"
+    "makePublic": "Make public",
+    "categories": {
+      "notice": "Notice",
+      "plan": "Plan",
+      "report": "Report",
+      "map": "Map",
+      "media": "Media",
+      "other": "Other"
+    }
   },
   "notices": {
     "title": "Notices",
@@ -320,7 +413,21 @@
     "createFailed": "Could not create the notice",
     "updateFailed": "Could not update the notice",
     "createDraft": "Create draft",
-    "emptyBoard": "No notices yet for this municipality."
+    "emptyBoard": "No notices yet for this municipality.",
+    "severities": {
+      "info": "Info",
+      "warning": "Warning",
+      "danger": "Danger"
+    },
+    "visibilities": {
+      "public": "Public",
+      "internal": "Internal"
+    },
+    "statuses": {
+      "draft": "Draft",
+      "published": "Published",
+      "archived": "Archived"
+    }
   },
   "team": {
     "title": "Team",
@@ -336,7 +443,16 @@
     "inviting": "Inviting…",
     "invite": "Invite member",
     "you": "you",
-    "roleFor": "Role for {email}"
+    "roleFor": "Role for {email}",
+    "roles": {
+      "tenantAdmin": "Tenant admin",
+      "operator": "Operator",
+      "viewer": "Viewer"
+    },
+    "memberStatuses": {
+      "active": "Active",
+      "disabled": "Disabled"
+    }
   },
   "settings": {
     "title": "Settings",
@@ -394,7 +510,11 @@
     "adminBadge": "platform admin",
     "tenantMeta": "{slug} · {domains, select, none {no domain} other {{domains}}} · since {date}",
     "confirmSuspend": "Suspend {name}? Its members will be signed out and cannot sign in.",
-    "updateFailed": "Could not update the tenant"
+    "updateFailed": "Could not update the tenant",
+    "tenantStatuses": {
+      "active": "Active",
+      "suspended": "Suspended"
+    }
   },
   "audit": {
     "title": "Audit log",

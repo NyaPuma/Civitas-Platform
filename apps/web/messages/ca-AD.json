@@ -138,7 +138,28 @@
     "assignResource": "Assigna un recurs",
     "assignFailed": "No s'ha pogut assignar el recurs",
     "unassignFailed": "No s'ha pogut eliminar el recurs",
-    "railLabel": "Registre d'incident"
+    "railLabel": "Registre d'incident",
+    "types": {
+      "fire": "Incendi",
+      "flood": "Inundació",
+      "roadAccident": "Accident de trànsit",
+      "medical": "Mèdic",
+      "hazmat": "Materials perillosos",
+      "other": "Altres"
+    },
+    "severities": {
+      "low": "Baixa",
+      "medium": "Mitjana",
+      "high": "Alta",
+      "critical": "Crítica"
+    },
+    "statuses": {
+      "reported": "Notificat",
+      "active": "Actiu",
+      "resolved": "Resolt"
+    },
+    "resourceAssigned": "Recurs assignat",
+    "resourceRemoved": "Recurs eliminat"
   },
   "resources": {
     "title": "Recursos",
@@ -151,7 +172,18 @@
     "createFailed": "No s'ha pogut crear el recurs",
     "statusUpdateFailed": "No s'ha pogut actualitzar l'estat del recurs. Actualitza la pàgina i torna-ho a provar.",
     "meta": "{kind} · {category} · quantitat {quantity}",
-    "statusFor": "Estat de {name}"
+    "statusFor": "Estat de {name}",
+    "kinds": {
+      "vehicle": "Vehicle",
+      "team": "Equip",
+      "equipment": "Equipament",
+      "facility": "Instal·lació"
+    },
+    "statuses": {
+      "available": "Disponible",
+      "assigned": "Assignat",
+      "outOfService": "Fora de servei"
+    }
   },
   "risks": {
     "catalogueTitle": "Catàleg de riscos",
@@ -168,6 +200,26 @@
       "probability": "probabilitat",
       "severity": "gravetat",
       "exposure": "exposició"
+    },
+    "categories": {
+      "flood": "Inundació",
+      "wildfire": "Incendi forestal",
+      "earthquake": "Terratrèmol",
+      "landslide": "Esllavissada",
+      "industrial": "Industrial",
+      "coastal": "Costaner",
+      "other": "Altres"
+    },
+    "levels": {
+      "low": "Baix",
+      "medium": "Mitjà",
+      "high": "Alt",
+      "critical": "Crític"
+    },
+    "statuses": {
+      "draft": "Esborrany",
+      "published": "Publicat",
+      "archived": "Arxivat"
     }
   },
   "supportPoints": {
@@ -195,7 +247,15 @@
       "other": "Altres punts de suport"
     },
     "railLabel": "Detalls del directori",
-    "listed": "Punts llistats"
+    "listed": "Punts llistats",
+    "kindNames": {
+      "shelter": "Refugi",
+      "meetingPoint": "Punt de trobada",
+      "healthFacility": "Equipament sanitari",
+      "fireStation": "Parc de bombers",
+      "policeStation": "Comissaria de policia",
+      "other": "Altres"
+    }
   },
   "map": {
     "title": "Mapa operatiu",
@@ -214,7 +274,27 @@
     "noLayers": "Encara no hi ha capes. Importa GeoJSON a través de l'API geoespacial per omplir el mapa.",
     "noFeatures": "No hi ha elements en aquesta finestra.",
     "noProperties": "sense propietats",
-    "railLabel": "Detalls del mapa"
+    "railLabel": "Detalls del mapa",
+    "layerCategories": {
+      "operational": "Operatiu",
+      "risk": "Risc",
+      "territorial": "Territorial",
+      "reference": "Referència"
+    },
+    "geometryTypes": {
+      "point": "Punt",
+      "multiPoint": "Multipunt",
+      "lineString": "Línia",
+      "multiLineString": "Multilínia",
+      "polygon": "Polígon",
+      "multiPolygon": "Multipolígon"
+    },
+    "importJobStatuses": {
+      "queued": "En cua",
+      "running": "En curs",
+      "completed": "Completat",
+      "failed": "Fallit"
+    }
   },
   "territorial": {
     "title": "Avaluacions territorials",
@@ -290,7 +370,12 @@
     "railDraft": "Esborrany – cap registre seleccionat",
     "railAnalysis": "Anàlisi",
     "draftTools": "Eines de dibuix",
-    "lifecycle": "Cicle de vida"
+    "lifecycle": "Cicle de vida",
+    "assessmentStatuses": {
+      "completed": "Completat",
+      "reviewed": "Revisat",
+      "archived": "Arxivat"
+    }
   },
   "documents": {
     "title": "Documents",
@@ -309,7 +394,15 @@
     "public": "públic",
     "private": "privat",
     "makePrivate": "Fes privat",
-    "makePublic": "Fes públic"
+    "makePublic": "Fes públic",
+    "categories": {
+      "notice": "Avís",
+      "plan": "Pla",
+      "report": "Informe",
+      "map": "Mapa",
+      "media": "Mitjans",
+      "other": "Altres"
+    }
   },
   "notices": {
     "title": "Avisos",
@@ -320,7 +413,21 @@
     "createFailed": "No s'ha pogut crear l'avís",
     "updateFailed": "No s'ha pogut actualitzar l'avís",
     "createDraft": "Crea un esborrany",
-    "emptyBoard": "Encara no hi ha avisos per a aquest municipi."
+    "emptyBoard": "Encara no hi ha avisos per a aquest municipi.",
+    "severities": {
+      "info": "Informació",
+      "warning": "Advertiment",
+      "danger": "Perill"
+    },
+    "visibilities": {
+      "public": "Públic",
+      "internal": "Intern"
+    },
+    "statuses": {
+      "draft": "Esborrany",
+      "published": "Publicat",
+      "archived": "Arxivat"
+    }
   },
   "team": {
     "title": "Equip",
@@ -336,7 +443,16 @@
     "inviting": "S'està convidant…",
     "invite": "Convida un membre",
     "you": "tu",
-    "roleFor": "Rol de {email}"
+    "roleFor": "Rol de {email}",
+    "roles": {
+      "tenantAdmin": "Administrador del municipi",
+      "operator": "Operador",
+      "viewer": "Visualitzador"
+    },
+    "memberStatuses": {
+      "active": "Actiu",
+      "disabled": "Desactivat"
+    }
   },
   "settings": {
     "title": "Configuració",
@@ -394,7 +510,11 @@
     "adminBadge": "administrador de la plataforma",
     "tenantMeta": "{slug} · {domains, select, none {sense domini} other {{domains}}} · des de {date}",
     "confirmSuspend": "Vols suspendre {name}? Els seus membres tancaran la sessió i no podran iniciar-la.",
-    "updateFailed": "No s'ha pogut actualitzar el municipi"
+    "updateFailed": "No s'ha pogut actualitzar el municipi",
+    "tenantStatuses": {
+      "active": "Actiu",
+      "suspended": "Suspès"
+    }
   },
   "audit": {
     "title": "Registre d'auditoria",

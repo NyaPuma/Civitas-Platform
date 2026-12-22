@@ -9,6 +9,7 @@ import type {
   SupportPoint,
 } from "@civitas/contracts";
 import { formatNumber } from "@/lib/format";
+import { domainLabel } from "@/lib/domain-labels";
 import { useRealtime } from "@/lib/use-realtime";
 import type { BasemapConfig } from "@/lib/env.ts";
 import { supportPointColor, supportPointKindKey } from "@/lib/support-points-map";
@@ -148,7 +149,9 @@ export function MapExplorer({
           <CivicSectionHeader
             title={<span id="map-heading">{t("map.title")}</span>}
             description={t("map.body")}
-            actions={<span className="badge">{role.replace("_", " ")}</span>}
+            actions={
+              <span className="badge">{domainLabel(t, "role", role)}</span>
+            }
           />
 
           <div className="stack">
@@ -220,7 +223,9 @@ export function MapExplorer({
           <ul className="feature-list">
             {features.map((feature) => (
               <li key={feature.id} className="feature-item">
-                <span className="badge">{feature.geometry.type}</span>
+                <span className="badge">
+                  {domainLabel(t, "geometryType", feature.geometry.type)}
+                </span>
                 <span className="muted">{feature.id.slice(0, 8)}</span>
                 <span className="feature-props">
                   {Object.entries(feature.properties)

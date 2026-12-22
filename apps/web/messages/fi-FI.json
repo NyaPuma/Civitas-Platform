@@ -138,7 +138,28 @@
     "assignResource": "Kohdista resurssi",
     "assignFailed": "Resurssin kohdistus epäonnistui",
     "unassignFailed": "Resurssin poisto epäonnistui",
-    "railLabel": "Tapausmerkintä"
+    "railLabel": "Tapausmerkintä",
+    "types": {
+      "fire": "Tulipalo",
+      "flood": "Tulva",
+      "roadAccident": "Liikenneonnettomuus",
+      "medical": "Lääketieteellinen",
+      "hazmat": "Vaaralliset aineet",
+      "other": "Muu"
+    },
+    "severities": {
+      "low": "Matala",
+      "medium": "Keskitaso",
+      "high": "Korkea",
+      "critical": "Kriittinen"
+    },
+    "statuses": {
+      "reported": "Raportoitu",
+      "active": "Aktiivinen",
+      "resolved": "Ratkaistu"
+    },
+    "resourceAssigned": "Resurssi määritetty",
+    "resourceRemoved": "Resurssi poistettu"
   },
   "resources": {
     "title": "Resurssit",
@@ -151,7 +172,18 @@
     "createFailed": "Resurssin luonti epäonnistui",
     "statusUpdateFailed": "Resurssin tilan päivitys epäonnistui. Päivitä sivu ja yritä uudelleen.",
     "meta": "{kind} · {category} · määrä {quantity}",
-    "statusFor": "Kohteen {name} tila"
+    "statusFor": "Kohteen {name} tila",
+    "kinds": {
+      "vehicle": "Ajoneuvo",
+      "team": "Tiimi",
+      "equipment": "Kalusto",
+      "facility": "Toimipiste"
+    },
+    "statuses": {
+      "available": "Saatavilla",
+      "assigned": "Määritetty",
+      "outOfService": "Poissa käytöstä"
+    }
   },
   "risks": {
     "catalogueTitle": "Riskiluettelo",
@@ -168,6 +200,26 @@
       "probability": "todennäköisyys",
       "severity": "vakavuus",
       "exposure": "altistus"
+    },
+    "categories": {
+      "flood": "Tulva",
+      "wildfire": "Metsäpalo",
+      "earthquake": "Maanjäristys",
+      "landslide": "Maansortuma",
+      "industrial": "Teollisuus",
+      "coastal": "Rannikko",
+      "other": "Muu"
+    },
+    "levels": {
+      "low": "Matala",
+      "medium": "Keskitaso",
+      "high": "Korkea",
+      "critical": "Kriittinen"
+    },
+    "statuses": {
+      "draft": "Luonnos",
+      "published": "Julkaistu",
+      "archived": "Arkistoitu"
     }
   },
   "supportPoints": {
@@ -195,7 +247,15 @@
       "other": "Muut tukipisteet"
     },
     "railLabel": "Hakemiston tiedot",
-    "listed": "Luetteloidut pisteet"
+    "listed": "Luetteloidut pisteet",
+    "kindNames": {
+      "shelter": "Suoja",
+      "meetingPoint": "Kokoontumispiste",
+      "healthFacility": "Terveydenhuoltolaitos",
+      "fireStation": "Paloasema",
+      "policeStation": "Poliisiasema",
+      "other": "Muu"
+    }
   },
   "map": {
     "title": "Operatiivinen kartta",
@@ -214,7 +274,27 @@
     "noLayers": "Tasoja ei vielä ole. Täytä kartta tuomalla GeoJSON paikkatietorajapinnan kautta.",
     "noFeatures": "Tässä näkymässä ei ole kohteita.",
     "noProperties": "ei ominaisuuksia",
-    "railLabel": "Kartan tiedot"
+    "railLabel": "Kartan tiedot",
+    "layerCategories": {
+      "operational": "Operatiivinen",
+      "risk": "Riski",
+      "territorial": "Alueellinen",
+      "reference": "Viite"
+    },
+    "geometryTypes": {
+      "point": "Piste",
+      "multiPoint": "Monipiste",
+      "lineString": "Viiva",
+      "multiLineString": "Moniviiva",
+      "polygon": "Monikulmio",
+      "multiPolygon": "Monimonikulmio"
+    },
+    "importJobStatuses": {
+      "queued": "Jonossa",
+      "running": "Käynnissä",
+      "completed": "Valmis",
+      "failed": "Epäonnistui"
+    }
   },
   "territorial": {
     "title": "Alueelliset arvioinnit",
@@ -290,7 +370,12 @@
     "railDraft": "Luonnos – tietuetta ei valittu",
     "railAnalysis": "Analyysi",
     "draftTools": "Piirtotyökalut",
-    "lifecycle": "Elinkaari"
+    "lifecycle": "Elinkaari",
+    "assessmentStatuses": {
+      "completed": "Valmis",
+      "reviewed": "Tarkistettu",
+      "archived": "Arkistoitu"
+    }
   },
   "documents": {
     "title": "Asiakirjat",
@@ -309,7 +394,15 @@
     "public": "julkinen",
     "private": "yksityinen",
     "makePrivate": "Aseta yksityiseksi",
-    "makePublic": "Aseta julkiseksi"
+    "makePublic": "Aseta julkiseksi",
+    "categories": {
+      "notice": "Tiedote",
+      "plan": "Suunnitelma",
+      "report": "Raportti",
+      "map": "Kartta",
+      "media": "Media",
+      "other": "Muu"
+    }
   },
   "notices": {
     "title": "Ilmoitukset",
@@ -320,7 +413,21 @@
     "createFailed": "Ilmoituksen luonti epäonnistui",
     "updateFailed": "Ilmoituksen päivitys epäonnistui",
     "createDraft": "Luo luonnos",
-    "emptyBoard": "Tälle kunnalle ei vielä ole ilmoituksia."
+    "emptyBoard": "Tälle kunnalle ei vielä ole ilmoituksia.",
+    "severities": {
+      "info": "Tieto",
+      "warning": "Varoitus",
+      "danger": "Vaara"
+    },
+    "visibilities": {
+      "public": "Julkinen",
+      "internal": "Sisäinen"
+    },
+    "statuses": {
+      "draft": "Luonnos",
+      "published": "Julkaistu",
+      "archived": "Arkistoitu"
+    }
   },
   "team": {
     "title": "Tiimi",
@@ -336,7 +443,16 @@
     "inviting": "Kutsutaan…",
     "invite": "Kutsu jäsen",
     "you": "sinä",
-    "roleFor": "Kohteen {email} rooli"
+    "roleFor": "Kohteen {email} rooli",
+    "roles": {
+      "tenantAdmin": "Kunnan ylläpitäjä",
+      "operator": "Operaattori",
+      "viewer": "Katselija"
+    },
+    "memberStatuses": {
+      "active": "Aktiivinen",
+      "disabled": "Poistettu käytöstä"
+    }
   },
   "settings": {
     "title": "Asetukset",
@@ -394,7 +510,11 @@
     "adminBadge": "alustan ylläpitäjä",
     "tenantMeta": "{slug} · {domains, select, none {ei verkkotunnusta} other {{domains}}} · alkaen {date}",
     "confirmSuspend": "Keskeytetäänkö {name}? Sen jäsenet kirjataan ulos eivätkä he voi kirjautua sisään.",
-    "updateFailed": "Kunnan päivitys epäonnistui"
+    "updateFailed": "Kunnan päivitys epäonnistui",
+    "tenantStatuses": {
+      "active": "Aktiivinen",
+      "suspended": "Keskeytetty"
+    }
   },
   "audit": {
     "title": "Tarkastusloki",

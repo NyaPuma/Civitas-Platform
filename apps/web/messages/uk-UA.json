@@ -138,7 +138,28 @@
     "assignResource": "Призначити ресурс",
     "assignFailed": "Не вдалося призначити ресурс",
     "unassignFailed": "Не вдалося вилучити ресурс",
-    "railLabel": "Запис про подію"
+    "railLabel": "Запис про подію",
+    "types": {
+      "fire": "Пожежа",
+      "flood": "Повінь",
+      "roadAccident": "Дорожньо-транспортна пригода",
+      "medical": "Медичний",
+      "hazmat": "Небезпечні матеріали",
+      "other": "Інше"
+    },
+    "severities": {
+      "low": "Низький",
+      "medium": "Середній",
+      "high": "Високий",
+      "critical": "Критичний"
+    },
+    "statuses": {
+      "reported": "Повідомлено",
+      "active": "Активний",
+      "resolved": "Вирішено"
+    },
+    "resourceAssigned": "Ресурс призначено",
+    "resourceRemoved": "Ресурс вилучено"
   },
   "resources": {
     "title": "Ресурси",
@@ -151,7 +172,18 @@
     "createFailed": "Не вдалося створити ресурс",
     "statusUpdateFailed": "Не вдалося оновити статус ресурсу. Оновіть сторінку та повторіть спробу.",
     "meta": "{kind} · {category} · к-сть {quantity}",
-    "statusFor": "Статус: {name}"
+    "statusFor": "Статус: {name}",
+    "kinds": {
+      "vehicle": "Транспорт",
+      "team": "Команда",
+      "equipment": "Обладнання",
+      "facility": "Обʼєкт"
+    },
+    "statuses": {
+      "available": "Доступний",
+      "assigned": "Призначено",
+      "outOfService": "Не в експлуатації"
+    }
   },
   "risks": {
     "catalogueTitle": "Каталог ризиків",
@@ -168,6 +200,26 @@
       "probability": "ймовірність",
       "severity": "серйозність",
       "exposure": "експозиція"
+    },
+    "categories": {
+      "flood": "Повінь",
+      "wildfire": "Лісова пожежа",
+      "earthquake": "Землетрус",
+      "landslide": "Зсув",
+      "industrial": "Промисловий",
+      "coastal": "Прибережний",
+      "other": "Інше"
+    },
+    "levels": {
+      "low": "Низький",
+      "medium": "Середній",
+      "high": "Високий",
+      "critical": "Критичний"
+    },
+    "statuses": {
+      "draft": "Чернетка",
+      "published": "Опубліковано",
+      "archived": "Архівовано"
     }
   },
   "supportPoints": {
@@ -195,7 +247,15 @@
       "other": "Інші пункти підтримки"
     },
     "railLabel": "Відомості про довідник",
-    "listed": "Зазначені пункти"
+    "listed": "Зазначені пункти",
+    "kindNames": {
+      "shelter": "Прихисток",
+      "meetingPoint": "Місце збору",
+      "healthFacility": "Медичний заклад",
+      "fireStation": "Пожежна частина",
+      "policeStation": "Відділок поліції",
+      "other": "Інше"
+    }
   },
   "map": {
     "title": "Оперативна карта",
@@ -214,7 +274,27 @@
     "noLayers": "Шарів ще немає. Імпортуйте GeoJSON через геопросторовий API, щоб наповнити карту.",
     "noFeatures": "У цій області перегляду немає обʼєктів.",
     "noProperties": "немає властивостей",
-    "railLabel": "Деталі карти"
+    "railLabel": "Деталі карти",
+    "layerCategories": {
+      "operational": "Оперативний",
+      "risk": "Ризик",
+      "territorial": "Територіальний",
+      "reference": "Довідковий"
+    },
+    "geometryTypes": {
+      "point": "Точка",
+      "multiPoint": "Мультиточка",
+      "lineString": "Лінія",
+      "multiLineString": "Мультилінія",
+      "polygon": "Полігон",
+      "multiPolygon": "Мультиполігон"
+    },
+    "importJobStatuses": {
+      "queued": "У черзі",
+      "running": "Виконується",
+      "completed": "Завершено",
+      "failed": "Помилка"
+    }
   },
   "territorial": {
     "title": "Територіальні оцінювання",
@@ -290,7 +370,12 @@
     "railDraft": "Чернетка – запис не вибрано",
     "railAnalysis": "Аналіз",
     "draftTools": "Інструменти малювання",
-    "lifecycle": "Життєвий цикл"
+    "lifecycle": "Життєвий цикл",
+    "assessmentStatuses": {
+      "completed": "Завершено",
+      "reviewed": "Перевірено",
+      "archived": "Архівовано"
+    }
   },
   "documents": {
     "title": "Документи",
@@ -309,7 +394,15 @@
     "public": "публічний",
     "private": "приватний",
     "makePrivate": "Зробити приватним",
-    "makePublic": "Зробити публічним"
+    "makePublic": "Зробити публічним",
+    "categories": {
+      "notice": "Оголошення",
+      "plan": "План",
+      "report": "Звіт",
+      "map": "Карта",
+      "media": "Медіа",
+      "other": "Інше"
+    }
   },
   "notices": {
     "title": "Оголошення",
@@ -320,7 +413,21 @@
     "createFailed": "Не вдалося створити оголошення",
     "updateFailed": "Не вдалося оновити оголошення",
     "createDraft": "Створити чернетку",
-    "emptyBoard": "Для цього муніципалітету оголошень ще немає."
+    "emptyBoard": "Для цього муніципалітету оголошень ще немає.",
+    "severities": {
+      "info": "Інформація",
+      "warning": "Попередження",
+      "danger": "Небезпека"
+    },
+    "visibilities": {
+      "public": "Публічний",
+      "internal": "Внутрішній"
+    },
+    "statuses": {
+      "draft": "Чернетка",
+      "published": "Опубліковано",
+      "archived": "Архівовано"
+    }
   },
   "team": {
     "title": "Команда",
@@ -336,7 +443,16 @@
     "inviting": "Запрошення…",
     "invite": "Запросити учасника",
     "you": "ви",
-    "roleFor": "Роль для {email}"
+    "roleFor": "Роль для {email}",
+    "roles": {
+      "tenantAdmin": "Адміністратор муніципалітету",
+      "operator": "Оператор",
+      "viewer": "Спостерігач"
+    },
+    "memberStatuses": {
+      "active": "Активний",
+      "disabled": "Вимкнено"
+    }
   },
   "settings": {
     "title": "Налаштування",
@@ -394,7 +510,11 @@
     "adminBadge": "адміністратор платформи",
     "tenantMeta": "{slug} · {domains, select, none {без домену} other {{domains}}} · з {date}",
     "confirmSuspend": "Призупинити {name}? Його учасників буде виведено із системи, і вони не зможуть увійти.",
-    "updateFailed": "Не вдалося оновити муніципалітет"
+    "updateFailed": "Не вдалося оновити муніципалітет",
+    "tenantStatuses": {
+      "active": "Активний",
+      "suspended": "Призупинено"
+    }
   },
   "audit": {
     "title": "Журнал аудиту",

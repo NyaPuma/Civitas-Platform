@@ -7,6 +7,7 @@ import { PlatformTenantBoard } from "@/components/platform-tenant-board";
 import { formatNumber } from "@/lib/format";
 import { fetchPlatformTenants } from "@/lib/identity";
 import { getAccessToken, getSession } from "@/lib/session";
+import { domainLabel } from "@/lib/domain-labels";
 
 export const dynamic = "force-dynamic";
 
@@ -61,7 +62,7 @@ export default async function PlatformPage() {
       <CivicMarginRail
         label={t("platform.title")}
         entries={[
-          { label: t("fields.role"), value: session.role.replace("_", " ") },
+          { label: t("fields.role"), value: domainLabel(t, "role", session.role) },
           { label: t("platform.adminBadge"), value: session.email },
           {
             label: t("platform.municipalitiesTitle"),

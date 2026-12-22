@@ -8,6 +8,7 @@ import type {
   SupportPoint,
 } from "@civitas/contracts";
 import { formatNumber } from "@/lib/format";
+import { domainLabel } from "@/lib/domain-labels";
 import { supportPointKindKey } from "@/lib/support-points-map";
 
 const KINDS: SupportPoint["kind"][] = [
@@ -167,7 +168,7 @@ export function SupportPointBoard({
                 <strong>{point.name}</strong>
                 <span className="muted">
                   {t("supportPoints.boardMeta", {
-                    kind: point.kind.replace("_", " "),
+                    kind: domainLabel(t, "supportPointKind", point.kind),
                     address: point.address ?? "none",
                     capacity:
                       point.capacity !== null

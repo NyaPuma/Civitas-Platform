@@ -138,7 +138,28 @@
     "assignResource": "Resurs təyin et",
     "assignFailed": "Resurs təyin edilə bilmədi",
     "unassignFailed": "Resurs çıxarıla bilmədi",
-    "railLabel": "Hadisə qeydi"
+    "railLabel": "Hadisə qeydi",
+    "types": {
+      "fire": "Yanğın",
+      "flood": "Daşqın",
+      "roadAccident": "Yol qəzası",
+      "medical": "Tibbi",
+      "hazmat": "Təhlükəli maddələr",
+      "other": "Digər"
+    },
+    "severities": {
+      "low": "Aşağı",
+      "medium": "Orta",
+      "high": "Yüksək",
+      "critical": "Kritik"
+    },
+    "statuses": {
+      "reported": "Bildirilib",
+      "active": "Aktiv",
+      "resolved": "Həll edilib"
+    },
+    "resourceAssigned": "Resurs təyin edildi",
+    "resourceRemoved": "Resurs çıxarıldı"
   },
   "resources": {
     "title": "Resurslar",
@@ -151,7 +172,18 @@
     "createFailed": "Resurs yaradıla bilmədi",
     "statusUpdateFailed": "Resurs statusu yenilənə bilmədi. Səhifəni yeniləyib yenidən cəhd edin.",
     "meta": "{kind} · {category} · miqdar {quantity}",
-    "statusFor": "{name} üçün status"
+    "statusFor": "{name} üçün status",
+    "kinds": {
+      "vehicle": "Nəqliyyat vasitəsi",
+      "team": "Komanda",
+      "equipment": "Avadanlıq",
+      "facility": "Obyekt"
+    },
+    "statuses": {
+      "available": "Mövcud",
+      "assigned": "Təyin edilib",
+      "outOfService": "Xidmətdən kənar"
+    }
   },
   "risks": {
     "catalogueTitle": "Risk kataloqu",
@@ -168,6 +200,26 @@
       "probability": "ehtimal",
       "severity": "ciddilik",
       "exposure": "məruz qalma"
+    },
+    "categories": {
+      "flood": "Daşqın",
+      "wildfire": "Meşə yanğını",
+      "earthquake": "Zəlzələ",
+      "landslide": "Torpaq sürüşməsi",
+      "industrial": "Sənaye",
+      "coastal": "Sahil",
+      "other": "Digər"
+    },
+    "levels": {
+      "low": "Aşağı",
+      "medium": "Orta",
+      "high": "Yüksək",
+      "critical": "Kritik"
+    },
+    "statuses": {
+      "draft": "Qaralama",
+      "published": "Dərc edilib",
+      "archived": "Arxivləşdirilib"
     }
   },
   "supportPoints": {
@@ -195,7 +247,15 @@
       "other": "Digər dəstək məntəqələri"
     },
     "railLabel": "Kataloq təfərrüatları",
-    "listed": "Siyahıda olan məntəqələr"
+    "listed": "Siyahıda olan məntəqələr",
+    "kindNames": {
+      "shelter": "Sığınacaq",
+      "meetingPoint": "Toplanma yeri",
+      "healthFacility": "Səhiyyə obyekti",
+      "fireStation": "Yanğınsöndürmə stansiyası",
+      "policeStation": "Polis idarəsi",
+      "other": "Digər"
+    }
   },
   "map": {
     "title": "Əməliyyat xəritəsi",
@@ -214,7 +274,27 @@
     "noLayers": "Hələ qat yoxdur. Xəritəni doldurmaq üçün GeoJSON-u geofəza API-si vasitəsilə idxal edin.",
     "noFeatures": "Bu görünüş sahəsində obyekt yoxdur.",
     "noProperties": "xüsusiyyət yoxdur",
-    "railLabel": "Xəritə təfərrüatları"
+    "railLabel": "Xəritə təfərrüatları",
+    "layerCategories": {
+      "operational": "Əməliyyat",
+      "risk": "Risk",
+      "territorial": "Ərazi",
+      "reference": "İstinad"
+    },
+    "geometryTypes": {
+      "point": "Nöqtə",
+      "multiPoint": "Çoxnöqtə",
+      "lineString": "Xətt",
+      "multiLineString": "Çoxxətt",
+      "polygon": "Poliqon",
+      "multiPolygon": "Çoxpoligon"
+    },
+    "importJobStatuses": {
+      "queued": "Növbədə",
+      "running": "İcra olunur",
+      "completed": "Tamamlandı",
+      "failed": "Uğursuz"
+    }
   },
   "territorial": {
     "title": "Ərazi qiymətləndirmələri",
@@ -290,7 +370,12 @@
     "railDraft": "Qaralama – qeyd seçilməyib",
     "railAnalysis": "Təhlil",
     "draftTools": "Rəsm alətləri",
-    "lifecycle": "Həyat dövrü"
+    "lifecycle": "Həyat dövrü",
+    "assessmentStatuses": {
+      "completed": "Tamamlandı",
+      "reviewed": "Baxılıb",
+      "archived": "Arxivləşdirilib"
+    }
   },
   "documents": {
     "title": "Sənədlər",
@@ -309,7 +394,15 @@
     "public": "ictimai",
     "private": "gizli",
     "makePrivate": "Gizli et",
-    "makePublic": "İctimai et"
+    "makePublic": "İctimai et",
+    "categories": {
+      "notice": "Bildiriş",
+      "plan": "Plan",
+      "report": "Hesabat",
+      "map": "Xəritə",
+      "media": "Media",
+      "other": "Digər"
+    }
   },
   "notices": {
     "title": "Bildirişlər",
@@ -320,7 +413,21 @@
     "createFailed": "Bildiriş yaradıla bilmədi",
     "updateFailed": "Bildiriş yenilənə bilmədi",
     "createDraft": "Qaralama yarat",
-    "emptyBoard": "Bu bələdiyyə üçün hələ bildiriş yoxdur."
+    "emptyBoard": "Bu bələdiyyə üçün hələ bildiriş yoxdur.",
+    "severities": {
+      "info": "Məlumat",
+      "warning": "Xəbərdarlıq",
+      "danger": "Təhlükə"
+    },
+    "visibilities": {
+      "public": "İctimai",
+      "internal": "Daxili"
+    },
+    "statuses": {
+      "draft": "Qaralama",
+      "published": "Dərc edilib",
+      "archived": "Arxivləşdirilib"
+    }
   },
   "team": {
     "title": "Komanda",
@@ -336,7 +443,16 @@
     "inviting": "Dəvət edilir…",
     "invite": "Üzv dəvət et",
     "you": "siz",
-    "roleFor": "{email} üçün rol"
+    "roleFor": "{email} üçün rol",
+    "roles": {
+      "tenantAdmin": "Kirayəçi administratoru",
+      "operator": "Operator",
+      "viewer": "İzləyici"
+    },
+    "memberStatuses": {
+      "active": "Aktiv",
+      "disabled": "Deaktiv"
+    }
   },
   "settings": {
     "title": "Parametrlər",
@@ -394,7 +510,11 @@
     "adminBadge": "platforma administratoru",
     "tenantMeta": "{slug} · {domains, select, none {domen yoxdur} other {{domains}}} · {date} tarixindən",
     "confirmSuspend": "{name} dayandırılsın? Üzvləri sistemdən çıxarılacaq və daxil ola bilməyəcək.",
-    "updateFailed": "Kirayəçi yenilənə bilmədi"
+    "updateFailed": "Kirayəçi yenilənə bilmədi",
+    "tenantStatuses": {
+      "active": "Aktiv",
+      "suspended": "Dayandırılıb"
+    }
   },
   "audit": {
     "title": "Audit jurnalı",

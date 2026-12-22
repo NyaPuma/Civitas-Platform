@@ -33,6 +33,7 @@ import { CivicSectionHeader } from "./civic/civic-section-header.tsx";
 import { CivicStatusStamp } from "./civic/civic-status-stamp.tsx";
 import { CivicTimeline } from "./civic/civic-timeline.tsx";
 import { statusTone } from "@/lib/civic-status";
+import { domainLabel } from "@/lib/domain-labels";
 
 type Position = [number, number];
 
@@ -498,7 +499,11 @@ export function TerritorialWorkspace({
           key: "review",
           stamp: (
             <CivicStatusStamp tone={statusTone(selected.status)}>
-              {selected.status}
+              {domainLabel(
+                t,
+                "territorialAssessmentStatus",
+                selected.status,
+              )}
             </CivicStatusStamp>
           ),
           title: t("fields.status"),
@@ -525,7 +530,9 @@ export function TerritorialWorkspace({
               <span id="draft-tools-heading">{t("territorial.title")}</span>
             }
             description={t("territorial.body")}
-            actions={<span className="badge">{role.replace("_", " ")}</span>}
+            actions={
+              <span className="badge">{domainLabel(t, "role", role)}</span>
+            }
           />
 
           <div className="stack">
@@ -683,8 +690,15 @@ export function TerritorialWorkspace({
                 </button>
                 <strong>{assessment.title}</strong>
                 <span className="badge">
-                  {assessment.status ??
-                    t(`territorial.analysisStatus.${assessment.analysisStatus}`)}
+                  {assessment.status
+                    ? domainLabel(
+                        t,
+                        "territorialAssessmentStatus",
+                        assessment.status,
+                      )
+                    : t(
+                        `territorial.analysisStatus.${assessment.analysisStatus}`,
+                      )}
                 </span>
                 <span className="feature-props">
                   {assessment.analysisStatus === "completed" &&
@@ -721,7 +735,13 @@ export function TerritorialWorkspace({
             <CivicStatusStamp
               tone={statusTone(selected.status ?? selected.analysisStatus)}
             >
-              {selected.status ?? phaseLabel(selected.analysisStatus)}
+              {selected.status
+                ? domainLabel(
+                    t,
+                    "territorialAssessmentStatus",
+                    selected.status,
+                  )
+                : phaseLabel(selected.analysisStatus)}
             </CivicStatusStamp>
           }
           metadata={
@@ -835,7 +855,9 @@ export function TerritorialWorkspace({
                   cells: [
                     <>
                       {hit.layerName}{" "}
-                      <span className="muted">({hit.layerCategory})</span>
+                      <span className="muted">
+                        ({domainLabel(t, "layerCategory", hit.layerCategory)})
+                      </span>
                     </>,
                     hit.label ?? hit.featureId.slice(0, 8),
                     formatNumber(locale, hit.areaM2),
@@ -874,12 +896,12 @@ export function TerritorialWorkspace({
                   key: hit.riskId,
                   cells: [
                     hit.name,
-                    hit.category,
+                    domainLabel(t, "riskCategory", hit.category),
                     <span
                       key="level"
                       className={`severity severity-${hit.riskLevel === "critical" ? "critical" : hit.riskLevel === "high" ? "high" : hit.riskLevel === "medium" ? "medium" : "low"}`}
                     >
-                      {hit.riskLevel}
+                      {domainLabel(t, "riskLevel", hit.riskLevel)}
                     </span>,
                     formatNumber(locale, hit.areaM2),
                     formatPercent(locale, hit.percent),

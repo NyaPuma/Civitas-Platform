@@ -12,17 +12,9 @@ import { formatNumber } from "@/lib/format";
 import { fetchPublicSupportPoints } from "@/lib/geospatial";
 import { getSession } from "@/lib/session";
 import { resolveTenant } from "@/lib/tenant";
+import { domainLabel } from "@/lib/domain-labels";
 
 export const dynamic = "force-dynamic";
-
-const KIND_LABELS: Record<string, string> = {
-  shelter: "supportPoints.kinds.shelter",
-  meeting_point: "supportPoints.kinds.meetingPoint",
-  health_facility: "supportPoints.kinds.healthFacility",
-  fire_station: "supportPoints.kinds.fireStation",
-  police_station: "supportPoints.kinds.policeStation",
-  other: "supportPoints.kinds.other",
-};
 
 const KIND_ORDER = [
   "shelter",
@@ -79,10 +71,11 @@ export default async function SupportPointsPage() {
           <CivicEmptyState title={t("supportPoints.empty")} />
         ) : (
           kinds.map((kind) => {
-            const labelKey = KIND_LABELS[kind];
             return (
               <section className="edition-block" key={kind}>
-                <CivicSectionHeader title={labelKey ? t(labelKey) : kind} />
+                <CivicSectionHeader
+                  title={domainLabel(t, "supportPointKind", kind)}
+                />
                 <CivicRecordList>
                   {(grouped.get(kind) ?? []).map((point) => (
                     <CivicRecordRow

@@ -138,7 +138,28 @@
     "assignResource": "Affecter une ressource",
     "assignFailed": "Impossible d'affecter la ressource",
     "unassignFailed": "Impossible de retirer la ressource",
-    "railLabel": "Fiche d'incident"
+    "railLabel": "Fiche d'incident",
+    "types": {
+      "fire": "Incendie",
+      "flood": "Inondation",
+      "roadAccident": "Accident de la route",
+      "medical": "Médical",
+      "hazmat": "Matières dangereuses",
+      "other": "Autre"
+    },
+    "severities": {
+      "low": "Faible",
+      "medium": "Moyenne",
+      "high": "Élevée",
+      "critical": "Critique"
+    },
+    "statuses": {
+      "reported": "Signalé",
+      "active": "Actif",
+      "resolved": "Résolu"
+    },
+    "resourceAssigned": "Ressource affectée",
+    "resourceRemoved": "Ressource retirée"
   },
   "resources": {
     "title": "Ressources",
@@ -151,7 +172,18 @@
     "createFailed": "Impossible de créer la ressource",
     "statusUpdateFailed": "Impossible de mettre à jour le statut de la ressource. Actualisez puis réessayez.",
     "meta": "{kind} · {category} · qté {quantity}",
-    "statusFor": "Statut de {name}"
+    "statusFor": "Statut de {name}",
+    "kinds": {
+      "vehicle": "Véhicule",
+      "team": "Équipe",
+      "equipment": "Matériel",
+      "facility": "Installation"
+    },
+    "statuses": {
+      "available": "Disponible",
+      "assigned": "Affecté",
+      "outOfService": "Hors service"
+    }
   },
   "risks": {
     "catalogueTitle": "Catalogue des risques",
@@ -168,6 +200,26 @@
       "probability": "probabilité",
       "severity": "gravité",
       "exposure": "exposition"
+    },
+    "categories": {
+      "flood": "Inondation",
+      "wildfire": "Incendie de forêt",
+      "earthquake": "Séisme",
+      "landslide": "Glissement de terrain",
+      "industrial": "Industriel",
+      "coastal": "Côtier",
+      "other": "Autre"
+    },
+    "levels": {
+      "low": "Faible",
+      "medium": "Moyen",
+      "high": "Élevé",
+      "critical": "Critique"
+    },
+    "statuses": {
+      "draft": "Brouillon",
+      "published": "Publié",
+      "archived": "Archivé"
     }
   },
   "supportPoints": {
@@ -195,7 +247,15 @@
       "other": "Autres points de soutien"
     },
     "railLabel": "Détails du répertoire",
-    "listed": "Points répertoriés"
+    "listed": "Points répertoriés",
+    "kindNames": {
+      "shelter": "Abri",
+      "meetingPoint": "Point de rassemblement",
+      "healthFacility": "Établissement de santé",
+      "fireStation": "Caserne de pompiers",
+      "policeStation": "Poste de police",
+      "other": "Autre"
+    }
   },
   "map": {
     "title": "Carte opérationnelle",
@@ -214,7 +274,27 @@
     "noLayers": "Aucune couche pour l'instant. Importez du GeoJSON via l'API géospatiale pour alimenter la carte.",
     "noFeatures": "Aucune entité dans cette zone visible.",
     "noProperties": "aucune propriété",
-    "railLabel": "Détails de la carte"
+    "railLabel": "Détails de la carte",
+    "layerCategories": {
+      "operational": "Opérationnelle",
+      "risk": "Risque",
+      "territorial": "Territoriale",
+      "reference": "Référence"
+    },
+    "geometryTypes": {
+      "point": "Point",
+      "multiPoint": "Multi-point",
+      "lineString": "Ligne",
+      "multiLineString": "Multi-ligne",
+      "polygon": "Polygone",
+      "multiPolygon": "Multi-polygone"
+    },
+    "importJobStatuses": {
+      "queued": "En file d'attente",
+      "running": "En cours",
+      "completed": "Terminé",
+      "failed": "Échoué"
+    }
   },
   "territorial": {
     "title": "Évaluations territoriales",
@@ -290,7 +370,12 @@
     "railDraft": "Brouillon – aucune fiche sélectionnée",
     "railAnalysis": "Analyse",
     "draftTools": "Outils de dessin",
-    "lifecycle": "Cycle de vie"
+    "lifecycle": "Cycle de vie",
+    "assessmentStatuses": {
+      "completed": "Terminée",
+      "reviewed": "Vérifiée",
+      "archived": "Archivée"
+    }
   },
   "documents": {
     "title": "Documents",
@@ -309,7 +394,15 @@
     "public": "public",
     "private": "privé",
     "makePrivate": "Rendre privé",
-    "makePublic": "Rendre public"
+    "makePublic": "Rendre public",
+    "categories": {
+      "notice": "Avis",
+      "plan": "Plan",
+      "report": "Rapport",
+      "map": "Carte",
+      "media": "Média",
+      "other": "Autre"
+    }
   },
   "notices": {
     "title": "Avis",
@@ -320,7 +413,21 @@
     "createFailed": "Impossible de créer l'avis",
     "updateFailed": "Impossible de mettre à jour l'avis",
     "createDraft": "Créer un brouillon",
-    "emptyBoard": "Aucun avis pour cette municipalité pour l'instant."
+    "emptyBoard": "Aucun avis pour cette municipalité pour l'instant.",
+    "severities": {
+      "info": "Information",
+      "warning": "Avertissement",
+      "danger": "Danger"
+    },
+    "visibilities": {
+      "public": "Public",
+      "internal": "Interne"
+    },
+    "statuses": {
+      "draft": "Brouillon",
+      "published": "Publié",
+      "archived": "Archivé"
+    }
   },
   "team": {
     "title": "Équipe",
@@ -336,7 +443,16 @@
     "inviting": "Invitation…",
     "invite": "Inviter un membre",
     "you": "vous",
-    "roleFor": "Rôle de {email}"
+    "roleFor": "Rôle de {email}",
+    "roles": {
+      "tenantAdmin": "Administrateur de la commune",
+      "operator": "Opérateur",
+      "viewer": "Lecteur"
+    },
+    "memberStatuses": {
+      "active": "Actif",
+      "disabled": "Désactivé"
+    }
   },
   "settings": {
     "title": "Paramètres",
@@ -394,7 +510,11 @@
     "adminBadge": "administrateur de la plateforme",
     "tenantMeta": "{slug} · {domains, select, none {aucun domaine} other {{domains}}} · depuis {date}",
     "confirmSuspend": "Suspendre {name} ? Ses membres seront déconnectés et ne pourront plus se connecter.",
-    "updateFailed": "Impossible de mettre à jour la municipalité"
+    "updateFailed": "Impossible de mettre à jour la municipalité",
+    "tenantStatuses": {
+      "active": "Actif",
+      "suspended": "Suspendu"
+    }
   },
   "audit": {
     "title": "Journal d'audit",

@@ -138,7 +138,28 @@
     "assignResource": "Ανάθεση πόρου",
     "assignFailed": "Δεν ήταν δυνατή η ανάθεση του πόρου",
     "unassignFailed": "Δεν ήταν δυνατή η αφαίρεση του πόρου",
-    "railLabel": "Εγγραφή συμβάντος"
+    "railLabel": "Εγγραφή συμβάντος",
+    "types": {
+      "fire": "Πυρκαγιά",
+      "flood": "Πλημμύρα",
+      "roadAccident": "Τροχαίο ατύχημα",
+      "medical": "Ιατρικό",
+      "hazmat": "Επικίνδυνα υλικά",
+      "other": "Άλλο"
+    },
+    "severities": {
+      "low": "Χαμηλή",
+      "medium": "Μεσαία",
+      "high": "Υψηλή",
+      "critical": "Κρίσιμη"
+    },
+    "statuses": {
+      "reported": "Δηλωμένο",
+      "active": "Ενεργό",
+      "resolved": "Επιλυμένο"
+    },
+    "resourceAssigned": "Ο πόρος ανατέθηκε",
+    "resourceRemoved": "Ο πόρος αφαιρέθηκε"
   },
   "resources": {
     "title": "Πόροι",
@@ -151,7 +172,18 @@
     "createFailed": "Δεν ήταν δυνατή η δημιουργία του πόρου",
     "statusUpdateFailed": "Δεν ήταν δυνατή η ενημέρωση της κατάστασης του πόρου. Ανανεώστε και δοκιμάστε ξανά.",
     "meta": "{kind} · {category} · ποσ. {quantity}",
-    "statusFor": "Κατάσταση για {name}"
+    "statusFor": "Κατάσταση για {name}",
+    "kinds": {
+      "vehicle": "Όχημα",
+      "team": "Ομάδα",
+      "equipment": "Εξοπλισμός",
+      "facility": "Εγκατάσταση"
+    },
+    "statuses": {
+      "available": "Διαθέσιμο",
+      "assigned": "Ανατεθειμένο",
+      "outOfService": "Εκτός λειτουργίας"
+    }
   },
   "risks": {
     "catalogueTitle": "Κατάλογος κινδύνων",
@@ -168,6 +200,26 @@
       "probability": "πιθανότητα",
       "severity": "σοβαρότητα",
       "exposure": "έκθεση"
+    },
+    "categories": {
+      "flood": "Πλημμύρα",
+      "wildfire": "Δασική πυρκαγιά",
+      "earthquake": "Σεισμός",
+      "landslide": "Κατολίσθηση",
+      "industrial": "Βιομηχανικός",
+      "coastal": "Παράκτιος",
+      "other": "Άλλο"
+    },
+    "levels": {
+      "low": "Χαμηλός",
+      "medium": "Μεσαίος",
+      "high": "Υψηλός",
+      "critical": "Κρίσιμος"
+    },
+    "statuses": {
+      "draft": "Πρόχειρο",
+      "published": "Δημοσιευμένο",
+      "archived": "Αρχειοθετημένο"
     }
   },
   "supportPoints": {
@@ -195,7 +247,15 @@
       "other": "Άλλα σημεία υποστήριξης"
     },
     "railLabel": "Στοιχεία καταλόγου",
-    "listed": "Καταγεγραμμένα σημεία"
+    "listed": "Καταγεγραμμένα σημεία",
+    "kindNames": {
+      "shelter": "Καταφύγιο",
+      "meetingPoint": "Σημείο συνάντησης",
+      "healthFacility": "Εγκατάσταση υγείας",
+      "fireStation": "Πυροσβεστικός σταθμός",
+      "policeStation": "Αστυνομικό τμήμα",
+      "other": "Άλλο"
+    }
   },
   "map": {
     "title": "Επιχειρησιακός χάρτης",
@@ -214,7 +274,27 @@
     "noLayers": "Δεν υπάρχουν ακόμη επίπεδα. Εισαγάγετε GeoJSON μέσω του γεωχωρικού API για να γεμίσετε τον χάρτη.",
     "noFeatures": "Δεν υπάρχουν στοιχεία σε αυτή την περιοχή προβολής.",
     "noProperties": "χωρίς ιδιότητες",
-    "railLabel": "Λεπτομέρειες χάρτη"
+    "railLabel": "Λεπτομέρειες χάρτη",
+    "layerCategories": {
+      "operational": "Επιχειρησιακό",
+      "risk": "Κίνδυνος",
+      "territorial": "Εδαφικό",
+      "reference": "Αναφορά"
+    },
+    "geometryTypes": {
+      "point": "Σημείο",
+      "multiPoint": "Πολλαπλό σημείο",
+      "lineString": "Γραμμή",
+      "multiLineString": "Πολλαπλή γραμμή",
+      "polygon": "Πολύγωνο",
+      "multiPolygon": "Πολλαπλό πολύγωνο"
+    },
+    "importJobStatuses": {
+      "queued": "Σε αναμονή",
+      "running": "Σε εξέλιξη",
+      "completed": "Ολοκληρώθηκε",
+      "failed": "Απέτυχε"
+    }
   },
   "territorial": {
     "title": "Εδαφικές αξιολογήσεις",
@@ -290,7 +370,12 @@
     "railDraft": "Πρόχειρο – δεν έχει επιλεγεί εγγραφή",
     "railAnalysis": "Ανάλυση",
     "draftTools": "Εργαλεία σχεδίασης",
-    "lifecycle": "Κύκλος ζωής"
+    "lifecycle": "Κύκλος ζωής",
+    "assessmentStatuses": {
+      "completed": "Ολοκληρωμένη",
+      "reviewed": "Ελεγμένη",
+      "archived": "Αρχειοθετημένη"
+    }
   },
   "documents": {
     "title": "Έγγραφα",
@@ -309,7 +394,15 @@
     "public": "δημόσιο",
     "private": "ιδιωτικό",
     "makePrivate": "Ορισμός ως ιδιωτικό",
-    "makePublic": "Ορισμός ως δημόσιο"
+    "makePublic": "Ορισμός ως δημόσιο",
+    "categories": {
+      "notice": "Ανακοίνωση",
+      "plan": "Σχέδιο",
+      "report": "Αναφορά",
+      "map": "Χάρτης",
+      "media": "Πολυμέσα",
+      "other": "Άλλο"
+    }
   },
   "notices": {
     "title": "Ανακοινώσεις",
@@ -320,7 +413,21 @@
     "createFailed": "Δεν ήταν δυνατή η δημιουργία της ανακοίνωσης",
     "updateFailed": "Δεν ήταν δυνατή η ενημέρωση της ανακοίνωσης",
     "createDraft": "Δημιουργία προσχεδίου",
-    "emptyBoard": "Δεν υπάρχουν ακόμη ανακοινώσεις για αυτόν τον δήμο."
+    "emptyBoard": "Δεν υπάρχουν ακόμη ανακοινώσεις για αυτόν τον δήμο.",
+    "severities": {
+      "info": "Πληροφορία",
+      "warning": "Προειδοποίηση",
+      "danger": "Κίνδυνος"
+    },
+    "visibilities": {
+      "public": "Δημόσιο",
+      "internal": "Εσωτερικό"
+    },
+    "statuses": {
+      "draft": "Πρόχειρο",
+      "published": "Δημοσιευμένο",
+      "archived": "Αρχειοθετημένο"
+    }
   },
   "team": {
     "title": "Ομάδα",
@@ -336,7 +443,16 @@
     "inviting": "Πρόσκληση…",
     "invite": "Πρόσκληση μέλους",
     "you": "εσείς",
-    "roleFor": "Ρόλος για {email}"
+    "roleFor": "Ρόλος για {email}",
+    "roles": {
+      "tenantAdmin": "Διαχειριστής μισθωτή",
+      "operator": "Χειριστής",
+      "viewer": "Αναγνώστης"
+    },
+    "memberStatuses": {
+      "active": "Ενεργό",
+      "disabled": "Απενεργοποιημένο"
+    }
   },
   "settings": {
     "title": "Ρυθμίσεις",
@@ -394,7 +510,11 @@
     "adminBadge": "διαχειριστής πλατφόρμας",
     "tenantMeta": "{slug} · {domains, select, none {χωρίς τομέα} other {{domains}}} · από {date}",
     "confirmSuspend": "Να ανασταλεί ο δήμος {name}; Τα μέλη του θα αποσυνδεθούν και δεν θα μπορούν να συνδεθούν.",
-    "updateFailed": "Δεν ήταν δυνατή η ενημέρωση του μισθωτή"
+    "updateFailed": "Δεν ήταν δυνατή η ενημέρωση του μισθωτή",
+    "tenantStatuses": {
+      "active": "Ενεργός",
+      "suspended": "Σε αναστολή"
+    }
   },
   "audit": {
     "title": "Αρχείο ελέγχου",

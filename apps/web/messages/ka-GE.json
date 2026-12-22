@@ -138,7 +138,28 @@
     "assignResource": "რესურსის მიბმა",
     "assignFailed": "რესურსის მიბმა ვერ მოხერხდა",
     "unassignFailed": "რესურსის მოცილება ვერ მოხერხდა",
-    "railLabel": "ინციდენტის ჩანაწერი"
+    "railLabel": "ინციდენტის ჩანაწერი",
+    "types": {
+      "fire": "ხანძარი",
+      "flood": "წყალდიდობა",
+      "roadAccident": "საგზაო შემთხვევა",
+      "medical": "სამედიცინო",
+      "hazmat": "საშიში ნივთიერებები",
+      "other": "სხვა"
+    },
+    "severities": {
+      "low": "დაბალი",
+      "medium": "საშუალო",
+      "high": "მაღალი",
+      "critical": "კრიტიკული"
+    },
+    "statuses": {
+      "reported": "დაფიქსირებული",
+      "active": "აქტიური",
+      "resolved": "მოგვარებული"
+    },
+    "resourceAssigned": "რესურსი მიბმულია",
+    "resourceRemoved": "რესურსი მოცილებულია"
   },
   "resources": {
     "title": "რესურსები",
@@ -151,7 +172,18 @@
     "createFailed": "რესურსის შექმნა ვერ მოხერხდა",
     "statusUpdateFailed": "რესურსის სტატუსის განახლება ვერ მოხერხდა. განაახლეთ და სცადეთ ხელახლა.",
     "meta": "{kind} · {category} · რაოდ. {quantity}",
-    "statusFor": "სტატუსი: {name}"
+    "statusFor": "სტატუსი: {name}",
+    "kinds": {
+      "vehicle": "სატრანსპორტო საშუალება",
+      "team": "გუნდი",
+      "equipment": "აღჭურვილობა",
+      "facility": "ობიექტი"
+    },
+    "statuses": {
+      "available": "ხელმისაწვდომი",
+      "assigned": "მიბმული",
+      "outOfService": "მწყობრიდან გამოსული"
+    }
   },
   "risks": {
     "catalogueTitle": "რისკების კატალოგი",
@@ -168,6 +200,26 @@
       "probability": "ალბათობა",
       "severity": "სიმძიმე",
       "exposure": "ზემოქმედება"
+    },
+    "categories": {
+      "flood": "წყალდიდობა",
+      "wildfire": "ტყის ხანძარი",
+      "earthquake": "მიწისძვრა",
+      "landslide": "მეწყერი",
+      "industrial": "ინდუსტრიული",
+      "coastal": "სანაპირო",
+      "other": "სხვა"
+    },
+    "levels": {
+      "low": "დაბალი",
+      "medium": "საშუალო",
+      "high": "მაღალი",
+      "critical": "კრიტიკული"
+    },
+    "statuses": {
+      "draft": "მონახაზი",
+      "published": "გამოქვეყნებული",
+      "archived": "დაარქივებული"
     }
   },
   "supportPoints": {
@@ -195,7 +247,15 @@
       "other": "სხვა დახმარების პუნქტები"
     },
     "railLabel": "კატალოგის დეტალები",
-    "listed": "ჩამოთვლილი პუნქტები"
+    "listed": "ჩამოთვლილი პუნქტები",
+    "kindNames": {
+      "shelter": "თავშესაფარი",
+      "meetingPoint": "შეკრების ადგილი",
+      "healthFacility": "ჯანდაცვის ობიექტი",
+      "fireStation": "სახანძრო სადგური",
+      "policeStation": "პოლიციის განყოფილება",
+      "other": "სხვა"
+    }
   },
   "map": {
     "title": "ოპერაციული რუკა",
@@ -214,7 +274,27 @@
     "noLayers": "შრეები ჯერ არ არის. გეოსივრცული API-ით შემოიტანეთ GeoJSON რუკის შესავსებად.",
     "noFeatures": "ამ ხედში ელემენტები არ არის.",
     "noProperties": "თვისებები არ არის",
-    "railLabel": "რუკის დეტალები"
+    "railLabel": "რუკის დეტალები",
+    "layerCategories": {
+      "operational": "ოპერაციული",
+      "risk": "რისკი",
+      "territorial": "ტერიტორიული",
+      "reference": "საცნობარო"
+    },
+    "geometryTypes": {
+      "point": "წერტილი",
+      "multiPoint": "მრავალწერტილი",
+      "lineString": "ხაზი",
+      "multiLineString": "მრავალხაზი",
+      "polygon": "პოლიგონი",
+      "multiPolygon": "მრავალპოლიგონი"
+    },
+    "importJobStatuses": {
+      "queued": "რიგში",
+      "running": "მიმდინარეობს",
+      "completed": "დასრულებული",
+      "failed": "ვერ შესრულდა"
+    }
   },
   "territorial": {
     "title": "ტერიტორიული შეფასებები",
@@ -290,7 +370,12 @@
     "railDraft": "მონახაზი – ჩანაწერი არ არის არჩეული",
     "railAnalysis": "ანალიზი",
     "draftTools": "ხატვის ხელსაწყოები",
-    "lifecycle": "სასიცოცხლო ციკლი"
+    "lifecycle": "სასიცოცხლო ციკლი",
+    "assessmentStatuses": {
+      "completed": "დასრულებული",
+      "reviewed": "განხილული",
+      "archived": "დაარქივებული"
+    }
   },
   "documents": {
     "title": "დოკუმენტები",
@@ -309,7 +394,15 @@
     "public": "საჯარო",
     "private": "პირადი",
     "makePrivate": "პირადად ქცევა",
-    "makePublic": "საჯაროდ ქცევა"
+    "makePublic": "საჯაროდ ქცევა",
+    "categories": {
+      "notice": "განცხადება",
+      "plan": "გეგმა",
+      "report": "ანგარიში",
+      "map": "რუკა",
+      "media": "მედია",
+      "other": "სხვა"
+    }
   },
   "notices": {
     "title": "განცხადებები",
@@ -320,7 +413,21 @@
     "createFailed": "განცხადების შექმნა ვერ მოხერხდა",
     "updateFailed": "განცხადების განახლება ვერ მოხერხდა",
     "createDraft": "მონახაზის შექმნა",
-    "emptyBoard": "ამ მუნიციპალიტეტისთვის განცხადებები ჯერ არ არის."
+    "emptyBoard": "ამ მუნიციპალიტეტისთვის განცხადებები ჯერ არ არის.",
+    "severities": {
+      "info": "ინფორმაცია",
+      "warning": "გაფრთხილება",
+      "danger": "საფრთხე"
+    },
+    "visibilities": {
+      "public": "საჯარო",
+      "internal": "შიდა"
+    },
+    "statuses": {
+      "draft": "მონახაზი",
+      "published": "გამოქვეყნებული",
+      "archived": "დაარქივებული"
+    }
   },
   "team": {
     "title": "გუნდი",
@@ -336,7 +443,16 @@
     "inviting": "მოწვევა…",
     "invite": "წევრის მოწვევა",
     "you": "თქვენ",
-    "roleFor": "როლი: {email}"
+    "roleFor": "როლი: {email}",
+    "roles": {
+      "tenantAdmin": "მუნიციპალიტეტის ადმინისტრატორი",
+      "operator": "ოპერატორი",
+      "viewer": "დამთვალიერებელი"
+    },
+    "memberStatuses": {
+      "active": "აქტიური",
+      "disabled": "გამორთული"
+    }
   },
   "settings": {
     "title": "პარამეტრები",
@@ -394,7 +510,11 @@
     "adminBadge": "პლატფორმის ადმინისტრატორი",
     "tenantMeta": "{slug} · {domains, select, none {დომენი არ არის} other {{domains}}} · {date}-დან",
     "confirmSuspend": "შევაჩეროთ {name}? მისი წევრები გავლენ სისტემიდან და ვეღარ შევლენ.",
-    "updateFailed": "მუნიციპალიტეტის განახლება ვერ მოხერხდა"
+    "updateFailed": "მუნიციპალიტეტის განახლება ვერ მოხერხდა",
+    "tenantStatuses": {
+      "active": "აქტიური",
+      "suspended": "შეჩერებული"
+    }
   },
   "audit": {
     "title": "აუდიტის ჟურნალი",

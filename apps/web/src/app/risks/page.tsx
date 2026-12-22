@@ -11,6 +11,7 @@ import type { CivicTone } from "@/lib/civic-status";
 import { fetchPublicRisks, fetchRisks } from "@/lib/geospatial";
 import { getAccessToken, getSession } from "@/lib/session";
 import { resolveTenant } from "@/lib/tenant";
+import { domainLabel } from "@/lib/domain-labels";
 
 export const dynamic = "force-dynamic";
 
@@ -60,14 +61,16 @@ export default async function RisksPage() {
                 stamp={
                   <>
                     <CivicStatusStamp tone={RISK_TONES[risk.riskLevel]}>
-                      {risk.riskLevel}
+                      {domainLabel(t, "riskLevel", risk.riskLevel)}
                     </CivicStatusStamp>
-                    <span className="badge">{risk.category}</span>
+                    <span className="badge">
+                      {domainLabel(t, "riskCategory", risk.category)}
+                    </span>
                   </>
                 }
                 metadata={
                   <>
-                    <span>{risk.geometryType}</span>
+                    <span>{domainLabel(t, "geometryType", risk.geometryType)}</span>
                     {risk.mitigation ? <span>{risk.mitigation}</span> : null}
                   </>
                 }
@@ -84,7 +87,7 @@ export default async function RisksPage() {
               <h2 id="manage-risks-heading">{t("risks.manageTitle")}</h2>
               <p className="muted">{t("risks.manageBody")}</p>
             </div>
-            <span className="badge">{session.role.replace("_", " ")}</span>
+            <span className="badge">{domainLabel(t, "role", session.role)}</span>
           </div>
           <RiskBoard
             initialRisks={risks}

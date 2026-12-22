@@ -138,7 +138,28 @@
     "assignResource": "تعيين مورد",
     "assignFailed": "تعذّر تعيين المورد",
     "unassignFailed": "تعذّر إزالة المورد",
-    "railLabel": "سجل الحادث"
+    "railLabel": "سجل الحادث",
+    "types": {
+      "fire": "حريق",
+      "flood": "فيضان",
+      "roadAccident": "حادث مروري",
+      "medical": "طبي",
+      "hazmat": "مواد خطرة",
+      "other": "أخرى"
+    },
+    "severities": {
+      "low": "منخفض",
+      "medium": "متوسط",
+      "high": "مرتفع",
+      "critical": "حرج"
+    },
+    "statuses": {
+      "reported": "مُبلَّغ عنه",
+      "active": "نشط",
+      "resolved": "محلول"
+    },
+    "resourceAssigned": "تم تعيين مورد",
+    "resourceRemoved": "تمت إزالة مورد"
   },
   "resources": {
     "title": "الموارد",
@@ -151,7 +172,18 @@
     "createFailed": "تعذّر إنشاء المورد",
     "statusUpdateFailed": "تعذّر تحديث حالة المورد. أعد التحميل وحاول مجددًا.",
     "meta": "{kind} · {category} · الكمية {quantity}",
-    "statusFor": "حالة {name}"
+    "statusFor": "حالة {name}",
+    "kinds": {
+      "vehicle": "مركبة",
+      "team": "فريق",
+      "equipment": "معدات",
+      "facility": "مرفق"
+    },
+    "statuses": {
+      "available": "متاح",
+      "assigned": "مخصص",
+      "outOfService": "خارج الخدمة"
+    }
   },
   "risks": {
     "catalogueTitle": "دليل المخاطر",
@@ -168,6 +200,26 @@
       "probability": "الاحتمال",
       "severity": "الخطورة",
       "exposure": "التعرض"
+    },
+    "categories": {
+      "flood": "فيضان",
+      "wildfire": "حرائق الغابات",
+      "earthquake": "زلزال",
+      "landslide": "انهيار أرضي",
+      "industrial": "صناعي",
+      "coastal": "ساحلي",
+      "other": "أخرى"
+    },
+    "levels": {
+      "low": "منخفض",
+      "medium": "متوسط",
+      "high": "مرتفع",
+      "critical": "حرج"
+    },
+    "statuses": {
+      "draft": "مسودة",
+      "published": "منشور",
+      "archived": "مؤرشف"
     }
   },
   "supportPoints": {
@@ -195,7 +247,15 @@
       "other": "نقاط دعم أخرى"
     },
     "railLabel": "تفاصيل الدليل",
-    "listed": "النقاط المدرجة"
+    "listed": "النقاط المدرجة",
+    "kindNames": {
+      "shelter": "ملجأ",
+      "meetingPoint": "نقطة تجمع",
+      "healthFacility": "مرفق صحي",
+      "fireStation": "محطة إطفاء",
+      "policeStation": "مركز شرطة",
+      "other": "أخرى"
+    }
   },
   "map": {
     "title": "الخريطة التشغيلية",
@@ -214,7 +274,27 @@
     "noLayers": "لا توجد طبقات بعد. استورد GeoJSON عبر واجهة API الجغرافية لملء الخريطة.",
     "noFeatures": "لا توجد معالم في إطار العرض هذا.",
     "noProperties": "لا خصائص",
-    "railLabel": "تفاصيل الخريطة"
+    "railLabel": "تفاصيل الخريطة",
+    "layerCategories": {
+      "operational": "تشغيلي",
+      "risk": "مخاطر",
+      "territorial": "إقليمي",
+      "reference": "مرجعي"
+    },
+    "geometryTypes": {
+      "point": "نقطة",
+      "multiPoint": "نقاط متعددة",
+      "lineString": "خط",
+      "multiLineString": "خطوط متعددة",
+      "polygon": "مضلع",
+      "multiPolygon": "مضلعات متعددة"
+    },
+    "importJobStatuses": {
+      "queued": "في الانتظار",
+      "running": "قيد التشغيل",
+      "completed": "مكتمل",
+      "failed": "فشل"
+    }
   },
   "territorial": {
     "title": "التقييمات الإقليمية",
@@ -290,7 +370,12 @@
     "railDraft": "مسودة – لم يتم تحديد سجل",
     "railAnalysis": "التحليل",
     "draftTools": "أدوات الرسم",
-    "lifecycle": "دورة الحياة"
+    "lifecycle": "دورة الحياة",
+    "assessmentStatuses": {
+      "completed": "مكتمل",
+      "reviewed": "مراجَع",
+      "archived": "مؤرشف"
+    }
   },
   "documents": {
     "title": "المستندات",
@@ -309,7 +394,15 @@
     "public": "عام",
     "private": "خاص",
     "makePrivate": "جعله خاصًا",
-    "makePublic": "جعله عامًا"
+    "makePublic": "جعله عامًا",
+    "categories": {
+      "notice": "إشعار",
+      "plan": "خطة",
+      "report": "تقرير",
+      "map": "خريطة",
+      "media": "وسائط",
+      "other": "أخرى"
+    }
   },
   "notices": {
     "title": "الإشعارات",
@@ -320,7 +413,21 @@
     "createFailed": "تعذّر إنشاء الإشعار",
     "updateFailed": "تعذّر تحديث الإشعار",
     "createDraft": "إنشاء مسودة",
-    "emptyBoard": "لا توجد إشعارات بعد لهذه البلدية."
+    "emptyBoard": "لا توجد إشعارات بعد لهذه البلدية.",
+    "severities": {
+      "info": "معلومات",
+      "warning": "تحذير",
+      "danger": "خطر"
+    },
+    "visibilities": {
+      "public": "عام",
+      "internal": "داخلي"
+    },
+    "statuses": {
+      "draft": "مسودة",
+      "published": "منشور",
+      "archived": "مؤرشف"
+    }
   },
   "team": {
     "title": "الفريق",
@@ -336,7 +443,16 @@
     "inviting": "جارٍ الدعوة…",
     "invite": "دعوة عضو",
     "you": "أنت",
-    "roleFor": "دور {email}"
+    "roleFor": "دور {email}",
+    "roles": {
+      "tenantAdmin": "مسؤول المستأجر",
+      "operator": "مشغّل",
+      "viewer": "مشاهد"
+    },
+    "memberStatuses": {
+      "active": "نشط",
+      "disabled": "معطّل"
+    }
   },
   "settings": {
     "title": "الإعدادات",
@@ -394,7 +510,11 @@
     "adminBadge": "مسؤول المنصة",
     "tenantMeta": "{slug} · {domains, select, none {لا نطاق} other {{domains}}} · منذ {date}",
     "confirmSuspend": "تعليق {name}؟ سيتم تسجيل خروج أعضائها ولن يتمكنوا من تسجيل الدخول.",
-    "updateFailed": "تعذّر تحديث المستأجر"
+    "updateFailed": "تعذّر تحديث المستأجر",
+    "tenantStatuses": {
+      "active": "نشط",
+      "suspended": "معلّق"
+    }
   },
   "audit": {
     "title": "سجل التدقيق",

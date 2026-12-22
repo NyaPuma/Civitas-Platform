@@ -10,6 +10,7 @@ import type {
   ListIncidentsResponse,
   LocaleCode,
 } from "@civitas/contracts";
+import { domainLabel } from "@/lib/domain-labels";
 import { formatDateTime } from "@/lib/format";
 import { useRealtime } from "@/lib/use-realtime";
 
@@ -113,7 +114,7 @@ export function OperationalFeed({
             <select name="type" defaultValue="fire">
               {TYPES.map((type) => (
                 <option key={type} value={type}>
-                  {type.replace("_", " ")}
+                  {domainLabel(t, "incidentType", type)}
                 </option>
               ))}
             </select>
@@ -123,7 +124,7 @@ export function OperationalFeed({
             <select name="severity" defaultValue="medium">
               {SEVERITIES.map((severity) => (
                 <option key={severity} value={severity}>
-                  {severity}
+                  {domainLabel(t, "incidentSeverity", severity)}
                 </option>
               ))}
             </select>
@@ -152,19 +153,19 @@ export function OperationalFeed({
             <li key={incident.id} className="incident">
               <div className="incident-main">
                 <span className={`severity severity-${incident.severity}`}>
-                  {incident.severity}
+                  {domainLabel(t, "incidentSeverity", incident.severity)}
                 </span>
                 <Link href={`/incidents/${incident.id}`}>
                   <strong>{incident.title}</strong>
                 </Link>
                 <span className="muted">
-                  {incident.type.replace("_", " ")}
+                  {domainLabel(t, "incidentType", incident.type)}
                   {incident.location ? ` · ${incident.location}` : ""}
                 </span>
               </div>
               <div className="incident-meta">
                 <span className={`badge status-${incident.status}`}>
-                  {incident.status}
+                  {domainLabel(t, "incidentStatus", incident.status)}
                 </span>
                 <span className="muted">
                   {t("common.utcDateTime", {

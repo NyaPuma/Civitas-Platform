@@ -3,6 +3,7 @@
 import { useCallback, useState, type FormEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import type { ListNoticesResponse, Notice, LocaleCode } from "@civitas/contracts";
+import { domainLabel } from "@/lib/domain-labels";
 import { formatDateTime } from "@/lib/format";
 
 export interface NoticeBoardProps {
@@ -85,16 +86,26 @@ export function NoticeBoard({ initialNotices, canWrite }: NoticeBoardProps) {
             <label className="field">
               <span>{t("fields.severity")}</span>
               <select name="severity" defaultValue="info">
-                <option value="info">info</option>
-                <option value="warning">warning</option>
-                <option value="danger">danger</option>
+                <option value="info">
+                  {domainLabel(t, "noticeSeverity", "info")}
+                </option>
+                <option value="warning">
+                  {domainLabel(t, "noticeSeverity", "warning")}
+                </option>
+                <option value="danger">
+                  {domainLabel(t, "noticeSeverity", "danger")}
+                </option>
               </select>
             </label>
             <label className="field">
               <span>{t("fields.visibility")}</span>
               <select name="visibility" defaultValue="public">
-                <option value="public">public</option>
-                <option value="internal">internal</option>
+                <option value="public">
+                  {domainLabel(t, "noticeVisibility", "public")}
+                </option>
+                <option value="internal">
+                  {domainLabel(t, "noticeVisibility", "internal")}
+                </option>
               </select>
             </label>
           </div>
@@ -122,11 +133,15 @@ export function NoticeBoard({ initialNotices, canWrite }: NoticeBoardProps) {
             <li key={notice.id} className="notice">
               <div className="incident-main">
                 <span className={`severity severity-${notice.severity}`}>
-                  {notice.severity}
+                  {domainLabel(t, "noticeSeverity", notice.severity)}
                 </span>
                 <strong>{notice.title}</strong>
-                <span className="badge">{notice.status}</span>
-                <span className="badge">{notice.visibility}</span>
+                <span className="badge">
+                  {domainLabel(t, "noticeStatus", notice.status)}
+                </span>
+                <span className="badge">
+                  {domainLabel(t, "noticeVisibility", notice.visibility)}
+                </span>
               </div>
               <p>{notice.body}</p>
               <div className="incident-meta">

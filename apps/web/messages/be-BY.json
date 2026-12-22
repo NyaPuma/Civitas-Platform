@@ -138,7 +138,28 @@
     "assignResource": "Прызначыць рэсурс",
     "assignFailed": "Не ўдалося прызначыць рэсурс",
     "unassignFailed": "Не ўдалося прыбраць рэсурс",
-    "railLabel": "Запіс здарэння"
+    "railLabel": "Запіс здарэння",
+    "types": {
+      "fire": "Пажар",
+      "flood": "Паводка",
+      "roadAccident": "Дарожна-транспартнае здарэнне",
+      "medical": "Медыцынскі",
+      "hazmat": "Небяспечныя рэчывы",
+      "other": "Іншае"
+    },
+    "severities": {
+      "low": "Нізкі",
+      "medium": "Сярэдні",
+      "high": "Высокі",
+      "critical": "Крытычны"
+    },
+    "statuses": {
+      "reported": "Паведамлена",
+      "active": "Актыўны",
+      "resolved": "Вырашана"
+    },
+    "resourceAssigned": "Рэсурс прызначаны",
+    "resourceRemoved": "Рэсурс выдалены"
   },
   "resources": {
     "title": "Рэсурсы",
@@ -151,7 +172,18 @@
     "createFailed": "Не ўдалося стварыць рэсурс",
     "statusUpdateFailed": "Не ўдалося абнавіць статус рэсурсу. Абнавіце старонку і паспрабуйце яшчэ раз.",
     "meta": "{kind} · {category} · колькасць {quantity}",
-    "statusFor": "Статус для {name}"
+    "statusFor": "Статус для {name}",
+    "kinds": {
+      "vehicle": "Транспартны сродак",
+      "team": "Каманда",
+      "equipment": "Абсталяванне",
+      "facility": "Аб'ект"
+    },
+    "statuses": {
+      "available": "Даступны",
+      "assigned": "Прызначаны",
+      "outOfService": "Па-за эксплуатацыяй"
+    }
   },
   "risks": {
     "catalogueTitle": "Каталог рызык",
@@ -168,6 +200,26 @@
       "probability": "імавернасць",
       "severity": "сур’ёзнасць",
       "exposure": "уздзеянне"
+    },
+    "categories": {
+      "flood": "Паводка",
+      "wildfire": "Лясны пажар",
+      "earthquake": "Землятрус",
+      "landslide": "Апоўзень",
+      "industrial": "Прамысловы",
+      "coastal": "Прыбярэжны",
+      "other": "Іншае"
+    },
+    "levels": {
+      "low": "Нізкі",
+      "medium": "Сярэдні",
+      "high": "Высокі",
+      "critical": "Крытычны"
+    },
+    "statuses": {
+      "draft": "Чарнавік",
+      "published": "Апублікавана",
+      "archived": "Архівавана"
     }
   },
   "supportPoints": {
@@ -195,7 +247,15 @@
       "other": "Іншыя пункты падтрымкі"
     },
     "railLabel": "Звесткі пра каталог",
-    "listed": "Пункты ў спісе"
+    "listed": "Пункты ў спісе",
+    "kindNames": {
+      "shelter": "Прытулак",
+      "meetingPoint": "Месца збору",
+      "healthFacility": "Медыцынская ўстанова",
+      "fireStation": "Пажарная станцыя",
+      "policeStation": "Аддзяленне міліцыі",
+      "other": "Іншае"
+    }
   },
   "map": {
     "title": "Аперацыйная карта",
@@ -214,7 +274,27 @@
     "noLayers": "Слаёў пакуль няма. Імпартуйце GeoJSON праз геапрасторавы API, каб запоўніць карту.",
     "noFeatures": "У гэтай вобласці прагляду няма аб’ектаў.",
     "noProperties": "няма ўласцівасцей",
-    "railLabel": "Дэталі карты"
+    "railLabel": "Дэталі карты",
+    "layerCategories": {
+      "operational": "Аператыўны",
+      "risk": "Рызыка",
+      "territorial": "Тэрытарыяльны",
+      "reference": "Даведачны"
+    },
+    "geometryTypes": {
+      "point": "Пункт",
+      "multiPoint": "Некалькі пунктаў",
+      "lineString": "Лінія",
+      "multiLineString": "Некалькі ліній",
+      "polygon": "Палігон",
+      "multiPolygon": "Некалькі палігонаў"
+    },
+    "importJobStatuses": {
+      "queued": "У чарзе",
+      "running": "Выконваецца",
+      "completed": "Завершана",
+      "failed": "Не ўдалося"
+    }
   },
   "territorial": {
     "title": "Тэрытарыяльныя ацэнкі",
@@ -290,7 +370,12 @@
     "railDraft": "Чарнавік – запіс не выбраны",
     "railAnalysis": "Аналіз",
     "draftTools": "Інструменты малявання",
-    "lifecycle": "Жыццёвы цыкл"
+    "lifecycle": "Жыццёвы цыкл",
+    "assessmentStatuses": {
+      "completed": "Завершана",
+      "reviewed": "Прагледжана",
+      "archived": "Архівавана"
+    }
   },
   "documents": {
     "title": "Дакументы",
@@ -309,7 +394,15 @@
     "public": "публічны",
     "private": "прыватны",
     "makePrivate": "Зрабіць прыватным",
-    "makePublic": "Зрабіць публічным"
+    "makePublic": "Зрабіць публічным",
+    "categories": {
+      "notice": "Апавяшчэнне",
+      "plan": "План",
+      "report": "Справаздача",
+      "map": "Карта",
+      "media": "Медыя",
+      "other": "Іншае"
+    }
   },
   "notices": {
     "title": "Апавяшчэнні",
@@ -320,7 +413,21 @@
     "createFailed": "Не ўдалося стварыць апавяшчэнне",
     "updateFailed": "Не ўдалося абнавіць апавяшчэнне",
     "createDraft": "Стварыць чарнавік",
-    "emptyBoard": "Для гэтага муніцыпалітэта апавяшчэнняў пакуль няма."
+    "emptyBoard": "Для гэтага муніцыпалітэта апавяшчэнняў пакуль няма.",
+    "severities": {
+      "info": "Інфармацыя",
+      "warning": "Папярэджанне",
+      "danger": "Небяспека"
+    },
+    "visibilities": {
+      "public": "Публічны",
+      "internal": "Унутраны"
+    },
+    "statuses": {
+      "draft": "Чарнавік",
+      "published": "Апублікавана",
+      "archived": "Архівавана"
+    }
   },
   "team": {
     "title": "Каманда",
@@ -336,7 +443,16 @@
     "inviting": "Запрашэнне…",
     "invite": "Запрасіць удзельніка",
     "you": "вы",
-    "roleFor": "Роля для {email}"
+    "roleFor": "Роля для {email}",
+    "roles": {
+      "tenantAdmin": "Адміністратар тэнанта",
+      "operator": "Аператар",
+      "viewer": "Назіральнік"
+    },
+    "memberStatuses": {
+      "active": "Актыўны",
+      "disabled": "Адключаны"
+    }
   },
   "settings": {
     "title": "Налады",
@@ -394,7 +510,11 @@
     "adminBadge": "адміністратар платформы",
     "tenantMeta": "{slug} · {domains, select, none {без дамена} other {{domains}}} · з {date}",
     "confirmSuspend": "Прыпыніць {name}? Яго ўдзельнікі будуць выведзены з сістэмы і не змогуць увайсці.",
-    "updateFailed": "Не ўдалося абнавіць тэнанта"
+    "updateFailed": "Не ўдалося абнавіць тэнанта",
+    "tenantStatuses": {
+      "active": "Актыўны",
+      "suspended": "Прыпынены"
+    }
   },
   "audit": {
     "title": "Журнал аўдыту",

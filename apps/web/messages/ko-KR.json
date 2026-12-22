@@ -138,7 +138,28 @@
     "assignResource": "자원 배정",
     "assignFailed": "자원을 배정할 수 없었습니다",
     "unassignFailed": "자원을 해제할 수 없었습니다",
-    "railLabel": "사건 기록"
+    "railLabel": "사건 기록",
+    "types": {
+      "fire": "화재",
+      "flood": "홍수",
+      "roadAccident": "교통사고",
+      "medical": "의료",
+      "hazmat": "위험물",
+      "other": "기타"
+    },
+    "severities": {
+      "low": "낮음",
+      "medium": "보통",
+      "high": "높음",
+      "critical": "심각"
+    },
+    "statuses": {
+      "reported": "신고됨",
+      "active": "진행 중",
+      "resolved": "해결됨"
+    },
+    "resourceAssigned": "자원 배정됨",
+    "resourceRemoved": "자원 해제됨"
   },
   "resources": {
     "title": "자원",
@@ -151,7 +172,18 @@
     "createFailed": "자원을 만들 수 없었습니다",
     "statusUpdateFailed": "자원 상태를 업데이트할 수 없었습니다. 새로 고친 후 다시 시도하세요.",
     "meta": "{kind} · {category} · 수량 {quantity}",
-    "statusFor": "{name}의 상태"
+    "statusFor": "{name}의 상태",
+    "kinds": {
+      "vehicle": "차량",
+      "team": "팀",
+      "equipment": "장비",
+      "facility": "시설"
+    },
+    "statuses": {
+      "available": "사용 가능",
+      "assigned": "배정됨",
+      "outOfService": "운영 중지"
+    }
   },
   "risks": {
     "catalogueTitle": "위험 목록",
@@ -168,6 +200,26 @@
       "probability": "발생 가능성",
       "severity": "심각도",
       "exposure": "노출도"
+    },
+    "categories": {
+      "flood": "홍수",
+      "wildfire": "산불",
+      "earthquake": "지진",
+      "landslide": "산사태",
+      "industrial": "산업",
+      "coastal": "해안",
+      "other": "기타"
+    },
+    "levels": {
+      "low": "낮음",
+      "medium": "보통",
+      "high": "높음",
+      "critical": "심각"
+    },
+    "statuses": {
+      "draft": "초안",
+      "published": "게시됨",
+      "archived": "보관됨"
     }
   },
   "supportPoints": {
@@ -195,7 +247,15 @@
       "other": "기타 지원 지점"
     },
     "railLabel": "디렉터리 정보",
-    "listed": "등록된 지점"
+    "listed": "등록된 지점",
+    "kindNames": {
+      "shelter": "대피소",
+      "meetingPoint": "집결지",
+      "healthFacility": "의료 시설",
+      "fireStation": "소방서",
+      "policeStation": "경찰서",
+      "other": "기타"
+    }
   },
   "map": {
     "title": "운영 지도",
@@ -214,7 +274,27 @@
     "noLayers": "아직 레이어가 없습니다. 지리공간 API를 통해 GeoJSON을 가져와 지도를 채우세요.",
     "noFeatures": "이 보기에 요소가 없습니다.",
     "noProperties": "속성 없음",
-    "railLabel": "지도 세부정보"
+    "railLabel": "지도 세부정보",
+    "layerCategories": {
+      "operational": "운영",
+      "risk": "위험",
+      "territorial": "지역",
+      "reference": "참조"
+    },
+    "geometryTypes": {
+      "point": "포인트",
+      "multiPoint": "멀티 포인트",
+      "lineString": "라인",
+      "multiLineString": "멀티 라인",
+      "polygon": "폴리곤",
+      "multiPolygon": "멀티 폴리곤"
+    },
+    "importJobStatuses": {
+      "queued": "대기 중",
+      "running": "실행 중",
+      "completed": "완료됨",
+      "failed": "실패함"
+    }
   },
   "territorial": {
     "title": "지역 평가",
@@ -290,7 +370,12 @@
     "railDraft": "초안 – 선택된 기록 없음",
     "railAnalysis": "분석",
     "draftTools": "그리기 도구",
-    "lifecycle": "수명 주기"
+    "lifecycle": "수명 주기",
+    "assessmentStatuses": {
+      "completed": "완료됨",
+      "reviewed": "검토됨",
+      "archived": "보관됨"
+    }
   },
   "documents": {
     "title": "문서",
@@ -309,7 +394,15 @@
     "public": "공개",
     "private": "비공개",
     "makePrivate": "비공개로 전환",
-    "makePublic": "공개로 전환"
+    "makePublic": "공개로 전환",
+    "categories": {
+      "notice": "공지",
+      "plan": "계획",
+      "report": "보고서",
+      "map": "지도",
+      "media": "미디어",
+      "other": "기타"
+    }
   },
   "notices": {
     "title": "공지",
@@ -320,7 +413,21 @@
     "createFailed": "공지를 만들 수 없었습니다",
     "updateFailed": "공지를 업데이트할 수 없었습니다",
     "createDraft": "초안 만들기",
-    "emptyBoard": "이 지자체의 공지가 아직 없습니다."
+    "emptyBoard": "이 지자체의 공지가 아직 없습니다.",
+    "severities": {
+      "info": "정보",
+      "warning": "경고",
+      "danger": "위험"
+    },
+    "visibilities": {
+      "public": "공개",
+      "internal": "내부"
+    },
+    "statuses": {
+      "draft": "초안",
+      "published": "게시됨",
+      "archived": "보관됨"
+    }
   },
   "team": {
     "title": "팀",
@@ -336,7 +443,16 @@
     "inviting": "초대 중…",
     "invite": "구성원 초대",
     "you": "나",
-    "roleFor": "{email}의 역할"
+    "roleFor": "{email}의 역할",
+    "roles": {
+      "tenantAdmin": "지자체 관리자",
+      "operator": "운영자",
+      "viewer": "조회자"
+    },
+    "memberStatuses": {
+      "active": "활성",
+      "disabled": "비활성"
+    }
   },
   "settings": {
     "title": "설정",
@@ -394,7 +510,11 @@
     "adminBadge": "플랫폼 관리자",
     "tenantMeta": "{slug} · {domains, select, none {도메인 없음} other {{domains}}} · {date}부터",
     "confirmSuspend": "{name} 일시 중지할까요? 구성원은 로그아웃되며 로그인할 수 없습니다.",
-    "updateFailed": "지자체를 업데이트할 수 없었습니다"
+    "updateFailed": "지자체를 업데이트할 수 없었습니다",
+    "tenantStatuses": {
+      "active": "활성",
+      "suspended": "일시 중지"
+    }
   },
   "audit": {
     "title": "감사 로그",

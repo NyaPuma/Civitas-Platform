@@ -8,6 +8,7 @@ import { CivicSummaryStrip } from "@/components/civic/civic-summary-strip";
 import { OperationalFeed } from "@/components/operational-feed";
 import { realtimePort } from "@/lib/env";
 import { formatNumber } from "@/lib/format";
+import { domainLabel } from "@/lib/domain-labels";
 import { fetchTerritorialAssessments } from "@/lib/geospatial";
 import { fetchIncidents, fetchResources } from "@/lib/operations";
 import { canWrite, getAccessToken, getSession } from "@/lib/session";
@@ -87,7 +88,7 @@ export default async function WorkspacePage() {
                           (resource) => resource.status === status,
                         ).length,
                       )}{" "}
-                      {status.replaceAll("_", " ")}
+                      {domainLabel(t, "resourceStatus", status)}
                     </span>
                   ))}
                 </span>
@@ -114,7 +115,7 @@ export default async function WorkspacePage() {
             }
             description={`${session.displayName} · ${session.email}`}
             actions={
-              <span className="badge">{session.role.replace("_", " ")}</span>
+              <span className="badge">{domainLabel(t, "role", session.role)}</span>
             }
           />
           {token ? (

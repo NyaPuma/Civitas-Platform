@@ -3,6 +3,7 @@
 import { useCallback, useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import type { ListRisksResponse, Risk } from "@civitas/contracts";
+import { domainLabel } from "@/lib/domain-labels";
 
 const CATEGORIES: Risk["category"][] = [
   "flood",
@@ -103,7 +104,7 @@ export function RiskBoard({ initialRisks, canWrite }: RiskBoardProps) {
               <select name="category" defaultValue="flood">
                 {CATEGORIES.map((category) => (
                   <option key={category} value={category}>
-                    {category}
+                    {domainLabel(t, "riskCategory", category)}
                   </option>
                 ))}
               </select>
@@ -153,12 +154,18 @@ export function RiskBoard({ initialRisks, canWrite }: RiskBoardProps) {
             <li key={risk.id} className="notice">
               <div className="incident-main">
                 <span className={`severity severity-${risk.riskLevel === "critical" ? "danger" : risk.riskLevel === "high" ? "warning" : "info"}`}>
-                  {risk.riskLevel}
+                  {domainLabel(t, "riskLevel", risk.riskLevel)}
                 </span>
                 <strong>{risk.name}</strong>
-                <span className="badge">{risk.category}</span>
-                <span className="badge">{risk.status}</span>
-                <span className="muted">{risk.geometryType}</span>
+                <span className="badge">
+                  {domainLabel(t, "riskCategory", risk.category)}
+                </span>
+                <span className="badge">
+                  {domainLabel(t, "riskStatus", risk.status)}
+                </span>
+                <span className="muted">
+                  {domainLabel(t, "geometryType", risk.geometryType)}
+                </span>
               </div>
               {risk.mitigation ? <p>{risk.mitigation}</p> : null}
               {canWrite ? (

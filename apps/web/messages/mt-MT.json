@@ -138,7 +138,28 @@
     "assignResource": "Assenja riżors",
     "assignFailed": "Ma setax jiġi assenjat ir-riżors",
     "unassignFailed": "Ma setax jitneħħa r-riżors",
-    "railLabel": "Rekord tal-inċident"
+    "railLabel": "Rekord tal-inċident",
+    "types": {
+      "fire": "Nar",
+      "flood": "Għargħar",
+      "roadAccident": "Inċident tat-triq",
+      "medical": "Mediku",
+      "hazmat": "Materjali perikolużi",
+      "other": "Oħra"
+    },
+    "severities": {
+      "low": "Baxx",
+      "medium": "Medju",
+      "high": "Għoli",
+      "critical": "Kritiku"
+    },
+    "statuses": {
+      "reported": "Irrappurtat",
+      "active": "Attiv",
+      "resolved": "Solvut"
+    },
+    "resourceAssigned": "Riżors assenjat",
+    "resourceRemoved": "Riżors imneħħi"
   },
   "resources": {
     "title": "Riżorsi",
@@ -151,7 +172,18 @@
     "createFailed": "Ma setax jinħoloq ir-riżors",
     "statusUpdateFailed": "Ma setax jiġi aġġornat l-istatus tar-riżors. Erġa' tgħabbi u erġa' pprova.",
     "meta": "{kind} · {category} · kwantità {quantity}",
-    "statusFor": "Status għal {name}"
+    "statusFor": "Status għal {name}",
+    "kinds": {
+      "vehicle": "Vettura",
+      "team": "Tim",
+      "equipment": "Tagħmir",
+      "facility": "Faċilità"
+    },
+    "statuses": {
+      "available": "Disponibbli",
+      "assigned": "Assenjat",
+      "outOfService": "Barra mis-servizz"
+    }
   },
   "risks": {
     "catalogueTitle": "Katalgu tar-riskji",
@@ -168,6 +200,26 @@
       "probability": "probabbiltà",
       "severity": "severità",
       "exposure": "espożizzjoni"
+    },
+    "categories": {
+      "flood": "Għargħar",
+      "wildfire": "Nar forestali",
+      "earthquake": "Terremot",
+      "landslide": "Żerżiq tal-art",
+      "industrial": "Industrijali",
+      "coastal": "Kostali",
+      "other": "Oħra"
+    },
+    "levels": {
+      "low": "Baxx",
+      "medium": "Medju",
+      "high": "Għoli",
+      "critical": "Kritiku"
+    },
+    "statuses": {
+      "draft": "Abbozz",
+      "published": "Ippubblikat",
+      "archived": "Arkivjat"
     }
   },
   "supportPoints": {
@@ -195,7 +247,15 @@
       "other": "Punti ta' appoġġ oħra"
     },
     "railLabel": "Dettalji tad-direttorju",
-    "listed": "Postijiet elenkati"
+    "listed": "Postijiet elenkati",
+    "kindNames": {
+      "shelter": "Kenn",
+      "meetingPoint": "Punt ta' laqgħa",
+      "healthFacility": "Faċilità tas-saħħa",
+      "fireStation": "Stazzjon tat-tifi tan-nar",
+      "policeStation": "Stazzjon tal-pulizija",
+      "other": "Oħra"
+    }
   },
   "map": {
     "title": "Mappa operattiva",
@@ -214,7 +274,27 @@
     "noLayers": "Għadhom l-ebda saffi. Importa GeoJSON permezz tal-API ġeospazjali biex timla l-mappa.",
     "noFeatures": "L-ebda karatteristika f'dan il-viewport.",
     "noProperties": "l-ebda proprjetà",
-    "railLabel": "Dettalji tal-mappa"
+    "railLabel": "Dettalji tal-mappa",
+    "layerCategories": {
+      "operational": "Operattiv",
+      "risk": "Riskju",
+      "territorial": "Territorjali",
+      "reference": "Referenza"
+    },
+    "geometryTypes": {
+      "point": "Punt",
+      "multiPoint": "Bosta punti",
+      "lineString": "Linja",
+      "multiLineString": "Bosta linji",
+      "polygon": "Poligon",
+      "multiPolygon": "Bosta poligoni"
+    },
+    "importJobStatuses": {
+      "queued": "Fil-kju",
+      "running": "Qed jaħdem",
+      "completed": "Komplut",
+      "failed": "Fallut"
+    }
   },
   "territorial": {
     "title": "Valutazzjonijiet territorjali",
@@ -290,7 +370,12 @@
     "railDraft": "Abbozz – l-ebda rekord magħżul",
     "railAnalysis": "Analiżi",
     "draftTools": "Għodod tat-tpinġija",
-    "lifecycle": "Ċiklu tal-ħajja"
+    "lifecycle": "Ċiklu tal-ħajja",
+    "assessmentStatuses": {
+      "completed": "Komplut",
+      "reviewed": "Rivedut",
+      "archived": "Arkivjat"
+    }
   },
   "documents": {
     "title": "Dokumenti",
@@ -309,7 +394,15 @@
     "public": "pubbliku",
     "private": "privat",
     "makePrivate": "Agħmlu privat",
-    "makePublic": "Agħmlu pubbliku"
+    "makePublic": "Agħmlu pubbliku",
+    "categories": {
+      "notice": "Avviż",
+      "plan": "Pjan",
+      "report": "Rapport",
+      "map": "Mappa",
+      "media": "Midja",
+      "other": "Oħra"
+    }
   },
   "notices": {
     "title": "Avviżi",
@@ -320,7 +413,21 @@
     "createFailed": "Ma setax jinħoloq l-avviż",
     "updateFailed": "Ma setax jiġi aġġornat l-avviż",
     "createDraft": "Oħloq abbozz",
-    "emptyBoard": "Għadhom l-ebda avviżi għal din il-muniċipalità."
+    "emptyBoard": "Għadhom l-ebda avviżi għal din il-muniċipalità.",
+    "severities": {
+      "info": "Informazzjoni",
+      "warning": "Twissija",
+      "danger": "Periklu"
+    },
+    "visibilities": {
+      "public": "Pubbliku",
+      "internal": "Intern"
+    },
+    "statuses": {
+      "draft": "Abbozz",
+      "published": "Ippubblikat",
+      "archived": "Arkivjat"
+    }
   },
   "team": {
     "title": "Tim",
@@ -336,7 +443,16 @@
     "inviting": "Qed jistieden…",
     "invite": "Stieden membru",
     "you": "int",
-    "roleFor": "Rwol għal {email}"
+    "roleFor": "Rwol għal {email}",
+    "roles": {
+      "tenantAdmin": "Amministratur tat-tenant",
+      "operator": "Operatur",
+      "viewer": "Qarrej"
+    },
+    "memberStatuses": {
+      "active": "Attiv",
+      "disabled": "Diżattivat"
+    }
   },
   "settings": {
     "title": "Konfigurazzjoni",
@@ -394,7 +510,11 @@
     "adminBadge": "amministratur tal-pjattaforma",
     "tenantMeta": "{slug} · {domains, select, none {l-ebda dominju} other {{domains}}} · minn {date}",
     "confirmSuspend": "Issospendi {name}? Il-membri tagħha se joħorġu u ma jistgħux jidħlu.",
-    "updateFailed": "Ma setax jiġi aġġornat it-tenant"
+    "updateFailed": "Ma setax jiġi aġġornat it-tenant",
+    "tenantStatuses": {
+      "active": "Attiv",
+      "suspended": "Sospiż"
+    }
   },
   "audit": {
     "title": "Reġistru tal-verifika",

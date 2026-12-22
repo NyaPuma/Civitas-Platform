@@ -138,7 +138,28 @@
     "assignResource": "Tilldela resurs",
     "assignFailed": "Det gick inte att tilldela resursen",
     "unassignFailed": "Det gick inte att ta bort resursen",
-    "railLabel": "Händelsepost"
+    "railLabel": "Händelsepost",
+    "types": {
+      "fire": "Brand",
+      "flood": "Översvämning",
+      "roadAccident": "Trafikolycka",
+      "medical": "Medicinsk",
+      "hazmat": "Farliga ämnen",
+      "other": "Övrigt"
+    },
+    "severities": {
+      "low": "Låg",
+      "medium": "Medel",
+      "high": "Hög",
+      "critical": "Kritisk"
+    },
+    "statuses": {
+      "reported": "Rapporterad",
+      "active": "Aktiv",
+      "resolved": "Löst"
+    },
+    "resourceAssigned": "Resurs tilldelad",
+    "resourceRemoved": "Resurs borttagen"
   },
   "resources": {
     "title": "Resurser",
@@ -151,7 +172,18 @@
     "createFailed": "Det gick inte att skapa resursen",
     "statusUpdateFailed": "Det gick inte att uppdatera resursens status. Uppdatera och försök igen.",
     "meta": "{kind} · {category} · antal {quantity}",
-    "statusFor": "Status för {name}"
+    "statusFor": "Status för {name}",
+    "kinds": {
+      "vehicle": "Fordon",
+      "team": "Team",
+      "equipment": "Utrustning",
+      "facility": "Anläggning"
+    },
+    "statuses": {
+      "available": "Tillgänglig",
+      "assigned": "Tilldelad",
+      "outOfService": "Ur drift"
+    }
   },
   "risks": {
     "catalogueTitle": "Riskkatalog",
@@ -168,6 +200,26 @@
       "probability": "sannolikhet",
       "severity": "allvarlighetsgrad",
       "exposure": "exponering"
+    },
+    "categories": {
+      "flood": "Översvämning",
+      "wildfire": "Skogsbrand",
+      "earthquake": "Jordbävning",
+      "landslide": "Jordskred",
+      "industrial": "Industriell",
+      "coastal": "Kustnära",
+      "other": "Övrigt"
+    },
+    "levels": {
+      "low": "Låg",
+      "medium": "Medel",
+      "high": "Hög",
+      "critical": "Kritisk"
+    },
+    "statuses": {
+      "draft": "Utkast",
+      "published": "Publicerad",
+      "archived": "Arkiverad"
     }
   },
   "supportPoints": {
@@ -195,7 +247,15 @@
       "other": "Andra stödpunkter"
     },
     "railLabel": "Uppgifter om katalogen",
-    "listed": "Listade platser"
+    "listed": "Listade platser",
+    "kindNames": {
+      "shelter": "Skyddsrum",
+      "meetingPoint": "Mötesplats",
+      "healthFacility": "Vårdinrättning",
+      "fireStation": "Brandstation",
+      "policeStation": "Polisstation",
+      "other": "Annat"
+    }
   },
   "map": {
     "title": "Operativ karta",
@@ -214,7 +274,27 @@
     "noLayers": "Inga lager ännu. Importera GeoJSON via det geospatiala API:et för att fylla kartan.",
     "noFeatures": "Inga objekt i det här visningsområdet.",
     "noProperties": "inga egenskaper",
-    "railLabel": "Kartinformation"
+    "railLabel": "Kartinformation",
+    "layerCategories": {
+      "operational": "Operativ",
+      "risk": "Risk",
+      "territorial": "Territoriell",
+      "reference": "Referens"
+    },
+    "geometryTypes": {
+      "point": "Punkt",
+      "multiPoint": "Multipunkt",
+      "lineString": "Linje",
+      "multiLineString": "Multilinje",
+      "polygon": "Polygon",
+      "multiPolygon": "Multipolygon"
+    },
+    "importJobStatuses": {
+      "queued": "I kö",
+      "running": "Körs",
+      "completed": "Klar",
+      "failed": "Misslyckades"
+    }
   },
   "territorial": {
     "title": "Territoriella bedömningar",
@@ -290,7 +370,12 @@
     "railDraft": "Utkast – ingen post vald",
     "railAnalysis": "Analys",
     "draftTools": "Ritverktyg",
-    "lifecycle": "Livscykel"
+    "lifecycle": "Livscykel",
+    "assessmentStatuses": {
+      "completed": "Klar",
+      "reviewed": "Granskad",
+      "archived": "Arkiverad"
+    }
   },
   "documents": {
     "title": "Dokument",
@@ -309,7 +394,15 @@
     "public": "offentlig",
     "private": "privat",
     "makePrivate": "Gör privat",
-    "makePublic": "Gör offentlig"
+    "makePublic": "Gör offentlig",
+    "categories": {
+      "notice": "Meddelande",
+      "plan": "Plan",
+      "report": "Rapport",
+      "map": "Karta",
+      "media": "Media",
+      "other": "Övrigt"
+    }
   },
   "notices": {
     "title": "Meddelanden",
@@ -320,7 +413,21 @@
     "createFailed": "Det gick inte att skapa meddelandet",
     "updateFailed": "Det gick inte att uppdatera meddelandet",
     "createDraft": "Skapa utkast",
-    "emptyBoard": "Inga meddelanden ännu för den här kommunen."
+    "emptyBoard": "Inga meddelanden ännu för den här kommunen.",
+    "severities": {
+      "info": "Info",
+      "warning": "Varning",
+      "danger": "Fara"
+    },
+    "visibilities": {
+      "public": "Offentlig",
+      "internal": "Intern"
+    },
+    "statuses": {
+      "draft": "Utkast",
+      "published": "Publicerad",
+      "archived": "Arkiverad"
+    }
   },
   "team": {
     "title": "Team",
@@ -336,7 +443,16 @@
     "inviting": "Bjuder in…",
     "invite": "Bjud in medlem",
     "you": "du",
-    "roleFor": "Roll för {email}"
+    "roleFor": "Roll för {email}",
+    "roles": {
+      "tenantAdmin": "Kommunadministratör",
+      "operator": "Operatör",
+      "viewer": "Läsare"
+    },
+    "memberStatuses": {
+      "active": "Aktiv",
+      "disabled": "Inaktiverad"
+    }
   },
   "settings": {
     "title": "Inställningar",
@@ -394,7 +510,11 @@
     "adminBadge": "plattformsadmin",
     "tenantMeta": "{slug} · {domains, select, none {ingen domän} other {{domains}}} · sedan {date}",
     "confirmSuspend": "Stänga av {name}? Dess medlemmar loggas ut och kan inte logga in.",
-    "updateFailed": "Det gick inte att uppdatera kommunen"
+    "updateFailed": "Det gick inte att uppdatera kommunen",
+    "tenantStatuses": {
+      "active": "Aktiv",
+      "suspended": "Avstängd"
+    }
   },
   "audit": {
     "title": "Revisionslogg",

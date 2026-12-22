@@ -138,7 +138,28 @@
     "assignResource": "Atribuir recurso",
     "assignFailed": "Não foi possível atribuir o recurso",
     "unassignFailed": "Não foi possível remover o recurso",
-    "railLabel": "Registro de incidente"
+    "railLabel": "Registro de incidente",
+    "types": {
+      "fire": "Incêndio",
+      "flood": "Inundação",
+      "roadAccident": "Acidente de trânsito",
+      "medical": "Médico",
+      "hazmat": "Materiais perigosos",
+      "other": "Outro"
+    },
+    "severities": {
+      "low": "Baixa",
+      "medium": "Média",
+      "high": "Alta",
+      "critical": "Crítica"
+    },
+    "statuses": {
+      "reported": "Reportado",
+      "active": "Ativo",
+      "resolved": "Resolvido"
+    },
+    "resourceAssigned": "Recurso atribuído",
+    "resourceRemoved": "Recurso removido"
   },
   "resources": {
     "title": "Recursos",
@@ -151,7 +172,18 @@
     "createFailed": "Não foi possível criar o recurso",
     "statusUpdateFailed": "Não foi possível atualizar o status do recurso. Atualize e tente novamente.",
     "meta": "{kind} · {category} · qtd. {quantity}",
-    "statusFor": "Status de {name}"
+    "statusFor": "Status de {name}",
+    "kinds": {
+      "vehicle": "Veículo",
+      "team": "Equipe",
+      "equipment": "Equipamento",
+      "facility": "Instalação"
+    },
+    "statuses": {
+      "available": "Disponível",
+      "assigned": "Atribuído",
+      "outOfService": "Fora de serviço"
+    }
   },
   "risks": {
     "catalogueTitle": "Catálogo de riscos",
@@ -168,6 +200,26 @@
       "probability": "probabilidade",
       "severity": "gravidade",
       "exposure": "exposição"
+    },
+    "categories": {
+      "flood": "Inundação",
+      "wildfire": "Incêndio florestal",
+      "earthquake": "Terremoto",
+      "landslide": "Deslizamento",
+      "industrial": "Industrial",
+      "coastal": "Costeiro",
+      "other": "Outro"
+    },
+    "levels": {
+      "low": "Baixo",
+      "medium": "Médio",
+      "high": "Alto",
+      "critical": "Crítico"
+    },
+    "statuses": {
+      "draft": "Rascunho",
+      "published": "Publicado",
+      "archived": "Arquivado"
     }
   },
   "supportPoints": {
@@ -195,7 +247,15 @@
       "other": "Outros pontos de apoio"
     },
     "railLabel": "Detalhes do diretório",
-    "listed": "Pontos listados"
+    "listed": "Pontos listados",
+    "kindNames": {
+      "shelter": "Abrigo",
+      "meetingPoint": "Ponto de encontro",
+      "healthFacility": "Unidade de saúde",
+      "fireStation": "Quartel dos bombeiros",
+      "policeStation": "Delegacia de polícia",
+      "other": "Outro"
+    }
   },
   "map": {
     "title": "Mapa operacional",
@@ -214,7 +274,27 @@
     "noLayers": "Ainda não há camadas. Importe GeoJSON pela API geoespacial para preencher o mapa.",
     "noFeatures": "Nenhum elemento nesta área visível.",
     "noProperties": "sem propriedades",
-    "railLabel": "Detalhes do mapa"
+    "railLabel": "Detalhes do mapa",
+    "layerCategories": {
+      "operational": "Operacional",
+      "risk": "Risco",
+      "territorial": "Territorial",
+      "reference": "Referência"
+    },
+    "geometryTypes": {
+      "point": "Ponto",
+      "multiPoint": "Multiponto",
+      "lineString": "Linha",
+      "multiLineString": "Multilinha",
+      "polygon": "Polígono",
+      "multiPolygon": "Multipolígono"
+    },
+    "importJobStatuses": {
+      "queued": "Na fila",
+      "running": "Em execução",
+      "completed": "Concluído",
+      "failed": "Falhou"
+    }
   },
   "territorial": {
     "title": "Avaliações territoriais",
@@ -290,7 +370,12 @@
     "railDraft": "Rascunho – nenhum registro selecionado",
     "railAnalysis": "Análise",
     "draftTools": "Ferramentas de desenho",
-    "lifecycle": "Ciclo de vida"
+    "lifecycle": "Ciclo de vida",
+    "assessmentStatuses": {
+      "completed": "Concluída",
+      "reviewed": "Revisada",
+      "archived": "Arquivada"
+    }
   },
   "documents": {
     "title": "Documentos",
@@ -309,7 +394,15 @@
     "public": "público",
     "private": "privado",
     "makePrivate": "Tornar privado",
-    "makePublic": "Tornar público"
+    "makePublic": "Tornar público",
+    "categories": {
+      "notice": "Aviso",
+      "plan": "Plano",
+      "report": "Relatório",
+      "map": "Mapa",
+      "media": "Mídia",
+      "other": "Outro"
+    }
   },
   "notices": {
     "title": "Avisos",
@@ -320,7 +413,21 @@
     "createFailed": "Não foi possível criar o aviso",
     "updateFailed": "Não foi possível atualizar o aviso",
     "createDraft": "Criar rascunho",
-    "emptyBoard": "Ainda não há avisos neste município."
+    "emptyBoard": "Ainda não há avisos neste município.",
+    "severities": {
+      "info": "Informação",
+      "warning": "Aviso",
+      "danger": "Perigo"
+    },
+    "visibilities": {
+      "public": "Público",
+      "internal": "Interno"
+    },
+    "statuses": {
+      "draft": "Rascunho",
+      "published": "Publicado",
+      "archived": "Arquivado"
+    }
   },
   "team": {
     "title": "Equipe",
@@ -336,7 +443,16 @@
     "inviting": "Convidando…",
     "invite": "Convidar membro",
     "you": "você",
-    "roleFor": "Função de {email}"
+    "roleFor": "Função de {email}",
+    "roles": {
+      "tenantAdmin": "Administrador do município",
+      "operator": "Operador",
+      "viewer": "Visualizador"
+    },
+    "memberStatuses": {
+      "active": "Ativo",
+      "disabled": "Desativado"
+    }
   },
   "settings": {
     "title": "Configurações",
@@ -394,7 +510,11 @@
     "adminBadge": "administrador da plataforma",
     "tenantMeta": "{slug} · {domains, select, none {sem domínio} other {{domains}}} · desde {date}",
     "confirmSuspend": "Suspender {name}? Seus membros serão desconectados e não poderão entrar.",
-    "updateFailed": "Não foi possível atualizar o município"
+    "updateFailed": "Não foi possível atualizar o município",
+    "tenantStatuses": {
+      "active": "Ativo",
+      "suspended": "Suspenso"
+    }
   },
   "audit": {
     "title": "Registro de auditoria",

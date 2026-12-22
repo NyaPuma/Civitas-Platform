@@ -138,7 +138,28 @@
     "assignResource": "分配资源",
     "assignFailed": "无法分配资源",
     "unassignFailed": "无法移除资源",
-    "railLabel": "事件记录"
+    "railLabel": "事件记录",
+    "types": {
+      "fire": "火灾",
+      "flood": "洪涝",
+      "roadAccident": "交通事故",
+      "medical": "医疗",
+      "hazmat": "危险品",
+      "other": "其他"
+    },
+    "severities": {
+      "low": "低",
+      "medium": "中",
+      "high": "高",
+      "critical": "严重"
+    },
+    "statuses": {
+      "reported": "已上报",
+      "active": "活跃",
+      "resolved": "已解决"
+    },
+    "resourceAssigned": "已分配资源",
+    "resourceRemoved": "已移除资源"
   },
   "resources": {
     "title": "资源",
@@ -151,7 +172,18 @@
     "createFailed": "无法创建资源",
     "statusUpdateFailed": "无法更新资源状态。请刷新后重试。",
     "meta": "{kind} · {category} · 数量 {quantity}",
-    "statusFor": "{name} 的状态"
+    "statusFor": "{name} 的状态",
+    "kinds": {
+      "vehicle": "车辆",
+      "team": "队伍",
+      "equipment": "设备",
+      "facility": "设施"
+    },
+    "statuses": {
+      "available": "可用",
+      "assigned": "已分配",
+      "outOfService": "停用"
+    }
   },
   "risks": {
     "catalogueTitle": "风险目录",
@@ -168,6 +200,26 @@
       "probability": "可能性",
       "severity": "严重程度",
       "exposure": "暴露度"
+    },
+    "categories": {
+      "flood": "洪涝",
+      "wildfire": "野火",
+      "earthquake": "地震",
+      "landslide": "滑坡",
+      "industrial": "工业",
+      "coastal": "沿海",
+      "other": "其他"
+    },
+    "levels": {
+      "low": "低",
+      "medium": "中",
+      "high": "高",
+      "critical": "严重"
+    },
+    "statuses": {
+      "draft": "草稿",
+      "published": "已发布",
+      "archived": "已归档"
     }
   },
   "supportPoints": {
@@ -195,7 +247,15 @@
       "other": "其他支援点"
     },
     "railLabel": "目录详情",
-    "listed": "已登记地点"
+    "listed": "已登记地点",
+    "kindNames": {
+      "shelter": "避难所",
+      "meetingPoint": "集合点",
+      "healthFacility": "医疗设施",
+      "fireStation": "消防站",
+      "policeStation": "警察局",
+      "other": "其他"
+    }
   },
   "map": {
     "title": "运营地图",
@@ -214,7 +274,27 @@
     "noLayers": "暂无图层。通过地理空间 API 导入 GeoJSON 以填充地图。",
     "noFeatures": "此视口内没有要素。",
     "noProperties": "无属性",
-    "railLabel": "地图详情"
+    "railLabel": "地图详情",
+    "layerCategories": {
+      "operational": "运营",
+      "risk": "风险",
+      "territorial": "区域",
+      "reference": "参考"
+    },
+    "geometryTypes": {
+      "point": "点",
+      "multiPoint": "多点",
+      "lineString": "线",
+      "multiLineString": "多线",
+      "polygon": "多边形",
+      "multiPolygon": "多多边形"
+    },
+    "importJobStatuses": {
+      "queued": "排队中",
+      "running": "运行中",
+      "completed": "已完成",
+      "failed": "失败"
+    }
   },
   "territorial": {
     "title": "区域评估",
@@ -290,7 +370,12 @@
     "railDraft": "草稿 – 未选择记录",
     "railAnalysis": "分析",
     "draftTools": "绘图工具",
-    "lifecycle": "生命周期"
+    "lifecycle": "生命周期",
+    "assessmentStatuses": {
+      "completed": "已完成",
+      "reviewed": "已审核",
+      "archived": "已归档"
+    }
   },
   "documents": {
     "title": "文档",
@@ -309,7 +394,15 @@
     "public": "公开",
     "private": "私密",
     "makePrivate": "设为私密",
-    "makePublic": "设为公开"
+    "makePublic": "设为公开",
+    "categories": {
+      "notice": "公告",
+      "plan": "计划",
+      "report": "报告",
+      "map": "地图",
+      "media": "媒体",
+      "other": "其他"
+    }
   },
   "notices": {
     "title": "公告",
@@ -320,7 +413,21 @@
     "createFailed": "无法创建公告",
     "updateFailed": "无法更新公告",
     "createDraft": "创建草稿",
-    "emptyBoard": "该市镇暂无公告。"
+    "emptyBoard": "该市镇暂无公告。",
+    "severities": {
+      "info": "信息",
+      "warning": "警告",
+      "danger": "危险"
+    },
+    "visibilities": {
+      "public": "公开",
+      "internal": "内部"
+    },
+    "statuses": {
+      "draft": "草稿",
+      "published": "已发布",
+      "archived": "已归档"
+    }
   },
   "team": {
     "title": "团队",
@@ -336,7 +443,16 @@
     "inviting": "正在邀请…",
     "invite": "邀请成员",
     "you": "你",
-    "roleFor": "{email} 的角色"
+    "roleFor": "{email} 的角色",
+    "roles": {
+      "tenantAdmin": "市镇管理员",
+      "operator": "操作员",
+      "viewer": "查看者"
+    },
+    "memberStatuses": {
+      "active": "启用",
+      "disabled": "已停用"
+    }
   },
   "settings": {
     "title": "设置",
@@ -394,7 +510,11 @@
     "adminBadge": "平台管理员",
     "tenantMeta": "{slug} · {domains, select, none {无域名} other {{domains}}} · 自 {date}",
     "confirmSuspend": "暂停 {name}？其成员将被退出登录且无法登录。",
-    "updateFailed": "无法更新市镇"
+    "updateFailed": "无法更新市镇",
+    "tenantStatuses": {
+      "active": "启用中",
+      "suspended": "已暂停"
+    }
   },
   "audit": {
     "title": "审计日志",
