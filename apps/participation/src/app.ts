@@ -8,6 +8,7 @@ import {
   type TokenVerifier,
 } from "@civitas/service-kit";
 import type { ParticipationConfig } from "./config.ts";
+import { registerParticipationRoutes } from "./routes/participation.ts";
 
 export interface ParticipationAppOptions {
   config: ParticipationConfig;
@@ -69,6 +70,8 @@ export async function buildParticipationApp(
       },
     ],
   });
+
+  registerParticipationRoutes(app, { pool, verifyToken });
 
   return { app, pool, verifyToken };
 }

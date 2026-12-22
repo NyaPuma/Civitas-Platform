@@ -29,7 +29,7 @@ export async function resetParticipationTestDatabase(): Promise<void> {
   const client = new pg.Client({ connectionString: migrationUrl });
   await client.connect();
   try {
-    await client.query("TRUNCATE TABLE outbox");
+    await client.query("TRUNCATE TABLE outbox, budget_cycles");
   } finally {
     await client.end();
   }
