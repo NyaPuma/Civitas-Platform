@@ -95,7 +95,7 @@
     "events": "活动",
     "alerts": "警报",
     "roads": "道路",
-    "suggest": "Report a problem"
+    "suggest": "报告问题"
   },
   "home": {
     "unknownMunicipalityHint": "此地址未关联到任何市镇。请检查 URL 或联系您的市政管理员。",
@@ -170,17 +170,17 @@
     "resourceAssigned": "已分配资源",
     "resourceRemoved": "已移除资源",
     "sources": {
-      "staff": "Municipal staff",
-      "publicReport": "Citizen report"
+      "staff": "市政府工作人员",
+      "publicReport": "市民报告"
     },
     "reportCategories": {
-      "pothole": "Pothole",
-      "lighting": "Lighting",
-      "waste": "Waste",
-      "signage": "Signage",
-      "vegetation": "Vegetation",
-      "obstacle": "Obstacle",
-      "other": "Other"
+      "pothole": "路面坑洞",
+      "lighting": "照明",
+      "waste": "垃圾",
+      "signage": "标志牌",
+      "vegetation": "植被",
+      "obstacle": "障碍物",
+      "other": "其他"
     },
     "pointMapLabel": "Map for choosing the incident location",
     "clearPoint": "Clear point"
@@ -626,24 +626,24 @@
     "mapLink": "在地图上查看"
   },
   "suggest": {
-    "title": "Report a problem",
-    "body": "Click the map to mark where the problem is, choose a category and send the report. Municipal staff review every report before it appears on the public map.",
-    "mapLabel": "Map for choosing the problem location",
-    "category": "Category",
-    "chooseCategory": "Choose a category",
-    "text": "Details (optional)",
-    "textHint": "Up to 2000 characters. Do not include personal information.",
-    "website": "Website",
-    "submit": "Send report",
-    "submitting": "Sending…",
-    "successTitle": "Report received",
-    "successBody": "Thank you. Your reference is {reference}. Municipal staff will review it before it appears on the public map.",
-    "failed": "The report could not be sent. Check the details and try again.",
-    "rateLimited": "Too many reports from this connection. Wait a minute and try again.",
-    "railLabel": "Citizen report",
-    "moderationLabel": "Moderation",
-    "moderationNote": "Staff review before publication",
-    "privacyLabel": "Personal data",
-    "privacyNote": "None collected"
+    "title": "报告问题",
+    "body": "在地图上点击以标记问题位置，选择类别并发送报告。市政府工作人员会在报告出现在公开地图之前进行审核。",
+    "mapLabel": "用于选择问题位置的地图",
+    "category": "类别",
+    "chooseCategory": "选择类别",
+    "text": "详情（可选）",
+    "textHint": "最多 2000 个字符。请勿包含个人信息。",
+    "website": "网站",
+    "submit": "发送报告",
+    "submitting": "正在发送…",
+    "successTitle": "已收到报告",
+    "successBody": "谢谢。您的参考编号是 {reference}。市政府工作人员会在报告出现在公开地图之前进行审核。",
+    "failed": "无法发送报告。请检查详情后重试。",
+    "rateLimited": "此连接发送的报告过多。请等待一分钟后再试。",
+    "railLabel": "市民报告",
+    "moderationLabel": "审核",
+    "moderationNote": "发布前由工作人员审核",
+    "privacyLabel": "个人数据",
+    "privacyNote": "不收集"
   }
 }

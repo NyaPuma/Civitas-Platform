@@ -95,7 +95,7 @@
     "events": "الفعاليات",
     "alerts": "تنبيهات",
     "roads": "الطرق",
-    "suggest": "Report a problem"
+    "suggest": "الإبلاغ عن مشكلة"
   },
   "home": {
     "unknownMunicipalityHint": "هذا العنوان غير مرتبط بأي بلدية. تحقق من عنوان URL أو اتصل بمسؤول البلدية.",
@@ -170,17 +170,17 @@
     "resourceAssigned": "تم تعيين مورد",
     "resourceRemoved": "تمت إزالة مورد",
     "sources": {
-      "staff": "Municipal staff",
-      "publicReport": "Citizen report"
+      "staff": "موظفو البلدية",
+      "publicReport": "بلاغ مواطن"
     },
     "reportCategories": {
-      "pothole": "Pothole",
-      "lighting": "Lighting",
-      "waste": "Waste",
-      "signage": "Signage",
-      "vegetation": "Vegetation",
-      "obstacle": "Obstacle",
-      "other": "Other"
+      "pothole": "حفرة في الطريق",
+      "lighting": "الإنارة",
+      "waste": "النفايات",
+      "signage": "اللوحات الإرشادية",
+      "vegetation": "النباتات",
+      "obstacle": "عائق",
+      "other": "أخرى"
     },
     "pointMapLabel": "Map for choosing the incident location",
     "clearPoint": "Clear point"
@@ -626,24 +626,24 @@
     "mapLink": "عرض على الخريطة"
   },
   "suggest": {
-    "title": "Report a problem",
-    "body": "Click the map to mark where the problem is, choose a category and send the report. Municipal staff review every report before it appears on the public map.",
-    "mapLabel": "Map for choosing the problem location",
-    "category": "Category",
-    "chooseCategory": "Choose a category",
-    "text": "Details (optional)",
-    "textHint": "Up to 2000 characters. Do not include personal information.",
-    "website": "Website",
-    "submit": "Send report",
-    "submitting": "Sending…",
-    "successTitle": "Report received",
-    "successBody": "Thank you. Your reference is {reference}. Municipal staff will review it before it appears on the public map.",
-    "failed": "The report could not be sent. Check the details and try again.",
-    "rateLimited": "Too many reports from this connection. Wait a minute and try again.",
-    "railLabel": "Citizen report",
-    "moderationLabel": "Moderation",
-    "moderationNote": "Staff review before publication",
-    "privacyLabel": "Personal data",
-    "privacyNote": "None collected"
+    "title": "الإبلاغ عن مشكلة",
+    "body": "انقر على الخريطة لتحديد مكان المشكلة، واختر فئة، ثم أرسل البلاغ. يراجع موظفو البلدية كل بلاغ قبل ظهوره على الخريطة العامة.",
+    "mapLabel": "خريطة لاختيار موقع المشكلة",
+    "category": "الفئة",
+    "chooseCategory": "اختر فئة",
+    "text": "التفاصيل (اختياري)",
+    "textHint": "حتى 2000 حرف. لا تُدرج معلومات شخصية.",
+    "website": "الموقع الإلكتروني",
+    "submit": "إرسال البلاغ",
+    "submitting": "جارٍ الإرسال…",
+    "successTitle": "تم استلام البلاغ",
+    "successBody": "شكرًا لك. رقم مرجعك هو {reference}. سيراجعه موظفو البلدية قبل ظهوره على الخريطة العامة.",
+    "failed": "تعذّر إرسال البلاغ. تحقق من التفاصيل وحاول مرة أخرى.",
+    "rateLimited": "عدد كبير جدًا من البلاغات من هذا الاتصال. انتظر دقيقة وحاول مرة أخرى.",
+    "railLabel": "بلاغ مواطن",
+    "moderationLabel": "الإشراف",
+    "moderationNote": "يراجع الموظفون قبل النشر",
+    "privacyLabel": "البيانات الشخصية",
+    "privacyNote": "لم تُجمع أي بيانات"
   }
 }

@@ -95,7 +95,7 @@
     "events": "Događaji",
     "alerts": "Upozorenja",
     "roads": "Putevi",
-    "suggest": "Report a problem"
+    "suggest": "Prijavi problem"
   },
   "home": {
     "unknownMunicipalityHint": "Ova adresa nije povezana sa opštinom. Provjerite URL ili kontaktirajte opštinsku upravu.",
@@ -170,17 +170,17 @@
     "resourceAssigned": "Resurs dodijeljen",
     "resourceRemoved": "Resurs uklonjen",
     "sources": {
-      "staff": "Municipal staff",
-      "publicReport": "Citizen report"
+      "staff": "Osoblje opštine",
+      "publicReport": "Prijava građanina"
     },
     "reportCategories": {
-      "pothole": "Pothole",
-      "lighting": "Lighting",
-      "waste": "Waste",
-      "signage": "Signage",
-      "vegetation": "Vegetation",
-      "obstacle": "Obstacle",
-      "other": "Other"
+      "pothole": "Rupa na putu",
+      "lighting": "Rasvjeta",
+      "waste": "Otpad",
+      "signage": "Saobraćajna signalizacija",
+      "vegetation": "Raslinje",
+      "obstacle": "Prepreka",
+      "other": "Drugo"
     },
     "pointMapLabel": "Map for choosing the incident location",
     "clearPoint": "Clear point"
@@ -626,24 +626,24 @@
     "mapLink": "Pogledaj na karti"
   },
   "suggest": {
-    "title": "Report a problem",
-    "body": "Click the map to mark where the problem is, choose a category and send the report. Municipal staff review every report before it appears on the public map.",
-    "mapLabel": "Map for choosing the problem location",
-    "category": "Category",
-    "chooseCategory": "Choose a category",
-    "text": "Details (optional)",
-    "textHint": "Up to 2000 characters. Do not include personal information.",
-    "website": "Website",
-    "submit": "Send report",
-    "submitting": "Sending…",
-    "successTitle": "Report received",
-    "successBody": "Thank you. Your reference is {reference}. Municipal staff will review it before it appears on the public map.",
-    "failed": "The report could not be sent. Check the details and try again.",
-    "rateLimited": "Too many reports from this connection. Wait a minute and try again.",
-    "railLabel": "Citizen report",
-    "moderationLabel": "Moderation",
-    "moderationNote": "Staff review before publication",
-    "privacyLabel": "Personal data",
-    "privacyNote": "None collected"
+    "title": "Prijavi problem",
+    "body": "Kliknite na mapu da označite gdje je problem, izaberite kategoriju i pošaljite prijavu. Osoblje opštine pregleda svaku prijavu prije nego što se pojavi na javnoj mapi.",
+    "mapLabel": "Mapa za izbor lokacije problema",
+    "category": "Kategorija",
+    "chooseCategory": "Izaberite kategoriju",
+    "text": "Detalji (opcionalno)",
+    "textHint": "Do 2000 znakova. Ne navodite lične podatke.",
+    "website": "Web stranica",
+    "submit": "Pošalji prijavu",
+    "submitting": "Slanje…",
+    "successTitle": "Prijava primljena",
+    "successBody": "Hvala vam. Vaš broj prijave je {reference}. Osoblje opštine će je pregledati prije nego što se pojavi na javnoj mapi.",
+    "failed": "Prijavu nije bilo moguće poslati. Provjerite podatke i pokušajte ponovo.",
+    "rateLimited": "Previše prijava sa ove veze. Sačekajte minut i pokušajte ponovo.",
+    "railLabel": "Prijava građanina",
+    "moderationLabel": "Moderacija",
+    "moderationNote": "Pregled osoblja prije objave",
+    "privacyLabel": "Lični podaci",
+    "privacyNote": "Ne prikupljaju se"
   }
 }

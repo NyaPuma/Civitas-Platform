@@ -95,7 +95,7 @@
     "events": "Evenementen",
     "alerts": "Waarschuwingen",
     "roads": "Wegen",
-    "suggest": "Report a problem"
+    "suggest": "Probleem melden"
   },
   "home": {
     "unknownMunicipalityHint": "Dit adres is niet gekoppeld aan een gemeente. Controleer de URL of neem contact op met uw gemeentelijke beheerder.",
@@ -170,17 +170,17 @@
     "resourceAssigned": "Middel toegewezen",
     "resourceRemoved": "Middel verwijderd",
     "sources": {
-      "staff": "Municipal staff",
-      "publicReport": "Citizen report"
+      "staff": "Gemeentepersoneel",
+      "publicReport": "Melding van burger"
     },
     "reportCategories": {
-      "pothole": "Pothole",
-      "lighting": "Lighting",
-      "waste": "Waste",
-      "signage": "Signage",
-      "vegetation": "Vegetation",
-      "obstacle": "Obstacle",
-      "other": "Other"
+      "pothole": "Kuil in de weg",
+      "lighting": "Straatverlichting",
+      "waste": "Afval",
+      "signage": "Bebording",
+      "vegetation": "Begroeiing",
+      "obstacle": "Obstakel",
+      "other": "Overig"
     },
     "pointMapLabel": "Map for choosing the incident location",
     "clearPoint": "Clear point"
@@ -626,24 +626,24 @@
     "mapLink": "Bekijk op kaart"
   },
   "suggest": {
-    "title": "Report a problem",
-    "body": "Click the map to mark where the problem is, choose a category and send the report. Municipal staff review every report before it appears on the public map.",
-    "mapLabel": "Map for choosing the problem location",
-    "category": "Category",
-    "chooseCategory": "Choose a category",
-    "text": "Details (optional)",
-    "textHint": "Up to 2000 characters. Do not include personal information.",
+    "title": "Probleem melden",
+    "body": "Klik op de kaart om aan te geven waar het probleem is, kies een categorie en verstuur de melding. Gemeentepersoneel beoordeelt elke melding voordat die op de openbare kaart verschijnt.",
+    "mapLabel": "Kaart om de locatie van het probleem te kiezen",
+    "category": "Categorie",
+    "chooseCategory": "Kies een categorie",
+    "text": "Details (optioneel)",
+    "textHint": "Maximaal 2000 tekens. Vermeld geen persoonsgegevens.",
     "website": "Website",
-    "submit": "Send report",
-    "submitting": "Sending…",
-    "successTitle": "Report received",
-    "successBody": "Thank you. Your reference is {reference}. Municipal staff will review it before it appears on the public map.",
-    "failed": "The report could not be sent. Check the details and try again.",
-    "rateLimited": "Too many reports from this connection. Wait a minute and try again.",
-    "railLabel": "Citizen report",
-    "moderationLabel": "Moderation",
-    "moderationNote": "Staff review before publication",
-    "privacyLabel": "Personal data",
-    "privacyNote": "None collected"
+    "submit": "Melding versturen",
+    "submitting": "Versturen…",
+    "successTitle": "Melding ontvangen",
+    "successBody": "Bedankt. Uw referentie is {reference}. Gemeentepersoneel beoordeelt de melding voordat die op de openbare kaart verschijnt.",
+    "failed": "De melding kon niet worden verstuurd. Controleer de details en probeer het opnieuw.",
+    "rateLimited": "Te veel meldingen vanaf deze verbinding. Wacht een minuut en probeer het opnieuw.",
+    "railLabel": "Melding van burger",
+    "moderationLabel": "Moderatie",
+    "moderationNote": "Beoordeling door personeel voor publicatie",
+    "privacyLabel": "Persoonsgegevens",
+    "privacyNote": "Niets verzameld"
   }
 }

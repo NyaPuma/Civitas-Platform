@@ -95,7 +95,7 @@
     "events": "رویدادها",
     "alerts": "هشدارها",
     "roads": "جاده‌ها",
-    "suggest": "Report a problem"
+    "suggest": "گزارش مشکل"
   },
   "home": {
     "unknownMunicipalityHint": "این نشانی به هیچ شهرداری مرتبط نیست. نشانی اینترنتی را بررسی کنید یا با مدیر شهرداری تماس بگیرید.",
@@ -170,17 +170,17 @@
     "resourceAssigned": "منبع اختصاص‌یافته",
     "resourceRemoved": "منبع حذف‌شده",
     "sources": {
-      "staff": "Municipal staff",
-      "publicReport": "Citizen report"
+      "staff": "کارکنان شهرداری",
+      "publicReport": "گزارش شهروند"
     },
     "reportCategories": {
-      "pothole": "Pothole",
-      "lighting": "Lighting",
-      "waste": "Waste",
-      "signage": "Signage",
-      "vegetation": "Vegetation",
-      "obstacle": "Obstacle",
-      "other": "Other"
+      "pothole": "چاله",
+      "lighting": "روشنایی",
+      "waste": "زباله",
+      "signage": "تابلوها",
+      "vegetation": "پوشش گیاهی",
+      "obstacle": "مانع",
+      "other": "سایر"
     },
     "pointMapLabel": "Map for choosing the incident location",
     "clearPoint": "Clear point"
@@ -626,24 +626,24 @@
     "mapLink": "مشاهده روی نقشه"
   },
   "suggest": {
-    "title": "Report a problem",
-    "body": "Click the map to mark where the problem is, choose a category and send the report. Municipal staff review every report before it appears on the public map.",
-    "mapLabel": "Map for choosing the problem location",
-    "category": "Category",
-    "chooseCategory": "Choose a category",
-    "text": "Details (optional)",
-    "textHint": "Up to 2000 characters. Do not include personal information.",
-    "website": "Website",
-    "submit": "Send report",
-    "submitting": "Sending…",
-    "successTitle": "Report received",
-    "successBody": "Thank you. Your reference is {reference}. Municipal staff will review it before it appears on the public map.",
-    "failed": "The report could not be sent. Check the details and try again.",
-    "rateLimited": "Too many reports from this connection. Wait a minute and try again.",
-    "railLabel": "Citizen report",
-    "moderationLabel": "Moderation",
-    "moderationNote": "Staff review before publication",
-    "privacyLabel": "Personal data",
-    "privacyNote": "None collected"
+    "title": "گزارش مشکل",
+    "body": "برای مشخص کردن محل مشکل روی نقشه کلیک کنید، یک دسته‌بندی انتخاب کنید و گزارش را ارسال کنید. کارکنان شهرداری هر گزارش را پیش از نمایش روی نقشه عمومی بررسی می‌کنند.",
+    "mapLabel": "نقشه برای انتخاب محل مشکل",
+    "category": "دسته‌بندی",
+    "chooseCategory": "یک دسته‌بندی انتخاب کنید",
+    "text": "جزئیات (اختیاری)",
+    "textHint": "حداکثر ۲۰۰۰ نویسه. اطلاعات شخصی را وارد نکنید.",
+    "website": "وب‌سایت",
+    "submit": "ارسال گزارش",
+    "submitting": "در حال ارسال…",
+    "successTitle": "گزارش دریافت شد",
+    "successBody": "سپاسگزاریم. شماره پیگیری شما {reference} است. کارکنان شهرداری آن را پیش از نمایش روی نقشه عمومی بررسی می‌کنند.",
+    "failed": "ارسال گزارش ممکن نشد. جزئیات را بررسی کنید و دوباره تلاش کنید.",
+    "rateLimited": "گزارش‌های زیادی از این اتصال ارسال شده است. یک دقیقه صبر کنید و دوباره تلاش کنید.",
+    "railLabel": "گزارش شهروند",
+    "moderationLabel": "نظارت",
+    "moderationNote": "بررسی کارکنان پیش از انتشار",
+    "privacyLabel": "اطلاعات شخصی",
+    "privacyNote": "هیچ داده‌ای جمع‌آوری نمی‌شود"
   }
 }

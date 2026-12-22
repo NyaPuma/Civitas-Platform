@@ -95,7 +95,7 @@
     "events": "Sündmused",
     "alerts": "Häired",
     "roads": "Teed",
-    "suggest": "Report a problem"
+    "suggest": "Teata probleemist"
   },
   "home": {
     "unknownMunicipalityHint": "See aadress ei ole ühegi omavalitsusega seotud. Kontrollige URL-i või võtke ühendust omavalitsuse administraatoriga.",
@@ -170,17 +170,17 @@
     "resourceAssigned": "Ressurss määratud",
     "resourceRemoved": "Ressurss eemaldatud",
     "sources": {
-      "staff": "Municipal staff",
-      "publicReport": "Citizen report"
+      "staff": "Omavalitsuse töötajad",
+      "publicReport": "Kodaniku teade"
     },
     "reportCategories": {
-      "pothole": "Pothole",
-      "lighting": "Lighting",
-      "waste": "Waste",
-      "signage": "Signage",
-      "vegetation": "Vegetation",
-      "obstacle": "Obstacle",
-      "other": "Other"
+      "pothole": "Löökauk tees",
+      "lighting": "Valgustus",
+      "waste": "Jäätmed",
+      "signage": "Märgistus",
+      "vegetation": "Taimestik",
+      "obstacle": "Takistus",
+      "other": "Muu"
     },
     "pointMapLabel": "Map for choosing the incident location",
     "clearPoint": "Clear point"
@@ -626,24 +626,24 @@
     "mapLink": "Vaata kaardil"
   },
   "suggest": {
-    "title": "Report a problem",
-    "body": "Click the map to mark where the problem is, choose a category and send the report. Municipal staff review every report before it appears on the public map.",
-    "mapLabel": "Map for choosing the problem location",
-    "category": "Category",
-    "chooseCategory": "Choose a category",
-    "text": "Details (optional)",
-    "textHint": "Up to 2000 characters. Do not include personal information.",
-    "website": "Website",
-    "submit": "Send report",
-    "submitting": "Sending…",
-    "successTitle": "Report received",
-    "successBody": "Thank you. Your reference is {reference}. Municipal staff will review it before it appears on the public map.",
-    "failed": "The report could not be sent. Check the details and try again.",
-    "rateLimited": "Too many reports from this connection. Wait a minute and try again.",
-    "railLabel": "Citizen report",
-    "moderationLabel": "Moderation",
-    "moderationNote": "Staff review before publication",
-    "privacyLabel": "Personal data",
-    "privacyNote": "None collected"
+    "title": "Teata probleemist",
+    "body": "Märkimaks, kus probleem asub, klõpsake kaardil, valige kategooria ja saatke teade. Omavalitsuse töötajad vaatavad iga teate üle enne, kui see avalikule kaardile ilmub.",
+    "mapLabel": "Kaart probleemi asukoha valimiseks",
+    "category": "Kategooria",
+    "chooseCategory": "Valige kategooria",
+    "text": "Üksikasjad (valikuline)",
+    "textHint": "Kuni 2000 tähemärki. Ärge lisage isikuandmeid.",
+    "website": "Veebisait",
+    "submit": "Saada teade",
+    "submitting": "Saatmine…",
+    "successTitle": "Teade vastu võetud",
+    "successBody": "Aitäh. Teie viitenumber on {reference}. Omavalitsuse töötajad vaatavad selle üle enne, kui see avalikule kaardile ilmub.",
+    "failed": "Teate saatmine ebaõnnestus. Kontrollige andmeid ja proovige uuesti.",
+    "rateLimited": "Sellelt ühenduselt on liiga palju teateid. Oodake minut ja proovige uuesti.",
+    "railLabel": "Kodaniku teade",
+    "moderationLabel": "Modereerimine",
+    "moderationNote": "Töötajate ülevaatus enne avaldamist",
+    "privacyLabel": "Isikuandmed",
+    "privacyNote": "Ei koguta"
   }
 }

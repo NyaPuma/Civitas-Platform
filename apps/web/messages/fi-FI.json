@@ -95,7 +95,7 @@
     "events": "Tapahtumat",
     "alerts": "Hälytykset",
     "roads": "Tiet",
-    "suggest": "Report a problem"
+    "suggest": "Ilmoita ongelmasta"
   },
   "home": {
     "unknownMunicipalityHint": "Tämä osoite ei ole liitetty kuntaan. Tarkista URL-osoite tai ota yhteyttä kunnan ylläpitäjään.",
@@ -170,17 +170,17 @@
     "resourceAssigned": "Resurssi määritetty",
     "resourceRemoved": "Resurssi poistettu",
     "sources": {
-      "staff": "Municipal staff",
-      "publicReport": "Citizen report"
+      "staff": "Kunnan henkilöstö",
+      "publicReport": "Kansalaisilmoitus"
     },
     "reportCategories": {
-      "pothole": "Pothole",
-      "lighting": "Lighting",
-      "waste": "Waste",
-      "signage": "Signage",
-      "vegetation": "Vegetation",
-      "obstacle": "Obstacle",
-      "other": "Other"
+      "pothole": "Kuoppa",
+      "lighting": "Valaistus",
+      "waste": "Jätteet",
+      "signage": "Opasteet",
+      "vegetation": "Kasvillisuus",
+      "obstacle": "Este",
+      "other": "Muu"
     },
     "pointMapLabel": "Map for choosing the incident location",
     "clearPoint": "Clear point"
@@ -626,24 +626,24 @@
     "mapLink": "Näytä kartalla"
   },
   "suggest": {
-    "title": "Report a problem",
-    "body": "Click the map to mark where the problem is, choose a category and send the report. Municipal staff review every report before it appears on the public map.",
-    "mapLabel": "Map for choosing the problem location",
-    "category": "Category",
-    "chooseCategory": "Choose a category",
-    "text": "Details (optional)",
-    "textHint": "Up to 2000 characters. Do not include personal information.",
-    "website": "Website",
-    "submit": "Send report",
-    "submitting": "Sending…",
-    "successTitle": "Report received",
-    "successBody": "Thank you. Your reference is {reference}. Municipal staff will review it before it appears on the public map.",
-    "failed": "The report could not be sent. Check the details and try again.",
-    "rateLimited": "Too many reports from this connection. Wait a minute and try again.",
-    "railLabel": "Citizen report",
-    "moderationLabel": "Moderation",
-    "moderationNote": "Staff review before publication",
-    "privacyLabel": "Personal data",
-    "privacyNote": "None collected"
+    "title": "Ilmoita ongelmasta",
+    "body": "Merkitse ongelman sijainti klikkaamalla karttaa, valitse luokka ja lähetä ilmoitus. Kunnan henkilöstö tarkistaa jokaisen ilmoituksen ennen kuin se näkyy julkisella kartalla.",
+    "mapLabel": "Kartta ongelman sijainnin valintaan",
+    "category": "Luokka",
+    "chooseCategory": "Valitse luokka",
+    "text": "Tiedot (valinnainen)",
+    "textHint": "Enintään 2000 merkkiä. Älä anna henkilötietoja.",
+    "website": "Verkkosivusto",
+    "submit": "Lähetä ilmoitus",
+    "submitting": "Lähetetään…",
+    "successTitle": "Ilmoitus vastaanotettu",
+    "successBody": "Kiitos. Viitteesi on {reference}. Kunnan henkilöstö tarkistaa sen ennen kuin se näkyy julkisella kartalla.",
+    "failed": "Ilmoitusta ei voitu lähettää. Tarkista tiedot ja yritä uudelleen.",
+    "rateLimited": "Liian monta ilmoitusta tästä yhteydestä. Odota minuutti ja yritä uudelleen.",
+    "railLabel": "Kansalaisilmoitus",
+    "moderationLabel": "Moderointi",
+    "moderationNote": "Henkilöstön tarkistus ennen julkaisua",
+    "privacyLabel": "Henkilötiedot",
+    "privacyNote": "Ei kerätä"
   }
 }

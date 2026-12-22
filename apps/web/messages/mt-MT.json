@@ -95,7 +95,7 @@
     "events": "Avvenimenti",
     "alerts": "Twissijiet",
     "roads": "Triqat",
-    "suggest": "Report a problem"
+    "suggest": "Irrapporta problema"
   },
   "home": {
     "unknownMunicipalityHint": "Dan l-indirizz mhuwiex marbut ma' muniċipalità. Iċċekkja l-URL jew ikkuntattja lill-amministratur muniċipali tiegħek.",
@@ -170,17 +170,17 @@
     "resourceAssigned": "Riżors assenjat",
     "resourceRemoved": "Riżors imneħħi",
     "sources": {
-      "staff": "Municipal staff",
-      "publicReport": "Citizen report"
+      "staff": "Persunal muniċipali",
+      "publicReport": "Rapport taċ-ċittadin"
     },
     "reportCategories": {
-      "pothole": "Pothole",
-      "lighting": "Lighting",
-      "waste": "Waste",
-      "signage": "Signage",
-      "vegetation": "Vegetation",
-      "obstacle": "Obstacle",
-      "other": "Other"
+      "pothole": "Toqba fit-triq",
+      "lighting": "Dawl",
+      "waste": "Skart",
+      "signage": "Sinjali",
+      "vegetation": "Veġetazzjoni",
+      "obstacle": "Ostaklu",
+      "other": "Oħra"
     },
     "pointMapLabel": "Map for choosing the incident location",
     "clearPoint": "Clear point"
@@ -626,24 +626,24 @@
     "mapLink": "Ara fuq il-mappa"
   },
   "suggest": {
-    "title": "Report a problem",
-    "body": "Click the map to mark where the problem is, choose a category and send the report. Municipal staff review every report before it appears on the public map.",
-    "mapLabel": "Map for choosing the problem location",
-    "category": "Category",
-    "chooseCategory": "Choose a category",
-    "text": "Details (optional)",
-    "textHint": "Up to 2000 characters. Do not include personal information.",
-    "website": "Website",
-    "submit": "Send report",
-    "submitting": "Sending…",
-    "successTitle": "Report received",
-    "successBody": "Thank you. Your reference is {reference}. Municipal staff will review it before it appears on the public map.",
-    "failed": "The report could not be sent. Check the details and try again.",
-    "rateLimited": "Too many reports from this connection. Wait a minute and try again.",
-    "railLabel": "Citizen report",
-    "moderationLabel": "Moderation",
-    "moderationNote": "Staff review before publication",
-    "privacyLabel": "Personal data",
-    "privacyNote": "None collected"
+    "title": "Irrapporta problema",
+    "body": "Ikklikkja l-mappa biex timmarka fejn hi l-problema, agħżel kategorija u ibgħat ir-rapport. Il-persunal muniċipali jirrevedi kull rapport qabel ma jidher fuq il-mappa pubblika.",
+    "mapLabel": "Mappa għall-għażla tal-post tal-problema",
+    "category": "Kategorija",
+    "chooseCategory": "Agħżel kategorija",
+    "text": "Dettalji (mhux obbligatorju)",
+    "textHint": "Sa 2000 karattru. Tinkludix informazzjoni personali.",
+    "website": "Sit web",
+    "submit": "Ibgħat rapport",
+    "submitting": "Qed jintbagħat…",
+    "successTitle": "Rapport irċevut",
+    "successBody": "Grazzi. Ir-referenza tiegħek hija {reference}. Il-persunal muniċipali se jirrevediha qabel ma tidher fuq il-mappa pubblika.",
+    "failed": "Ir-rapport ma setax jintbagħat. Iċċekkja d-dettalji u erġa' pprova.",
+    "rateLimited": "Wisq rapporti minn din il-konnessjoni. Stenna minuta u erġa' pprova.",
+    "railLabel": "Rapport taċ-ċittadin",
+    "moderationLabel": "Moderazzjoni",
+    "moderationNote": "Reviżjoni tal-persunal qabel il-pubblikazzjoni",
+    "privacyLabel": "Data personali",
+    "privacyNote": "Ma nġabret l-ebda data"
   }
 }

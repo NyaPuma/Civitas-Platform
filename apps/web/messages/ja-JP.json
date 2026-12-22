@@ -95,7 +95,7 @@
     "events": "イベント",
     "alerts": "警報",
     "roads": "道路",
-    "suggest": "Report a problem"
+    "suggest": "問題を報告"
   },
   "home": {
     "unknownMunicipalityHint": "このアドレスはどの自治体にも紐付けられていません。URL を確認するか、自治体の管理者に連絡してください。",
@@ -170,17 +170,17 @@
     "resourceAssigned": "リソースを割り当てました",
     "resourceRemoved": "リソースを解除しました",
     "sources": {
-      "staff": "Municipal staff",
-      "publicReport": "Citizen report"
+      "staff": "自治体職員",
+      "publicReport": "市民からの報告"
     },
     "reportCategories": {
-      "pothole": "Pothole",
-      "lighting": "Lighting",
-      "waste": "Waste",
-      "signage": "Signage",
-      "vegetation": "Vegetation",
-      "obstacle": "Obstacle",
-      "other": "Other"
+      "pothole": "道路の穴",
+      "lighting": "照明",
+      "waste": "ごみ",
+      "signage": "標識",
+      "vegetation": "植栽",
+      "obstacle": "障害物",
+      "other": "その他"
     },
     "pointMapLabel": "Map for choosing the incident location",
     "clearPoint": "Clear point"
@@ -626,24 +626,24 @@
     "mapLink": "地図で見る"
   },
   "suggest": {
-    "title": "Report a problem",
-    "body": "Click the map to mark where the problem is, choose a category and send the report. Municipal staff review every report before it appears on the public map.",
-    "mapLabel": "Map for choosing the problem location",
-    "category": "Category",
-    "chooseCategory": "Choose a category",
-    "text": "Details (optional)",
-    "textHint": "Up to 2000 characters. Do not include personal information.",
-    "website": "Website",
-    "submit": "Send report",
-    "submitting": "Sending…",
-    "successTitle": "Report received",
-    "successBody": "Thank you. Your reference is {reference}. Municipal staff will review it before it appears on the public map.",
-    "failed": "The report could not be sent. Check the details and try again.",
-    "rateLimited": "Too many reports from this connection. Wait a minute and try again.",
-    "railLabel": "Citizen report",
-    "moderationLabel": "Moderation",
-    "moderationNote": "Staff review before publication",
-    "privacyLabel": "Personal data",
-    "privacyNote": "None collected"
+    "title": "問題を報告",
+    "body": "地図をクリックして問題の場所を示し、カテゴリを選んで報告を送信してください。自治体職員がすべての報告を確認してから、公開地図に表示されます。",
+    "mapLabel": "問題の場所を選ぶ地図",
+    "category": "カテゴリ",
+    "chooseCategory": "カテゴリを選択",
+    "text": "詳細（任意）",
+    "textHint": "2000文字以内。個人情報を含めないでください。",
+    "website": "ウェブサイト",
+    "submit": "報告を送信",
+    "submitting": "送信中…",
+    "successTitle": "報告を受け付けました",
+    "successBody": "ありがとうございます。参照番号は {reference} です。自治体職員が確認した後、公開地図に表示されます。",
+    "failed": "報告を送信できませんでした。内容を確認して、もう一度お試しください。",
+    "rateLimited": "この接続からの報告が多すぎます。1分待ってから、もう一度お試しください。",
+    "railLabel": "市民からの報告",
+    "moderationLabel": "モデレーション",
+    "moderationNote": "公開前に職員が確認",
+    "privacyLabel": "個人情報",
+    "privacyNote": "収集していません"
   }
 }

@@ -95,7 +95,7 @@
     "events": "ღონისძიებები",
     "alerts": "გაფრთხილებები",
     "roads": "გზები",
-    "suggest": "Report a problem"
+    "suggest": "პრობლემის შეტყობინება"
   },
   "home": {
     "unknownMunicipalityHint": "ეს მისამართი არცერთ მუნიციპალიტეტს არ უკავშირდება. შეამოწმეთ URL ან დაუკავშირდით მუნიციპალურ ადმინისტრატორს.",
@@ -170,17 +170,17 @@
     "resourceAssigned": "რესურსი მიბმულია",
     "resourceRemoved": "რესურსი მოცილებულია",
     "sources": {
-      "staff": "Municipal staff",
-      "publicReport": "Citizen report"
+      "staff": "მუნიციპალიტეტის თანამშრომლები",
+      "publicReport": "მოქალაქის შეტყობინება"
     },
     "reportCategories": {
-      "pothole": "Pothole",
-      "lighting": "Lighting",
-      "waste": "Waste",
-      "signage": "Signage",
-      "vegetation": "Vegetation",
-      "obstacle": "Obstacle",
-      "other": "Other"
+      "pothole": "გზის ორმო",
+      "lighting": "განათება",
+      "waste": "ნარჩენები",
+      "signage": "ნიშნები",
+      "vegetation": "მცენარეულობა",
+      "obstacle": "დაბრკოლება",
+      "other": "სხვა"
     },
     "pointMapLabel": "Map for choosing the incident location",
     "clearPoint": "Clear point"
@@ -626,24 +626,24 @@
     "mapLink": "რუკაზე ნახვა"
   },
   "suggest": {
-    "title": "Report a problem",
-    "body": "Click the map to mark where the problem is, choose a category and send the report. Municipal staff review every report before it appears on the public map.",
-    "mapLabel": "Map for choosing the problem location",
-    "category": "Category",
-    "chooseCategory": "Choose a category",
-    "text": "Details (optional)",
-    "textHint": "Up to 2000 characters. Do not include personal information.",
-    "website": "Website",
-    "submit": "Send report",
-    "submitting": "Sending…",
-    "successTitle": "Report received",
-    "successBody": "Thank you. Your reference is {reference}. Municipal staff will review it before it appears on the public map.",
-    "failed": "The report could not be sent. Check the details and try again.",
-    "rateLimited": "Too many reports from this connection. Wait a minute and try again.",
-    "railLabel": "Citizen report",
-    "moderationLabel": "Moderation",
-    "moderationNote": "Staff review before publication",
-    "privacyLabel": "Personal data",
-    "privacyNote": "None collected"
+    "title": "პრობლემის შეტყობინება",
+    "body": "დააწკაპუნეთ რუკაზე პრობლემის ადგილის აღსანიშნავად, აირჩიეთ კატეგორია და გაგზავნეთ შეტყობინება. მუნიციპალიტეტის თანამშრომლები განიხილავენ ყველა შეტყობინებას, სანამ ის საჯარო რუკაზე გამოჩნდება.",
+    "mapLabel": "რუკა პრობლემის ადგილის ასარჩევად",
+    "category": "კატეგორია",
+    "chooseCategory": "აირჩიეთ კატეგორია",
+    "text": "დეტალები (არასავალდებულო)",
+    "textHint": "მაქსიმუმ 2000 სიმბოლო. ნუ მიუთითებთ პირად ინფორმაციას.",
+    "website": "ვებსაიტი",
+    "submit": "შეტყობინების გაგზავნა",
+    "submitting": "იგზავნება…",
+    "successTitle": "შეტყობინება მიღებულია",
+    "successBody": "გმადლობთ. თქვენი მითითებაა {reference}. მუნიციპალიტეტის თანამშრომლები განიხილავენ მას, სანამ საჯარო რუკაზე გამოჩნდება.",
+    "failed": "შეტყობინება ვერ გაიგზავნა. შეამოწმეთ დეტალები და სცადეთ ხელახლა.",
+    "rateLimited": "ამ კავშირიდან ძალიან ბევრი შეტყობინება გაიგზავნა. დაელოდეთ ერთი წუთი და სცადეთ ხელახლა.",
+    "railLabel": "მოქალაქის შეტყობინება",
+    "moderationLabel": "მოდერაცია",
+    "moderationNote": "თანამშრომლების განხილვა გამოქვეყნებამდე",
+    "privacyLabel": "პირადი მონაცემები",
+    "privacyNote": "არაფერი არ შეგროვდა"
   }
 }

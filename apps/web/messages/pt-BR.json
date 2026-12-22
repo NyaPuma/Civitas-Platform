@@ -95,7 +95,7 @@
     "events": "Eventos",
     "alerts": "Alertas",
     "roads": "Estradas",
-    "suggest": "Report a problem"
+    "suggest": "Relatar um problema"
   },
   "home": {
     "unknownMunicipalityHint": "Este endereço não está vinculado a um município. Verifique a URL ou entre em contato com o administrador municipal.",
@@ -170,17 +170,17 @@
     "resourceAssigned": "Recurso atribuído",
     "resourceRemoved": "Recurso removido",
     "sources": {
-      "staff": "Municipal staff",
-      "publicReport": "Citizen report"
+      "staff": "Equipe municipal",
+      "publicReport": "Relato de cidadão"
     },
     "reportCategories": {
-      "pothole": "Pothole",
-      "lighting": "Lighting",
-      "waste": "Waste",
-      "signage": "Signage",
-      "vegetation": "Vegetation",
-      "obstacle": "Obstacle",
-      "other": "Other"
+      "pothole": "Buraco na via",
+      "lighting": "Iluminação",
+      "waste": "Lixo",
+      "signage": "Sinalização",
+      "vegetation": "Vegetação",
+      "obstacle": "Obstáculo",
+      "other": "Outro"
     },
     "pointMapLabel": "Map for choosing the incident location",
     "clearPoint": "Clear point"
@@ -626,24 +626,24 @@
     "mapLink": "Ver no mapa"
   },
   "suggest": {
-    "title": "Report a problem",
-    "body": "Click the map to mark where the problem is, choose a category and send the report. Municipal staff review every report before it appears on the public map.",
-    "mapLabel": "Map for choosing the problem location",
-    "category": "Category",
-    "chooseCategory": "Choose a category",
-    "text": "Details (optional)",
-    "textHint": "Up to 2000 characters. Do not include personal information.",
-    "website": "Website",
-    "submit": "Send report",
-    "submitting": "Sending…",
-    "successTitle": "Report received",
-    "successBody": "Thank you. Your reference is {reference}. Municipal staff will review it before it appears on the public map.",
-    "failed": "The report could not be sent. Check the details and try again.",
-    "rateLimited": "Too many reports from this connection. Wait a minute and try again.",
-    "railLabel": "Citizen report",
-    "moderationLabel": "Moderation",
-    "moderationNote": "Staff review before publication",
-    "privacyLabel": "Personal data",
-    "privacyNote": "None collected"
+    "title": "Relatar um problema",
+    "body": "Clique no mapa para indicar onde está o problema, escolha uma categoria e envie o relato. A equipe municipal analisa cada relato antes de ele aparecer no mapa público.",
+    "mapLabel": "Mapa para escolher a localização do problema",
+    "category": "Categoria",
+    "chooseCategory": "Escolha uma categoria",
+    "text": "Detalhes (opcional)",
+    "textHint": "Até 2000 caracteres. Não inclua informações pessoais.",
+    "website": "Site",
+    "submit": "Enviar relato",
+    "submitting": "Enviando…",
+    "successTitle": "Relato recebido",
+    "successBody": "Obrigado. Sua referência é {reference}. A equipe municipal vai analisá-lo antes de ele aparecer no mapa público.",
+    "failed": "Não foi possível enviar o relato. Verifique os detalhes e tente novamente.",
+    "rateLimited": "Muitos relatos desta conexão. Aguarde um minuto e tente novamente.",
+    "railLabel": "Relato de cidadão",
+    "moderationLabel": "Moderação",
+    "moderationNote": "Análise da equipe antes da publicação",
+    "privacyLabel": "Dados pessoais",
+    "privacyNote": "Nenhum coletado"
   }
 }

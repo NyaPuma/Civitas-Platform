@@ -95,7 +95,7 @@
     "events": "Pasākumi",
     "alerts": "Brīdinājumi",
     "roads": "Ceļi",
-    "suggest": "Report a problem"
+    "suggest": "Ziņot par problēmu"
   },
   "home": {
     "unknownMunicipalityHint": "Šī adrese nav saistīta ar nevienu pašvaldību. Pārbaudiet URL vai sazinieties ar pašvaldības administratoru.",
@@ -170,17 +170,17 @@
     "resourceAssigned": "Resurss piešķirts",
     "resourceRemoved": "Resurss noņemts",
     "sources": {
-      "staff": "Municipal staff",
-      "publicReport": "Citizen report"
+      "staff": "Pašvaldības darbinieki",
+      "publicReport": "Pilsoņa ziņojums"
     },
     "reportCategories": {
-      "pothole": "Pothole",
-      "lighting": "Lighting",
-      "waste": "Waste",
-      "signage": "Signage",
-      "vegetation": "Vegetation",
-      "obstacle": "Obstacle",
-      "other": "Other"
+      "pothole": "Bedre ceļā",
+      "lighting": "Apgaismojums",
+      "waste": "Atkritumi",
+      "signage": "Zīmes",
+      "vegetation": "Veģetācija",
+      "obstacle": "Šķērslis",
+      "other": "Cits"
     },
     "pointMapLabel": "Map for choosing the incident location",
     "clearPoint": "Clear point"
@@ -626,24 +626,24 @@
     "mapLink": "Skatīt kartē"
   },
   "suggest": {
-    "title": "Report a problem",
-    "body": "Click the map to mark where the problem is, choose a category and send the report. Municipal staff review every report before it appears on the public map.",
-    "mapLabel": "Map for choosing the problem location",
-    "category": "Category",
-    "chooseCategory": "Choose a category",
-    "text": "Details (optional)",
-    "textHint": "Up to 2000 characters. Do not include personal information.",
-    "website": "Website",
-    "submit": "Send report",
-    "submitting": "Sending…",
-    "successTitle": "Report received",
-    "successBody": "Thank you. Your reference is {reference}. Municipal staff will review it before it appears on the public map.",
-    "failed": "The report could not be sent. Check the details and try again.",
-    "rateLimited": "Too many reports from this connection. Wait a minute and try again.",
-    "railLabel": "Citizen report",
-    "moderationLabel": "Moderation",
-    "moderationNote": "Staff review before publication",
-    "privacyLabel": "Personal data",
-    "privacyNote": "None collected"
+    "title": "Ziņot par problēmu",
+    "body": "Noklikšķiniet uz kartes, lai atzīmētu, kur ir problēma, izvēlieties kategoriju un nosūtiet ziņojumu. Pašvaldības darbinieki izskata katru ziņojumu, pirms tas parādās publiskajā kartē.",
+    "mapLabel": "Karte problēmas vietas izvēlei",
+    "category": "Kategorija",
+    "chooseCategory": "Izvēlieties kategoriju",
+    "text": "Informācija (neobligāti)",
+    "textHint": "Līdz 2000 rakstzīmēm. Neiekļaujiet personas informāciju.",
+    "website": "Tīmekļa vietne",
+    "submit": "Nosūtīt ziņojumu",
+    "submitting": "Sūta…",
+    "successTitle": "Ziņojums saņemts",
+    "successBody": "Paldies. Jūsu atsauce ir {reference}. Pašvaldības darbinieki to izskatīs, pirms tā parādīsies publiskajā kartē.",
+    "failed": "Ziņojumu neizdevās nosūtīt. Pārbaudiet informāciju un mēģiniet vēlreiz.",
+    "rateLimited": "Pārāk daudz ziņojumu no šī savienojuma. Pagaidiet minūti un mēģiniet vēlreiz.",
+    "railLabel": "Pilsoņa ziņojums",
+    "moderationLabel": "Moderācija",
+    "moderationNote": "Darbinieku pārbaude pirms publicēšanas",
+    "privacyLabel": "Personas dati",
+    "privacyNote": "Netiek vākti nekādi dati"
   }
 }

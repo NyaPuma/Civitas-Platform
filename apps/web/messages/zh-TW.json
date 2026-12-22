@@ -95,7 +95,7 @@
     "events": "活動",
     "alerts": "警報",
     "roads": "道路",
-    "suggest": "Report a problem"
+    "suggest": "回報問題"
   },
   "home": {
     "unknownMunicipalityHint": "此網址未連結至任何市鎮。請檢查 URL 或聯絡您的市政管理員。",
@@ -170,17 +170,17 @@
     "resourceAssigned": "已分配資源",
     "resourceRemoved": "已移除資源",
     "sources": {
-      "staff": "Municipal staff",
-      "publicReport": "Citizen report"
+      "staff": "市府人員",
+      "publicReport": "市民通報"
     },
     "reportCategories": {
-      "pothole": "Pothole",
-      "lighting": "Lighting",
-      "waste": "Waste",
-      "signage": "Signage",
-      "vegetation": "Vegetation",
-      "obstacle": "Obstacle",
-      "other": "Other"
+      "pothole": "路面坑洞",
+      "lighting": "路燈照明",
+      "waste": "垃圾",
+      "signage": "標誌牌",
+      "vegetation": "植被",
+      "obstacle": "障礙物",
+      "other": "其他"
     },
     "pointMapLabel": "Map for choosing the incident location",
     "clearPoint": "Clear point"
@@ -626,24 +626,24 @@
     "mapLink": "在地圖上查看"
   },
   "suggest": {
-    "title": "Report a problem",
-    "body": "Click the map to mark where the problem is, choose a category and send the report. Municipal staff review every report before it appears on the public map.",
-    "mapLabel": "Map for choosing the problem location",
-    "category": "Category",
-    "chooseCategory": "Choose a category",
-    "text": "Details (optional)",
-    "textHint": "Up to 2000 characters. Do not include personal information.",
-    "website": "Website",
-    "submit": "Send report",
-    "submitting": "Sending…",
-    "successTitle": "Report received",
-    "successBody": "Thank you. Your reference is {reference}. Municipal staff will review it before it appears on the public map.",
-    "failed": "The report could not be sent. Check the details and try again.",
-    "rateLimited": "Too many reports from this connection. Wait a minute and try again.",
-    "railLabel": "Citizen report",
-    "moderationLabel": "Moderation",
-    "moderationNote": "Staff review before publication",
-    "privacyLabel": "Personal data",
-    "privacyNote": "None collected"
+    "title": "回報問題",
+    "body": "在地圖上點選以標示問題位置，選擇類別並送出通報。市府人員會在通報顯示於公開地圖前進行審核。",
+    "mapLabel": "選擇問題位置的地圖",
+    "category": "類別",
+    "chooseCategory": "選擇類別",
+    "text": "詳細資料（選填）",
+    "textHint": "最多 2000 個字元。請勿包含個人資料。",
+    "website": "網站",
+    "submit": "送出通報",
+    "submitting": "傳送中…",
+    "successTitle": "已收到通報",
+    "successBody": "謝謝。您的參考編號是 {reference}。市府人員會在通報顯示於公開地圖前進行審核。",
+    "failed": "無法送出通報。請檢查詳細資料後再試一次。",
+    "rateLimited": "此連線送出的通報過多。請稍候一分鐘再試。",
+    "railLabel": "市民通報",
+    "moderationLabel": "審核",
+    "moderationNote": "發布前由人員審核",
+    "privacyLabel": "個人資料",
+    "privacyNote": "不收集"
   }
 }

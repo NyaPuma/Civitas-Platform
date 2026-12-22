@@ -95,7 +95,7 @@
     "events": "Acara",
     "alerts": "Peringatan",
     "roads": "Jalan",
-    "suggest": "Report a problem"
+    "suggest": "Laporkan masalah"
   },
   "home": {
     "unknownMunicipalityHint": "Alamat ini tidak tertaut ke kota mana pun. Periksa URL atau hubungi administrator kota Anda.",
@@ -170,17 +170,17 @@
     "resourceAssigned": "Sumber daya ditugaskan",
     "resourceRemoved": "Sumber daya dihapus",
     "sources": {
-      "staff": "Municipal staff",
-      "publicReport": "Citizen report"
+      "staff": "Petugas pemerintah kota",
+      "publicReport": "Laporan warga"
     },
     "reportCategories": {
-      "pothole": "Pothole",
-      "lighting": "Lighting",
-      "waste": "Waste",
-      "signage": "Signage",
-      "vegetation": "Vegetation",
-      "obstacle": "Obstacle",
-      "other": "Other"
+      "pothole": "Lubang jalan",
+      "lighting": "Penerangan",
+      "waste": "Sampah",
+      "signage": "Rambu-rambu",
+      "vegetation": "Vegetasi",
+      "obstacle": "Penghalang",
+      "other": "Lainnya"
     },
     "pointMapLabel": "Map for choosing the incident location",
     "clearPoint": "Clear point"
@@ -626,24 +626,24 @@
     "mapLink": "Lihat di peta"
   },
   "suggest": {
-    "title": "Report a problem",
-    "body": "Click the map to mark where the problem is, choose a category and send the report. Municipal staff review every report before it appears on the public map.",
-    "mapLabel": "Map for choosing the problem location",
-    "category": "Category",
-    "chooseCategory": "Choose a category",
-    "text": "Details (optional)",
-    "textHint": "Up to 2000 characters. Do not include personal information.",
-    "website": "Website",
-    "submit": "Send report",
-    "submitting": "Sending…",
-    "successTitle": "Report received",
-    "successBody": "Thank you. Your reference is {reference}. Municipal staff will review it before it appears on the public map.",
-    "failed": "The report could not be sent. Check the details and try again.",
-    "rateLimited": "Too many reports from this connection. Wait a minute and try again.",
-    "railLabel": "Citizen report",
-    "moderationLabel": "Moderation",
-    "moderationNote": "Staff review before publication",
-    "privacyLabel": "Personal data",
-    "privacyNote": "None collected"
+    "title": "Laporkan masalah",
+    "body": "Klik peta untuk menandai lokasi masalah, pilih kategori, lalu kirim laporan. Petugas pemerintah kota meninjau setiap laporan sebelum ditampilkan di peta publik.",
+    "mapLabel": "Peta untuk memilih lokasi masalah",
+    "category": "Kategori",
+    "chooseCategory": "Pilih kategori",
+    "text": "Detail (opsional)",
+    "textHint": "Maksimal 2000 karakter. Jangan sertakan informasi pribadi.",
+    "website": "Situs web",
+    "submit": "Kirim laporan",
+    "submitting": "Mengirim…",
+    "successTitle": "Laporan diterima",
+    "successBody": "Terima kasih. Referensi Anda adalah {reference}. Petugas pemerintah kota akan meninjaunya sebelum ditampilkan di peta publik.",
+    "failed": "Laporan tidak dapat dikirim. Periksa detailnya dan coba lagi.",
+    "rateLimited": "Terlalu banyak laporan dari koneksi ini. Tunggu satu menit dan coba lagi.",
+    "railLabel": "Laporan warga",
+    "moderationLabel": "Moderasi",
+    "moderationNote": "Peninjauan petugas sebelum publikasi",
+    "privacyLabel": "Data pribadi",
+    "privacyNote": "Tidak ada yang dikumpulkan"
   }
 }

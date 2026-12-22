@@ -95,7 +95,7 @@
     "events": "กิจกรรม",
     "alerts": "การแจ้งเตือน",
     "roads": "ถนน",
-    "suggest": "Report a problem"
+    "suggest": "รายงานปัญหา"
   },
   "home": {
     "unknownMunicipalityHint": "ที่อยู่นี้ไม่ได้เชื่อมโยงกับเทศบาล โปรดตรวจสอบ URL หรือติดต่อผู้ดูแลเทศบาลของคุณ",
@@ -170,17 +170,17 @@
     "resourceAssigned": "มอบหมายทรัพยากรแล้ว",
     "resourceRemoved": "นำทรัพยากรออกแล้ว",
     "sources": {
-      "staff": "Municipal staff",
-      "publicReport": "Citizen report"
+      "staff": "เจ้าหน้าที่เทศบาล",
+      "publicReport": "รายงานจากประชาชน"
     },
     "reportCategories": {
-      "pothole": "Pothole",
-      "lighting": "Lighting",
-      "waste": "Waste",
-      "signage": "Signage",
-      "vegetation": "Vegetation",
-      "obstacle": "Obstacle",
-      "other": "Other"
+      "pothole": "หลุมบนถนน",
+      "lighting": "ไฟฟ้าส่องสว่าง",
+      "waste": "ขยะ",
+      "signage": "ป้ายและเครื่องหมาย",
+      "vegetation": "พืชพรรณ",
+      "obstacle": "สิ่งกีดขวาง",
+      "other": "อื่น ๆ"
     },
     "pointMapLabel": "Map for choosing the incident location",
     "clearPoint": "Clear point"
@@ -626,24 +626,24 @@
     "mapLink": "ดูบนแผนที่"
   },
   "suggest": {
-    "title": "Report a problem",
-    "body": "Click the map to mark where the problem is, choose a category and send the report. Municipal staff review every report before it appears on the public map.",
-    "mapLabel": "Map for choosing the problem location",
-    "category": "Category",
-    "chooseCategory": "Choose a category",
-    "text": "Details (optional)",
-    "textHint": "Up to 2000 characters. Do not include personal information.",
-    "website": "Website",
-    "submit": "Send report",
-    "submitting": "Sending…",
-    "successTitle": "Report received",
-    "successBody": "Thank you. Your reference is {reference}. Municipal staff will review it before it appears on the public map.",
-    "failed": "The report could not be sent. Check the details and try again.",
-    "rateLimited": "Too many reports from this connection. Wait a minute and try again.",
-    "railLabel": "Citizen report",
-    "moderationLabel": "Moderation",
-    "moderationNote": "Staff review before publication",
-    "privacyLabel": "Personal data",
-    "privacyNote": "None collected"
+    "title": "รายงานปัญหา",
+    "body": "คลิกบนแผนที่เพื่อระบุตำแหน่งของปัญหา เลือกหมวดหมู่ แล้วส่งรายงาน เจ้าหน้าที่เทศบาลจะตรวจสอบทุกรายงานก่อนที่รายงานจะปรากฏบนแผนที่สาธารณะ",
+    "mapLabel": "แผนที่สำหรับเลือกตำแหน่งของปัญหา",
+    "category": "หมวดหมู่",
+    "chooseCategory": "เลือกหมวดหมู่",
+    "text": "รายละเอียด (ไม่บังคับ)",
+    "textHint": "ไม่เกิน 2000 ตัวอักษร อย่าใส่ข้อมูลส่วนบุคคล",
+    "website": "เว็บไซต์",
+    "submit": "ส่งรายงาน",
+    "submitting": "กำลังส่ง…",
+    "successTitle": "ได้รับรายงานแล้ว",
+    "successBody": "ขอบคุณ เลขที่อ้างอิงของคุณคือ {reference} เจ้าหน้าที่เทศบาลจะตรวจสอบก่อนที่รายงานจะปรากฏบนแผนที่สาธารณะ",
+    "failed": "ไม่สามารถส่งรายงานได้ ตรวจสอบรายละเอียดแล้วลองอีกครั้ง",
+    "rateLimited": "มีรายงานจากการเชื่อมต่อนี้มากเกินไป โปรดรอสักครู่แล้วลองอีกครั้ง",
+    "railLabel": "รายงานจากประชาชน",
+    "moderationLabel": "การกลั่นกรอง",
+    "moderationNote": "เจ้าหน้าที่ตรวจสอบก่อนเผยแพร่",
+    "privacyLabel": "ข้อมูลส่วนบุคคล",
+    "privacyNote": "ไม่มีการเก็บข้อมูล"
   }
 }

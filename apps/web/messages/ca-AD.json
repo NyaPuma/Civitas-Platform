@@ -95,7 +95,7 @@
     "events": "Esdeveniments",
     "alerts": "Alertes",
     "roads": "Carreteres",
-    "suggest": "Report a problem"
+    "suggest": "Notifica un problema"
   },
   "home": {
     "unknownMunicipalityHint": "Aquesta adreça no està vinculada a cap municipi. Comprova l'URL o contacta amb l'administrador municipal.",
@@ -170,17 +170,17 @@
     "resourceAssigned": "Recurs assignat",
     "resourceRemoved": "Recurs eliminat",
     "sources": {
-      "staff": "Municipal staff",
-      "publicReport": "Citizen report"
+      "staff": "Personal municipal",
+      "publicReport": "Informe ciutadà"
     },
     "reportCategories": {
-      "pothole": "Pothole",
-      "lighting": "Lighting",
-      "waste": "Waste",
-      "signage": "Signage",
-      "vegetation": "Vegetation",
-      "obstacle": "Obstacle",
-      "other": "Other"
+      "pothole": "Forat",
+      "lighting": "Enllumenat",
+      "waste": "Residus",
+      "signage": "Senyalització",
+      "vegetation": "Vegetació",
+      "obstacle": "Entrebanc",
+      "other": "Altres"
     },
     "pointMapLabel": "Map for choosing the incident location",
     "clearPoint": "Clear point"
@@ -626,24 +626,24 @@
     "mapLink": "Veure al mapa"
   },
   "suggest": {
-    "title": "Report a problem",
-    "body": "Click the map to mark where the problem is, choose a category and send the report. Municipal staff review every report before it appears on the public map.",
-    "mapLabel": "Map for choosing the problem location",
-    "category": "Category",
-    "chooseCategory": "Choose a category",
-    "text": "Details (optional)",
-    "textHint": "Up to 2000 characters. Do not include personal information.",
-    "website": "Website",
-    "submit": "Send report",
-    "submitting": "Sending…",
-    "successTitle": "Report received",
-    "successBody": "Thank you. Your reference is {reference}. Municipal staff will review it before it appears on the public map.",
-    "failed": "The report could not be sent. Check the details and try again.",
-    "rateLimited": "Too many reports from this connection. Wait a minute and try again.",
-    "railLabel": "Citizen report",
-    "moderationLabel": "Moderation",
-    "moderationNote": "Staff review before publication",
-    "privacyLabel": "Personal data",
-    "privacyNote": "None collected"
+    "title": "Notifica un problema",
+    "body": "Feu clic al mapa per marcar on és el problema, trieu una categoria i envieu l'informe. El personal municipal revisa cada informe abans que aparegui al mapa públic.",
+    "mapLabel": "Mapa per triar la ubicació del problema",
+    "category": "Categoria",
+    "chooseCategory": "Trieu una categoria",
+    "text": "Detalls (opcional)",
+    "textHint": "Fins a 2000 caràcters. No inclogueu informació personal.",
+    "website": "Lloc web",
+    "submit": "Envia l'informe",
+    "submitting": "S'està enviant…",
+    "successTitle": "Informe rebut",
+    "successBody": "Gràcies. La vostra referència és {reference}. El personal municipal el revisarà abans que aparegui al mapa públic.",
+    "failed": "No s'ha pogut enviar l'informe. Comproveu les dades i torneu-ho a provar.",
+    "rateLimited": "Massa informes des d'aquesta connexió. Espereu un minut i torneu-ho a provar.",
+    "railLabel": "Informe ciutadà",
+    "moderationLabel": "Moderació",
+    "moderationNote": "Revisió del personal abans de la publicació",
+    "privacyLabel": "Dades personals",
+    "privacyNote": "No se'n recullen"
   }
 }

@@ -95,7 +95,7 @@
     "events": "Події",
     "alerts": "Оповіщення",
     "roads": "Дороги",
-    "suggest": "Report a problem"
+    "suggest": "Повідомити про проблему"
   },
   "home": {
     "unknownMunicipalityHint": "Ця адреса не повʼязана з муніципалітетом. Перевірте URL-адресу або зверніться до адміністратора муніципалітету.",
@@ -170,17 +170,17 @@
     "resourceAssigned": "Ресурс призначено",
     "resourceRemoved": "Ресурс вилучено",
     "sources": {
-      "staff": "Municipal staff",
-      "publicReport": "Citizen report"
+      "staff": "Працівники муніципалітету",
+      "publicReport": "Звернення громадянина"
     },
     "reportCategories": {
-      "pothole": "Pothole",
-      "lighting": "Lighting",
-      "waste": "Waste",
-      "signage": "Signage",
-      "vegetation": "Vegetation",
-      "obstacle": "Obstacle",
-      "other": "Other"
+      "pothole": "Яма на дорозі",
+      "lighting": "Освітлення",
+      "waste": "Сміття",
+      "signage": "Дорожні знаки",
+      "vegetation": "Рослинність",
+      "obstacle": "Перешкода",
+      "other": "Інше"
     },
     "pointMapLabel": "Map for choosing the incident location",
     "clearPoint": "Clear point"
@@ -626,24 +626,24 @@
     "mapLink": "Переглянути на карті"
   },
   "suggest": {
-    "title": "Report a problem",
-    "body": "Click the map to mark where the problem is, choose a category and send the report. Municipal staff review every report before it appears on the public map.",
-    "mapLabel": "Map for choosing the problem location",
-    "category": "Category",
-    "chooseCategory": "Choose a category",
-    "text": "Details (optional)",
-    "textHint": "Up to 2000 characters. Do not include personal information.",
-    "website": "Website",
-    "submit": "Send report",
-    "submitting": "Sending…",
-    "successTitle": "Report received",
-    "successBody": "Thank you. Your reference is {reference}. Municipal staff will review it before it appears on the public map.",
-    "failed": "The report could not be sent. Check the details and try again.",
-    "rateLimited": "Too many reports from this connection. Wait a minute and try again.",
-    "railLabel": "Citizen report",
-    "moderationLabel": "Moderation",
-    "moderationNote": "Staff review before publication",
-    "privacyLabel": "Personal data",
-    "privacyNote": "None collected"
+    "title": "Повідомити про проблему",
+    "body": "Натисніть на карту, щоб позначити місце проблеми, виберіть категорію та надішліть повідомлення. Працівники муніципалітету перевіряють кожне повідомлення, перш ніж воно з'явиться на публічній карті.",
+    "mapLabel": "Карта для вибору місця проблеми",
+    "category": "Категорія",
+    "chooseCategory": "Виберіть категорію",
+    "text": "Подробиці (необов'язково)",
+    "textHint": "До 2000 символів. Не вказуйте персональні дані.",
+    "website": "Вебсайт",
+    "submit": "Надіслати повідомлення",
+    "submitting": "Надсилання…",
+    "successTitle": "Повідомлення отримано",
+    "successBody": "Дякуємо. Ваш номер звернення: {reference}. Працівники муніципалітету перевірять його, перш ніж воно з'явиться на публічній карті.",
+    "failed": "Не вдалося надіслати повідомлення. Перевірте дані та спробуйте ще раз.",
+    "rateLimited": "Забагато повідомлень із цього з'єднання. Зачекайте хвилину та спробуйте ще раз.",
+    "railLabel": "Звернення громадянина",
+    "moderationLabel": "Модерація",
+    "moderationNote": "Перевірка працівниками перед публікацією",
+    "privacyLabel": "Персональні дані",
+    "privacyNote": "Не збираються"
   }
 }

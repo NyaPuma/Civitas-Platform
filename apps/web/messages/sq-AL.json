@@ -95,7 +95,7 @@
     "events": "Ngjarje",
     "alerts": "Njoftime",
     "roads": "Rrugë",
-    "suggest": "Report a problem"
+    "suggest": "Raporto një problem"
   },
   "home": {
     "unknownMunicipalityHint": "Kjo adresë nuk është e lidhur me ndonjë bashki. Kontrolloni URL-në ose kontaktoni administratorin e bashkisë.",
@@ -170,17 +170,17 @@
     "resourceAssigned": "Burimi u caktua",
     "resourceRemoved": "Burimi u hoq",
     "sources": {
-      "staff": "Municipal staff",
-      "publicReport": "Citizen report"
+      "staff": "Stafi bashkiak",
+      "publicReport": "Raport i qytetarit"
     },
     "reportCategories": {
-      "pothole": "Pothole",
-      "lighting": "Lighting",
-      "waste": "Waste",
-      "signage": "Signage",
-      "vegetation": "Vegetation",
-      "obstacle": "Obstacle",
-      "other": "Other"
+      "pothole": "Gropë në rrugë",
+      "lighting": "Ndriçim",
+      "waste": "Mbeturina",
+      "signage": "Sinjalistikë",
+      "vegetation": "Bimësi",
+      "obstacle": "Pengesë",
+      "other": "Tjetër"
     },
     "pointMapLabel": "Map for choosing the incident location",
     "clearPoint": "Clear point"
@@ -626,24 +626,24 @@
     "mapLink": "Shiko në hartë"
   },
   "suggest": {
-    "title": "Report a problem",
-    "body": "Click the map to mark where the problem is, choose a category and send the report. Municipal staff review every report before it appears on the public map.",
-    "mapLabel": "Map for choosing the problem location",
-    "category": "Category",
-    "chooseCategory": "Choose a category",
-    "text": "Details (optional)",
-    "textHint": "Up to 2000 characters. Do not include personal information.",
-    "website": "Website",
-    "submit": "Send report",
-    "submitting": "Sending…",
-    "successTitle": "Report received",
-    "successBody": "Thank you. Your reference is {reference}. Municipal staff will review it before it appears on the public map.",
-    "failed": "The report could not be sent. Check the details and try again.",
-    "rateLimited": "Too many reports from this connection. Wait a minute and try again.",
-    "railLabel": "Citizen report",
-    "moderationLabel": "Moderation",
-    "moderationNote": "Staff review before publication",
-    "privacyLabel": "Personal data",
-    "privacyNote": "None collected"
+    "title": "Raporto një problem",
+    "body": "Klikoni në hartë për të shënuar vendndodhjen e problemit, zgjidhni një kategori dhe dërgoni raportin. Stafi bashkiak shqyrton çdo raport përpara se ai të shfaqet në hartën publike.",
+    "mapLabel": "Hartë për zgjedhjen e vendndodhjes së problemit",
+    "category": "Kategoria",
+    "chooseCategory": "Zgjidhni një kategori",
+    "text": "Detaje (opsionale)",
+    "textHint": "Deri në 2000 karaktere. Mos përfshini të dhëna personale.",
+    "website": "Faqja e internetit",
+    "submit": "Dërgo raportin",
+    "submitting": "Po dërgohet…",
+    "successTitle": "Raporti u prit",
+    "successBody": "Faleminderit. Referenca juaj është {reference}. Stafi bashkiak do ta shqyrtojë përpara se ai të shfaqet në hartën publike.",
+    "failed": "Raporti nuk mund të dërgohej. Kontrolloni detajet dhe provoni përsëri.",
+    "rateLimited": "Shumë raporte nga kjo lidhje. Prisni një minutë dhe provoni përsëri.",
+    "railLabel": "Raport i qytetarit",
+    "moderationLabel": "Moderim",
+    "moderationNote": "Shqyrtim nga stafi përpara publikimit",
+    "privacyLabel": "Të dhëna personale",
+    "privacyNote": "Nuk mblidhen"
   }
 }

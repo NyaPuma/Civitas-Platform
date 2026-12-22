@@ -95,7 +95,7 @@
     "events": "Renginiai",
     "alerts": "Įspėjimai",
     "roads": "Keliai",
-    "suggest": "Report a problem"
+    "suggest": "Pranešti apie problemą"
   },
   "home": {
     "unknownMunicipalityHint": "Šis adresas nesusietas su jokia savivaldybe. Patikrinkite URL arba susisiekite su savivaldybės administratoriumi.",
@@ -170,17 +170,17 @@
     "resourceAssigned": "Išteklius priskirtas",
     "resourceRemoved": "Išteklius pašalintas",
     "sources": {
-      "staff": "Municipal staff",
-      "publicReport": "Citizen report"
+      "staff": "Savivaldybės darbuotojai",
+      "publicReport": "Piliečio pranešimas"
     },
     "reportCategories": {
-      "pothole": "Pothole",
-      "lighting": "Lighting",
-      "waste": "Waste",
-      "signage": "Signage",
-      "vegetation": "Vegetation",
-      "obstacle": "Obstacle",
-      "other": "Other"
+      "pothole": "Duobė kelyje",
+      "lighting": "Apšvietimas",
+      "waste": "Atliekos",
+      "signage": "Ženklai",
+      "vegetation": "Augmenija",
+      "obstacle": "Kliūtis",
+      "other": "Kita"
     },
     "pointMapLabel": "Map for choosing the incident location",
     "clearPoint": "Clear point"
@@ -626,24 +626,24 @@
     "mapLink": "Žiūrėti žemėlapyje"
   },
   "suggest": {
-    "title": "Report a problem",
-    "body": "Click the map to mark where the problem is, choose a category and send the report. Municipal staff review every report before it appears on the public map.",
-    "mapLabel": "Map for choosing the problem location",
-    "category": "Category",
-    "chooseCategory": "Choose a category",
-    "text": "Details (optional)",
-    "textHint": "Up to 2000 characters. Do not include personal information.",
-    "website": "Website",
-    "submit": "Send report",
-    "submitting": "Sending…",
-    "successTitle": "Report received",
-    "successBody": "Thank you. Your reference is {reference}. Municipal staff will review it before it appears on the public map.",
-    "failed": "The report could not be sent. Check the details and try again.",
-    "rateLimited": "Too many reports from this connection. Wait a minute and try again.",
-    "railLabel": "Citizen report",
-    "moderationLabel": "Moderation",
-    "moderationNote": "Staff review before publication",
-    "privacyLabel": "Personal data",
-    "privacyNote": "None collected"
+    "title": "Pranešti apie problemą",
+    "body": "Spustelėkite žemėlapyje, kad pažymėtumėte, kur yra problema, pasirinkite kategoriją ir išsiųskite pranešimą. Savivaldybės darbuotojai peržiūri kiekvieną pranešimą, prieš jam atsirandant viešajame žemėlapyje.",
+    "mapLabel": "Žemėlapis problemos vietai pasirinkti",
+    "category": "Kategorija",
+    "chooseCategory": "Pasirinkite kategoriją",
+    "text": "Išsami informacija (neprivaloma)",
+    "textHint": "Iki 2000 simbolių. Nenurodykite asmeninės informacijos.",
+    "website": "Svetainė",
+    "submit": "Siųsti pranešimą",
+    "submitting": "Siunčiama…",
+    "successTitle": "Pranešimas gautas",
+    "successBody": "Dėkojame. Jūsų nuoroda yra {reference}. Savivaldybės darbuotojai ją peržiūrės, prieš jai atsirandant viešajame žemėlapyje.",
+    "failed": "Pranešimo išsiųsti nepavyko. Patikrinkite informaciją ir bandykite dar kartą.",
+    "rateLimited": "Per daug pranešimų iš šio ryšio. Palaukite minutę ir bandykite dar kartą.",
+    "railLabel": "Piliečio pranešimas",
+    "moderationLabel": "Moderavimas",
+    "moderationNote": "Darbuotojų peržiūra prieš paskelbimą",
+    "privacyLabel": "Asmens duomenys",
+    "privacyNote": "Nerenkama jokių duomenų"
   }
 }

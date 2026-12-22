@@ -95,7 +95,7 @@
     "events": "אירועים",
     "alerts": "התראות",
     "roads": "כבישים",
-    "suggest": "Report a problem"
+    "suggest": "דיווח על בעיה"
   },
   "home": {
     "unknownMunicipalityHint": "הכתובת הזו אינה משויכת לרשות מקומית. בדקו את הכתובת או פנו למנהל הרשות המקומית.",
@@ -170,17 +170,17 @@
     "resourceAssigned": "משאב הוקצה",
     "resourceRemoved": "משאב הוסר",
     "sources": {
-      "staff": "Municipal staff",
-      "publicReport": "Citizen report"
+      "staff": "צוות העירייה",
+      "publicReport": "דיווח אזרח"
     },
     "reportCategories": {
-      "pothole": "Pothole",
-      "lighting": "Lighting",
-      "waste": "Waste",
-      "signage": "Signage",
-      "vegetation": "Vegetation",
-      "obstacle": "Obstacle",
-      "other": "Other"
+      "pothole": "בור בכביש",
+      "lighting": "תאורה",
+      "waste": "פסולת",
+      "signage": "שילוט",
+      "vegetation": "צמחייה",
+      "obstacle": "מכשול",
+      "other": "אחר"
     },
     "pointMapLabel": "Map for choosing the incident location",
     "clearPoint": "Clear point"
@@ -626,24 +626,24 @@
     "mapLink": "צפייה במפה"
   },
   "suggest": {
-    "title": "Report a problem",
-    "body": "Click the map to mark where the problem is, choose a category and send the report. Municipal staff review every report before it appears on the public map.",
-    "mapLabel": "Map for choosing the problem location",
-    "category": "Category",
-    "chooseCategory": "Choose a category",
-    "text": "Details (optional)",
-    "textHint": "Up to 2000 characters. Do not include personal information.",
-    "website": "Website",
-    "submit": "Send report",
-    "submitting": "Sending…",
-    "successTitle": "Report received",
-    "successBody": "Thank you. Your reference is {reference}. Municipal staff will review it before it appears on the public map.",
-    "failed": "The report could not be sent. Check the details and try again.",
-    "rateLimited": "Too many reports from this connection. Wait a minute and try again.",
-    "railLabel": "Citizen report",
-    "moderationLabel": "Moderation",
-    "moderationNote": "Staff review before publication",
-    "privacyLabel": "Personal data",
-    "privacyNote": "None collected"
+    "title": "דיווח על בעיה",
+    "body": "לחצו על המפה כדי לסמן היכן הבעיה, בחרו קטגוריה ושלחו את הדיווח. צוות העירייה בודק כל דיווח לפני שהוא מופיע במפה הציבורית.",
+    "mapLabel": "מפה לבחירת מיקום הבעיה",
+    "category": "קטגוריה",
+    "chooseCategory": "בחרו קטגוריה",
+    "text": "פרטים (אופציונלי)",
+    "textHint": "עד 2000 תווים. אין לכלול מידע אישי.",
+    "website": "אתר אינטרנט",
+    "submit": "שליחת הדיווח",
+    "submitting": "שולח…",
+    "successTitle": "הדיווח התקבל",
+    "successBody": "תודה. מספר האסמכתא שלכם הוא {reference}. צוות העירייה יבדוק אותו לפני שהוא יופיע במפה הציבורית.",
+    "failed": "לא ניתן היה לשלוח את הדיווח. בדקו את הפרטים ונסו שוב.",
+    "rateLimited": "יותר מדי דיווחים מחיבור זה. המתינו דקה ונסו שוב.",
+    "railLabel": "דיווח אזרח",
+    "moderationLabel": "מודרציה",
+    "moderationNote": "בדיקת צוות לפני פרסום",
+    "privacyLabel": "מידע אישי",
+    "privacyNote": "לא נאסף"
   }
 }

@@ -95,7 +95,7 @@
     "events": "Tədbirlər",
     "alerts": "Xəbərdarlıqlar",
     "roads": "Yollar",
-    "suggest": "Report a problem"
+    "suggest": "Problemi bildirin"
   },
   "home": {
     "unknownMunicipalityHint": "Bu ünvan heç bir bələdiyyəyə bağlı deyil. URL-i yoxlayın və ya bələdiyyə administratorunuzla əlaqə saxlayın.",
@@ -170,17 +170,17 @@
     "resourceAssigned": "Resurs təyin edildi",
     "resourceRemoved": "Resurs çıxarıldı",
     "sources": {
-      "staff": "Municipal staff",
-      "publicReport": "Citizen report"
+      "staff": "Bələdiyyə əməkdaşları",
+      "publicReport": "Vətəndaş hesabatı"
     },
     "reportCategories": {
-      "pothole": "Pothole",
-      "lighting": "Lighting",
-      "waste": "Waste",
-      "signage": "Signage",
-      "vegetation": "Vegetation",
-      "obstacle": "Obstacle",
-      "other": "Other"
+      "pothole": "Yol çuxuru",
+      "lighting": "İşıqlandırma",
+      "waste": "Tullantılar",
+      "signage": "Nişanlar",
+      "vegetation": "Bitki örtüyü",
+      "obstacle": "Maneə",
+      "other": "Digər"
     },
     "pointMapLabel": "Map for choosing the incident location",
     "clearPoint": "Clear point"
@@ -626,24 +626,24 @@
     "mapLink": "Xəritədə bax"
   },
   "suggest": {
-    "title": "Report a problem",
-    "body": "Click the map to mark where the problem is, choose a category and send the report. Municipal staff review every report before it appears on the public map.",
-    "mapLabel": "Map for choosing the problem location",
-    "category": "Category",
-    "chooseCategory": "Choose a category",
-    "text": "Details (optional)",
-    "textHint": "Up to 2000 characters. Do not include personal information.",
-    "website": "Website",
-    "submit": "Send report",
-    "submitting": "Sending…",
-    "successTitle": "Report received",
-    "successBody": "Thank you. Your reference is {reference}. Municipal staff will review it before it appears on the public map.",
-    "failed": "The report could not be sent. Check the details and try again.",
-    "rateLimited": "Too many reports from this connection. Wait a minute and try again.",
-    "railLabel": "Citizen report",
-    "moderationLabel": "Moderation",
-    "moderationNote": "Staff review before publication",
-    "privacyLabel": "Personal data",
-    "privacyNote": "None collected"
+    "title": "Problemi bildirin",
+    "body": "Problemin olduğu yeri qeyd etmək üçün xəritəyə klikləyin, kateqoriya seçin və hesabatı göndərin. Bələdiyyə əməkdaşları hər hesabatı ictimai xəritədə görünməzdən əvvəl yoxlayır.",
+    "mapLabel": "Problemin yerini seçmək üçün xəritə",
+    "category": "Kateqoriya",
+    "chooseCategory": "Kateqoriya seçin",
+    "text": "Təfərrüatlar (istəyə bağlı)",
+    "textHint": "2000 simvola qədər. Şəxsi məlumat daxil etməyin.",
+    "website": "Veb sayt",
+    "submit": "Hesabatı göndər",
+    "submitting": "Göndərilir…",
+    "successTitle": "Hesabat qəbul edildi",
+    "successBody": "Təşəkkür edirik. İstinad nömrəniz: {reference}. Bələdiyyə əməkdaşları onu ictimai xəritədə görünməzdən əvvəl yoxlayacaq.",
+    "failed": "Hesabatı göndərmək mümkün olmadı. Məlumatları yoxlayın və yenidən cəhd edin.",
+    "rateLimited": "Bu bağlantıdan çox sayda hesabat göndərildi. Bir dəqiqə gözləyin və yenidən cəhd edin.",
+    "railLabel": "Vətəndaş hesabatı",
+    "moderationLabel": "Moderasiya",
+    "moderationNote": "Dərc etməzdən əvvəl əməkdaşlar yoxlayır",
+    "privacyLabel": "Şəxsi məlumatlar",
+    "privacyNote": "Heç bir məlumat toplanmır"
   }
 }

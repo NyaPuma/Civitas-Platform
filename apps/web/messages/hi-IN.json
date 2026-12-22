@@ -95,7 +95,7 @@
     "events": "कार्यक्रम",
     "alerts": "चेतावनियाँ",
     "roads": "सड़कें",
-    "suggest": "Report a problem"
+    "suggest": "समस्या की रिपोर्ट करें"
   },
   "home": {
     "unknownMunicipalityHint": "यह पता किसी नगरपालिका से जुड़ा नहीं है। URL जाँचें या अपने नगरपालिका प्रशासक से संपर्क करें।",
@@ -170,17 +170,17 @@
     "resourceAssigned": "संसाधन आवंटित",
     "resourceRemoved": "संसाधन हटाया गया",
     "sources": {
-      "staff": "Municipal staff",
-      "publicReport": "Citizen report"
+      "staff": "नगरपालिका कर्मचारी",
+      "publicReport": "नागरिक रिपोर्ट"
     },
     "reportCategories": {
-      "pothole": "Pothole",
-      "lighting": "Lighting",
-      "waste": "Waste",
-      "signage": "Signage",
-      "vegetation": "Vegetation",
-      "obstacle": "Obstacle",
-      "other": "Other"
+      "pothole": "गड्ढा",
+      "lighting": "प्रकाश व्यवस्था",
+      "waste": "कचरा",
+      "signage": "साइनबोर्ड",
+      "vegetation": "वनस्पति",
+      "obstacle": "बाधा",
+      "other": "अन्य"
     },
     "pointMapLabel": "Map for choosing the incident location",
     "clearPoint": "Clear point"
@@ -626,24 +626,24 @@
     "mapLink": "मानचित्र पर देखें"
   },
   "suggest": {
-    "title": "Report a problem",
-    "body": "Click the map to mark where the problem is, choose a category and send the report. Municipal staff review every report before it appears on the public map.",
-    "mapLabel": "Map for choosing the problem location",
-    "category": "Category",
-    "chooseCategory": "Choose a category",
-    "text": "Details (optional)",
-    "textHint": "Up to 2000 characters. Do not include personal information.",
-    "website": "Website",
-    "submit": "Send report",
-    "submitting": "Sending…",
-    "successTitle": "Report received",
-    "successBody": "Thank you. Your reference is {reference}. Municipal staff will review it before it appears on the public map.",
-    "failed": "The report could not be sent. Check the details and try again.",
-    "rateLimited": "Too many reports from this connection. Wait a minute and try again.",
-    "railLabel": "Citizen report",
-    "moderationLabel": "Moderation",
-    "moderationNote": "Staff review before publication",
-    "privacyLabel": "Personal data",
-    "privacyNote": "None collected"
+    "title": "समस्या की रिपोर्ट करें",
+    "body": "समस्या कहाँ है यह चिह्नित करने के लिए मानचित्र पर क्लिक करें, श्रेणी चुनें और रिपोर्ट भेजें। सार्वजनिक मानचित्र पर दिखने से पहले नगरपालिका कर्मचारी हर रिपोर्ट की समीक्षा करते हैं।",
+    "mapLabel": "समस्या का स्थान चुनने के लिए मानचित्र",
+    "category": "श्रेणी",
+    "chooseCategory": "श्रेणी चुनें",
+    "text": "विवरण (वैकल्पिक)",
+    "textHint": "अधिकतम 2000 अक्षर। व्यक्तिगत जानकारी शामिल न करें।",
+    "website": "वेबसाइट",
+    "submit": "रिपोर्ट भेजें",
+    "submitting": "भेजा जा रहा है…",
+    "successTitle": "रिपोर्ट प्राप्त हुई",
+    "successBody": "धन्यवाद। आपका संदर्भ {reference} है। सार्वजनिक मानचित्र पर दिखने से पहले नगरपालिका कर्मचारी इसकी समीक्षा करेंगे।",
+    "failed": "रिपोर्ट भेजी नहीं जा सकी। विवरण जाँचें और फिर से प्रयास करें।",
+    "rateLimited": "इस कनेक्शन से बहुत अधिक रिपोर्ट भेजी गईं। एक मिनट रुकें और फिर से प्रयास करें।",
+    "railLabel": "नागरिक रिपोर्ट",
+    "moderationLabel": "मॉडरेशन",
+    "moderationNote": "प्रकाशन से पहले कर्मचारियों की समीक्षा",
+    "privacyLabel": "व्यक्तिगत डेटा",
+    "privacyNote": "कोई डेटा एकत्र नहीं किया गया"
   }
 }

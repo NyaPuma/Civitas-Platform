@@ -95,7 +95,7 @@
     "events": "Begivenheder",
     "alerts": "Advarsler",
     "roads": "Veje",
-    "suggest": "Report a problem"
+    "suggest": "Rapporter et problem"
   },
   "home": {
     "unknownMunicipalityHint": "Denne adresse er ikke knyttet til en kommune. Kontrollér webadressen, eller kontakt din kommunale administrator.",
@@ -170,17 +170,17 @@
     "resourceAssigned": "Ressource tildelt",
     "resourceRemoved": "Ressource fjernet",
     "sources": {
-      "staff": "Municipal staff",
-      "publicReport": "Citizen report"
+      "staff": "Kommunens medarbejdere",
+      "publicReport": "Borgerrapport"
     },
     "reportCategories": {
-      "pothole": "Pothole",
-      "lighting": "Lighting",
-      "waste": "Waste",
-      "signage": "Signage",
-      "vegetation": "Vegetation",
-      "obstacle": "Obstacle",
-      "other": "Other"
+      "pothole": "Hul i vejen",
+      "lighting": "Belysning",
+      "waste": "Affald",
+      "signage": "Skiltning",
+      "vegetation": "Bevoksning",
+      "obstacle": "Forhindring",
+      "other": "Andet"
     },
     "pointMapLabel": "Map for choosing the incident location",
     "clearPoint": "Clear point"
@@ -626,24 +626,24 @@
     "mapLink": "Se på kortet"
   },
   "suggest": {
-    "title": "Report a problem",
-    "body": "Click the map to mark where the problem is, choose a category and send the report. Municipal staff review every report before it appears on the public map.",
-    "mapLabel": "Map for choosing the problem location",
-    "category": "Category",
-    "chooseCategory": "Choose a category",
-    "text": "Details (optional)",
-    "textHint": "Up to 2000 characters. Do not include personal information.",
-    "website": "Website",
-    "submit": "Send report",
-    "submitting": "Sending…",
-    "successTitle": "Report received",
-    "successBody": "Thank you. Your reference is {reference}. Municipal staff will review it before it appears on the public map.",
-    "failed": "The report could not be sent. Check the details and try again.",
-    "rateLimited": "Too many reports from this connection. Wait a minute and try again.",
-    "railLabel": "Citizen report",
-    "moderationLabel": "Moderation",
-    "moderationNote": "Staff review before publication",
-    "privacyLabel": "Personal data",
-    "privacyNote": "None collected"
+    "title": "Rapporter et problem",
+    "body": "Klik på kortet for at markere, hvor problemet er, vælg en kategori, og send rapporten. Kommunens medarbejdere gennemgår hver rapport, før den vises på det offentlige kort.",
+    "mapLabel": "Kort til valg af problemets placering",
+    "category": "Kategori",
+    "chooseCategory": "Vælg en kategori",
+    "text": "Detaljer (valgfrit)",
+    "textHint": "Op til 2000 tegn. Undlad at angive personlige oplysninger.",
+    "website": "Websted",
+    "submit": "Send rapport",
+    "submitting": "Sender…",
+    "successTitle": "Rapport modtaget",
+    "successBody": "Tak. Din reference er {reference}. Kommunens medarbejdere gennemgår den, før den vises på det offentlige kort.",
+    "failed": "Rapporten kunne ikke sendes. Kontroller oplysningerne, og prøv igen.",
+    "rateLimited": "For mange rapporter fra denne forbindelse. Vent et minut, og prøv igen.",
+    "railLabel": "Borgerrapport",
+    "moderationLabel": "Moderering",
+    "moderationNote": "Medarbejdergennemgang før offentliggørelse",
+    "privacyLabel": "Personoplysninger",
+    "privacyNote": "Indsamles ikke"
   }
 }

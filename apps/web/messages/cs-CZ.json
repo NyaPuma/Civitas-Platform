@@ -95,7 +95,7 @@
     "events": "Události",
     "alerts": "Upozornění",
     "roads": "Silnice",
-    "suggest": "Report a problem"
+    "suggest": "Nahlásit problém"
   },
   "home": {
     "unknownMunicipalityHint": "Tato adresa není propojena s žádnou obcí. Zkontrolujte URL nebo kontaktujte správce obce.",
@@ -170,17 +170,17 @@
     "resourceAssigned": "Prostředek přiřazen",
     "resourceRemoved": "Prostředek odebrán",
     "sources": {
-      "staff": "Municipal staff",
-      "publicReport": "Citizen report"
+      "staff": "Zaměstnanci obce",
+      "publicReport": "Hlášení občana"
     },
     "reportCategories": {
-      "pothole": "Pothole",
-      "lighting": "Lighting",
-      "waste": "Waste",
-      "signage": "Signage",
-      "vegetation": "Vegetation",
-      "obstacle": "Obstacle",
-      "other": "Other"
+      "pothole": "Výtluk",
+      "lighting": "Osvětlení",
+      "waste": "Odpad",
+      "signage": "Dopravní značení",
+      "vegetation": "Vegetace",
+      "obstacle": "Překážka",
+      "other": "Jiné"
     },
     "pointMapLabel": "Map for choosing the incident location",
     "clearPoint": "Clear point"
@@ -626,24 +626,24 @@
     "mapLink": "Zobrazit na mapě"
   },
   "suggest": {
-    "title": "Report a problem",
-    "body": "Click the map to mark where the problem is, choose a category and send the report. Municipal staff review every report before it appears on the public map.",
-    "mapLabel": "Map for choosing the problem location",
-    "category": "Category",
-    "chooseCategory": "Choose a category",
-    "text": "Details (optional)",
-    "textHint": "Up to 2000 characters. Do not include personal information.",
-    "website": "Website",
-    "submit": "Send report",
-    "submitting": "Sending…",
-    "successTitle": "Report received",
-    "successBody": "Thank you. Your reference is {reference}. Municipal staff will review it before it appears on the public map.",
-    "failed": "The report could not be sent. Check the details and try again.",
-    "rateLimited": "Too many reports from this connection. Wait a minute and try again.",
-    "railLabel": "Citizen report",
-    "moderationLabel": "Moderation",
-    "moderationNote": "Staff review before publication",
-    "privacyLabel": "Personal data",
-    "privacyNote": "None collected"
+    "title": "Nahlásit problém",
+    "body": "Klikněte na mapu a označte, kde je problém, vyberte kategorii a odešlete hlášení. Zaměstnanci obce každé hlášení zkontrolují, než se objeví na veřejné mapě.",
+    "mapLabel": "Mapa pro výběr umístění problému",
+    "category": "Kategorie",
+    "chooseCategory": "Vyberte kategorii",
+    "text": "Podrobnosti (nepovinné)",
+    "textHint": "Až 2000 znaků. Neuvádějte osobní údaje.",
+    "website": "Webová stránka",
+    "submit": "Odeslat hlášení",
+    "submitting": "Odesílání…",
+    "successTitle": "Hlášení přijato",
+    "successBody": "Děkujeme. Vaše reference je {reference}. Zaměstnanci obce ji zkontrolují, než se objeví na veřejné mapě.",
+    "failed": "Hlášení se nepodařilo odeslat. Zkontrolujte údaje a zkuste to znovu.",
+    "rateLimited": "Příliš mnoho hlášení z tohoto připojení. Počkejte minutu a zkuste to znovu.",
+    "railLabel": "Hlášení občana",
+    "moderationLabel": "Moderace",
+    "moderationNote": "Kontrola zaměstnanci před zveřejněním",
+    "privacyLabel": "Osobní údaje",
+    "privacyNote": "Nejsou shromažďovány"
   }
 }

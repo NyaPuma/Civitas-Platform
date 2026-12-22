@@ -95,7 +95,7 @@
     "events": "행사",
     "alerts": "경보",
     "roads": "도로",
-    "suggest": "Report a problem"
+    "suggest": "문제 신고"
   },
   "home": {
     "unknownMunicipalityHint": "이 주소는 어떤 지방자치단체와도 연결되어 있지 않습니다. URL을 확인하거나 지자체 관리자에게 문의하세요.",
@@ -170,17 +170,17 @@
     "resourceAssigned": "자원 배정됨",
     "resourceRemoved": "자원 해제됨",
     "sources": {
-      "staff": "Municipal staff",
-      "publicReport": "Citizen report"
+      "staff": "지자체 직원",
+      "publicReport": "시민 신고"
     },
     "reportCategories": {
-      "pothole": "Pothole",
-      "lighting": "Lighting",
-      "waste": "Waste",
-      "signage": "Signage",
-      "vegetation": "Vegetation",
-      "obstacle": "Obstacle",
-      "other": "Other"
+      "pothole": "포트홀",
+      "lighting": "조명",
+      "waste": "쓰레기",
+      "signage": "표지판",
+      "vegetation": "식생",
+      "obstacle": "장애물",
+      "other": "기타"
     },
     "pointMapLabel": "Map for choosing the incident location",
     "clearPoint": "Clear point"
@@ -626,24 +626,24 @@
     "mapLink": "지도에서 보기"
   },
   "suggest": {
-    "title": "Report a problem",
-    "body": "Click the map to mark where the problem is, choose a category and send the report. Municipal staff review every report before it appears on the public map.",
-    "mapLabel": "Map for choosing the problem location",
-    "category": "Category",
-    "chooseCategory": "Choose a category",
-    "text": "Details (optional)",
-    "textHint": "Up to 2000 characters. Do not include personal information.",
-    "website": "Website",
-    "submit": "Send report",
-    "submitting": "Sending…",
-    "successTitle": "Report received",
-    "successBody": "Thank you. Your reference is {reference}. Municipal staff will review it before it appears on the public map.",
-    "failed": "The report could not be sent. Check the details and try again.",
-    "rateLimited": "Too many reports from this connection. Wait a minute and try again.",
-    "railLabel": "Citizen report",
-    "moderationLabel": "Moderation",
-    "moderationNote": "Staff review before publication",
-    "privacyLabel": "Personal data",
-    "privacyNote": "None collected"
+    "title": "문제 신고",
+    "body": "지도에서 문제가 있는 위치를 클릭하고, 분류를 선택한 뒤 신고를 보내세요. 지자체 직원이 모든 신고를 검토한 후 공개 지도에 표시됩니다.",
+    "mapLabel": "문제 위치를 선택하는 지도",
+    "category": "분류",
+    "chooseCategory": "분류 선택",
+    "text": "상세 내용(선택 사항)",
+    "textHint": "최대 2000자. 개인정보를 포함하지 마세요.",
+    "website": "웹사이트",
+    "submit": "신고 보내기",
+    "submitting": "보내는 중…",
+    "successTitle": "신고가 접수되었습니다",
+    "successBody": "감사합니다. 참조 번호는 {reference}입니다. 지자체 직원이 검토한 후 공개 지도에 표시됩니다.",
+    "failed": "신고를 보낼 수 없습니다. 내용을 확인하고 다시 시도하세요.",
+    "rateLimited": "이 연결에서 신고가 너무 많습니다. 1분 후에 다시 시도하세요.",
+    "railLabel": "시민 신고",
+    "moderationLabel": "검수",
+    "moderationNote": "게시 전 직원 검토",
+    "privacyLabel": "개인정보",
+    "privacyNote": "수집하지 않음"
   }
 }

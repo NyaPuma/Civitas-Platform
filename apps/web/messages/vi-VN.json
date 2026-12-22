@@ -95,7 +95,7 @@
     "events": "Sự kiện",
     "alerts": "Cảnh báo",
     "roads": "Đường bộ",
-    "suggest": "Report a problem"
+    "suggest": "Báo cáo sự cố"
   },
   "home": {
     "unknownMunicipalityHint": "Địa chỉ này không được liên kết với một đô thị. Hãy kiểm tra URL hoặc liên hệ quản trị viên đô thị của bạn.",
@@ -170,17 +170,17 @@
     "resourceAssigned": "Đã phân công tài nguyên",
     "resourceRemoved": "Đã gỡ tài nguyên",
     "sources": {
-      "staff": "Municipal staff",
-      "publicReport": "Citizen report"
+      "staff": "Nhân viên chính quyền",
+      "publicReport": "Báo cáo của người dân"
     },
     "reportCategories": {
-      "pothole": "Pothole",
-      "lighting": "Lighting",
-      "waste": "Waste",
-      "signage": "Signage",
-      "vegetation": "Vegetation",
-      "obstacle": "Obstacle",
-      "other": "Other"
+      "pothole": "Ổ gà trên đường",
+      "lighting": "Chiếu sáng",
+      "waste": "Rác thải",
+      "signage": "Biển báo",
+      "vegetation": "Cây xanh",
+      "obstacle": "Vật cản",
+      "other": "Khác"
     },
     "pointMapLabel": "Map for choosing the incident location",
     "clearPoint": "Clear point"
@@ -626,24 +626,24 @@
     "mapLink": "Xem trên bản đồ"
   },
   "suggest": {
-    "title": "Report a problem",
-    "body": "Click the map to mark where the problem is, choose a category and send the report. Municipal staff review every report before it appears on the public map.",
-    "mapLabel": "Map for choosing the problem location",
-    "category": "Category",
-    "chooseCategory": "Choose a category",
-    "text": "Details (optional)",
-    "textHint": "Up to 2000 characters. Do not include personal information.",
-    "website": "Website",
-    "submit": "Send report",
-    "submitting": "Sending…",
-    "successTitle": "Report received",
-    "successBody": "Thank you. Your reference is {reference}. Municipal staff will review it before it appears on the public map.",
-    "failed": "The report could not be sent. Check the details and try again.",
-    "rateLimited": "Too many reports from this connection. Wait a minute and try again.",
-    "railLabel": "Citizen report",
-    "moderationLabel": "Moderation",
-    "moderationNote": "Staff review before publication",
-    "privacyLabel": "Personal data",
-    "privacyNote": "None collected"
+    "title": "Báo cáo sự cố",
+    "body": "Nhấp vào bản đồ để đánh dấu vị trí sự cố, chọn danh mục và gửi báo cáo. Nhân viên chính quyền xem xét mọi báo cáo trước khi báo cáo xuất hiện trên bản đồ công khai.",
+    "mapLabel": "Bản đồ để chọn vị trí sự cố",
+    "category": "Danh mục",
+    "chooseCategory": "Chọn danh mục",
+    "text": "Chi tiết (không bắt buộc)",
+    "textHint": "Tối đa 2000 ký tự. Không bao gồm thông tin cá nhân.",
+    "website": "Trang web",
+    "submit": "Gửi báo cáo",
+    "submitting": "Đang gửi…",
+    "successTitle": "Đã nhận báo cáo",
+    "successBody": "Cảm ơn bạn. Mã tham chiếu của bạn là {reference}. Nhân viên chính quyền sẽ xem xét trước khi báo cáo xuất hiện trên bản đồ công khai.",
+    "failed": "Không thể gửi báo cáo. Hãy kiểm tra chi tiết và thử lại.",
+    "rateLimited": "Quá nhiều báo cáo từ kết nối này. Vui lòng đợi một phút và thử lại.",
+    "railLabel": "Báo cáo của người dân",
+    "moderationLabel": "Kiểm duyệt",
+    "moderationNote": "Nhân viên xem xét trước khi công bố",
+    "privacyLabel": "Dữ liệu cá nhân",
+    "privacyNote": "Không thu thập"
   }
 }

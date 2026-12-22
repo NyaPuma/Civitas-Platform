@@ -95,7 +95,7 @@
     "events": "Viðburðir",
     "alerts": "Viðvaranir",
     "roads": "Vegir",
-    "suggest": "Report a problem"
+    "suggest": "Tilkynna vandamál"
   },
   "home": {
     "unknownMunicipalityHint": "Þetta veffang er ekki tengt sveitarfélagi. Athugaðu slóðina eða hafðu samband við stjórnanda sveitarfélagsins.",
@@ -170,17 +170,17 @@
     "resourceAssigned": "Tilfang úthlutað",
     "resourceRemoved": "Tilfang fjarlægt",
     "sources": {
-      "staff": "Municipal staff",
-      "publicReport": "Citizen report"
+      "staff": "Starfsfólk sveitarfélags",
+      "publicReport": "Tilkynning borgara"
     },
     "reportCategories": {
-      "pothole": "Pothole",
-      "lighting": "Lighting",
-      "waste": "Waste",
-      "signage": "Signage",
-      "vegetation": "Vegetation",
-      "obstacle": "Obstacle",
-      "other": "Other"
+      "pothole": "Hola í vegi",
+      "lighting": "Lýsing",
+      "waste": "Úrgangur",
+      "signage": "Skilti",
+      "vegetation": "Gróður",
+      "obstacle": "Hindrun",
+      "other": "Annað"
     },
     "pointMapLabel": "Map for choosing the incident location",
     "clearPoint": "Clear point"
@@ -626,24 +626,24 @@
     "mapLink": "Sjá á kortinu"
   },
   "suggest": {
-    "title": "Report a problem",
-    "body": "Click the map to mark where the problem is, choose a category and send the report. Municipal staff review every report before it appears on the public map.",
-    "mapLabel": "Map for choosing the problem location",
-    "category": "Category",
-    "chooseCategory": "Choose a category",
-    "text": "Details (optional)",
-    "textHint": "Up to 2000 characters. Do not include personal information.",
-    "website": "Website",
-    "submit": "Send report",
-    "submitting": "Sending…",
-    "successTitle": "Report received",
-    "successBody": "Thank you. Your reference is {reference}. Municipal staff will review it before it appears on the public map.",
-    "failed": "The report could not be sent. Check the details and try again.",
-    "rateLimited": "Too many reports from this connection. Wait a minute and try again.",
-    "railLabel": "Citizen report",
-    "moderationLabel": "Moderation",
-    "moderationNote": "Staff review before publication",
-    "privacyLabel": "Personal data",
-    "privacyNote": "None collected"
+    "title": "Tilkynna vandamál",
+    "body": "Smelltu á kortið til að merkja hvar vandamálið er, veldu flokk og sendu tilkynninguna. Starfsfólk sveitarfélagsins fer yfir hverja tilkynningu áður en hún birtist á opinbera kortinu.",
+    "mapLabel": "Kort til að velja staðsetningu vandamálsins",
+    "category": "Flokkur",
+    "chooseCategory": "Veldu flokk",
+    "text": "Upplýsingar (valfrjálst)",
+    "textHint": "Allt að 2000 stafir. Ekki hafa persónuupplýsingar með.",
+    "website": "Vefsíða",
+    "submit": "Senda tilkynningu",
+    "submitting": "Sendi…",
+    "successTitle": "Tilkynning móttekin",
+    "successBody": "Þakka þér. Tilvísunin þín er {reference}. Starfsfólk sveitarfélagsins fer yfir hana áður en hún birtist á opinbera kortinu.",
+    "failed": "Ekki tókst að senda tilkynninguna. Athugaðu upplýsingarnar og reyndu aftur.",
+    "rateLimited": "Of margar tilkynningar frá þessari tengingu. Bíddu í eina mínútu og reyndu aftur.",
+    "railLabel": "Tilkynning borgara",
+    "moderationLabel": "Yfirferð",
+    "moderationNote": "Yfirferð starfsfólks fyrir birtingu",
+    "privacyLabel": "Persónuupplýsingar",
+    "privacyNote": "Engum gögnum safnað"
   }
 }

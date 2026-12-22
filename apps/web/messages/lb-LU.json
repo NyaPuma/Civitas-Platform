@@ -95,7 +95,7 @@
     "events": "Evenementer",
     "alerts": "Warnungen",
     "roads": "Stroossen",
-    "suggest": "Report a problem"
+    "suggest": "E Problem mellen"
   },
   "home": {
     "unknownMunicipalityHint": "Dës Adress ass net mat enger Gemeng verbonnen. Iwwerpréift d'URL oder kontaktéiert Ären kommunale Administrateur.",
@@ -170,17 +170,17 @@
     "resourceAssigned": "Ressource zougewisen",
     "resourceRemoved": "Ressource ewechgeholl",
     "sources": {
-      "staff": "Municipal staff",
-      "publicReport": "Citizen report"
+      "staff": "Gemengepersonal",
+      "publicReport": "Biergerbericht"
     },
     "reportCategories": {
-      "pothole": "Pothole",
-      "lighting": "Lighting",
-      "waste": "Waste",
-      "signage": "Signage",
-      "vegetation": "Vegetation",
-      "obstacle": "Obstacle",
-      "other": "Other"
+      "pothole": "Lach an der Strooss",
+      "lighting": "Beliechtung",
+      "waste": "Offall",
+      "signage": "Schëlter",
+      "vegetation": "Vegetatioun",
+      "obstacle": "Hindernis",
+      "other": "Aneres"
     },
     "pointMapLabel": "Map for choosing the incident location",
     "clearPoint": "Clear point"
@@ -626,24 +626,24 @@
     "mapLink": "Op der Kaart weisen"
   },
   "suggest": {
-    "title": "Report a problem",
-    "body": "Click the map to mark where the problem is, choose a category and send the report. Municipal staff review every report before it appears on the public map.",
-    "mapLabel": "Map for choosing the problem location",
-    "category": "Category",
-    "chooseCategory": "Choose a category",
-    "text": "Details (optional)",
-    "textHint": "Up to 2000 characters. Do not include personal information.",
-    "website": "Website",
-    "submit": "Send report",
-    "submitting": "Sending…",
-    "successTitle": "Report received",
-    "successBody": "Thank you. Your reference is {reference}. Municipal staff will review it before it appears on the public map.",
-    "failed": "The report could not be sent. Check the details and try again.",
-    "rateLimited": "Too many reports from this connection. Wait a minute and try again.",
-    "railLabel": "Citizen report",
-    "moderationLabel": "Moderation",
-    "moderationNote": "Staff review before publication",
-    "privacyLabel": "Personal data",
-    "privacyNote": "None collected"
+    "title": "E Problem mellen",
+    "body": "Klickt op d'Kaart, fir ze markéieren, wou de Problem ass, wielt eng Kategorie a schéckt de Bericht. D'Gemengepersonal kuckt all Bericht un, ier en op der ëffentlecher Kaart erschéngt.",
+    "mapLabel": "Kaart fir d'Plaz vum Problem ze wielen",
+    "category": "Kategorie",
+    "chooseCategory": "Eng Kategorie wielen",
+    "text": "Detailer (fakultativ)",
+    "textHint": "Bis zu 2000 Zeechen. Gitt keng perséinlech Informatiounen un.",
+    "website": "Websäit",
+    "submit": "Bericht schécken",
+    "submitting": "Gëtt geschéckt…",
+    "successTitle": "Bericht kritt",
+    "successBody": "Merci. Är Referenz ass {reference}. D'Gemengepersonal kuckt en un, ier en op der ëffentlecher Kaart erschéngt.",
+    "failed": "De Bericht konnt net geschéckt ginn. Iwwerpréift d'Detailer a probéiert nach eng Kéier.",
+    "rateLimited": "Ze vill Berichter vun dëser Verbindung. Waart eng Minutt a probéiert nach eng Kéier.",
+    "railLabel": "Biergerbericht",
+    "moderationLabel": "Moderatioun",
+    "moderationNote": "Iwwerpréiwung vum Personal virun der Publikatioun",
+    "privacyLabel": "Perséinlech Donnéeën",
+    "privacyNote": "Keng Donnéeën erfaasst"
   }
 }
