@@ -325,7 +325,25 @@ describe.skipIf(!integrationEnabled)("operations incidents", () => {
   });
 
   it("never returns another tenant's pins and fails closed on unknown hosts", async () => {
-    await seedPublicReport(alpha);
+    // A visible staff pin, not a hidden report: it would leak to beta if the
+    // tenant filter were broken.
+    const visible = await test.built.app.inject({
+      method: "POST",
+      url: "/incidents",
+      headers: { authorization: `Bearer ${alphaToken}` },
+      payload: {
+        title: "Visible alpha pin",
+        type: "fire",
+        severity: "high",
+        geometry: { lon: -8.8, lat: 39.5 },
+      },
+    });
+    expect(visible.statusCode).toBe(201);
+    const visibleId = (visible.json() as { id: string }).id;
+    expect(listedReferences(await publicPins("alpha.test"))).toContain(
+      visibleId,
+    );
+
     const foreign = await publicPins("beta.test");
     expect(foreign.statusCode).toBe(200);
     expect(listedReferences(foreign)).toEqual([]);

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import type { GeoJSONSource, Map as MapLibreMap } from "maplibre-gl";
+import { coordinateFields, pointEdit } from "@/lib/coordinates";
 import type { BasemapConfig } from "@/lib/env.ts";
 import { MAP_COLORS } from "@/lib/palette.ts";
 
@@ -26,16 +27,6 @@ const EMPTY_COLLECTION = {
   features: [],
 };
 
-function parseCoordinate(value: string, min: number, max: number) {
-  const parsed = Number(value);
-  return value.trim() !== "" &&
-    Number.isFinite(parsed) &&
-    parsed >= min &&
-    parsed <= max
-    ? parsed
-    : null;
-}
-
 /**
  * Click-to-place point picker shared by the citizen suggestion form and the
  * staff incident form. The map is the pointer path; the two coordinate fields
@@ -58,8 +49,9 @@ export function PointPicker({
   const [latText, setLatText] = useState("");
 
   useEffect(() => {
-    setLonText(value ? String(value.lon) : "");
-    setLatText(value ? String(value.lat) : "");
+    const fields = coordinateFields(value);
+    setLonText(fields.lon);
+    setLatText(fields.lat);
   }, [value]);
 
   useEffect(() => {
@@ -157,13 +149,9 @@ export function PointPicker({
   }, [value, mapReady]);
 
   function commit(lon: string, lat: string) {
-    const parsedLon = parseCoordinate(lon, -180, 180);
-    const parsedLat = parseCoordinate(lat, -90, 90);
-    onChange(
-      parsedLon !== null && parsedLat !== null
-        ? { lon: parsedLon, lat: parsedLat }
-        : null,
-    );
+    const edit = pointEdit(lon, lat);
+    if (edit.action === "set") onChange({ lon: edit.lon, lat: edit.lat });
+    else if (edit.action === "clear") onChange(null);
   }
 
   return (

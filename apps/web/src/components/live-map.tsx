@@ -13,6 +13,7 @@ import { CivicSectionHeader } from "@/components/civic/civic-section-header";
 import { domainLabel } from "@/lib/domain-labels";
 import type { BasemapConfig } from "@/lib/env.ts";
 import { formatDateTime } from "@/lib/format";
+import { isLatestResponse } from "@/lib/latest-response";
 import { MAP_COLORS } from "@/lib/palette.ts";
 import {
   EVENT_PIN_CLASS,
@@ -93,10 +94,14 @@ export function LiveMap({ basemap, realtimePort, anonymous }: LiveMapProps) {
   const eventMarkersRef = useRef(new Map<string, MapLibreMarker>());
   const fittedRef = useRef(false);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const refreshSequenceRef = useRef(0);
   const [mapReady, setMapReady] = useState(false);
 
   const refresh = useCallback(async () => {
+    const requestId = ++refreshSequenceRef.current;
     const views = await fetchPublicPins();
+    // A slow older response must not resurrect a pin a newer one dropped.
+    if (!isLatestResponse(requestId, refreshSequenceRef.current)) return;
     if (views === null) {
       setLoadFailed(true);
       return;

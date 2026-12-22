@@ -178,7 +178,7 @@ agenda are covered at every level:
 | Contracts unit | `packages/contracts/test/incidents.test.ts` | Geometry bounds, `road_closure`, source and report category, public pin and report schemas |
 | Contracts unit | `packages/contracts/test/realtime.test.ts` | `public-map` is a known topic and its notification carries no payload |
 | Operations integration | `apps/operations/test/integration/incidents.test.ts` | Geometry persisted and returned, staff pins public, a report hidden until accepted and gone after resolve, cross-tenant absence, unknown host 404, stale version 409 |
-| Operations integration | `apps/operations/test/integration/public-reports.test.ts` | Anonymous report creates a moderated incident, unknown host 404, a burst is 429 before insert, a honeypot writes nothing |
+| Operations integration | `apps/operations/test/integration/public-reports.test.ts` | Anonymous report creates a moderated incident, unknown host 404, a burst is 429 before insert, a rotated forwarded address still hits the tenant cap, a honeypot writes nothing |
 | Content integration | `apps/content/test/integration/events.test.ts` | Event CRUD with `content:write`, public list of published upcoming events by host, drafts and expired events absent, cross-tenant isolation |
 | Realtime integration | `apps/realtime/test/integration/gateway.test.ts` | Anonymous host-scoped connection limited to `public-map`, separate quota, tenant-scoped hints, authenticated behaviour unchanged |
 | Worker | `apps/worker/test/unit/topics.test.ts`, `apps/worker/test/integration/projection.test.ts` | Located incident hints forwarded to `public-map`, unlocated ones not |
@@ -187,9 +187,11 @@ agenda are covered at every level:
 | Browser | `apps/web/e2e/suggest.spec.ts` | A citizen reports in `pt-PT` by clicking the map; the staff API shows canonical stored values; the pending pin stays out of the projection; an unknown host fails closed |
 | Browser | `apps/web/e2e/events.spec.ts` | Creating and publishing an event shows it in the agenda and as a static pin |
 
-Two environment values bound anonymous traffic: `PUBLIC_REPORT_RATE_LIMIT_PER_MINUTE`
-(default 10, per tenant+IP) and `REALTIME_ANON_MAX_CONNECTIONS_PER_TENANT`
-(default 200). The live-map browser specs need the full stack and seed data,
+Three environment values bound anonymous traffic:
+`PUBLIC_REPORT_RATE_LIMIT_PER_MINUTE` (default 10, per tenant+IP),
+`PUBLIC_REPORT_GLOBAL_RATE_LIMIT_PER_MINUTE` (default 120, per tenant across
+all IPs, so a rotated forwarded address cannot bypass the limiter) and
+`REALTIME_ANON_MAX_CONNECTIONS_PER_TENANT` (default 200). The live-map browser specs need the full stack and seed data,
 like the other signed-in suites.
 
 ## Translation caveat

@@ -260,6 +260,9 @@ describe.skipIf(!integrationEnabled)("realtime gateway", () => {
   it("counts anonymous connections against their own quota, not staff quota", async () => {
     const quotaCtx = await createRealtimeTestContext({
       maxAnonConnectionsPerTenant: 2,
+      // One staff slot: shared counting would reject the second anonymous
+      // connection (or the staff one) instead of passing this test.
+      maxConnectionsPerTenant: 1,
     });
     const local: SocketClient[] = [];
     try {

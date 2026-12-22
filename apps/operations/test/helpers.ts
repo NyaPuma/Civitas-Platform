@@ -37,6 +37,7 @@ export async function createOperationsTestApp(
   options: {
     rateLimitPerMinute?: number;
     publicReportRateLimitPerMinute?: number;
+    publicReportGlobalRateLimitPerMinute?: number;
     resolveTenant?: TenantResolver;
   } = {},
 ): Promise<OperationsTestApp> {
@@ -51,6 +52,8 @@ export async function createOperationsTestApp(
       rateLimitPerMinute: options.rateLimitPerMinute ?? 600,
       publicReportRateLimitPerMinute:
         options.publicReportRateLimitPerMinute ?? 10,
+      publicReportGlobalRateLimitPerMinute:
+        options.publicReportGlobalRateLimitPerMinute ?? 120,
       redisUrl: process.env.REDIS_URL ?? "redis://127.0.0.1:6379",
     },
     ...(options.resolveTenant ? { resolveTenant: options.resolveTenant } : {}),

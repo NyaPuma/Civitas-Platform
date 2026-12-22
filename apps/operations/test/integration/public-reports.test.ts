@@ -25,12 +25,12 @@ describe.skipIf(!integrationEnabled)("operations public reports", () => {
 
   beforeAll(async () => {
     await migrateOperationsTestDatabase();
-    alpha = newTenantFixture();
-    beta = newTenantFixture();
     test = await createOperationsTestApp({
-      // Capacity is the bucket floor of 5 at this rate: the 6th rapid
-      // request from one IP must be rejected before any insert.
+      // Burst capacity is max(5, limit/6): 5 per IP and 10 per tenant here,
+      // so a single IP is rejected before any insert while a rotated
+      // X-Forwarded-For still runs into the shared tenant cap.
       publicReportRateLimitPerMinute: 6,
+      publicReportGlobalRateLimitPerMinute: 60,
       resolveTenant: async (host) => {
         if (host === "alpha.test") {
           return { tenantId: alpha.tenantId, status: "active", slug: "alpha", name: "Alpha" };
@@ -41,7 +41,6 @@ describe.skipIf(!integrationEnabled)("operations public reports", () => {
         return null;
       },
     });
-    alphaToken = await tokenFor(test.keys, alpha);
   });
 
   afterAll(async () => {
@@ -50,17 +49,25 @@ describe.skipIf(!integrationEnabled)("operations public reports", () => {
 
   beforeEach(async () => {
     await resetOperationsTestDatabase();
+    // Fresh tenants per test isolate the shared Redis buckets between tests.
+    alpha = newTenantFixture();
+    beta = newTenantFixture();
+    alphaToken = await tokenFor(test.keys, alpha);
   });
 
   function postReport(
     host: string,
     ip: string,
     payload: Record<string, unknown> = VALID_PAYLOAD,
+    forwardedFor?: string,
   ) {
     return test.built.app.inject({
       method: "POST",
       url: "/public/reports",
-      headers: { host },
+      headers: {
+        host,
+        ...(forwardedFor ? { "x-forwarded-for": forwardedFor } : {}),
+      },
       remoteAddress: ip,
       payload,
     });
@@ -189,6 +196,34 @@ describe.skipIf(!integrationEnabled)("operations public reports", () => {
     // A different IP has its own bucket and is not blocked by the burst.
     const otherIp = await postReport("alpha.test", "203.0.113.14");
     expect(otherIp.statusCode).toBe(201);
+  });
+
+  it("caps a burst that rotates x-forwarded-for at the tenant-wide limit", async () => {
+    const statuses: number[] = [];
+    for (let attempt = 0; attempt < 15; attempt += 1) {
+      // Only the rightmost hop is the address the trusted proxy saw. A fixed
+      // leftmost entry plus a rotating rightmost one would pin every attempt
+      // to one per-IP bucket under the old leftmost identity.
+      const response = await postReport(
+        "alpha.test",
+        `203.0.113.${100 + attempt}`,
+        VALID_PAYLOAD,
+        `198.51.100.1, 203.0.113.${100 + attempt}`,
+      );
+      statuses.push(response.statusCode);
+    }
+
+    // The tenant-wide bucket holds 10, so rotation cannot buy more than that
+    // and every rejection wrote nothing.
+    expect(statuses.slice(0, 10)).toEqual(Array(10).fill(201));
+    expect(statuses).toContain(429);
+    const created = statuses.filter((status) => status === 201).length;
+    expect(created).toBeLessThan(15);
+    expect(await rowsFor(alpha)).toHaveLength(created);
+
+    // A normal single client on another tenant is not blocked.
+    const normal = await postReport("beta.test", "203.0.113.200");
+    expect(normal.statusCode).toBe(201);
   });
 
   it("silently drops a filled honeypot with a success-shaped response", async () => {

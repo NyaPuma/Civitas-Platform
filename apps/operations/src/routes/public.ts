@@ -17,6 +17,25 @@ export interface PublicRouteDeps {
   trustProxy: boolean;
   /** Anonymous report bucket, keyed per tenant+IP by the route. */
   publicReportQuota: QuotaBackend;
+  /** Per-tenant ceiling across every IP, so rotated forwarded addresses
+   * cannot bypass the limiter entirely. */
+  publicReportGlobalQuota: QuotaBackend;
+}
+
+/**
+ * Rate-limit identity for an anonymous request. With trustProxy the web server
+ * is the only trusted hop, so only the rightmost X-Forwarded-For entry - the
+ * address that hop actually saw - is used; the client-supplied prefix is
+ * ignored. Without a proxy the socket address is the client.
+ */
+function clientAddress(request: FastifyRequest, trustProxy: boolean): string {
+  const socketAddress = request.socket.remoteAddress ?? "unknown";
+  if (!trustProxy) return socketAddress;
+  const chain = String(request.headers["x-forwarded-for"] ?? "")
+    .split(",")
+    .map((hop) => hop.trim())
+    .filter(Boolean);
+  return chain.at(-1) ?? socketAddress;
 }
 
 /**
@@ -77,8 +96,13 @@ export function registerPublicRoutes(
     let decision: QuotaResult;
     try {
       decision = await deps.publicReportQuota.consume(
-        `${tenant.tenantId}:${request.ip}`,
+        `${tenant.tenantId}:${clientAddress(request, deps.trustProxy)}`,
       );
+      // Only a client inside its own bucket spends the shared tenant budget,
+      // so one blocked address cannot drain it for everybody.
+      if (decision.allowed) {
+        decision = await deps.publicReportGlobalQuota.consume(tenant.tenantId);
+      }
     } catch {
       // Redis outage: fail open for anonymous reports (moderation and the
       // database constraints still bound the damage) and keep the failure
