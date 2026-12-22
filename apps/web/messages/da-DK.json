@@ -182,8 +182,8 @@
       "obstacle": "Forhindring",
       "other": "Andet"
     },
-    "pointMapLabel": "Map for choosing the incident location",
-    "clearPoint": "Clear point"
+    "pointMapLabel": "Kort til at vælge hændelsens placering",
+    "clearPoint": "Ryd punkt"
   },
   "resources": {
     "title": "Ressourcer",

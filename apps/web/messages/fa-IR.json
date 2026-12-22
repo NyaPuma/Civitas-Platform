@@ -182,8 +182,8 @@
       "obstacle": "مانع",
       "other": "سایر"
     },
-    "pointMapLabel": "Map for choosing the incident location",
-    "clearPoint": "Clear point"
+    "pointMapLabel": "نقشه برای انتخاب محل حادثه",
+    "clearPoint": "پاک کردن نقطه"
   },
   "resources": {
     "title": "منابع",

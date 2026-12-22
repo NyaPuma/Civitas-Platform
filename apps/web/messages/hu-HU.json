@@ -182,8 +182,8 @@
       "obstacle": "Akadály",
       "other": "Egyéb"
     },
-    "pointMapLabel": "Map for choosing the incident location",
-    "clearPoint": "Clear point"
+    "pointMapLabel": "Térkép az esemény helyszínének kiválasztásához",
+    "clearPoint": "Pont törlése"
   },
   "resources": {
     "title": "Erőforrások",

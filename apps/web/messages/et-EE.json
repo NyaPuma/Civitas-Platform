@@ -182,8 +182,8 @@
       "obstacle": "Takistus",
       "other": "Muu"
     },
-    "pointMapLabel": "Map for choosing the incident location",
-    "clearPoint": "Clear point"
+    "pointMapLabel": "Kaart juhtumi asukoha valimiseks",
+    "clearPoint": "Tühjenda punkt"
   },
   "resources": {
     "title": "Ressursid",

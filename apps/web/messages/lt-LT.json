@@ -182,8 +182,8 @@
       "obstacle": "Kliūtis",
       "other": "Kita"
     },
-    "pointMapLabel": "Map for choosing the incident location",
-    "clearPoint": "Clear point"
+    "pointMapLabel": "Žemėlapis incidento vietai pasirinkti",
+    "clearPoint": "Išvalyti tašką"
   },
   "resources": {
     "title": "Ištekliai",

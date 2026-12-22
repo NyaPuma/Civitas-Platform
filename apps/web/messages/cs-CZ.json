@@ -182,8 +182,8 @@
       "obstacle": "Překážka",
       "other": "Jiné"
     },
-    "pointMapLabel": "Map for choosing the incident location",
-    "clearPoint": "Clear point"
+    "pointMapLabel": "Mapa pro výběr místa incidentu",
+    "clearPoint": "Vymazat bod"
   },
   "resources": {
     "title": "Prostředky",

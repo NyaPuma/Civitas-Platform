@@ -182,8 +182,8 @@
       "obstacle": "Ovira",
       "other": "Drugo"
     },
-    "pointMapLabel": "Map for choosing the incident location",
-    "clearPoint": "Clear point"
+    "pointMapLabel": "Zemljevid za izbiro lokacije incidenta",
+    "clearPoint": "Počisti točko"
   },
   "resources": {
     "title": "Viri",

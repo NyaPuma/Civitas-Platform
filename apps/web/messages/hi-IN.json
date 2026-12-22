@@ -182,8 +182,8 @@
       "obstacle": "बाधा",
       "other": "अन्य"
     },
-    "pointMapLabel": "Map for choosing the incident location",
-    "clearPoint": "Clear point"
+    "pointMapLabel": "घटना का स्थान चुनने के लिए मानचित्र",
+    "clearPoint": "बिंदु हटाएँ"
   },
   "resources": {
     "title": "संसाधन",

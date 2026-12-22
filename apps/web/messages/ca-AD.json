@@ -182,8 +182,8 @@
       "obstacle": "Entrebanc",
       "other": "Altres"
     },
-    "pointMapLabel": "Map for choosing the incident location",
-    "clearPoint": "Clear point"
+    "pointMapLabel": "Mapa per triar la ubicació de l'incident",
+    "clearPoint": "Esborra el punt"
   },
   "resources": {
     "title": "Recursos",

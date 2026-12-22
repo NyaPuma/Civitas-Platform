@@ -182,8 +182,8 @@
       "obstacle": "Hindrun",
       "other": "Annað"
     },
-    "pointMapLabel": "Map for choosing the incident location",
-    "clearPoint": "Clear point"
+    "pointMapLabel": "Kort til að velja staðsetningu atviks",
+    "clearPoint": "Hreinsa punkt"
   },
   "resources": {
     "title": "Auðlindir",

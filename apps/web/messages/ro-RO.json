@@ -182,8 +182,8 @@
       "obstacle": "Obstacol",
       "other": "Altele"
     },
-    "pointMapLabel": "Map for choosing the incident location",
-    "clearPoint": "Clear point"
+    "pointMapLabel": "Hartă pentru alegerea locației incidentului",
+    "clearPoint": "Șterge punctul"
   },
   "resources": {
     "title": "Resurse",

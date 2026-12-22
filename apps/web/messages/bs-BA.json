@@ -182,8 +182,8 @@
       "obstacle": "Prepreka",
       "other": "Drugo"
     },
-    "pointMapLabel": "Map for choosing the incident location",
-    "clearPoint": "Clear point"
+    "pointMapLabel": "Karta za odabir lokacije incidenta",
+    "clearPoint": "Očisti tačku"
   },
   "resources": {
     "title": "Resursi",

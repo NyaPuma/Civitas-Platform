@@ -182,8 +182,8 @@
       "obstacle": "สิ่งกีดขวาง",
       "other": "อื่น ๆ"
     },
-    "pointMapLabel": "Map for choosing the incident location",
-    "clearPoint": "Clear point"
+    "pointMapLabel": "แผนที่สำหรับเลือกตำแหน่งของเหตุการณ์",
+    "clearPoint": "ล้างจุด"
   },
   "resources": {
     "title": "ทรัพยากร",

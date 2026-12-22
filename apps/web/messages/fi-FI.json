@@ -182,8 +182,8 @@
       "obstacle": "Este",
       "other": "Muu"
     },
-    "pointMapLabel": "Map for choosing the incident location",
-    "clearPoint": "Clear point"
+    "pointMapLabel": "Kartta tapahtuman sijainnin valitsemiseen",
+    "clearPoint": "Tyhjennä piste"
   },
   "resources": {
     "title": "Resurssit",

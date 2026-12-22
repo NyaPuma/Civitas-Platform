@@ -182,8 +182,8 @@
       "obstacle": "Penghalang",
       "other": "Lainnya"
     },
-    "pointMapLabel": "Map for choosing the incident location",
-    "clearPoint": "Clear point"
+    "pointMapLabel": "Peta untuk memilih lokasi insiden",
+    "clearPoint": "Hapus titik"
   },
   "resources": {
     "title": "Sumber daya",

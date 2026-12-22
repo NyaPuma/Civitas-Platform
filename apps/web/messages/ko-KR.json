@@ -182,8 +182,8 @@
       "obstacle": "장애물",
       "other": "기타"
     },
-    "pointMapLabel": "Map for choosing the incident location",
-    "clearPoint": "Clear point"
+    "pointMapLabel": "사건 위치를 선택하는 지도",
+    "clearPoint": "지점 지우기"
   },
   "resources": {
     "title": "자원",

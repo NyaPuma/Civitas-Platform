@@ -182,8 +182,8 @@
       "obstacle": "Halangan",
       "other": "Lain-lain"
     },
-    "pointMapLabel": "Map for choosing the incident location",
-    "clearPoint": "Clear point"
+    "pointMapLabel": "Peta untuk memilih lokasi insiden",
+    "clearPoint": "Kosongkan titik"
   },
   "resources": {
     "title": "Sumber",

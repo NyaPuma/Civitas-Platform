@@ -182,8 +182,8 @@
       "obstacle": "Vật cản",
       "other": "Khác"
     },
-    "pointMapLabel": "Map for choosing the incident location",
-    "clearPoint": "Clear point"
+    "pointMapLabel": "Bản đồ để chọn vị trí sự cố",
+    "clearPoint": "Xóa điểm"
   },
   "resources": {
     "title": "Tài nguyên",

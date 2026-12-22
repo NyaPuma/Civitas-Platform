@@ -182,8 +182,8 @@
       "obstacle": "Εμπόδιο",
       "other": "Άλλο"
     },
-    "pointMapLabel": "Map for choosing the incident location",
-    "clearPoint": "Clear point"
+    "pointMapLabel": "Χάρτης για την επιλογή της τοποθεσίας του συμβάντος",
+    "clearPoint": "Καθαρισμός σημείου"
   },
   "resources": {
     "title": "Πόροι",

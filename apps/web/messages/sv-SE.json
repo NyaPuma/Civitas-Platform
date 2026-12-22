@@ -182,8 +182,8 @@
       "obstacle": "Hinder",
       "other": "Övrigt"
     },
-    "pointMapLabel": "Map for choosing the incident location",
-    "clearPoint": "Clear point"
+    "pointMapLabel": "Karta för att välja händelsens plats",
+    "clearPoint": "Rensa punkt"
   },
   "resources": {
     "title": "Resurser",

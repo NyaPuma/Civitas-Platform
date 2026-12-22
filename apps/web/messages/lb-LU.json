@@ -182,8 +182,8 @@
       "obstacle": "Hindernis",
       "other": "Aneres"
     },
-    "pointMapLabel": "Map for choosing the incident location",
-    "clearPoint": "Clear point"
+    "pointMapLabel": "Kaart fir d'Plaz vum Tëschefall auszewielen",
+    "clearPoint": "Punkt läschen"
   },
   "resources": {
     "title": "Ressourcen",

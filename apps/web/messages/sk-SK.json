@@ -182,8 +182,8 @@
       "obstacle": "Prekážka",
       "other": "Iné"
     },
-    "pointMapLabel": "Map for choosing the incident location",
-    "clearPoint": "Clear point"
+    "pointMapLabel": "Mapa na výber miesta incidentu",
+    "clearPoint": "Vymazať bod"
   },
   "resources": {
     "title": "Zdroje",

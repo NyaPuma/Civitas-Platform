@@ -182,8 +182,8 @@
       "obstacle": "Engel",
       "other": "Diğer"
     },
-    "pointMapLabel": "Map for choosing the incident location",
-    "clearPoint": "Clear point"
+    "pointMapLabel": "Olay yerini seçmek için harita",
+    "clearPoint": "Noktayı temizle"
   },
   "resources": {
     "title": "Kaynaklar",

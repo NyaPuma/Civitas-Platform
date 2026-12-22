@@ -182,8 +182,8 @@
       "obstacle": "障害物",
       "other": "その他"
     },
-    "pointMapLabel": "Map for choosing the incident location",
-    "clearPoint": "Clear point"
+    "pointMapLabel": "インシデントの場所を選ぶ地図",
+    "clearPoint": "地点をクリア"
   },
   "resources": {
     "title": "リソース",

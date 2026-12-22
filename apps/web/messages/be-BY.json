@@ -182,8 +182,8 @@
       "obstacle": "Перашкода",
       "other": "Іншае"
     },
-    "pointMapLabel": "Map for choosing the incident location",
-    "clearPoint": "Clear point"
+    "pointMapLabel": "Карта для выбару месца інцыдэнту",
+    "clearPoint": "Ачысціць пункт"
   },
   "resources": {
     "title": "Рэсурсы",

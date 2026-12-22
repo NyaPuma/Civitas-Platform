@@ -182,8 +182,8 @@
       "obstacle": "დაბრკოლება",
       "other": "სხვა"
     },
-    "pointMapLabel": "Map for choosing the incident location",
-    "clearPoint": "Clear point"
+    "pointMapLabel": "რუკა ინციდენტის ადგილის ასარჩევად",
+    "clearPoint": "წერტილის გასუფთავება"
   },
   "resources": {
     "title": "რესურსები",

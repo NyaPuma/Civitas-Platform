@@ -182,8 +182,8 @@
       "obstacle": "Šķērslis",
       "other": "Cits"
     },
-    "pointMapLabel": "Map for choosing the incident location",
-    "clearPoint": "Clear point"
+    "pointMapLabel": "Karte incidenta vietas izvēlei",
+    "clearPoint": "Notīrīt punktu"
   },
   "resources": {
     "title": "Resursi",

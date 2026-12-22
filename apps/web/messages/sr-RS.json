@@ -182,8 +182,8 @@
       "obstacle": "Препрека",
       "other": "Остало"
     },
-    "pointMapLabel": "Map for choosing the incident location",
-    "clearPoint": "Clear point"
+    "pointMapLabel": "Мапа за избор локације инцидента",
+    "clearPoint": "Обриши тачку"
   },
   "resources": {
     "title": "Ресурси",

@@ -182,8 +182,8 @@
       "obstacle": "障礙物",
       "other": "其他"
     },
-    "pointMapLabel": "Map for choosing the incident location",
-    "clearPoint": "Clear point"
+    "pointMapLabel": "用於選擇事件位置的地圖",
+    "clearPoint": "清除點位"
   },
   "resources": {
     "title": "資源",

@@ -182,8 +182,8 @@
       "obstacle": "عائق",
       "other": "أخرى"
     },
-    "pointMapLabel": "Map for choosing the incident location",
-    "clearPoint": "Clear point"
+    "pointMapLabel": "خريطة لاختيار موقع الحادث",
+    "clearPoint": "مسح النقطة"
   },
   "resources": {
     "title": "الموارد",

@@ -182,8 +182,8 @@
       "obstacle": "Hindernis",
       "other": "Sonstiges"
     },
-    "pointMapLabel": "Map for choosing the incident location",
-    "clearPoint": "Clear point"
+    "pointMapLabel": "Karte zur Auswahl des Vorfallorts",
+    "clearPoint": "Punkt entfernen"
   },
   "resources": {
     "title": "Ressourcen",

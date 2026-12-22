@@ -182,8 +182,8 @@
       "obstacle": "Pengesë",
       "other": "Tjetër"
     },
-    "pointMapLabel": "Map for choosing the incident location",
-    "clearPoint": "Clear point"
+    "pointMapLabel": "Hartë për zgjedhjen e vendndodhjes së incidentit",
+    "clearPoint": "Pastro pikën"
   },
   "resources": {
     "title": "Burimet",

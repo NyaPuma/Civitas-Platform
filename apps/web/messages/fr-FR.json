@@ -182,8 +182,8 @@
       "obstacle": "Obstacle sur la voie",
       "other": "Autre"
     },
-    "pointMapLabel": "Map for choosing the incident location",
-    "clearPoint": "Clear point"
+    "pointMapLabel": "Carte pour choisir l'emplacement de l'incident",
+    "clearPoint": "Effacer le point"
   },
   "resources": {
     "title": "Ressources",

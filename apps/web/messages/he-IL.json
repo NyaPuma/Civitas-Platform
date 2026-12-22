@@ -182,8 +182,8 @@
       "obstacle": "מכשול",
       "other": "אחר"
     },
-    "pointMapLabel": "Map for choosing the incident location",
-    "clearPoint": "Clear point"
+    "pointMapLabel": "מפה לבחירת מיקום האירוע",
+    "clearPoint": "ניקוי הנקודה"
   },
   "resources": {
     "title": "משאבים",
