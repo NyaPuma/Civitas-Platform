@@ -95,7 +95,8 @@
     "events": "Avvenimenti",
     "alerts": "Twissijiet",
     "roads": "Triqat",
-    "suggest": "Irrapporta problema"
+    "suggest": "Irrapporta problema",
+    "services": "Servizzi"
   },
   "home": {
     "unknownMunicipalityHint": "Dan l-indirizz mhuwiex marbut ma' muniċipalità. Iċċekkja l-URL jew ikkuntattja lill-amministratur muniċipali tiegħek.",
@@ -645,5 +646,86 @@
     "moderationNote": "Reviżjoni tal-persunal qabel il-pubblikazzjoni",
     "privacyLabel": "Data personali",
     "privacyNote": "Ma nġabret l-ebda data"
+  },
+  "services": {
+    "title": "Servizzi muniċipali",
+    "body": "Paġna għal kull servizz muniċipali: x'jagħmel u fejn tistgħu tagħmlu llum f'Civitas.",
+    "openRecords": "Paġni tar-Reġistru Ċiviku",
+    "ficha": "Skeda tas-servizz",
+    "details": "Dettalji tas-servizz",
+    "whatTitle": "X'inhu dan is-servizz",
+    "todayTitle": "Kif tikkuntattja lill-muniċipalità llum",
+    "todayBody": "Dan is-servizz għad m'għandux modulu online f'Civitas. Uża l-kuntatti ppubblikati tal-muniċipalità fil-paġna ewlenija jew mur personalment fl-uffiċċju tas-servizzi muniċipali.",
+    "back": "Is-servizzi muniċipali kollha",
+    "unavailableTitle": "L-iskeda tas-servizz mhix disponibbli",
+    "unavailableBody": "Dan is-servizz mhuwiex fid-direttorju muniċipali.",
+    "railLabel": "Dettalji tas-servizz",
+    "listed": "Servizzi elenkati",
+    "pulse": {
+      "civil_protection": "Protezzjoni ċivili",
+      "road_closure": "Torq u traffiku",
+      "event": "Avvenimenti",
+      "budget_vote": "Baġit u kunsill",
+      "suggestion": "Suġġerimenti u rapporti",
+      "environment": "Ambjent"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Protezzjoni ċivili u emerġenzi",
+        "summary": "Twissijiet, nirien, għargħar, kenn u l-pjan ta' emerġenza muniċipali."
+      },
+      "estradas-mobilidade": {
+        "title": "Torq, traffiku u mobilità",
+        "summary": "Għeluq tat-toroq, devjazzjonijiet, trasport pubbliku, parkeġġ u rotot tar-roti."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Pulizija muniċipali u infurzar",
+        "summary": "Pulizija lokali, kontroll tat-traffiku, użu tal-ispazju fit-triq, regoli tal-ħsejjes u sigurtà."
+      },
+      "eventos-cultura": {
+        "title": "Kultura, festivals u turiżmu",
+        "summary": "Festivals, kunċerti, swieq, mużewijiet, libreriji u rotot tal-wirt."
+      },
+      "educacao-juventude": {
+        "title": "Edukazzjoni, sport u żgħażagħ",
+        "summary": "Skoli, ikliet, trasport skolastiku, faċilitajiet sportivi u programmi taż-żgħażagħ."
+      },
+      "saude-bem-estar": {
+        "title": "Saħħa pubblika u benesseri tal-annimali",
+        "summary": "Faċilitajiet tas-saħħa, sikurezza tal-ikel, kontroll tal-pesti u servizz tal-kenn għall-annimali."
+      },
+      "acao-social-habitacao": {
+        "title": "Kura soċjali u djar",
+        "summary": "Appoġġ għall-familji, kura tal-anzjani, djar soċjali u inklużjoni komunitarja."
+      },
+      "ambiente-residuos": {
+        "title": "Ambjent, skart u ilma",
+        "summary": "Ġbir tal-iskart, tindif tat-toroq, parks, ilma, forestrija u kwalità tal-arja."
+      },
+      "urbanismo-obras": {
+        "title": "Ippjanar urban, żoni u xogħlijiet",
+        "summary": "Pjani taż-żoni, permessi tal-bini, spezzjonijiet, indirizzar u art muniċipali."
+      },
+      "sugestoes-311": {
+        "title": "Suġġerimenti u rapporti",
+        "summary": "Irrapporta problema, issuġġerixxi titjib u segwi r-risposta tal-muniċipalità."
+      },
+      "inovacao-smart-city": {
+        "title": "Innovazzjoni, GIS u data miftuħa",
+        "summary": "Data tal-mappa diretta, saffi ġeospazjali, data miftuħa, aċċessibilità u sigurtà diġitali."
+      },
+      "orcamento-assembleia": {
+        "title": "Baġit u kunsill muniċipali",
+        "summary": "Baġit muniċipali, minuti u voti tal-kunsill u parteċipazzjoni taċ-ċittadini."
+      },
+      "registo-atendimento": {
+        "title": "Reġistru ċiviku u uffiċċju tas-servizzi",
+        "summary": "Ċertifikati, reġistri, appuntamenti, arkivji u affarijiet legali."
+      },
+      "financas-taxas": {
+        "title": "Finanzi, taxxi u ekonomija lokali",
+        "summary": "Taxxi u miżati lokali, akkwist, appoġġ għan-negozju u kummerċ lokali."
+      }
+    }
   }
 }

@@ -95,7 +95,8 @@
     "events": "Acara",
     "alerts": "Amaran",
     "roads": "Jalan",
-    "suggest": "Laporkan masalah"
+    "suggest": "Laporkan masalah",
+    "services": "Perkhidmatan"
   },
   "home": {
     "unknownMunicipalityHint": "Alamat ini tidak dikaitkan dengan mana-mana perbandaran. Semak URL atau hubungi pentadbir perbandaran anda.",
@@ -645,5 +646,86 @@
     "moderationNote": "Semakan kakitangan sebelum penerbitan",
     "privacyLabel": "Data peribadi",
     "privacyNote": "Tiada yang dikumpul"
+  },
+  "services": {
+    "title": "Perkhidmatan perbandaran",
+    "body": "Satu halaman bagi setiap perkhidmatan perbandaran: apa yang dilakukannya dan di mana anda boleh menguruskannya di Civitas hari ini.",
+    "openRecords": "Halaman Rekod Sivil",
+    "ficha": "Lembaran perkhidmatan",
+    "details": "Butiran perkhidmatan",
+    "whatTitle": "Apakah perkhidmatan ini",
+    "todayTitle": "Cara menghubungi pihak berkuasa tempatan hari ini",
+    "todayBody": "Perkhidmatan ini belum mempunyai modul dalam talian di Civitas. Gunakan maklumat hubungan pihak berkuasa tempatan yang diterbitkan di halaman utama atau hadir sendiri ke kaunter perkhidmatan perbandaran.",
+    "back": "Semua perkhidmatan perbandaran",
+    "unavailableTitle": "Lembaran perkhidmatan tidak tersedia",
+    "unavailableBody": "Perkhidmatan ini tiada dalam direktori perbandaran.",
+    "railLabel": "Butiran perkhidmatan",
+    "listed": "Perkhidmatan tersenarai",
+    "pulse": {
+      "civil_protection": "Perlindungan awam",
+      "road_closure": "Jalan raya dan lalu lintas",
+      "event": "Acara",
+      "budget_vote": "Bajet dan majlis",
+      "suggestion": "Cadangan dan laporan",
+      "environment": "Alam sekitar"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Perlindungan awam dan kecemasan",
+        "summary": "Amaran, kebakaran, banjir, tempat perlindungan dan pelan kecemasan perbandaran."
+      },
+      "estradas-mobilidade": {
+        "title": "Jalan raya, lalu lintas dan mobiliti",
+        "summary": "Penutupan jalan, lencongan, pengangkutan awam, tempat letak kereta dan lorong basikal."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Polis perbandaran dan penguatkuasaan",
+        "summary": "Kepolisan setempat, kawalan lalu lintas, penggunaan ruang jalan, peraturan bunyi bising dan keselamatan."
+      },
+      "eventos-cultura": {
+        "title": "Budaya, festival dan pelancongan",
+        "summary": "Festival, konsert, pasar, muzium, perpustakaan dan laluan warisan."
+      },
+      "educacao-juventude": {
+        "title": "Pendidikan, sukan dan belia",
+        "summary": "Sekolah, makanan, pengangkutan sekolah, kemudahan sukan dan program belia."
+      },
+      "saude-bem-estar": {
+        "title": "Kesihatan awam dan kebajikan haiwan",
+        "summary": "Kemudahan kesihatan, keselamatan makanan, kawalan perosak dan perkhidmatan perlindungan haiwan."
+      },
+      "acao-social-habitacao": {
+        "title": "Penjagaan sosial dan perumahan",
+        "summary": "Sokongan keluarga, penjagaan warga emas, perumahan sosial dan keterangkuman komuniti."
+      },
+      "ambiente-residuos": {
+        "title": "Alam sekitar, sisa dan air",
+        "summary": "Pengumpulan sisa, pembersihan jalan, taman, air, perhutanan dan kualiti udara."
+      },
+      "urbanismo-obras": {
+        "title": "Perancangan bandar, pengezonan dan kerja",
+        "summary": "Pelan pengezonan, permit bangunan, pemeriksaan, pengalamatan dan tanah perbandaran."
+      },
+      "sugestoes-311": {
+        "title": "Cadangan dan laporan",
+        "summary": "Laporkan masalah, cadangkan penambahbaikan dan ikuti respons pihak berkuasa tempatan."
+      },
+      "inovacao-smart-city": {
+        "title": "Inovasi, GIS dan data terbuka",
+        "summary": "Data peta langsung, lapisan geospatial, data terbuka, kebolehcapaian dan keselamatan digital."
+      },
+      "orcamento-assembleia": {
+        "title": "Bajet dan dewan perbandaran",
+        "summary": "Bajet perbandaran, minit dan undian dewan serta penyertaan rakyat."
+      },
+      "registo-atendimento": {
+        "title": "Pendaftaran awam dan kaunter perkhidmatan",
+        "summary": "Sijil, rekod, temu janji, arkib dan urusan undang-undang."
+      },
+      "financas-taxas": {
+        "title": "Kewangan, cukai dan ekonomi tempatan",
+        "summary": "Cukai dan fi tempatan, perolehan, sokongan perniagaan dan perdagangan tempatan."
+      }
+    }
   }
 }

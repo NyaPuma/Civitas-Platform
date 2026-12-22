@@ -95,7 +95,8 @@
     "events": "Veranstaltungen",
     "alerts": "Warnungen",
     "roads": "Straßen",
-    "suggest": "Ein Problem melden"
+    "suggest": "Ein Problem melden",
+    "services": "Leistungen"
   },
   "home": {
     "unknownMunicipalityHint": "Diese Adresse ist keiner Kommune zugeordnet. Prüfen Sie die URL oder wenden Sie sich an Ihre Kommunalverwaltung.",
@@ -645,5 +646,86 @@
     "moderationNote": "Prüfung durch Mitarbeitende vor der Veröffentlichung",
     "privacyLabel": "Personenbezogene Daten",
     "privacyNote": "Es werden keine erhoben"
+  },
+  "services": {
+    "title": "Kommunale Leistungen",
+    "body": "Eine Seite pro kommunaler Leistung: was sie tut und wo Sie sie heute in Civitas nutzen können.",
+    "openRecords": "Seiten des Bürgerregisters",
+    "ficha": "Leistungsblatt",
+    "details": "Leistungsdetails",
+    "whatTitle": "Was ist diese Leistung",
+    "todayTitle": "So erreichen Sie die Kommune heute",
+    "todayBody": "Für diese Leistung gibt es in Civitas noch kein Online-Modul. Nutzen Sie die veröffentlichten Kontaktdaten der Kommune auf der Startseite oder wenden Sie sich persönlich an das kommunale Servicebüro.",
+    "back": "Alle kommunalen Leistungen",
+    "unavailableTitle": "Leistungsblatt nicht verfügbar",
+    "unavailableBody": "Diese Leistung ist nicht im kommunalen Verzeichnis.",
+    "railLabel": "Leistungsdetails",
+    "listed": "Aufgeführte Leistungen",
+    "pulse": {
+      "civil_protection": "Zivilschutz",
+      "road_closure": "Straßen und Verkehr",
+      "event": "Veranstaltungen",
+      "budget_vote": "Haushalt und Versammlung",
+      "suggestion": "Hinweise und Meldungen",
+      "environment": "Umwelt"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Zivilschutz und Notfälle",
+        "summary": "Warnungen, Brände, Hochwasser, Unterkünfte und der kommunale Notfallplan."
+      },
+      "estradas-mobilidade": {
+        "title": "Straßen, Verkehr und Mobilität",
+        "summary": "Straßensperrungen, Umleitungen, öffentlicher Verkehr, Parken und Radwege."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Kommunalpolizei und Ordnungsamt",
+        "summary": "Örtliche Polizei, Verkehrsregelung, Nutzung öffentlicher Flächen, Lärmregeln und Sicherheit."
+      },
+      "eventos-cultura": {
+        "title": "Kultur, Festivals und Tourismus",
+        "summary": "Festivals, Konzerte, Märkte, Museen, Bibliotheken und Kulturwege."
+      },
+      "educacao-juventude": {
+        "title": "Bildung, Sport und Jugend",
+        "summary": "Schulen, Verpflegung, Schulverkehr, Sportanlagen und Jugendprogramme."
+      },
+      "saude-bem-estar": {
+        "title": "Öffentliche Gesundheit und Tierschutz",
+        "summary": "Gesundheitseinrichtungen, Lebensmittelsicherheit, Schädlingsbekämpfung und Tierheimdienst."
+      },
+      "acao-social-habitacao": {
+        "title": "Soziale Dienste und Wohnen",
+        "summary": "Familienhilfe, Seniorenbetreuung, sozialer Wohnungsbau und gesellschaftliche Teilhabe."
+      },
+      "ambiente-residuos": {
+        "title": "Umwelt, Abfall und Wasser",
+        "summary": "Abfallsammlung, Straßenreinigung, Parks, Wasser, Forstwirtschaft und Luftqualität."
+      },
+      "urbanismo-obras": {
+        "title": "Stadtplanung, Zonierung und Bauarbeiten",
+        "summary": "Zonenpläne, Baugenehmigungen, Prüfungen, Adressverwaltung und kommunale Flächen."
+      },
+      "sugestoes-311": {
+        "title": "Hinweise und Meldungen",
+        "summary": "Melden Sie ein Problem, schlagen Sie eine Verbesserung vor und verfolgen Sie die Antwort der Kommune."
+      },
+      "inovacao-smart-city": {
+        "title": "Innovation, GIS und offene Daten",
+        "summary": "Live-Kartendaten, Geodatenebenen, offene Daten, Barrierefreiheit und digitale Sicherheit."
+      },
+      "orcamento-assembleia": {
+        "title": "Haushalt und Stadtverordnetenversammlung",
+        "summary": "Kommunaler Haushalt, Protokolle und Abstimmungen der Versammlung sowie Bürgerbeteiligung."
+      },
+      "registo-atendimento": {
+        "title": "Bürgeramt und Personenstandsregister",
+        "summary": "Bescheinigungen, Register, Termine, Archive und Rechtsangelegenheiten."
+      },
+      "financas-taxas": {
+        "title": "Finanzen, Steuern und lokale Wirtschaft",
+        "summary": "Lokale Steuern und Gebühren, Beschaffung, Wirtschaftsförderung und lokaler Handel."
+      }
+    }
   }
 }

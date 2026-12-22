@@ -95,7 +95,8 @@
     "events": "活动",
     "alerts": "警报",
     "roads": "道路",
-    "suggest": "报告问题"
+    "suggest": "报告问题",
+    "services": "服务"
   },
   "home": {
     "unknownMunicipalityHint": "此地址未关联到任何市镇。请检查 URL 或联系您的市政管理员。",
@@ -645,5 +646,86 @@
     "moderationNote": "发布前由工作人员审核",
     "privacyLabel": "个人数据",
     "privacyNote": "不收集"
+  },
+  "services": {
+    "title": "市政服务",
+    "body": "每项市政服务一个页面：它做什么，以及今天在 Civitas 哪里可以办理。",
+    "openRecords": "公民记录页面",
+    "ficha": "服务单",
+    "details": "服务详情",
+    "whatTitle": "这项服务是什么",
+    "todayTitle": "今天如何联系市政部门",
+    "todayBody": "这项服务在 Civitas 尚无在线模块。请使用首页公布的市政联系方式，或亲自前往市政服务窗口。",
+    "back": "所有市政服务",
+    "unavailableTitle": "服务单不可用",
+    "unavailableBody": "该服务不在市政目录中。",
+    "railLabel": "服务详情",
+    "listed": "已列出的服务",
+    "pulse": {
+      "civil_protection": "民防",
+      "road_closure": "道路与交通",
+      "event": "活动",
+      "budget_vote": "预算与议会",
+      "suggestion": "建议与报告",
+      "environment": "环境"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "民防与应急",
+        "summary": "警报、火灾、洪水、避难所和市政应急预案。"
+      },
+      "estradas-mobilidade": {
+        "title": "道路、交通与出行",
+        "summary": "道路封闭、绕行、公共交通、停车和自行车道。"
+      },
+      "seguranca-fiscalizacao": {
+        "title": "市政警察与执法",
+        "summary": "地方警务、交通管制、道路占用、噪音规定和安全。"
+      },
+      "eventos-cultura": {
+        "title": "文化、节庆与旅游",
+        "summary": "节庆、音乐会、市集、博物馆、图书馆和遗产路线。"
+      },
+      "educacao-juventude": {
+        "title": "教育、体育与青年",
+        "summary": "学校、膳食、校车、体育设施和青年项目。"
+      },
+      "saude-bem-estar": {
+        "title": "公共卫生与动物福利",
+        "summary": "卫生设施、食品安全、害虫防治和动物收容服务。"
+      },
+      "acao-social-habitacao": {
+        "title": "社会关怀与住房",
+        "summary": "家庭支持、长者照护、社会住房和社区融合。"
+      },
+      "ambiente-residuos": {
+        "title": "环境、垃圾与水",
+        "summary": "垃圾收集、街道清洁、公园、水、林业和空气质量。"
+      },
+      "urbanismo-obras": {
+        "title": "城市规划、分区与工程",
+        "summary": "分区规划、建筑许可、检查、地址编号和市政土地。"
+      },
+      "sugestoes-311": {
+        "title": "建议与报告",
+        "summary": "报告问题、提出改进建议并跟踪市政回应。"
+      },
+      "inovacao-smart-city": {
+        "title": "创新、GIS 与开放数据",
+        "summary": "实时地图数据、地理空间图层、开放数据、无障碍与数字安全。"
+      },
+      "orcamento-assembleia": {
+        "title": "预算与市议会",
+        "summary": "市政预算、议会会议记录与表决，以及市民参与。"
+      },
+      "registo-atendimento": {
+        "title": "民事登记与服务窗口",
+        "summary": "证明、登记、预约、档案和法律事务。"
+      },
+      "financas-taxas": {
+        "title": "财政、税收与地方经济",
+        "summary": "地方税费、公共采购、企业支持和本地商业。"
+      }
+    }
   }
 }

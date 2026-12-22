@@ -95,7 +95,8 @@
     "events": "Evenementer",
     "alerts": "Warnungen",
     "roads": "Stroossen",
-    "suggest": "E Problem mellen"
+    "suggest": "E Problem mellen",
+    "services": "Servicer"
   },
   "home": {
     "unknownMunicipalityHint": "Dës Adress ass net mat enger Gemeng verbonnen. Iwwerpréift d'URL oder kontaktéiert Ären kommunale Administrateur.",
@@ -645,5 +646,86 @@
     "moderationNote": "Iwwerpréiwung vum Personal virun der Publikatioun",
     "privacyLabel": "Perséinlech Donnéeën",
     "privacyNote": "Keng Donnéeën erfaasst"
+  },
+  "services": {
+    "title": "Gemenge-Servicer",
+    "body": "Eng Säit pro Gemenge-Service: wat en mécht a wou Dir en haut an der Civitas benotze kënnt.",
+    "openRecords": "Säite vum Biergerregister",
+    "ficha": "Serviceblatt",
+    "details": "Servicedetailer",
+    "whatTitle": "Wat ass dëse Service",
+    "todayTitle": "Wéi Dir d'Gemeng haut erreecht",
+    "todayBody": "Dëse Service huet nach kee Online-Modul an der Civitas. Benotzt d'veröffentlicht Kontaktdaten vun der Gemeng op der Startsäit oder gitt perséinlech op de Gemenge-Servicebüro.",
+    "back": "All Gemenge-Servicer",
+    "unavailableTitle": "Serviceblatt net verfügbar",
+    "unavailableBody": "Dëse Service ass net am Gemengeverzeechnis.",
+    "railLabel": "Servicedetailer",
+    "listed": "Opgezielte Servicer",
+    "pulse": {
+      "civil_protection": "Zivilschutz",
+      "road_closure": "Stroossen a Verkéier",
+      "event": "Evenementer",
+      "budget_vote": "Budget a Gemengerot",
+      "suggestion": "Virschléi a Meldungen",
+      "environment": "Ëmwelt"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Zivilschutz an Noutfäll",
+        "summary": "Warnungen, Bränn, Iwwerschwemmunge, Ënnerstänn an de Gemengen-Noutplang."
+      },
+      "estradas-mobilidade": {
+        "title": "Stroossen, Verkéier a Mobilitéit",
+        "summary": "Stroossespärungen, Ëmleitungen, ëffentlechen Transport, Parken a Vëlospisten."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Gemengepolice a Kontroll",
+        "summary": "Lokal Police, Verkéiersregelung, Notzung vum ëffentleche Raum, Kamergesetzer a Sécherheet."
+      },
+      "eventos-cultura": {
+        "title": "Kultur, Festivaler an Tourismus",
+        "summary": "Festivaler, Concerten, Mäert, Muséeën, Bibliothéiken a Patrimoine-Weeër."
+      },
+      "educacao-juventude": {
+        "title": "Bildung, Sport a Jugend",
+        "summary": "Schoulen, Iessen, Schoultransport, Sportanlagen a Jugendprogrammer."
+      },
+      "saude-bem-estar": {
+        "title": "Ëffentlech Gesondheet an Déiereschutz",
+        "summary": "Gesondheetsariichtungen, Liewensmëttelsécherheet, Schuedkäferbekämpfung an Déiereasyl."
+      },
+      "acao-social-habitacao": {
+        "title": "Sozial Hëllef a Wunnraum",
+        "summary": "Familljenënnerstëtzung, Altersbetreiung, soziale Wunnraum a Gemeinschaftsintegratioun."
+      },
+      "ambiente-residuos": {
+        "title": "Ëmwelt, Offall a Waasser",
+        "summary": "Offallsammlung, Stroosnereinigung, Parken, Waasser, Bëschwirtschaft a Loftqualitéit."
+      },
+      "urbanismo-obras": {
+        "title": "Urbanismus, Raumplanung an Aarbechten",
+        "summary": "Plans d'aménagement, Baugenehmegungen, Kontrollen, Adresséierung a Gemengebiet."
+      },
+      "sugestoes-311": {
+        "title": "Virschléi a Meldungen",
+        "summary": "Mellt e Problem, schloe Verbesserunge vir a verfolgt d'Äntwert vun der Gemeng."
+      },
+      "inovacao-smart-city": {
+        "title": "Innovatioun, GIS an oppen Daten",
+        "summary": "Live-Kaardendaten, geospatial Schichten, oppen Daten, Accessibilitéit an digital Sécherheet."
+      },
+      "orcamento-assembleia": {
+        "title": "Budget a Gemengerot",
+        "summary": "Gemengebudget, Procès-verbale a Stëmme vum Gemengerot a Biergerbedeelegung."
+      },
+      "registo-atendimento": {
+        "title": "Zivilstand a Servicebüro",
+        "summary": "Zertifikater, Regëster, Rendezvousen, Archiven a juristesch Affären."
+      },
+      "financas-taxas": {
+        "title": "Finanzen, Steieren a lokal Economie",
+        "summary": "Lokal Steieren a Gebühren, ëffentlech Beschafung, Betribsënnerstëtzung a lokalen Handel."
+      }
+    }
   }
 }

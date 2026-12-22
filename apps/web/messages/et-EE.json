@@ -95,7 +95,8 @@
     "events": "Sündmused",
     "alerts": "Häired",
     "roads": "Teed",
-    "suggest": "Teata probleemist"
+    "suggest": "Teata probleemist",
+    "services": "Teenused"
   },
   "home": {
     "unknownMunicipalityHint": "See aadress ei ole ühegi omavalitsusega seotud. Kontrollige URL-i või võtke ühendust omavalitsuse administraatoriga.",
@@ -645,5 +646,86 @@
     "moderationNote": "Töötajate ülevaatus enne avaldamist",
     "privacyLabel": "Isikuandmed",
     "privacyNote": "Ei koguta"
+  },
+  "services": {
+    "title": "Omavalitsuse teenused",
+    "body": "Üks leht iga omavalitsuse teenuse kohta: mida see teeb ja kus seda täna Civitas kasutada saab.",
+    "openRecords": "Kodanikuregistri lehed",
+    "ficha": "Teenuseleht",
+    "details": "Teenuse üksikasjad",
+    "whatTitle": "Mis see teenus on",
+    "todayTitle": "Kuidas täna omavalitsusega ühendust saada",
+    "todayBody": "Sellel teenusel pole Civitas veel veebimoodulit. Kasutage avalehel avaldatud omavalitsuse kontaktandmeid või pöörduge isiklikult omavalitsuse teenindussaali.",
+    "back": "Kõik omavalitsuse teenused",
+    "unavailableTitle": "Teenuseleht pole saadaval",
+    "unavailableBody": "See teenus puudub omavalitsuse kataloogist.",
+    "railLabel": "Teenuse üksikasjad",
+    "listed": "Loetletud teenused",
+    "pulse": {
+      "civil_protection": "Tsiviilkaitse",
+      "road_closure": "Teed ja liiklus",
+      "event": "Sündmused",
+      "budget_vote": "Eelarve ja volikogu",
+      "suggestion": "Ettepanekud ja teated",
+      "environment": "Keskkond"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Tsiviilkaitse ja hädaolukorrad",
+        "summary": "Hoiatused, tulekahjud, üleujutused, varjendid ja omavalitsuse hädaolukorra plaan."
+      },
+      "estradas-mobilidade": {
+        "title": "Teed, liiklus ja liikuvus",
+        "summary": "Teede sulgemised, ümbersõidud, ühistransport, parkimine ja rattateed."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Munitsipaalpolitsei ja järelevalve",
+        "summary": "Kohalik politseitöö, liikluskorraldus, tänavaruumi kasutus, mürareeglid ja turvalisus."
+      },
+      "eventos-cultura": {
+        "title": "Kultuur, festivalid ja turism",
+        "summary": "Festivalid, kontserdid, turud, muuseumid, raamatukogud ja pärandirajad."
+      },
+      "educacao-juventude": {
+        "title": "Haridus, sport ja noorsootöö",
+        "summary": "Koolid, toitlustus, koolitransport, spordirajatised ja noorsooprogrammid."
+      },
+      "saude-bem-estar": {
+        "title": "Rahvatervis ja loomade heaolu",
+        "summary": "Tervishoiuasutused, toiduohutus, kahjuritõrje ja loomade varjupaigateenus."
+      },
+      "acao-social-habitacao": {
+        "title": "Sotsiaalhoolekanne ja eluase",
+        "summary": "Perekonnatoetus, eakate hooldus, sotsiaaleluasemed ja kogukonda kaasamine."
+      },
+      "ambiente-residuos": {
+        "title": "Keskkond, jäätmed ja vesi",
+        "summary": "Jäätmekogumine, tänavapuhastus, pargid, vesi, metsandus ja õhukvaliteet."
+      },
+      "urbanismo-obras": {
+        "title": "Linnaplaneerimine, tsoneerimine ja ehitustööd",
+        "summary": "Tsoneerimisplaanid, ehitusload, järelevalve, aadressid ja omavalitsuse maa."
+      },
+      "sugestoes-311": {
+        "title": "Ettepanekud ja teated",
+        "summary": "Teatage probleemist, pakkuge parandust ja jälgige omavalitsuse vastust."
+      },
+      "inovacao-smart-city": {
+        "title": "Innovatsioon, GIS ja avaandmed",
+        "summary": "Reaalajas kaardiandmed, geoandmete kihid, avaandmed, ligipääsetavus ja digitaalne turvalisus."
+      },
+      "orcamento-assembleia": {
+        "title": "Eelarve ja volikogu",
+        "summary": "Omavalitsuse eelarve, volikogu protokollid ja hääletused ning kodanike osalemine."
+      },
+      "registo-atendimento": {
+        "title": "Perekonnaseis ja teenindussaal",
+        "summary": "Tõendid, registrid, vastuvõtud, arhiivid ja õigusasjad."
+      },
+      "financas-taxas": {
+        "title": "Finantsid, maksud ja kohalik majandus",
+        "summary": "Kohalikud maksud ja tasud, hankimine, ettevõtluse toetamine ja kohalik kaubandus."
+      }
+    }
   }
 }

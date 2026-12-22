@@ -95,7 +95,8 @@
     "events": "イベント",
     "alerts": "警報",
     "roads": "道路",
-    "suggest": "問題を報告"
+    "suggest": "問題を報告",
+    "services": "サービス"
   },
   "home": {
     "unknownMunicipalityHint": "このアドレスはどの自治体にも紐付けられていません。URL を確認するか、自治体の管理者に連絡してください。",
@@ -645,5 +646,86 @@
     "moderationNote": "公開前に職員が確認",
     "privacyLabel": "個人情報",
     "privacyNote": "収集していません"
+  },
+  "services": {
+    "title": "市のサービス",
+    "body": "市のサービスごとに1ページ：何を行うか、今日Civitasでどこから利用できるか。",
+    "openRecords": "市民記録のページ",
+    "ficha": "サービス票",
+    "details": "サービスの詳細",
+    "whatTitle": "このサービスとは",
+    "todayTitle": "今日、市に連絡するには",
+    "todayBody": "このサービスにはまだCivitasのオンラインモジュールがありません。ホームページに掲載されている市の連絡先をご利用いただくか、市の窓口に直接お越しください。",
+    "back": "すべての市のサービス",
+    "unavailableTitle": "サービス票を利用できません",
+    "unavailableBody": "このサービスは市のディレクトリにありません。",
+    "railLabel": "サービスの詳細",
+    "listed": "掲載サービス数",
+    "pulse": {
+      "civil_protection": "市民保護",
+      "road_closure": "道路と交通",
+      "event": "イベント",
+      "budget_vote": "予算と議会",
+      "suggestion": "提案と通報",
+      "environment": "環境"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "市民保護と緊急事態",
+        "summary": "警報、火災、洪水、避難所、市の緊急計画。"
+      },
+      "estradas-mobilidade": {
+        "title": "道路、交通、モビリティ",
+        "summary": "道路閉鎖、迂回路、公共交通、駐車場、自転車道。"
+      },
+      "seguranca-fiscalizacao": {
+        "title": "市警察と取締り",
+        "summary": "地域の警察活動、交通整理、道路占用、騒音規制、安全。"
+      },
+      "eventos-cultura": {
+        "title": "文化、フェスティバル、観光",
+        "summary": "フェスティバル、コンサート、市場、博物館、図書館、歴史的遺産のルート。"
+      },
+      "educacao-juventude": {
+        "title": "教育、スポーツ、青少年",
+        "summary": "学校、給食、通学、スポーツ施設、青少年プログラム。"
+      },
+      "saude-bem-estar": {
+        "title": "公衆衛生と動物福祉",
+        "summary": "医療施設、食品安全、害虫駆除、動物保護施設のサービス。"
+      },
+      "acao-social-habitacao": {
+        "title": "福祉と住宅",
+        "summary": "家族支援、高齢者ケア、公営住宅、地域参加。"
+      },
+      "ambiente-residuos": {
+        "title": "環境、ごみ、水",
+        "summary": "ごみ収集、道路清掃、公園、水道、林業、大気質。"
+      },
+      "urbanismo-obras": {
+        "title": "都市計画、用途地域、工事",
+        "summary": "用途地域計画、建築許可、検査、住所、市有地。"
+      },
+      "sugestoes-311": {
+        "title": "提案と通報",
+        "summary": "問題を報告し、改善を提案し、市の対応を確認できます。"
+      },
+      "inovacao-smart-city": {
+        "title": "イノベーション、GIS、オープンデータ",
+        "summary": "ライブマップデータ、地理空間レイヤー、オープンデータ、アクセシビリティ、デジタルセキュリティ。"
+      },
+      "orcamento-assembleia": {
+        "title": "予算と市議会",
+        "summary": "市の予算、議会の議事録と採決、市民参加。"
+      },
+      "registo-atendimento": {
+        "title": "市民登録と窓口",
+        "summary": "証明書、記録、予約、公文書、法務。"
+      },
+      "financas-taxas": {
+        "title": "財政、税、地域経済",
+        "summary": "地方税と手数料、公共調達、企業支援、地域商業。"
+      }
+    }
   }
 }

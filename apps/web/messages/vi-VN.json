@@ -95,7 +95,8 @@
     "events": "Sự kiện",
     "alerts": "Cảnh báo",
     "roads": "Đường bộ",
-    "suggest": "Báo cáo sự cố"
+    "suggest": "Báo cáo sự cố",
+    "services": "Dịch vụ"
   },
   "home": {
     "unknownMunicipalityHint": "Địa chỉ này không được liên kết với một đô thị. Hãy kiểm tra URL hoặc liên hệ quản trị viên đô thị của bạn.",
@@ -645,5 +646,86 @@
     "moderationNote": "Nhân viên xem xét trước khi công bố",
     "privacyLabel": "Dữ liệu cá nhân",
     "privacyNote": "Không thu thập"
+  },
+  "services": {
+    "title": "Dịch vụ đô thị",
+    "body": "Mỗi trang cho một dịch vụ đô thị: dịch vụ làm gì và hôm nay bạn có thể thực hiện ở đâu trên Civitas.",
+    "openRecords": "Các trang Sổ đăng ký công dân",
+    "ficha": "Phiếu dịch vụ",
+    "details": "Chi tiết dịch vụ",
+    "whatTitle": "Dịch vụ này là gì",
+    "todayTitle": "Cách liên hệ chính quyền hôm nay",
+    "todayBody": "Dịch vụ này chưa có mô-đun trực tuyến trên Civitas. Hãy dùng thông tin liên hệ của chính quyền đã công bố ở trang chủ hoặc đến trực tiếp quầy dịch vụ.",
+    "back": "Tất cả dịch vụ đô thị",
+    "unavailableTitle": "Phiếu dịch vụ không khả dụng",
+    "unavailableBody": "Dịch vụ này không có trong danh mục đô thị.",
+    "railLabel": "Chi tiết dịch vụ",
+    "listed": "Dịch vụ được liệt kê",
+    "pulse": {
+      "civil_protection": "Phòng hộ dân sự",
+      "road_closure": "Đường sá và giao thông",
+      "event": "Sự kiện",
+      "budget_vote": "Ngân sách và hội đồng",
+      "suggestion": "Đề xuất và báo cáo",
+      "environment": "Môi trường"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Phòng hộ dân sự và khẩn cấp",
+        "summary": "Cảnh báo, cháy, lũ lụt, nơi trú ẩn và kế hoạch khẩn cấp của đô thị."
+      },
+      "estradas-mobilidade": {
+        "title": "Đường sá, giao thông và đi lại",
+        "summary": "Đóng đường, đường vòng, giao thông công cộng, bãi đỗ xe và làn xe đạp."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Cảnh sát đô thị và thanh tra",
+        "summary": "Công tác cảnh sát địa phương, điều tiết giao thông, sử dụng lòng đường, quy định tiếng ồn và an toàn."
+      },
+      "eventos-cultura": {
+        "title": "Văn hóa, lễ hội và du lịch",
+        "summary": "Lễ hội, hòa nhạc, chợ, bảo tàng, thư viện và tuyến di sản."
+      },
+      "educacao-juventude": {
+        "title": "Giáo dục, thể thao và thanh niên",
+        "summary": "Trường học, bữa ăn, xe đưa đón học sinh, cơ sở thể thao và chương trình thanh niên."
+      },
+      "saude-bem-estar": {
+        "title": "Y tế công cộng và phúc lợi động vật",
+        "summary": "Cơ sở y tế, an toàn thực phẩm, kiểm soát dịch hại và dịch vụ trại cứu hộ động vật."
+      },
+      "acao-social-habitacao": {
+        "title": "An sinh xã hội và nhà ở",
+        "summary": "Hỗ trợ gia đình, chăm sóc người cao tuổi, nhà ở xã hội và hòa nhập cộng đồng."
+      },
+      "ambiente-residuos": {
+        "title": "Môi trường, chất thải và nước",
+        "summary": "Thu gom chất thải, vệ sinh đường phố, công viên, nước, lâm nghiệp và chất lượng không khí."
+      },
+      "urbanismo-obras": {
+        "title": "Quy hoạch đô thị, phân vùng và công trình",
+        "summary": "Quy hoạch phân vùng, giấy phép xây dựng, kiểm tra, đánh số nhà và đất đô thị."
+      },
+      "sugestoes-311": {
+        "title": "Đề xuất và báo cáo",
+        "summary": "Báo cáo sự cố, đề xuất cải tiến và theo dõi phản hồi của chính quyền."
+      },
+      "inovacao-smart-city": {
+        "title": "Đổi mới, GIS và dữ liệu mở",
+        "summary": "Dữ liệu bản đồ trực tiếp, lớp không gian địa lý, dữ liệu mở, khả năng truy cập và an ninh số."
+      },
+      "orcamento-assembleia": {
+        "title": "Ngân sách và hội đồng đô thị",
+        "summary": "Ngân sách đô thị, biên bản và biểu quyết của hội đồng, sự tham gia của người dân."
+      },
+      "registo-atendimento": {
+        "title": "Hộ tịch và quầy dịch vụ",
+        "summary": "Giấy chứng nhận, sổ đăng ký, lịch hẹn, lưu trữ và các vấn đề pháp lý."
+      },
+      "financas-taxas": {
+        "title": "Tài chính, thuế và kinh tế địa phương",
+        "summary": "Thuế và phí địa phương, mua sắm công, hỗ trợ doanh nghiệp và thương mại địa phương."
+      }
+    }
   }
 }

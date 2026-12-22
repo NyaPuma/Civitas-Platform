@@ -95,7 +95,8 @@
     "events": "Wydarzenia",
     "alerts": "Alerty",
     "roads": "Drogi",
-    "suggest": "Zgłoś problem"
+    "suggest": "Zgłoś problem",
+    "services": "Usługi"
   },
   "home": {
     "unknownMunicipalityHint": "Ten adres nie jest powiązany z żadną gminą. Sprawdź URL lub skontaktuj się z administratorem gminy.",
@@ -645,5 +646,86 @@
     "moderationNote": "Weryfikacja przez pracowników przed publikacją",
     "privacyLabel": "Dane osobowe",
     "privacyNote": "Nie są zbierane"
+  },
+  "services": {
+    "title": "Usługi miejskie",
+    "body": "Jedna strona na każdą usługę miejską: co robi i gdzie dziś można ją załatwić w Civitas.",
+    "openRecords": "Strony rejestru obywatelskiego",
+    "ficha": "Karta usługi",
+    "details": "Szczegóły usługi",
+    "whatTitle": "Czym jest ta usługa",
+    "todayTitle": "Jak dziś skontaktować się z urzędem miasta",
+    "todayBody": "Ta usługa nie ma jeszcze modułu online w Civitas. Skorzystaj z opublikowanych danych kontaktowych urzędu miasta na stronie głównej lub zgłoś się osobiście do punktu obsługi.",
+    "back": "Wszystkie usługi miejskie",
+    "unavailableTitle": "Karta usługi niedostępna",
+    "unavailableBody": "Tej usługi nie ma w katalogu miejskim.",
+    "railLabel": "Szczegóły usługi",
+    "listed": "Wymienione usługi",
+    "pulse": {
+      "civil_protection": "Ochrona ludności",
+      "road_closure": "Drogi i ruch drogowy",
+      "event": "Wydarzenia",
+      "budget_vote": "Budżet i rada",
+      "suggestion": "Sugestie i zgłoszenia",
+      "environment": "Środowisko"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Ochrona ludności i sytuacje kryzysowe",
+        "summary": "Ostrzeżenia, pożary, powodzie, schrony i miejski plan zarządzania kryzysowego."
+      },
+      "estradas-mobilidade": {
+        "title": "Drogi, ruch i mobilność",
+        "summary": "Zamknięcia dróg, objazdy, transport publiczny, parkingi i ścieżki rowerowe."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Policja miejska i straż miejska",
+        "summary": "Policja lokalna, kontrola ruchu, zajmowanie przestrzeni publicznej, przepisy hałasowe i bezpieczeństwo."
+      },
+      "eventos-cultura": {
+        "title": "Kultura, festiwale i turystyka",
+        "summary": "Festiwale, koncerty, targi, muzea, biblioteki i szlaki dziedzictwa."
+      },
+      "educacao-juventude": {
+        "title": "Edukacja, sport i młodzież",
+        "summary": "Szkoły, posiłki, transport szkolny, obiekty sportowe i programy młodzieżowe."
+      },
+      "saude-bem-estar": {
+        "title": "Zdrowie publiczne i dobrostan zwierząt",
+        "summary": "Placówki zdrowia, bezpieczeństwo żywności, zwalczanie szkodników i schronisko dla zwierząt."
+      },
+      "acao-social-habitacao": {
+        "title": "Pomoc społeczna i mieszkalnictwo",
+        "summary": "Wsparcie rodzin, opieka nad seniorami, mieszkalnictwo społeczne i integracja społeczna."
+      },
+      "ambiente-residuos": {
+        "title": "Środowisko, odpady i woda",
+        "summary": "Odbiór odpadów, czyszczenie ulic, parki, woda, leśnictwo i jakość powietrza."
+      },
+      "urbanismo-obras": {
+        "title": "Urbanistyka, planowanie przestrzenne i roboty",
+        "summary": "Plany zagospodarowania, pozwolenia budowlane, kontrole, adresacja i grunty miejskie."
+      },
+      "sugestoes-311": {
+        "title": "Sugestie i zgłoszenia",
+        "summary": "Zgłoś problem, zaproponuj usprawnienie i śledź odpowiedź urzędu."
+      },
+      "inovacao-smart-city": {
+        "title": "Innowacje, GIS i otwarte dane",
+        "summary": "Dane mapy na żywo, warstwy geoprzestrzenne, otwarte dane, dostępność i bezpieczeństwo cyfrowe."
+      },
+      "orcamento-assembleia": {
+        "title": "Budżet i rada miejska",
+        "summary": "Budżet miasta, protokoły i głosowania rady oraz udział obywateli."
+      },
+      "registo-atendimento": {
+        "title": "Urząd stanu cywilnego i punkt obsługi",
+        "summary": "Zaświadczenia, rejestry, terminy, archiwa i sprawy prawne."
+      },
+      "financas-taxas": {
+        "title": "Finanse, podatki i gospodarka lokalna",
+        "summary": "Podatki i opłaty lokalne, zamówienia publiczne, wsparcie przedsiębiorczości i handel lokalny."
+      }
+    }
   }
 }

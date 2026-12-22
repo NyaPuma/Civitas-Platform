@@ -95,7 +95,8 @@
     "events": "Udalosti",
     "alerts": "Upozornenia",
     "roads": "Cesty",
-    "suggest": "Nahlásiť problém"
+    "suggest": "Nahlásiť problém",
+    "services": "Služby"
   },
   "home": {
     "unknownMunicipalityHint": "Táto adresa nie je prepojená so žiadnou obcou. Skontrolujte URL alebo kontaktujte správcu obce.",
@@ -645,5 +646,86 @@
     "moderationNote": "Kontrola zamestnancami pred zverejnením",
     "privacyLabel": "Osobné údaje",
     "privacyNote": "Žiadne sa nezhromažďujú"
+  },
+  "services": {
+    "title": "Mestské služby",
+    "body": "Jedna stránka pre každú mestskú službu: čo robí a kde ju dnes v Civitas vybavíte.",
+    "openRecords": "Stránky občianskeho registra",
+    "ficha": "Karta služby",
+    "details": "Podrobnosti služby",
+    "whatTitle": "Čo je táto služba",
+    "todayTitle": "Ako sa dnes obrátiť na radnicu",
+    "todayBody": "Táto služba zatiaľ nemá v Civitas online modul. Využite zverejnené kontakty radnice na domovskej stránke alebo sa obráťte osobne na podateľňu mestského úradu.",
+    "back": "Všetky mestské služby",
+    "unavailableTitle": "Karta služby nie je dostupná",
+    "unavailableBody": "Táto služba nie je v mestskom adresári.",
+    "railLabel": "Podrobnosti služby",
+    "listed": "Uvedené služby",
+    "pulse": {
+      "civil_protection": "Civilná ochrana",
+      "road_closure": "Cesty a doprava",
+      "event": "Podujatia",
+      "budget_vote": "Rozpočet a zastupiteľstvo",
+      "suggestion": "Návrhy a podnety",
+      "environment": "Životné prostredie"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Civilná ochrana a mimoriadne situácie",
+        "summary": "Výstrahy, požiare, povodne, úkryty a mestský krízový plán."
+      },
+      "estradas-mobilidade": {
+        "title": "Cesty, doprava a mobilita",
+        "summary": "Uzávierky ciest, obchádzky, verejná doprava, parkovanie a cyklotrasy."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Mestská polícia a kontrola",
+        "summary": "Miestna polícia, riadenie dopravy, zábor verejného priestranstva, pravidlá hluku a bezpečnosť."
+      },
+      "eventos-cultura": {
+        "title": "Kultúra, festivaly a turizmus",
+        "summary": "Festivaly, koncerty, trhy, múzeá, knižnice a trasy dedičstva."
+      },
+      "educacao-juventude": {
+        "title": "Vzdelávanie, šport a mládež",
+        "summary": "Školy, stravovanie, školská doprava, športoviská a programy pre mládež."
+      },
+      "saude-bem-estar": {
+        "title": "Verejné zdravie a dobré životné podmienky zvierat",
+        "summary": "Zdravotnícke zariadenia, bezpečnosť potravín, deratizácia a služba útulku pre zvieratá."
+      },
+      "acao-social-habitacao": {
+        "title": "Sociálna starostlivosť a bývanie",
+        "summary": "Podpora rodín, starostlivosť o seniorov, sociálne bývanie a komunitné začlenenie."
+      },
+      "ambiente-residuos": {
+        "title": "Životné prostredie, odpad a voda",
+        "summary": "Zber odpadu, čistenie ulíc, parky, voda, lesníctvo a kvalita ovzdušia."
+      },
+      "urbanismo-obras": {
+        "title": "Urbanizmus, územné plánovanie a práce",
+        "summary": "Územné plány, stavebné povolenia, kontroly, adresovanie a mestské pozemky."
+      },
+      "sugestoes-311": {
+        "title": "Návrhy a podnety",
+        "summary": "Nahláste problém, navrhnite zlepšenie a sledujte odpoveď radnice."
+      },
+      "inovacao-smart-city": {
+        "title": "Inovácie, GIS a otvorené dáta",
+        "summary": "Dáta živej mapy, geopriestorové vrstvy, otvorené dáta, prístupnosť a digitálna bezpečnosť."
+      },
+      "orcamento-assembleia": {
+        "title": "Rozpočet a mestské zastupiteľstvo",
+        "summary": "Mestský rozpočet, zápisnice a hlasovania zastupiteľstva a účasť občanov."
+      },
+      "registo-atendimento": {
+        "title": "Občiansky register a podateľňa",
+        "summary": "Potvrdenia, evidencie, termíny, archívy a právne záležitosti."
+      },
+      "financas-taxas": {
+        "title": "Financie, dane a miestna ekonomika",
+        "summary": "Miestne dane a poplatky, verejné obstarávanie, podpora podnikania a miestny obchod."
+      }
+    }
   }
 }

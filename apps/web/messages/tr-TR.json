@@ -95,7 +95,8 @@
     "events": "Etkinlikler",
     "alerts": "Uyarılar",
     "roads": "Yollar",
-    "suggest": "Sorun bildir"
+    "suggest": "Sorun bildir",
+    "services": "Hizmetler"
   },
   "home": {
     "unknownMunicipalityHint": "Bu adres bir belediyeye bağlı değil. URL adresini kontrol edin veya belediye yöneticinizle iletişime geçin.",
@@ -645,5 +646,86 @@
     "moderationNote": "Yayımlanmadan önce personel incelemesi",
     "privacyLabel": "Kişisel veriler",
     "privacyNote": "Hiçbiri toplanmıyor"
+  },
+  "services": {
+    "title": "Belediye hizmetleri",
+    "body": "Her belediye hizmeti için bir sayfa: ne yapar ve bugün Civitas'ta nereden işlem yapabilirsiniz.",
+    "openRecords": "Vatandaş Kaydı sayfaları",
+    "ficha": "Hizmet föyü",
+    "details": "Hizmet ayrıntıları",
+    "whatTitle": "Bu hizmet nedir",
+    "todayTitle": "Bugün belediyeye nasıl ulaşırsınız",
+    "todayBody": "Bu hizmetin Civitas'ta henüz çevrimiçi modülü yok. Ana sayfada yayımlanan belediye iletişim bilgilerini kullanın veya belediye hizmet masasına şahsen başvurun.",
+    "back": "Tüm belediye hizmetleri",
+    "unavailableTitle": "Hizmet föyü kullanılamıyor",
+    "unavailableBody": "Bu hizmet belediye dizininde yok.",
+    "railLabel": "Hizmet ayrıntıları",
+    "listed": "Listelenen hizmetler",
+    "pulse": {
+      "civil_protection": "Sivil savunma",
+      "road_closure": "Yollar ve trafik",
+      "event": "Etkinlikler",
+      "budget_vote": "Bütçe ve meclis",
+      "suggestion": "Öneriler ve bildirimler",
+      "environment": "Çevre"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Sivil savunma ve acil durumlar",
+        "summary": "Uyarılar, yangınlar, su baskınları, sığınaklar ve belediye acil durum planı."
+      },
+      "estradas-mobilidade": {
+        "title": "Yollar, trafik ve hareketlilik",
+        "summary": "Yol kapanmaları, güzergâh değişiklikleri, toplu taşıma, otopark ve bisiklet yolları."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Zabıta ve denetim",
+        "summary": "Yerel polislik, trafik kontrolü, cadde kullanımı, gürültü kuralları ve güvenlik."
+      },
+      "eventos-cultura": {
+        "title": "Kültür, festivaller ve turizm",
+        "summary": "Festivaller, konserler, pazarlar, müzeler, kütüphaneler ve miras rotaları."
+      },
+      "educacao-juventude": {
+        "title": "Eğitim, spor ve gençlik",
+        "summary": "Okullar, yemek, okul ulaşımı, spor tesisleri ve gençlik programları."
+      },
+      "saude-bem-estar": {
+        "title": "Halk sağlığı ve hayvan refahı",
+        "summary": "Sağlık kuruluşları, gıda güvenliği, haşere kontrolü ve hayvan barınağı hizmeti."
+      },
+      "acao-social-habitacao": {
+        "title": "Sosyal bakım ve konut",
+        "summary": "Aile desteği, yaşlı bakımı, sosyal konut ve toplum katılımı."
+      },
+      "ambiente-residuos": {
+        "title": "Çevre, atık ve su",
+        "summary": "Atık toplama, cadde temizliği, parklar, su, ormancılık ve hava kalitesi."
+      },
+      "urbanismo-obras": {
+        "title": "Şehir planlama, imar ve inşaat işleri",
+        "summary": "İmar planları, yapı ruhsatları, denetimler, adresleme ve belediye arazileri."
+      },
+      "sugestoes-311": {
+        "title": "Öneriler ve bildirimler",
+        "summary": "Bir sorun bildirin, iyileştirme önerin ve belediyenin yanıtını izleyin."
+      },
+      "inovacao-smart-city": {
+        "title": "İnovasyon, CBS ve açık veri",
+        "summary": "Canlı harita verileri, coğrafi katmanlar, açık veri, erişilebilirlik ve dijital güvenlik."
+      },
+      "orcamento-assembleia": {
+        "title": "Bütçe ve belediye meclisi",
+        "summary": "Belediye bütçesi, meclis tutanakları ve oylamaları ile vatandaş katılımı."
+      },
+      "registo-atendimento": {
+        "title": "Nüfus kaydı ve hizmet masası",
+        "summary": "Belgeler, kayıtlar, randevular, arşivler ve hukuki işler."
+      },
+      "financas-taxas": {
+        "title": "Finans, vergiler ve yerel ekonomi",
+        "summary": "Yerel vergiler ve harçlar, kamu alımları, işletme desteği ve yerel ticaret."
+      }
+    }
   }
 }

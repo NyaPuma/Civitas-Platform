@@ -95,7 +95,8 @@
     "events": "Události",
     "alerts": "Upozornění",
     "roads": "Silnice",
-    "suggest": "Nahlásit problém"
+    "suggest": "Nahlásit problém",
+    "services": "Služby"
   },
   "home": {
     "unknownMunicipalityHint": "Tato adresa není propojena s žádnou obcí. Zkontrolujte URL nebo kontaktujte správce obce.",
@@ -645,5 +646,86 @@
     "moderationNote": "Kontrola zaměstnanci před zveřejněním",
     "privacyLabel": "Osobní údaje",
     "privacyNote": "Nejsou shromažďovány"
+  },
+  "services": {
+    "title": "Městské služby",
+    "body": "Jedna stránka pro každou městskou službu: co dělá a kde ji dnes v Civitas vyřídíte.",
+    "openRecords": "Stránky občanského registru",
+    "ficha": "Karta služby",
+    "details": "Podrobnosti služby",
+    "whatTitle": "Co je tato služba",
+    "todayTitle": "Jak se dnes obrátit na radnici",
+    "todayBody": "Tato služba zatím nemá v Civitas online modul. Využijte zveřejněné kontakty radnice na domovské stránce nebo se obraťte osobně na podatelnu městského úřadu.",
+    "back": "Všechny městské služby",
+    "unavailableTitle": "Karta služby není dostupná",
+    "unavailableBody": "Tato služba není v městském adresáři.",
+    "railLabel": "Podrobnosti služby",
+    "listed": "Uvedené služby",
+    "pulse": {
+      "civil_protection": "Civilní ochrana",
+      "road_closure": "Silnice a doprava",
+      "event": "Akce",
+      "budget_vote": "Rozpočet a zastupitelstvo",
+      "suggestion": "Návrhy a podněty",
+      "environment": "Životní prostředí"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Civilní ochrana a mimořádné situace",
+        "summary": "Výstrahy, požáry, povodně, úkryty a městský krizový plán."
+      },
+      "estradas-mobilidade": {
+        "title": "Silnice, doprava a mobilita",
+        "summary": "Uzavírky silnic, objížďky, veřejná doprava, parkování a cyklostezky."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Městská policie a kontrola",
+        "summary": "Místní policie, řízení dopravy, zábor veřejného prostranství, pravidla hluku a bezpečnost."
+      },
+      "eventos-cultura": {
+        "title": "Kultura, festivaly a turismus",
+        "summary": "Festivaly, koncerty, trhy, muzea, knihovny a trasy dědictví."
+      },
+      "educacao-juventude": {
+        "title": "Vzdělávání, sport a mládež",
+        "summary": "Školy, stravování, školní doprava, sportoviště a programy pro mládež."
+      },
+      "saude-bem-estar": {
+        "title": "Veřejné zdraví a dobré životní podmínky zvířat",
+        "summary": "Zdravotní zařízení, bezpečnost potravin, deratizace a služba útulku pro zvířata."
+      },
+      "acao-social-habitacao": {
+        "title": "Sociální péče a bydlení",
+        "summary": "Podpora rodin, péče o seniory, sociální bydlení a komunitní začlenění."
+      },
+      "ambiente-residuos": {
+        "title": "Životní prostředí, odpady a voda",
+        "summary": "Sběr odpadu, úklid ulic, parky, voda, lesnictví a kvalita ovzduší."
+      },
+      "urbanismo-obras": {
+        "title": "Územní plánování, zonace a stavby",
+        "summary": "Územní plány, stavební povolení, kontroly, adresy a městské pozemky."
+      },
+      "sugestoes-311": {
+        "title": "Návrhy a podněty",
+        "summary": "Nahlaste problém, navrhněte zlepšení a sledujte odpověď radnice."
+      },
+      "inovacao-smart-city": {
+        "title": "Inovace, GIS a otevřená data",
+        "summary": "Data živé mapy, geoprostorové vrstvy, otevřená data, přístupnost a digitální bezpečnost."
+      },
+      "orcamento-assembleia": {
+        "title": "Rozpočet a městské zastupitelstvo",
+        "summary": "Městský rozpočet, zápisy a hlasování zastupitelstva a účast občanů."
+      },
+      "registo-atendimento": {
+        "title": "Občanský registr a podatelna",
+        "summary": "Potvrzení, evidence, schůzky, archivy a právní záležitosti."
+      },
+      "financas-taxas": {
+        "title": "Finance, daně a místní ekonomika",
+        "summary": "Místní daně a poplatky, veřejné zakázky, podpora podnikání a místní obchod."
+      }
+    }
   }
 }

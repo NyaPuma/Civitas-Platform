@@ -95,7 +95,8 @@
     "events": "행사",
     "alerts": "경보",
     "roads": "도로",
-    "suggest": "문제 신고"
+    "suggest": "문제 신고",
+    "services": "서비스"
   },
   "home": {
     "unknownMunicipalityHint": "이 주소는 어떤 지방자치단체와도 연결되어 있지 않습니다. URL을 확인하거나 지자체 관리자에게 문의하세요.",
@@ -645,5 +646,86 @@
     "moderationNote": "게시 전 직원 검토",
     "privacyLabel": "개인정보",
     "privacyNote": "수집하지 않음"
+  },
+  "services": {
+    "title": "시정 서비스",
+    "body": "시정 서비스마다 한 페이지: 무엇을 하는지, 오늘 Civitas에서 어디서 처리할 수 있는지.",
+    "openRecords": "시민 기록 페이지",
+    "ficha": "서비스 안내서",
+    "details": "서비스 세부 정보",
+    "whatTitle": "이 서비스는 무엇인가요",
+    "todayTitle": "오늘 시청에 연락하는 방법",
+    "todayBody": "이 서비스는 아직 Civitas에 온라인 모듈이 없습니다. 홈페이지에 게시된 시청 연락처를 이용하거나 시청 민원실을 직접 방문하세요.",
+    "back": "모든 시정 서비스",
+    "unavailableTitle": "서비스 안내서를 사용할 수 없습니다",
+    "unavailableBody": "이 서비스는 시정 서비스 목록에 없습니다.",
+    "railLabel": "서비스 세부 정보",
+    "listed": "등록된 서비스",
+    "pulse": {
+      "civil_protection": "민방위",
+      "road_closure": "도로와 교통",
+      "event": "행사",
+      "budget_vote": "예산과 의회",
+      "suggestion": "제안 및 신고",
+      "environment": "환경"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "민방위와 비상 상황",
+        "summary": "경보, 화재, 홍수, 대피소 및 시 비상 계획."
+      },
+      "estradas-mobilidade": {
+        "title": "도로, 교통, 이동성",
+        "summary": "도로 통제, 우회, 대중교통, 주차 및 자전거 도로."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "시 경찰과 단속",
+        "summary": "지역 치안, 교통 통제, 도로 점용, 소음 규칙 및 안전."
+      },
+      "eventos-cultura": {
+        "title": "문화, 축제, 관광",
+        "summary": "축제, 공연, 시장, 박물관, 도서관 및 유산 탐방로."
+      },
+      "educacao-juventude": {
+        "title": "교육, 체육, 청소년",
+        "summary": "학교, 급식, 통학, 체육 시설 및 청소년 프로그램."
+      },
+      "saude-bem-estar": {
+        "title": "공중보건과 동물 복지",
+        "summary": "보건 시설, 식품 안전, 해충 방제 및 동물 보호소 서비스."
+      },
+      "acao-social-habitacao": {
+        "title": "사회 복지와 주거",
+        "summary": "가족 지원, 노인 돌봄, 사회주택 및 지역사회 포용."
+      },
+      "ambiente-residuos": {
+        "title": "환경, 폐기물, 물",
+        "summary": "폐기물 수거, 도로 청소, 공원, 물, 임업 및 대기 질."
+      },
+      "urbanismo-obras": {
+        "title": "도시 계획, 용도 지역, 공사",
+        "summary": "용도 지역 계획, 건축 허가, 점검, 주소 부여 및 시유지."
+      },
+      "sugestoes-311": {
+        "title": "제안 및 신고",
+        "summary": "문제를 신고하고 개선을 제안하며 시의 응답을 확인하세요."
+      },
+      "inovacao-smart-city": {
+        "title": "혁신, GIS, 공개 데이터",
+        "summary": "실시간 지도 데이터, 공간 정보 레이어, 공개 데이터, 접근성 및 디지털 보안."
+      },
+      "orcamento-assembleia": {
+        "title": "예산과 시의회",
+        "summary": "시 예산, 의회 회의록과 표결, 시민 참여."
+      },
+      "registo-atendimento": {
+        "title": "호적과 민원 창구",
+        "summary": "증명서, 기록, 예약, 문서고 및 법무."
+      },
+      "financas-taxas": {
+        "title": "재정, 세금, 지역 경제",
+        "summary": "지방세와 수수료, 공공 조달, 기업 지원 및 지역 상권."
+      }
+    }
   }
 }

@@ -95,7 +95,8 @@
     "events": "Događaji",
     "alerts": "Upozorenja",
     "roads": "Ceste",
-    "suggest": "Prijavite problem"
+    "suggest": "Prijavite problem",
+    "services": "Usluge"
   },
   "home": {
     "unknownMunicipalityHint": "Ova adresa nije povezana s općinom. Provjerite URL ili kontaktirajte općinskog administratora.",
@@ -645,5 +646,86 @@
     "moderationNote": "Pregled osoblja prije objave",
     "privacyLabel": "Osobni podaci",
     "privacyNote": "Ništa nije prikupljeno"
+  },
+  "services": {
+    "title": "Općinske usluge",
+    "body": "Jedna stranica za svaku općinsku uslugu: što radi i gdje je danas možete obaviti u Civitasu.",
+    "openRecords": "Stranice građanskog registra",
+    "ficha": "Kartica usluge",
+    "details": "Detalji usluge",
+    "whatTitle": "Što je ova usluga",
+    "todayTitle": "Kako danas doći do općine",
+    "todayBody": "Ova usluga još nema online modul u Civitasu. Koristite objavljene kontakte općine na početnoj stranici ili osobno dođite na općinski šalter.",
+    "back": "Sve općinske usluge",
+    "unavailableTitle": "Kartica usluge nije dostupna",
+    "unavailableBody": "Ove usluge nema u općinskom imeniku.",
+    "railLabel": "Detalji usluge",
+    "listed": "Usluge na popisu",
+    "pulse": {
+      "civil_protection": "Civilna zaštita",
+      "road_closure": "Ceste i promet",
+      "event": "Događanja",
+      "budget_vote": "Proračun i skupština",
+      "suggestion": "Prijedlozi i prijave",
+      "environment": "Okoliš"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Civilna zaštita i hitne situacije",
+        "summary": "Upozorenja, požari, poplave, skloništa i općinski plan za hitne situacije."
+      },
+      "estradas-mobilidade": {
+        "title": "Ceste, promet i mobilnost",
+        "summary": "Zatvaranje cesta, obilaznice, javni prijevoz, parkiranje i biciklističke staze."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Općinska policija i inspekcija",
+        "summary": "Lokalno policiranje, kontrola prometa, zauzimanje javnih površina, pravila o buci i sigurnost."
+      },
+      "eventos-cultura": {
+        "title": "Kultura, festivali i turizam",
+        "summary": "Festivali, koncerti, tržnice, muzeji, knjižnice i rute baštine."
+      },
+      "educacao-juventude": {
+        "title": "Obrazovanje, sport i mladi",
+        "summary": "Škole, obroci, školski prijevoz, sportski objekti i programi za mlade."
+      },
+      "saude-bem-estar": {
+        "title": "Javno zdravlje i dobrobit životinja",
+        "summary": "Zdravstvene ustanove, sigurnost hrane, suzbijanje štetočina i služba za prihvat životinja."
+      },
+      "acao-social-habitacao": {
+        "title": "Socijalna skrb i stanovanje",
+        "summary": "Podrška obiteljima, skrb o starijima, socijalno stanovanje i uključivanje u zajednicu."
+      },
+      "ambiente-residuos": {
+        "title": "Okoliš, otpad i voda",
+        "summary": "Prikupljanje otpada, čišćenje ulica, parkovi, voda, šumarstvo i kvaliteta zraka."
+      },
+      "urbanismo-obras": {
+        "title": "Urbanizam, prostorno uređenje i radovi",
+        "summary": "Prostorni planovi, građevinske dozvole, inspekcije, adresiranje i općinsko zemljište."
+      },
+      "sugestoes-311": {
+        "title": "Prijedlozi i prijave",
+        "summary": "Prijavite problem, predložite poboljšanje i pratite odgovor općine."
+      },
+      "inovacao-smart-city": {
+        "title": "Inovacije, GIS i otvoreni podaci",
+        "summary": "Podaci karte uživo, geoprostorni slojevi, otvoreni podaci, pristupačnost i digitalna sigurnost."
+      },
+      "orcamento-assembleia": {
+        "title": "Proračun i općinska skupština",
+        "summary": "Općinski proračun, zapisnici i glasovanja skupštine te sudjelovanje građana."
+      },
+      "registo-atendimento": {
+        "title": "Građanski registar i šalter",
+        "summary": "Uvjerenja, evidencija, termini, arhive i pravni poslovi."
+      },
+      "financas-taxas": {
+        "title": "Financije, porezi i lokalno gospodarstvo",
+        "summary": "Lokalni porezi i pristojbe, javna nabava, potpora poduzetništvu i lokalna trgovina."
+      }
+    }
   }
 }

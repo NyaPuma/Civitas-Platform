@@ -42,7 +42,7 @@ Transformar a Civitas numa **plataforma municipal multi-inquilino completa**, ca
 | Identidade visual por município (logo, cores, fonte) | ✅ Disponível | P0 | H1 | Com validação de contraste WCAG 2.2 AA |
 | Portal público com pesquisa unificada | 📋 Planeado | P0 | H1 | Pesquisa em avisos, documentos, serviços, pontos de apoio, riscos e FAQ |
 | Banner global de alerta de proteção civil | 🟡 Parcial | P0 | H1 | Faixa destacada com timestamp, área afetada e orientações oficiais |
-| Diretório de Serviços Municipais (A–Z) | 📋 Planeado | P0 | H2 | Fichas por serviço: requisitos, taxas, prazos, horários e link de submissão |
+| Diretório de Serviços Municipais (A–Z) | 🟡 Parcial | P0 | H2 | Landing por secretaria com ligação aos módulos Civitas existentes e ficha honesta quando não há módulo; requisitos, taxas, prazos, horários e submissão por serviço continuam planeados |
 | Agenda Cultural, Desportiva e Institucional | 📋 Planeado | P1 | H2 | Calendário com filtros por freguesia, tema, acessibilidade e iCal |
 | Notícias, Comunicados e Galeria de Imprensa | 📋 Planeado | P1 | H2 | Fluxo editorial com rascunho, revisão, agendamento e arquivo histórico |
 | Subscrição de alertas por freguesia/tema | 📋 Planeado | P1 | H2 | Email, SMS, WhatsApp Business e Web Push com consentimento RGPD |

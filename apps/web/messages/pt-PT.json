@@ -95,7 +95,8 @@
     "events": "Eventos",
     "alerts": "Alertas",
     "roads": "Estradas",
-    "suggest": "Reportar problema"
+    "suggest": "Reportar problema",
+    "services": "Serviços"
   },
   "home": {
     "unknownMunicipalityHint": "Este endereço não está associado a um município. Verifique o URL ou contacte o administrador municipal.",
@@ -645,5 +646,86 @@
     "moderationNote": "Análise dos serviços antes da publicação",
     "privacyLabel": "Dados pessoais",
     "privacyNote": "Nenhum recolhido"
+  },
+  "services": {
+    "title": "Serviços municipais",
+    "body": "Uma página por serviço municipal: o que faz e onde o pode usar hoje na Civitas.",
+    "openRecords": "Páginas do Registo Cívico",
+    "ficha": "Ficha do serviço",
+    "details": "Detalhes do serviço",
+    "whatTitle": "O que é este serviço",
+    "todayTitle": "Como chegar ao município hoje",
+    "todayBody": "Este serviço ainda não tem módulo online na Civitas. Utilize os contactos publicados pelo município na página inicial ou o atendimento municipal presencial.",
+    "back": "Todos os serviços municipais",
+    "unavailableTitle": "Ficha do serviço indisponível",
+    "unavailableBody": "Este serviço não consta do diretório municipal.",
+    "railLabel": "Detalhes do serviço",
+    "listed": "Serviços listados",
+    "pulse": {
+      "civil_protection": "Proteção civil",
+      "road_closure": "Estradas e trânsito",
+      "event": "Eventos",
+      "budget_vote": "Orçamento e assembleia",
+      "suggestion": "Sugestões e comunicações",
+      "environment": "Ambiente"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Proteção Civil e Emergência",
+        "summary": "Avisos, incêndios, cheias, abrigos e o plano municipal de emergência."
+      },
+      "estradas-mobilidade": {
+        "title": "Estradas, Trânsito e Mobilidade",
+        "summary": "Encerramentos de via, desvios, transportes públicos, estacionamento e ciclovias."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Polícia Municipal e Fiscalização",
+        "summary": "Policiamento de proximidade, trânsito, ocupação da via pública, ruído e segurança."
+      },
+      "eventos-cultura": {
+        "title": "Cultura, Festivais e Turismo",
+        "summary": "Festivais, concertos, mercados, museus, bibliotecas e rotas do património."
+      },
+      "educacao-juventude": {
+        "title": "Educação, Desporto e Juventude",
+        "summary": "Escolas, refeições, transportes escolares, equipamentos desportivos e programas jovens."
+      },
+      "saude-bem-estar": {
+        "title": "Saúde Pública e Bem-Estar Animal",
+        "summary": "Equipamentos de saúde, segurança alimentar, controlo de pragas e serviço do canil/gatil municipal."
+      },
+      "acao-social-habitacao": {
+        "title": "Ação Social e Habitação",
+        "summary": "Apoio às famílias, apoio a idosos, habitação social e inclusão comunitária."
+      },
+      "ambiente-residuos": {
+        "title": "Ambiente, Resíduos e Água",
+        "summary": "Recolha de resíduos, limpeza urbana, parques, água, floresta e qualidade do ar."
+      },
+      "urbanismo-obras": {
+        "title": "Urbanismo, Ordenamento e Obras",
+        "summary": "Planos de ordenamento, licenciamento de obras, vistorias, toponímia e património municipal."
+      },
+      "sugestoes-311": {
+        "title": "Sugestões e Comunicações",
+        "summary": "Comunique um problema, sugira uma melhoria e acompanhe a resposta municipal."
+      },
+      "inovacao-smart-city": {
+        "title": "Inovação, SIG e Dados Abertos",
+        "summary": "Dados do mapa ao vivo, camadas geoespaciais, dados abertos, acessibilidade e segurança digital."
+      },
+      "orcamento-assembleia": {
+        "title": "Orçamento e Assembleia Municipal",
+        "summary": "Orçamento municipal, atas e votações da assembleia e participação dos cidadãos."
+      },
+      "registo-atendimento": {
+        "title": "Registo Civil e Balcão Único",
+        "summary": "Certidões, registos, marcações, arquivo e assuntos jurídicos."
+      },
+      "financas-taxas": {
+        "title": "Finanças, Taxas e Economia Local",
+        "summary": "Impostos e taxas locais, contratação pública, apoio às empresas e comércio local."
+      }
+    }
   }
 }

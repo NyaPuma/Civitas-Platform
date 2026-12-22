@@ -95,7 +95,8 @@
     "events": "Tədbirlər",
     "alerts": "Xəbərdarlıqlar",
     "roads": "Yollar",
-    "suggest": "Problemi bildirin"
+    "suggest": "Problemi bildirin",
+    "services": "Xidmətlər"
   },
   "home": {
     "unknownMunicipalityHint": "Bu ünvan heç bir bələdiyyəyə bağlı deyil. URL-i yoxlayın və ya bələdiyyə administratorunuzla əlaqə saxlayın.",
@@ -645,5 +646,86 @@
     "moderationNote": "Dərc etməzdən əvvəl əməkdaşlar yoxlayır",
     "privacyLabel": "Şəxsi məlumatlar",
     "privacyNote": "Heç bir məlumat toplanmır"
+  },
+  "services": {
+    "title": "Bələdiyyə xidmətləri",
+    "body": "Hər bələdiyyə xidməti üçün bir səhifə: nə edir və Civitas-da bu gün onu harada həyata keçirmək olar.",
+    "openRecords": "Vətəndaş qeydi səhifələri",
+    "ficha": "Xidmət kartı",
+    "details": "Xidmət təfərrüatları",
+    "whatTitle": "Bu xidmət nədir",
+    "todayTitle": "Bu gün bələdiyyəyə necə çatmaq olar",
+    "todayBody": "Bu xidmətin Civitas-da hələ onlayn modulu yoxdur. Ana səhifədə bələdiyyənin dərc etdiyi əlaqə məlumatlarından və ya bələdiyyə xidmət mərkəzindən şəxsən istifadə edin.",
+    "back": "Bütün bələdiyyə xidmətləri",
+    "unavailableTitle": "Xidmət kartı mövcud deyil",
+    "unavailableBody": "Bu xidmət bələdiyyə kataloqunda yoxdur.",
+    "railLabel": "Xidmət təfərrüatları",
+    "listed": "Siyahıya alınmış xidmətlər",
+    "pulse": {
+      "civil_protection": "Mülki müdafiə",
+      "road_closure": "Yollar və nəqliyyat",
+      "event": "Tədbirlər",
+      "budget_vote": "Büdcə və məclis",
+      "suggestion": "Təkliflər və məlumatlar",
+      "environment": "Ətraf mühit"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Mülki müdafiə və fövqəladə hallar",
+        "summary": "Xəbərdarlıqlar, yanğınlar, daşqınlar, sığınacaqlar və bələdiyyə fövqəladə planı."
+      },
+      "estradas-mobilidade": {
+        "title": "Yollar, nəqliyyat və hərəkətlilik",
+        "summary": "Yol bağlanmaları, dövrə yolları, ictimai nəqliyyat, parkinq və velosiped yolları."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Bələdiyyə polisi və nəzarət",
+        "summary": "Yerli polis işi, nəqliyyat nəzarəti, küçə tutumu, səs-küy qaydaları və təhlükəsizlik."
+      },
+      "eventos-cultura": {
+        "title": "Mədəniyyət, festivallar və turizm",
+        "summary": "Festivallar, konsertlər, bazarlar, muzeylər, kitabxanalar və miras marşrutları."
+      },
+      "educacao-juventude": {
+        "title": "Təhsil, idman və gənclər",
+        "summary": "Məktəblər, yeməklər, məktəb nəqliyyatı, idman obyektləri və gənclər proqramları."
+      },
+      "saude-bem-estar": {
+        "title": "İctimai sağlamlıq və heyvan rifahı",
+        "summary": "Səhiyyə müəssisələri, ərzaq təhlükəsizliyi, zərərvericilərlə mübarizə və heyvan sığınacağı xidməti."
+      },
+      "acao-social-habitacao": {
+        "title": "Sosial qayğı və mənzil",
+        "summary": "Ailə dəstəyi, qocalara qayğı, sosial mənzil və icma inteqrasiyası."
+      },
+      "ambiente-residuos": {
+        "title": "Ətraf mühit, tullantılar və su",
+        "summary": "Tullantıların yığılması, küçə təmizliyi, parklar, su, meşə təsərrüfatı və hava keyfiyyəti."
+      },
+      "urbanismo-obras": {
+        "title": "Şəhərsalma, rayonlaşdırma və işlər",
+        "summary": "Rayonlaşdırma planları, tikinti icazələri, yoxlamalar, ünvanlaşdırma və bələdiyyə torpaqları."
+      },
+      "sugestoes-311": {
+        "title": "Təkliflər və məlumatlar",
+        "summary": "Problemi bildirin, təkmilləşdirmə təklif edin və bələdiyyənin cavabını izləyin."
+      },
+      "inovacao-smart-city": {
+        "title": "İnnovasiya, MİS və açıq məlumatlar",
+        "summary": "Canlı xəritə məlumatları, coğrafi təbəqələr, açıq məlumatlar, əlçatanlıq və rəqəmsal təhlükəsizlik."
+      },
+      "orcamento-assembleia": {
+        "title": "Büdcə və bələdiyyə məclisi",
+        "summary": "Bələdiyyə büdcəsi, məclisin protokolları və səsvermələri və vətəndaş iştirakı."
+      },
+      "registo-atendimento": {
+        "title": "Vətəndaş qeydiyyatı və xidmət mərkəzi",
+        "summary": "Şəhadətnamələr, qeydlər, görüşlər, arxivlər və hüquqi məsələlər."
+      },
+      "financas-taxas": {
+        "title": "Maliyyə, vergilər və yerli iqtisadiyyat",
+        "summary": "Yerli vergilər və rüsumlar, satınalmalar, biznesin dəstəyi və yerli ticarət."
+      }
+    }
   }
 }

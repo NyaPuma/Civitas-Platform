@@ -95,7 +95,8 @@
     "events": "Tapahtumat",
     "alerts": "Hälytykset",
     "roads": "Tiet",
-    "suggest": "Ilmoita ongelmasta"
+    "suggest": "Ilmoita ongelmasta",
+    "services": "Palvelut"
   },
   "home": {
     "unknownMunicipalityHint": "Tämä osoite ei ole liitetty kuntaan. Tarkista URL-osoite tai ota yhteyttä kunnan ylläpitäjään.",
@@ -645,5 +646,86 @@
     "moderationNote": "Henkilöstön tarkistus ennen julkaisua",
     "privacyLabel": "Henkilötiedot",
     "privacyNote": "Ei kerätä"
+  },
+  "services": {
+    "title": "Kunnalliset palvelut",
+    "body": "Yksi sivu jokaista kunnallista palvelua kohden: mitä se tekee ja missä sen voi hoitaa Civitasissa tänään.",
+    "openRecords": "Kansalaisrekisterin sivut",
+    "ficha": "Palvelukortti",
+    "details": "Palvelun tiedot",
+    "whatTitle": "Mikä tämä palvelu on",
+    "todayTitle": "Näin tavoitat kunnan tänään",
+    "todayBody": "Tällä palvelulla ei ole vielä verkkomoduulia Civitasissa. Käytä kunnan julkaistuja yhteystietoja etusivulla tai asioi henkilökohtaisesti kunnan palvelupisteessä.",
+    "back": "Kaikki kunnalliset palvelut",
+    "unavailableTitle": "Palvelukortti ei ole saatavilla",
+    "unavailableBody": "Tämä palvelu ei ole kunnan hakemistossa.",
+    "railLabel": "Palvelun tiedot",
+    "listed": "Listatut palvelut",
+    "pulse": {
+      "civil_protection": "Väestönsuojelu",
+      "road_closure": "Tiet ja liikenne",
+      "event": "Tapahtumat",
+      "budget_vote": "Talousarvio ja valtuusto",
+      "suggestion": "Ehdotukset ja ilmoitukset",
+      "environment": "Ympäristö"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Väestönsuojelu ja hätätilanteet",
+        "summary": "Varoitukset, tulipalot, tulvat, suojat ja kunnan valmiussuunnitelma."
+      },
+      "estradas-mobilidade": {
+        "title": "Tiet, liikenne ja liikkuvuus",
+        "summary": "Tiesulut, kiertotiet, joukkoliikenne, pysäköinti ja pyörätiet."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Kunnallispoliisi ja valvonta",
+        "summary": "Paikallinen poliisitoimi, liikenteenohjaus, katutilan käyttö, melusäännöt ja turvallisuus."
+      },
+      "eventos-cultura": {
+        "title": "Kulttuuri, festivaalit ja matkailu",
+        "summary": "Festivaalit, konsertit, markkinat, museot, kirjastot ja perinnereitit."
+      },
+      "educacao-juventude": {
+        "title": "Koulutus, liikunta ja nuoret",
+        "summary": "Koulut, ateriat, koulukuljetukset, liikuntapaikat ja nuoriso-ohjelmat."
+      },
+      "saude-bem-estar": {
+        "title": "Kansanterveys ja eläinten hyvinvointi",
+        "summary": "Terveyspalvelut, elintarviketurvallisuus, tuholaistorjunta ja eläinsuojatoiminta."
+      },
+      "acao-social-habitacao": {
+        "title": "Sosiaalihuolto ja asuminen",
+        "summary": "Perheiden tuki, vanhustenhoito, sosiaalinen asuminen ja yhteisöön osallistuminen."
+      },
+      "ambiente-residuos": {
+        "title": "Ympäristö, jätteet ja vesi",
+        "summary": "Jätteenkeräys, katujen puhtaanapito, puistot, vesi, metsätalous ja ilmanlaatu."
+      },
+      "urbanismo-obras": {
+        "title": "Kaavoitus, maankäyttö ja rakentaminen",
+        "summary": "Kaavat, rakennusluvat, tarkastukset, osoitteet ja kunnan maa-alueet."
+      },
+      "sugestoes-311": {
+        "title": "Ehdotukset ja ilmoitukset",
+        "summary": "Ilmoita ongelmasta, ehdota parannusta ja seuraa kunnan vastausta."
+      },
+      "inovacao-smart-city": {
+        "title": "Innovaatiot, GIS ja avoin data",
+        "summary": "Live-karttatiedot, paikkatietokerrokset, avoin data, saavutettavuus ja digitaalinen turvallisuus."
+      },
+      "orcamento-assembleia": {
+        "title": "Talousarvio ja kunnanvaltuusto",
+        "summary": "Kunnan talousarvio, valtuuston pöytäkirjat ja äänestykset sekä kuntalaisten osallistuminen."
+      },
+      "registo-atendimento": {
+        "title": "Maistraatti ja palvelupiste",
+        "summary": "Todistukset, rekisterit, ajanvaraukset, arkistot ja oikeudelliset asiat."
+      },
+      "financas-taxas": {
+        "title": "Talous, verot ja paikallistalous",
+        "summary": "Paikalliset verot ja maksut, hankinnat, yritystuki ja paikallinen kauppa."
+      }
+    }
   }
 }

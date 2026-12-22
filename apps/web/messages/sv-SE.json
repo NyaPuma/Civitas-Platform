@@ -95,7 +95,8 @@
     "events": "Evenemang",
     "alerts": "Varningar",
     "roads": "Vägar",
-    "suggest": "Rapportera ett problem"
+    "suggest": "Rapportera ett problem",
+    "services": "Tjänster"
   },
   "home": {
     "unknownMunicipalityHint": "Den här adressen är inte kopplad till en kommun. Kontrollera webbadressen eller kontakta kommunens administratör.",
@@ -645,5 +646,86 @@
     "moderationNote": "Granskning av personal före publicering",
     "privacyLabel": "Personuppgifter",
     "privacyNote": "Inga samlas in"
+  },
+  "services": {
+    "title": "Kommunala tjänster",
+    "body": "En sida per kommunal tjänst: vad den gör och var du idag kan använda den i Civitas.",
+    "openRecords": "Sidor i medborgarregistret",
+    "ficha": "Tjänsteblad",
+    "details": "Tjänstedetaljer",
+    "whatTitle": "Vad är den här tjänsten",
+    "todayTitle": "Så kontaktar du kommunen idag",
+    "todayBody": "Den här tjänsten har ännu ingen närmodul i Civitas. Använd kommunens publicerade kontaktuppgifter på startsidan eller besök kommunens servicekontor personligen.",
+    "back": "Alla kommunala tjänster",
+    "unavailableTitle": "Tjänstebladet är inte tillgängligt",
+    "unavailableBody": "Den här tjänsten finns inte i den kommunala katalogen.",
+    "railLabel": "Tjänstedetaljer",
+    "listed": "Tjänster i listan",
+    "pulse": {
+      "civil_protection": "Civilförsvar",
+      "road_closure": "Vägar och trafik",
+      "event": "Evenemang",
+      "budget_vote": "Budget och kommunfullmäktige",
+      "suggestion": "Förslag och anmälningar",
+      "environment": "Miljö"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Civilförsvar och nödlägen",
+        "summary": "Varningar, bränder, översvämningar, skyddsrum och kommunens krisplan."
+      },
+      "estradas-mobilidade": {
+        "title": "Vägar, trafik och mobilitet",
+        "summary": "Vägavstängningar, omledningar, kollektivtrafik, parkering och cykelbanor."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Kommunal polis och tillsyn",
+        "summary": "Lokalt polisarbete, trafikstyrning, gatuutrymme, bullerregler och säkerhet."
+      },
+      "eventos-cultura": {
+        "title": "Kultur, festivaler och turism",
+        "summary": "Festivaler, konserter, marknader, museer, bibliotek och kulturarvsrutter."
+      },
+      "educacao-juventude": {
+        "title": "Utbildning, idrott och ungdom",
+        "summary": "Skolor, måltider, skolskjuts, idrottsanläggningar och ungdomsprogram."
+      },
+      "saude-bem-estar": {
+        "title": "Folkhälsa och djurskydd",
+        "summary": "Hälsovårdsinrättningar, livsmedelssäkerhet, skadedjursbekämpning och djurskyddsverksamhet."
+      },
+      "acao-social-habitacao": {
+        "title": "Social omsorg och bostad",
+        "summary": "Familjestöd, äldreomsorg, socialbostäder och inkludering i samhället."
+      },
+      "ambiente-residuos": {
+        "title": "Miljö, avfall och vatten",
+        "summary": "Avfallsinsamling, gaturenhållning, parker, vatten, skogsbruk och luftkvalitet."
+      },
+      "urbanismo-obras": {
+        "title": "Stadsplanering, detaljplan och byggarbeten",
+        "summary": "Detaljplaner, bygglov, inspektioner, adressättning och kommunal mark."
+      },
+      "sugestoes-311": {
+        "title": "Förslag och anmälningar",
+        "summary": "Anmäl ett problem, föreslå en förbättring och följ kommunens svar."
+      },
+      "inovacao-smart-city": {
+        "title": "Innovation, GIS och öppna data",
+        "summary": "Kartdata i realtid, geodatalager, öppna data, tillgänglighet och digital säkerhet."
+      },
+      "orcamento-assembleia": {
+        "title": "Budget och kommunfullmäktige",
+        "summary": "Kommunbudget, protokoll och voteringar i fullmäktige samt medborgardeltagande."
+      },
+      "registo-atendimento": {
+        "title": "Medborgarkontor och folkbokföring",
+        "summary": "Intyg, register, bokningar, arkiv och juridiska frågor."
+      },
+      "financas-taxas": {
+        "title": "Ekonomi, skatter och lokalt näringsliv",
+        "summary": "Lokala skatter och avgifter, upphandling, företagsstöd och lokal handel."
+      }
+    }
   }
 }

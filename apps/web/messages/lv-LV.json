@@ -95,7 +95,8 @@
     "events": "Pasākumi",
     "alerts": "Brīdinājumi",
     "roads": "Ceļi",
-    "suggest": "Ziņot par problēmu"
+    "suggest": "Ziņot par problēmu",
+    "services": "Pakalpojumi"
   },
   "home": {
     "unknownMunicipalityHint": "Šī adrese nav saistīta ar nevienu pašvaldību. Pārbaudiet URL vai sazinieties ar pašvaldības administratoru.",
@@ -645,5 +646,86 @@
     "moderationNote": "Darbinieku pārbaude pirms publicēšanas",
     "privacyLabel": "Personas dati",
     "privacyNote": "Netiek vākti nekādi dati"
+  },
+  "services": {
+    "title": "Pašvaldības pakalpojumi",
+    "body": "Viena lapa katram pašvaldības pakalpojumam: ko tas dara un kur to šodien var sakārtot Civitas.",
+    "openRecords": "Pilsonības reģistra lapas",
+    "ficha": "Pakalpojuma lapa",
+    "details": "Pakalpojuma informācija",
+    "whatTitle": "Kas ir šis pakalpojums",
+    "todayTitle": "Kā šodien sazināties ar pašvaldību",
+    "todayBody": "Šim pakalpojumam Civitas vēl nav tiešsaistes moduļa. Izmantojiet sākumlapā publicētos pašvaldības kontaktus vai vērsieties klātienē pašvaldības klientu apkalpošanas centrā.",
+    "back": "Visi pašvaldības pakalpojumi",
+    "unavailableTitle": "Pakalpojuma lapa nav pieejama",
+    "unavailableBody": "Šis pakalpojums nav pašvaldības katalogā.",
+    "railLabel": "Pakalpojuma informācija",
+    "listed": "Uzskaitītie pakalpojumi",
+    "pulse": {
+      "civil_protection": "Civilā aizsardzība",
+      "road_closure": "Ceļi un satiksme",
+      "event": "Pasākumi",
+      "budget_vote": "Budžets un dome",
+      "suggestion": "Ierosinājumi un ziņojumi",
+      "environment": "Vide"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Civilā aizsardzība un ārkārtas situācijas",
+        "summary": "Brīdinājumi, ugunsgrēki, plūdi, patvertnes un pašvaldības ārkārtas situāciju plāns."
+      },
+      "estradas-mobilidade": {
+        "title": "Ceļi, satiksme un mobilitāte",
+        "summary": "Ceļu slēgšana, apbraucamie ceļi, sabiedriskais transports, stāvvietas un veloceļi."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Pašvaldības policija un kontrole",
+        "summary": "Vietējā policija, satiksmes kontrole, ielu aizņemšana, trokšņu noteikumi un drošība."
+      },
+      "eventos-cultura": {
+        "title": "Kultūra, festivāli un tūisms",
+        "summary": "Festivāli, koncerti, tirdziņi, muzeji, bibliotēkas un mantojuma maršruti."
+      },
+      "educacao-juventude": {
+        "title": "Izglītība, sports un jaunatne",
+        "summary": "Skolas, ēdināšana, skolu transports, sporta būves un jaunatnes programmas."
+      },
+      "saude-bem-estar": {
+        "title": "Sabiedrības veselība un dzīvnieku labturība",
+        "summary": "Veselības iestādes, pārtikas drošība, kaitēkļu apkarošana un dzīvnieku patversmes pakalpojums."
+      },
+      "acao-social-habitacao": {
+        "title": "Sociālā aprūpe un mājoklis",
+        "summary": "Atbalsts ģimenēm, senioru aprūpe, sociālais mājoklis un iekļaušanās kopienā."
+      },
+      "ambiente-residuos": {
+        "title": "Vide, atkritumi un ūdens",
+        "summary": "Atkritumu savākšana, ielu tīrīšana, parki, ūdens, mežsaimniecība un gaisa kvalitāte."
+      },
+      "urbanismo-obras": {
+        "title": "Pilsētplānošana, zonējums un būvdarbi",
+        "summary": "Zonējuma plāni, būvatļaujas, pārbaudes, adresācija un pašvaldības zeme."
+      },
+      "sugestoes-311": {
+        "title": "Ierosinājumi un ziņojumi",
+        "summary": "Ziņojiet par problēmu, ierosiniet uzlabojumu un sekojiet pašvaldības atbildei."
+      },
+      "inovacao-smart-city": {
+        "title": "Inovācijas, GIS un atvērtie dati",
+        "summary": "Tiešsaistes kartes dati, ģeotelpiskie slāņi, atvērtie dati, pieejamība un digitālā drošība."
+      },
+      "orcamento-assembleia": {
+        "title": "Budžets un pašvaldības dome",
+        "summary": "Pašvaldības budžets, domes protokoli un balsojumi un iedzīvotāju līdzdalība."
+      },
+      "registo-atendimento": {
+        "title": "Dzimtsarakstu nodaļa un klientu apkalpošana",
+        "summary": "Apliecības, reģistri, pieraksti, arhīvi un juridiskie jautājumi."
+      },
+      "financas-taxas": {
+        "title": "Finanses, nodokļi un vietējā ekonomika",
+        "summary": "Vietējie nodokļi un nodevas, iepirkumi, uzņēmējdarbības atbalsts un vietējā tirdzniecība."
+      }
+    }
   }
 }

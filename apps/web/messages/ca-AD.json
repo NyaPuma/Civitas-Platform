@@ -95,7 +95,8 @@
     "events": "Esdeveniments",
     "alerts": "Alertes",
     "roads": "Carreteres",
-    "suggest": "Notifica un problema"
+    "suggest": "Notifica un problema",
+    "services": "Serveis"
   },
   "home": {
     "unknownMunicipalityHint": "Aquesta adreça no està vinculada a cap municipi. Comprova l'URL o contacta amb l'administrador municipal.",
@@ -645,5 +646,86 @@
     "moderationNote": "Revisió del personal abans de la publicació",
     "privacyLabel": "Dades personals",
     "privacyNote": "No se'n recullen"
+  },
+  "services": {
+    "title": "Serveis municipals",
+    "body": "Una pàgina per servei municipal: què fa i on fer-lo servir avui a Civitas.",
+    "openRecords": "Pàgines del Registre Cívic",
+    "ficha": "Fitxa del servei",
+    "details": "Detalls del servei",
+    "whatTitle": "Què és aquest servei",
+    "todayTitle": "Com arribar a l'ajuntament avui",
+    "todayBody": "Aquest servei encara no té mòdul en línia a Civitas. Feu servir els contactes publicats de l'ajuntament a la pàgina inicial o l'oficina d'atenció municipal presencial.",
+    "back": "Tots els serveis municipals",
+    "unavailableTitle": "Fitxa del servei no disponible",
+    "unavailableBody": "Aquest servei no és al directori municipal.",
+    "railLabel": "Detalls del servei",
+    "listed": "Serveis llistats",
+    "pulse": {
+      "civil_protection": "Protecció civil",
+      "road_closure": "Carreteres i trànsit",
+      "event": "Esdeveniments",
+      "budget_vote": "Pressupost i assemblea",
+      "suggestion": "Suggeriments i avisos",
+      "environment": "Medi ambient"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Protecció civil i emergències",
+        "summary": "Avisos, incendis, inundacions, refugis i el pla municipal d'emergència."
+      },
+      "estradas-mobilidade": {
+        "title": "Carreteres, trànsit i mobilitat",
+        "summary": "Talls de carretera, desviaments, transport públic, aparcament i carrils bici."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Policia municipal i inspecció",
+        "summary": "Policia de proximitat, control del trànsit, ocupació de la via pública, normes de soroll i seguretat."
+      },
+      "eventos-cultura": {
+        "title": "Cultura, festivals i turisme",
+        "summary": "Festivals, concerts, mercats, museus, biblioteques i rutes patrimonials."
+      },
+      "educacao-juventude": {
+        "title": "Educació, esport i joventut",
+        "summary": "Escoles, menjadors, transport escolar, equipaments esportius i programes juvenils."
+      },
+      "saude-bem-estar": {
+        "title": "Salut pública i benestar animal",
+        "summary": "Equipaments de salut, seguretat alimentària, control de plagues i servei de gossera."
+      },
+      "acao-social-habitacao": {
+        "title": "Serveis socials i habitatge",
+        "summary": "Suport a les famílies, atenció a la gent gran, habitatge social i inclusió comunitària."
+      },
+      "ambiente-residuos": {
+        "title": "Medi ambient, residus i aigua",
+        "summary": "Recollida de residus, neteja de carrers, parcs, aigua, silvicultura i qualitat de l'aire."
+      },
+      "urbanismo-obras": {
+        "title": "Urbanisme, planejament i obres",
+        "summary": "Planejament, llicències d'obra, inspeccions, numeració i patrimoni municipal."
+      },
+      "sugestoes-311": {
+        "title": "Suggeriments i avisos",
+        "summary": "Informeu d'un problema, proposeu una millora i seguiu la resposta municipal."
+      },
+      "inovacao-smart-city": {
+        "title": "Innovació, SIG i dades obertes",
+        "summary": "Dades del mapa en directe, capes geoespacials, dades obertes, accessibilitat i seguretat digital."
+      },
+      "orcamento-assembleia": {
+        "title": "Pressupost i assemblea municipal",
+        "summary": "Pressupost municipal, actes i votacions de l'assemblea i participació ciutadana."
+      },
+      "registo-atendimento": {
+        "title": "Registre civil i oficina d'atenció",
+        "summary": "Certificats, registres, cites, arxius i qüestions jurídiques."
+      },
+      "financas-taxas": {
+        "title": "Finances, taxes i economia local",
+        "summary": "Impostos i taxes locals, contractació pública, suport a empreses i comerç local."
+      }
+    }
   }
 }

@@ -95,7 +95,8 @@
     "events": "Acara",
     "alerts": "Peringatan",
     "roads": "Jalan",
-    "suggest": "Laporkan masalah"
+    "suggest": "Laporkan masalah",
+    "services": "Layanan"
   },
   "home": {
     "unknownMunicipalityHint": "Alamat ini tidak tertaut ke kota mana pun. Periksa URL atau hubungi administrator kota Anda.",
@@ -645,5 +646,86 @@
     "moderationNote": "Peninjauan petugas sebelum publikasi",
     "privacyLabel": "Data pribadi",
     "privacyNote": "Tidak ada yang dikumpulkan"
+  },
+  "services": {
+    "title": "Layanan kota",
+    "body": "Satu halaman per layanan kota: apa yang dilakukannya dan di mana Anda bisa mengurusnya di Civitas hari ini.",
+    "openRecords": "Halaman Catatan Sipil",
+    "ficha": "Lembar layanan",
+    "details": "Detail layanan",
+    "whatTitle": "Apa itu layanan ini",
+    "todayTitle": "Cara menghubungi pemerintah kota hari ini",
+    "todayBody": "Layanan ini belum memiliki modul daring di Civitas. Gunakan kontak pemerintah kota yang dipublikasikan di halaman utama atau datang langsung ke meja layanan kota.",
+    "back": "Semua layanan kota",
+    "unavailableTitle": "Lembar layanan tidak tersedia",
+    "unavailableBody": "Layanan ini tidak ada dalam direktori kota.",
+    "railLabel": "Detail layanan",
+    "listed": "Layanan terdaftar",
+    "pulse": {
+      "civil_protection": "Perlindungan sipil",
+      "road_closure": "Jalan dan lalu lintas",
+      "event": "Acara",
+      "budget_vote": "Anggaran dan dewan",
+      "suggestion": "Saran dan laporan",
+      "environment": "Lingkungan"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Perlindungan sipil dan darurat",
+        "summary": "Peringatan, kebakaran, banjir, tempat penampungan, dan rencana darurat kota."
+      },
+      "estradas-mobilidade": {
+        "title": "Jalan, lalu lintas, dan mobilitas",
+        "summary": "Penutupan jalan, pengalihan, angkutan umum, parkir, dan jalur sepeda."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Polisi kota dan penertiban",
+        "summary": "Kepolisian setempat, pengaturan lalu lintas, penggunaan ruang jalan, aturan kebisingan, dan keselamatan."
+      },
+      "eventos-cultura": {
+        "title": "Budaya, festival, dan pariwisata",
+        "summary": "Festival, konser, pasar, museum, perpustakaan, dan jalur warisan budaya."
+      },
+      "educacao-juventude": {
+        "title": "Pendidikan, olahraga, dan pemuda",
+        "summary": "Sekolah, makan siang, angkutan sekolah, fasilitas olahraga, dan program pemuda."
+      },
+      "saude-bem-estar": {
+        "title": "Kesehatan masyarakat dan kesejahteraan hewan",
+        "summary": "Fasilitas kesehatan, keamanan pangan, pengendalian hama, dan layanan penampungan hewan."
+      },
+      "acao-social-habitacao": {
+        "title": "Layanan sosial dan perumahan",
+        "summary": "Dukungan keluarga, perawatan lansia, perumahan sosial, dan inklusi komunitas."
+      },
+      "ambiente-residuos": {
+        "title": "Lingkungan, sampah, dan air",
+        "summary": "Pengumpulan sampah, kebersihan jalan, taman, air, kehutanan, dan kualitas udara."
+      },
+      "urbanismo-obras": {
+        "title": "Tata kota, zonasi, dan pekerjaan umum",
+        "summary": "Rencana zonasi, izin bangunan, inspeksi, penomoran alamat, dan tanah kota."
+      },
+      "sugestoes-311": {
+        "title": "Saran dan laporan",
+        "summary": "Laporkan masalah, usulkan perbaikan, dan pantau tanggapan pemerintah kota."
+      },
+      "inovacao-smart-city": {
+        "title": "Inovasi, SIG, dan data terbuka",
+        "summary": "Data peta langsung, lapisan geospasial, data terbuka, aksesibilitas, dan keamanan digital."
+      },
+      "orcamento-assembleia": {
+        "title": "Anggaran dan dewan perwakilan kota",
+        "summary": "Anggaran kota, risalah dan pemungutan suara dewan, serta partisipasi warga."
+      },
+      "registo-atendimento": {
+        "title": "Catatan sipil dan meja layanan",
+        "summary": "Sertifikat, catatan, janji temu, arsip, dan urusan hukum."
+      },
+      "financas-taxas": {
+        "title": "Keuangan, pajak, dan ekonomi lokal",
+        "summary": "Pajak dan retribusi daerah, pengadaan, dukungan usaha, dan perdagangan lokal."
+      }
+    }
   }
 }

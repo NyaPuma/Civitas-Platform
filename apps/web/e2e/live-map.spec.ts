@@ -130,6 +130,15 @@ test("the portal has no horizontal overflow at 390 px", async ({ page }) => {
   expect(overflow).toBeLessThanOrEqual(1);
 });
 
+test("the services directory lists one page per secretariat", async ({
+  page,
+}) => {
+  await page.goto("http://riverton.localhost:3000/services");
+  await expect(page.getByRole("heading", { name: /services/i })).toBeVisible();
+  await page.getByRole("link", { name: /civil protection/i }).click();
+  await expect(page).toHaveURL(/\/alerts/);
+});
+
 test("reduced motion produces no animated markers", async ({ page }) => {
   await login(page, "admin@riverton.test", "riverton.localhost");
   await page.emulateMedia({ reducedMotion: "reduce" });

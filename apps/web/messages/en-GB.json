@@ -95,7 +95,8 @@
     "events": "Events",
     "alerts": "Alerts",
     "roads": "Roads",
-    "suggest": "Report a problem"
+    "suggest": "Report a problem",
+    "services": "Services"
   },
   "home": {
     "unknownMunicipalityHint": "This address is not linked to a municipality. Check the URL or contact your municipal administrator.",
@@ -645,5 +646,86 @@
     "moderationNote": "Staff review before publication",
     "privacyLabel": "Personal data",
     "privacyNote": "None collected"
+  },
+  "services": {
+    "title": "Municipal services",
+    "body": "One page per municipal service: what it does, and where to act on it in Civitas today.",
+    "openRecords": "Civic Record pages",
+    "ficha": "Service sheet",
+    "details": "Service details",
+    "whatTitle": "What this service is",
+    "todayTitle": "How to reach the municipality today",
+    "todayBody": "This service has no online module in Civitas yet. Use the municipality's published contacts on the home page, or the municipal service desk in person.",
+    "back": "All municipal services",
+    "unavailableTitle": "Service sheet unavailable",
+    "unavailableBody": "This service is not in the municipal directory.",
+    "railLabel": "Service details",
+    "listed": "Services listed",
+    "pulse": {
+      "civil_protection": "Civil protection",
+      "road_closure": "Roads and traffic",
+      "event": "Events",
+      "budget_vote": "Budget and assembly",
+      "suggestion": "Suggestions and reports",
+      "environment": "Environment"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Civil Protection & Emergency",
+        "summary": "Warnings, fires, floods, shelters and the municipal emergency plan."
+      },
+      "estradas-mobilidade": {
+        "title": "Roads, Traffic & Mobility",
+        "summary": "Road closures, detours, public transport, parking and cycling routes."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Municipal Police & Enforcement",
+        "summary": "Local policing, traffic control, street occupancy, noise rules and safety."
+      },
+      "eventos-cultura": {
+        "title": "Culture, Festivals & Tourism",
+        "summary": "Festivals, concerts, markets, museums, libraries and heritage trails."
+      },
+      "educacao-juventude": {
+        "title": "Education, Sport & Youth",
+        "summary": "Schools, meals, school transport, sports venues and youth programmes."
+      },
+      "saude-bem-estar": {
+        "title": "Public Health & Animal Welfare",
+        "summary": "Health facilities, food safety, pest control and the animal shelter service."
+      },
+      "acao-social-habitacao": {
+        "title": "Social Care & Housing",
+        "summary": "Family support, senior care, social housing and community inclusion."
+      },
+      "ambiente-residuos": {
+        "title": "Environment, Waste & Water",
+        "summary": "Waste collection, street cleaning, parks, water, forestry and air quality."
+      },
+      "urbanismo-obras": {
+        "title": "Urban Planning, Zoning & Works",
+        "summary": "Zoning plans, building permits, inspections, addressing and municipal land."
+      },
+      "sugestoes-311": {
+        "title": "Suggestions & Reports",
+        "summary": "Report a problem, suggest an improvement and track the municipal response."
+      },
+      "inovacao-smart-city": {
+        "title": "Innovation, GIS & Open Data",
+        "summary": "Live map data, geospatial layers, open data, accessibility and digital security."
+      },
+      "orcamento-assembleia": {
+        "title": "Budget & Municipal Assembly",
+        "summary": "Municipal budget, assembly minutes and votes, and citizen participation."
+      },
+      "registo-atendimento": {
+        "title": "Civil Registry & Service Desk",
+        "summary": "Certificates, records, appointments, archives and legal affairs."
+      },
+      "financas-taxas": {
+        "title": "Finance, Taxes & Local Economy",
+        "summary": "Local taxes and fees, procurement, business support and local commerce."
+      }
+    }
   }
 }

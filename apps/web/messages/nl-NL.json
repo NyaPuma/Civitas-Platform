@@ -95,7 +95,8 @@
     "events": "Evenementen",
     "alerts": "Waarschuwingen",
     "roads": "Wegen",
-    "suggest": "Probleem melden"
+    "suggest": "Probleem melden",
+    "services": "Diensten"
   },
   "home": {
     "unknownMunicipalityHint": "Dit adres is niet gekoppeld aan een gemeente. Controleer de URL of neem contact op met uw gemeentelijke beheerder.",
@@ -645,5 +646,86 @@
     "moderationNote": "Beoordeling door personeel voor publicatie",
     "privacyLabel": "Persoonsgegevens",
     "privacyNote": "Niets verzameld"
+  },
+  "services": {
+    "title": "Gemeentelijke diensten",
+    "body": "Eén pagina per gemeentelijke dienst: wat hij doet en waar u hem vandaag in Civitas kunt regelen.",
+    "openRecords": "Pagina's van het burgerregister",
+    "ficha": "Dienstblad",
+    "details": "Dienstgegevens",
+    "whatTitle": "Wat is deze dienst",
+    "todayTitle": "Zo bereikt u de gemeente vandaag",
+    "todayBody": "Deze dienst heeft nog geen onlinemodule in Civitas. Gebruik de gepubliceerde contactgegevens van de gemeente op de startpagina of ga persoonlijk naar de gemeentelijke balie.",
+    "back": "Alle gemeentelijke diensten",
+    "unavailableTitle": "Dienstblad niet beschikbaar",
+    "unavailableBody": "Deze dienst staat niet in het gemeentelijke overzicht.",
+    "railLabel": "Dienstgegevens",
+    "listed": "Vermelde diensten",
+    "pulse": {
+      "civil_protection": "Burgerbescherming",
+      "road_closure": "Wegen en verkeer",
+      "event": "Evenementen",
+      "budget_vote": "Begroting en raad",
+      "suggestion": "Suggesties en meldingen",
+      "environment": "Milieu"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Burgerbescherming en noodsituaties",
+        "summary": "Waarschuwingen, branden, overstromingen, opvanglocaties en het gemeentelijke noodplan."
+      },
+      "estradas-mobilidade": {
+        "title": "Wegen, verkeer en mobiliteit",
+        "summary": "Wegafsluitingen, omleidingen, openbaar vervoer, parkeren en fietspaden."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Gemeentepolitie en handhaving",
+        "summary": "Lokale politie, verkeersregeling, gebruik van de openbare ruimte, geluidsregels en veiligheid."
+      },
+      "eventos-cultura": {
+        "title": "Cultuur, festivals en toerisme",
+        "summary": "Festivals, concerten, markten, musea, bibliotheken en erfgoedroutes."
+      },
+      "educacao-juventude": {
+        "title": "Onderwijs, sport en jeugd",
+        "summary": "Scholen, maaltijden, schoolvervoer, sportaccommodaties en jeugdprogramma's."
+      },
+      "saude-bem-estar": {
+        "title": "Volksgezondheid en dierenwelzijn",
+        "summary": "Gezondheidsvoorzieningen, voedselveiligheid, ongediertebestrijding en het dierenasiel."
+      },
+      "acao-social-habitacao": {
+        "title": "Maatschappelijke zorg en huisvesting",
+        "summary": "Gezinsondersteuning, ouderenzorg, sociale huisvesting en maatschappelijke inclusie."
+      },
+      "ambiente-residuos": {
+        "title": "Milieu, afval en water",
+        "summary": "Afvalinzameling, straatreiniging, parken, water, bosbouw en luchtkwaliteit."
+      },
+      "urbanismo-obras": {
+        "title": "Ruimtelijke ordening, bestemming en werken",
+        "summary": "Bestemmingsplannen, bouwvergunningen, inspecties, adressering en gemeentegrond."
+      },
+      "sugestoes-311": {
+        "title": "Suggesties en meldingen",
+        "summary": "Meld een probleem, stel een verbetering voor en volg de reactie van de gemeente."
+      },
+      "inovacao-smart-city": {
+        "title": "Innovatie, GIS en open data",
+        "summary": "Live kaartgegevens, georuimtelijke lagen, open data, toegankelijkheid en digitale veiligheid."
+      },
+      "orcamento-assembleia": {
+        "title": "Begroting en gemeenteraad",
+        "summary": "Gemeentebegroting, notulen en stemmingen van de raad en burgerparticipatie."
+      },
+      "registo-atendimento": {
+        "title": "Burgelijke stand en loket",
+        "summary": "Certificaten, registers, afspraken, archieven en juridische zaken."
+      },
+      "financas-taxas": {
+        "title": "Financiën, belastingen en lokale economie",
+        "summary": "Lokale belastingen en heffingen, aanbestedingen, ondernemerssteun en lokale handel."
+      }
+    }
   }
 }
