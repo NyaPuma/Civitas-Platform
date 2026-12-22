@@ -11,10 +11,15 @@ import {
 } from "@/components/civic/civic-record-list";
 import { CivicSectionHeader } from "@/components/civic/civic-section-header";
 import { ProposalForm } from "@/components/proposal-form";
+import { VotingSection } from "./voting-section";
 import { domainLabel } from "@/lib/domain-labels";
 import { basemapConfig } from "@/lib/env";
 import { formatCurrency, formatDate } from "@/lib/format";
-import { fetchPublicCycle, fetchPublicProposals } from "@/lib/participation";
+import {
+  fetchPublicCycle,
+  fetchPublicProposals,
+  fetchVotingState,
+} from "@/lib/participation";
 import { resolveTenant } from "@/lib/tenant";
 
 export const dynamic = "force-dynamic";
@@ -41,6 +46,8 @@ export default async function ParticipationCyclePage({
   const cycle = await fetchPublicCycle(cycleId);
   if (!cycle) notFound();
   const proposals = await fetchPublicProposals(cycle.id);
+  const voting =
+    cycle.status === "voting" ? await fetchVotingState(cycle.id) : null;
 
   const date = (value: string) => formatDate(locale, new Date(value));
   return (
@@ -95,6 +102,14 @@ export default async function ParticipationCyclePage({
             </CivicRecordList>
           )}
         </section>
+
+        {cycle.status === "voting" ? (
+          <VotingSection
+            cycleId={cycle.id}
+            voting={voting}
+            proposals={proposals}
+          />
+        ) : null}
       </main>
       <CivicMarginRail
         label={t("participation.title")}

@@ -8,7 +8,7 @@ import type {
   PublicBudgetCycle,
   UpdateBudgetCycleRequest,
 } from "@civitas/contracts";
-import { nextCycleStatus, validateCycleWindow } from "@civitas/contracts";
+import { DEFAULT_BALLOT_LIMIT, nextCycleStatus, validateCycleWindow } from "@civitas/contracts";
 import type { TenantContext } from "@civitas/tenancy";
 import {
   BadRequestError,
@@ -18,8 +18,8 @@ import {
 
 const COLUMNS = `id, name, description, year, budget_cents, min_proposal_cents,
                   max_proposal_cents, submission_opens_at, submission_closes_at,
-                  review_closes_at, voting_opens_at, voting_closes_at, status,
-                  version, created_at, updated_at`;
+                  review_closes_at, voting_opens_at, voting_closes_at,
+                  ballot_limit, status, version, created_at, updated_at`;
 
 interface BudgetCycleRow {
   id: string;
@@ -34,6 +34,7 @@ interface BudgetCycleRow {
   review_closes_at: Date;
   voting_opens_at: Date;
   voting_closes_at: Date;
+  ballot_limit: number;
   status: BudgetCycleStatus;
   version: number;
   created_at: Date;
@@ -54,6 +55,7 @@ function mapCycle(row: BudgetCycleRow): BudgetCycle {
     reviewClosesAt: row.review_closes_at.toISOString(),
     votingOpensAt: row.voting_opens_at.toISOString(),
     votingClosesAt: row.voting_closes_at.toISOString(),
+    ballotLimit: row.ballot_limit,
     status: row.status,
     version: row.version,
     createdAt: row.created_at.toISOString(),
@@ -198,8 +200,9 @@ export async function createBudgetCycle(
       `INSERT INTO budget_cycles
          (tenant_id, name, description, year, budget_cents, min_proposal_cents,
           max_proposal_cents, submission_opens_at, submission_closes_at,
-          review_closes_at, voting_opens_at, voting_closes_at, created_by)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
+          review_closes_at, voting_opens_at, voting_closes_at, ballot_limit,
+          created_by)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
        RETURNING ${COLUMNS}`,
       [
         context.tenantId,
@@ -214,6 +217,7 @@ export async function createBudgetCycle(
         input.reviewClosesAt,
         input.votingOpensAt,
         input.votingClosesAt,
+        input.ballotLimit ?? DEFAULT_BALLOT_LIMIT,
         context.userId,
       ],
     );
@@ -258,6 +262,7 @@ export async function updateBudgetCycle(
       reviewClosesAt: input.reviewClosesAt ?? currentWindow.reviewClosesAt,
       votingOpensAt: input.votingOpensAt ?? currentWindow.votingOpensAt,
       votingClosesAt: input.votingClosesAt ?? currentWindow.votingClosesAt,
+      ballotLimit: input.ballotLimit ?? current.ballot_limit,
     };
     const errors = validateCycleWindow(merged);
     if (errors.length > 0) {
@@ -269,7 +274,8 @@ export async function updateBudgetCycle(
            min_proposal_cents = $7, max_proposal_cents = $8,
            submission_opens_at = $9, submission_closes_at = $10,
            review_closes_at = $11, voting_opens_at = $12,
-           voting_closes_at = $13, version = version + 1, updated_at = now()
+           voting_closes_at = $13, ballot_limit = $14,
+           version = version + 1, updated_at = now()
        WHERE id = $1 AND tenant_id = $2
        RETURNING ${COLUMNS}`,
       [
@@ -286,6 +292,7 @@ export async function updateBudgetCycle(
         merged.reviewClosesAt,
         merged.votingOpensAt,
         merged.votingClosesAt,
+        merged.ballotLimit,
       ],
     );
     const row = result.rows[0];

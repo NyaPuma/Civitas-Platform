@@ -775,6 +775,21 @@
       "approve": "承認を推奨",
       "reject": "却下を推奨",
       "request_info": "追加情報を求める"
+    },
+    "voting": {
+      "title": "投票",
+      "disabled": "自治体は本人確認済みの市民投票をまだ有効にしていないため、このサイクルではまだ投票できません。",
+      "notOpen": "このサイクルの投票は開始されていません。",
+      "approvalHint": "最大 {limit, number} 件の提案を選択できます。承認1件が1票として数えられます。",
+      "limitReached": "上限の {limit, number} 件を選択しました。",
+      "submit": "投票する",
+      "submitting": "送信中…",
+      "chooseAtLeastOne": "少なくとも1件の提案を選択してください。",
+      "receipt": "この控えは一度しか表示されません。大切に保管してください: {receipt}",
+      "duplicate": "この有権者はこのサイクルですでに投票済みです。",
+      "sessionExpired": "投票セッションの有効期限が切れました。もう一度やり直してください。",
+      "rateLimited": "試行が多すぎます。1分後にもう一度お試しください。",
+      "failed": "投票できませんでした。もう一度お試しください。"
     }
   },
   "proposals": {

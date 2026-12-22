@@ -775,6 +775,21 @@
       "approve": "Anbefal godkjenning",
       "reject": "Anbefal avslag",
       "request_info": "Be om mer informasjon"
+    },
+    "voting": {
+      "title": "Avstemning",
+      "disabled": "Kommunen har ikke aktivert verifisert innbyggeravstemning ennå, så det kan ikke avgis stemme i denne runden.",
+      "notOpen": "Avstemningen er ikke åpen for denne runden.",
+      "approvalHint": "Velg opptil {limit, number} forslag. Hver godkjenning teller som én stemme.",
+      "limitReached": "Du har valgt maksimalt {limit, number} forslag.",
+      "submit": "Avgje stemme",
+      "submitting": "Sender…",
+      "chooseAtLeastOne": "Velg minst ett forslag.",
+      "receipt": "Ta vare på denne kvitteringen. Den vises bare én gang: {receipt}",
+      "duplicate": "Det er allerede avgitt en stemme for denne velgeren i denne runden.",
+      "sessionExpired": "Avstemningsøkten er utløpt. Start på nytt.",
+      "rateLimited": "For mange forsøk. Prøv igjen om et minutt.",
+      "failed": "Stemmen kunne ikke avgis. Prøv igjen."
     }
   },
   "proposals": {

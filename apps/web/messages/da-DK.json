@@ -775,6 +775,21 @@
       "approve": "Anbefal godkendelse",
       "reject": "Anbefal afvisning",
       "request_info": "Anmod om flere oplysninger"
+    },
+    "voting": {
+      "title": "Afstemning",
+      "disabled": "Kommunen har ikke aktiveret verificeret borgerafstemning endnu, så der kan ikke afgives stemme i denne runde.",
+      "notOpen": "Afstemningen er ikke åben for denne runde.",
+      "approvalHint": "Vælg op til {limit, number} forslag. Hver godkendelse tæller som én stemme.",
+      "limitReached": "Du har valgt maksimum {limit, number} forslag.",
+      "submit": "Afgiv stemme",
+      "submitting": "Sender…",
+      "chooseAtLeastOne": "Vælg mindst ét forslag.",
+      "receipt": "Gem denne kvittering. Den vises kun én gang: {receipt}",
+      "duplicate": "Der er allerede afgivet en stemme for denne vælger i denne runde.",
+      "sessionExpired": "Afstemningssessionen er udløbet. Start igen.",
+      "rateLimited": "For mange forsøg. Prøv igen om et minut.",
+      "failed": "Stemmen kunne ikke afgives. Prøv igen."
     }
   },
   "proposals": {

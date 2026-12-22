@@ -13,6 +13,9 @@ import { registerParticipationRoutes } from "./routes/participation.ts";
 import { registerProposalRoutes } from "./routes/proposals.ts";
 import { registerAssessmentRoutes } from "./routes/assessments.ts";
 import { registerPublicRoutes } from "./routes/public.ts";
+import { registerVotingRoutes } from "./routes/voting.ts";
+import { createVoterIdentityProvider } from "./voter-identity.ts";
+import { createNonceStore } from "./voting.ts";
 
 export interface ParticipationAppOptions {
   config: ParticipationConfig;
@@ -101,6 +104,23 @@ export async function buildParticipationApp(
     trustProxy: config.trustProxy,
     proposalQuota,
     proposalGlobalQuota,
+  });
+  // The fixture provider throws at startup when enabled in production.
+  const voterProvider = createVoterIdentityProvider({
+    allowFixtureIdentity: config.allowFixtureIdentity,
+    oidc: {
+      issuer: config.voterIssuer,
+      audience: config.voterAudience,
+      jwksUrl: config.voterJwksUrl,
+    },
+  });
+  registerVotingRoutes(app, {
+    pool,
+    verifyToken,
+    resolveTenant,
+    trustProxy: config.trustProxy,
+    provider: voterProvider,
+    nonceStore: createNonceStore(redis),
   });
 
   return { app, pool, verifyToken };

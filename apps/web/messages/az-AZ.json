@@ -775,6 +775,21 @@
       "approve": "Təsdiqi tövsiyə et",
       "reject": "Rəddi tövsiyə et",
       "request_info": "Əlavə məlumat tələb et"
+    },
+    "voting": {
+      "title": "Səsvermə",
+      "disabled": "Bələdiyyə hələ təsdiqlənmiş vətəndaş səsverməsini aktivləşdirməyib, ona görə bu dövrdə hələ səs vermək mümkün deyil.",
+      "notOpen": "Bu dövr üçün səsvermə açıq deyil.",
+      "approvalHint": "Ən çox {limit, number} təklif seçin. Hər təsdiq bir səs sayılır.",
+      "limitReached": "Maksimum {limit, number} təklif seçdiniz.",
+      "submit": "Səs ver",
+      "submitting": "Göndərilir…",
+      "chooseAtLeastOne": "Ən azı bir təklif seçin.",
+      "receipt": "Bu qəbzi saxlayın. O yalnız bir dəfə göstərilir: {receipt}",
+      "duplicate": "Bu seçici üçün bu dövrdə artıq səs verilib.",
+      "sessionExpired": "Səsvermə sessiyası bitdi. Yenidən başlayın.",
+      "rateLimited": "Çox cəhd. Bir dəqiqə sonra yenidən cəhd edin.",
+      "failed": "Səs vermək mümkün olmadı. Yenidən cəhd edin."
     }
   },
   "proposals": {

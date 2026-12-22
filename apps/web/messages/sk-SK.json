@@ -775,6 +775,21 @@
       "approve": "Odporučiť schválenie",
       "reject": "Odporučiť zamietnutie",
       "request_info": "Požiadať o viac informácií"
+    },
+    "voting": {
+      "title": "Hlasovanie",
+      "disabled": "Mesto zatiaľ nezapojilo overené hlasovanie občanov, preto sa v tomto cykle zatiaľ nedá hlasovať.",
+      "notOpen": "Hlasovanie v tomto cykle nie je otvorené.",
+      "approvalHint": "Vyberte najviac {limit, number} návrhov. Každé schválenie sa počíta ako jeden hlas.",
+      "limitReached": "Vybrali ste maximum {limit, number} návrhov.",
+      "submit": "Odovzdať hlas",
+      "submitting": "Odosiela sa…",
+      "chooseAtLeastOne": "Vyberte aspoň jeden návrh.",
+      "receipt": "Uschovajte si tento doklad. Zobrazí sa len raz: {receipt}",
+      "duplicate": "Za tohto voliča už bol v tomto cykle odovzdaný hlas.",
+      "sessionExpired": "Hlasovacia relácia vypršala. Začnite znova.",
+      "rateLimited": "Príliš mnoho pokusov. Skúste to znova o minútu.",
+      "failed": "Hlas sa nepodarilo odovzdať. Skúste to znova."
     }
   },
   "proposals": {

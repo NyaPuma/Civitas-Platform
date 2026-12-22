@@ -775,6 +775,21 @@
       "approve": "Rekomando miratimin",
       "reject": "Rekomando refuzimin",
       "request_info": "Kërko më shumë informacion"
+    },
+    "voting": {
+      "title": "Votimi",
+      "disabled": "Bashkia nuk e ka aktivizuar ende votimin e verifikuar të qytetarëve, kështu që në këtë cikël ende nuk mund të jepet votë.",
+      "notOpen": "Votimi nuk është i hapur për këtë cikël.",
+      "approvalHint": "Zgjidhni deri në {limit, number} propozime. Çdo miratim llogaritet si një votë.",
+      "limitReached": "Keni zgjedhur maksimumin prej {limit, number} propozimesh.",
+      "submit": "Jep votën",
+      "submitting": "Po dërgohet…",
+      "chooseAtLeastOne": "Zgjidhni të paktën një propozim.",
+      "receipt": "Ruajeni këtë kupon. Shfaqet vetëm një herë: {receipt}",
+      "duplicate": "Për këtë votues tashmë është dhënë një votë në këtë cikël.",
+      "sessionExpired": "Sesioni i votimit skadoi. Filloni përsëri.",
+      "rateLimited": "Shumë përpjekje. Provoni përsëri pas një minute.",
+      "failed": "Vota nuk mund të jepej. Provoni përsëri."
     }
   },
   "proposals": {

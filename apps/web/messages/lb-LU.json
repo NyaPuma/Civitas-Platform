@@ -775,6 +775,21 @@
       "approve": "Approbatioun empfelen",
       "reject": "Aflaach empfelen",
       "request_info": "Méi Informatioune froen"
+    },
+    "voting": {
+      "title": "Ofstëmmung",
+      "disabled": "D'Gemeng huet d'verifizéiert Biergerofstëmmung nach net ageschalt, dofir kann an dësem Zyklus nach keng Stëmm ofgëtt.",
+      "notOpen": "D'Ofstëmmung ass fir dësen Zyklus net op.",
+      "approvalHint": "Wielt bis zu {limit, number} Virschléi. All Zoustëmmung zielt als eng Stëmm.",
+      "limitReached": "Dir hutt d'Maximum vun {limit, number} Virschléi gewielt.",
+      "submit": "Stëmm ofginn",
+      "submitting": "Gëtt geschéckt…",
+      "chooseAtLeastOne": "Wielt op d'mannst ee Virschlag.",
+      "receipt": "Behält dës Quittung. Si gëtt nëmmen eng Kéier ugewisen: {receipt}",
+      "duplicate": "Fir dëse Wieler gouf an dësem Zyklus schonn eng Stëmm ofginn.",
+      "sessionExpired": "D'Ofstëmmungssitzung ass ofgelaf. Fänkt nach eng Kéier un.",
+      "rateLimited": "Ze vill Versich. Probéiert an enger Minutt nach eng Kéier.",
+      "failed": "D'Stëmm konnt net ofginn ginn. Probéiert nach eng Kéier."
     }
   },
   "proposals": {

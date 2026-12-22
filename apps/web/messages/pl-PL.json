@@ -775,6 +775,21 @@
       "approve": "Zalec zatwierdzenie",
       "reject": "Zalec odrzucenie",
       "request_info": "Poproś o więcej informacji"
+    },
+    "voting": {
+      "title": "Głosowanie",
+      "disabled": "Gmina nie włączyła jeszcze zweryfikowanego głosowania obywateli, więc w tej edycji nie można jeszcze oddać głosu.",
+      "notOpen": "Głosowanie nie jest otwarte w tej edycji.",
+      "approvalHint": "Wybierz maksymalnie {limit, number} propozycji. Każda akceptacja liczy się jako jeden głos.",
+      "limitReached": "Wybrano maksymalnie {limit, number} propozycji.",
+      "submit": "Oddaj głos",
+      "submitting": "Wysyłanie…",
+      "chooseAtLeastOne": "Wybierz co najmniej jedną propozycję.",
+      "receipt": "Zachowaj ten dowód. Jest wyświetlany tylko raz: {receipt}",
+      "duplicate": "W tej edycji oddano już głos za tego wyborcę.",
+      "sessionExpired": "Sesja głosowania wygasła. Zacznij ponownie.",
+      "rateLimited": "Zbyt wiele prób. Spróbuj ponownie za minutę.",
+      "failed": "Nie udało się oddać głosu. Spróbuj ponownie."
     }
   },
   "proposals": {

@@ -775,6 +775,21 @@
       "approve": "Ieteikt apstiprināšanu",
       "reject": "Ieteikt noraidīšanu",
       "request_info": "Pieprasīt papildu informāciju"
+    },
+    "voting": {
+      "title": "Balsošana",
+      "disabled": "Pašvaldība vēl nav iespējojusi pārbaudītu pilsoņu balsošanu, tāpēc šajā ciklā vēl nevar nodot balsi.",
+      "notOpen": "Balsošana šajā ciklā nav atvērta.",
+      "approvalHint": "Atlasiet līdz {limit, number} priekšlikumiem. Katrs apstiprinājums skaitās viena balss.",
+      "limitReached": "Jūs atlasījāt maksimumu - {limit, number} priekšlikumus.",
+      "submit": "Nodot balsi",
+      "submitting": "Sūta…",
+      "chooseAtLeastOne": "Atlasiet vismaz vienu priekšlikumu.",
+      "receipt": "Saglabājiet šo kvīti. Tā tiek parādīta tikai vienu reizi: {receipt}",
+      "duplicate": "Šim vēlētājam šajā ciklā balss jau ir nodota.",
+      "sessionExpired": "Balsošanas sesija beidzās. Sāciet no jauna.",
+      "rateLimited": "Pārāk daudz mēģinājumu. Mēģiniet vēlreiz pēc minūtes.",
+      "failed": "Balsi neizdevās nodot. Mēģiniet vēlreiz."
     }
   },
   "proposals": {

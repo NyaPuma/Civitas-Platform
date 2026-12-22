@@ -775,6 +775,21 @@
       "approve": "Rekommendera godkännande",
       "reject": "Rekommendera avslag",
       "request_info": "Begär mer information"
+    },
+    "voting": {
+      "title": "Röstning",
+      "disabled": "Kommunen har inte aktiverat verifierad medborgarröstning än, så ingen röst kan läggas i denna omgång.",
+      "notOpen": "Röstningen är inte öppen för denna omgång.",
+      "approvalHint": "Välj upp till {limit, number} förslag. Varje godkännande räknas som en röst.",
+      "limitReached": "Du har valt maximalt {limit, number} förslag.",
+      "submit": "Lägg röst",
+      "submitting": "Skickar…",
+      "chooseAtLeastOne": "Välj minst ett förslag.",
+      "receipt": "Spara detta kvitto. Det visas bara en gång: {receipt}",
+      "duplicate": "En röst har redan lagts för denna väljare i denna omgång.",
+      "sessionExpired": "Röstningssessionen har gått ut. Börja om.",
+      "rateLimited": "För många försök. Försök igen om en minut.",
+      "failed": "Rösten kunde inte läggas. Försök igen."
     }
   },
   "proposals": {

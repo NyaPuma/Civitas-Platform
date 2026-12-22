@@ -775,6 +775,21 @@
       "approve": "Recomendar aprovação",
       "reject": "Recomendar rejeição",
       "request_info": "Solicitar mais informações"
+    },
+    "voting": {
+      "title": "Votação",
+      "disabled": "O município ainda não ativou a votação com identificação de cidadão verificada, portanto ainda não é possível votar neste ciclo.",
+      "notOpen": "A votação não está aberta neste ciclo.",
+      "approvalHint": "Selecione até {limit, number} propostas. Cada aprovação conta como um voto.",
+      "limitReached": "Você selecionou o máximo de {limit, number} propostas.",
+      "submit": "Votar",
+      "submitting": "Votando…",
+      "chooseAtLeastOne": "Selecione pelo menos uma proposta.",
+      "receipt": "Guarde este comprovante. Ele é exibido apenas uma vez: {receipt}",
+      "duplicate": "Já foi registrado um voto deste eleitor neste ciclo.",
+      "sessionExpired": "A sessão de votação expirou. Comece de novo.",
+      "rateLimited": "Muitas tentativas. Tente novamente em um minuto.",
+      "failed": "Não foi possível registrar o voto. Tente novamente."
     }
   },
   "proposals": {

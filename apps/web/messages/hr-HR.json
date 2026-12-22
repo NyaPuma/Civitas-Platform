@@ -775,6 +775,21 @@
       "approve": "Preporuči odobrenje",
       "reject": "Preporuči odbijanje",
       "request_info": "Zatraži više informacija"
+    },
+    "voting": {
+      "title": "Glasovanje",
+      "disabled": "Općina još nije omogućila provjereno glasovanje građana pa se u ovom ciklusu još ne može glasovati.",
+      "notOpen": "Glasovanje nije otvoreno za ovaj ciklus.",
+      "approvalHint": "Odaberite najviše {limit, number} prijedloga. Svako odobrenje računa se kao jedan glas.",
+      "limitReached": "Odabrali ste najviše {limit, number} prijedloga.",
+      "submit": "Pošalji glas",
+      "submitting": "Šalje se…",
+      "chooseAtLeastOne": "Odaberite barem jedan prijedlog.",
+      "receipt": "Sačuvajte ovu potvrdu. Prikazuje se samo jednom: {receipt}",
+      "duplicate": "Za ovog birača već je poslan glas u ovom ciklusu.",
+      "sessionExpired": "Sesija glasovanja je istekla. Počnite ponovno.",
+      "rateLimited": "Previše pokušaja. Pokušajte ponovno za minutu.",
+      "failed": "Glas nije mogao biti poslan. Pokušajte ponovno."
     }
   },
   "proposals": {

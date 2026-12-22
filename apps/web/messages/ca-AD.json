@@ -775,6 +775,21 @@
       "approve": "Recomanar aprovació",
       "reject": "Recomanar rebuig",
       "request_info": "Demanar més informació"
+    },
+    "voting": {
+      "title": "Votació",
+      "disabled": "El municipi encara no ha activat la votació ciutadana verificada, així que en aquest cicle encara no es pot emetre cap vot.",
+      "notOpen": "La votació no està oberta per a aquest cicle.",
+      "approvalHint": "Seleccioneu fins a {limit, number} propostes. Cada aprovació compta com un vot.",
+      "limitReached": "Heu seleccionat el màxim de {limit, number} propostes.",
+      "submit": "Emetre el vot",
+      "submitting": "S'està enviant…",
+      "chooseAtLeastOne": "Seleccioneu almenys una proposta.",
+      "receipt": "Conserveu aquest comprovant. Només es mostra una vegada: {receipt}",
+      "duplicate": "Ja s'ha emès un vot per a aquest elector en aquest cicle.",
+      "sessionExpired": "La sessió de votació ha caducat. Torneu a començar.",
+      "rateLimited": "Massa intents. Torneu-ho a provar d'aquí a un minut.",
+      "failed": "No s'ha pogut emetre el vot. Torneu-ho a provar."
     }
   },
   "proposals": {

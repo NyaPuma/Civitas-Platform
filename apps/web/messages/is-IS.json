@@ -775,6 +775,21 @@
       "approve": "Mæla með samþykki",
       "reject": "Mæla með synjun",
       "request_info": "Óska eftir frekari upplýsingum"
+    },
+    "voting": {
+      "title": "Kosning",
+      "disabled": "Sveitarfélagið hefur ekki enn virkjað staðfesta borgarakosningu, þannig að ekki er hægt að greiða atkvæði í þessari lotu ennþá.",
+      "notOpen": "Kosningin er ekki opin fyrir þessa lotu.",
+      "approvalHint": "Veldu allt að {limit, number} tillögur. Hver samþykki telst sem eitt atkvæði.",
+      "limitReached": "Þú valdir hámarkið {limit, number} tillögur.",
+      "submit": "Greiða atkvæði",
+      "submitting": "Sendi…",
+      "chooseAtLeastOne": "Veldu að minnsta kosti eina tillögu.",
+      "receipt": "Geymdu þessa kvittun. Hún birtist aðeins einu sinni: {receipt}",
+      "duplicate": "Atkvæði hefur þegar verið greitt fyrir þennan kjósanda í þessari lotu.",
+      "sessionExpired": "Kosningarlotan rann út. Byrjaðu aftur.",
+      "rateLimited": "Of margar tilraunir. Reyndu aftur eftir mínútu.",
+      "failed": "Ekki tókst að greiða atkvæði. Reyndu aftur."
     }
   },
   "proposals": {

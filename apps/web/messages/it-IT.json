@@ -775,6 +775,21 @@
       "approve": "Raccomanda approvazione",
       "reject": "Raccomanda rifiuto",
       "request_info": "Richiedi maggiori informazioni"
+    },
+    "voting": {
+      "title": "Votazione",
+      "disabled": "Il comune non ha ancora attivato il voto cittadino verificato, quindi in questo ciclo non è ancora possibile esprimere un voto.",
+      "notOpen": "La votazione non è aperta per questo ciclo.",
+      "approvalHint": "Seleziona fino a {limit, number} proposte. Ogni approvazione vale un voto.",
+      "limitReached": "Hai selezionato il massimo di {limit, number} proposte.",
+      "submit": "Esprimi il voto",
+      "submitting": "Invio…",
+      "chooseAtLeastOne": "Seleziona almeno una proposta.",
+      "receipt": "Conserva questa ricevuta. Viene mostrata una sola volta: {receipt}",
+      "duplicate": "È già stato espresso un voto per questo elettore in questo ciclo.",
+      "sessionExpired": "La sessione di voto è scaduta. Ricomincia.",
+      "rateLimited": "Troppi tentativi. Riprova tra un minuto.",
+      "failed": "Non è stato possibile esprimere il voto. Riprova."
     }
   },
   "proposals": {

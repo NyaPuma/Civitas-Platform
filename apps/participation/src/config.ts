@@ -12,6 +12,12 @@ export interface ParticipationConfig {
   /** Anonymous proposals allowed per tenant per minute across all IPs. */
   publicProposalGlobalRateLimitPerMinute: number;
   redisUrl: string;
+  /** Development-only voter identity; refused at startup in production. */
+  allowFixtureIdentity: boolean;
+  /** Citizen OIDC assertion verification; all three are needed to enable it. */
+  voterIssuer: string;
+  voterAudience: string;
+  voterJwksUrl: string;
 }
 
 export function loadParticipationConfig(): ParticipationConfig {
@@ -31,5 +37,12 @@ export function loadParticipationConfig(): ParticipationConfig {
       120,
     ),
     redisUrl: env("REDIS_URL", "redis://127.0.0.1:6379"),
+    allowFixtureIdentity: envBool(
+      "PARTICIPATION_ALLOW_FIXTURE_IDENTITY",
+      false,
+    ),
+    voterIssuer: env("PARTICIPATION_VOTER_ISSUER", ""),
+    voterAudience: env("PARTICIPATION_VOTER_AUDIENCE", ""),
+    voterJwksUrl: env("PARTICIPATION_VOTER_JWKS_URL", ""),
   };
 }

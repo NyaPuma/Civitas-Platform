@@ -775,6 +775,21 @@
       "approve": "建议批准",
       "reject": "建议驳回",
       "request_info": "要求补充信息"
+    },
+    "voting": {
+      "title": "投票",
+      "disabled": "市政府尚未启用经核实的市民投票，因此本轮还不能投票。",
+      "notOpen": "本轮投票尚未开始。",
+      "approvalHint": "最多可选择 {limit, number} 项提案。每项赞成计为一票。",
+      "limitReached": "您已选择上限 {limit, number} 项提案。",
+      "submit": "提交选票",
+      "submitting": "正在提交…",
+      "chooseAtLeastOne": "请至少选择一项提案。",
+      "receipt": "请保存此回执。它只显示一次：{receipt}",
+      "duplicate": "该选民在本轮已投过票。",
+      "sessionExpired": "投票会话已过期。请重新开始。",
+      "rateLimited": "尝试次数过多。请一分钟后再试。",
+      "failed": "选票未能提交。请重试。"
     }
   },
   "proposals": {

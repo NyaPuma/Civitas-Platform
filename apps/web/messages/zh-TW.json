@@ -775,6 +775,21 @@
       "approve": "建議核准",
       "reject": "建議駁回",
       "request_info": "要求補充資訊"
+    },
+    "voting": {
+      "title": "投票",
+      "disabled": "市政府尚未啟用經驗證的市民投票，因此本輪尚無法投票。",
+      "notOpen": "本輪投票尚未開始。",
+      "approvalHint": "最多可選擇 {limit, number} 項提案。每項贊成計為一票。",
+      "limitReached": "您已選擇上限 {limit, number} 項提案。",
+      "submit": "送出選票",
+      "submitting": "正在送出…",
+      "chooseAtLeastOne": "請至少選擇一項提案。",
+      "receipt": "請保存此收據。它只會顯示一次：{receipt}",
+      "duplicate": "該選民在本輪已投過票。",
+      "sessionExpired": "投票工作階段已過期。請重新開始。",
+      "rateLimited": "嘗試次數過多。請一分鐘後再試。",
+      "failed": "選票未能送出。請重試。"
     }
   },
   "proposals": {

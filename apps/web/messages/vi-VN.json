@@ -775,6 +775,21 @@
       "approve": "Đề nghị phê duyệt",
       "reject": "Đề nghị từ chối",
       "request_info": "Yêu cầu thêm thông tin"
+    },
+    "voting": {
+      "title": "Bỏ phiếu",
+      "disabled": "Chính quyền địa phương chưa bật bỏ phiếu công dân đã xác minh, vì vậy chưa thể bỏ phiếu trong chu kỳ này.",
+      "notOpen": "Chưa mở bỏ phiếu cho chu kỳ này.",
+      "approvalHint": "Chọn tối đa {limit, number} đề xuất. Mỗi lần chấp thuận tính là một phiếu.",
+      "limitReached": "Bạn đã chọn tối đa {limit, number} đề xuất.",
+      "submit": "Bỏ phiếu",
+      "submitting": "Đang gửi…",
+      "chooseAtLeastOne": "Chọn ít nhất một đề xuất.",
+      "receipt": "Hãy giữ biên nhận này. Nó chỉ hiển thị một lần: {receipt}",
+      "duplicate": "Đã có phiếu cho cử tri này trong chu kỳ này.",
+      "sessionExpired": "Phiên bỏ phiếu đã hết hạn. Bắt đầu lại.",
+      "rateLimited": "Quá nhiều lần thử. Thử lại sau một phút.",
+      "failed": "Không thể bỏ phiếu. Thử lại."
     }
   },
   "proposals": {

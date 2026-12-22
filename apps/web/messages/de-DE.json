@@ -775,6 +775,21 @@
       "approve": "Genehmigung empfehlen",
       "reject": "Ablehnung empfehlen",
       "request_info": "Weitere Informationen anfordern"
+    },
+    "voting": {
+      "title": "Abstimmung",
+      "disabled": "Die Gemeinde hat die verifizierte Bürgerabstimmung noch nicht aktiviert, daher kann in diesem Zyklus noch keine Stimme abgegeben werden.",
+      "notOpen": "Die Abstimmung ist für diesen Zyklus nicht geöffnet.",
+      "approvalHint": "Wählen Sie bis zu {limit, number} Vorschläge aus. Jede Zustimmung zählt als eine Stimme.",
+      "limitReached": "Sie haben das Maximum von {limit, number} Vorschlägen ausgewählt.",
+      "submit": "Stimme abgeben",
+      "submitting": "Wird abgegeben…",
+      "chooseAtLeastOne": "Wählen Sie mindestens einen Vorschlag aus.",
+      "receipt": "Bewahren Sie diesen Beleg auf. Er wird nur einmal angezeigt: {receipt}",
+      "duplicate": "Für diesen Wähler wurde in diesem Zyklus bereits eine Stimme abgegeben.",
+      "sessionExpired": "Die Abstimmungssitzung ist abgelaufen. Beginnen Sie erneut.",
+      "rateLimited": "Zu viele Versuche. Versuchen Sie es in einer Minute erneut.",
+      "failed": "Die Stimme konnte nicht abgegeben werden. Versuchen Sie es erneut."
     }
   },
   "proposals": {

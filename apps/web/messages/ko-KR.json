@@ -775,6 +775,21 @@
       "approve": "승인 권고",
       "reject": "반려 권고",
       "request_info": "추가 정보 요청"
+    },
+    "voting": {
+      "title": "투표",
+      "disabled": "지방자치단체가 아직 본인 확인된 시민 투표를 활성화하지 않아 이 주기에서는 아직 투표할 수 없습니다.",
+      "notOpen": "이 주기의 투표가 열리지 않았습니다.",
+      "approvalHint": "최대 {limit, number}개의 제안을 선택할 수 있습니다. 승인 하나가 한 표로 계산됩니다.",
+      "limitReached": "{limit, number}개의 제안을 최대로 선택했습니다.",
+      "submit": "투표하기",
+      "submitting": "전송 중…",
+      "chooseAtLeastOne": "제안을 하나 이상 선택하세요.",
+      "receipt": "이 영수증을 보관하세요. 한 번만 표시됩니다: {receipt}",
+      "duplicate": "이 유권자는 이 주기에서 이미 투표했습니다.",
+      "sessionExpired": "투표 세션이 만료되었습니다. 다시 시작하세요.",
+      "rateLimited": "시도가 너무 많습니다. 1분 후 다시 시도하세요.",
+      "failed": "투표할 수 없습니다. 다시 시도하세요."
     }
   },
   "proposals": {

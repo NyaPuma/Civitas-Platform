@@ -4,11 +4,13 @@ import {
   listStaffProposalsResponseSchema,
   publicProposalSchema,
   staffProposalDetailSchema,
+  votingStateSchema,
   type ListPublicBudgetCyclesResponse,
   type PublicBudgetCycle,
   type PublicProposal,
   type StaffProposal,
   type StaffProposalDetail,
+  type VotingState,
 } from "@civitas/contracts";
 import { participationUrl } from "./env.ts";
 
@@ -100,6 +102,31 @@ export async function fetchPublicProposal(
     );
     if (!response.ok) return null;
     const parsed = publicProposalSchema.safeParse(await response.json());
+    return parsed.success ? parsed.data : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Server-derived voting availability for one cycle. The response is
+ * re-validated, so the page can never render an enabled ballot from a
+ * malformed or unexpected payload.
+ */
+export async function fetchVotingState(
+  cycleId: string,
+): Promise<VotingState | null> {
+  try {
+    const response = await fetch(
+      `${participationUrl()}/cycles/${encodeURIComponent(cycleId)}/voting`,
+      {
+        headers: { "x-forwarded-host": await forwardedHost() },
+        cache: "no-store",
+        signal: AbortSignal.timeout(2_000),
+      },
+    );
+    if (!response.ok) return null;
+    const parsed = votingStateSchema.safeParse(await response.json());
     return parsed.success ? parsed.data : null;
   } catch {
     return null;

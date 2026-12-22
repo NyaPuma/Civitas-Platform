@@ -775,6 +775,21 @@
       "approve": "Onayı öner",
       "reject": "Reddi öner",
       "request_info": "Daha fazla bilgi iste"
+    },
+    "voting": {
+      "title": "Oylama",
+      "disabled": "Belediye doğrulanmış vatandaş oylamasını henüz etkinleştirmedi, bu nedenle bu dönemde henüz oy verilemez.",
+      "notOpen": "Bu dönem için oylama açık değil.",
+      "approvalHint": "En fazla {limit, number} öneri seçin. Her onay bir oy sayılır.",
+      "limitReached": "En fazla {limit, number} öneri seçtiniz.",
+      "submit": "Oy ver",
+      "submitting": "Gönderiliyor…",
+      "chooseAtLeastOne": "En az bir öneri seçin.",
+      "receipt": "Bu makbuzu saklayın. Yalnızca bir kez gösterilir: {receipt}",
+      "duplicate": "Bu seçmen için bu dönemde zaten oy verildi.",
+      "sessionExpired": "Oylama oturumu sona erdi. Yeniden başlayın.",
+      "rateLimited": "Çok fazla deneme. Bir dakika sonra tekrar deneyin.",
+      "failed": "Oy verilemedi. Tekrar deneyin."
     }
   },
   "proposals": {

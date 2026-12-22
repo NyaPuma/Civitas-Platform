@@ -775,6 +775,21 @@
       "approve": "Doporučit schválení",
       "reject": "Doporučit zamítnutí",
       "request_info": "Požádat o více informací"
+    },
+    "voting": {
+      "title": "Hlasování",
+      "disabled": "Radnice zatím nezapnula ověřené hlasování občanů, proto v tomto cyklu zatím nelze hlasovat.",
+      "notOpen": "Hlasování v tomto cyklu není otevřené.",
+      "approvalHint": "Vyberte až {limit, number} návrhů. Každé schválení se počítá jako jeden hlas.",
+      "limitReached": "Vybrali jste maximum {limit, number} návrhů.",
+      "submit": "Odevzdat hlas",
+      "submitting": "Odesílá se…",
+      "chooseAtLeastOne": "Vyberte alespoň jeden návrh.",
+      "receipt": "Uschovejte si tento doklad. Zobrazí se jen jednou: {receipt}",
+      "duplicate": "Za tohoto voliče již byl v tomto cyklu odevzdán hlas.",
+      "sessionExpired": "Hlasovací relace vypršela. Začněte znovu.",
+      "rateLimited": "Příliš mnoho pokusů. Zkuste to znovu za minutu.",
+      "failed": "Hlas se nepodařilo odevzdat. Zkuste to znovu."
     }
   },
   "proposals": {

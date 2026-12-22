@@ -775,6 +775,21 @@
       "approve": "Syorkan kelulusan",
       "reject": "Syorkan penolakan",
       "request_info": "Minta maklumat lanjut"
+    },
+    "voting": {
+      "title": "Pengundian",
+      "disabled": "Pihak berkuasa tempatan belum mengaktifkan pengundian warganegara yang disahkan, jadi undi belum boleh dikemukakan dalam kitaran ini.",
+      "notOpen": "Pengundian tidak dibuka untuk kitaran ini.",
+      "approvalHint": "Pilih sehingga {limit, number} cadangan. Setiap kelulusan dikira sebagai satu undi.",
+      "limitReached": "Anda telah memilih maksimum {limit, number} cadangan.",
+      "submit": "Kemukakan undi",
+      "submitting": "Menghantar…",
+      "chooseAtLeastOne": "Pilih sekurang-kurangnya satu cadangan.",
+      "receipt": "Simpan resit ini. Ia dipaparkan sekali sahaja: {receipt}",
+      "duplicate": "Undi telah dikemukakan untuk pengundi ini dalam kitaran ini.",
+      "sessionExpired": "Sesi pengundian tamat. Mulakan semula.",
+      "rateLimited": "Terlalu banyak percubaan. Cuba lagi dalam satu minit.",
+      "failed": "Undi tidak dapat dikemukakan. Cuba lagi."
     }
   },
   "proposals": {

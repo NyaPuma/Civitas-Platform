@@ -775,6 +775,21 @@
       "approve": "Rekomendasikan persetujuan",
       "reject": "Rekomendasikan penolakan",
       "request_info": "Minta informasi lebih lanjut"
+    },
+    "voting": {
+      "title": "Pemungutan suara",
+      "disabled": "Pemerintah kota belum mengaktifkan pemungutan suara warga yang terverifikasi, jadi surat suara belum dapat diberikan dalam siklus ini.",
+      "notOpen": "Pemungutan suara belum dibuka untuk siklus ini.",
+      "approvalHint": "Pilih hingga {limit, number} usulan. Setiap persetujuan dihitung sebagai satu suara.",
+      "limitReached": "Anda telah memilih maksimum {limit, number} usulan.",
+      "submit": "Kirim surat suara",
+      "submitting": "Mengirim…",
+      "chooseAtLeastOne": "Pilih setidaknya satu usulan.",
+      "receipt": "Simpan tanda terima ini. Hanya ditampilkan sekali: {receipt}",
+      "duplicate": "Surat suara untuk pemilih ini sudah dikirim dalam siklus ini.",
+      "sessionExpired": "Sesi pemungutan suara berakhir. Mulai lagi.",
+      "rateLimited": "Terlalu banyak percobaan. Coba lagi dalam satu menit.",
+      "failed": "Surat suara gagal dikirim. Coba lagi."
     }
   },
   "proposals": {

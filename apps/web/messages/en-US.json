@@ -775,6 +775,21 @@
       "approve": "Recommend approval",
       "reject": "Recommend rejection",
       "request_info": "Request more information"
+    },
+    "voting": {
+      "title": "Voting",
+      "disabled": "The municipality has not enabled verified citizen voting, so no ballot can be cast in this cycle yet.",
+      "notOpen": "Voting is not open for this cycle.",
+      "approvalHint": "Select up to {limit, number} proposals. Each approval counts as one vote.",
+      "limitReached": "You have selected the maximum of {limit, number} proposals.",
+      "submit": "Cast ballot",
+      "submitting": "Casting…",
+      "chooseAtLeastOne": "Select at least one proposal.",
+      "receipt": "Keep this receipt. It is shown only once: {receipt}",
+      "duplicate": "A ballot has already been cast for this voter in this cycle.",
+      "sessionExpired": "The voting session expired. Start again.",
+      "rateLimited": "Too many attempts. Try again in a minute.",
+      "failed": "The ballot could not be cast. Try again."
     }
   },
   "proposals": {

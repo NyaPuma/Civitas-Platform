@@ -31,7 +31,7 @@ export async function resetParticipationTestDatabase(): Promise<void> {
   await client.connect();
   try {
     await client.query(
-      "TRUNCATE TABLE outbox, proposal_revisions, proposal_documents, proposal_assessments, proposals, proposal_counters, budget_cycles",
+      "TRUNCATE TABLE outbox, ballot_receipts, ballots, voter_registry, result_snapshots, proposal_revisions, proposal_documents, proposal_assessments, proposals, proposal_counters, budget_cycles",
     );
   } finally {
     await client.end();
@@ -51,6 +51,7 @@ export async function createParticipationTestApp(
     publicProposalRateLimitPerMinute?: number;
     publicProposalGlobalRateLimitPerMinute?: number;
     resolveTenant?: TenantResolver;
+    allowFixtureIdentity?: boolean;
   } = {},
 ): Promise<ParticipationTestApp> {
   const keys = await createTestKeys();
@@ -69,6 +70,10 @@ export async function createParticipationTestApp(
       publicProposalGlobalRateLimitPerMinute:
         options.publicProposalGlobalRateLimitPerMinute ?? 120,
       redisUrl: process.env.REDIS_URL ?? "redis://127.0.0.1:6379",
+      allowFixtureIdentity: options.allowFixtureIdentity ?? false,
+      voterIssuer: "",
+      voterAudience: "",
+      voterJwksUrl: "",
     },
     ...(options.resolveTenant ? { resolveTenant: options.resolveTenant } : {}),
     logLevel: "silent",

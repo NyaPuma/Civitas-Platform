@@ -775,6 +775,21 @@
       "approve": "Rekomenduoti patvirtinti",
       "reject": "Rekomenduoti atmesti",
       "request_info": "Prašyti daugiau informacijos"
+    },
+    "voting": {
+      "title": "Balsavimas",
+      "disabled": "Savivaldybė dar neįjungė patvirtinto piliečių balsavimo, todėl šiame cikle dar negalima atiduoti balso.",
+      "notOpen": "Šiame cikle balsavimas neatidarytas.",
+      "approvalHint": "Pasirinkite iki {limit, number} pasiūlymų. Kiekvienas patvirtinimas skaičiuojamas kaip vienas balsas.",
+      "limitReached": "Pasirinkote daugiausiai - {limit, number} pasiūlymų.",
+      "submit": "Atiduoti balsą",
+      "submitting": "Siunčiama…",
+      "chooseAtLeastOne": "Pasirinkite bent vieną pasiūlymą.",
+      "receipt": "Išsaugokite šį kvitą. Jis rodomas tik vieną kartą: {receipt}",
+      "duplicate": "Už šį rinkėją šiame cikle balsas jau atiduotas.",
+      "sessionExpired": "Balsavimo sesija baigėsi. Pradėkite iš naujo.",
+      "rateLimited": "Per daug bandymų. Bandykite dar kartą po minutės.",
+      "failed": "Balso atiduoti nepavyko. Bandykite dar kartą."
     }
   },
   "proposals": {

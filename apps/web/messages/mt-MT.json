@@ -775,6 +775,21 @@
       "approve": "Iffrakkomanda approvazzjoni",
       "reject": "Iffrakkomanda rifjut",
       "request_info": "Itlob aktar informazzjoni"
+    },
+    "voting": {
+      "title": "Votazzjoni",
+      "disabled": "Il-muniċipalità għadha ma attivatx il-votazzjoni verifikata taċ-ċittadini, għalhekk f'dan iċ-ċiklu għad ma jistax jiġi mitfugħ vot.",
+      "notOpen": "Il-votazzjoni mhix miftuħa għal dan iċ-ċiklu.",
+      "approvalHint": "Agħżel sa {limit, number} proposti. Kull approvazzjoni tgħodd bħala vot wieħed.",
+      "limitReached": "Għażilt il-massimu ta' {limit, number} proposti.",
+      "submit": "Itfa l-vot",
+      "submitting": "Qed jintbagħat…",
+      "chooseAtLeastOne": "Agħżel mill-inqas proposta waħda.",
+      "receipt": "Żomm dan ir-riċevuta. Jidher darba biss: {receipt}",
+      "duplicate": "Diġà ntefa' vot għal dan il-votant f'dan iċ-ċiklu.",
+      "sessionExpired": "Is-sessjoni tal-votazzjoni skadiet. Ibda mill-ġdid.",
+      "rateLimited": "Wisq tentattivi. Erġa' pprova wara minuta.",
+      "failed": "Il-vot ma setax jintefa'. Erġa' pprova."
     }
   },
   "proposals": {

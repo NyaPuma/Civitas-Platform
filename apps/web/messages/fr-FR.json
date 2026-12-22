@@ -775,6 +775,21 @@
       "approve": "Recommander l'approbation",
       "reject": "Recommander le rejet",
       "request_info": "Demander plus d'informations"
+    },
+    "voting": {
+      "title": "Vote",
+      "disabled": "La municipalité n'a pas encore activé le vote citoyen vérifié : aucun bulletin ne peut être déposé pour ce cycle.",
+      "notOpen": "Le vote n'est pas ouvert pour ce cycle.",
+      "approvalHint": "Sélectionnez jusqu'à {limit, number} propositions. Chaque approbation compte pour une voix.",
+      "limitReached": "Vous avez sélectionné le maximum de {limit, number} propositions.",
+      "submit": "Déposer le bulletin",
+      "submitting": "Envoi…",
+      "chooseAtLeastOne": "Sélectionnez au moins une proposition.",
+      "receipt": "Conservez ce reçu. Il n'est affiché qu'une seule fois : {receipt}",
+      "duplicate": "Un bulletin a déjà été déposé pour cet électeur dans ce cycle.",
+      "sessionExpired": "La session de vote a expiré. Recommencez.",
+      "rateLimited": "Trop de tentatives. Réessayez dans une minute.",
+      "failed": "Le bulletin n'a pas pu être déposé. Réessayez."
     }
   },
   "proposals": {

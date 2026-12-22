@@ -775,6 +775,21 @@
       "approve": "Soovita heakskiitmist",
       "reject": "Soovita tagasilükkamist",
       "request_info": "Küsi lisateavet"
+    },
+    "voting": {
+      "title": "Hääletamine",
+      "disabled": "Omavalitsus ei ole veel lubanud kinnitatud kodanike hääletamist, seega selles tsüklis ei saa veel häält anda.",
+      "notOpen": "Hääletamine ei ole selles tsüklis avatud.",
+      "approvalHint": "Valige kuni {limit, number} ettepanekut. Iga heakskiit loetakse üheks hääleks.",
+      "limitReached": "Valisite maksimumi {limit, number} ettepanekut.",
+      "submit": "Anna hääl",
+      "submitting": "Saadan…",
+      "chooseAtLeastOne": "Valige vähemalt üks ettepanek.",
+      "receipt": "Hoidke see kviitung alles. Seda näidatakse ainult korra: {receipt}",
+      "duplicate": "Sellele valijale on selles tsüklis juba hääl antud.",
+      "sessionExpired": "Hääletamisseanss aegus. Alustage uuesti.",
+      "rateLimited": "Liiga palju katseid. Proovige minuti pärast uuesti.",
+      "failed": "Häält ei õnnestunud anda. Proovige uuesti."
     }
   },
   "proposals": {

@@ -775,6 +775,21 @@
       "approve": "Javasoljon jóváhagyást",
       "reject": "Javasoljon elutasítást",
       "request_info": "Kérjen további információt"
+    },
+    "voting": {
+      "title": "Szavazás",
+      "disabled": "Az önkormányzat még nem kapcsolta be az ellenőrzött állampolgári szavazást, ezért ebben a ciklusban még nem lehet szavazatot leadni.",
+      "notOpen": "A szavazás ebben a ciklusban nem nyitott.",
+      "approvalHint": "Legfeljebb {limit, number} javaslatot válasszon ki. Minden jóváhagyás egy szavazatnak számít.",
+      "limitReached": "Elérte a {limit, number} javaslat maximumát.",
+      "submit": "Szavazat leadása",
+      "submitting": "Küldés…",
+      "chooseAtLeastOne": "Válasszon ki legalább egy javaslatot.",
+      "receipt": "Őrizze meg ezt a bizonylatot. Csak egyszer jelenik meg: {receipt}",
+      "duplicate": "Ebben a ciklusban már leadtak szavazatot ehhez a választóhoz.",
+      "sessionExpired": "A szavazási munkamenet lejárt. Kezdje újra.",
+      "rateLimited": "Túl sok kísérlet. Próbálja újra egy perc múlva.",
+      "failed": "A szavazatot nem sikerült leadni. Próbálja újra."
     }
   },
   "proposals": {

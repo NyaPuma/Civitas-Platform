@@ -775,6 +775,21 @@
       "approve": "Goedkeuring aanbevelen",
       "reject": "Afwijzing aanbevelen",
       "request_info": "Meer informatie vragen"
+    },
+    "voting": {
+      "title": "Stemmen",
+      "disabled": "De gemeente heeft geverifieerd stemmen door burgers nog niet ingeschakeld, dus in deze ronde kan nog geen stem worden uitgebracht.",
+      "notOpen": "Stemmen is niet geopend voor deze ronde.",
+      "approvalHint": "Selecteer maximaal {limit, number} voorstellen. Elke goedkeuring telt als één stem.",
+      "limitReached": "Je hebt het maximum van {limit, number} voorstellen geselecteerd.",
+      "submit": "Stem uitbrengen",
+      "submitting": "Bezig…",
+      "chooseAtLeastOne": "Selecteer ten minste één voorstel.",
+      "receipt": "Bewaar dit bewijs. Het wordt maar één keer getoond: {receipt}",
+      "duplicate": "Voor deze kiezer is in deze ronde al een stem uitgebracht.",
+      "sessionExpired": "De stemsessie is verlopen. Begin opnieuw.",
+      "rateLimited": "Te veel pogingen. Probeer het over een minuut opnieuw.",
+      "failed": "De stem kon niet worden uitgebracht. Probeer het opnieuw."
     }
   },
   "proposals": {

@@ -775,6 +775,21 @@
       "approve": "Recomandă aprobarea",
       "reject": "Recomandă respingerea",
       "request_info": "Solicită mai multe informații"
+    },
+    "voting": {
+      "title": "Votare",
+      "disabled": "Primăria nu a activat încă votul cetățenesc verificat, așa că în acest ciclu nu se poate încă vota.",
+      "notOpen": "Votarea nu este deschisă pentru acest ciclu.",
+      "approvalHint": "Selectați până la {limit, number} propuneri. Fiecare aprobare contează ca un vot.",
+      "limitReached": "Ați selectat maximul de {limit, number} propuneri.",
+      "submit": "Trimite votul",
+      "submitting": "Se trimite…",
+      "chooseAtLeastOne": "Selectați cel puțin o propunere.",
+      "receipt": "Păstrați această dovadă. Este afișată o singură dată: {receipt}",
+      "duplicate": "S-a trimis deja un vot pentru acest alegător în acest ciclu.",
+      "sessionExpired": "Sesiunea de votare a expirat. Începeți din nou.",
+      "rateLimited": "Prea multe încercări. Încercați din nou într-un minut.",
+      "failed": "Votul nu a putut fi trimis. Încercați din nou."
     }
   },
   "proposals": {

@@ -775,6 +775,21 @@
       "approve": "Suosittele hyväksymistä",
       "reject": "Suosittele hylkäämistä",
       "request_info": "Pyydä lisätietoja"
+    },
+    "voting": {
+      "title": "Äänestys",
+      "disabled": "Kunta ei ole vielä ottanut käyttöön vahvistettua kansalaisäänestystä, joten tässä kierroksessa ei voi vielä äänestää.",
+      "notOpen": "Äänestys ei ole avoinna tässä kierroksessa.",
+      "approvalHint": "Valitse enintään {limit, number} ehdotusta. Jokainen hyväksyntä on yksi ääni.",
+      "limitReached": "Olet valinnut enimmäismäärän {limit, number} ehdotusta.",
+      "submit": "Anna ääni",
+      "submitting": "Lähetetään…",
+      "chooseAtLeastOne": "Valitse vähintään yksi ehdotus.",
+      "receipt": "Säilytä tämä kuitti. Se näytetään vain kerran: {receipt}",
+      "duplicate": "Tälle äänestäjälle on jo annettu ääni tässä kierroksessa.",
+      "sessionExpired": "Äänestysistunto on vanhentunut. Aloita uudelleen.",
+      "rateLimited": "Liian monta yritystä. Yritä uudelleen minuutin kuluttua.",
+      "failed": "Ääntä ei voitu antaa. Yritä uudelleen."
     }
   },
   "proposals": {

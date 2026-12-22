@@ -147,6 +147,10 @@ export type ListPublicBudgetCyclesResponse = z.infer<
 
 const isoDateTime = z.string().datetime();
 
+/** Approval ballot: the voter may approve at most this many proposals. */
+export const DEFAULT_BALLOT_LIMIT = 5;
+export const MAX_BALLOT_LIMIT = 20;
+
 export const budgetCycleSchema = z.object({
   id: z.string().uuid(),
   name: z.string(),
@@ -160,6 +164,7 @@ export const budgetCycleSchema = z.object({
   reviewClosesAt: z.string(),
   votingOpensAt: z.string(),
   votingClosesAt: z.string(),
+  ballotLimit: z.number().int().min(1).max(MAX_BALLOT_LIMIT),
   status: z.enum(BUDGET_CYCLE_STATUSES),
   version: z.number().int().positive(),
   createdAt: z.string(),
@@ -180,6 +185,7 @@ export const createBudgetCycleRequestSchema = z
     reviewClosesAt: isoDateTime,
     votingOpensAt: isoDateTime,
     votingClosesAt: isoDateTime,
+    ballotLimit: z.number().int().min(1).max(MAX_BALLOT_LIMIT).optional(),
   })
   .superRefine((value, ctx) => {
     for (const message of validateCycleWindow(value)) {
@@ -202,6 +208,7 @@ export const updateBudgetCycleRequestSchema = z.object({
   reviewClosesAt: isoDateTime.optional(),
   votingOpensAt: isoDateTime.optional(),
   votingClosesAt: isoDateTime.optional(),
+  ballotLimit: z.number().int().min(1).max(MAX_BALLOT_LIMIT).optional(),
   expectedVersion: z.number().int().positive(),
 });
 export type UpdateBudgetCycleRequest = z.infer<
@@ -465,3 +472,65 @@ export const listPublicProposalsResponseSchema = z.object({
 export type ListPublicProposalsResponse = z.infer<
   typeof listPublicProposalsResponseSchema
 >;
+
+/**
+ * Server-derived voting availability. The browser never reads environment
+ * configuration: `votingEnabled` is true only when a voter identity provider
+ * is configured and the cycle is in its voting phase.
+ */
+export const votingStateSchema = z.object({
+  cycleId: z.string().uuid(),
+  status: z.enum(PUBLIC_BUDGET_CYCLE_STATUSES),
+  votingEnabled: z.boolean(),
+  ballotLimit: z.number().int().min(1).max(MAX_BALLOT_LIMIT),
+  votingOpensAt: z.string(),
+  votingClosesAt: z.string(),
+});
+export type VotingState = z.infer<typeof votingStateSchema>;
+
+export const voterAssertionRequestSchema = z.object({
+  assertion: z.string().trim().min(1).max(4_000),
+  /** Disambiguates when more than one cycle is open for voting. */
+  cycleId: z.string().uuid().optional(),
+});
+export type VoterAssertionRequest = z.infer<typeof voterAssertionRequestSchema>;
+
+/** Single-use, short-lived proof that the assertion was verified. */
+export const voterAssertionResponseSchema = z.object({
+  nonce: z.string().min(16).max(200),
+  expiresAt: z.string(),
+});
+export type VoterAssertionResponse = z.infer<
+  typeof voterAssertionResponseSchema
+>;
+
+export const castBallotRequestSchema = z.object({
+  nonce: z.string().min(16).max(200),
+  choices: z.array(z.string().uuid()).min(1).max(MAX_BALLOT_LIMIT),
+});
+export type CastBallotRequest = z.infer<typeof castBallotRequestSchema>;
+
+/** The receipt is the voter's only proof; it is returned exactly once. */
+export const castBallotResponseSchema = z.object({
+  receiptHash: z.string().regex(/^[0-9a-f]{64}$/),
+  castAt: z.string(),
+});
+export type CastBallotResponse = z.infer<typeof castBallotResponseSchema>;
+
+export const resultTallyEntrySchema = z.object({
+  proposalId: z.string().uuid(),
+  votes: z.number().int().nonnegative(),
+});
+export type ResultTallyEntry = z.infer<typeof resultTallyEntrySchema>;
+
+/**
+ * Deterministic aggregate over the ballots of a cycle, ordered by proposal
+ * id. It contains no voter, no ballot and no choice list.
+ */
+export const resultSnapshotSchema = z.object({
+  cycleId: z.string().uuid(),
+  ballotCount: z.number().int().nonnegative(),
+  tally: z.array(resultTallyEntrySchema),
+  createdAt: z.string(),
+});
+export type ResultSnapshot = z.infer<typeof resultSnapshotSchema>;
