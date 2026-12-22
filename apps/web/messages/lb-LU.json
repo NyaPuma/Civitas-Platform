@@ -42,7 +42,10 @@
     "emergencyPhone": "Noutruffnummer",
     "publicEmail": "Ëffentlech E-Mail",
     "website": "Websäit",
-    "internalNotes": "Intern Notizen (ni ëffentlech)"
+    "internalNotes": "Intern Notizen (ni ëffentlech)",
+    "startsAt": "Ufank",
+    "endsAt": "Enn",
+    "placeLabel": "Plaz"
   },
   "actions": {
     "saving": "Späicheren…",
@@ -69,7 +72,8 @@
     "offlineUpdates": "Live-Aktualiséierunge offline – nei Verbindung",
     "liveAvailability": "Live-Aktualiséierunge vun der Disponibilitéit",
     "liveLayers": "Live-Aktualiséierunge vun de Schichten",
-    "liveAssessments": "Live-Aktualiséierunge vun de Bewäertungen"
+    "liveAssessments": "Live-Aktualiséierunge vun de Bewäertungen",
+    "liveMapUpdates": "Aktualiséierunge vun der Live-Kaart"
   },
   "nav": {
     "home": "Start",
@@ -87,7 +91,12 @@
     "platform": "Plattform",
     "publicList": "Ëffentlech Lëscht",
     "workspace": "Aarbechtsberäich",
-    "menu": "Menü"
+    "menu": "Menü",
+    "events": "Evenementer",
+    "alerts": "Warnungen",
+    "roads": "Stroossen",
+    "suggest": "E Problem mellen",
+    "services": "Servicer"
   },
   "home": {
     "unknownMunicipalityHint": "Dës Adress ass net mat enger Gemeng verbonnen. Iwwerpréift d'URL oder kontaktéiert Ären kommunale Administrateur.",
@@ -143,6 +152,7 @@
       "fire": "Feier",
       "flood": "Iwwerschwemmung",
       "roadAccident": "Verkehrsaccident",
+      "roadClosure": "Weespaarung",
       "medical": "Medezinesch",
       "hazmat": "Geféierlech Matière",
       "other": "Aneres"
@@ -159,7 +169,22 @@
       "resolved": "Geléist"
     },
     "resourceAssigned": "Ressource zougewisen",
-    "resourceRemoved": "Ressource ewechgeholl"
+    "resourceRemoved": "Ressource ewechgeholl",
+    "sources": {
+      "staff": "Gemengepersonal",
+      "publicReport": "Biergerbericht"
+    },
+    "reportCategories": {
+      "pothole": "Lach an der Strooss",
+      "lighting": "Beliechtung",
+      "waste": "Offall",
+      "signage": "Schëlter",
+      "vegetation": "Vegetatioun",
+      "obstacle": "Hindernis",
+      "other": "Aneres"
+    },
+    "pointMapLabel": "Kaart fir d'Plaz vum Tëschefall auszewielen",
+    "clearPoint": "Punkt läschen"
   },
   "resources": {
     "title": "Ressourcen",
@@ -296,6 +321,16 @@
       "failed": "Feelgeschloen"
     }
   },
+  "liveMap": {
+    "title": "Live-Kaart",
+    "body": "Publizéiert Warnungen a Sperrungen vun dëser Gemeng, lafend aktualiséiert.",
+    "registerTitle": "Geschitt elo",
+    "noPins": "Elo gëtt näischt op der Kaart gewisen.",
+    "canvasLabel": "Interaktiv Live-Kaart. D'Lëscht nieft der Kaart ass déi zougänglech Alternativ.",
+    "updatedAt": "Aktualiséiert {date} UTC",
+    "loadFailed": "D'Live-Kaart konnt elo net gelueden ginn.",
+    "eventsTitle": "Komend Evenementer"
+  },
   "territorial": {
     "title": "Territorial Bewäertungen",
     "signInToAnalyse": "Mellt Iech un, fir Entwécklungsterrainen géint Gemengeschichten a Risiken ze analyséieren.",
@@ -429,6 +464,33 @@
       "archived": "Archivéiert"
     }
   },
+  "events": {
+    "title": "Gemengevenementer Agenda",
+    "body": "Komend Evenementer publizéiert vun dëser Gemeng.",
+    "boardTitle": "Evenementer Bord",
+    "boardBody": "Entwërf si privat. Nëmmen publizéiert komend Evenementer erschéngen am ëffentlechen Agenda an op der Live-Kaart.",
+    "agendaTitle": "Komend Evenementer",
+    "noPublicEvents": "Aktuell sinn keng komend Evenementer publizéiert.",
+    "emptyBoard": "Nach keng Evenementer fir dës Gemeng.",
+    "createFailed": "Evenement konnt net erstallt ginn",
+    "updateFailed": "Evenement konnt net aktualiséiert ginn",
+    "createDraft": "Entworf erstellen",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Kultur",
+      "sport": "Sport",
+      "market": "Maart",
+      "meeting": "Sëtzung",
+      "festival": "Festival",
+      "other": "Aneres"
+    },
+    "statuses": {
+      "draft": "Entworf",
+      "published": "Publizéiert",
+      "archived": "Archivéiert"
+    }
+  },
   "team": {
     "title": "Ekipp",
     "signInToManage": "Mellt Iech un, fir Gemengebenotzer a Rollen ze verwalten.",
@@ -547,5 +609,123 @@
     "version": "Versioun",
     "viewport": "Usiicht",
     "reference": "Referenz"
+  },
+  "alerts": {
+    "title": "Warnungen",
+    "body": "Aktuell Warnungen, déi vun dëser Gemeng vun der Live-Kaart publizéiert goufen.",
+    "empty": "Aktuell sinn keng Warnungen publizéiert.",
+    "railLabel": "Detailer zu der Warnung",
+    "listed": "Opgezielt Warnungen",
+    "mapLink": "Op der Kaart weisen"
+  },
+  "roads": {
+    "title": "Stroossesperrungen",
+    "body": "Aktuell Stroossesperrungen, déi vun dëser Gemeng publizéiert goufen.",
+    "empty": "Aktuell sinn keng Stroossesperrungen publizéiert.",
+    "railLabel": "Detailer zu der Stroossesperrung",
+    "listed": "Opgezielt Stroossesperrungen",
+    "mapLink": "Op der Kaart weisen"
+  },
+  "suggest": {
+    "title": "E Problem mellen",
+    "body": "Klickt op d'Kaart, fir ze markéieren, wou de Problem ass, wielt eng Kategorie a schéckt de Bericht. D'Gemengepersonal kuckt all Bericht un, ier en op der ëffentlecher Kaart erschéngt.",
+    "mapLabel": "Kaart fir d'Plaz vum Problem ze wielen",
+    "category": "Kategorie",
+    "chooseCategory": "Eng Kategorie wielen",
+    "text": "Detailer (fakultativ)",
+    "textHint": "Bis zu 2000 Zeechen. Gitt keng perséinlech Informatiounen un.",
+    "website": "Websäit",
+    "submit": "Bericht schécken",
+    "submitting": "Gëtt geschéckt…",
+    "successTitle": "Bericht kritt",
+    "successBody": "Merci. Är Referenz ass {reference}. D'Gemengepersonal kuckt en un, ier en op der ëffentlecher Kaart erschéngt.",
+    "failed": "De Bericht konnt net geschéckt ginn. Iwwerpréift d'Detailer a probéiert nach eng Kéier.",
+    "rateLimited": "Ze vill Berichter vun dëser Verbindung. Waart eng Minutt a probéiert nach eng Kéier.",
+    "railLabel": "Biergerbericht",
+    "moderationLabel": "Moderatioun",
+    "moderationNote": "Iwwerpréiwung vum Personal virun der Publikatioun",
+    "privacyLabel": "Perséinlech Donnéeën",
+    "privacyNote": "Keng Donnéeën erfaasst"
+  },
+  "services": {
+    "title": "Gemenge-Servicer",
+    "body": "Eng Säit pro Gemenge-Service: wat en mécht a wou Dir en haut an der Civitas benotze kënnt.",
+    "openRecords": "Säite vum Biergerregister",
+    "ficha": "Serviceblatt",
+    "details": "Servicedetailer",
+    "whatTitle": "Wat ass dëse Service",
+    "todayTitle": "Wéi Dir d'Gemeng haut erreecht",
+    "todayBody": "Dëse Service huet nach kee Online-Modul an der Civitas. Benotzt d'veröffentlicht Kontaktdaten vun der Gemeng op der Startsäit oder gitt perséinlech op de Gemenge-Servicebüro.",
+    "back": "All Gemenge-Servicer",
+    "unavailableTitle": "Serviceblatt net verfügbar",
+    "unavailableBody": "Dëse Service ass net am Gemengeverzeechnis.",
+    "railLabel": "Servicedetailer",
+    "listed": "Opgezielte Servicer",
+    "pulse": {
+      "civil_protection": "Zivilschutz",
+      "road_closure": "Stroossen a Verkéier",
+      "event": "Evenementer",
+      "budget_vote": "Budget a Gemengerot",
+      "suggestion": "Virschléi a Meldungen",
+      "environment": "Ëmwelt"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Zivilschutz an Noutfäll",
+        "summary": "Warnungen, Bränn, Iwwerschwemmunge, Ënnerstänn an de Gemengen-Noutplang."
+      },
+      "estradas-mobilidade": {
+        "title": "Stroossen, Verkéier a Mobilitéit",
+        "summary": "Stroossespärungen, Ëmleitungen, ëffentlechen Transport, Parken a Vëlospisten."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Gemengepolice a Kontroll",
+        "summary": "Lokal Police, Verkéiersregelung, Notzung vum ëffentleche Raum, Kamergesetzer a Sécherheet."
+      },
+      "eventos-cultura": {
+        "title": "Kultur, Festivaler an Tourismus",
+        "summary": "Festivaler, Concerten, Mäert, Muséeën, Bibliothéiken a Patrimoine-Weeër."
+      },
+      "educacao-juventude": {
+        "title": "Bildung, Sport a Jugend",
+        "summary": "Schoulen, Iessen, Schoultransport, Sportanlagen a Jugendprogrammer."
+      },
+      "saude-bem-estar": {
+        "title": "Ëffentlech Gesondheet an Déiereschutz",
+        "summary": "Gesondheetsariichtungen, Liewensmëttelsécherheet, Schuedkäferbekämpfung an Déiereasyl."
+      },
+      "acao-social-habitacao": {
+        "title": "Sozial Hëllef a Wunnraum",
+        "summary": "Familljenënnerstëtzung, Altersbetreiung, soziale Wunnraum a Gemeinschaftsintegratioun."
+      },
+      "ambiente-residuos": {
+        "title": "Ëmwelt, Offall a Waasser",
+        "summary": "Offallsammlung, Stroosnereinigung, Parken, Waasser, Bëschwirtschaft a Loftqualitéit."
+      },
+      "urbanismo-obras": {
+        "title": "Urbanismus, Raumplanung an Aarbechten",
+        "summary": "Plans d'aménagement, Baugenehmegungen, Kontrollen, Adresséierung a Gemengebiet."
+      },
+      "sugestoes-311": {
+        "title": "Virschléi a Meldungen",
+        "summary": "Mellt e Problem, schloe Verbesserunge vir a verfolgt d'Äntwert vun der Gemeng."
+      },
+      "inovacao-smart-city": {
+        "title": "Innovatioun, GIS an oppen Daten",
+        "summary": "Live-Kaardendaten, geospatial Schichten, oppen Daten, Accessibilitéit an digital Sécherheet."
+      },
+      "orcamento-assembleia": {
+        "title": "Budget a Gemengerot",
+        "summary": "Gemengebudget, Procès-verbale a Stëmme vum Gemengerot a Biergerbedeelegung."
+      },
+      "registo-atendimento": {
+        "title": "Zivilstand a Servicebüro",
+        "summary": "Zertifikater, Regëster, Rendezvousen, Archiven a juristesch Affären."
+      },
+      "financas-taxas": {
+        "title": "Finanzen, Steieren a lokal Economie",
+        "summary": "Lokal Steieren a Gebühren, ëffentlech Beschafung, Betribsënnerstëtzung a lokalen Handel."
+      }
+    }
   }
 }

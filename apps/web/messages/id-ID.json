@@ -42,7 +42,10 @@
     "emergencyPhone": "Telepon darurat",
     "publicEmail": "Email publik",
     "website": "Situs web",
-    "internalNotes": "Catatan internal (tidak pernah publik)"
+    "internalNotes": "Catatan internal (tidak pernah publik)",
+    "startsAt": "Mulai",
+    "endsAt": "Berakhir",
+    "placeLabel": "Tempat"
   },
   "actions": {
     "saving": "Menyimpan…",
@@ -69,7 +72,8 @@
     "offlineUpdates": "Pembaruan langsung luring - menghubungkan ulang",
     "liveAvailability": "Pembaruan ketersediaan langsung",
     "liveLayers": "Pembaruan lapisan langsung",
-    "liveAssessments": "Pembaruan penilaian langsung"
+    "liveAssessments": "Pembaruan penilaian langsung",
+    "liveMapUpdates": "Pembaruan peta langsung"
   },
   "nav": {
     "home": "Beranda",
@@ -87,7 +91,12 @@
     "platform": "Platform",
     "publicList": "Daftar publik",
     "workspace": "Ruang kerja",
-    "menu": "Menu"
+    "menu": "Menu",
+    "events": "Acara",
+    "alerts": "Peringatan",
+    "roads": "Jalan",
+    "suggest": "Laporkan masalah",
+    "services": "Layanan"
   },
   "home": {
     "unknownMunicipalityHint": "Alamat ini tidak tertaut ke kota mana pun. Periksa URL atau hubungi administrator kota Anda.",
@@ -143,6 +152,7 @@
       "fire": "Kebakaran",
       "flood": "Banjir",
       "roadAccident": "Kecelakaan lalu lintas",
+      "roadClosure": "Penutupan jalan",
       "medical": "Medis",
       "hazmat": "Bahan berbahaya",
       "other": "Lainnya"
@@ -159,7 +169,22 @@
       "resolved": "Terselesaikan"
     },
     "resourceAssigned": "Sumber daya ditugaskan",
-    "resourceRemoved": "Sumber daya dihapus"
+    "resourceRemoved": "Sumber daya dihapus",
+    "sources": {
+      "staff": "Petugas pemerintah kota",
+      "publicReport": "Laporan warga"
+    },
+    "reportCategories": {
+      "pothole": "Lubang jalan",
+      "lighting": "Penerangan",
+      "waste": "Sampah",
+      "signage": "Rambu-rambu",
+      "vegetation": "Vegetasi",
+      "obstacle": "Penghalang",
+      "other": "Lainnya"
+    },
+    "pointMapLabel": "Peta untuk memilih lokasi insiden",
+    "clearPoint": "Hapus titik"
   },
   "resources": {
     "title": "Sumber daya",
@@ -296,6 +321,16 @@
       "failed": "Gagal"
     }
   },
+  "liveMap": {
+    "title": "Peta langsung",
+    "body": "Peringatan dan penutupan yang diterbitkan oleh kotamadya ini, diperbarui saat terjadi.",
+    "registerTitle": "Terjadi sekarang",
+    "noPins": "Saat ini tidak ada apa pun di peta.",
+    "canvasLabel": "Peta langsung interaktif. Daftar di samping peta adalah alternatif yang dapat diakses.",
+    "updatedAt": "Diperbarui {date} UTC",
+    "loadFailed": "Peta langsung tidak dapat dimuat saat ini.",
+    "eventsTitle": "Acara mendatang"
+  },
   "territorial": {
     "title": "Penilaian wilayah",
     "signInToAnalyse": "Masuk untuk menganalisis lokasi pengembangan terhadap lapisan dan risiko kota.",
@@ -429,6 +464,33 @@
       "archived": "Diarsipkan"
     }
   },
+  "events": {
+    "title": "Agenda acara kotamadya",
+    "body": "Acara mendatang yang diterbitkan oleh kotamadya ini.",
+    "boardTitle": "Papan acara",
+    "boardBody": "Draf bersifat pribadi. Hanya acara mendatang yang diterbitkan yang muncul di agenda publik dan peta langsung.",
+    "agendaTitle": "Acara mendatang",
+    "noPublicEvents": "Tidak ada acara mendatang yang diterbitkan saat ini.",
+    "emptyBoard": "Belum ada acara untuk kotamadya ini.",
+    "createFailed": "Acara tidak dapat dibuat",
+    "updateFailed": "Acara tidak dapat diperbarui",
+    "createDraft": "Buat draf",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Budaya",
+      "sport": "Olahraga",
+      "market": "Pasar",
+      "meeting": "Rapat",
+      "festival": "Festival",
+      "other": "Lainnya"
+    },
+    "statuses": {
+      "draft": "Draf",
+      "published": "Dipublikasikan",
+      "archived": "Diarsipkan"
+    }
+  },
   "team": {
     "title": "Tim",
     "signInToManage": "Masuk untuk mengelola pengguna dan peran kota.",
@@ -547,5 +609,123 @@
     "version": "Versi",
     "viewport": "Area tampilan",
     "reference": "Referensi"
+  },
+  "alerts": {
+    "title": "Peringatan",
+    "body": "Peringatan saat ini yang diterbitkan kotamadya ini dari peta langsung.",
+    "empty": "Saat ini tidak ada peringatan yang diterbitkan.",
+    "railLabel": "Detail peringatan",
+    "listed": "Peringatan yang terdaftar",
+    "mapLink": "Lihat di peta"
+  },
+  "roads": {
+    "title": "Penutupan jalan",
+    "body": "Penutupan jalan saat ini yang diterbitkan oleh kotamadya ini.",
+    "empty": "Saat ini tidak ada penutupan jalan yang diterbitkan.",
+    "railLabel": "Detail penutupan jalan",
+    "listed": "Penutupan jalan yang terdaftar",
+    "mapLink": "Lihat di peta"
+  },
+  "suggest": {
+    "title": "Laporkan masalah",
+    "body": "Klik peta untuk menandai lokasi masalah, pilih kategori, lalu kirim laporan. Petugas pemerintah kota meninjau setiap laporan sebelum ditampilkan di peta publik.",
+    "mapLabel": "Peta untuk memilih lokasi masalah",
+    "category": "Kategori",
+    "chooseCategory": "Pilih kategori",
+    "text": "Detail (opsional)",
+    "textHint": "Maksimal 2000 karakter. Jangan sertakan informasi pribadi.",
+    "website": "Situs web",
+    "submit": "Kirim laporan",
+    "submitting": "Mengirim…",
+    "successTitle": "Laporan diterima",
+    "successBody": "Terima kasih. Referensi Anda adalah {reference}. Petugas pemerintah kota akan meninjaunya sebelum ditampilkan di peta publik.",
+    "failed": "Laporan tidak dapat dikirim. Periksa detailnya dan coba lagi.",
+    "rateLimited": "Terlalu banyak laporan dari koneksi ini. Tunggu satu menit dan coba lagi.",
+    "railLabel": "Laporan warga",
+    "moderationLabel": "Moderasi",
+    "moderationNote": "Peninjauan petugas sebelum publikasi",
+    "privacyLabel": "Data pribadi",
+    "privacyNote": "Tidak ada yang dikumpulkan"
+  },
+  "services": {
+    "title": "Layanan kota",
+    "body": "Satu halaman per layanan kota: apa yang dilakukannya dan di mana Anda bisa mengurusnya di Civitas hari ini.",
+    "openRecords": "Halaman Catatan Sipil",
+    "ficha": "Lembar layanan",
+    "details": "Detail layanan",
+    "whatTitle": "Apa itu layanan ini",
+    "todayTitle": "Cara menghubungi pemerintah kota hari ini",
+    "todayBody": "Layanan ini belum memiliki modul daring di Civitas. Gunakan kontak pemerintah kota yang dipublikasikan di halaman utama atau datang langsung ke meja layanan kota.",
+    "back": "Semua layanan kota",
+    "unavailableTitle": "Lembar layanan tidak tersedia",
+    "unavailableBody": "Layanan ini tidak ada dalam direktori kota.",
+    "railLabel": "Detail layanan",
+    "listed": "Layanan terdaftar",
+    "pulse": {
+      "civil_protection": "Perlindungan sipil",
+      "road_closure": "Jalan dan lalu lintas",
+      "event": "Acara",
+      "budget_vote": "Anggaran dan dewan",
+      "suggestion": "Saran dan laporan",
+      "environment": "Lingkungan"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Perlindungan sipil dan darurat",
+        "summary": "Peringatan, kebakaran, banjir, tempat penampungan, dan rencana darurat kota."
+      },
+      "estradas-mobilidade": {
+        "title": "Jalan, lalu lintas, dan mobilitas",
+        "summary": "Penutupan jalan, pengalihan, angkutan umum, parkir, dan jalur sepeda."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Polisi kota dan penertiban",
+        "summary": "Kepolisian setempat, pengaturan lalu lintas, penggunaan ruang jalan, aturan kebisingan, dan keselamatan."
+      },
+      "eventos-cultura": {
+        "title": "Budaya, festival, dan pariwisata",
+        "summary": "Festival, konser, pasar, museum, perpustakaan, dan jalur warisan budaya."
+      },
+      "educacao-juventude": {
+        "title": "Pendidikan, olahraga, dan pemuda",
+        "summary": "Sekolah, makan siang, angkutan sekolah, fasilitas olahraga, dan program pemuda."
+      },
+      "saude-bem-estar": {
+        "title": "Kesehatan masyarakat dan kesejahteraan hewan",
+        "summary": "Fasilitas kesehatan, keamanan pangan, pengendalian hama, dan layanan penampungan hewan."
+      },
+      "acao-social-habitacao": {
+        "title": "Layanan sosial dan perumahan",
+        "summary": "Dukungan keluarga, perawatan lansia, perumahan sosial, dan inklusi komunitas."
+      },
+      "ambiente-residuos": {
+        "title": "Lingkungan, sampah, dan air",
+        "summary": "Pengumpulan sampah, kebersihan jalan, taman, air, kehutanan, dan kualitas udara."
+      },
+      "urbanismo-obras": {
+        "title": "Tata kota, zonasi, dan pekerjaan umum",
+        "summary": "Rencana zonasi, izin bangunan, inspeksi, penomoran alamat, dan tanah kota."
+      },
+      "sugestoes-311": {
+        "title": "Saran dan laporan",
+        "summary": "Laporkan masalah, usulkan perbaikan, dan pantau tanggapan pemerintah kota."
+      },
+      "inovacao-smart-city": {
+        "title": "Inovasi, SIG, dan data terbuka",
+        "summary": "Data peta langsung, lapisan geospasial, data terbuka, aksesibilitas, dan keamanan digital."
+      },
+      "orcamento-assembleia": {
+        "title": "Anggaran dan dewan perwakilan kota",
+        "summary": "Anggaran kota, risalah dan pemungutan suara dewan, serta partisipasi warga."
+      },
+      "registo-atendimento": {
+        "title": "Catatan sipil dan meja layanan",
+        "summary": "Sertifikat, catatan, janji temu, arsip, dan urusan hukum."
+      },
+      "financas-taxas": {
+        "title": "Keuangan, pajak, dan ekonomi lokal",
+        "summary": "Pajak dan retribusi daerah, pengadaan, dukungan usaha, dan perdagangan lokal."
+      }
+    }
   }
 }

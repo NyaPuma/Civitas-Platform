@@ -7,13 +7,16 @@ import {
   createTokenVerifier,
   type TokenVerifier,
 } from "@civitas/service-kit";
+import { createHostResolver, type TenantResolver } from "@civitas/tenancy";
 import type { OperationsConfig } from "./config.ts";
 import { registerIncidentRoutes } from "./routes/incidents.ts";
+import { registerPublicRoutes } from "./routes/public.ts";
 import { registerResourceRoutes } from "./routes/resources.ts";
 
 export interface OperationsAppOptions {
   config: OperationsConfig;
   databaseUrl?: string;
+  resolveTenant?: TenantResolver;
   logLevel?: string;
 }
 
@@ -40,6 +43,16 @@ export async function buildOperationsApp(
     limitPerMinute: config.rateLimitPerMinute,
     scope: "operations",
   });
+  const publicReportQuota = createQuotaBackend({
+    redis,
+    limitPerMinute: config.publicReportRateLimitPerMinute,
+    scope: "operations-public-report",
+  });
+  const publicReportGlobalQuota = createQuotaBackend({
+    redis,
+    limitPerMinute: config.publicReportGlobalRateLimitPerMinute,
+    scope: "operations-public-report-global",
+  });
   const { app } = await createServiceApp({
     service: "operations",
     trustProxy: config.trustProxy,
@@ -57,5 +70,12 @@ export async function buildOperationsApp(
   });
   registerIncidentRoutes(app, { pool, verifyToken });
   registerResourceRoutes(app, { pool, verifyToken });
+  registerPublicRoutes(app, {
+    pool,
+    resolveTenant: options.resolveTenant ?? createHostResolver(config.identityUrl),
+    trustProxy: config.trustProxy,
+    publicReportQuota,
+    publicReportGlobalQuota,
+  });
   return { app, pool, verifyToken };
 }

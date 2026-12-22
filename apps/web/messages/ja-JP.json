@@ -42,7 +42,10 @@
     "emergencyPhone": "緊急電話番号",
     "publicEmail": "公開メールアドレス",
     "website": "ウェブサイト",
-    "internalNotes": "内部メモ (公開されません)"
+    "internalNotes": "内部メモ (公開されません)",
+    "startsAt": "開始",
+    "endsAt": "終了",
+    "placeLabel": "場所"
   },
   "actions": {
     "saving": "保存中…",
@@ -69,7 +72,8 @@
     "offlineUpdates": "リアルタイム更新オフライン - 再接続中",
     "liveAvailability": "リアルタイムの可用性更新",
     "liveLayers": "リアルタイムのレイヤー更新",
-    "liveAssessments": "リアルタイムの評価更新"
+    "liveAssessments": "リアルタイムの評価更新",
+    "liveMapUpdates": "ライブマップの更新"
   },
   "nav": {
     "home": "ホーム",
@@ -87,7 +91,12 @@
     "platform": "プラットフォーム",
     "publicList": "公開一覧",
     "workspace": "ワークスペース",
-    "menu": "メニュー"
+    "menu": "メニュー",
+    "events": "イベント",
+    "alerts": "警報",
+    "roads": "道路",
+    "suggest": "問題を報告",
+    "services": "サービス"
   },
   "home": {
     "unknownMunicipalityHint": "このアドレスはどの自治体にも紐付けられていません。URL を確認するか、自治体の管理者に連絡してください。",
@@ -143,6 +152,7 @@
       "fire": "火災",
       "flood": "洪水",
       "roadAccident": "交通事故",
+      "roadClosure": "道路の通行止め",
       "medical": "医療",
       "hazmat": "危険物",
       "other": "その他"
@@ -159,7 +169,22 @@
       "resolved": "解決済み"
     },
     "resourceAssigned": "リソースを割り当てました",
-    "resourceRemoved": "リソースを解除しました"
+    "resourceRemoved": "リソースを解除しました",
+    "sources": {
+      "staff": "自治体職員",
+      "publicReport": "市民からの報告"
+    },
+    "reportCategories": {
+      "pothole": "道路の穴",
+      "lighting": "照明",
+      "waste": "ごみ",
+      "signage": "標識",
+      "vegetation": "植栽",
+      "obstacle": "障害物",
+      "other": "その他"
+    },
+    "pointMapLabel": "インシデントの場所を選ぶ地図",
+    "clearPoint": "地点をクリア"
   },
   "resources": {
     "title": "リソース",
@@ -296,6 +321,16 @@
       "failed": "失敗"
     }
   },
+  "liveMap": {
+    "title": "ライブマップ",
+    "body": "この自治体が公開した警報と閉鎖で、発生に合わせて更新されます。",
+    "registerTitle": "今起きています",
+    "noPins": "現在マップには何も表示されていません。",
+    "canvasLabel": "インタラクティブなライブマップ。マップの横の一覧がアクセシブルな代替手段です。",
+    "updatedAt": "{date} UTC に更新",
+    "loadFailed": "ライブマップを現在読み込めませんでした。",
+    "eventsTitle": "今後のイベント"
+  },
   "territorial": {
     "title": "地域評価",
     "signInToAnalyse": "自治体のレイヤーとリスクに対して開発候補地を分析するにはサインインしてください。",
@@ -429,6 +464,33 @@
       "archived": "アーカイブ済み"
     }
   },
+  "events": {
+    "title": "自治体のイベントカレンダー",
+    "body": "この自治体が公開する今後のイベント。",
+    "boardTitle": "イベントボード",
+    "boardBody": "下書きは非公開です。公開された今後のイベントのみ公開カレンダーとライブマップに表示されます。",
+    "agendaTitle": "今後のイベント",
+    "noPublicEvents": "現在、公開されている今後のイベントはありません。",
+    "emptyBoard": "この自治体のイベントはまだありません。",
+    "createFailed": "イベントを作成できませんでした",
+    "updateFailed": "イベントを更新できませんでした",
+    "createDraft": "下書きを作成",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "文化",
+      "sport": "スポーツ",
+      "market": "市場",
+      "meeting": "会議",
+      "festival": "フェスティバル",
+      "other": "その他"
+    },
+    "statuses": {
+      "draft": "下書き",
+      "published": "公開済み",
+      "archived": "アーカイブ済み"
+    }
+  },
   "team": {
     "title": "チーム",
     "signInToManage": "自治体のユーザーと役割を管理するにはサインインしてください。",
@@ -547,5 +609,123 @@
     "version": "バージョン",
     "viewport": "表示範囲",
     "reference": "参照"
+  },
+  "alerts": {
+    "title": "警報",
+    "body": "この自治体がライブマップから公開した現在の警報。",
+    "empty": "現在公開されている警報はありません。",
+    "railLabel": "警報の詳細",
+    "listed": "掲載中の警報",
+    "mapLink": "地図で見る"
+  },
+  "roads": {
+    "title": "道路閉鎖",
+    "body": "この自治体が公開した現在の道路閉鎖。",
+    "empty": "現在公開されている道路閉鎖はありません。",
+    "railLabel": "道路閉鎖の詳細",
+    "listed": "掲載中の道路閉鎖",
+    "mapLink": "地図で見る"
+  },
+  "suggest": {
+    "title": "問題を報告",
+    "body": "地図をクリックして問題の場所を示し、カテゴリを選んで報告を送信してください。自治体職員がすべての報告を確認してから、公開地図に表示されます。",
+    "mapLabel": "問題の場所を選ぶ地図",
+    "category": "カテゴリ",
+    "chooseCategory": "カテゴリを選択",
+    "text": "詳細（任意）",
+    "textHint": "2000文字以内。個人情報を含めないでください。",
+    "website": "ウェブサイト",
+    "submit": "報告を送信",
+    "submitting": "送信中…",
+    "successTitle": "報告を受け付けました",
+    "successBody": "ありがとうございます。参照番号は {reference} です。自治体職員が確認した後、公開地図に表示されます。",
+    "failed": "報告を送信できませんでした。内容を確認して、もう一度お試しください。",
+    "rateLimited": "この接続からの報告が多すぎます。1分待ってから、もう一度お試しください。",
+    "railLabel": "市民からの報告",
+    "moderationLabel": "モデレーション",
+    "moderationNote": "公開前に職員が確認",
+    "privacyLabel": "個人情報",
+    "privacyNote": "収集していません"
+  },
+  "services": {
+    "title": "市のサービス",
+    "body": "市のサービスごとに1ページ：何を行うか、今日Civitasでどこから利用できるか。",
+    "openRecords": "市民記録のページ",
+    "ficha": "サービス票",
+    "details": "サービスの詳細",
+    "whatTitle": "このサービスとは",
+    "todayTitle": "今日、市に連絡するには",
+    "todayBody": "このサービスにはまだCivitasのオンラインモジュールがありません。ホームページに掲載されている市の連絡先をご利用いただくか、市の窓口に直接お越しください。",
+    "back": "すべての市のサービス",
+    "unavailableTitle": "サービス票を利用できません",
+    "unavailableBody": "このサービスは市のディレクトリにありません。",
+    "railLabel": "サービスの詳細",
+    "listed": "掲載サービス数",
+    "pulse": {
+      "civil_protection": "市民保護",
+      "road_closure": "道路と交通",
+      "event": "イベント",
+      "budget_vote": "予算と議会",
+      "suggestion": "提案と通報",
+      "environment": "環境"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "市民保護と緊急事態",
+        "summary": "警報、火災、洪水、避難所、市の緊急計画。"
+      },
+      "estradas-mobilidade": {
+        "title": "道路、交通、モビリティ",
+        "summary": "道路閉鎖、迂回路、公共交通、駐車場、自転車道。"
+      },
+      "seguranca-fiscalizacao": {
+        "title": "市警察と取締り",
+        "summary": "地域の警察活動、交通整理、道路占用、騒音規制、安全。"
+      },
+      "eventos-cultura": {
+        "title": "文化、フェスティバル、観光",
+        "summary": "フェスティバル、コンサート、市場、博物館、図書館、歴史的遺産のルート。"
+      },
+      "educacao-juventude": {
+        "title": "教育、スポーツ、青少年",
+        "summary": "学校、給食、通学、スポーツ施設、青少年プログラム。"
+      },
+      "saude-bem-estar": {
+        "title": "公衆衛生と動物福祉",
+        "summary": "医療施設、食品安全、害虫駆除、動物保護施設のサービス。"
+      },
+      "acao-social-habitacao": {
+        "title": "福祉と住宅",
+        "summary": "家族支援、高齢者ケア、公営住宅、地域参加。"
+      },
+      "ambiente-residuos": {
+        "title": "環境、ごみ、水",
+        "summary": "ごみ収集、道路清掃、公園、水道、林業、大気質。"
+      },
+      "urbanismo-obras": {
+        "title": "都市計画、用途地域、工事",
+        "summary": "用途地域計画、建築許可、検査、住所、市有地。"
+      },
+      "sugestoes-311": {
+        "title": "提案と通報",
+        "summary": "問題を報告し、改善を提案し、市の対応を確認できます。"
+      },
+      "inovacao-smart-city": {
+        "title": "イノベーション、GIS、オープンデータ",
+        "summary": "ライブマップデータ、地理空間レイヤー、オープンデータ、アクセシビリティ、デジタルセキュリティ。"
+      },
+      "orcamento-assembleia": {
+        "title": "予算と市議会",
+        "summary": "市の予算、議会の議事録と採決、市民参加。"
+      },
+      "registo-atendimento": {
+        "title": "市民登録と窓口",
+        "summary": "証明書、記録、予約、公文書、法務。"
+      },
+      "financas-taxas": {
+        "title": "財政、税、地域経済",
+        "summary": "地方税と手数料、公共調達、企業支援、地域商業。"
+      }
+    }
   }
 }

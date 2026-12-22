@@ -8,10 +8,15 @@ export interface NavItem {
 
 const anonymousNavigation: NavItem[] = [
   { href: "/", labelKey: "nav.home" },
+  { href: "/services", labelKey: "nav.services" },
+  { href: "/alerts", labelKey: "nav.alerts" },
+  { href: "/roads", labelKey: "nav.roads" },
   { href: "/support-points", labelKey: "nav.supportPoints" },
   { href: "/risks", labelKey: "nav.risks" },
   { href: "/map", labelKey: "nav.map" },
   { href: "/documents", labelKey: "nav.documents" },
+  { href: "/events", labelKey: "nav.events" },
+  { href: "/suggest", labelKey: "nav.suggest" },
   { href: "/login", labelKey: "common.signIn" },
 ];
 
@@ -23,12 +28,17 @@ export function navigationFor(session: SessionUser | null): NavItem[] {
   if (!session) return anonymousNavigation;
   const items: NavItem[] = [
     { href: "/workspace", labelKey: "nav.workspace" },
+    { href: "/services", labelKey: "nav.services" },
     { href: "/territorial", labelKey: "nav.territorial" },
     { href: "/resources", labelKey: "nav.resources" },
     { href: "/risks", labelKey: "nav.risks" },
     { href: "/support-points", labelKey: "nav.supportPoints" },
     { href: "/map", labelKey: "nav.map" },
+    { href: "/alerts", labelKey: "nav.alerts" },
+    { href: "/roads", labelKey: "nav.roads" },
     { href: "/notices", labelKey: "nav.notices" },
+    { href: "/events", labelKey: "nav.events" },
+    { href: "/suggest", labelKey: "nav.suggest" },
     { href: "/documents", labelKey: "nav.documents" },
     { href: "/settings", labelKey: "nav.settings" },
   ];

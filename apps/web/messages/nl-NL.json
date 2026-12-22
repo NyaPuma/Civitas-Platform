@@ -42,7 +42,10 @@
     "emergencyPhone": "Noodtelefoon",
     "publicEmail": "Openbaar e-mailadres",
     "website": "Website",
-    "internalNotes": "Interne notities (nooit openbaar)"
+    "internalNotes": "Interne notities (nooit openbaar)",
+    "startsAt": "Begint",
+    "endsAt": "Eindigt",
+    "placeLabel": "Plaats"
   },
   "actions": {
     "saving": "Opslaan…",
@@ -69,7 +72,8 @@
     "offlineUpdates": "Live-updates offline - opnieuw verbinden",
     "liveAvailability": "Live-updates over beschikbaarheid",
     "liveLayers": "Live-updates over lagen",
-    "liveAssessments": "Live-updates over beoordelingen"
+    "liveAssessments": "Live-updates over beoordelingen",
+    "liveMapUpdates": "Updates van de livekaart"
   },
   "nav": {
     "home": "Home",
@@ -87,7 +91,12 @@
     "platform": "Platform",
     "publicList": "Openbare lijst",
     "workspace": "Werkruimte",
-    "menu": "Menu"
+    "menu": "Menu",
+    "events": "Evenementen",
+    "alerts": "Waarschuwingen",
+    "roads": "Wegen",
+    "suggest": "Probleem melden",
+    "services": "Diensten"
   },
   "home": {
     "unknownMunicipalityHint": "Dit adres is niet gekoppeld aan een gemeente. Controleer de URL of neem contact op met uw gemeentelijke beheerder.",
@@ -143,6 +152,7 @@
       "fire": "Brand",
       "flood": "Overstroming",
       "roadAccident": "Verkeersongeval",
+      "roadClosure": "Wegafsluiting",
       "medical": "Medisch",
       "hazmat": "Gevaarlijke stoffen",
       "other": "Overig"
@@ -159,7 +169,22 @@
       "resolved": "Opgelost"
     },
     "resourceAssigned": "Middel toegewezen",
-    "resourceRemoved": "Middel verwijderd"
+    "resourceRemoved": "Middel verwijderd",
+    "sources": {
+      "staff": "Gemeentepersoneel",
+      "publicReport": "Melding van burger"
+    },
+    "reportCategories": {
+      "pothole": "Kuil in de weg",
+      "lighting": "Straatverlichting",
+      "waste": "Afval",
+      "signage": "Bebording",
+      "vegetation": "Begroeiing",
+      "obstacle": "Obstakel",
+      "other": "Overig"
+    },
+    "pointMapLabel": "Kaart om de locatie van het incident te kiezen",
+    "clearPoint": "Punt wissen"
   },
   "resources": {
     "title": "Middelen",
@@ -296,6 +321,16 @@
       "failed": "Mislukt"
     }
   },
+  "liveMap": {
+    "title": "Livekaart",
+    "body": "Gepubliceerde waarschuwingen en sluitingen van deze gemeente, bijgewerkt zodra ze gebeuren.",
+    "registerTitle": "Gebeurt nu",
+    "noPins": "Er wordt momenteel niets op de kaart weergegeven.",
+    "canvasLabel": "Interactieve livekaart. De lijst naast de kaart is het toegankelijke alternatief.",
+    "updatedAt": "Bijgewerkt {date} UTC",
+    "loadFailed": "De livekaart kon momenteel niet worden geladen.",
+    "eventsTitle": "Aankomende evenementen"
+  },
   "territorial": {
     "title": "Territoriale beoordelingen",
     "signInToAnalyse": "Log in om ontwikkelingslocaties te analyseren tegen gemeentelijke lagen en risico's.",
@@ -429,6 +464,33 @@
       "archived": "Gearchiveerd"
     }
   },
+  "events": {
+    "title": "Gemeentelijke evenementenagenda",
+    "body": "Aankomende evenementen gepubliceerd door deze gemeente.",
+    "boardTitle": "Evenementenbord",
+    "boardBody": "Concepten zijn privé. Alleen gepubliceerde aankomende evenementen verschijnen in de openbare agenda en op de livekaart.",
+    "agendaTitle": "Aankomende evenementen",
+    "noPublicEvents": "Er zijn momenteel geen aankomende evenementen gepubliceerd.",
+    "emptyBoard": "Nog geen evenementen voor deze gemeente.",
+    "createFailed": "Het evenement kon niet worden aangemaakt",
+    "updateFailed": "Het evenement kon niet worden bijgewerkt",
+    "createDraft": "Concept aanmaken",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Cultuur",
+      "sport": "Sport",
+      "market": "Markt",
+      "meeting": "Vergadering",
+      "festival": "Festival",
+      "other": "Overig"
+    },
+    "statuses": {
+      "draft": "Concept",
+      "published": "Gepubliceerd",
+      "archived": "Gearchiveerd"
+    }
+  },
   "team": {
     "title": "Team",
     "signInToManage": "Log in om gemeentelijke gebruikers en rollen te beheren.",
@@ -547,5 +609,123 @@
     "version": "Versie",
     "viewport": "Weergave",
     "reference": "Referentie"
+  },
+  "alerts": {
+    "title": "Waarschuwingen",
+    "body": "Huidige waarschuwingen die door deze gemeente op de live kaart zijn gepubliceerd.",
+    "empty": "Er zijn momenteel geen waarschuwingen gepubliceerd.",
+    "railLabel": "Waarschuwingsdetails",
+    "listed": "Vermelde waarschuwingen",
+    "mapLink": "Bekijk op kaart"
+  },
+  "roads": {
+    "title": "Wegafsluitingen",
+    "body": "Huidige wegafsluitingen die door deze gemeente zijn gepubliceerd.",
+    "empty": "Er zijn momenteel geen wegafsluitingen gepubliceerd.",
+    "railLabel": "Details van de wegafsluiting",
+    "listed": "Vermelde wegafsluitingen",
+    "mapLink": "Bekijk op kaart"
+  },
+  "suggest": {
+    "title": "Probleem melden",
+    "body": "Klik op de kaart om aan te geven waar het probleem is, kies een categorie en verstuur de melding. Gemeentepersoneel beoordeelt elke melding voordat die op de openbare kaart verschijnt.",
+    "mapLabel": "Kaart om de locatie van het probleem te kiezen",
+    "category": "Categorie",
+    "chooseCategory": "Kies een categorie",
+    "text": "Details (optioneel)",
+    "textHint": "Maximaal 2000 tekens. Vermeld geen persoonsgegevens.",
+    "website": "Website",
+    "submit": "Melding versturen",
+    "submitting": "Versturen…",
+    "successTitle": "Melding ontvangen",
+    "successBody": "Bedankt. Uw referentie is {reference}. Gemeentepersoneel beoordeelt de melding voordat die op de openbare kaart verschijnt.",
+    "failed": "De melding kon niet worden verstuurd. Controleer de details en probeer het opnieuw.",
+    "rateLimited": "Te veel meldingen vanaf deze verbinding. Wacht een minuut en probeer het opnieuw.",
+    "railLabel": "Melding van burger",
+    "moderationLabel": "Moderatie",
+    "moderationNote": "Beoordeling door personeel voor publicatie",
+    "privacyLabel": "Persoonsgegevens",
+    "privacyNote": "Niets verzameld"
+  },
+  "services": {
+    "title": "Gemeentelijke diensten",
+    "body": "Eén pagina per gemeentelijke dienst: wat hij doet en waar u hem vandaag in Civitas kunt regelen.",
+    "openRecords": "Pagina's van het burgerregister",
+    "ficha": "Dienstblad",
+    "details": "Dienstgegevens",
+    "whatTitle": "Wat is deze dienst",
+    "todayTitle": "Zo bereikt u de gemeente vandaag",
+    "todayBody": "Deze dienst heeft nog geen onlinemodule in Civitas. Gebruik de gepubliceerde contactgegevens van de gemeente op de startpagina of ga persoonlijk naar de gemeentelijke balie.",
+    "back": "Alle gemeentelijke diensten",
+    "unavailableTitle": "Dienstblad niet beschikbaar",
+    "unavailableBody": "Deze dienst staat niet in het gemeentelijke overzicht.",
+    "railLabel": "Dienstgegevens",
+    "listed": "Vermelde diensten",
+    "pulse": {
+      "civil_protection": "Burgerbescherming",
+      "road_closure": "Wegen en verkeer",
+      "event": "Evenementen",
+      "budget_vote": "Begroting en raad",
+      "suggestion": "Suggesties en meldingen",
+      "environment": "Milieu"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Burgerbescherming en noodsituaties",
+        "summary": "Waarschuwingen, branden, overstromingen, opvanglocaties en het gemeentelijke noodplan."
+      },
+      "estradas-mobilidade": {
+        "title": "Wegen, verkeer en mobiliteit",
+        "summary": "Wegafsluitingen, omleidingen, openbaar vervoer, parkeren en fietspaden."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Gemeentepolitie en handhaving",
+        "summary": "Lokale politie, verkeersregeling, gebruik van de openbare ruimte, geluidsregels en veiligheid."
+      },
+      "eventos-cultura": {
+        "title": "Cultuur, festivals en toerisme",
+        "summary": "Festivals, concerten, markten, musea, bibliotheken en erfgoedroutes."
+      },
+      "educacao-juventude": {
+        "title": "Onderwijs, sport en jeugd",
+        "summary": "Scholen, maaltijden, schoolvervoer, sportaccommodaties en jeugdprogramma's."
+      },
+      "saude-bem-estar": {
+        "title": "Volksgezondheid en dierenwelzijn",
+        "summary": "Gezondheidsvoorzieningen, voedselveiligheid, ongediertebestrijding en het dierenasiel."
+      },
+      "acao-social-habitacao": {
+        "title": "Maatschappelijke zorg en huisvesting",
+        "summary": "Gezinsondersteuning, ouderenzorg, sociale huisvesting en maatschappelijke inclusie."
+      },
+      "ambiente-residuos": {
+        "title": "Milieu, afval en water",
+        "summary": "Afvalinzameling, straatreiniging, parken, water, bosbouw en luchtkwaliteit."
+      },
+      "urbanismo-obras": {
+        "title": "Ruimtelijke ordening, bestemming en werken",
+        "summary": "Bestemmingsplannen, bouwvergunningen, inspecties, adressering en gemeentegrond."
+      },
+      "sugestoes-311": {
+        "title": "Suggesties en meldingen",
+        "summary": "Meld een probleem, stel een verbetering voor en volg de reactie van de gemeente."
+      },
+      "inovacao-smart-city": {
+        "title": "Innovatie, GIS en open data",
+        "summary": "Live kaartgegevens, georuimtelijke lagen, open data, toegankelijkheid en digitale veiligheid."
+      },
+      "orcamento-assembleia": {
+        "title": "Begroting en gemeenteraad",
+        "summary": "Gemeentebegroting, notulen en stemmingen van de raad en burgerparticipatie."
+      },
+      "registo-atendimento": {
+        "title": "Burgelijke stand en loket",
+        "summary": "Certificaten, registers, afspraken, archieven en juridische zaken."
+      },
+      "financas-taxas": {
+        "title": "Financiën, belastingen en lokale economie",
+        "summary": "Lokale belastingen en heffingen, aanbestedingen, ondernemerssteun en lokale handel."
+      }
+    }
   }
 }

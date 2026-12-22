@@ -42,7 +42,10 @@
     "emergencyPhone": "緊急電話",
     "publicEmail": "公開電子郵件",
     "website": "網站",
-    "internalNotes": "內部備註（絕不對外公開）"
+    "internalNotes": "內部備註（絕不對外公開）",
+    "startsAt": "開始",
+    "endsAt": "結束",
+    "placeLabel": "地點"
   },
   "actions": {
     "saving": "儲存中…",
@@ -69,7 +72,8 @@
     "offlineUpdates": "即時更新離線 - 正在重新連線",
     "liveAvailability": "即時可用性更新",
     "liveLayers": "即時圖層更新",
-    "liveAssessments": "即時評估更新"
+    "liveAssessments": "即時評估更新",
+    "liveMapUpdates": "即時地圖更新"
   },
   "nav": {
     "home": "首頁",
@@ -87,7 +91,12 @@
     "platform": "平台",
     "publicList": "公開清單",
     "workspace": "工作區",
-    "menu": "選單"
+    "menu": "選單",
+    "events": "活動",
+    "alerts": "警報",
+    "roads": "道路",
+    "suggest": "回報問題",
+    "services": "服務"
   },
   "home": {
     "unknownMunicipalityHint": "此網址未連結至任何市鎮。請檢查 URL 或聯絡您的市政管理員。",
@@ -143,6 +152,7 @@
       "fire": "火災",
       "flood": "水災",
       "roadAccident": "交通事故",
+      "roadClosure": "道路封閉",
       "medical": "醫療",
       "hazmat": "危險物品",
       "other": "其他"
@@ -159,7 +169,22 @@
       "resolved": "已解決"
     },
     "resourceAssigned": "已分配資源",
-    "resourceRemoved": "已移除資源"
+    "resourceRemoved": "已移除資源",
+    "sources": {
+      "staff": "市府人員",
+      "publicReport": "市民通報"
+    },
+    "reportCategories": {
+      "pothole": "路面坑洞",
+      "lighting": "路燈照明",
+      "waste": "垃圾",
+      "signage": "標誌牌",
+      "vegetation": "植被",
+      "obstacle": "障礙物",
+      "other": "其他"
+    },
+    "pointMapLabel": "用於選擇事件位置的地圖",
+    "clearPoint": "清除點位"
   },
   "resources": {
     "title": "資源",
@@ -296,6 +321,16 @@
       "failed": "失敗"
     }
   },
+  "liveMap": {
+    "title": "即時地圖",
+    "body": "此市已發布的警報與關閉情況，隨事件發生即時更新。",
+    "registerTitle": "正在發生的事",
+    "noPins": "目前地圖上沒有顯示任何內容。",
+    "canvasLabel": "互動式即時地圖。地圖旁的清單是無障礙替代方案。",
+    "updatedAt": "已於 {date} UTC 更新",
+    "loadFailed": "目前無法載入即時地圖。",
+    "eventsTitle": "即將舉行的活動"
+  },
   "territorial": {
     "title": "區域評估",
     "signInToAnalyse": "登入以對照市政圖層和風險分析開發用地。",
@@ -429,6 +464,33 @@
       "archived": "已封存"
     }
   },
+  "events": {
+    "title": "市政活動行事曆",
+    "body": "此市政府發布的即將舉行的活動。",
+    "boardTitle": "活動公告板",
+    "boardBody": "草稿為私有。只有已發布的即將舉行的活動會顯示在公開行事曆和即時地圖上。",
+    "agendaTitle": "即將舉行的活動",
+    "noPublicEvents": "目前沒有已發布的即將舉行的活動。",
+    "emptyBoard": "此市政府尚無活動。",
+    "createFailed": "無法建立活動",
+    "updateFailed": "無法更新活動",
+    "createDraft": "建立草稿",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "文化",
+      "sport": "體育",
+      "market": "市場",
+      "meeting": "會議",
+      "festival": "節慶",
+      "other": "其他"
+    },
+    "statuses": {
+      "draft": "草稿",
+      "published": "已發布",
+      "archived": "已封存"
+    }
+  },
   "team": {
     "title": "團隊",
     "signInToManage": "登入以管理市政使用者與角色。",
@@ -547,5 +609,123 @@
     "version": "版本",
     "viewport": "檢視區域",
     "reference": "參考編號"
+  },
+  "alerts": {
+    "title": "警報",
+    "body": "該市政當局透過即時地圖發布的目前警報。",
+    "empty": "目前沒有發布任何警報。",
+    "railLabel": "警報詳細資料",
+    "listed": "列出的警報",
+    "mapLink": "在地圖上查看"
+  },
+  "roads": {
+    "title": "道路封閉",
+    "body": "該市政當局發布的目前道路封閉。",
+    "empty": "目前沒有發布任何道路封閉。",
+    "railLabel": "道路封閉詳細資料",
+    "listed": "列出的道路封閉",
+    "mapLink": "在地圖上查看"
+  },
+  "suggest": {
+    "title": "回報問題",
+    "body": "在地圖上點選以標示問題位置，選擇類別並送出通報。市府人員會在通報顯示於公開地圖前進行審核。",
+    "mapLabel": "選擇問題位置的地圖",
+    "category": "類別",
+    "chooseCategory": "選擇類別",
+    "text": "詳細資料（選填）",
+    "textHint": "最多 2000 個字元。請勿包含個人資料。",
+    "website": "網站",
+    "submit": "送出通報",
+    "submitting": "傳送中…",
+    "successTitle": "已收到通報",
+    "successBody": "謝謝。您的參考編號是 {reference}。市府人員會在通報顯示於公開地圖前進行審核。",
+    "failed": "無法送出通報。請檢查詳細資料後再試一次。",
+    "rateLimited": "此連線送出的通報過多。請稍候一分鐘再試。",
+    "railLabel": "市民通報",
+    "moderationLabel": "審核",
+    "moderationNote": "發布前由人員審核",
+    "privacyLabel": "個人資料",
+    "privacyNote": "不收集"
+  },
+  "services": {
+    "title": "市政服務",
+    "body": "每項市政服務一個頁面：它做什麼，以及今天在 Civitas 哪裡可以辦理。",
+    "openRecords": "公民紀錄頁面",
+    "ficha": "服務單",
+    "details": "服務詳情",
+    "whatTitle": "這項服務是什麼",
+    "todayTitle": "今天如何聯繫市政部門",
+    "todayBody": "這項服務在 Civitas 尚無線上模組。請使用首頁公布的市政聯絡方式，或親自前往市政服務窗口。",
+    "back": "所有市政服務",
+    "unavailableTitle": "服務單無法使用",
+    "unavailableBody": "該服務不在市政目錄中。",
+    "railLabel": "服務詳情",
+    "listed": "已列出的服務",
+    "pulse": {
+      "civil_protection": "民防",
+      "road_closure": "道路與交通",
+      "event": "活動",
+      "budget_vote": "預算與議會",
+      "suggestion": "建議與報告",
+      "environment": "環境"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "民防與應變",
+        "summary": "警報、火災、洪水、避難所和市政應變計畫。"
+      },
+      "estradas-mobilidade": {
+        "title": "道路、交通與出行",
+        "summary": "道路封閉、改道、大眾運輸、停車和自行車道。"
+      },
+      "seguranca-fiscalizacao": {
+        "title": "市政警察與執法",
+        "summary": "地方警務、交通管制、道路占用、噪音規定和安全。"
+      },
+      "eventos-cultura": {
+        "title": "文化、節慶與觀光",
+        "summary": "節慶、音樂會、市集、博物館、圖書館和遺產路線。"
+      },
+      "educacao-juventude": {
+        "title": "教育、體育與青年",
+        "summary": "學校、膳食、校車、體育設施和青年方案。"
+      },
+      "saude-bem-estar": {
+        "title": "公共衛生與動物福利",
+        "summary": "衛生設施、食品安全、害蟲防治和動物收容服務。"
+      },
+      "acao-social-habitacao": {
+        "title": "社會關懷與住宅",
+        "summary": "家庭支持、長者照護、社會住宅和社區融合。"
+      },
+      "ambiente-residuos": {
+        "title": "環境、垃圾與水",
+        "summary": "垃圾收集、街道清潔、公園、水、林業和空氣品質。"
+      },
+      "urbanismo-obras": {
+        "title": "都市規劃、分區與工程",
+        "summary": "分區計畫、建築許可、檢查、門牌編定和市政土地。"
+      },
+      "sugestoes-311": {
+        "title": "建議與報告",
+        "summary": "回報問題、提出改進建議並追蹤市政回應。"
+      },
+      "inovacao-smart-city": {
+        "title": "創新、GIS 與開放資料",
+        "summary": "即時地圖資料、地理空間圖層、開放資料、無障礙與數位安全。"
+      },
+      "orcamento-assembleia": {
+        "title": "預算與市議會",
+        "summary": "市政預算、議會會議紀錄與表決，以及市民參與。"
+      },
+      "registo-atendimento": {
+        "title": "戶政登記與服務窗口",
+        "summary": "證明、登記、預約、檔案和法律事務。"
+      },
+      "financas-taxas": {
+        "title": "財政、稅收與地方經濟",
+        "summary": "地方稅費、公共採購、企業支持和本地商業。"
+      }
+    }
   }
 }

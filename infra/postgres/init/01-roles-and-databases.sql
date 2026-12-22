@@ -43,6 +43,7 @@ ALTER DEFAULT PRIVILEGES FOR ROLE civitas_migrator IN SCHEMA public
   GRANT USAGE, SELECT ON SEQUENCES TO civitas_app;
 
 \connect civitas_operations
+CREATE EXTENSION IF NOT EXISTS postgis;
 REVOKE ALL ON SCHEMA public FROM PUBLIC;
 GRANT CONNECT ON DATABASE civitas_operations TO civitas_app;
 GRANT CONNECT ON DATABASE civitas_operations TO civitas_relay;
@@ -54,6 +55,7 @@ ALTER DEFAULT PRIVILEGES FOR ROLE civitas_migrator IN SCHEMA public
   GRANT USAGE, SELECT ON SEQUENCES TO civitas_app;
 
 \connect civitas_operations_test
+CREATE EXTENSION IF NOT EXISTS postgis;
 REVOKE ALL ON SCHEMA public FROM PUBLIC;
 GRANT CONNECT ON DATABASE civitas_operations_test TO civitas_app;
 GRANT CONNECT ON DATABASE civitas_operations_test TO civitas_relay;
@@ -111,6 +113,7 @@ ALTER DEFAULT PRIVILEGES FOR ROLE civitas_migrator IN SCHEMA public
   GRANT USAGE, SELECT ON SEQUENCES TO civitas_app;
 
 \connect civitas_content
+CREATE EXTENSION IF NOT EXISTS postgis;
 REVOKE ALL ON SCHEMA public FROM PUBLIC;
 GRANT CONNECT ON DATABASE civitas_content TO civitas_app;
 GRANT USAGE ON SCHEMA public TO civitas_app;
@@ -120,6 +123,7 @@ ALTER DEFAULT PRIVILEGES FOR ROLE civitas_migrator IN SCHEMA public
   GRANT USAGE, SELECT ON SEQUENCES TO civitas_app;
 
 \connect civitas_content_test
+CREATE EXTENSION IF NOT EXISTS postgis;
 REVOKE ALL ON SCHEMA public FROM PUBLIC;
 GRANT CONNECT ON DATABASE civitas_content_test TO civitas_app;
 GRANT USAGE ON SCHEMA public TO civitas_app;

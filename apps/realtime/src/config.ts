@@ -8,6 +8,7 @@ export interface RealtimeConfig {
   allowedOrigins: string[];
   trustProxy: boolean;
   maxConnectionsPerTenant: number;
+  maxAnonConnectionsPerTenant: number;
   heartbeatSeconds: number;
 }
 
@@ -20,6 +21,10 @@ export function loadRealtimeConfig(): RealtimeConfig {
     allowedOrigins: envList("REALTIME_ALLOWED_ORIGINS", []),
     trustProxy: envBool("TRUST_PROXY", false),
     maxConnectionsPerTenant: envInt("REALTIME_MAX_CONNECTIONS_PER_TENANT", 50),
+    maxAnonConnectionsPerTenant: envInt(
+      "REALTIME_ANON_MAX_CONNECTIONS_PER_TENANT",
+      200,
+    ),
     heartbeatSeconds: envInt("REALTIME_HEARTBEAT_SECONDS", 30),
   };
 }

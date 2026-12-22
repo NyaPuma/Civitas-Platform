@@ -42,7 +42,10 @@
     "emergencyPhone": "Təcili telefon",
     "publicEmail": "İctimai e-poçt",
     "website": "Veb sayt",
-    "internalNotes": "Daxili qeydlər (heç vaxt ictimai olmur)"
+    "internalNotes": "Daxili qeydlər (heç vaxt ictimai olmur)",
+    "startsAt": "Başlanğıc",
+    "endsAt": "Son",
+    "placeLabel": "Yer"
   },
   "actions": {
     "saving": "Yadda saxlanılır…",
@@ -69,7 +72,8 @@
     "offlineUpdates": "Canlı yeniləmələr oflayn - yenidən qoşulur",
     "liveAvailability": "Canlı mövcudluq yeniləmələri",
     "liveLayers": "Canlı qat yeniləmələri",
-    "liveAssessments": "Canlı qiymətləndirmə yeniləmələri"
+    "liveAssessments": "Canlı qiymətləndirmə yeniləmələri",
+    "liveMapUpdates": "Canlı xəritə yeniləmələri"
   },
   "nav": {
     "home": "Ana səhifə",
@@ -87,7 +91,12 @@
     "platform": "Platforma",
     "publicList": "İctimai siyahı",
     "workspace": "İş sahəsi",
-    "menu": "Menyu"
+    "menu": "Menyu",
+    "events": "Tədbirlər",
+    "alerts": "Xəbərdarlıqlar",
+    "roads": "Yollar",
+    "suggest": "Problemi bildirin",
+    "services": "Xidmətlər"
   },
   "home": {
     "unknownMunicipalityHint": "Bu ünvan heç bir bələdiyyəyə bağlı deyil. URL-i yoxlayın və ya bələdiyyə administratorunuzla əlaqə saxlayın.",
@@ -143,6 +152,7 @@
       "fire": "Yanğın",
       "flood": "Daşqın",
       "roadAccident": "Yol qəzası",
+      "roadClosure": "Yolun bağlanması",
       "medical": "Tibbi",
       "hazmat": "Təhlükəli maddələr",
       "other": "Digər"
@@ -159,7 +169,22 @@
       "resolved": "Həll edilib"
     },
     "resourceAssigned": "Resurs təyin edildi",
-    "resourceRemoved": "Resurs çıxarıldı"
+    "resourceRemoved": "Resurs çıxarıldı",
+    "sources": {
+      "staff": "Bələdiyyə əməkdaşları",
+      "publicReport": "Vətəndaş hesabatı"
+    },
+    "reportCategories": {
+      "pothole": "Yol çuxuru",
+      "lighting": "İşıqlandırma",
+      "waste": "Tullantılar",
+      "signage": "Nişanlar",
+      "vegetation": "Bitki örtüyü",
+      "obstacle": "Maneə",
+      "other": "Digər"
+    },
+    "pointMapLabel": "Hadisə yerini seçmək üçün xəritə",
+    "clearPoint": "Nöqtəni təmizlə"
   },
   "resources": {
     "title": "Resurslar",
@@ -296,6 +321,16 @@
       "failed": "Uğursuz"
     }
   },
+  "liveMap": {
+    "title": "Canlı xəritə",
+    "body": "Bu bələdiyyənin dərc olunmuş xəbərdarlıqları və bağlanmaları, baş verdikcə yenilənir.",
+    "registerTitle": "İndi baş verənlər",
+    "noPins": "Hazırda xəritədə heç nə göstərilmir.",
+    "canvasLabel": "İnteraktiv canlı xəritə. Xəritənin yanındakı siyahı əlçatan alternativdir.",
+    "updatedAt": "{date} UTC-də yeniləndi",
+    "loadFailed": "Canlı xəritəni hazırda yükləmək mümkün olmadı.",
+    "eventsTitle": "Qarşıdakı tədbirlər"
+  },
   "territorial": {
     "title": "Ərazi qiymətləndirmələri",
     "signInToAnalyse": "İnkişaf sahələrini bələdiyyə qatları və riskləri ilə müqayisə etmək üçün daxil olun.",
@@ -429,6 +464,33 @@
       "archived": "Arxivləşdirilib"
     }
   },
+  "events": {
+    "title": "Bələdiyyə tədbirlər təqvimi",
+    "body": "Bu bələdiyyə tərəfindən dərc olunan qarşıdakı tədbirlər.",
+    "boardTitle": "Tədbirlər lövhəsi",
+    "boardBody": "Qaralamalar şəxsidir. Yalnız dərc olunan qarşıdakı tədbirlər ictimai təqvimdə və canlı xəritədə görünür.",
+    "agendaTitle": "Qarşıdakı tədbirlər",
+    "noPublicEvents": "Hazırda dərc olunan qarşıdakı tədbir yoxdur.",
+    "emptyBoard": "Bu bələdiyyə üçün hələ tədbir yoxdur.",
+    "createFailed": "Tədbir yaradıla bilmədi",
+    "updateFailed": "Tədbir yenilənə bilmədi",
+    "createDraft": "Qaralama yarat",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Mədəniyyət",
+      "sport": "İdman",
+      "market": "Bazar",
+      "meeting": "İclas",
+      "festival": "Festival",
+      "other": "Digər"
+    },
+    "statuses": {
+      "draft": "Qaralama",
+      "published": "Dərc edilib",
+      "archived": "Arxivləşdirilib"
+    }
+  },
   "team": {
     "title": "Komanda",
     "signInToManage": "Bələdiyyə istifadəçilərini və rollarını idarə etmək üçün daxil olun.",
@@ -547,5 +609,123 @@
     "version": "Versiya",
     "viewport": "Görünüş sahəsi",
     "reference": "İstinad"
+  },
+  "alerts": {
+    "title": "Xəbərdarlıqlar",
+    "body": "Bu bələdiyyə tərəfindən canlı xəritədən dərc olunmuş cari xəbərdarlıqlar.",
+    "empty": "Hazırda heç bir xəbərdarlıq dərc olunmayıb.",
+    "railLabel": "Xəbərdarlıq təfərrüatları",
+    "listed": "Siyahıya alınmış xəbərdarlıqlar",
+    "mapLink": "Xəritədə bax"
+  },
+  "roads": {
+    "title": "Yol bağlanmaları",
+    "body": "Bu bələdiyyə tərəfindən dərc olunmuş cari yol bağlanmaları.",
+    "empty": "Hazırda heç bir yol bağlanması dərc olunmayıb.",
+    "railLabel": "Yol bağlanması təfərrüatları",
+    "listed": "Siyahıya alınmış yol bağlanmaları",
+    "mapLink": "Xəritədə bax"
+  },
+  "suggest": {
+    "title": "Problemi bildirin",
+    "body": "Problemin olduğu yeri qeyd etmək üçün xəritəyə klikləyin, kateqoriya seçin və hesabatı göndərin. Bələdiyyə əməkdaşları hər hesabatı ictimai xəritədə görünməzdən əvvəl yoxlayır.",
+    "mapLabel": "Problemin yerini seçmək üçün xəritə",
+    "category": "Kateqoriya",
+    "chooseCategory": "Kateqoriya seçin",
+    "text": "Təfərrüatlar (istəyə bağlı)",
+    "textHint": "2000 simvola qədər. Şəxsi məlumat daxil etməyin.",
+    "website": "Veb sayt",
+    "submit": "Hesabatı göndər",
+    "submitting": "Göndərilir…",
+    "successTitle": "Hesabat qəbul edildi",
+    "successBody": "Təşəkkür edirik. İstinad nömrəniz: {reference}. Bələdiyyə əməkdaşları onu ictimai xəritədə görünməzdən əvvəl yoxlayacaq.",
+    "failed": "Hesabatı göndərmək mümkün olmadı. Məlumatları yoxlayın və yenidən cəhd edin.",
+    "rateLimited": "Bu bağlantıdan çox sayda hesabat göndərildi. Bir dəqiqə gözləyin və yenidən cəhd edin.",
+    "railLabel": "Vətəndaş hesabatı",
+    "moderationLabel": "Moderasiya",
+    "moderationNote": "Dərc etməzdən əvvəl əməkdaşlar yoxlayır",
+    "privacyLabel": "Şəxsi məlumatlar",
+    "privacyNote": "Heç bir məlumat toplanmır"
+  },
+  "services": {
+    "title": "Bələdiyyə xidmətləri",
+    "body": "Hər bələdiyyə xidməti üçün bir səhifə: nə edir və Civitas-da bu gün onu harada həyata keçirmək olar.",
+    "openRecords": "Vətəndaş qeydi səhifələri",
+    "ficha": "Xidmət kartı",
+    "details": "Xidmət təfərrüatları",
+    "whatTitle": "Bu xidmət nədir",
+    "todayTitle": "Bu gün bələdiyyəyə necə çatmaq olar",
+    "todayBody": "Bu xidmətin Civitas-da hələ onlayn modulu yoxdur. Ana səhifədə bələdiyyənin dərc etdiyi əlaqə məlumatlarından və ya bələdiyyə xidmət mərkəzindən şəxsən istifadə edin.",
+    "back": "Bütün bələdiyyə xidmətləri",
+    "unavailableTitle": "Xidmət kartı mövcud deyil",
+    "unavailableBody": "Bu xidmət bələdiyyə kataloqunda yoxdur.",
+    "railLabel": "Xidmət təfərrüatları",
+    "listed": "Siyahıya alınmış xidmətlər",
+    "pulse": {
+      "civil_protection": "Mülki müdafiə",
+      "road_closure": "Yollar və nəqliyyat",
+      "event": "Tədbirlər",
+      "budget_vote": "Büdcə və məclis",
+      "suggestion": "Təkliflər və məlumatlar",
+      "environment": "Ətraf mühit"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Mülki müdafiə və fövqəladə hallar",
+        "summary": "Xəbərdarlıqlar, yanğınlar, daşqınlar, sığınacaqlar və bələdiyyə fövqəladə planı."
+      },
+      "estradas-mobilidade": {
+        "title": "Yollar, nəqliyyat və hərəkətlilik",
+        "summary": "Yol bağlanmaları, dövrə yolları, ictimai nəqliyyat, parkinq və velosiped yolları."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Bələdiyyə polisi və nəzarət",
+        "summary": "Yerli polis işi, nəqliyyat nəzarəti, küçə tutumu, səs-küy qaydaları və təhlükəsizlik."
+      },
+      "eventos-cultura": {
+        "title": "Mədəniyyət, festivallar və turizm",
+        "summary": "Festivallar, konsertlər, bazarlar, muzeylər, kitabxanalar və miras marşrutları."
+      },
+      "educacao-juventude": {
+        "title": "Təhsil, idman və gənclər",
+        "summary": "Məktəblər, yeməklər, məktəb nəqliyyatı, idman obyektləri və gənclər proqramları."
+      },
+      "saude-bem-estar": {
+        "title": "İctimai sağlamlıq və heyvan rifahı",
+        "summary": "Səhiyyə müəssisələri, ərzaq təhlükəsizliyi, zərərvericilərlə mübarizə və heyvan sığınacağı xidməti."
+      },
+      "acao-social-habitacao": {
+        "title": "Sosial qayğı və mənzil",
+        "summary": "Ailə dəstəyi, qocalara qayğı, sosial mənzil və icma inteqrasiyası."
+      },
+      "ambiente-residuos": {
+        "title": "Ətraf mühit, tullantılar və su",
+        "summary": "Tullantıların yığılması, küçə təmizliyi, parklar, su, meşə təsərrüfatı və hava keyfiyyəti."
+      },
+      "urbanismo-obras": {
+        "title": "Şəhərsalma, rayonlaşdırma və işlər",
+        "summary": "Rayonlaşdırma planları, tikinti icazələri, yoxlamalar, ünvanlaşdırma və bələdiyyə torpaqları."
+      },
+      "sugestoes-311": {
+        "title": "Təkliflər və məlumatlar",
+        "summary": "Problemi bildirin, təkmilləşdirmə təklif edin və bələdiyyənin cavabını izləyin."
+      },
+      "inovacao-smart-city": {
+        "title": "İnnovasiya, MİS və açıq məlumatlar",
+        "summary": "Canlı xəritə məlumatları, coğrafi təbəqələr, açıq məlumatlar, əlçatanlıq və rəqəmsal təhlükəsizlik."
+      },
+      "orcamento-assembleia": {
+        "title": "Büdcə və bələdiyyə məclisi",
+        "summary": "Bələdiyyə büdcəsi, məclisin protokolları və səsvermələri və vətəndaş iştirakı."
+      },
+      "registo-atendimento": {
+        "title": "Vətəndaş qeydiyyatı və xidmət mərkəzi",
+        "summary": "Şəhadətnamələr, qeydlər, görüşlər, arxivlər və hüquqi məsələlər."
+      },
+      "financas-taxas": {
+        "title": "Maliyyə, vergilər və yerli iqtisadiyyat",
+        "summary": "Yerli vergilər və rüsumlar, satınalmalar, biznesin dəstəyi və yerli ticarət."
+      }
+    }
   }
 }

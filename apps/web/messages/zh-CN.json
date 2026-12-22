@@ -42,7 +42,10 @@
     "emergencyPhone": "紧急电话",
     "publicEmail": "公共邮箱",
     "website": "网站",
-    "internalNotes": "内部备注（绝不公开）"
+    "internalNotes": "内部备注（绝不公开）",
+    "startsAt": "开始",
+    "endsAt": "结束",
+    "placeLabel": "地点"
   },
   "actions": {
     "saving": "正在保存…",
@@ -69,7 +72,8 @@
     "offlineUpdates": "实时更新离线 - 正在重新连接",
     "liveAvailability": "实时可用性更新",
     "liveLayers": "实时图层更新",
-    "liveAssessments": "实时评估更新"
+    "liveAssessments": "实时评估更新",
+    "liveMapUpdates": "实时地图更新"
   },
   "nav": {
     "home": "首页",
@@ -87,7 +91,12 @@
     "platform": "平台",
     "publicList": "公开列表",
     "workspace": "工作区",
-    "menu": "菜单"
+    "menu": "菜单",
+    "events": "活动",
+    "alerts": "警报",
+    "roads": "道路",
+    "suggest": "报告问题",
+    "services": "服务"
   },
   "home": {
     "unknownMunicipalityHint": "此地址未关联到任何市镇。请检查 URL 或联系您的市政管理员。",
@@ -143,6 +152,7 @@
       "fire": "火灾",
       "flood": "洪涝",
       "roadAccident": "交通事故",
+      "roadClosure": "道路封闭",
       "medical": "医疗",
       "hazmat": "危险品",
       "other": "其他"
@@ -159,7 +169,22 @@
       "resolved": "已解决"
     },
     "resourceAssigned": "已分配资源",
-    "resourceRemoved": "已移除资源"
+    "resourceRemoved": "已移除资源",
+    "sources": {
+      "staff": "市政府工作人员",
+      "publicReport": "市民报告"
+    },
+    "reportCategories": {
+      "pothole": "路面坑洞",
+      "lighting": "照明",
+      "waste": "垃圾",
+      "signage": "标志牌",
+      "vegetation": "植被",
+      "obstacle": "障碍物",
+      "other": "其他"
+    },
+    "pointMapLabel": "用于选择事件位置的地图",
+    "clearPoint": "清除点位"
   },
   "resources": {
     "title": "资源",
@@ -296,6 +321,16 @@
       "failed": "失败"
     }
   },
+  "liveMap": {
+    "title": "实时地图",
+    "body": "该市已发布的警报和关闭情况，随事件发生实时更新。",
+    "registerTitle": "正在发生",
+    "noPins": "目前地图上没有显示任何内容。",
+    "canvasLabel": "交互式实时地图。地图旁的列表是无障碍替代方案。",
+    "updatedAt": "已于 {date} UTC 更新",
+    "loadFailed": "目前无法加载实时地图。",
+    "eventsTitle": "即将举行的活动"
+  },
   "territorial": {
     "title": "区域评估",
     "signInToAnalyse": "登录以对照市政图层和风险分析开发用地。",
@@ -429,6 +464,33 @@
       "archived": "已归档"
     }
   },
+  "events": {
+    "title": "市政活动日历",
+    "body": "该市政府发布的即将举行的活动。",
+    "boardTitle": "活动公告板",
+    "boardBody": "草稿为私有。只有已发布的即将举行的活动才会显示在公开日历和实时地图上。",
+    "agendaTitle": "即将举行的活动",
+    "noPublicEvents": "目前没有已发布的即将举行的活动。",
+    "emptyBoard": "该市政府暂无活动。",
+    "createFailed": "无法创建活动",
+    "updateFailed": "无法更新活动",
+    "createDraft": "创建草稿",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "文化",
+      "sport": "体育",
+      "market": "市场",
+      "meeting": "会议",
+      "festival": "节庆",
+      "other": "其他"
+    },
+    "statuses": {
+      "draft": "草稿",
+      "published": "已发布",
+      "archived": "已归档"
+    }
+  },
   "team": {
     "title": "团队",
     "signInToManage": "登录以管理市政用户和角色。",
@@ -547,5 +609,123 @@
     "version": "版本",
     "viewport": "视口",
     "reference": "参考编号"
+  },
+  "alerts": {
+    "title": "警报",
+    "body": "该市政当局通过实时地图发布的当前警报。",
+    "empty": "目前没有发布任何警报。",
+    "railLabel": "警报详情",
+    "listed": "列出的警报",
+    "mapLink": "在地图上查看"
+  },
+  "roads": {
+    "title": "道路封闭",
+    "body": "该市政当局发布的当前道路封闭。",
+    "empty": "目前没有发布任何道路封闭。",
+    "railLabel": "道路封闭详情",
+    "listed": "列出的道路封闭",
+    "mapLink": "在地图上查看"
+  },
+  "suggest": {
+    "title": "报告问题",
+    "body": "在地图上点击以标记问题位置，选择类别并发送报告。市政府工作人员会在报告出现在公开地图之前进行审核。",
+    "mapLabel": "用于选择问题位置的地图",
+    "category": "类别",
+    "chooseCategory": "选择类别",
+    "text": "详情（可选）",
+    "textHint": "最多 2000 个字符。请勿包含个人信息。",
+    "website": "网站",
+    "submit": "发送报告",
+    "submitting": "正在发送…",
+    "successTitle": "已收到报告",
+    "successBody": "谢谢。您的参考编号是 {reference}。市政府工作人员会在报告出现在公开地图之前进行审核。",
+    "failed": "无法发送报告。请检查详情后重试。",
+    "rateLimited": "此连接发送的报告过多。请等待一分钟后再试。",
+    "railLabel": "市民报告",
+    "moderationLabel": "审核",
+    "moderationNote": "发布前由工作人员审核",
+    "privacyLabel": "个人数据",
+    "privacyNote": "不收集"
+  },
+  "services": {
+    "title": "市政服务",
+    "body": "每项市政服务一个页面：它做什么，以及今天在 Civitas 哪里可以办理。",
+    "openRecords": "公民记录页面",
+    "ficha": "服务单",
+    "details": "服务详情",
+    "whatTitle": "这项服务是什么",
+    "todayTitle": "今天如何联系市政部门",
+    "todayBody": "这项服务在 Civitas 尚无在线模块。请使用首页公布的市政联系方式，或亲自前往市政服务窗口。",
+    "back": "所有市政服务",
+    "unavailableTitle": "服务单不可用",
+    "unavailableBody": "该服务不在市政目录中。",
+    "railLabel": "服务详情",
+    "listed": "已列出的服务",
+    "pulse": {
+      "civil_protection": "民防",
+      "road_closure": "道路与交通",
+      "event": "活动",
+      "budget_vote": "预算与议会",
+      "suggestion": "建议与报告",
+      "environment": "环境"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "民防与应急",
+        "summary": "警报、火灾、洪水、避难所和市政应急预案。"
+      },
+      "estradas-mobilidade": {
+        "title": "道路、交通与出行",
+        "summary": "道路封闭、绕行、公共交通、停车和自行车道。"
+      },
+      "seguranca-fiscalizacao": {
+        "title": "市政警察与执法",
+        "summary": "地方警务、交通管制、道路占用、噪音规定和安全。"
+      },
+      "eventos-cultura": {
+        "title": "文化、节庆与旅游",
+        "summary": "节庆、音乐会、市集、博物馆、图书馆和遗产路线。"
+      },
+      "educacao-juventude": {
+        "title": "教育、体育与青年",
+        "summary": "学校、膳食、校车、体育设施和青年项目。"
+      },
+      "saude-bem-estar": {
+        "title": "公共卫生与动物福利",
+        "summary": "卫生设施、食品安全、害虫防治和动物收容服务。"
+      },
+      "acao-social-habitacao": {
+        "title": "社会关怀与住房",
+        "summary": "家庭支持、长者照护、社会住房和社区融合。"
+      },
+      "ambiente-residuos": {
+        "title": "环境、垃圾与水",
+        "summary": "垃圾收集、街道清洁、公园、水、林业和空气质量。"
+      },
+      "urbanismo-obras": {
+        "title": "城市规划、分区与工程",
+        "summary": "分区规划、建筑许可、检查、地址编号和市政土地。"
+      },
+      "sugestoes-311": {
+        "title": "建议与报告",
+        "summary": "报告问题、提出改进建议并跟踪市政回应。"
+      },
+      "inovacao-smart-city": {
+        "title": "创新、GIS 与开放数据",
+        "summary": "实时地图数据、地理空间图层、开放数据、无障碍与数字安全。"
+      },
+      "orcamento-assembleia": {
+        "title": "预算与市议会",
+        "summary": "市政预算、议会会议记录与表决，以及市民参与。"
+      },
+      "registo-atendimento": {
+        "title": "民事登记与服务窗口",
+        "summary": "证明、登记、预约、档案和法律事务。"
+      },
+      "financas-taxas": {
+        "title": "财政、税收与地方经济",
+        "summary": "地方税费、公共采购、企业支持和本地商业。"
+      }
+    }
   }
 }

@@ -42,7 +42,10 @@
     "emergencyPhone": "Neyðarsímanúmer",
     "publicEmail": "Opinber tölvupóstur",
     "website": "Vefsíða",
-    "internalNotes": "Innri athugasemdir (aldrei opinberar)"
+    "internalNotes": "Innri athugasemdir (aldrei opinberar)",
+    "startsAt": "Byrjar",
+    "endsAt": "Endar",
+    "placeLabel": "Staður"
   },
   "actions": {
     "saving": "Vista…",
@@ -69,7 +72,8 @@
     "offlineUpdates": "Beinar uppfærslur ótengdar – tengist aftur",
     "liveAvailability": "Beinar uppfærslur um framboð",
     "liveLayers": "Beinar uppfærslur laga",
-    "liveAssessments": "Beinar uppfærslur mats"
+    "liveAssessments": "Beinar uppfærslur mats",
+    "liveMapUpdates": "Uppfærslur á beinu korti"
   },
   "nav": {
     "home": "Heim",
@@ -87,7 +91,12 @@
     "platform": "Platform",
     "publicList": "Opinber listi",
     "workspace": "Vinnusvæði",
-    "menu": "Valmynd"
+    "menu": "Valmynd",
+    "events": "Viðburðir",
+    "alerts": "Viðvaranir",
+    "roads": "Vegir",
+    "suggest": "Tilkynna vandamál",
+    "services": "Þjónusta"
   },
   "home": {
     "unknownMunicipalityHint": "Þetta veffang er ekki tengt sveitarfélagi. Athugaðu slóðina eða hafðu samband við stjórnanda sveitarfélagsins.",
@@ -143,6 +152,7 @@
       "fire": "Bruni",
       "flood": "Flóð",
       "roadAccident": "Umferðarslys",
+      "roadClosure": "Vegalokun",
       "medical": "Læknisaðstoð",
       "hazmat": "Hættuleg efni",
       "other": "Annað"
@@ -159,7 +169,22 @@
       "resolved": "Leyst"
     },
     "resourceAssigned": "Tilfang úthlutað",
-    "resourceRemoved": "Tilfang fjarlægt"
+    "resourceRemoved": "Tilfang fjarlægt",
+    "sources": {
+      "staff": "Starfsfólk sveitarfélags",
+      "publicReport": "Tilkynning borgara"
+    },
+    "reportCategories": {
+      "pothole": "Hola í vegi",
+      "lighting": "Lýsing",
+      "waste": "Úrgangur",
+      "signage": "Skilti",
+      "vegetation": "Gróður",
+      "obstacle": "Hindrun",
+      "other": "Annað"
+    },
+    "pointMapLabel": "Kort til að velja staðsetningu atviks",
+    "clearPoint": "Hreinsa punkt"
   },
   "resources": {
     "title": "Auðlindir",
@@ -296,6 +321,16 @@
       "failed": "Mistókst"
     }
   },
+  "liveMap": {
+    "title": "Beint kort",
+    "body": "Birtaðar viðvaranir og lokanir þessa sveitarfélags, uppfærð í rauntíma.",
+    "registerTitle": "Gerist núna",
+    "noPins": "Ekkert er sýnt á kortinu í augnablikinu.",
+    "canvasLabel": "Gagnvirkt beint kort. Listinn við hliðina á kortinu er aðgengilegur valkostur.",
+    "updatedAt": "Uppfært {date} UTC",
+    "loadFailed": "Ekki tókst að hlaða beinu kortinu í augnablikinu.",
+    "eventsTitle": "Væntanlegir viðburðir"
+  },
   "territorial": {
     "title": "Svæðismat",
     "signInToAnalyse": "Skráðu þig inn til að greina þróunarsvæði miðað við lög og áhættur sveitarfélagsins.",
@@ -429,6 +464,33 @@
       "archived": "Geymt"
     }
   },
+  "events": {
+    "title": "Viðburðadagskrá sveitarfélagsins",
+    "body": "Væntanlegir viðburðir sem þetta sveitarfélag birtir.",
+    "boardTitle": "Viðburðatafla",
+    "boardBody": "Drög eru einkamál. Aðeins birtir væntanlegir viðburðir birtast á opinberri dagskrá og lifandi kortinu.",
+    "agendaTitle": "Væntanlegir viðburðir",
+    "noPublicEvents": "Engir væntanlegir viðburðir eru birtir eins og er.",
+    "emptyBoard": "Engir viðburðir enn fyrir þetta sveitarfélag.",
+    "createFailed": "Ekki tókst að búa til viðburðinn",
+    "updateFailed": "Ekki tókst að uppfæra viðburðinn",
+    "createDraft": "Stofna drög",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Menning",
+      "sport": "Íþróttir",
+      "market": "Markaður",
+      "meeting": "Fundur",
+      "festival": "Hátíð",
+      "other": "Annað"
+    },
+    "statuses": {
+      "draft": "Drög",
+      "published": "Birt",
+      "archived": "Geymt"
+    }
+  },
   "team": {
     "title": "Teymi",
     "signInToManage": "Skráðu þig inn til að stýra notendum og hlutverkum sveitarfélagsins.",
@@ -547,5 +609,123 @@
     "version": "Útgáfa",
     "viewport": "Sýn",
     "reference": "Tilvísun"
+  },
+  "alerts": {
+    "title": "Viðvaranir",
+    "body": "Núverandi viðvaranir sem sveitarfélagið hefur birt af lifandi kortinu.",
+    "empty": "Engar viðvaranir eru birtar um þessar mundir.",
+    "railLabel": "Upplýsingar um viðvörun",
+    "listed": "Skráðar viðvaranir",
+    "mapLink": "Sjá á kortinu"
+  },
+  "roads": {
+    "title": "Vegalokanir",
+    "body": "Núverandi vegalokanir sem sveitarfélagið hefur birt.",
+    "empty": "Engar vegalokanir eru birtar um þessar mundir.",
+    "railLabel": "Upplýsingar um vegalokun",
+    "listed": "Skráðar vegalokanir",
+    "mapLink": "Sjá á kortinu"
+  },
+  "suggest": {
+    "title": "Tilkynna vandamál",
+    "body": "Smelltu á kortið til að merkja hvar vandamálið er, veldu flokk og sendu tilkynninguna. Starfsfólk sveitarfélagsins fer yfir hverja tilkynningu áður en hún birtist á opinbera kortinu.",
+    "mapLabel": "Kort til að velja staðsetningu vandamálsins",
+    "category": "Flokkur",
+    "chooseCategory": "Veldu flokk",
+    "text": "Upplýsingar (valfrjálst)",
+    "textHint": "Allt að 2000 stafir. Ekki hafa persónuupplýsingar með.",
+    "website": "Vefsíða",
+    "submit": "Senda tilkynningu",
+    "submitting": "Sendi…",
+    "successTitle": "Tilkynning móttekin",
+    "successBody": "Þakka þér. Tilvísunin þín er {reference}. Starfsfólk sveitarfélagsins fer yfir hana áður en hún birtist á opinbera kortinu.",
+    "failed": "Ekki tókst að senda tilkynninguna. Athugaðu upplýsingarnar og reyndu aftur.",
+    "rateLimited": "Of margar tilkynningar frá þessari tengingu. Bíddu í eina mínútu og reyndu aftur.",
+    "railLabel": "Tilkynning borgara",
+    "moderationLabel": "Yfirferð",
+    "moderationNote": "Yfirferð starfsfólks fyrir birtingu",
+    "privacyLabel": "Persónuupplýsingar",
+    "privacyNote": "Engum gögnum safnað"
+  },
+  "services": {
+    "title": "Sveitarfélagsþjónusta",
+    "body": "Ein síða fyrir hverja sveitarfélagsþjónustu: hvað hún gerir og hvar þú getur sinnt henni í Civitas í dag.",
+    "openRecords": "Síður borgaralegrar skráningar",
+    "ficha": "Þjónustublað",
+    "details": "Upplýsingar um þjónustu",
+    "whatTitle": "Hvað er þessi þjónusta",
+    "todayTitle": "Hvernig nálgast þú sveitarfélagið í dag",
+    "todayBody": "Þessi þjónusta er ekki með netmát í Civitas ennþá. Notaðu birtar tengiliðaupplýsingar sveitarfélagsins á forsíðunni eða komdu persónulega á þjónustuborð sveitarfélagsins.",
+    "back": "Öll sveitarfélagsþjónusta",
+    "unavailableTitle": "Þjónustublað ekki tiltækt",
+    "unavailableBody": "Þessi þjónusta er ekki í sveitarfélagsskrá.",
+    "railLabel": "Upplýsingar um þjónustu",
+    "listed": "Skráðar þjónustur",
+    "pulse": {
+      "civil_protection": "Almannavarnir",
+      "road_closure": "Vegir og umferð",
+      "event": "Viðburðir",
+      "budget_vote": "Fjárhagsáætlun og sveitarstjórn",
+      "suggestion": "Tillögur og tilkynningar",
+      "environment": "Umhverfi"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Almannavarnir og neyðartilvik",
+        "summary": "Viðvaranir, eldar, flóð, skýli og neyðaráætlun sveitarfélagsins."
+      },
+      "estradas-mobilidade": {
+        "title": "Vegir, umferð og hreyfanleiki",
+        "summary": "Vegloknanir, tilfærslur, almenningssamgöngur, bílastæði og hjólareinar."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Sveitarfélagspólití og eftirlit",
+        "summary": "Staðbundin löggæsla, umferðarstjórn, notkun göturýmis, hávaðareglur og öryggi."
+      },
+      "eventos-cultura": {
+        "title": "Menning, hátíðir og ferðaþjónusta",
+        "summary": "Hátíðir, tónleikar, markaðir, söfn, bókasöfn og menningarleiðir."
+      },
+      "educacao-juventude": {
+        "title": "Menntun, íþróttir og ungmenni",
+        "summary": "Skólar, máltíðir, skólaflutningar, íþróttaaðstaða og ungliðaáætlanir."
+      },
+      "saude-bem-estar": {
+        "title": "Lýðheilsa og velferð dýra",
+        "summary": "Heilbrigðisstofnanir, matvælaöryggi, meindýravarnir og dýraathvarfsþjónusta."
+      },
+      "acao-social-habitacao": {
+        "title": "Félagsþjónusta og húsnæði",
+        "summary": "Fjölskyldustuðningur, umönnun aldraðra, félagslegt húsnæði og samfélagsþátttaka."
+      },
+      "ambiente-residuos": {
+        "title": "Umhverfi, úrgangur og vatn",
+        "summary": "Sorphirða, götuhreinsun, garðar, vatn, skógrækt og loftgæði."
+      },
+      "urbanismo-obras": {
+        "title": "Skipulagsmál, deiliskipulag og framkvæmdir",
+        "summary": "Skipulagsáætlanir, byggingarleyfi, skoðanir, heimilisföng og sveitarfélagslönd."
+      },
+      "sugestoes-311": {
+        "title": "Tillögur og tilkynningar",
+        "summary": "Tilkynntu vandamál, stingdu upp á bætingu og fylgstu með svari sveitarfélagsins."
+      },
+      "inovacao-smart-city": {
+        "title": "Nýsköpun, landupplýsingar og opin gögn",
+        "summary": "Gögn lifandi korts, landupplýsingalög, opin gögn, aðgengi og stafrænt öryggi."
+      },
+      "orcamento-assembleia": {
+        "title": "Fjárhagsáætlun og sveitarstjórn",
+        "summary": "Fjárhagsáætlun sveitarfélagsins, fundargerðir og atkvæðagreiðslur sveitarstjórnar og þátttaka borgara."
+      },
+      "registo-atendimento": {
+        "title": "Þjóðskrá og þjónustuborð",
+        "summary": "Vottorð, skrár, tímapantanir, skjalasöfn og lögfræðileg málefni."
+      },
+      "financas-taxas": {
+        "title": "Fjármál, skattar og staðbundið atvinnulíf",
+        "summary": "Staðbundnir skattar og gjöld, innkaup, stuðningur við fyrirtæki og staðbundin viðskipti."
+      }
+    }
   }
 }

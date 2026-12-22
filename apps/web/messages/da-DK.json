@@ -42,7 +42,10 @@
     "emergencyPhone": "Nødtelefon",
     "publicEmail": "Offentlig e-mail",
     "website": "Websted",
-    "internalNotes": "Interne noter (aldrig offentlige)"
+    "internalNotes": "Interne noter (aldrig offentlige)",
+    "startsAt": "Start",
+    "endsAt": "Slut",
+    "placeLabel": "Sted"
   },
   "actions": {
     "saving": "Gemmer…",
@@ -69,7 +72,8 @@
     "offlineUpdates": "Liveopdateringer offline – genopretter forbindelse",
     "liveAvailability": "Liveopdateringer om tilgængelighed",
     "liveLayers": "Liveopdateringer om lag",
-    "liveAssessments": "Liveopdateringer om vurderinger"
+    "liveAssessments": "Liveopdateringer om vurderinger",
+    "liveMapUpdates": "Opdateringer af livekortet"
   },
   "nav": {
     "home": "Hjem",
@@ -87,7 +91,12 @@
     "platform": "Platform",
     "publicList": "Offentlig liste",
     "workspace": "Arbejdsområde",
-    "menu": "Menu"
+    "menu": "Menu",
+    "events": "Begivenheder",
+    "alerts": "Advarsler",
+    "roads": "Veje",
+    "suggest": "Rapporter et problem",
+    "services": "Tjenester"
   },
   "home": {
     "unknownMunicipalityHint": "Denne adresse er ikke knyttet til en kommune. Kontrollér webadressen, eller kontakt din kommunale administrator.",
@@ -143,6 +152,7 @@
       "fire": "Brand",
       "flood": "Oversvømmelse",
       "roadAccident": "Færdselsuheld",
+      "roadClosure": "Vejlukning",
       "medical": "Medicinsk",
       "hazmat": "Farlige stoffer",
       "other": "Andet"
@@ -159,7 +169,22 @@
       "resolved": "Løst"
     },
     "resourceAssigned": "Ressource tildelt",
-    "resourceRemoved": "Ressource fjernet"
+    "resourceRemoved": "Ressource fjernet",
+    "sources": {
+      "staff": "Kommunens medarbejdere",
+      "publicReport": "Borgerrapport"
+    },
+    "reportCategories": {
+      "pothole": "Hul i vejen",
+      "lighting": "Belysning",
+      "waste": "Affald",
+      "signage": "Skiltning",
+      "vegetation": "Bevoksning",
+      "obstacle": "Forhindring",
+      "other": "Andet"
+    },
+    "pointMapLabel": "Kort til at vælge hændelsens placering",
+    "clearPoint": "Ryd punkt"
   },
   "resources": {
     "title": "Ressourcer",
@@ -296,6 +321,16 @@
       "failed": "Mislykkedes"
     }
   },
+  "liveMap": {
+    "title": "Livekort",
+    "body": "Publicerede advarsler og lukninger for denne kommune, opdateret løbende.",
+    "registerTitle": "Sker nu",
+    "noPins": "Der vises intet på kortet lige nu.",
+    "canvasLabel": "Interaktivt livekort. Listen ved siden af kortet er det tilgængelige alternativ.",
+    "updatedAt": "Opdateret {date} UTC",
+    "loadFailed": "Livekortet kunne ikke indlæses lige nu.",
+    "eventsTitle": "Kommende begivenheder"
+  },
   "territorial": {
     "title": "Territoriale vurderinger",
     "signInToAnalyse": "Log ind for at analysere udviklingsarealer i forhold til kommunale lag og risici.",
@@ -429,6 +464,33 @@
       "archived": "Arkiveret"
     }
   },
+  "events": {
+    "title": "Kommunens begivenhedskalender",
+    "body": "Kommende begivenheder offentliggjort af denne kommune.",
+    "boardTitle": "Begivenhedstavle",
+    "boardBody": "Kladder er private. Kun offentliggjorte kommende begivenheder vises i den offentlige kalender og på det levende kort.",
+    "agendaTitle": "Kommende begivenheder",
+    "noPublicEvents": "Der er i øjeblikket ingen offentliggjorte kommende begivenheder.",
+    "emptyBoard": "Ingen begivenheder for denne kommune endnu.",
+    "createFailed": "Begivenheden kunne ikke oprettes",
+    "updateFailed": "Begivenheden kunne ikke opdateres",
+    "createDraft": "Opret kladde",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Kultur",
+      "sport": "Sport",
+      "market": "Marked",
+      "meeting": "Møde",
+      "festival": "Festival",
+      "other": "Andet"
+    },
+    "statuses": {
+      "draft": "Kladde",
+      "published": "Offentliggjort",
+      "archived": "Arkiveret"
+    }
+  },
   "team": {
     "title": "Team",
     "signInToManage": "Log ind for at administrere kommunale brugere og roller.",
@@ -547,5 +609,123 @@
     "version": "Version",
     "viewport": "Visningsområde",
     "reference": "Reference"
+  },
+  "alerts": {
+    "title": "Advarsler",
+    "body": "Aktuelle advarsler offentliggjort af denne kommune fra det direkte kort.",
+    "empty": "Der er i øjeblikket ingen offentliggjorte advarsler.",
+    "railLabel": "Advarselsdetaljer",
+    "listed": "Angivne advarsler",
+    "mapLink": "Se på kortet"
+  },
+  "roads": {
+    "title": "Vejlukninger",
+    "body": "Aktuelle vejlukninger offentliggjort af denne kommune.",
+    "empty": "Der er i øjeblikket ingen offentliggjorte vejlukninger.",
+    "railLabel": "Detaljer om vejlukning",
+    "listed": "Angivne vejlukninger",
+    "mapLink": "Se på kortet"
+  },
+  "suggest": {
+    "title": "Rapporter et problem",
+    "body": "Klik på kortet for at markere, hvor problemet er, vælg en kategori, og send rapporten. Kommunens medarbejdere gennemgår hver rapport, før den vises på det offentlige kort.",
+    "mapLabel": "Kort til valg af problemets placering",
+    "category": "Kategori",
+    "chooseCategory": "Vælg en kategori",
+    "text": "Detaljer (valgfrit)",
+    "textHint": "Op til 2000 tegn. Undlad at angive personlige oplysninger.",
+    "website": "Websted",
+    "submit": "Send rapport",
+    "submitting": "Sender…",
+    "successTitle": "Rapport modtaget",
+    "successBody": "Tak. Din reference er {reference}. Kommunens medarbejdere gennemgår den, før den vises på det offentlige kort.",
+    "failed": "Rapporten kunne ikke sendes. Kontroller oplysningerne, og prøv igen.",
+    "rateLimited": "For mange rapporter fra denne forbindelse. Vent et minut, og prøv igen.",
+    "railLabel": "Borgerrapport",
+    "moderationLabel": "Moderering",
+    "moderationNote": "Medarbejdergennemgang før offentliggørelse",
+    "privacyLabel": "Personoplysninger",
+    "privacyNote": "Indsamles ikke"
+  },
+  "services": {
+    "title": "Kommunale tjenester",
+    "body": "Én side pr. kommunal tjeneste: hvad den gør, og hvor du i dag kan bruge den i Civitas.",
+    "openRecords": "Sider i borgerregisteret",
+    "ficha": "Tjenesteblad",
+    "details": "Tjenestedetaljer",
+    "whatTitle": "Hvad er denne tjeneste",
+    "todayTitle": "Sådan kontakter du kommunen i dag",
+    "todayBody": "Denne tjeneste har endnu ikke et onlinemodul i Civitas. Brug kommunens offentliggjorte kontaktoplysninger på forsiden, eller henvend dig personligt på kommunens borgerservice.",
+    "back": "Alle kommunale tjenester",
+    "unavailableTitle": "Tjenestebladet er ikke tilgængeligt",
+    "unavailableBody": "Denne tjeneste findes ikke i det kommunale katalog.",
+    "railLabel": "Tjenestedetaljer",
+    "listed": "Tjenester på listen",
+    "pulse": {
+      "civil_protection": "Beredskab",
+      "road_closure": "Veje og trafik",
+      "event": "Begivenheder",
+      "budget_vote": "Budget og byråd",
+      "suggestion": "Forslag og meldinger",
+      "environment": "Miljø"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Beredskab og krisestyring",
+        "summary": "Advarsler, brande, oversvømmelser, tilflugtssteder og kommunens beredskabsplan."
+      },
+      "estradas-mobilidade": {
+        "title": "Veje, trafik og mobilitet",
+        "summary": "Vejspærringer, omkørsler, offentlig transport, parkering og cykelstier."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Kommunalt politi og kontrol",
+        "summary": "Lokal politiopgave, trafikstyring, optagelse af gaderum, støjregler og sikkerhed."
+      },
+      "eventos-cultura": {
+        "title": "Kultur, festivaler og turisme",
+        "summary": "Festivaler, koncerter, markeder, museer, biblioteker og kulturarvsruter."
+      },
+      "educacao-juventude": {
+        "title": "Uddannelse, sport og unge",
+        "summary": "Skoler, måltider, skoletransport, idrætsanlæg og ungdomsprogrammer."
+      },
+      "saude-bem-estar": {
+        "title": "Folkesundhed og dyrevelfærd",
+        "summary": "Sundhedsfaciliteter, fødevaresikkerhed, skadedyrsbekæmpelse og dyreinternat."
+      },
+      "acao-social-habitacao": {
+        "title": "Sociale ydelser og bolig",
+        "summary": "Familjestøtte, ældrepleje, social bolig og fællesskabsinklusion."
+      },
+      "ambiente-residuos": {
+        "title": "Miljø, affald og vand",
+        "summary": "Affaldsindsamling, gadeoprydning, parker, vand, skovbrug og luftkvalitet."
+      },
+      "urbanismo-obras": {
+        "title": "Byplanlægning, zonering og anlægsarbejde",
+        "summary": "Zoneplaner, byggetilladelser, tilsyn, adressering og kommunale arealer."
+      },
+      "sugestoes-311": {
+        "title": "Forslag og meldinger",
+        "summary": "Meld et problem, foreslå en forbedring og følg kommunens svar."
+      },
+      "inovacao-smart-city": {
+        "title": "Innovation, GIS og åbne data",
+        "summary": "Live kortdata, geodata-lag, åbne data, tilgængelighed og digital sikkerhed."
+      },
+      "orcamento-assembleia": {
+        "title": "Budget og kommunalbestyrelse",
+        "summary": "Kommunalt budget, referater og afstemninger i kommunalbestyrelsen og borgerinddragelse."
+      },
+      "registo-atendimento": {
+        "title": "Borgerservice og personregistrering",
+        "summary": "Attester, registre, aftaler, arkiver og juridiske forhold."
+      },
+      "financas-taxas": {
+        "title": "Økonomi, skatter og lokal erhverv",
+        "summary": "Lokale skatter og gebyrer, indkøb, erhvervsstøtte og lokal handel."
+      }
+    }
   }
 }

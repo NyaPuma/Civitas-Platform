@@ -42,7 +42,10 @@
     "emergencyPhone": "Emergency phone",
     "publicEmail": "Public email",
     "website": "Website",
-    "internalNotes": "Internal notes (never public)"
+    "internalNotes": "Internal notes (never public)",
+    "startsAt": "Starts at",
+    "endsAt": "Ends at",
+    "placeLabel": "Place"
   },
   "actions": {
     "saving": "Saving…",
@@ -69,7 +72,8 @@
     "offlineUpdates": "Live updates offline - reconnecting",
     "liveAvailability": "Live availability updates",
     "liveLayers": "Live layer updates",
-    "liveAssessments": "Live assessment updates"
+    "liveAssessments": "Live assessment updates",
+    "liveMapUpdates": "Live map updates"
   },
   "nav": {
     "home": "Home",
@@ -87,7 +91,12 @@
     "platform": "Platform",
     "publicList": "Public list",
     "workspace": "Workspace",
-    "menu": "Menu"
+    "menu": "Menu",
+    "events": "Events",
+    "alerts": "Alerts",
+    "roads": "Roads",
+    "suggest": "Report a problem",
+    "services": "Services"
   },
   "home": {
     "unknownMunicipalityHint": "This address is not linked to a municipality. Check the URL or contact your municipal administrator.",
@@ -143,6 +152,7 @@
       "fire": "Fire",
       "flood": "Flood",
       "roadAccident": "Road accident",
+      "roadClosure": "Road closure",
       "medical": "Medical",
       "hazmat": "Hazardous materials",
       "other": "Other"
@@ -159,7 +169,22 @@
       "resolved": "Resolved"
     },
     "resourceAssigned": "Resource assigned",
-    "resourceRemoved": "Resource removed"
+    "resourceRemoved": "Resource removed",
+    "sources": {
+      "staff": "Municipal staff",
+      "publicReport": "Citizen report"
+    },
+    "reportCategories": {
+      "pothole": "Pothole",
+      "lighting": "Lighting",
+      "waste": "Waste",
+      "signage": "Signage",
+      "vegetation": "Vegetation",
+      "obstacle": "Obstacle",
+      "other": "Other"
+    },
+    "pointMapLabel": "Map for choosing the incident location",
+    "clearPoint": "Clear point"
   },
   "resources": {
     "title": "Resources",
@@ -296,6 +321,16 @@
       "failed": "Failed"
     }
   },
+  "liveMap": {
+    "title": "Live map",
+    "body": "Published alerts and closures for this municipality, updated as they happen.",
+    "registerTitle": "Happening now",
+    "noPins": "Nothing is shown on the map right now.",
+    "canvasLabel": "Interactive live map. The list beside the map is the accessible alternative.",
+    "updatedAt": "Updated {date} UTC",
+    "loadFailed": "Could not load the live map right now.",
+    "eventsTitle": "Upcoming events"
+  },
   "territorial": {
     "title": "Territorial assessments",
     "signInToAnalyse": "Sign in to analyse development sites against municipal layers and risks.",
@@ -429,6 +464,33 @@
       "archived": "Archived"
     }
   },
+  "events": {
+    "title": "Municipal events agenda",
+    "body": "Upcoming events published by this municipality.",
+    "boardTitle": "Events board",
+    "boardBody": "Drafts are private. Only published upcoming events appear in the public agenda and on the live map.",
+    "agendaTitle": "Upcoming events",
+    "noPublicEvents": "No upcoming events are published right now.",
+    "emptyBoard": "No events yet for this municipality.",
+    "createFailed": "Could not create the event",
+    "updateFailed": "Could not update the event",
+    "createDraft": "Create draft",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Culture",
+      "sport": "Sport",
+      "market": "Market",
+      "meeting": "Meeting",
+      "festival": "Festival",
+      "other": "Other"
+    },
+    "statuses": {
+      "draft": "Draft",
+      "published": "Published",
+      "archived": "Archived"
+    }
+  },
   "team": {
     "title": "Team",
     "signInToManage": "Sign in to manage municipal users and roles.",
@@ -547,5 +609,123 @@
     "version": "Version",
     "viewport": "Viewport",
     "reference": "Reference"
+  },
+  "alerts": {
+    "title": "Alerts",
+    "body": "Current alerts published by this municipality from the live map.",
+    "empty": "No alerts are currently published.",
+    "railLabel": "Alert details",
+    "listed": "Alerts listed",
+    "mapLink": "View on map"
+  },
+  "roads": {
+    "title": "Road closures",
+    "body": "Current road closures published by this municipality.",
+    "empty": "No road closures are currently published.",
+    "railLabel": "Road closure details",
+    "listed": "Road closures listed",
+    "mapLink": "View on map"
+  },
+  "suggest": {
+    "title": "Report a problem",
+    "body": "Click the map to mark where the problem is, choose a category and send the report. Municipal staff review every report before it appears on the public map.",
+    "mapLabel": "Map for choosing the problem location",
+    "category": "Category",
+    "chooseCategory": "Choose a category",
+    "text": "Details (optional)",
+    "textHint": "Up to 2000 characters. Do not include personal information.",
+    "website": "Website",
+    "submit": "Send report",
+    "submitting": "Sending…",
+    "successTitle": "Report received",
+    "successBody": "Thank you. Your reference is {reference}. Municipal staff will review it before it appears on the public map.",
+    "failed": "The report could not be sent. Check the details and try again.",
+    "rateLimited": "Too many reports from this connection. Wait a minute and try again.",
+    "railLabel": "Citizen report",
+    "moderationLabel": "Moderation",
+    "moderationNote": "Staff review before publication",
+    "privacyLabel": "Personal data",
+    "privacyNote": "None collected"
+  },
+  "services": {
+    "title": "Municipal services",
+    "body": "One page per municipal service: what it does, and where to act on it in Civitas today.",
+    "openRecords": "Civic Record pages",
+    "ficha": "Service sheet",
+    "details": "Service details",
+    "whatTitle": "What this service is",
+    "todayTitle": "How to reach the municipality today",
+    "todayBody": "This service has no online module in Civitas yet. Use the municipality's published contacts on the home page, or the municipal service desk in person.",
+    "back": "All municipal services",
+    "unavailableTitle": "Service sheet unavailable",
+    "unavailableBody": "This service is not in the municipal directory.",
+    "railLabel": "Service details",
+    "listed": "Services listed",
+    "pulse": {
+      "civil_protection": "Civil protection",
+      "road_closure": "Roads and traffic",
+      "event": "Events",
+      "budget_vote": "Budget and assembly",
+      "suggestion": "Suggestions and reports",
+      "environment": "Environment"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Civil Protection & Emergency",
+        "summary": "Warnings, fires, floods, shelters and the municipal emergency plan."
+      },
+      "estradas-mobilidade": {
+        "title": "Roads, Traffic & Mobility",
+        "summary": "Road closures, detours, public transport, parking and cycling routes."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Municipal Police & Enforcement",
+        "summary": "Local policing, traffic control, street occupancy, noise rules and safety."
+      },
+      "eventos-cultura": {
+        "title": "Culture, Festivals & Tourism",
+        "summary": "Festivals, concerts, markets, museums, libraries and heritage trails."
+      },
+      "educacao-juventude": {
+        "title": "Education, Sport & Youth",
+        "summary": "Schools, meals, school transport, sports venues and youth programmes."
+      },
+      "saude-bem-estar": {
+        "title": "Public Health & Animal Welfare",
+        "summary": "Health facilities, food safety, pest control and the animal shelter service."
+      },
+      "acao-social-habitacao": {
+        "title": "Social Care & Housing",
+        "summary": "Family support, senior care, social housing and community inclusion."
+      },
+      "ambiente-residuos": {
+        "title": "Environment, Waste & Water",
+        "summary": "Waste collection, street cleaning, parks, water, forestry and air quality."
+      },
+      "urbanismo-obras": {
+        "title": "Urban Planning, Zoning & Works",
+        "summary": "Zoning plans, building permits, inspections, addressing and municipal land."
+      },
+      "sugestoes-311": {
+        "title": "Suggestions & Reports",
+        "summary": "Report a problem, suggest an improvement and track the municipal response."
+      },
+      "inovacao-smart-city": {
+        "title": "Innovation, GIS & Open Data",
+        "summary": "Live map data, geospatial layers, open data, accessibility and digital security."
+      },
+      "orcamento-assembleia": {
+        "title": "Budget & Municipal Assembly",
+        "summary": "Municipal budget, assembly minutes and votes, and citizen participation."
+      },
+      "registo-atendimento": {
+        "title": "Civil Registry & Service Desk",
+        "summary": "Certificates, records, appointments, archives and legal affairs."
+      },
+      "financas-taxas": {
+        "title": "Finance, Taxes & Local Economy",
+        "summary": "Local taxes and fees, procurement, business support and local commerce."
+      }
+    }
   }
 }

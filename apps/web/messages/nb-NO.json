@@ -42,7 +42,10 @@
     "emergencyPhone": "Nødtelefon",
     "publicEmail": "Offentlig e-post",
     "website": "Nettsted",
-    "internalNotes": "Interne notater (aldri offentlige)"
+    "internalNotes": "Interne notater (aldri offentlige)",
+    "startsAt": "Start",
+    "endsAt": "Slutt",
+    "placeLabel": "Sted"
   },
   "actions": {
     "saving": "Lagrer …",
@@ -69,7 +72,8 @@
     "offlineUpdates": "Direkteoppdateringer frakoblet - kobler til på nytt",
     "liveAvailability": "Direkteoppdateringer for tilgjengelighet",
     "liveLayers": "Direkteoppdateringer for lag",
-    "liveAssessments": "Direkteoppdateringer for vurderinger"
+    "liveAssessments": "Direkteoppdateringer for vurderinger",
+    "liveMapUpdates": "Oppdateringer av direktekartet"
   },
   "nav": {
     "home": "Hjem",
@@ -87,7 +91,12 @@
     "platform": "Plattform",
     "publicList": "Offentlig liste",
     "workspace": "Arbeidsområde",
-    "menu": "Meny"
+    "menu": "Meny",
+    "events": "Hendelser",
+    "alerts": "Varsler",
+    "roads": "Veier",
+    "suggest": "Rapporter et problem",
+    "services": "Tjenester"
   },
   "home": {
     "unknownMunicipalityHint": "Denne adressen er ikke knyttet til noen kommune. Sjekk URL-en eller kontakt kommunens administrator.",
@@ -143,6 +152,7 @@
       "fire": "Brann",
       "flood": "Flom",
       "roadAccident": "Trafikkulykke",
+      "roadClosure": "Veisperring",
       "medical": "Medisinsk",
       "hazmat": "Farlige stoffer",
       "other": "Annet"
@@ -159,7 +169,22 @@
       "resolved": "Løst"
     },
     "resourceAssigned": "Ressurs tildelt",
-    "resourceRemoved": "Ressurs fjernet"
+    "resourceRemoved": "Ressurs fjernet",
+    "sources": {
+      "staff": "Kommunale ansatte",
+      "publicReport": "Innbyggerapport"
+    },
+    "reportCategories": {
+      "pothole": "Hull i veien",
+      "lighting": "Belysning",
+      "waste": "Avfall",
+      "signage": "Skilting",
+      "vegetation": "Vegetasjon",
+      "obstacle": "Hinder",
+      "other": "Annet"
+    },
+    "pointMapLabel": "Kart for å velge hendelsens plassering",
+    "clearPoint": "Fjern punkt"
   },
   "resources": {
     "title": "Ressurser",
@@ -296,6 +321,16 @@
       "failed": "Mislyktes"
     }
   },
+  "liveMap": {
+    "title": "Direktekart",
+    "body": "Publiserte varsler og stenginger for denne kommunen, oppdatert løpende.",
+    "registerTitle": "Skjer nå",
+    "noPins": "Ingenting vises på kartet akkurat nå.",
+    "canvasLabel": "Interaktivt direktekart. Listen ved siden av kartet er det tilgjengelige alternativet.",
+    "updatedAt": "Oppdatert {date} UTC",
+    "loadFailed": "Direktekartet kunne ikke lastes inn akkurat nå.",
+    "eventsTitle": "Kommende hendelser"
+  },
   "territorial": {
     "title": "Territoriale vurderinger",
     "signInToAnalyse": "Logg inn for å analysere utviklingsområder mot kommunale lag og risiko.",
@@ -429,6 +464,33 @@
       "archived": "Arkivert"
     }
   },
+  "events": {
+    "title": "Kommunens hendelseskalender",
+    "body": "Kommende hendelser publisert av denne kommunen.",
+    "boardTitle": "Hendelsestavle",
+    "boardBody": "Kladdene er private. Bare publiserte kommende hendelser vises i den offentlige kalenderen og på det levende kartet.",
+    "agendaTitle": "Kommende hendelser",
+    "noPublicEvents": "Ingen kommende hendelser er publisert akkurat nå.",
+    "emptyBoard": "Ingen hendelser for denne kommunen ennå.",
+    "createFailed": "Hendelsen kunne ikke opprettes",
+    "updateFailed": "Hendelsen kunne ikke oppdateres",
+    "createDraft": "Opprett utkast",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Kultur",
+      "sport": "Sport",
+      "market": "Marked",
+      "meeting": "Møte",
+      "festival": "Festival",
+      "other": "Annet"
+    },
+    "statuses": {
+      "draft": "Utkast",
+      "published": "Publisert",
+      "archived": "Arkivert"
+    }
+  },
   "team": {
     "title": "Team",
     "signInToManage": "Logg inn for å administrere kommunale brukere og roller.",
@@ -547,5 +609,123 @@
     "version": "Versjon",
     "viewport": "Visningsområde",
     "reference": "Referanse"
+  },
+  "alerts": {
+    "title": "Varsler",
+    "body": "Aktuelle varsler publisert av denne kommunen fra livekartet.",
+    "empty": "Ingen varsler er for øyeblikket publisert.",
+    "railLabel": "Varseldetaljer",
+    "listed": "Oppførte varsler",
+    "mapLink": "Vis på kartet"
+  },
+  "roads": {
+    "title": "Veistenginger",
+    "body": "Aktuelle veistenginger publisert av denne kommunen.",
+    "empty": "Ingen veistenginger er for øyeblikket publisert.",
+    "railLabel": "Detaljer om veistenging",
+    "listed": "Oppførte veistenginger",
+    "mapLink": "Vis på kartet"
+  },
+  "suggest": {
+    "title": "Rapporter et problem",
+    "body": "Klikk på kartet for å markere hvor problemet er, velg en kategori og send rapporten. Kommunale ansatte gjennomgår hver rapport før den vises på det offentlige kartet.",
+    "mapLabel": "Kart for å velge hvor problemet er",
+    "category": "Kategori",
+    "chooseCategory": "Velg en kategori",
+    "text": "Detaljer (valgfritt)",
+    "textHint": "Opptil 2000 tegn. Ikke oppgi personopplysninger.",
+    "website": "Nettsted",
+    "submit": "Send rapport",
+    "submitting": "Sender…",
+    "successTitle": "Rapport mottatt",
+    "successBody": "Takk. Referansen din er {reference}. Kommunale ansatte vil gjennomgå den før den vises på det offentlige kartet.",
+    "failed": "Rapporten kunne ikke sendes. Sjekk detaljene og prøv igjen.",
+    "rateLimited": "For mange rapporter fra denne tilkoblingen. Vent et minutt og prøv igjen.",
+    "railLabel": "Innbyggerapport",
+    "moderationLabel": "Moderering",
+    "moderationNote": "Ansattes gjennomgang før publisering",
+    "privacyLabel": "Personopplysninger",
+    "privacyNote": "Ingen opplysninger samles inn"
+  },
+  "services": {
+    "title": "Kommunale tjenester",
+    "body": "Én side per kommunale tjeneste: hva den gjør, og hvor du i dag kan bruke den i Civitas.",
+    "openRecords": "Sider i borgerregisteret",
+    "ficha": "Tjenesteblad",
+    "details": "Tjenestedetaljer",
+    "whatTitle": "Hva er denne tjenesten",
+    "todayTitle": "Slik kontakter du kommunen i dag",
+    "todayBody": "Denne tjenesten har ennå ikke en nettmodul i Civitas. Bruk kommunens publiserte kontaktopplysninger på forsiden, eller henvend deg personlig på kommunens servicetorg.",
+    "back": "Alle kommunale tjenester",
+    "unavailableTitle": "Tjenestebladet er ikke tilgjengelig",
+    "unavailableBody": "Denne tjenesten finnes ikke i den kommunale katalogen.",
+    "railLabel": "Tjenestedetaljer",
+    "listed": "Tjenester på listen",
+    "pulse": {
+      "civil_protection": "Sivilbeskyttelse",
+      "road_closure": "Veier og trafikk",
+      "event": "Arrangementer",
+      "budget_vote": "Budsjett og kommunestyre",
+      "suggestion": "Forslag og meldinger",
+      "environment": "Miljø"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Sivilbeskyttelse og beredskap",
+        "summary": "Varsler, branner, flom, tilfluktsrom og kommunens beredskapsplan."
+      },
+      "estradas-mobilidade": {
+        "title": "Veier, trafikk og mobilitet",
+        "summary": "Veisperringer, omkjøringer, kollektivtransport, parkering og sykkelveier."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Kommunalt politi og kontroll",
+        "summary": "Lokalt politiarbeid, trafikkstyring, gatebruk, støyregler og sikkerhet."
+      },
+      "eventos-cultura": {
+        "title": "Kultur, festivaler og turisme",
+        "summary": "Festivaler, konserter, markeder, museer, biblioteker og kulturarvsruter."
+      },
+      "educacao-juventude": {
+        "title": "Utdanning, sport og ungdom",
+        "summary": "Skoler, måltider, skoletransport, idrettsanlegg og ungdomsprogrammer."
+      },
+      "saude-bem-estar": {
+        "title": "Folkehelse og dyrevelferd",
+        "summary": "Helsetilbud, mattrygghet, skadedyrbekjempelse og dyreinternat."
+      },
+      "acao-social-habitacao": {
+        "title": "Sosiale tjenester og bolig",
+        "summary": "Familiestøtte, eldreomsorg, sosialbolig og inkludering i lokalsamfunnet."
+      },
+      "ambiente-residuos": {
+        "title": "Miljø, avfall og vann",
+        "summary": "Avfallsinnsamling, gatefeiing, parker, vann, skogbruk og luftkvalitet."
+      },
+      "urbanismo-obras": {
+        "title": "Byplanlegging, arealbruk og anlegg",
+        "summary": "Reguleringsplaner, byggetillatelser, tilsyn, adressering og kommunal grunn."
+      },
+      "sugestoes-311": {
+        "title": "Forslag og meldinger",
+        "summary": "Meld et problem, foreslå en forbedring og følg kommunens svar."
+      },
+      "inovacao-smart-city": {
+        "title": "Innovasjon, GIS og åpne data",
+        "summary": "Sanntidskartdata, geodata-lag, åpne data, tilgjengelighet og digital sikkerhet."
+      },
+      "orcamento-assembleia": {
+        "title": "Budsjett og kommunestyre",
+        "summary": "Kommunebudsjett, møteprotokoller og avstemninger i kommunestyret og innbyggerinvolvering."
+      },
+      "registo-atendimento": {
+        "title": "Folkeregister og servicesenter",
+        "summary": "Attester, registre, avtaler, arkiver og juridiske forhold."
+      },
+      "financas-taxas": {
+        "title": "Økonomi, skatt og lokal næring",
+        "summary": "Lokale skatter og avgifter, anskaffelser, næringsstøtte og lokal handel."
+      }
+    }
   }
 }

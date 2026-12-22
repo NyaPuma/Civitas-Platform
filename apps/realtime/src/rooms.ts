@@ -4,6 +4,7 @@ import type { WebSocket } from "ws";
 export interface SocketMeta {
   tenantId: string;
   userId: string;
+  anonymous: boolean;
   permissions: readonly string[];
   topics: Set<RealtimeTopic>;
   isAlive: boolean;

@@ -42,7 +42,10 @@
     "emergencyPhone": "Telèfon d'emergències",
     "publicEmail": "Correu electrònic públic",
     "website": "Lloc web",
-    "internalNotes": "Notes internes (mai públiques)"
+    "internalNotes": "Notes internes (mai públiques)",
+    "startsAt": "Inici",
+    "endsAt": "Fi",
+    "placeLabel": "Lloc"
   },
   "actions": {
     "saving": "S'està desant…",
@@ -69,7 +72,8 @@
     "offlineUpdates": "Actualitzacions en directe fora de línia - s'està reconnectant",
     "liveAvailability": "Disponibilitat en directe",
     "liveLayers": "Actualitzacions de capes en directe",
-    "liveAssessments": "Actualitzacions d'avaluacions en directe"
+    "liveAssessments": "Actualitzacions d'avaluacions en directe",
+    "liveMapUpdates": "Actualitzacions del mapa en viu"
   },
   "nav": {
     "home": "Inici",
@@ -87,7 +91,12 @@
     "platform": "Plataforma",
     "publicList": "Llista pública",
     "workspace": "Espai de treball",
-    "menu": "Menú"
+    "menu": "Menú",
+    "events": "Esdeveniments",
+    "alerts": "Alertes",
+    "roads": "Carreteres",
+    "suggest": "Notifica un problema",
+    "services": "Serveis"
   },
   "home": {
     "unknownMunicipalityHint": "Aquesta adreça no està vinculada a cap municipi. Comprova l'URL o contacta amb l'administrador municipal.",
@@ -143,6 +152,7 @@
       "fire": "Incendi",
       "flood": "Inundació",
       "roadAccident": "Accident de trànsit",
+      "roadClosure": "Tancament de via",
       "medical": "Mèdic",
       "hazmat": "Materials perillosos",
       "other": "Altres"
@@ -159,7 +169,22 @@
       "resolved": "Resolt"
     },
     "resourceAssigned": "Recurs assignat",
-    "resourceRemoved": "Recurs eliminat"
+    "resourceRemoved": "Recurs eliminat",
+    "sources": {
+      "staff": "Personal municipal",
+      "publicReport": "Informe ciutadà"
+    },
+    "reportCategories": {
+      "pothole": "Forat",
+      "lighting": "Enllumenat",
+      "waste": "Residus",
+      "signage": "Senyalització",
+      "vegetation": "Vegetació",
+      "obstacle": "Entrebanc",
+      "other": "Altres"
+    },
+    "pointMapLabel": "Mapa per triar la ubicació de l'incident",
+    "clearPoint": "Esborra el punt"
   },
   "resources": {
     "title": "Recursos",
@@ -296,6 +321,16 @@
       "failed": "Fallit"
     }
   },
+  "liveMap": {
+    "title": "Mapa en viu",
+    "body": "Avisos i tancaments publicats d'aquest municipi, actualitzats a mesura que succeeixen.",
+    "registerTitle": "Passa ara",
+    "noPins": "Ara mateix no hi ha res al mapa.",
+    "canvasLabel": "Mapa en viu interactiu. La llista al costat del mapa és l'alternativa accessible.",
+    "updatedAt": "Actualitzat {date} UTC",
+    "loadFailed": "No s'ha pogut carregar el mapa en viu ara mateix.",
+    "eventsTitle": "Propers esdeveniments"
+  },
   "territorial": {
     "title": "Avaluacions territorials",
     "signInToAnalyse": "Inicia la sessió per analitzar llocs de desenvolupament respecte de les capes i els riscos municipals.",
@@ -429,6 +464,33 @@
       "archived": "Arxivat"
     }
   },
+  "events": {
+    "title": "Agenda municipal d’esdeveniments",
+    "body": "Esdeveniments futurs publicats per aquest municipi.",
+    "boardTitle": "Tauler d’esdeveniments",
+    "boardBody": "Els esborranys són privats. Només els esdeveniments futurs publicats apareixen a l’agenda pública i al mapa en directe.",
+    "agendaTitle": "Propers esdeveniments",
+    "noPublicEvents": "No hi ha cap esdeveniment futur publicat en aquest moment.",
+    "emptyBoard": "Encara no hi ha esdeveniments en aquest municipi.",
+    "createFailed": "No s’ha pogut crear l’esdeveniment",
+    "updateFailed": "No s’ha pogut actualitzar l’esdeveniment",
+    "createDraft": "Crea un esborrany",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Cultura",
+      "sport": "Esport",
+      "market": "Mercat",
+      "meeting": "Reunió",
+      "festival": "Festival",
+      "other": "Altres"
+    },
+    "statuses": {
+      "draft": "Esborrany",
+      "published": "Publicat",
+      "archived": "Arxivat"
+    }
+  },
   "team": {
     "title": "Equip",
     "signInToManage": "Inicia la sessió per gestionar els usuaris i els rols municipals.",
@@ -547,5 +609,123 @@
     "version": "Versió",
     "viewport": "Àrea de visualització",
     "reference": "Referència"
+  },
+  "alerts": {
+    "title": "Alertes",
+    "body": "Alertes actuals publicades per aquest municipi des del mapa en directe.",
+    "empty": "Actualment no hi ha alertes publicades.",
+    "railLabel": "Detalls de l'alerta",
+    "listed": "Alertes llistades",
+    "mapLink": "Veure al mapa"
+  },
+  "roads": {
+    "title": "Tancaments de carreteres",
+    "body": "Tancaments de carreteres actuals publicats per aquest municipi.",
+    "empty": "Actualment no hi ha tancaments de carreteres publicats.",
+    "railLabel": "Detalls del tancament de carretera",
+    "listed": "Tancaments de carreteres llistats",
+    "mapLink": "Veure al mapa"
+  },
+  "suggest": {
+    "title": "Notifica un problema",
+    "body": "Feu clic al mapa per marcar on és el problema, trieu una categoria i envieu l'informe. El personal municipal revisa cada informe abans que aparegui al mapa públic.",
+    "mapLabel": "Mapa per triar la ubicació del problema",
+    "category": "Categoria",
+    "chooseCategory": "Trieu una categoria",
+    "text": "Detalls (opcional)",
+    "textHint": "Fins a 2000 caràcters. No inclogueu informació personal.",
+    "website": "Lloc web",
+    "submit": "Envia l'informe",
+    "submitting": "S'està enviant…",
+    "successTitle": "Informe rebut",
+    "successBody": "Gràcies. La vostra referència és {reference}. El personal municipal el revisarà abans que aparegui al mapa públic.",
+    "failed": "No s'ha pogut enviar l'informe. Comproveu les dades i torneu-ho a provar.",
+    "rateLimited": "Massa informes des d'aquesta connexió. Espereu un minut i torneu-ho a provar.",
+    "railLabel": "Informe ciutadà",
+    "moderationLabel": "Moderació",
+    "moderationNote": "Revisió del personal abans de la publicació",
+    "privacyLabel": "Dades personals",
+    "privacyNote": "No se'n recullen"
+  },
+  "services": {
+    "title": "Serveis municipals",
+    "body": "Una pàgina per servei municipal: què fa i on fer-lo servir avui a Civitas.",
+    "openRecords": "Pàgines del Registre Cívic",
+    "ficha": "Fitxa del servei",
+    "details": "Detalls del servei",
+    "whatTitle": "Què és aquest servei",
+    "todayTitle": "Com arribar a l'ajuntament avui",
+    "todayBody": "Aquest servei encara no té mòdul en línia a Civitas. Feu servir els contactes publicats de l'ajuntament a la pàgina inicial o l'oficina d'atenció municipal presencial.",
+    "back": "Tots els serveis municipals",
+    "unavailableTitle": "Fitxa del servei no disponible",
+    "unavailableBody": "Aquest servei no és al directori municipal.",
+    "railLabel": "Detalls del servei",
+    "listed": "Serveis llistats",
+    "pulse": {
+      "civil_protection": "Protecció civil",
+      "road_closure": "Carreteres i trànsit",
+      "event": "Esdeveniments",
+      "budget_vote": "Pressupost i assemblea",
+      "suggestion": "Suggeriments i avisos",
+      "environment": "Medi ambient"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Protecció civil i emergències",
+        "summary": "Avisos, incendis, inundacions, refugis i el pla municipal d'emergència."
+      },
+      "estradas-mobilidade": {
+        "title": "Carreteres, trànsit i mobilitat",
+        "summary": "Talls de carretera, desviaments, transport públic, aparcament i carrils bici."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Policia municipal i inspecció",
+        "summary": "Policia de proximitat, control del trànsit, ocupació de la via pública, normes de soroll i seguretat."
+      },
+      "eventos-cultura": {
+        "title": "Cultura, festivals i turisme",
+        "summary": "Festivals, concerts, mercats, museus, biblioteques i rutes patrimonials."
+      },
+      "educacao-juventude": {
+        "title": "Educació, esport i joventut",
+        "summary": "Escoles, menjadors, transport escolar, equipaments esportius i programes juvenils."
+      },
+      "saude-bem-estar": {
+        "title": "Salut pública i benestar animal",
+        "summary": "Equipaments de salut, seguretat alimentària, control de plagues i servei de gossera."
+      },
+      "acao-social-habitacao": {
+        "title": "Serveis socials i habitatge",
+        "summary": "Suport a les famílies, atenció a la gent gran, habitatge social i inclusió comunitària."
+      },
+      "ambiente-residuos": {
+        "title": "Medi ambient, residus i aigua",
+        "summary": "Recollida de residus, neteja de carrers, parcs, aigua, silvicultura i qualitat de l'aire."
+      },
+      "urbanismo-obras": {
+        "title": "Urbanisme, planejament i obres",
+        "summary": "Planejament, llicències d'obra, inspeccions, numeració i patrimoni municipal."
+      },
+      "sugestoes-311": {
+        "title": "Suggeriments i avisos",
+        "summary": "Informeu d'un problema, proposeu una millora i seguiu la resposta municipal."
+      },
+      "inovacao-smart-city": {
+        "title": "Innovació, SIG i dades obertes",
+        "summary": "Dades del mapa en directe, capes geoespacials, dades obertes, accessibilitat i seguretat digital."
+      },
+      "orcamento-assembleia": {
+        "title": "Pressupost i assemblea municipal",
+        "summary": "Pressupost municipal, actes i votacions de l'assemblea i participació ciutadana."
+      },
+      "registo-atendimento": {
+        "title": "Registre civil i oficina d'atenció",
+        "summary": "Certificats, registres, cites, arxius i qüestions jurídiques."
+      },
+      "financas-taxas": {
+        "title": "Finances, taxes i economia local",
+        "summary": "Impostos i taxes locals, contractació pública, suport a empreses i comerç local."
+      }
+    }
   }
 }

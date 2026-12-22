@@ -42,7 +42,10 @@
     "emergencyPhone": "Ārkārtas tālrunis",
     "publicEmail": "Publiskais e-pasts",
     "website": "Tīmekļa vietne",
-    "internalNotes": "Iekšējās piezīmes (nekad publiskas)"
+    "internalNotes": "Iekšējās piezīmes (nekad publiskas)",
+    "startsAt": "Sākums",
+    "endsAt": "Beigas",
+    "placeLabel": "Vieta"
   },
   "actions": {
     "saving": "Saglabā…",
@@ -69,7 +72,8 @@
     "offlineUpdates": "Tiešraides atjauninājumi bezsaistē – atkārtoti savienojas",
     "liveAvailability": "Tiešsaistes pieejamības atjauninājumi",
     "liveLayers": "Tiešsaistes slāņu atjauninājumi",
-    "liveAssessments": "Tiešsaistes novērtējumu atjauninājumi"
+    "liveAssessments": "Tiešsaistes novērtējumu atjauninājumi",
+    "liveMapUpdates": "Tiešraides kartes atjauninājumi"
   },
   "nav": {
     "home": "Sākums",
@@ -87,7 +91,12 @@
     "platform": "Platforma",
     "publicList": "Publiskais saraksts",
     "workspace": "Darbvieta",
-    "menu": "Izvēlne"
+    "menu": "Izvēlne",
+    "events": "Pasākumi",
+    "alerts": "Brīdinājumi",
+    "roads": "Ceļi",
+    "suggest": "Ziņot par problēmu",
+    "services": "Pakalpojumi"
   },
   "home": {
     "unknownMunicipalityHint": "Šī adrese nav saistīta ar nevienu pašvaldību. Pārbaudiet URL vai sazinieties ar pašvaldības administratoru.",
@@ -143,6 +152,7 @@
       "fire": "Ugunsgrēks",
       "flood": "Plūdi",
       "roadAccident": "Ceļu satiksmes negadījums",
+      "roadClosure": "Ceļa slēgšana",
       "medical": "Medicīnisks",
       "hazmat": "Bīstamās vielas",
       "other": "Cits"
@@ -159,7 +169,22 @@
       "resolved": "Atrisināts"
     },
     "resourceAssigned": "Resurss piešķirts",
-    "resourceRemoved": "Resurss noņemts"
+    "resourceRemoved": "Resurss noņemts",
+    "sources": {
+      "staff": "Pašvaldības darbinieki",
+      "publicReport": "Pilsoņa ziņojums"
+    },
+    "reportCategories": {
+      "pothole": "Bedre ceļā",
+      "lighting": "Apgaismojums",
+      "waste": "Atkritumi",
+      "signage": "Zīmes",
+      "vegetation": "Veģetācija",
+      "obstacle": "Šķērslis",
+      "other": "Cits"
+    },
+    "pointMapLabel": "Karte incidenta vietas izvēlei",
+    "clearPoint": "Notīrīt punktu"
   },
   "resources": {
     "title": "Resursi",
@@ -296,6 +321,16 @@
       "failed": "Neizdevās"
     }
   },
+  "liveMap": {
+    "title": "Tiešraides karte",
+    "body": "Šīs pašvaldības publicētie brīdinājumi un slēgšanas, atjauninās notikumu gaitā.",
+    "registerTitle": "Notiek tagad",
+    "noPins": "Pašlaik kartē nekas netiek rādīts.",
+    "canvasLabel": "Interaktīva tiešraides karte. Karte blakus esošais saraksts ir pieejamā alternatīva.",
+    "updatedAt": "Atjaunināts {date} UTC",
+    "loadFailed": "Tiešraides karti šobrīd neizdevās ielādēt.",
+    "eventsTitle": "Gaidāmie pasākumi"
+  },
   "territorial": {
     "title": "Teritoriālie novērtējumi",
     "signInToAnalyse": "Pierakstieties, lai analizētu attīstības objektus pret pašvaldības slāņiem un riskiem.",
@@ -429,6 +464,33 @@
       "archived": "Arhivēts"
     }
   },
+  "events": {
+    "title": "Pašvaldības pasākumu kalendārs",
+    "body": "Šīs pašvaldības publicētie gaidāmie pasākumi.",
+    "boardTitle": "Pasākumu dēlis",
+    "boardBody": "Melnraksti ir privāti. Tikai publicētie gaidāmie pasākumi parādās publiskajā kalendārā un tiešraides kartē.",
+    "agendaTitle": "Gaidāmie pasākumi",
+    "noPublicEvents": "Pašlaik nav publicētu gaidāmo pasākumu.",
+    "emptyBoard": "Šai pašvaldībai vēl nav pasākumu.",
+    "createFailed": "Pasākumu neizdevās izveidot",
+    "updateFailed": "Pasākumu neizdevās atjaunināt",
+    "createDraft": "Izveidot melnrakstu",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Kultūra",
+      "sport": "Sports",
+      "market": "Tirgus",
+      "meeting": "Tikšanās",
+      "festival": "Festivāls",
+      "other": "Cits"
+    },
+    "statuses": {
+      "draft": "Melnraksts",
+      "published": "Publicēts",
+      "archived": "Arhivēts"
+    }
+  },
   "team": {
     "title": "Komanda",
     "signInToManage": "Pierakstieties, lai pārvaldītu pašvaldības lietotājus un lomas.",
@@ -547,5 +609,123 @@
     "version": "Versija",
     "viewport": "Skats",
     "reference": "Atsauce"
+  },
+  "alerts": {
+    "title": "Brīdinājumi",
+    "body": "Pašvaldības publiskotie pašreizējie brīdinājumi no tiešraides kartes.",
+    "empty": "Pašlaik nav publicētu brīdinājumu.",
+    "railLabel": "Brīdinājuma informācija",
+    "listed": "Uzskaitītie brīdinājumi",
+    "mapLink": "Skatīt kartē"
+  },
+  "roads": {
+    "title": "Ceļu slēgumi",
+    "body": "Pašvaldības publiskotie pašreizējie ceļu slēgumi.",
+    "empty": "Pašlaik nav publicētu ceļu slēgumu.",
+    "railLabel": "Ceļa slēguma informācija",
+    "listed": "Uzskaitītie ceļu slēgumi",
+    "mapLink": "Skatīt kartē"
+  },
+  "suggest": {
+    "title": "Ziņot par problēmu",
+    "body": "Noklikšķiniet uz kartes, lai atzīmētu, kur ir problēma, izvēlieties kategoriju un nosūtiet ziņojumu. Pašvaldības darbinieki izskata katru ziņojumu, pirms tas parādās publiskajā kartē.",
+    "mapLabel": "Karte problēmas vietas izvēlei",
+    "category": "Kategorija",
+    "chooseCategory": "Izvēlieties kategoriju",
+    "text": "Informācija (neobligāti)",
+    "textHint": "Līdz 2000 rakstzīmēm. Neiekļaujiet personas informāciju.",
+    "website": "Tīmekļa vietne",
+    "submit": "Nosūtīt ziņojumu",
+    "submitting": "Sūta…",
+    "successTitle": "Ziņojums saņemts",
+    "successBody": "Paldies. Jūsu atsauce ir {reference}. Pašvaldības darbinieki to izskatīs, pirms tā parādīsies publiskajā kartē.",
+    "failed": "Ziņojumu neizdevās nosūtīt. Pārbaudiet informāciju un mēģiniet vēlreiz.",
+    "rateLimited": "Pārāk daudz ziņojumu no šī savienojuma. Pagaidiet minūti un mēģiniet vēlreiz.",
+    "railLabel": "Pilsoņa ziņojums",
+    "moderationLabel": "Moderācija",
+    "moderationNote": "Darbinieku pārbaude pirms publicēšanas",
+    "privacyLabel": "Personas dati",
+    "privacyNote": "Netiek vākti nekādi dati"
+  },
+  "services": {
+    "title": "Pašvaldības pakalpojumi",
+    "body": "Viena lapa katram pašvaldības pakalpojumam: ko tas dara un kur to šodien var sakārtot Civitas.",
+    "openRecords": "Pilsonības reģistra lapas",
+    "ficha": "Pakalpojuma lapa",
+    "details": "Pakalpojuma informācija",
+    "whatTitle": "Kas ir šis pakalpojums",
+    "todayTitle": "Kā šodien sazināties ar pašvaldību",
+    "todayBody": "Šim pakalpojumam Civitas vēl nav tiešsaistes moduļa. Izmantojiet sākumlapā publicētos pašvaldības kontaktus vai vērsieties klātienē pašvaldības klientu apkalpošanas centrā.",
+    "back": "Visi pašvaldības pakalpojumi",
+    "unavailableTitle": "Pakalpojuma lapa nav pieejama",
+    "unavailableBody": "Šis pakalpojums nav pašvaldības katalogā.",
+    "railLabel": "Pakalpojuma informācija",
+    "listed": "Uzskaitītie pakalpojumi",
+    "pulse": {
+      "civil_protection": "Civilā aizsardzība",
+      "road_closure": "Ceļi un satiksme",
+      "event": "Pasākumi",
+      "budget_vote": "Budžets un dome",
+      "suggestion": "Ierosinājumi un ziņojumi",
+      "environment": "Vide"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Civilā aizsardzība un ārkārtas situācijas",
+        "summary": "Brīdinājumi, ugunsgrēki, plūdi, patvertnes un pašvaldības ārkārtas situāciju plāns."
+      },
+      "estradas-mobilidade": {
+        "title": "Ceļi, satiksme un mobilitāte",
+        "summary": "Ceļu slēgšana, apbraucamie ceļi, sabiedriskais transports, stāvvietas un veloceļi."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Pašvaldības policija un kontrole",
+        "summary": "Vietējā policija, satiksmes kontrole, ielu aizņemšana, trokšņu noteikumi un drošība."
+      },
+      "eventos-cultura": {
+        "title": "Kultūra, festivāli un tūisms",
+        "summary": "Festivāli, koncerti, tirdziņi, muzeji, bibliotēkas un mantojuma maršruti."
+      },
+      "educacao-juventude": {
+        "title": "Izglītība, sports un jaunatne",
+        "summary": "Skolas, ēdināšana, skolu transports, sporta būves un jaunatnes programmas."
+      },
+      "saude-bem-estar": {
+        "title": "Sabiedrības veselība un dzīvnieku labturība",
+        "summary": "Veselības iestādes, pārtikas drošība, kaitēkļu apkarošana un dzīvnieku patversmes pakalpojums."
+      },
+      "acao-social-habitacao": {
+        "title": "Sociālā aprūpe un mājoklis",
+        "summary": "Atbalsts ģimenēm, senioru aprūpe, sociālais mājoklis un iekļaušanās kopienā."
+      },
+      "ambiente-residuos": {
+        "title": "Vide, atkritumi un ūdens",
+        "summary": "Atkritumu savākšana, ielu tīrīšana, parki, ūdens, mežsaimniecība un gaisa kvalitāte."
+      },
+      "urbanismo-obras": {
+        "title": "Pilsētplānošana, zonējums un būvdarbi",
+        "summary": "Zonējuma plāni, būvatļaujas, pārbaudes, adresācija un pašvaldības zeme."
+      },
+      "sugestoes-311": {
+        "title": "Ierosinājumi un ziņojumi",
+        "summary": "Ziņojiet par problēmu, ierosiniet uzlabojumu un sekojiet pašvaldības atbildei."
+      },
+      "inovacao-smart-city": {
+        "title": "Inovācijas, GIS un atvērtie dati",
+        "summary": "Tiešsaistes kartes dati, ģeotelpiskie slāņi, atvērtie dati, pieejamība un digitālā drošība."
+      },
+      "orcamento-assembleia": {
+        "title": "Budžets un pašvaldības dome",
+        "summary": "Pašvaldības budžets, domes protokoli un balsojumi un iedzīvotāju līdzdalība."
+      },
+      "registo-atendimento": {
+        "title": "Dzimtsarakstu nodaļa un klientu apkalpošana",
+        "summary": "Apliecības, reģistri, pieraksti, arhīvi un juridiskie jautājumi."
+      },
+      "financas-taxas": {
+        "title": "Finanses, nodokļi un vietējā ekonomika",
+        "summary": "Vietējie nodokļi un nodevas, iepirkumi, uzņēmējdarbības atbalsts un vietējā tirdzniecība."
+      }
+    }
   }
 }

@@ -42,7 +42,10 @@
     "emergencyPhone": "Telefoni i urgjencës",
     "publicEmail": "Email publik",
     "website": "Faqja e internetit",
-    "internalNotes": "Shënime të brendshme (kurrë publike)"
+    "internalNotes": "Shënime të brendshme (kurrë publike)",
+    "startsAt": "Fillimi",
+    "endsAt": "Mbarimi",
+    "placeLabel": "Vendi"
   },
   "actions": {
     "saving": "Po ruhet…",
@@ -69,7 +72,8 @@
     "offlineUpdates": "Përditësimet në kohë reale janë jashtë linje – po rilidhet",
     "liveAvailability": "Përditësime të disponueshmërisë në kohë reale",
     "liveLayers": "Përditësime të shtresave në kohë reale",
-    "liveAssessments": "Përditësime të vlerësimeve në kohë reale"
+    "liveAssessments": "Përditësime të vlerësimeve në kohë reale",
+    "liveMapUpdates": "Përditësimet e hartës së drejtpërdrejtë"
   },
   "nav": {
     "home": "Kryefaqja",
@@ -87,7 +91,12 @@
     "platform": "Platforma",
     "publicList": "Lista publike",
     "workspace": "Hapësira e punës",
-    "menu": "Menuja"
+    "menu": "Menuja",
+    "events": "Ngjarje",
+    "alerts": "Njoftime",
+    "roads": "Rrugë",
+    "suggest": "Raporto një problem",
+    "services": "Shërbimet"
   },
   "home": {
     "unknownMunicipalityHint": "Kjo adresë nuk është e lidhur me ndonjë bashki. Kontrolloni URL-në ose kontaktoni administratorin e bashkisë.",
@@ -143,6 +152,7 @@
       "fire": "Zjarr",
       "flood": "Përmbytje",
       "roadAccident": "Aksident rrugor",
+      "roadClosure": "Mbyllja e rrugës",
       "medical": "Mjekësor",
       "hazmat": "Materiale të rrezikshme",
       "other": "Tjetër"
@@ -159,7 +169,22 @@
       "resolved": "Zgjidhur"
     },
     "resourceAssigned": "Burimi u caktua",
-    "resourceRemoved": "Burimi u hoq"
+    "resourceRemoved": "Burimi u hoq",
+    "sources": {
+      "staff": "Stafi bashkiak",
+      "publicReport": "Raport i qytetarit"
+    },
+    "reportCategories": {
+      "pothole": "Gropë në rrugë",
+      "lighting": "Ndriçim",
+      "waste": "Mbeturina",
+      "signage": "Sinjalistikë",
+      "vegetation": "Bimësi",
+      "obstacle": "Pengesë",
+      "other": "Tjetër"
+    },
+    "pointMapLabel": "Hartë për zgjedhjen e vendndodhjes së incidentit",
+    "clearPoint": "Pastro pikën"
   },
   "resources": {
     "title": "Burimet",
@@ -296,6 +321,16 @@
       "failed": "Dështuar"
     }
   },
+  "liveMap": {
+    "title": "Harta e drejtpërdrejtë",
+    "body": "Paralajmërimet dhe mbylljet e publikuara të kësaj komune, përditësohen ndërsa ndodhin.",
+    "registerTitle": "Po ndodh tani",
+    "noPins": "Momentalisht nuk shfaqet asgjë në hartë.",
+    "canvasLabel": "Hartë interaktive e drejtpërdrejtë. Lista pranë hartës është alternativa e aksesueshme.",
+    "updatedAt": "Përditësuar {date} UTC",
+    "loadFailed": "Harta e drejtpërdrejtë nuk u ngarkua dot në këtë moment.",
+    "eventsTitle": "Ngjarjet e ardhshme"
+  },
   "territorial": {
     "title": "Vlerësime territoriale",
     "signInToAnalyse": "Hyni për të analizuar zonat e zhvillimit kundrejt shtresave dhe rreziqeve bashkiake.",
@@ -429,6 +464,33 @@
       "archived": "Arkivuar"
     }
   },
+  "events": {
+    "title": "Agjenda e ngjarjeve bashkiake",
+    "body": "Ngjarjet e ardhshme të publikuara nga kjo komunë.",
+    "boardTitle": "Tabela e ngjarjeve",
+    "boardBody": "Draftet janë private. Vetëm ngjarjet e ardhshme të publikuara shfaqen në agjendën publike dhe në hartën direkte.",
+    "agendaTitle": "Ngjarjet e ardhshme",
+    "noPublicEvents": "Aktualisht nuk ka ngjarje të ardhshme të publikuara.",
+    "emptyBoard": "Ende nuk ka ngjarje për këtë komunë.",
+    "createFailed": "Ngjarja nuk mund të krijohej",
+    "updateFailed": "Ngjarja nuk mund të përditësohej",
+    "createDraft": "Krijo skicë",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Kulturë",
+      "sport": "Sport",
+      "market": "Treg",
+      "meeting": "Takim",
+      "festival": "Festival",
+      "other": "Tjetër"
+    },
+    "statuses": {
+      "draft": "Skicë",
+      "published": "Publikuar",
+      "archived": "Arkivuar"
+    }
+  },
   "team": {
     "title": "Ekipi",
     "signInToManage": "Hyni për të menaxhuar përdoruesit dhe rolet bashkiake.",
@@ -547,5 +609,123 @@
     "version": "Versioni",
     "viewport": "Pamja",
     "reference": "Referenca"
+  },
+  "alerts": {
+    "title": "Njoftime",
+    "body": "Njoftime aktuale të publikuara nga kjo komunë nga harta drejtpërdrejt.",
+    "empty": "Aktualisht nuk ka njoftime të publikuara.",
+    "railLabel": "Detajet e njoftimit",
+    "listed": "Njoftimet e listuara",
+    "mapLink": "Shiko në hartë"
+  },
+  "roads": {
+    "title": "Mbyllje rrugësh",
+    "body": "Mbyllje aktuale rrugësh të publikuara nga kjo komunë.",
+    "empty": "Aktualisht nuk ka mbyllje rrugësh të publikuara.",
+    "railLabel": "Detajet e mbylljes së rrugës",
+    "listed": "Mbylljet e listuara të rrugëve",
+    "mapLink": "Shiko në hartë"
+  },
+  "suggest": {
+    "title": "Raporto një problem",
+    "body": "Klikoni në hartë për të shënuar vendndodhjen e problemit, zgjidhni një kategori dhe dërgoni raportin. Stafi bashkiak shqyrton çdo raport përpara se ai të shfaqet në hartën publike.",
+    "mapLabel": "Hartë për zgjedhjen e vendndodhjes së problemit",
+    "category": "Kategoria",
+    "chooseCategory": "Zgjidhni një kategori",
+    "text": "Detaje (opsionale)",
+    "textHint": "Deri në 2000 karaktere. Mos përfshini të dhëna personale.",
+    "website": "Faqja e internetit",
+    "submit": "Dërgo raportin",
+    "submitting": "Po dërgohet…",
+    "successTitle": "Raporti u prit",
+    "successBody": "Faleminderit. Referenca juaj është {reference}. Stafi bashkiak do ta shqyrtojë përpara se ai të shfaqet në hartën publike.",
+    "failed": "Raporti nuk mund të dërgohej. Kontrolloni detajet dhe provoni përsëri.",
+    "rateLimited": "Shumë raporte nga kjo lidhje. Prisni një minutë dhe provoni përsëri.",
+    "railLabel": "Raport i qytetarit",
+    "moderationLabel": "Moderim",
+    "moderationNote": "Shqyrtim nga stafi përpara publikimit",
+    "privacyLabel": "Të dhëna personale",
+    "privacyNote": "Nuk mblidhen"
+  },
+  "services": {
+    "title": "Shërbimet komunale",
+    "body": "Një faqe për çdo shërbim komunal: çfarë bën dhe ku mund ta kryeni sot në Civitas.",
+    "openRecords": "Faqet e Regjistrit Civil",
+    "ficha": "Fleta e shërbimit",
+    "details": "Detajet e shërbimit",
+    "whatTitle": "Çfarë është ky shërbim",
+    "todayTitle": "Si të kontaktoni komunën sot",
+    "todayBody": "Ky shërbim nuk ka ende modul online në Civitas. Përdorni kontaktet e publikuara të komunës në faqen kryesore ose paraqituni personalisht në sportelin e shërbimeve komunale.",
+    "back": "Të gjitha shërbimet komunale",
+    "unavailableTitle": "Fleta e shërbimit nuk është e disponueshme",
+    "unavailableBody": "Ky shërbim nuk është në drejtorinë komunale.",
+    "railLabel": "Detajet e shërbimit",
+    "listed": "Shërbimet e listuara",
+    "pulse": {
+      "civil_protection": "Mbrojtja civile",
+      "road_closure": "Rrugët dhe trafiku",
+      "event": "Ngjarjet",
+      "budget_vote": "Buxheti dhe këshilli",
+      "suggestion": "Sugjerimet dhe raportimet",
+      "environment": "Mjedisi"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Mbrojtja civile dhe urgjencat",
+        "summary": "Alarmet, zjarret, përmbytjet, strehimoret dhe plani komunal i urgjencës."
+      },
+      "estradas-mobilidade": {
+        "title": "Rrugët, trafiku dhe lëvizshmëria",
+        "summary": "Mbylljet e rrugëve, devijimet, transporti publik, parkimi dhe korsitë e biçikletave."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Policia komunale dhe inspektimi",
+        "summary": "Policimi lokal, kontrolli i trafikut, zëniet e hapësirës publike, rregullat e zhurmës dhe siguria."
+      },
+      "eventos-cultura": {
+        "title": "Kultura, festivalet dhe turizmi",
+        "summary": "Festivalet, koncertet, tregjet, muzetë, bibliotekat dhe shtigjet e trashëgimisë."
+      },
+      "educacao-juventude": {
+        "title": "Arsimi, sporti dhe të rinjtë",
+        "summary": "Shkollat, ushqimi, transporti shkollor, objektet sportive dhe programet për të rinjtë."
+      },
+      "saude-bem-estar": {
+        "title": "Shëndeti publik dhe mirëqenia e kafshëve",
+        "summary": "Institucionet shëndetësore, siguria e ushqimit, kontrolli i dëmtuesve dhe shërbimi i strehimit të kafshëve."
+      },
+      "acao-social-habitacao": {
+        "title": "Kujdesi social dhe banesat",
+        "summary": "Mbështetja e familjeve, kujdesi për të moshuarit, banesat sociale dhe përfshirja në komunitet."
+      },
+      "ambiente-residuos": {
+        "title": "Mjedisi, mbeturinat dhe uji",
+        "summary": "Grumbullimi i mbeturinave, pastrimi i rrugëve, parqet, uji, pylltaria dhe cilësia e ajrit."
+      },
+      "urbanismo-obras": {
+        "title": "Urbanistika, planifikimi dhe punimet",
+        "summary": "Planet e zonimit, lejet e ndërtimit, inspektimet, adresimi dhe tokat komunale."
+      },
+      "sugestoes-311": {
+        "title": "Sugjerimet dhe raportimet",
+        "summary": "Raportoni një problem, sugjeroni një përmirësim dhe ndiqni përgjigjen e komunës."
+      },
+      "inovacao-smart-city": {
+        "title": "Inovacioni, GIS dhe të dhënat e hapura",
+        "summary": "Të dhënat e hartës në kohë reale, shtresat gjeohapësinore, të dhënat e hapura, aksesueshmëria dhe siguria digjitale."
+      },
+      "orcamento-assembleia": {
+        "title": "Buxheti dhe këshilli komunal",
+        "summary": "Buxheti komunal, procesverbalet dhe votimet e këshillit dhe pjesëmarrja e qytetarëve."
+      },
+      "registo-atendimento": {
+        "title": "Regjistri civil dhe sporteli i shërbimit",
+        "summary": "Certifikatat, regjistrat, takimet, arkivat dhe çështjet ligjore."
+      },
+      "financas-taxas": {
+        "title": "Financat, taksat dhe ekonomia lokale",
+        "summary": "Taksat dhe tarifat lokale, prokurimet, mbështetja e biznesit dhe tregtia lokale."
+      }
+    }
   }
 }

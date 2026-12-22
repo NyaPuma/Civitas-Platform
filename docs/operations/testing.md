@@ -14,6 +14,7 @@ Vitest owns unit and component tests; Playwright owns the browser tests under
 | `npm run check` | `typecheck` + `lint` + `test` | As for `npm test` |
 | `npm run build` | Production build of every workspace | Installed dependencies |
 | `npm run e2e -w @civitas/web` | Playwright browser tests | Full stack, seed data and `SEED_ADMIN_PASSWORD` |
+| `npm run e2e -w @civitas/web -- e2e/live-map.spec.ts` | Live map, pulse and reduced motion, 390 px, services directory | Full stack, seed data and `SEED_ADMIN_PASSWORD` |
 | `npm run e2e -w @civitas/web -- e2e/a11y.spec.ts` | Axe scans and the workspace keyboard walk | Full stack, seed data and `SEED_ADMIN_PASSWORD` |
 | `npm run e2e -w @civitas/web -- e2e/visual.spec.ts` | Visual regression matrix | Full stack, seed data, `SEED_ADMIN_PASSWORD` and the Linux baselines |
 
@@ -48,6 +49,24 @@ npm run dev             # or npm run compose:up for containers
   worker and needs the web app plus every service it calls. The branding spec
   runs serially with a 180 s per-test timeout because Next.js compiles routes
   on first hit.
+
+### PostGIS on an existing volume
+
+The PostgreSQL image ships PostGIS and the init script runs
+`CREATE EXTENSION IF NOT EXISTS postgis` for every database that stores
+geometry (`infra/postgres/init/01-roles-and-databases.sql`). The init script
+only runs on an empty volume, and the migrator roles cannot install
+extensions, so an existing `postgres-data` volume needs it provisioned once as
+the superuser:
+
+```bash
+for db in civitas_operations civitas_operations_test civitas_content civitas_content_test; do
+  docker compose exec -T postgres psql -U postgres -d "$db" \
+    -c 'CREATE EXTENSION IF NOT EXISTS postgis;'
+done
+```
+
+The geospatial databases already had PostGIS before this phase.
 
 ## Seeded tenants
 
@@ -147,6 +166,33 @@ workspace at 390×844) and the portal in `pt-PT`, `de-DE`, `ar-AE`, `fa-IR` and
 and removes them afterwards, so unrelated development data never reaches a
 capture. Baselines are committed for Linux only, the CI platform; a local run on
 another platform will differ and must not update them.
+
+## Live map and municipal services coverage
+
+The live map, the public service pages, anonymous reports and the events
+agenda are covered at every level:
+
+| Layer | File | What it proves |
+|---|---|---|
+| Web unit | `apps/web/src/lib/public-pins.test.ts` | Severity-to-pulse mapping (critical/high only), resolved and out-of-range pins dropped, the flattened projection shape, static event pins |
+| Contracts unit | `packages/contracts/test/incidents.test.ts` | Geometry bounds, `road_closure`, source and report category, public pin and report schemas |
+| Contracts unit | `packages/contracts/test/realtime.test.ts` | `public-map` is a known topic and its notification carries no payload |
+| Operations integration | `apps/operations/test/integration/incidents.test.ts` | Geometry persisted and returned, staff pins public, a report hidden until accepted and gone after resolve, cross-tenant absence, unknown host 404, stale version 409 |
+| Operations integration | `apps/operations/test/integration/public-reports.test.ts` | Anonymous report creates a moderated incident, unknown host 404, a burst is 429 before insert, a rotated forwarded address still hits the tenant cap, a honeypot writes nothing |
+| Content integration | `apps/content/test/integration/events.test.ts` | Event CRUD with `content:write`, public list of published upcoming events by host, drafts and expired events absent, cross-tenant isolation |
+| Realtime integration | `apps/realtime/test/integration/gateway.test.ts` | Anonymous host-scoped connection limited to `public-map`, separate quota, tenant-scoped hints, authenticated behaviour unchanged |
+| Worker | `apps/worker/test/unit/topics.test.ts`, `apps/worker/test/integration/projection.test.ts` | Located incident hints forwarded to `public-map`, unlocated ones not |
+| Browser | `apps/web/e2e/live-map.spec.ts` | A staff pin pulses on the anonymous portal without reload and disappears on resolve, the workspace shows the same layer, reduced motion stops the ring, no overflow at 390 px, a secretariat links to its service page |
+| Browser | `apps/web/e2e/services.spec.ts` | `/alerts` and `/roads` show only the public located projection: no title, description or place text leaks, and roads lists closures only |
+| Browser | `apps/web/e2e/suggest.spec.ts` | A citizen reports in `pt-PT` by clicking the map; the staff API shows canonical stored values; the pending pin stays out of the projection; an unknown host fails closed |
+| Browser | `apps/web/e2e/events.spec.ts` | Creating and publishing an event shows it in the agenda and as a static pin |
+
+Three environment values bound anonymous traffic:
+`PUBLIC_REPORT_RATE_LIMIT_PER_MINUTE` (default 10, per tenant+IP),
+`PUBLIC_REPORT_GLOBAL_RATE_LIMIT_PER_MINUTE` (default 120, per tenant across
+all IPs, so a rotated forwarded address cannot bypass the limiter) and
+`REALTIME_ANON_MAX_CONNECTIONS_PER_TENANT` (default 200). The live-map browser specs need the full stack and seed data,
+like the other signed-in suites.
 
 ## Translation caveat
 

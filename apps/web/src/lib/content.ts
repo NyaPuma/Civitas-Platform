@@ -1,8 +1,11 @@
 import { headers } from "next/headers";
 import type {
   Document,
+  EventItem,
   ListDocumentsResponse,
+  ListEventsResponse,
   ListPublicDocumentsResponse,
+  ListPublicEventsResponse,
   ListNoticesResponse,
   ListPublicNoticesResponse,
   Notice,
@@ -39,6 +42,42 @@ export async function fetchNotices(accessToken: string): Promise<Notice[]> {
     });
     if (!response.ok) return [];
     return ((await response.json()) as ListNoticesResponse).items;
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Public read path: no credential. The tenant is resolved by the content
+ * service from the forwarded host; only published, not-yet-ended events
+ * come back (drafts never, expired events gone).
+ */
+export async function fetchPublicEvents(): Promise<ListPublicEventsResponse> {
+  const requestHeaders = await headers();
+  const host =
+    requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "";
+  try {
+    const response = await fetch(`${contentUrl()}/public/events`, {
+      headers: { "x-forwarded-host": host },
+      cache: "no-store",
+      signal: AbortSignal.timeout(2_000),
+    });
+    if (!response.ok) return { tenantName: "", items: [] };
+    return (await response.json()) as ListPublicEventsResponse;
+  } catch {
+    return { tenantName: "", items: [] };
+  }
+}
+
+export async function fetchEvents(accessToken: string): Promise<EventItem[]> {
+  try {
+    const response = await fetch(`${contentUrl()}/events`, {
+      headers: { authorization: `Bearer ${accessToken}` },
+      cache: "no-store",
+      signal: AbortSignal.timeout(2_000),
+    });
+    if (!response.ok) return [];
+    return ((await response.json()) as ListEventsResponse).items;
   } catch {
     return [];
   }

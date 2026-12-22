@@ -42,7 +42,10 @@
     "emergencyPhone": "Segélyhívó telefonszám",
     "publicEmail": "Nyilvános e-mail",
     "website": "Weboldal",
-    "internalNotes": "Belső megjegyzések (soha nem nyilvános)"
+    "internalNotes": "Belső megjegyzések (soha nem nyilvános)",
+    "startsAt": "Kezdés",
+    "endsAt": "Vége",
+    "placeLabel": "Helyszín"
   },
   "actions": {
     "saving": "Mentés…",
@@ -69,7 +72,8 @@
     "offlineUpdates": "Élő frissítések kapcsolat nélkül – újracsatlakozás",
     "liveAvailability": "Élő elérhetőségi frissítések",
     "liveLayers": "Élő rétegfrissítések",
-    "liveAssessments": "Élő értékelési frissítések"
+    "liveAssessments": "Élő értékelési frissítések",
+    "liveMapUpdates": "Élő térkép frissítései"
   },
   "nav": {
     "home": "Kezdőlap",
@@ -87,7 +91,12 @@
     "platform": "Platform",
     "publicList": "Nyilvános lista",
     "workspace": "Munkaterület",
-    "menu": "Menü"
+    "menu": "Menü",
+    "events": "Események",
+    "alerts": "Riasztások",
+    "roads": "Utak",
+    "suggest": "Hiba bejelentése",
+    "services": "Szolgáltatások"
   },
   "home": {
     "unknownMunicipalityHint": "Ez a cím nincs önkormányzathoz társítva. Ellenőrizze az URL-t, vagy forduljon az önkormányzati adminisztrátorhoz.",
@@ -143,6 +152,7 @@
       "fire": "Tűz",
       "flood": "Árvíz",
       "roadAccident": "Közúti baleset",
+      "roadClosure": "Útlezárás",
       "medical": "Orvosi",
       "hazmat": "Veszélyes anyagok",
       "other": "Egyéb"
@@ -159,7 +169,22 @@
       "resolved": "Megoldva"
     },
     "resourceAssigned": "Erőforrás hozzárendelve",
-    "resourceRemoved": "Erőforrás eltávolítva"
+    "resourceRemoved": "Erőforrás eltávolítva",
+    "sources": {
+      "staff": "Önkormányzati munkatársak",
+      "publicReport": "Állampolgári bejelentés"
+    },
+    "reportCategories": {
+      "pothole": "Kátyú",
+      "lighting": "Világítás",
+      "waste": "Hulladék",
+      "signage": "Táblák",
+      "vegetation": "Növényzet",
+      "obstacle": "Akadály",
+      "other": "Egyéb"
+    },
+    "pointMapLabel": "Térkép az esemény helyszínének kiválasztásához",
+    "clearPoint": "Pont törlése"
   },
   "resources": {
     "title": "Erőforrások",
@@ -296,6 +321,16 @@
       "failed": "Sikertelen"
     }
   },
+  "liveMap": {
+    "title": "Élő térkép",
+    "body": "Ennek az önkormányzatnak a közzétett riasztásai és lezárásai, folyamatosan frissülnek.",
+    "registerTitle": "Most történik",
+    "noPins": "Jelenleg semmi sem jelenik meg a térképen.",
+    "canvasLabel": "Interaktív élő térkép. A térkép melletti lista a hozzáférhető alternatíva.",
+    "updatedAt": "Frissítve: {date} UTC",
+    "loadFailed": "Az élő térképet jelenleg nem sikerült betölteni.",
+    "eventsTitle": "Közelgő események"
+  },
   "territorial": {
     "title": "Területi értékelések",
     "signInToAnalyse": "Jelentkezzen be a fejlesztési területek önkormányzati rétegek és kockázatok szerinti elemzéséhez.",
@@ -429,6 +464,33 @@
       "archived": "Archiválva"
     }
   },
+  "events": {
+    "title": "Önkormányzati eseménynaptár",
+    "body": "Az önkormányzat által közzétett közelgő események.",
+    "boardTitle": "Eseménytábla",
+    "boardBody": "A piszkozatok magánjellegűek. Csak a közzétett közelgő események jelennek meg a nyilvános naptárban és az élő térképen.",
+    "agendaTitle": "Közelgő események",
+    "noPublicEvents": "Jelenleg nincsenek közzétett közelgő események.",
+    "emptyBoard": "Ehhez az önkormányzathoz még nincsenek események.",
+    "createFailed": "Az esemény nem hozható létre",
+    "updateFailed": "Az esemény nem frissíthető",
+    "createDraft": "Piszkozat létrehozása",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Kultúra",
+      "sport": "Sport",
+      "market": "Piac",
+      "meeting": "Találkozó",
+      "festival": "Fesztivál",
+      "other": "Egyéb"
+    },
+    "statuses": {
+      "draft": "Piszkozat",
+      "published": "Közzétéve",
+      "archived": "Archiválva"
+    }
+  },
   "team": {
     "title": "Csapat",
     "signInToManage": "Jelentkezzen be az önkormányzati felhasználók és szerepkörök kezeléséhez.",
@@ -547,5 +609,123 @@
     "version": "Verzió",
     "viewport": "Nézet",
     "reference": "Hivatkozás"
+  },
+  "alerts": {
+    "title": "Riasztások",
+    "body": "A település által az élő térképről közzétett aktuális riasztások.",
+    "empty": "Jelenleg nincs közzétett riasztás.",
+    "railLabel": "Riasztás részletei",
+    "listed": "Felsorolt riasztások",
+    "mapLink": "Megtekintés a térképen"
+  },
+  "roads": {
+    "title": "Útzárások",
+    "body": "A település által közzétett aktuális útzárások.",
+    "empty": "Jelenleg nincs közzétett útzárás.",
+    "railLabel": "Útzárás részletei",
+    "listed": "Felsorolt útzárások",
+    "mapLink": "Megtekintés a térképen"
+  },
+  "suggest": {
+    "title": "Hiba bejelentése",
+    "body": "Kattintson a térképre a probléma helyének megjelöléséhez, válasszon kategóriát, és küldje el a bejelentést. Az önkormányzati munkatársak minden bejelentést átnéznek, mielőtt az megjelenik a nyilvános térképen.",
+    "mapLabel": "Térkép a probléma helyének kiválasztásához",
+    "category": "Kategória",
+    "chooseCategory": "Válasszon kategóriát",
+    "text": "Részletek (nem kötelező)",
+    "textHint": "Legfeljebb 2000 karakter. Ne adjon meg személyes adatokat.",
+    "website": "Weboldal",
+    "submit": "Bejelentés küldése",
+    "submitting": "Küldés…",
+    "successTitle": "Bejelentés megérkezett",
+    "successBody": "Köszönjük. Az azonosítója: {reference}. Az önkormányzati munkatársak átnézik, mielőtt megjelenik a nyilvános térképen.",
+    "failed": "A bejelentést nem sikerült elküldeni. Ellenőrizze az adatokat, és próbálja újra.",
+    "rateLimited": "Túl sok bejelentés érkezett erről a kapcsolatról. Várjon egy percet, és próbálja újra.",
+    "railLabel": "Állampolgári bejelentés",
+    "moderationLabel": "Moderáció",
+    "moderationNote": "Munkatársi ellenőrzés közzététel előtt",
+    "privacyLabel": "Személyes adatok",
+    "privacyNote": "Nem gyűjtünk semmilyen adatot"
+  },
+  "services": {
+    "title": "Önkormányzati szolgáltatások",
+    "body": "Egy oldal minden önkormányzati szolgáltatáshoz: mit tesz, és hol intézheti el ma a Civitasban.",
+    "openRecords": "Polgári nyilvántartás oldalai",
+    "ficha": "Szolgáltatási adatlap",
+    "details": "Szolgáltatás részletei",
+    "whatTitle": "Mi ez a szolgáltatás",
+    "todayTitle": "Hogyan érheti el ma az önkormányzatot",
+    "todayBody": "Ehhez a szolgáltatáshoz még nincs online modul a Civitasban. Használja az önkormányzat kezdőlapon közzétett elérhetőségeit, vagy keresse fel személyesen az önkormányzati ügyfélszolgálatot.",
+    "back": "Minden önkormányzati szolgáltatás",
+    "unavailableTitle": "A szolgáltatási adatlap nem érhető el",
+    "unavailableBody": "Ez a szolgáltatás nem szerepel az önkormányzati jegyzékben.",
+    "railLabel": "Szolgáltatás részletei",
+    "listed": "Listázott szolgáltatások",
+    "pulse": {
+      "civil_protection": "Polgári védelem",
+      "road_closure": "Utak és forgalom",
+      "event": "Rendezvények",
+      "budget_vote": "Költségvetés és közgyűlés",
+      "suggestion": "Javaslatok és bejelentések",
+      "environment": "Környezet"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Polgári védelem és vészhelyzetek",
+        "summary": "Figyelmeztetések, tüzek, árvizek, menedékhelyek és az önkormányzati vészhelyzeti terv."
+      },
+      "estradas-mobilidade": {
+        "title": "Utak, forgalom és mobilitás",
+        "summary": "Útlezárások, terelések, tömegközlekedés, parkolás és kerékpárutak."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Önkormányzati rendészet és ellenőrzés",
+        "summary": "Helyi rendészet, forgalomirányítás, közterület-foglalás, zajszabályok és biztonság."
+      },
+      "eventos-cultura": {
+        "title": "Kultúra, fesztiválok és turizmus",
+        "summary": "Fesztiválok, koncertek, piacok, múzeumok, könyvtárak és örökségi útvonalak."
+      },
+      "educacao-juventude": {
+        "title": "Oktatás, sport és ifjúság",
+        "summary": "Iskolák, étkeztetés, iskolai szállítás, sportlétesítmények és ifjúsági programok."
+      },
+      "saude-bem-estar": {
+        "title": "Népegészségügy és állatjólét",
+        "summary": "Egészségügyi intézmények, élelmiszer-biztonság, kártevőirtás és az állatmenhely szolgáltatás."
+      },
+      "acao-social-habitacao": {
+        "title": "Szociális ellátás és lakhatás",
+        "summary": "Családtámogatás, idősgondozás, szociális lakhatás és közösségi befogadás."
+      },
+      "ambiente-residuos": {
+        "title": "Környezet, hulladék és víz",
+        "summary": "Hulladékgyűjtés, utcatisztítás, parkok, víz, erdészet és levegőminőség."
+      },
+      "urbanismo-obras": {
+        "title": "Településrendezés, övezetek és építési munkák",
+        "summary": "Övezeti tervek, építési engedélyek, ellenőrzések, címzés és önkormányzati földterületek."
+      },
+      "sugestoes-311": {
+        "title": "Javaslatok és bejelentések",
+        "summary": "Jelentsen problémát, javasoljon fejlesztést, és kövesse az önkormányzat válaszát."
+      },
+      "inovacao-smart-city": {
+        "title": "Innováció, GIS és nyílt adatok",
+        "summary": "Élő térképadatok, térinformatikai rétegek, nyílt adatok, akadálymentesség és digitális biztonság."
+      },
+      "orcamento-assembleia": {
+        "title": "Költségvetés és önkormányzati közgyűlés",
+        "summary": "Önkormányzati költségvetés, a közgyűlés jegyzőkönyvei és szavazásai, valamint állampolgári részvétel."
+      },
+      "registo-atendimento": {
+        "title": "Anyakönyvi hivatal és ügyfélszolgálat",
+        "summary": "Igazolások, nyilvántartások, időpontok, irattárak és jogi ügyek."
+      },
+      "financas-taxas": {
+        "title": "Pénzügyek, adók és helyi gazdaság",
+        "summary": "Helyi adók és díjak, közbeszerzés, vállalkozástámogatás és helyi kereskedelem."
+      }
+    }
   }
 }

@@ -21,9 +21,19 @@ describe.skipIf(!integrationEnabled)("operations incidents", () => {
 
   beforeAll(async () => {
     await migrateOperationsTestDatabase();
-    test = await createOperationsTestApp();
     alpha = newTenantFixture();
     beta = newTenantFixture();
+    test = await createOperationsTestApp({
+      resolveTenant: async (host) => {
+        if (host === "alpha.test") {
+          return { tenantId: alpha.tenantId, status: "active", slug: "alpha", name: "Alpha" };
+        }
+        if (host === "beta.test") {
+          return { tenantId: beta.tenantId, status: "active", slug: "beta", name: "Beta" };
+        }
+        return null;
+      },
+    });
     alphaToken = await tokenFor(test.keys, alpha);
   });
 
@@ -42,6 +52,39 @@ describe.skipIf(!integrationEnabled)("operations incidents", () => {
       headers: { authorization: `Bearer ${token}` },
       payload: { title, type: "fire", severity: "medium" },
     });
+  }
+
+  function publicPins(host: string) {
+    return test.built.app.inject({
+      method: "GET",
+      url: "/public-incidents",
+      headers: { host },
+    });
+  }
+
+  function listedReferences(response: Awaited<ReturnType<typeof publicPins>>) {
+    const body = response.json() as { items: Array<{ reference: string }> };
+    return body.items.map((item) => item.reference);
+  }
+
+  async function seedPublicReport(tenant: TenantFixture): Promise<string> {
+    return withTenantTransaction(
+      test.built.pool,
+      { tenantId: tenant.tenantId, actorId: tenant.userId },
+      async (client) => {
+        const result = await client.query<{ id: string }>(
+          `INSERT INTO incidents
+             (tenant_id, title, description, location, type, severity,
+              source, report_category, geometry, created_by)
+           VALUES ($1, $2, 'Pothole near the bridge', 'Bridge street',
+                   'other', 'low', 'public_report', 'pothole',
+                   ST_SetSRID(ST_MakePoint(-8.8, 39.5), 4326), $3)
+           RETURNING id`,
+          [tenant.tenantId, "Public report: pothole", tenant.userId],
+        );
+        return result.rows[0]!.id;
+      },
+    );
   }
 
   it("lists only the caller's tenant records", async () => {
@@ -210,6 +253,154 @@ describe.skipIf(!integrationEnabled)("operations incidents", () => {
       headers: { authorization: `Bearer ${betaToken}` },
     });
     expect(crossTenant.statusCode).toBe(404);
+  });
+
+  it("publishes a located staff incident as a sanitized public pin", async () => {
+    const geometry = { lon: -8.8, lat: 39.5 };
+    const createdResponse = await test.built.app.inject({
+      method: "POST",
+      url: "/incidents",
+      headers: { authorization: `Bearer ${alphaToken}` },
+      payload: {
+        title: "Located fire",
+        description: "Staff only detail",
+        location: "Bridge street 12",
+        type: "fire",
+        severity: "high",
+        geometry,
+      },
+    });
+    expect(createdResponse.statusCode).toBe(201);
+    const created = createdResponse.json() as {
+      id: string;
+      geometry: { lon: number; lat: number } | null;
+      source: string;
+      reportCategory: string | null;
+    };
+    expect(created.geometry).toEqual(geometry);
+    expect(created.source).toBe("staff");
+    expect(created.reportCategory).toBeNull();
+
+    // An unlocated staff incident is never a public pin.
+    await createIncident(alphaToken, "Unlocated incident");
+
+    const response = await publicPins("alpha.test");
+    expect(response.statusCode).toBe(200);
+    expect(response.headers["cache-control"]).toContain("max-age=30");
+    const body = response.json() as { items: Array<Record<string, unknown>> };
+    expect(body.items).toHaveLength(1);
+    const pin = body.items[0]!;
+    expect(Object.keys(pin).sort()).toEqual(
+      ["geometry", "reference", "severity", "status", "type", "updatedAt"].sort(),
+    );
+    expect(pin.reference).toBe(created.id);
+    expect(pin.type).toBe("fire");
+    expect(pin.severity).toBe("high");
+    expect(pin.status).toBe("reported");
+    expect(pin.geometry).toEqual(geometry);
+    expect(typeof pin.updatedAt).toBe("string");
+  });
+
+  it("hides a public report until staff activates it and drops it when resolved", async () => {
+    const reportId = await seedPublicReport(alpha);
+    expect(listedReferences(await publicPins("alpha.test"))).not.toContain(reportId);
+
+    const accepted = await test.built.app.inject({
+      method: "PATCH",
+      url: `/incidents/${reportId}`,
+      headers: { authorization: `Bearer ${alphaToken}` },
+      payload: { status: "active", expectedVersion: 1 },
+    });
+    expect(accepted.statusCode).toBe(200);
+    expect(listedReferences(await publicPins("alpha.test"))).toContain(reportId);
+
+    const resolved = await test.built.app.inject({
+      method: "PATCH",
+      url: `/incidents/${reportId}`,
+      headers: { authorization: `Bearer ${alphaToken}` },
+      payload: { status: "resolved", expectedVersion: 2 },
+    });
+    expect(resolved.statusCode).toBe(200);
+    expect(listedReferences(await publicPins("alpha.test"))).not.toContain(reportId);
+  });
+
+  it("never returns another tenant's pins and fails closed on unknown hosts", async () => {
+    // A visible staff pin, not a hidden report: it would leak to beta if the
+    // tenant filter were broken.
+    const visible = await test.built.app.inject({
+      method: "POST",
+      url: "/incidents",
+      headers: { authorization: `Bearer ${alphaToken}` },
+      payload: {
+        title: "Visible alpha pin",
+        type: "fire",
+        severity: "high",
+        geometry: { lon: -8.8, lat: 39.5 },
+      },
+    });
+    expect(visible.statusCode).toBe(201);
+    const visibleId = (visible.json() as { id: string }).id;
+    expect(listedReferences(await publicPins("alpha.test"))).toContain(
+      visibleId,
+    );
+
+    const foreign = await publicPins("beta.test");
+    expect(foreign.statusCode).toBe(200);
+    expect(listedReferences(foreign)).toEqual([]);
+
+    const unknown = await publicPins("unknown.test");
+    expect(unknown.statusCode).toBe(404);
+  });
+
+  it("updates type, severity and geometry under optimistic concurrency", async () => {
+    const created = (
+      await createIncident(alphaToken, "Correctable incident")
+    ).json() as { id: string };
+    const updated = await test.built.app.inject({
+      method: "PATCH",
+      url: `/incidents/${created.id}`,
+      headers: { authorization: `Bearer ${alphaToken}` },
+      payload: {
+        type: "road_closure",
+        severity: "critical",
+        geometry: { lon: -9.1, lat: 40.2 },
+        expectedVersion: 1,
+      },
+    });
+    expect(updated.statusCode).toBe(200);
+    const body = updated.json() as {
+      type: string;
+      severity: string;
+      geometry: { lon: number; lat: number } | null;
+      status: string;
+      version: number;
+    };
+    expect(body).toMatchObject({
+      type: "road_closure",
+      severity: "critical",
+      geometry: { lon: -9.1, lat: 40.2 },
+      status: "reported",
+      version: 2,
+    });
+
+    const stale = await test.built.app.inject({
+      method: "PATCH",
+      url: `/incidents/${created.id}`,
+      headers: { authorization: `Bearer ${alphaToken}` },
+      payload: { severity: "low", expectedVersion: 1 },
+    });
+    expect(stale.statusCode).toBe(409);
+  });
+
+  it("accepts road_closure as an incident type", async () => {
+    const response = await test.built.app.inject({
+      method: "POST",
+      url: "/incidents",
+      headers: { authorization: `Bearer ${alphaToken}` },
+      payload: { title: "Closed road", type: "road_closure", severity: "medium" },
+    });
+    expect(response.statusCode).toBe(201);
+    expect((response.json() as { type: string }).type).toBe("road_closure");
   });
 
   it("rejects an invalid cursor", async () => {

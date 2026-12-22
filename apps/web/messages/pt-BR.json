@@ -42,7 +42,10 @@
     "emergencyPhone": "Telefone de emergência",
     "publicEmail": "E-mail público",
     "website": "Site",
-    "internalNotes": "Notas internas (nunca públicas)"
+    "internalNotes": "Notas internas (nunca públicas)",
+    "startsAt": "Início",
+    "endsAt": "Término",
+    "placeLabel": "Local"
   },
   "actions": {
     "saving": "Salvando…",
@@ -69,7 +72,8 @@
     "offlineUpdates": "Atualizações ao vivo offline - reconectando",
     "liveAvailability": "Disponibilidade ao vivo",
     "liveLayers": "Atualizações de camadas ao vivo",
-    "liveAssessments": "Atualizações de avaliações ao vivo"
+    "liveAssessments": "Atualizações de avaliações ao vivo",
+    "liveMapUpdates": "Atualizações do mapa ao vivo"
   },
   "nav": {
     "home": "Início",
@@ -87,7 +91,12 @@
     "platform": "Plataforma",
     "publicList": "Lista pública",
     "workspace": "Espaço de trabalho",
-    "menu": "Menu"
+    "menu": "Menu",
+    "events": "Eventos",
+    "alerts": "Alertas",
+    "roads": "Estradas",
+    "suggest": "Relatar um problema",
+    "services": "Serviços"
   },
   "home": {
     "unknownMunicipalityHint": "Este endereço não está vinculado a um município. Verifique a URL ou entre em contato com o administrador municipal.",
@@ -143,6 +152,7 @@
       "fire": "Incêndio",
       "flood": "Inundação",
       "roadAccident": "Acidente de trânsito",
+      "roadClosure": "Interdição de via",
       "medical": "Médico",
       "hazmat": "Materiais perigosos",
       "other": "Outro"
@@ -159,7 +169,22 @@
       "resolved": "Resolvido"
     },
     "resourceAssigned": "Recurso atribuído",
-    "resourceRemoved": "Recurso removido"
+    "resourceRemoved": "Recurso removido",
+    "sources": {
+      "staff": "Equipe municipal",
+      "publicReport": "Relato de cidadão"
+    },
+    "reportCategories": {
+      "pothole": "Buraco na via",
+      "lighting": "Iluminação",
+      "waste": "Lixo",
+      "signage": "Sinalização",
+      "vegetation": "Vegetação",
+      "obstacle": "Obstáculo",
+      "other": "Outro"
+    },
+    "pointMapLabel": "Mapa para escolher a localização do incidente",
+    "clearPoint": "Limpar ponto"
   },
   "resources": {
     "title": "Recursos",
@@ -296,6 +321,16 @@
       "failed": "Falhou"
     }
   },
+  "liveMap": {
+    "title": "Mapa ao vivo",
+    "body": "Alertas e fechamentos publicados deste município, atualizados conforme acontecem.",
+    "registerTitle": "Acontecendo agora",
+    "noPins": "Nada está marcado no mapa agora.",
+    "canvasLabel": "Mapa ao vivo interativo. A lista ao lado do mapa é a alternativa acessível.",
+    "updatedAt": "Atualizado em {date} UTC",
+    "loadFailed": "Não foi possível carregar o mapa ao vivo agora.",
+    "eventsTitle": "Próximos eventos"
+  },
   "territorial": {
     "title": "Avaliações territoriais",
     "signInToAnalyse": "Entre para analisar áreas de desenvolvimento em relação às camadas e aos riscos do município.",
@@ -429,6 +464,33 @@
       "archived": "Arquivado"
     }
   },
+  "events": {
+    "title": "Agenda municipal de eventos",
+    "body": "Eventos futuros publicados por este município.",
+    "boardTitle": "Quadro de eventos",
+    "boardBody": "Os rascunhos são privados. Apenas eventos futuros publicados aparecem na agenda pública e no mapa ao vivo.",
+    "agendaTitle": "Próximos eventos",
+    "noPublicEvents": "Nenhum evento futuro publicado no momento.",
+    "emptyBoard": "Ainda não há eventos neste município.",
+    "createFailed": "Não foi possível criar o evento",
+    "updateFailed": "Não foi possível atualizar o evento",
+    "createDraft": "Criar rascunho",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Cultura",
+      "sport": "Esporte",
+      "market": "Mercado",
+      "meeting": "Reunião",
+      "festival": "Festival",
+      "other": "Outro"
+    },
+    "statuses": {
+      "draft": "Rascunho",
+      "published": "Publicado",
+      "archived": "Arquivado"
+    }
+  },
   "team": {
     "title": "Equipe",
     "signInToManage": "Entre para gerenciar usuários e funções do município.",
@@ -547,5 +609,123 @@
     "version": "Versão",
     "viewport": "Área de visualização",
     "reference": "Referência"
+  },
+  "alerts": {
+    "title": "Alertas",
+    "body": "Alertas atuais publicados por este município a partir do mapa ao vivo.",
+    "empty": "Nenhum alerta está publicado no momento.",
+    "railLabel": "Detalhes do alerta",
+    "listed": "Alertas listados",
+    "mapLink": "Ver no mapa"
+  },
+  "roads": {
+    "title": "Fechamentos de vias",
+    "body": "Fechamentos de vias atuais publicados por este município.",
+    "empty": "Nenhum fechamento de via está publicado no momento.",
+    "railLabel": "Detalhes do fechamento de via",
+    "listed": "Fechamentos de vias listados",
+    "mapLink": "Ver no mapa"
+  },
+  "suggest": {
+    "title": "Relatar um problema",
+    "body": "Clique no mapa para indicar onde está o problema, escolha uma categoria e envie o relato. A equipe municipal analisa cada relato antes de ele aparecer no mapa público.",
+    "mapLabel": "Mapa para escolher a localização do problema",
+    "category": "Categoria",
+    "chooseCategory": "Escolha uma categoria",
+    "text": "Detalhes (opcional)",
+    "textHint": "Até 2000 caracteres. Não inclua informações pessoais.",
+    "website": "Site",
+    "submit": "Enviar relato",
+    "submitting": "Enviando…",
+    "successTitle": "Relato recebido",
+    "successBody": "Obrigado. Sua referência é {reference}. A equipe municipal vai analisá-lo antes de ele aparecer no mapa público.",
+    "failed": "Não foi possível enviar o relato. Verifique os detalhes e tente novamente.",
+    "rateLimited": "Muitos relatos desta conexão. Aguarde um minuto e tente novamente.",
+    "railLabel": "Relato de cidadão",
+    "moderationLabel": "Moderação",
+    "moderationNote": "Análise da equipe antes da publicação",
+    "privacyLabel": "Dados pessoais",
+    "privacyNote": "Nenhum coletado"
+  },
+  "services": {
+    "title": "Serviços municipais",
+    "body": "Uma página por serviço municipal: o que ele faz e onde você pode resolvê-lo hoje no Civitas.",
+    "openRecords": "Páginas do Registro Cívico",
+    "ficha": "Ficha do serviço",
+    "details": "Detalhes do serviço",
+    "whatTitle": "O que é este serviço",
+    "todayTitle": "Como falar com a prefeitura hoje",
+    "todayBody": "Este serviço ainda não tem módulo on-line no Civitas. Use os contatos publicados pela prefeitura na página inicial ou dirija-se presencialmente ao balcão de atendimento municipal.",
+    "back": "Todos os serviços municipais",
+    "unavailableTitle": "Ficha do serviço indisponível",
+    "unavailableBody": "Este serviço não está no diretório municipal.",
+    "railLabel": "Detalhes do serviço",
+    "listed": "Serviços listados",
+    "pulse": {
+      "civil_protection": "Proteção civil",
+      "road_closure": "Vias e trânsito",
+      "event": "Eventos",
+      "budget_vote": "Orçamento e câmara",
+      "suggestion": "Sugestões e denúncias",
+      "environment": "Meio ambiente"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Proteção civil e emergências",
+        "summary": "Avisos, incêndios, enchentes, abrigos e o plano municipal de emergência."
+      },
+      "estradas-mobilidade": {
+        "title": "Vias, trânsito e mobilidade",
+        "summary": "Interdições de vias, desvios, transporte público, estacionamento e ciclovias."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Guarda municipal e fiscalização",
+        "summary": "Policiamento local, controle de trânsito, ocupação de vias, regras de ruído e segurança."
+      },
+      "eventos-cultura": {
+        "title": "Cultura, festivais e turismo",
+        "summary": "Festivais, shows, feiras, museus, bibliotecas e rotas do patrimônio."
+      },
+      "educacao-juventude": {
+        "title": "Educação, esporte e juventude",
+        "summary": "Escolas, merenda, transporte escolar, equipamentos esportivos e programas para jovens."
+      },
+      "saude-bem-estar": {
+        "title": "Saúde pública e bem-estar animal",
+        "summary": "Equipamentos de saúde, segurança alimentar, controle de pragas e serviço de abrigo animal."
+      },
+      "acao-social-habitacao": {
+        "title": "Assistência social e habitação",
+        "summary": "Apoio às famílias, cuidado de idosos, habitação social e inclusão comunitária."
+      },
+      "ambiente-residuos": {
+        "title": "Meio ambiente, resíduos e água",
+        "summary": "Coleta de resíduos, limpeza urbana, parques, água, silvicultura e qualidade do ar."
+      },
+      "urbanismo-obras": {
+        "title": "Urbanismo, zoneamento e obras",
+        "summary": "Planos de zoneamento, alvarás de construção, vistorias, numeração de endereços e terras municipais."
+      },
+      "sugestoes-311": {
+        "title": "Sugestões e denúncias",
+        "summary": "Relate um problema, sugira uma melhoria e acompanhe a resposta da prefeitura."
+      },
+      "inovacao-smart-city": {
+        "title": "Inovação, GIS e dados abertos",
+        "summary": "Dados do mapa ao vivo, camadas geoespaciais, dados abertos, acessibilidade e segurança digital."
+      },
+      "orcamento-assembleia": {
+        "title": "Orçamento e câmara municipal",
+        "summary": "Orçamento municipal, atas e votos da câmara e participação dos cidadãos."
+      },
+      "registo-atendimento": {
+        "title": "Registro civil e balcão único",
+        "summary": "Certidões, registros, agendamentos, arquivos e assuntos jurídicos."
+      },
+      "financas-taxas": {
+        "title": "Finanças, tributos e economia local",
+        "summary": "Tributos e taxas locais, compras públicas, apoio a empresas e comércio local."
+      }
+    }
   }
 }

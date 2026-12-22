@@ -42,7 +42,10 @@
     "emergencyPhone": "Pagalbos telefonas",
     "publicEmail": "Viešasis el. paštas",
     "website": "Svetainė",
-    "internalNotes": "Vidinės pastabos (niekada viešos)"
+    "internalNotes": "Vidinės pastabos (niekada viešos)",
+    "startsAt": "Pradžia",
+    "endsAt": "Pabaiga",
+    "placeLabel": "Vieta"
   },
   "actions": {
     "saving": "Išsaugoma…",
@@ -69,7 +72,8 @@
     "offlineUpdates": "Tiesioginiai atnaujinimai neprisijungę – jungiamasi iš naujo",
     "liveAvailability": "Tiesioginiai prieinamumo atnaujinimai",
     "liveLayers": "Tiesioginiai sluoksnių atnaujinimai",
-    "liveAssessments": "Tiesioginiai vertinimų atnaujinimai"
+    "liveAssessments": "Tiesioginiai vertinimų atnaujinimai",
+    "liveMapUpdates": "Tiesioginio žemėlapio naujinimai"
   },
   "nav": {
     "home": "Pradžia",
@@ -87,7 +91,12 @@
     "platform": "Platforma",
     "publicList": "Viešas sąrašas",
     "workspace": "Darbo sritis",
-    "menu": "Meniu"
+    "menu": "Meniu",
+    "events": "Renginiai",
+    "alerts": "Įspėjimai",
+    "roads": "Keliai",
+    "suggest": "Pranešti apie problemą",
+    "services": "Paslaugos"
   },
   "home": {
     "unknownMunicipalityHint": "Šis adresas nesusietas su jokia savivaldybe. Patikrinkite URL arba susisiekite su savivaldybės administratoriumi.",
@@ -143,6 +152,7 @@
       "fire": "Gaisras",
       "flood": "Potvynis",
       "roadAccident": "Eismo įvykis",
+      "roadClosure": "Kelio uždarymas",
       "medical": "Medicina",
       "hazmat": "Pavojingos medžiagos",
       "other": "Kita"
@@ -159,7 +169,22 @@
       "resolved": "Išspręstas"
     },
     "resourceAssigned": "Išteklius priskirtas",
-    "resourceRemoved": "Išteklius pašalintas"
+    "resourceRemoved": "Išteklius pašalintas",
+    "sources": {
+      "staff": "Savivaldybės darbuotojai",
+      "publicReport": "Piliečio pranešimas"
+    },
+    "reportCategories": {
+      "pothole": "Duobė kelyje",
+      "lighting": "Apšvietimas",
+      "waste": "Atliekos",
+      "signage": "Ženklai",
+      "vegetation": "Augmenija",
+      "obstacle": "Kliūtis",
+      "other": "Kita"
+    },
+    "pointMapLabel": "Žemėlapis incidento vietai pasirinkti",
+    "clearPoint": "Išvalyti tašką"
   },
   "resources": {
     "title": "Ištekliai",
@@ -296,6 +321,16 @@
       "failed": "Nepavyko"
     }
   },
+  "liveMap": {
+    "title": "Tiesioginis žemėlapis",
+    "body": "Šios savivaldybės paskelbti įspėjimai ir uždarymai, atnaujinami įvykiams vykstant.",
+    "registerTitle": "Vyksta dabar",
+    "noPins": "Šiuo metu žemėlapyje nieko nerodoma.",
+    "canvasLabel": "Interaktyvus tiesioginis žemėlapis. Šalia žemėlapio esantis sąrašas yra pasiekiama alternatyva.",
+    "updatedAt": "Atnaujinta {date} UTC",
+    "loadFailed": "Tiesioginio žemėlapio dabar nepavyko įkelti.",
+    "eventsTitle": "Būsimi renginiai"
+  },
   "territorial": {
     "title": "Teritoriniai vertinimai",
     "signInToAnalyse": "Prisijunkite, kad išanalizuotumėte plėtros sklypus pagal savivaldybės sluoksnius ir rizikas.",
@@ -429,6 +464,33 @@
       "archived": "Archyvuotas"
     }
   },
+  "events": {
+    "title": "Savivaldybės renginių kalendorius",
+    "body": "Šios savivaldybės skelbiami būsimi renginiai.",
+    "boardTitle": "Renginių lenta",
+    "boardBody": "Juodraščiai yra privatūs. Viešajame kalendoriuje ir tiesioginiame žemėlapyje rodomi tik paskelbti būsimi renginiai.",
+    "agendaTitle": "Būsimi renginiai",
+    "noPublicEvents": "Šiuo metu nepaskelbta jokių būsimų renginių.",
+    "emptyBoard": "Šiai savivaldybei dar nėra renginių.",
+    "createFailed": "Renginio nepavyko sukurti",
+    "updateFailed": "Renginio nepavyko atnaujinti",
+    "createDraft": "Sukurti juodraštį",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Kultūra",
+      "sport": "Sportas",
+      "market": "Turgus",
+      "meeting": "Susitikimas",
+      "festival": "Festivalis",
+      "other": "Kita"
+    },
+    "statuses": {
+      "draft": "Juodraštis",
+      "published": "Paskelbtas",
+      "archived": "Archyvuotas"
+    }
+  },
   "team": {
     "title": "Komanda",
     "signInToManage": "Prisijunkite, kad tvarkytumėte savivaldybės naudotojus ir vaidmenis.",
@@ -547,5 +609,123 @@
     "version": "Versija",
     "viewport": "Rodinys",
     "reference": "Nuoroda"
+  },
+  "alerts": {
+    "title": "Įspėjimai",
+    "body": "Dabartiniai šios savivaldybės tiesioginiame žemėlapyje skelbiami įspėjimai.",
+    "empty": "Šiuo metu paskelbtų įspėjimų nėra.",
+    "railLabel": "Įspėjimo informacija",
+    "listed": "Išvardyti įspėjimai",
+    "mapLink": "Žiūrėti žemėlapyje"
+  },
+  "roads": {
+    "title": "Kelių uždarymai",
+    "body": "Šios savivaldybės paskelbti dabartiniai kelių uždarymai.",
+    "empty": "Šiuo metu paskelbtų kelių uždarymų nėra.",
+    "railLabel": "Kelių uždarymo informacija",
+    "listed": "Išvardyti kelių uždarymai",
+    "mapLink": "Žiūrėti žemėlapyje"
+  },
+  "suggest": {
+    "title": "Pranešti apie problemą",
+    "body": "Spustelėkite žemėlapyje, kad pažymėtumėte, kur yra problema, pasirinkite kategoriją ir išsiųskite pranešimą. Savivaldybės darbuotojai peržiūri kiekvieną pranešimą, prieš jam atsirandant viešajame žemėlapyje.",
+    "mapLabel": "Žemėlapis problemos vietai pasirinkti",
+    "category": "Kategorija",
+    "chooseCategory": "Pasirinkite kategoriją",
+    "text": "Išsami informacija (neprivaloma)",
+    "textHint": "Iki 2000 simbolių. Nenurodykite asmeninės informacijos.",
+    "website": "Svetainė",
+    "submit": "Siųsti pranešimą",
+    "submitting": "Siunčiama…",
+    "successTitle": "Pranešimas gautas",
+    "successBody": "Dėkojame. Jūsų nuoroda yra {reference}. Savivaldybės darbuotojai ją peržiūrės, prieš jai atsirandant viešajame žemėlapyje.",
+    "failed": "Pranešimo išsiųsti nepavyko. Patikrinkite informaciją ir bandykite dar kartą.",
+    "rateLimited": "Per daug pranešimų iš šio ryšio. Palaukite minutę ir bandykite dar kartą.",
+    "railLabel": "Piliečio pranešimas",
+    "moderationLabel": "Moderavimas",
+    "moderationNote": "Darbuotojų peržiūra prieš paskelbimą",
+    "privacyLabel": "Asmens duomenys",
+    "privacyNote": "Nerenkama jokių duomenų"
+  },
+  "services": {
+    "title": "Savivaldybės paslaugos",
+    "body": "Vienas puslapis kiekvienai savivaldybės paslaugai: ką ji daro ir kur šiandien galite ją sutvarkyti Civitas.",
+    "openRecords": "Pilietinio registro puslapiai",
+    "ficha": "Paslaugos lapas",
+    "details": "Paslaugos informacija",
+    "whatTitle": "Kas tai per paslauga",
+    "todayTitle": "Kaip šiandien susisiekti su savivaldybe",
+    "todayBody": "Ši paslauga Civitas dar neturi internetinio modulio. Naudokitės pagrindiniame puslapyje paskelbtais savivaldybės kontaktais arba kreipkitės į savivaldybės klientų aptarnavimo skyrių.",
+    "back": "Visos savivaldybės paslaugos",
+    "unavailableTitle": "Paslaugos lapas nepasiekiamas",
+    "unavailableBody": "Šios paslaugos nėra savivaldybės kataloge.",
+    "railLabel": "Paslaugos informacija",
+    "listed": "Įrašytos paslaugos",
+    "pulse": {
+      "civil_protection": "Civilinė sauga",
+      "road_closure": "Kelias ir eismas",
+      "event": "Renginiai",
+      "budget_vote": "Biudžetas ir taryba",
+      "suggestion": "Pasiūlymai ir pranešimai",
+      "environment": "Aplinka"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Civilinė sauga ir ekstremalios situacijos",
+        "summary": "Įspėjimai, gaisrai, potvyniai, priedangos ir savivaldybės ekstremaliųjų situacijų planas."
+      },
+      "estradas-mobilidade": {
+        "title": "Keliai, eismas ir judumas",
+        "summary": "Kelių uždarymai, apvažiavimai, viešasis transportas, stovėjimas ir dviračių takai."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Savivaldybės policija ir kontrolė",
+        "summary": "Vietinė policija, eismo kontrolė, gatvių užėmimas, triukšmo taisyklės ir sauga."
+      },
+      "eventos-cultura": {
+        "title": "Kultūra, festivaliai ir turizmas",
+        "summary": "Festivaliai, koncertai, turgūs, muziejai, bibliotekos ir paveldo maršrutai."
+      },
+      "educacao-juventude": {
+        "title": "Švietimas, sportas ir jaunimas",
+        "summary": "Mokyklos, maitinimas, mokyklinis transportas, sporto objektai ir jaunimo programos."
+      },
+      "saude-bem-estar": {
+        "title": "Visuomenės sveikata ir gyvūnų gerovė",
+        "summary": "Sveikatos įstaigos, maisto sauga, kenkėjų kontrolė ir gyvūnų prieglaudos paslauga."
+      },
+      "acao-social-habitacao": {
+        "title": "Socialinė rūpyba ir būstas",
+        "summary": "Šeimų parama, senjorų priežiūra, socialinis būstas ir bendruomenės įtrauktis."
+      },
+      "ambiente-residuos": {
+        "title": "Aplinka, atliekos ir vanduo",
+        "summary": "Atliekų surinkimas, gatvių valymas, parkai, vanduo, miškininkystė ir oro kokybė."
+      },
+      "urbanismo-obras": {
+        "title": "Urbanistika, teritorijų planavimas ir darbai",
+        "summary": "Teritorijų planai, statybos leidimai, patikros, adresavimas ir savivaldybės žemė."
+      },
+      "sugestoes-311": {
+        "title": "Pasiūlymai ir pranešimai",
+        "summary": "Praneškite apie problemą, pasiūlykite pagerinimą ir stebėkite savivaldybės atsakymą."
+      },
+      "inovacao-smart-city": {
+        "title": "Inovacijos, GIS ir atviri duomenys",
+        "summary": "Tiesioginio žemėlapio duomenys, geografinės erdvės sluoksniai, atviri duomenys, prieinamumas ir skaitmeninis saugumas."
+      },
+      "orcamento-assembleia": {
+        "title": "Biudžetas ir savivaldybės taryba",
+        "summary": "Savivaldybės biudžetas, tarybos protokolai ir balsavimai bei gyventojų dalyvavimas."
+      },
+      "registo-atendimento": {
+        "title": "Civilinės metrikacijos ir klientų aptarnavimo skyrius",
+        "summary": "Pažymos, registrai, susitikimai, archyvai ir teisiniai klausimai."
+      },
+      "financas-taxas": {
+        "title": "Finansai, mokesčiai ir vietos ekonomika",
+        "summary": "Vietiniai mokesčiai ir rinkliavos, viešieji pirkimai, verslo parama ir vietinė prekyba."
+      }
+    }
   }
 }

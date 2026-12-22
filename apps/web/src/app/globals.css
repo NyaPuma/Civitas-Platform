@@ -830,6 +830,16 @@ a:hover {
   overflow: hidden;
 }
 
+.point-picker-canvas {
+  height: 260px;
+}
+
+/* Honeypot: unreachable for people, still a plausible field for bots. */
+.honeypot {
+  left: -10000px;
+  position: absolute;
+}
+
 .map-placeholder {
   align-items: center;
   background: var(--row-alt);
@@ -1439,11 +1449,152 @@ body:has(.login-page) .civic-menu {
   margin-block-start: var(--space-4);
 }
 
+/* Live map: the map and its register side by side on wide screens, stacked
+   on narrow ones. Markers are HTML pins keyed by severity class; only
+   critical/high pulse (see the ring below, disabled for reduced motion). */
+.live-map-grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 1024px) {
+  .live-map-grid {
+    grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+  }
+}
+
+.live-map-canvas {
+  height: 480px;
+  min-inline-size: 0;
+}
+
+@media (max-width: 640px) {
+  .live-map-canvas {
+    height: 360px;
+  }
+}
+
+/* MapLibre's own stylesheet strips the focus outline from its controls;
+   keyboard users tabbing through any map must still see where they are. */
+.maplibregl-ctrl button:focus-visible {
+  outline: 3px solid var(--brand-accent);
+  outline-offset: 2px;
+}
+
+.live-register {
+  min-inline-size: 0;
+}
+
+.live-register h3 {
+  margin-block-end: var(--space-3);
+}
+
+.live-register-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.live-register-row {
+  align-items: center;
+  border-block-end: var(--rule);
+  color: var(--ink);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  padding-block: var(--space-3);
+  text-decoration: none;
+}
+
+.live-register-row:hover {
+  background: var(--row-alt);
+  color: var(--ink);
+}
+
+.live-register-type {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.live-pin {
+  block-size: 28px;
+  inline-size: 28px;
+  position: relative;
+}
+
+.live-pin-dot {
+  block-size: 14px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--line-strong);
+  inline-size: 14px;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+.live-pin-low .live-pin-dot {
+  background: var(--severity-low);
+}
+
+.live-pin-medium .live-pin-dot {
+  background: var(--severity-medium);
+}
+
+.live-pin-high .live-pin-dot {
+  background: var(--severity-high);
+}
+
+.live-pin-critical .live-pin-dot {
+  background: var(--severity-critical);
+}
+
+/* Event pins are static markers in the accent colour: no pulse ring. */
+.live-pin-event .live-pin-dot {
+  background: var(--accent);
+  border-radius: 3px;
+}
+
+.live-pin-ring {
+  animation: live-pin-pulse 1.8s ease-out infinite;
+  border: 2px solid var(--severity-high);
+  border-radius: 50%;
+  inset: 0;
+  position: absolute;
+}
+
+.live-pin-critical .live-pin-ring {
+  border-color: var(--severity-critical);
+}
+
+@keyframes live-pin-pulse {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.45);
+  }
+
+  70% {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+
 /* Hover transitions are 140 ms colour/shadow only, but honour the user's
-   reduced-motion preference anyway. */
+   reduced-motion preference anyway. The pulse ring stops entirely. */
 @media (prefers-reduced-motion: reduce) {
   .button,
   .incident {
     transition: none;
+  }
+
+  .live-pin-ring {
+    animation: none;
   }
 }

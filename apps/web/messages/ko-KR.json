@@ -42,7 +42,10 @@
     "emergencyPhone": "긴급 전화",
     "publicEmail": "공개 이메일",
     "website": "웹사이트",
-    "internalNotes": "내부 메모 (절대 공개되지 않음)"
+    "internalNotes": "내부 메모 (절대 공개되지 않음)",
+    "startsAt": "시작",
+    "endsAt": "종료",
+    "placeLabel": "장소"
   },
   "actions": {
     "saving": "저장 중…",
@@ -69,7 +72,8 @@
     "offlineUpdates": "실시간 업데이트 오프라인 - 다시 연결 중",
     "liveAvailability": "실시간 가용성 업데이트",
     "liveLayers": "실시간 레이어 업데이트",
-    "liveAssessments": "실시간 평가 업데이트"
+    "liveAssessments": "실시간 평가 업데이트",
+    "liveMapUpdates": "실시간 지도 업데이트"
   },
   "nav": {
     "home": "홈",
@@ -87,7 +91,12 @@
     "platform": "플랫폼",
     "publicList": "공개 목록",
     "workspace": "작업 공간",
-    "menu": "메뉴"
+    "menu": "메뉴",
+    "events": "행사",
+    "alerts": "경보",
+    "roads": "도로",
+    "suggest": "문제 신고",
+    "services": "서비스"
   },
   "home": {
     "unknownMunicipalityHint": "이 주소는 어떤 지방자치단체와도 연결되어 있지 않습니다. URL을 확인하거나 지자체 관리자에게 문의하세요.",
@@ -143,6 +152,7 @@
       "fire": "화재",
       "flood": "홍수",
       "roadAccident": "교통사고",
+      "roadClosure": "도로 폐쇄",
       "medical": "의료",
       "hazmat": "위험물",
       "other": "기타"
@@ -159,7 +169,22 @@
       "resolved": "해결됨"
     },
     "resourceAssigned": "자원 배정됨",
-    "resourceRemoved": "자원 해제됨"
+    "resourceRemoved": "자원 해제됨",
+    "sources": {
+      "staff": "지자체 직원",
+      "publicReport": "시민 신고"
+    },
+    "reportCategories": {
+      "pothole": "포트홀",
+      "lighting": "조명",
+      "waste": "쓰레기",
+      "signage": "표지판",
+      "vegetation": "식생",
+      "obstacle": "장애물",
+      "other": "기타"
+    },
+    "pointMapLabel": "사건 위치를 선택하는 지도",
+    "clearPoint": "지점 지우기"
   },
   "resources": {
     "title": "자원",
@@ -296,6 +321,16 @@
       "failed": "실패함"
     }
   },
+  "liveMap": {
+    "title": "실시간 지도",
+    "body": "이 지자체가 게시한 경고와 폐쇄로, 발생에 따라 업데이트됩니다.",
+    "registerTitle": "지금 일어나고 있습니다",
+    "noPins": "현재 지도에는 아무것도 표시되지 않습니다.",
+    "canvasLabel": "인터랙티브 실시간 지도. 지도 옆 목록이 접근 가능한 대안입니다.",
+    "updatedAt": "{date} UTC 업데이트",
+    "loadFailed": "실시간 지도를 지금 로드할 수 없었습니다.",
+    "eventsTitle": "예정 행사"
+  },
   "territorial": {
     "title": "지역 평가",
     "signInToAnalyse": "개발 부지를 지자체 레이어와 위험에 비추어 분석하려면 로그인하세요.",
@@ -429,6 +464,33 @@
       "archived": "보관됨"
     }
   },
+  "events": {
+    "title": "지방자치단체 행사 일정",
+    "body": "이 지자체에서 게시한 예정 행사입니다.",
+    "boardTitle": "행사 게시판",
+    "boardBody": "초안은 비공개입니다. 게시된 예정 행사만 공개 일정과 실시간 지도에 표시됩니다.",
+    "agendaTitle": "예정 행사",
+    "noPublicEvents": "현재 게시된 예정 행사가 없습니다.",
+    "emptyBoard": "이 지자체의 행사가 아직 없습니다.",
+    "createFailed": "행사를 만들 수 없습니다",
+    "updateFailed": "행사를 업데이트할 수 없습니다",
+    "createDraft": "초안 만들기",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "문화",
+      "sport": "스포츠",
+      "market": "시장",
+      "meeting": "회의",
+      "festival": "축제",
+      "other": "기타"
+    },
+    "statuses": {
+      "draft": "초안",
+      "published": "게시됨",
+      "archived": "보관됨"
+    }
+  },
   "team": {
     "title": "팀",
     "signInToManage": "지자체 사용자와 역할을 관리하려면 로그인하세요.",
@@ -547,5 +609,123 @@
     "version": "버전",
     "viewport": "표시 영역",
     "reference": "참조"
+  },
+  "alerts": {
+    "title": "경보",
+    "body": "이 지방자치단체가 실시간 지도에서 발표한 현재 경보.",
+    "empty": "현재 발표된 경보가 없습니다.",
+    "railLabel": "경보 세부 정보",
+    "listed": "나열된 경보",
+    "mapLink": "지도에서 보기"
+  },
+  "roads": {
+    "title": "도로 폐쇄",
+    "body": "이 지방자치단체가 발표한 현재 도로 폐쇄.",
+    "empty": "현재 발표된 도로 폐쇄가 없습니다.",
+    "railLabel": "도로 폐쇄 세부 정보",
+    "listed": "나열된 도로 폐쇄",
+    "mapLink": "지도에서 보기"
+  },
+  "suggest": {
+    "title": "문제 신고",
+    "body": "지도에서 문제가 있는 위치를 클릭하고, 분류를 선택한 뒤 신고를 보내세요. 지자체 직원이 모든 신고를 검토한 후 공개 지도에 표시됩니다.",
+    "mapLabel": "문제 위치를 선택하는 지도",
+    "category": "분류",
+    "chooseCategory": "분류 선택",
+    "text": "상세 내용(선택 사항)",
+    "textHint": "최대 2000자. 개인정보를 포함하지 마세요.",
+    "website": "웹사이트",
+    "submit": "신고 보내기",
+    "submitting": "보내는 중…",
+    "successTitle": "신고가 접수되었습니다",
+    "successBody": "감사합니다. 참조 번호는 {reference}입니다. 지자체 직원이 검토한 후 공개 지도에 표시됩니다.",
+    "failed": "신고를 보낼 수 없습니다. 내용을 확인하고 다시 시도하세요.",
+    "rateLimited": "이 연결에서 신고가 너무 많습니다. 1분 후에 다시 시도하세요.",
+    "railLabel": "시민 신고",
+    "moderationLabel": "검수",
+    "moderationNote": "게시 전 직원 검토",
+    "privacyLabel": "개인정보",
+    "privacyNote": "수집하지 않음"
+  },
+  "services": {
+    "title": "시정 서비스",
+    "body": "시정 서비스마다 한 페이지: 무엇을 하는지, 오늘 Civitas에서 어디서 처리할 수 있는지.",
+    "openRecords": "시민 기록 페이지",
+    "ficha": "서비스 안내서",
+    "details": "서비스 세부 정보",
+    "whatTitle": "이 서비스는 무엇인가요",
+    "todayTitle": "오늘 시청에 연락하는 방법",
+    "todayBody": "이 서비스는 아직 Civitas에 온라인 모듈이 없습니다. 홈페이지에 게시된 시청 연락처를 이용하거나 시청 민원실을 직접 방문하세요.",
+    "back": "모든 시정 서비스",
+    "unavailableTitle": "서비스 안내서를 사용할 수 없습니다",
+    "unavailableBody": "이 서비스는 시정 서비스 목록에 없습니다.",
+    "railLabel": "서비스 세부 정보",
+    "listed": "등록된 서비스",
+    "pulse": {
+      "civil_protection": "민방위",
+      "road_closure": "도로와 교통",
+      "event": "행사",
+      "budget_vote": "예산과 의회",
+      "suggestion": "제안 및 신고",
+      "environment": "환경"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "민방위와 비상 상황",
+        "summary": "경보, 화재, 홍수, 대피소 및 시 비상 계획."
+      },
+      "estradas-mobilidade": {
+        "title": "도로, 교통, 이동성",
+        "summary": "도로 통제, 우회, 대중교통, 주차 및 자전거 도로."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "시 경찰과 단속",
+        "summary": "지역 치안, 교통 통제, 도로 점용, 소음 규칙 및 안전."
+      },
+      "eventos-cultura": {
+        "title": "문화, 축제, 관광",
+        "summary": "축제, 공연, 시장, 박물관, 도서관 및 유산 탐방로."
+      },
+      "educacao-juventude": {
+        "title": "교육, 체육, 청소년",
+        "summary": "학교, 급식, 통학, 체육 시설 및 청소년 프로그램."
+      },
+      "saude-bem-estar": {
+        "title": "공중보건과 동물 복지",
+        "summary": "보건 시설, 식품 안전, 해충 방제 및 동물 보호소 서비스."
+      },
+      "acao-social-habitacao": {
+        "title": "사회 복지와 주거",
+        "summary": "가족 지원, 노인 돌봄, 사회주택 및 지역사회 포용."
+      },
+      "ambiente-residuos": {
+        "title": "환경, 폐기물, 물",
+        "summary": "폐기물 수거, 도로 청소, 공원, 물, 임업 및 대기 질."
+      },
+      "urbanismo-obras": {
+        "title": "도시 계획, 용도 지역, 공사",
+        "summary": "용도 지역 계획, 건축 허가, 점검, 주소 부여 및 시유지."
+      },
+      "sugestoes-311": {
+        "title": "제안 및 신고",
+        "summary": "문제를 신고하고 개선을 제안하며 시의 응답을 확인하세요."
+      },
+      "inovacao-smart-city": {
+        "title": "혁신, GIS, 공개 데이터",
+        "summary": "실시간 지도 데이터, 공간 정보 레이어, 공개 데이터, 접근성 및 디지털 보안."
+      },
+      "orcamento-assembleia": {
+        "title": "예산과 시의회",
+        "summary": "시 예산, 의회 회의록과 표결, 시민 참여."
+      },
+      "registo-atendimento": {
+        "title": "호적과 민원 창구",
+        "summary": "증명서, 기록, 예약, 문서고 및 법무."
+      },
+      "financas-taxas": {
+        "title": "재정, 세금, 지역 경제",
+        "summary": "지방세와 수수료, 공공 조달, 기업 지원 및 지역 상권."
+      }
+    }
   }
 }

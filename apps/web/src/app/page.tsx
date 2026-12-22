@@ -8,11 +8,14 @@ import {
 } from "@/components/civic/civic-record-list";
 import { CivicSectionHeader } from "@/components/civic/civic-section-header";
 import { CivicStatusStamp } from "@/components/civic/civic-status-stamp";
+import { LiveMap } from "@/components/live-map";
 import type { CivicTone } from "@/lib/civic-status";
 import { fetchPublicDocuments, fetchPublicNotices } from "@/lib/content";
+import { basemapConfig, realtimePort } from "@/lib/env";
 import { formatDate, formatDateTime, formatNumber } from "@/lib/format";
 import { domainLabel } from "@/lib/domain-labels";
 import { fetchPublicTenantInfo } from "@/lib/identity";
+import { getSession } from "@/lib/session";
 import { resolveTenant } from "@/lib/tenant";
 
 export const dynamic = "force-dynamic";
@@ -67,6 +70,9 @@ export default async function HomePage() {
           date: noticeDate(notice.startsAt),
           endsAt: notice.endsAt ? noticeDate(notice.endsAt) : "none",
         });
+  // Signed-in staff keep their authenticated hint connection on the portal;
+  // signed-out visitors use the anonymous host-scoped one.
+  const session = await getSession();
   const [leadNotice, ...otherNotices] = publicNotices.items;
   const editionDate = new Date();
   const hasContacts = Boolean(
@@ -83,6 +89,12 @@ export default async function HomePage() {
           <p className="eyebrow">{t("portal.frontLabel")}</p>
           <h1>{tenant.name}</h1>
         </header>
+
+        <LiveMap
+          basemap={basemapConfig()}
+          realtimePort={realtimePort()}
+          anonymous={!session}
+        />
 
         <section className="edition-block">
           <CivicSectionHeader title={t("home.publicNotices")} />

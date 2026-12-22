@@ -74,6 +74,36 @@ describe.skipIf(!integrationEnabled)("worker projections", () => {
     expect(ownTenant).toBe(1);
   });
 
+  it("also forwards located incident hints to the public-map topic", async () => {
+    const tenant = randomUUID();
+    const notifications: Array<{ tenantId: string; topic: string }> = [];
+    const deps = {
+      auditPool,
+      publishRealtime: async (tenantId: string, notification: { topic: string }) => {
+        notifications.push({ tenantId, topic: notification.topic });
+      },
+      logger,
+    };
+
+    const located = buildEvent(tenant, {
+      data: { status: "reported", severity: "medium", located: true },
+    });
+    expect(await projectEvent(deps, located)).toBe(true);
+    expect(notifications).toEqual([
+      { tenantId: tenant, topic: "operational-feed" },
+      { tenantId: tenant, topic: "public-map" },
+    ]);
+
+    notifications.length = 0;
+    const unlocated = buildEvent(tenant, {
+      data: { status: "reported", severity: "medium", located: false },
+    });
+    expect(await projectEvent(deps, unlocated)).toBe(true);
+    expect(notifications).toEqual([
+      { tenantId: tenant, topic: "operational-feed" },
+    ]);
+  });
+
   it("publishes pending outbox rows once and marks them", async () => {
     const tenantA = randomUUID();
     const tenantB = randomUUID();

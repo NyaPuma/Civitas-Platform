@@ -42,7 +42,10 @@
     "emergencyPhone": "Notrufnummer",
     "publicEmail": "Öffentliche E-Mail",
     "website": "Website",
-    "internalNotes": "Interne Notizen (niemals öffentlich)"
+    "internalNotes": "Interne Notizen (niemals öffentlich)",
+    "startsAt": "Beginn",
+    "endsAt": "Ende",
+    "placeLabel": "Ort"
   },
   "actions": {
     "saving": "Wird gespeichert…",
@@ -69,7 +72,8 @@
     "offlineUpdates": "Live-Updates offline – erneuter Verbindungsaufbau",
     "liveAvailability": "Live-Updates zur Verfügbarkeit",
     "liveLayers": "Live-Updates zu Ebenen",
-    "liveAssessments": "Live-Updates zu Bewertungen"
+    "liveAssessments": "Live-Updates zu Bewertungen",
+    "liveMapUpdates": "Aktualisierungen der Live-Karte"
   },
   "nav": {
     "home": "Startseite",
@@ -87,7 +91,12 @@
     "platform": "Plattform",
     "publicList": "Öffentliche Liste",
     "workspace": "Arbeitsbereich",
-    "menu": "Menü"
+    "menu": "Menü",
+    "events": "Veranstaltungen",
+    "alerts": "Warnungen",
+    "roads": "Straßen",
+    "suggest": "Ein Problem melden",
+    "services": "Leistungen"
   },
   "home": {
     "unknownMunicipalityHint": "Diese Adresse ist keiner Kommune zugeordnet. Prüfen Sie die URL oder wenden Sie sich an Ihre Kommunalverwaltung.",
@@ -143,6 +152,7 @@
       "fire": "Brand",
       "flood": "Hochwasser",
       "roadAccident": "Verkehrsunfall",
+      "roadClosure": "Straßensperrung",
       "medical": "Medizinisch",
       "hazmat": "Gefahrstoffe",
       "other": "Sonstige"
@@ -159,7 +169,22 @@
       "resolved": "Behoben"
     },
     "resourceAssigned": "Ressource zugewiesen",
-    "resourceRemoved": "Ressource entfernt"
+    "resourceRemoved": "Ressource entfernt",
+    "sources": {
+      "staff": "Mitarbeitende der Stadt",
+      "publicReport": "Bürgermeldung"
+    },
+    "reportCategories": {
+      "pothole": "Schlagloch",
+      "lighting": "Beleuchtung",
+      "waste": "Abfall",
+      "signage": "Beschilderung",
+      "vegetation": "Bewuchs",
+      "obstacle": "Hindernis",
+      "other": "Sonstiges"
+    },
+    "pointMapLabel": "Karte zur Auswahl des Vorfallorts",
+    "clearPoint": "Punkt entfernen"
   },
   "resources": {
     "title": "Ressourcen",
@@ -296,6 +321,16 @@
       "failed": "Fehlgeschlagen"
     }
   },
+  "liveMap": {
+    "title": "Live-Karte",
+    "body": "Veröffentlichte Warnungen und Sperrungen dieser Gemeinde, laufend aktualisiert.",
+    "registerTitle": "Gerade aktuell",
+    "noPins": "Gerade wird nichts auf der Karte angezeigt.",
+    "canvasLabel": "Interaktive Live-Karte. Die Liste neben der Karte ist die zugängliche Alternative.",
+    "updatedAt": "Aktualisiert {date} UTC",
+    "loadFailed": "Die Live-Karte konnte gerade nicht geladen werden.",
+    "eventsTitle": "Anstehende Veranstaltungen"
+  },
   "territorial": {
     "title": "Territoriale Bewertungen",
     "signInToAnalyse": "Melden Sie sich an, um Entwicklungsflächen anhand kommunaler Ebenen und Risiken zu analysieren.",
@@ -429,6 +464,33 @@
       "archived": "Archiviert"
     }
   },
+  "events": {
+    "title": "Städtischer Veranstaltungskalender",
+    "body": "Anstehende Veranstaltungen dieser Gemeinde.",
+    "boardTitle": "Veranstaltungen",
+    "boardBody": "Entwürfe sind privat. Nur veröffentlichte künftige Veranstaltungen erscheinen im öffentlichen Kalender und auf der Live-Karte.",
+    "agendaTitle": "Anstehende Veranstaltungen",
+    "noPublicEvents": "Es sind derzeit keine anstehenden Veranstaltungen veröffentlicht.",
+    "emptyBoard": "Noch keine Veranstaltungen für diese Gemeinde.",
+    "createFailed": "Die Veranstaltung konnte nicht erstellt werden",
+    "updateFailed": "Die Veranstaltung konnte nicht aktualisiert werden",
+    "createDraft": "Entwurf erstellen",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Kultur",
+      "sport": "Sport",
+      "market": "Markt",
+      "meeting": "Sitzung",
+      "festival": "Festival",
+      "other": "Sonstige"
+    },
+    "statuses": {
+      "draft": "Entwurf",
+      "published": "Veröffentlicht",
+      "archived": "Archiviert"
+    }
+  },
   "team": {
     "title": "Team",
     "signInToManage": "Melden Sie sich an, um kommunale Benutzer und Rollen zu verwalten.",
@@ -547,5 +609,123 @@
     "version": "Version",
     "viewport": "Ansicht",
     "reference": "Referenz"
+  },
+  "alerts": {
+    "title": "Warnungen",
+    "body": "Aktuelle, von dieser Gemeinde über die Live-Karte veröffentlichte Warnungen.",
+    "empty": "Aktuell sind keine Warnungen veröffentlicht.",
+    "railLabel": "Warnungsdetails",
+    "listed": "Aufgeführte Warnungen",
+    "mapLink": "Auf der Karte anzeigen"
+  },
+  "roads": {
+    "title": "Straßensperrungen",
+    "body": "Aktuelle, von dieser Gemeinde veröffentlichte Straßensperrungen.",
+    "empty": "Aktuell sind keine Straßensperrungen veröffentlicht.",
+    "railLabel": "Details zur Straßensperrung",
+    "listed": "Aufgeführte Straßensperrungen",
+    "mapLink": "Auf der Karte anzeigen"
+  },
+  "suggest": {
+    "title": "Ein Problem melden",
+    "body": "Klicken Sie auf die Karte, um den Ort des Problems zu markieren, wählen Sie eine Kategorie und senden Sie die Meldung ab. Mitarbeitende der Stadt prüfen jede Meldung, bevor sie auf der öffentlichen Karte erscheint.",
+    "mapLabel": "Karte zur Auswahl des Problemorts",
+    "category": "Kategorie",
+    "chooseCategory": "Kategorie auswählen",
+    "text": "Einzelheiten (optional)",
+    "textHint": "Bis zu 2000 Zeichen. Geben Sie keine personenbezogenen Daten an.",
+    "website": "Webseite",
+    "submit": "Meldung senden",
+    "submitting": "Wird gesendet…",
+    "successTitle": "Meldung eingegangen",
+    "successBody": "Vielen Dank. Ihre Referenz ist {reference}. Mitarbeitende der Stadt prüfen sie, bevor sie auf der öffentlichen Karte erscheint.",
+    "failed": "Die Meldung konnte nicht gesendet werden. Prüfen Sie die Angaben und versuchen Sie es erneut.",
+    "rateLimited": "Zu viele Meldungen über diese Verbindung. Warten Sie eine Minute und versuchen Sie es erneut.",
+    "railLabel": "Bürgermeldung",
+    "moderationLabel": "Inhaltsprüfung",
+    "moderationNote": "Prüfung durch Mitarbeitende vor der Veröffentlichung",
+    "privacyLabel": "Personenbezogene Daten",
+    "privacyNote": "Es werden keine erhoben"
+  },
+  "services": {
+    "title": "Kommunale Leistungen",
+    "body": "Eine Seite pro kommunaler Leistung: was sie tut und wo Sie sie heute in Civitas nutzen können.",
+    "openRecords": "Seiten des Bürgerregisters",
+    "ficha": "Leistungsblatt",
+    "details": "Leistungsdetails",
+    "whatTitle": "Was ist diese Leistung",
+    "todayTitle": "So erreichen Sie die Kommune heute",
+    "todayBody": "Für diese Leistung gibt es in Civitas noch kein Online-Modul. Nutzen Sie die veröffentlichten Kontaktdaten der Kommune auf der Startseite oder wenden Sie sich persönlich an das kommunale Servicebüro.",
+    "back": "Alle kommunalen Leistungen",
+    "unavailableTitle": "Leistungsblatt nicht verfügbar",
+    "unavailableBody": "Diese Leistung ist nicht im kommunalen Verzeichnis.",
+    "railLabel": "Leistungsdetails",
+    "listed": "Aufgeführte Leistungen",
+    "pulse": {
+      "civil_protection": "Zivilschutz",
+      "road_closure": "Straßen und Verkehr",
+      "event": "Veranstaltungen",
+      "budget_vote": "Haushalt und Versammlung",
+      "suggestion": "Hinweise und Meldungen",
+      "environment": "Umwelt"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Zivilschutz und Notfälle",
+        "summary": "Warnungen, Brände, Hochwasser, Unterkünfte und der kommunale Notfallplan."
+      },
+      "estradas-mobilidade": {
+        "title": "Straßen, Verkehr und Mobilität",
+        "summary": "Straßensperrungen, Umleitungen, öffentlicher Verkehr, Parken und Radwege."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Kommunalpolizei und Ordnungsamt",
+        "summary": "Örtliche Polizei, Verkehrsregelung, Nutzung öffentlicher Flächen, Lärmregeln und Sicherheit."
+      },
+      "eventos-cultura": {
+        "title": "Kultur, Festivals und Tourismus",
+        "summary": "Festivals, Konzerte, Märkte, Museen, Bibliotheken und Kulturwege."
+      },
+      "educacao-juventude": {
+        "title": "Bildung, Sport und Jugend",
+        "summary": "Schulen, Verpflegung, Schulverkehr, Sportanlagen und Jugendprogramme."
+      },
+      "saude-bem-estar": {
+        "title": "Öffentliche Gesundheit und Tierschutz",
+        "summary": "Gesundheitseinrichtungen, Lebensmittelsicherheit, Schädlingsbekämpfung und Tierheimdienst."
+      },
+      "acao-social-habitacao": {
+        "title": "Soziale Dienste und Wohnen",
+        "summary": "Familienhilfe, Seniorenbetreuung, sozialer Wohnungsbau und gesellschaftliche Teilhabe."
+      },
+      "ambiente-residuos": {
+        "title": "Umwelt, Abfall und Wasser",
+        "summary": "Abfallsammlung, Straßenreinigung, Parks, Wasser, Forstwirtschaft und Luftqualität."
+      },
+      "urbanismo-obras": {
+        "title": "Stadtplanung, Zonierung und Bauarbeiten",
+        "summary": "Zonenpläne, Baugenehmigungen, Prüfungen, Adressverwaltung und kommunale Flächen."
+      },
+      "sugestoes-311": {
+        "title": "Hinweise und Meldungen",
+        "summary": "Melden Sie ein Problem, schlagen Sie eine Verbesserung vor und verfolgen Sie die Antwort der Kommune."
+      },
+      "inovacao-smart-city": {
+        "title": "Innovation, GIS und offene Daten",
+        "summary": "Live-Kartendaten, Geodatenebenen, offene Daten, Barrierefreiheit und digitale Sicherheit."
+      },
+      "orcamento-assembleia": {
+        "title": "Haushalt und Stadtverordnetenversammlung",
+        "summary": "Kommunaler Haushalt, Protokolle und Abstimmungen der Versammlung sowie Bürgerbeteiligung."
+      },
+      "registo-atendimento": {
+        "title": "Bürgeramt und Personenstandsregister",
+        "summary": "Bescheinigungen, Register, Termine, Archive und Rechtsangelegenheiten."
+      },
+      "financas-taxas": {
+        "title": "Finanzen, Steuern und lokale Wirtschaft",
+        "summary": "Lokale Steuern und Gebühren, Beschaffung, Wirtschaftsförderung und lokaler Handel."
+      }
+    }
   }
 }

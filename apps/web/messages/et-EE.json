@@ -42,7 +42,10 @@
     "emergencyPhone": "Hädaabinumber",
     "publicEmail": "Avalik e-post",
     "website": "Veebisait",
-    "internalNotes": "Sisemised märkused (kunagi avalikud)"
+    "internalNotes": "Sisemised märkused (kunagi avalikud)",
+    "startsAt": "Algus",
+    "endsAt": "Lõpp",
+    "placeLabel": "Koht"
   },
   "actions": {
     "saving": "Salvestamine…",
@@ -69,7 +72,8 @@
     "offlineUpdates": "Reaalajas uuendused võrguühenduseta – taasühendamine",
     "liveAvailability": "Reaalajas saadavuse uuendused",
     "liveLayers": "Reaalajas kihtide uuendused",
-    "liveAssessments": "Reaalajas hindamiste uuendused"
+    "liveAssessments": "Reaalajas hindamiste uuendused",
+    "liveMapUpdates": "Reaalajas kaardi värskendused"
   },
   "nav": {
     "home": "Avaleht",
@@ -87,7 +91,12 @@
     "platform": "Platvorm",
     "publicList": "Avalik nimekiri",
     "workspace": "Tööruum",
-    "menu": "Menüü"
+    "menu": "Menüü",
+    "events": "Sündmused",
+    "alerts": "Häired",
+    "roads": "Teed",
+    "suggest": "Teata probleemist",
+    "services": "Teenused"
   },
   "home": {
     "unknownMunicipalityHint": "See aadress ei ole ühegi omavalitsusega seotud. Kontrollige URL-i või võtke ühendust omavalitsuse administraatoriga.",
@@ -143,6 +152,7 @@
       "fire": "Tulekahju",
       "flood": "Üleujutus",
       "roadAccident": "Liiklusõnnetus",
+      "roadClosure": "Tee sulgemine",
       "medical": "Meditsiiniline",
       "hazmat": "Ohtlikud materjalid",
       "other": "Muu"
@@ -159,7 +169,22 @@
       "resolved": "Lahendatud"
     },
     "resourceAssigned": "Ressurss määratud",
-    "resourceRemoved": "Ressurss eemaldatud"
+    "resourceRemoved": "Ressurss eemaldatud",
+    "sources": {
+      "staff": "Omavalitsuse töötajad",
+      "publicReport": "Kodaniku teade"
+    },
+    "reportCategories": {
+      "pothole": "Löökauk tees",
+      "lighting": "Valgustus",
+      "waste": "Jäätmed",
+      "signage": "Märgistus",
+      "vegetation": "Taimestik",
+      "obstacle": "Takistus",
+      "other": "Muu"
+    },
+    "pointMapLabel": "Kaart juhtumi asukoha valimiseks",
+    "clearPoint": "Tühjenda punkt"
   },
   "resources": {
     "title": "Ressursid",
@@ -296,6 +321,16 @@
       "failed": "Ebaõnnestus"
     }
   },
+  "liveMap": {
+    "title": "Reaalajas kaart",
+    "body": "Selle omavalitsuse avaldatud hoiatused ja sulgemised, värskendatakse jooksvalt.",
+    "registerTitle": "Toimub praegu",
+    "noPins": "Praegu ei kuvata kaardil midagi.",
+    "canvasLabel": "Interaktiivne reaalajas kaart. Kaardi kõrval olev loend on juurdepääsetav alternatiiv.",
+    "updatedAt": "Värskendatud {date} UTC",
+    "loadFailed": "Reaalajas kaarti ei õnnestunud praegu laadida.",
+    "eventsTitle": "Eelseisvad sündmused"
+  },
   "territorial": {
     "title": "Territoriaalsed hindamised",
     "signInToAnalyse": "Logige sisse, et analüüsida arenduskohti omavalitsuse kihtide ja riskide suhtes.",
@@ -429,6 +464,33 @@
       "archived": "Arhiveeritud"
     }
   },
+  "events": {
+    "title": "Valla sündmuste kalender",
+    "body": "Selle valla avaldatud eelseisvad sündmused.",
+    "boardTitle": "Sündmuste tahvel",
+    "boardBody": "Mustandid on privaatsed. Avalikus kalendris ja reaalajas kaardil kuvatakse ainult avaldatud eelseisvad sündmused.",
+    "agendaTitle": "Eelseisvad sündmused",
+    "noPublicEvents": "Praegu ei ole avaldatud eelseisvaid sündmusi.",
+    "emptyBoard": "Selles vallas pole veel sündmusi.",
+    "createFailed": "Sündmust ei saanud luua",
+    "updateFailed": "Sündmust ei saanud värskendada",
+    "createDraft": "Loo mustand",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Kultuur",
+      "sport": "Sport",
+      "market": "Turg",
+      "meeting": "Koosolek",
+      "festival": "Festival",
+      "other": "Muu"
+    },
+    "statuses": {
+      "draft": "Mustand",
+      "published": "Avaldatud",
+      "archived": "Arhiveeritud"
+    }
+  },
   "team": {
     "title": "Meeskond",
     "signInToManage": "Logige sisse, et hallata omavalitsuse kasutajaid ja rolle.",
@@ -547,5 +609,123 @@
     "version": "Versioon",
     "viewport": "Vaade",
     "reference": "Viide"
+  },
+  "alerts": {
+    "title": "Häired",
+    "body": "Selle valla reaalajas kaardilt avaldatud praegused häired.",
+    "empty": "Praegu ei ole häireid avaldatud.",
+    "railLabel": "Häire üksikasjad",
+    "listed": "Loetletud häired",
+    "mapLink": "Vaata kaardil"
+  },
+  "roads": {
+    "title": "Tee sulgemised",
+    "body": "Selle valla avaldatud praegused tee sulgemised.",
+    "empty": "Praegu ei ole tee sulgemisi avaldatud.",
+    "railLabel": "Tee sulgemise üksikasjad",
+    "listed": "Loetletud tee sulgemised",
+    "mapLink": "Vaata kaardil"
+  },
+  "suggest": {
+    "title": "Teata probleemist",
+    "body": "Märkimaks, kus probleem asub, klõpsake kaardil, valige kategooria ja saatke teade. Omavalitsuse töötajad vaatavad iga teate üle enne, kui see avalikule kaardile ilmub.",
+    "mapLabel": "Kaart probleemi asukoha valimiseks",
+    "category": "Kategooria",
+    "chooseCategory": "Valige kategooria",
+    "text": "Üksikasjad (valikuline)",
+    "textHint": "Kuni 2000 tähemärki. Ärge lisage isikuandmeid.",
+    "website": "Veebisait",
+    "submit": "Saada teade",
+    "submitting": "Saatmine…",
+    "successTitle": "Teade vastu võetud",
+    "successBody": "Aitäh. Teie viitenumber on {reference}. Omavalitsuse töötajad vaatavad selle üle enne, kui see avalikule kaardile ilmub.",
+    "failed": "Teate saatmine ebaõnnestus. Kontrollige andmeid ja proovige uuesti.",
+    "rateLimited": "Sellelt ühenduselt on liiga palju teateid. Oodake minut ja proovige uuesti.",
+    "railLabel": "Kodaniku teade",
+    "moderationLabel": "Modereerimine",
+    "moderationNote": "Töötajate ülevaatus enne avaldamist",
+    "privacyLabel": "Isikuandmed",
+    "privacyNote": "Ei koguta"
+  },
+  "services": {
+    "title": "Omavalitsuse teenused",
+    "body": "Üks leht iga omavalitsuse teenuse kohta: mida see teeb ja kus seda täna Civitas kasutada saab.",
+    "openRecords": "Kodanikuregistri lehed",
+    "ficha": "Teenuseleht",
+    "details": "Teenuse üksikasjad",
+    "whatTitle": "Mis see teenus on",
+    "todayTitle": "Kuidas täna omavalitsusega ühendust saada",
+    "todayBody": "Sellel teenusel pole Civitas veel veebimoodulit. Kasutage avalehel avaldatud omavalitsuse kontaktandmeid või pöörduge isiklikult omavalitsuse teenindussaali.",
+    "back": "Kõik omavalitsuse teenused",
+    "unavailableTitle": "Teenuseleht pole saadaval",
+    "unavailableBody": "See teenus puudub omavalitsuse kataloogist.",
+    "railLabel": "Teenuse üksikasjad",
+    "listed": "Loetletud teenused",
+    "pulse": {
+      "civil_protection": "Tsiviilkaitse",
+      "road_closure": "Teed ja liiklus",
+      "event": "Sündmused",
+      "budget_vote": "Eelarve ja volikogu",
+      "suggestion": "Ettepanekud ja teated",
+      "environment": "Keskkond"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Tsiviilkaitse ja hädaolukorrad",
+        "summary": "Hoiatused, tulekahjud, üleujutused, varjendid ja omavalitsuse hädaolukorra plaan."
+      },
+      "estradas-mobilidade": {
+        "title": "Teed, liiklus ja liikuvus",
+        "summary": "Teede sulgemised, ümbersõidud, ühistransport, parkimine ja rattateed."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Munitsipaalpolitsei ja järelevalve",
+        "summary": "Kohalik politseitöö, liikluskorraldus, tänavaruumi kasutus, mürareeglid ja turvalisus."
+      },
+      "eventos-cultura": {
+        "title": "Kultuur, festivalid ja turism",
+        "summary": "Festivalid, kontserdid, turud, muuseumid, raamatukogud ja pärandirajad."
+      },
+      "educacao-juventude": {
+        "title": "Haridus, sport ja noorsootöö",
+        "summary": "Koolid, toitlustus, koolitransport, spordirajatised ja noorsooprogrammid."
+      },
+      "saude-bem-estar": {
+        "title": "Rahvatervis ja loomade heaolu",
+        "summary": "Tervishoiuasutused, toiduohutus, kahjuritõrje ja loomade varjupaigateenus."
+      },
+      "acao-social-habitacao": {
+        "title": "Sotsiaalhoolekanne ja eluase",
+        "summary": "Perekonnatoetus, eakate hooldus, sotsiaaleluasemed ja kogukonda kaasamine."
+      },
+      "ambiente-residuos": {
+        "title": "Keskkond, jäätmed ja vesi",
+        "summary": "Jäätmekogumine, tänavapuhastus, pargid, vesi, metsandus ja õhukvaliteet."
+      },
+      "urbanismo-obras": {
+        "title": "Linnaplaneerimine, tsoneerimine ja ehitustööd",
+        "summary": "Tsoneerimisplaanid, ehitusload, järelevalve, aadressid ja omavalitsuse maa."
+      },
+      "sugestoes-311": {
+        "title": "Ettepanekud ja teated",
+        "summary": "Teatage probleemist, pakkuge parandust ja jälgige omavalitsuse vastust."
+      },
+      "inovacao-smart-city": {
+        "title": "Innovatsioon, GIS ja avaandmed",
+        "summary": "Reaalajas kaardiandmed, geoandmete kihid, avaandmed, ligipääsetavus ja digitaalne turvalisus."
+      },
+      "orcamento-assembleia": {
+        "title": "Eelarve ja volikogu",
+        "summary": "Omavalitsuse eelarve, volikogu protokollid ja hääletused ning kodanike osalemine."
+      },
+      "registo-atendimento": {
+        "title": "Perekonnaseis ja teenindussaal",
+        "summary": "Tõendid, registrid, vastuvõtud, arhiivid ja õigusasjad."
+      },
+      "financas-taxas": {
+        "title": "Finantsid, maksud ja kohalik majandus",
+        "summary": "Kohalikud maksud ja tasud, hankimine, ettevõtluse toetamine ja kohalik kaubandus."
+      }
+    }
   }
 }

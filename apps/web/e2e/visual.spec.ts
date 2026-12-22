@@ -189,7 +189,8 @@ async function settle(page: Page): Promise<void> {
 
 /** The connection state is text plus a dot; wait for the stable live state. */
 async function waitForLive(page: Page): Promise<void> {
-  await expect(page.locator(".feed-status .dot-live")).toBeVisible();
+  // A page can carry more than one live feed (workspace: map + feed).
+  await expect(page.locator(".feed-status .dot-live").first()).toBeVisible();
 }
 
 test.beforeAll(async () => {
@@ -225,6 +226,15 @@ test.describe("visual", () => {
       await page.goto(`http://${session?.host ?? HOST}:3000${path}`);
       await settle(page);
       if (liveViews.has(name)) await waitForLive(page);
+      if (
+        ["portal", "portal-mobile", "workspace", "workspace-mobile"].includes(
+          name,
+        )
+      ) {
+        await expect(
+          page.locator('.live-map-canvas[data-map-ready="true"]'),
+        ).toBeVisible({ timeout: 60_000 });
+      }
       if (name === "territorial") {
         await expect(page.locator('[data-map-ready="true"]')).toBeVisible({ timeout: 60_000 });
       }
@@ -250,6 +260,9 @@ test.describe("visual", () => {
       ]);
       await page.goto(`http://${HOST}:3000/`);
       await settle(page);
+      await expect(page.locator('[data-map-ready="true"]')).toBeVisible({
+        timeout: 60_000,
+      });
       await expect(page).toHaveScreenshot(`portal-${locale}.png`, {
         fullPage: true,
         maxDiffPixelRatio: 0.01,

@@ -17,6 +17,36 @@ export interface AuditConsumerDeps {
   logger: WorkerLogger;
 }
 
+/**
+ * Public-map hint for located incident changes. The hint carries no payload
+ * data; anonymous clients refetch the sanitized public projection, which
+ * applies the visibility rule. A geometry removal also forwards (the pin
+ * must disappear); resource assignments do not change the projection.
+ */
+export function publicMapNotificationFor(
+  event: EventEnvelope,
+): RealtimeNotification | null {
+  if (
+    event.eventType !== "operations.incident.created" &&
+    event.eventType !== "operations.incident.updated"
+  ) {
+    return null;
+  }
+  const changedFields = event.data.changedFields;
+  const geometryChanged =
+    Array.isArray(changedFields) && changedFields.includes("geometry");
+  if (event.data.located !== true && !geometryChanged) return null;
+  return {
+    topic: "public-map",
+    eventId: event.eventId,
+    eventType: event.eventType,
+    schemaVersion: event.schemaVersion,
+    resourceId: event.aggregate.id,
+    resourceVersion: event.aggregate.version,
+    occurredAt: event.occurredAt,
+  };
+}
+
 export function realtimeTopicFor(eventType: string): RealtimeTopic {
   if (eventType.startsWith("operations.incident.")) return "operational-feed";
   if (eventType.startsWith("operations.resource.")) return "resources";
@@ -83,6 +113,10 @@ export async function projectEvent(
           resourceVersion: event.aggregate.version,
           occurredAt: event.occurredAt,
         });
+        const publicNotification = publicMapNotificationFor(event);
+        if (publicNotification) {
+          await deps.publishRealtime(event.tenantId, publicNotification);
+        }
       } catch (error) {
         // Realtime is an ephemeral hint channel; clients reconcile through the
         // API. The durable projection has already succeeded, so do not retry.

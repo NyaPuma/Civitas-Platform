@@ -42,7 +42,10 @@
     "emergencyPhone": "Telefon de urgență",
     "publicEmail": "E-mail public",
     "website": "Site web",
-    "internalNotes": "Note interne (niciodată publice)"
+    "internalNotes": "Note interne (niciodată publice)",
+    "startsAt": "Începe",
+    "endsAt": "Se termină",
+    "placeLabel": "Loc"
   },
   "actions": {
     "saving": "Se salvează…",
@@ -69,7 +72,8 @@
     "offlineUpdates": "Actualizări live offline – se reconectează",
     "liveAvailability": "Disponibilitate live",
     "liveLayers": "Actualizări de straturi live",
-    "liveAssessments": "Actualizări de evaluări live"
+    "liveAssessments": "Actualizări de evaluări live",
+    "liveMapUpdates": "Actualizări ale hărții în direct"
   },
   "nav": {
     "home": "Acasă",
@@ -87,7 +91,12 @@
     "platform": "Platformă",
     "publicList": "Listă publică",
     "workspace": "Spațiu de lucru",
-    "menu": "Meniu"
+    "menu": "Meniu",
+    "events": "Evenimente",
+    "alerts": "Alerte",
+    "roads": "Drumuri",
+    "suggest": "Raportează o problemă",
+    "services": "Servicii"
   },
   "home": {
     "unknownMunicipalityHint": "Această adresă nu este asociată unui municipiu. Verificați URL-ul sau contactați administratorul municipiului.",
@@ -143,6 +152,7 @@
       "fire": "Incendiu",
       "flood": "Inundație",
       "roadAccident": "Accident rutier",
+      "roadClosure": "Închiderea drumului",
       "medical": "Medical",
       "hazmat": "Materiale periculoase",
       "other": "Altele"
@@ -159,7 +169,22 @@
       "resolved": "Rezolvat"
     },
     "resourceAssigned": "Resursă alocată",
-    "resourceRemoved": "Resursă eliminată"
+    "resourceRemoved": "Resursă eliminată",
+    "sources": {
+      "staff": "Personal municipal",
+      "publicReport": "Sesizare cetățean"
+    },
+    "reportCategories": {
+      "pothole": "Groapă în carosabil",
+      "lighting": "Iluminat",
+      "waste": "Deșeuri",
+      "signage": "Semnalizare",
+      "vegetation": "Vegetație",
+      "obstacle": "Obstacol",
+      "other": "Altele"
+    },
+    "pointMapLabel": "Hartă pentru alegerea locației incidentului",
+    "clearPoint": "Șterge punctul"
   },
   "resources": {
     "title": "Resurse",
@@ -296,6 +321,16 @@
       "failed": "Eșuat"
     }
   },
+  "liveMap": {
+    "title": "Hartă în direct",
+    "body": "Alerte și închideri publicate ale acestui municipiu, actualizate pe măsură ce se întâmplă.",
+    "registerTitle": "Se întâmplă acum",
+    "noPins": "Momentan nu se afișează nimic pe hartă.",
+    "canvasLabel": "Hartă în direct interactivă. Lista de lângă hartă este alternativa accesibilă.",
+    "updatedAt": "Actualizat {date} UTC",
+    "loadFailed": "Harta în direct nu a putut fi încărcată momentan.",
+    "eventsTitle": "Evenimente viitoare"
+  },
   "territorial": {
     "title": "Evaluări teritoriale",
     "signInToAnalyse": "Autentificați-vă pentru a analiza terenuri de dezvoltare raportat la straturile și riscurile municipiului.",
@@ -429,6 +464,33 @@
       "archived": "Arhivat"
     }
   },
+  "events": {
+    "title": "Agenda municipală de evenimente",
+    "body": "Evenimente viitoare publicate de această municipalitate.",
+    "boardTitle": "Panou de evenimente",
+    "boardBody": "Ciornele sunt private. Doar evenimentele viitoare publicate apar în agenda publică și pe harta live.",
+    "agendaTitle": "Evenimente viitoare",
+    "noPublicEvents": "Nu sunt publicate evenimente viitoare în acest moment.",
+    "emptyBoard": "Încă nu există evenimente pentru această municipalitate.",
+    "createFailed": "Evenimentul nu a putut fi creat",
+    "updateFailed": "Evenimentul nu a putut fi actualizat",
+    "createDraft": "Creează ciornă",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Cultură",
+      "sport": "Sport",
+      "market": "Piață",
+      "meeting": "Întâlnire",
+      "festival": "Festival",
+      "other": "Altele"
+    },
+    "statuses": {
+      "draft": "Ciornă",
+      "published": "Publicat",
+      "archived": "Arhivat"
+    }
+  },
   "team": {
     "title": "Echipă",
     "signInToManage": "Autentificați-vă pentru a administra utilizatorii și rolurile municipiului.",
@@ -547,5 +609,123 @@
     "version": "Versiune",
     "viewport": "Zonă de vizualizare",
     "reference": "Referință"
+  },
+  "alerts": {
+    "title": "Alerte",
+    "body": "Alerte actuale publicate de această municipalitate de pe harta live.",
+    "empty": "În prezent nu sunt publicate alerte.",
+    "railLabel": "Detalii alertă",
+    "listed": "Alerte listate",
+    "mapLink": "Vezi pe hartă"
+  },
+  "roads": {
+    "title": "Închideri de drumuri",
+    "body": "Închideri de drumuri actuale publicate de această municipalitate.",
+    "empty": "În prezent nu sunt publicate închideri de drumuri.",
+    "railLabel": "Detalii închidere de drum",
+    "listed": "Închideri de drumuri listate",
+    "mapLink": "Vezi pe hartă"
+  },
+  "suggest": {
+    "title": "Raportează o problemă",
+    "body": "Fă clic pe hartă pentru a marca locul problemei, alege o categorie și trimite sesizarea. Personalul municipal verifică fiecare sesizare înainte ca aceasta să apară pe harta publică.",
+    "mapLabel": "Hartă pentru alegerea locației problemei",
+    "category": "Categorie",
+    "chooseCategory": "Alege o categorie",
+    "text": "Detalii (opțional)",
+    "textHint": "Până la 2000 de caractere. Nu include date personale.",
+    "website": "Site web",
+    "submit": "Trimite sesizarea",
+    "submitting": "Se trimite…",
+    "successTitle": "Sesizare primită",
+    "successBody": "Mulțumim. Referința dvs. este {reference}. Personalul municipal o va verifica înainte să apară pe harta publică.",
+    "failed": "Sesizarea nu a putut fi trimisă. Verificați detaliile și încercați din nou.",
+    "rateLimited": "Prea multe sesizări de la această conexiune. Așteptați un minut și încercați din nou.",
+    "railLabel": "Sesizare cetățean",
+    "moderationLabel": "Moderare",
+    "moderationNote": "Verificare de personal înainte de publicare",
+    "privacyLabel": "Date cu caracter personal",
+    "privacyNote": "Niciuna colectată"
+  },
+  "services": {
+    "title": "Servicii municipale",
+    "body": "O pagină pentru fiecare serviciu municipal: ce face și unde îl puteți rezolva astăzi în Civitas.",
+    "openRecords": "Paginile Registrului Civic",
+    "ficha": "Fișa serviciului",
+    "details": "Detalii despre serviciu",
+    "whatTitle": "Ce este acest serviciu",
+    "todayTitle": "Cum ajungeți astăzi la primărie",
+    "todayBody": "Acest serviciu nu are încă un modul online în Civitas. Folosiți datele de contact publicate de primărie pe pagina principală sau adresați-vă în persoană la ghișeul municipal.",
+    "back": "Toate serviciile municipale",
+    "unavailableTitle": "Fișa serviciului nu este disponibilă",
+    "unavailableBody": "Acest serviciu nu există în directorul municipal.",
+    "railLabel": "Detalii despre serviciu",
+    "listed": "Servicii listate",
+    "pulse": {
+      "civil_protection": "Apărare civilă",
+      "road_closure": "Drumuri și trafic",
+      "event": "Evenimente",
+      "budget_vote": "Buget și consiliu",
+      "suggestion": "Sugestii și sesizări",
+      "environment": "Mediu"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Apărare civilă și situații de urgență",
+        "summary": "Alerte, incendii, inundații, adăposturi și planul municipal de urgență."
+      },
+      "estradas-mobilidade": {
+        "title": "Drumuri, trafic și mobilitate",
+        "summary": "Închideri de drumuri, ocoliri, transport public, parcare și piste de biciclete."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Poliția municipală și control",
+        "summary": "Poliție locală, dirijarea traficului, ocuparea domeniului public, reguli de zgomot și siguranță."
+      },
+      "eventos-cultura": {
+        "title": "Cultură, festivaluri și turism",
+        "summary": "Festivaluri, concerte, târguri, muzee, biblioteci și trasee de patrimoniu."
+      },
+      "educacao-juventude": {
+        "title": "Educație, sport și tineret",
+        "summary": "Școli, mese, transport școlar, baze sportive și programe pentru tineri."
+      },
+      "saude-bem-estar": {
+        "title": "Sănătate publică și bunăstarea animalelor",
+        "summary": "Unități sanitare, siguranța alimentară, combaterea dăunătorilor și serviciul de adăpost pentru animale."
+      },
+      "acao-social-habitacao": {
+        "title": "Asistență socială și locuințe",
+        "summary": "Sprijin pentru familii, îngrijirea vârstnicilor, locuințe sociale și incluziune comunitară."
+      },
+      "ambiente-residuos": {
+        "title": "Mediu, deșeuri și apă",
+        "summary": "Colectarea deșeurilor, curățenia străzilor, parcuri, apă, silvicultură și calitatea aerului."
+      },
+      "urbanismo-obras": {
+        "title": "Urbanism, zonare și lucrări",
+        "summary": "Planuri de zonare, autorizații de construcție, inspecții, adresare și terenuri municipale."
+      },
+      "sugestoes-311": {
+        "title": "Sugestii și sesizări",
+        "summary": "Raportați o problemă, sugerați o îmbunătățire și urmăriți răspunsul primăriei."
+      },
+      "inovacao-smart-city": {
+        "title": "Inovare, SIG și date deschise",
+        "summary": "Date ale hărții în timp real, straturi geospațiale, date deschise, accesibilitate și securitate digitală."
+      },
+      "orcamento-assembleia": {
+        "title": "Buget și consiliul municipal",
+        "summary": "Bugetul municipal, procesele-verbale și voturile consiliului și participarea cetățenilor."
+      },
+      "registo-atendimento": {
+        "title": "Starea civilă și ghișeul de servicii",
+        "summary": "Certificate, registre, programări, arhive și probleme juridice."
+      },
+      "financas-taxas": {
+        "title": "Finanțe, taxe și economia locală",
+        "summary": "Taxe și impozite locale, achiziții publice, sprijin pentru afaceri și comerț local."
+      }
+    }
   }
 }

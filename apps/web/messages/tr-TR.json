@@ -42,7 +42,10 @@
     "emergencyPhone": "Acil telefon",
     "publicEmail": "Kamu e-postası",
     "website": "Web sitesi",
-    "internalNotes": "Dahili notlar (asla kamuya açık değildir)"
+    "internalNotes": "Dahili notlar (asla kamuya açık değildir)",
+    "startsAt": "Başlangıç",
+    "endsAt": "Bitiş",
+    "placeLabel": "Yer"
   },
   "actions": {
     "saving": "Kaydediliyor…",
@@ -69,7 +72,8 @@
     "offlineUpdates": "Canlı güncellemeler çevrimdışı - yeniden bağlanıyor",
     "liveAvailability": "Canlı kullanılabilirlik",
     "liveLayers": "Canlı katmanlar",
-    "liveAssessments": "Canlı değerlendirmeler"
+    "liveAssessments": "Canlı değerlendirmeler",
+    "liveMapUpdates": "Canlı harita güncellemeleri"
   },
   "nav": {
     "home": "Ana sayfa",
@@ -87,7 +91,12 @@
     "platform": "Platform",
     "publicList": "Kamu listesi",
     "workspace": "Çalışma alanı",
-    "menu": "Menü"
+    "menu": "Menü",
+    "events": "Etkinlikler",
+    "alerts": "Uyarılar",
+    "roads": "Yollar",
+    "suggest": "Sorun bildir",
+    "services": "Hizmetler"
   },
   "home": {
     "unknownMunicipalityHint": "Bu adres bir belediyeye bağlı değil. URL adresini kontrol edin veya belediye yöneticinizle iletişime geçin.",
@@ -143,6 +152,7 @@
       "fire": "Yangın",
       "flood": "Sel",
       "roadAccident": "Trafik kazası",
+      "roadClosure": "Yol kapatma",
       "medical": "Tıbbi",
       "hazmat": "Tehlikeli maddeler",
       "other": "Diğer"
@@ -159,7 +169,22 @@
       "resolved": "Çözüldü"
     },
     "resourceAssigned": "Kaynak atandı",
-    "resourceRemoved": "Kaynak kaldırıldı"
+    "resourceRemoved": "Kaynak kaldırıldı",
+    "sources": {
+      "staff": "Belediye personeli",
+      "publicReport": "Vatandaş bildirimi"
+    },
+    "reportCategories": {
+      "pothole": "Yol çukuru",
+      "lighting": "Aydınlatma",
+      "waste": "Atık",
+      "signage": "Tabelalar",
+      "vegetation": "Bitki örtüsü",
+      "obstacle": "Engel",
+      "other": "Diğer"
+    },
+    "pointMapLabel": "Olay yerini seçmek için harita",
+    "clearPoint": "Noktayı temizle"
   },
   "resources": {
     "title": "Kaynaklar",
@@ -296,6 +321,16 @@
       "failed": "Başarısız"
     }
   },
+  "liveMap": {
+    "title": "Canlı harita",
+    "body": "Bu belediyenin yayımlanan uyarı ve kapanışları, olaylar yaşandıkça güncellenir.",
+    "registerTitle": "Şimdi oluyor",
+    "noPins": "Şu anda haritada hiçbir şey gösterilmiyor.",
+    "canvasLabel": "Etkileşimli canlı harita. Haritanın yanındaki liste erişilebilir alternatiftir.",
+    "updatedAt": "{date} UTC'de güncellendi",
+    "loadFailed": "Canlı harita şu anda yüklenemedi.",
+    "eventsTitle": "Yaklaşan etkinlikler"
+  },
   "territorial": {
     "title": "Bölgesel değerlendirmeler",
     "signInToAnalyse": "Geliştirme alanlarını belediye katmanları ve risklerine göre analiz etmek için giriş yapın.",
@@ -429,6 +464,33 @@
       "archived": "Arşivlendi"
     }
   },
+  "events": {
+    "title": "Belediye etkinlik takvimi",
+    "body": "Bu belediye tarafından yayımlanan yaklaşan etkinlikler.",
+    "boardTitle": "Etkinlik panosu",
+    "boardBody": "Taslaklar özeldir. Yalnızca yayımlanan yaklaşan etkinlikler genel takvimde ve canlı haritada görünür.",
+    "agendaTitle": "Yaklaşan etkinlikler",
+    "noPublicEvents": "Şu anda yayımlanmış yaklaşan etkinlik yok.",
+    "emptyBoard": "Bu belediye için henüz etkinlik yok.",
+    "createFailed": "Etkinlik oluşturulamadı",
+    "updateFailed": "Etkinlik güncellenemedi",
+    "createDraft": "Taslak oluştur",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Kültür",
+      "sport": "Spor",
+      "market": "Pazar",
+      "meeting": "Toplantı",
+      "festival": "Festival",
+      "other": "Diğer"
+    },
+    "statuses": {
+      "draft": "Taslak",
+      "published": "Yayımlandı",
+      "archived": "Arşivlendi"
+    }
+  },
   "team": {
     "title": "Ekip",
     "signInToManage": "Belediye kullanıcılarını ve rollerini yönetmek için giriş yapın.",
@@ -547,5 +609,123 @@
     "version": "Sürüm",
     "viewport": "Görünüm",
     "reference": "Başvuru"
+  },
+  "alerts": {
+    "title": "Uyarılar",
+    "body": "Bu belediye tarafından canlı haritadan yayımlanan güncel uyarılar.",
+    "empty": "Şu anda yayımlanmış uyarı yok.",
+    "railLabel": "Uyarı ayrıntıları",
+    "listed": "Listelenen uyarılar",
+    "mapLink": "Haritada görüntüle"
+  },
+  "roads": {
+    "title": "Yol kapanmaları",
+    "body": "Bu belediye tarafından yayımlanan güncel yol kapanmaları.",
+    "empty": "Şu anda yayımlanmış yol kapanması yok.",
+    "railLabel": "Yol kapanması ayrıntıları",
+    "listed": "Listelenen yol kapanmaları",
+    "mapLink": "Haritada görüntüle"
+  },
+  "suggest": {
+    "title": "Sorun bildir",
+    "body": "Sorunun yerini işaretlemek için haritaya tıklayın, bir kategori seçin ve bildirimi gönderin. Belediye personeli, her bildirimi kamuya açık haritada görünmeden önce inceler.",
+    "mapLabel": "Sorunun konumunu seçmek için harita",
+    "category": "Kategori",
+    "chooseCategory": "Bir kategori seçin",
+    "text": "Ayrıntılar (isteğe bağlı)",
+    "textHint": "En fazla 2000 karakter. Kişisel bilgi eklemeyin.",
+    "website": "Web sitesi",
+    "submit": "Bildirimi gönder",
+    "submitting": "Gönderiliyor…",
+    "successTitle": "Bildirim alındı",
+    "successBody": "Teşekkürler. Referans numaranız {reference}. Belediye personeli, kamuya açık haritada görünmeden önce bildirimi inceleyecek.",
+    "failed": "Bildirim gönderilemedi. Ayrıntıları kontrol edip tekrar deneyin.",
+    "rateLimited": "Bu bağlantıdan çok fazla bildirim geldi. Bir dakika bekleyip tekrar deneyin.",
+    "railLabel": "Vatandaş bildirimi",
+    "moderationLabel": "Moderasyon",
+    "moderationNote": "Yayımlanmadan önce personel incelemesi",
+    "privacyLabel": "Kişisel veriler",
+    "privacyNote": "Hiçbiri toplanmıyor"
+  },
+  "services": {
+    "title": "Belediye hizmetleri",
+    "body": "Her belediye hizmeti için bir sayfa: ne yapar ve bugün Civitas'ta nereden işlem yapabilirsiniz.",
+    "openRecords": "Vatandaş Kaydı sayfaları",
+    "ficha": "Hizmet föyü",
+    "details": "Hizmet ayrıntıları",
+    "whatTitle": "Bu hizmet nedir",
+    "todayTitle": "Bugün belediyeye nasıl ulaşırsınız",
+    "todayBody": "Bu hizmetin Civitas'ta henüz çevrimiçi modülü yok. Ana sayfada yayımlanan belediye iletişim bilgilerini kullanın veya belediye hizmet masasına şahsen başvurun.",
+    "back": "Tüm belediye hizmetleri",
+    "unavailableTitle": "Hizmet föyü kullanılamıyor",
+    "unavailableBody": "Bu hizmet belediye dizininde yok.",
+    "railLabel": "Hizmet ayrıntıları",
+    "listed": "Listelenen hizmetler",
+    "pulse": {
+      "civil_protection": "Sivil savunma",
+      "road_closure": "Yollar ve trafik",
+      "event": "Etkinlikler",
+      "budget_vote": "Bütçe ve meclis",
+      "suggestion": "Öneriler ve bildirimler",
+      "environment": "Çevre"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Sivil savunma ve acil durumlar",
+        "summary": "Uyarılar, yangınlar, su baskınları, sığınaklar ve belediye acil durum planı."
+      },
+      "estradas-mobilidade": {
+        "title": "Yollar, trafik ve hareketlilik",
+        "summary": "Yol kapanmaları, güzergâh değişiklikleri, toplu taşıma, otopark ve bisiklet yolları."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Zabıta ve denetim",
+        "summary": "Yerel polislik, trafik kontrolü, cadde kullanımı, gürültü kuralları ve güvenlik."
+      },
+      "eventos-cultura": {
+        "title": "Kültür, festivaller ve turizm",
+        "summary": "Festivaller, konserler, pazarlar, müzeler, kütüphaneler ve miras rotaları."
+      },
+      "educacao-juventude": {
+        "title": "Eğitim, spor ve gençlik",
+        "summary": "Okullar, yemek, okul ulaşımı, spor tesisleri ve gençlik programları."
+      },
+      "saude-bem-estar": {
+        "title": "Halk sağlığı ve hayvan refahı",
+        "summary": "Sağlık kuruluşları, gıda güvenliği, haşere kontrolü ve hayvan barınağı hizmeti."
+      },
+      "acao-social-habitacao": {
+        "title": "Sosyal bakım ve konut",
+        "summary": "Aile desteği, yaşlı bakımı, sosyal konut ve toplum katılımı."
+      },
+      "ambiente-residuos": {
+        "title": "Çevre, atık ve su",
+        "summary": "Atık toplama, cadde temizliği, parklar, su, ormancılık ve hava kalitesi."
+      },
+      "urbanismo-obras": {
+        "title": "Şehir planlama, imar ve inşaat işleri",
+        "summary": "İmar planları, yapı ruhsatları, denetimler, adresleme ve belediye arazileri."
+      },
+      "sugestoes-311": {
+        "title": "Öneriler ve bildirimler",
+        "summary": "Bir sorun bildirin, iyileştirme önerin ve belediyenin yanıtını izleyin."
+      },
+      "inovacao-smart-city": {
+        "title": "İnovasyon, CBS ve açık veri",
+        "summary": "Canlı harita verileri, coğrafi katmanlar, açık veri, erişilebilirlik ve dijital güvenlik."
+      },
+      "orcamento-assembleia": {
+        "title": "Bütçe ve belediye meclisi",
+        "summary": "Belediye bütçesi, meclis tutanakları ve oylamaları ile vatandaş katılımı."
+      },
+      "registo-atendimento": {
+        "title": "Nüfus kaydı ve hizmet masası",
+        "summary": "Belgeler, kayıtlar, randevular, arşivler ve hukuki işler."
+      },
+      "financas-taxas": {
+        "title": "Finans, vergiler ve yerel ekonomi",
+        "summary": "Yerel vergiler ve harçlar, kamu alımları, işletme desteği ve yerel ticaret."
+      }
+    }
   }
 }

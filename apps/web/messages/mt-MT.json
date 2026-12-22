@@ -42,7 +42,10 @@
     "emergencyPhone": "Telefon tal-emerġenza",
     "publicEmail": "Email pubbliku",
     "website": "Sit web",
-    "internalNotes": "Noti interni (qatt pubbliċi)"
+    "internalNotes": "Noti interni (qatt pubbliċi)",
+    "startsAt": "Jibda",
+    "endsAt": "Jonqos",
+    "placeLabel": "Post"
   },
   "actions": {
     "saving": "Qed jiġi salvat…",
@@ -69,7 +72,8 @@
     "offlineUpdates": "Aġġornamenti ħajjin offline - qed jerġa' jikkonnettja",
     "liveAvailability": "Aġġornamenti ħajjin tad-disponibbiltà",
     "liveLayers": "Aġġornamenti ħajjin tas-saffi",
-    "liveAssessments": "Aġġornamenti ħajjin tal-valutazzjonijiet"
+    "liveAssessments": "Aġġornamenti ħajjin tal-valutazzjonijiet",
+    "liveMapUpdates": "Aġġornamenti tal-mappa diretta"
   },
   "nav": {
     "home": "Bidu",
@@ -87,7 +91,12 @@
     "platform": "Pjattaforma",
     "publicList": "Lista pubblika",
     "workspace": "Spazju tax-xogħol",
-    "menu": "Menu"
+    "menu": "Menu",
+    "events": "Avvenimenti",
+    "alerts": "Twissijiet",
+    "roads": "Triqat",
+    "suggest": "Irrapporta problema",
+    "services": "Servizzi"
   },
   "home": {
     "unknownMunicipalityHint": "Dan l-indirizz mhuwiex marbut ma' muniċipalità. Iċċekkja l-URL jew ikkuntattja lill-amministratur muniċipali tiegħek.",
@@ -143,6 +152,7 @@
       "fire": "Nar",
       "flood": "Għargħar",
       "roadAccident": "Inċident tat-triq",
+      "roadClosure": "Għeluq tat-triq",
       "medical": "Mediku",
       "hazmat": "Materjali perikolużi",
       "other": "Oħra"
@@ -159,7 +169,22 @@
       "resolved": "Solvut"
     },
     "resourceAssigned": "Riżors assenjat",
-    "resourceRemoved": "Riżors imneħħi"
+    "resourceRemoved": "Riżors imneħħi",
+    "sources": {
+      "staff": "Persunal muniċipali",
+      "publicReport": "Rapport taċ-ċittadin"
+    },
+    "reportCategories": {
+      "pothole": "Toqba fit-triq",
+      "lighting": "Dawl",
+      "waste": "Skart",
+      "signage": "Sinjali",
+      "vegetation": "Veġetazzjoni",
+      "obstacle": "Ostaklu",
+      "other": "Oħra"
+    },
+    "pointMapLabel": "Mappa biex tagħżel il-post tal-inċident",
+    "clearPoint": "Neħħi l-punt"
   },
   "resources": {
     "title": "Riżorsi",
@@ -296,6 +321,16 @@
       "failed": "Fallut"
     }
   },
+  "liveMap": {
+    "title": "Mappa diretta",
+    "body": "Twissijiet u għeluq ippubblikati ta' dan il-muniċipalità, aġġornati hekk kif jiġru.",
+    "registerTitle": "Qed jiġri issa",
+    "noPins": "Issa ma jintwera xejn fuq il-mappa.",
+    "canvasLabel": "Mappa diretta interattiva. Il-lista ħdejn il-mappa hija l-alternattiva aċċessibbli.",
+    "updatedAt": "Aġġornat {date} UTC",
+    "loadFailed": "Il-mappa diretta ma setgħetx titgħabba issa.",
+    "eventsTitle": "Avvenimenti li ġejjin"
+  },
   "territorial": {
     "title": "Valutazzjonijiet territorjali",
     "signInToAnalyse": "Idħol biex tanalizza siti tal-iżvilupp kontra saffi u riskji muniċipali.",
@@ -429,6 +464,33 @@
       "archived": "Arkivjat"
     }
   },
+  "events": {
+    "title": "Aġenda tal-avvenimenti muniċipali",
+    "body": "Avvenimenti li ġejjin ippubblikati minn din il-muniċipalità.",
+    "boardTitle": "Bord tal-avvenimenti",
+    "boardBody": "L-abbozzi huma privati. L-avvenimenti li ġejjin ippubblikati biss jidhru fl-aġenda pubblika u fuq il-mappa diretta.",
+    "agendaTitle": "Avvenimenti li ġejjin",
+    "noPublicEvents": "Alissa ma hemmx avvenimenti li ġejjin ippubblikati.",
+    "emptyBoard": "Għad m’hemmx avvenimenti għal din il-muniċipalità.",
+    "createFailed": "L-avveniment ma setax jinħoloq",
+    "updateFailed": "L-avveniment ma setax jiġi aġġornat",
+    "createDraft": "Oħloq abbozz",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Kultura",
+      "sport": "Sport",
+      "market": "Suq",
+      "meeting": "Laqgħa",
+      "festival": "Festival",
+      "other": "Oħra"
+    },
+    "statuses": {
+      "draft": "Abbozz",
+      "published": "Ippubblikat",
+      "archived": "Arkivjat"
+    }
+  },
   "team": {
     "title": "Tim",
     "signInToManage": "Idħol biex tamministra l-utenti u r-rwoli muniċipali.",
@@ -547,5 +609,123 @@
     "version": "Verżjoni",
     "viewport": "Veduta",
     "reference": "Referenza"
+  },
+  "alerts": {
+    "title": "Twissijiet",
+    "body": "Twissijiet kurrenti ppubblikati minn din il-muniċipalità mill-mappa diretta.",
+    "empty": "Attwalment m'hemmx twissijiet ippubblikati.",
+    "railLabel": "Dettalji tat-twissija",
+    "listed": "Twissijiet elenkati",
+    "mapLink": "Ara fuq il-mappa"
+  },
+  "roads": {
+    "title": "Għeluq tat-toroq",
+    "body": "Għeluq tat-toroq kurrenti ppubblikati minn din il-muniċipalità.",
+    "empty": "Attwalment m'hemmx għeluq tat-toroq ippubblikat.",
+    "railLabel": "Dettalji tal-għeluq tat-triq",
+    "listed": "Għeluq tat-toroq elenkati",
+    "mapLink": "Ara fuq il-mappa"
+  },
+  "suggest": {
+    "title": "Irrapporta problema",
+    "body": "Ikklikkja l-mappa biex timmarka fejn hi l-problema, agħżel kategorija u ibgħat ir-rapport. Il-persunal muniċipali jirrevedi kull rapport qabel ma jidher fuq il-mappa pubblika.",
+    "mapLabel": "Mappa għall-għażla tal-post tal-problema",
+    "category": "Kategorija",
+    "chooseCategory": "Agħżel kategorija",
+    "text": "Dettalji (mhux obbligatorju)",
+    "textHint": "Sa 2000 karattru. Tinkludix informazzjoni personali.",
+    "website": "Sit web",
+    "submit": "Ibgħat rapport",
+    "submitting": "Qed jintbagħat…",
+    "successTitle": "Rapport irċevut",
+    "successBody": "Grazzi. Ir-referenza tiegħek hija {reference}. Il-persunal muniċipali se jirrevediha qabel ma tidher fuq il-mappa pubblika.",
+    "failed": "Ir-rapport ma setax jintbagħat. Iċċekkja d-dettalji u erġa' pprova.",
+    "rateLimited": "Wisq rapporti minn din il-konnessjoni. Stenna minuta u erġa' pprova.",
+    "railLabel": "Rapport taċ-ċittadin",
+    "moderationLabel": "Moderazzjoni",
+    "moderationNote": "Reviżjoni tal-persunal qabel il-pubblikazzjoni",
+    "privacyLabel": "Data personali",
+    "privacyNote": "Ma nġabret l-ebda data"
+  },
+  "services": {
+    "title": "Servizzi muniċipali",
+    "body": "Paġna għal kull servizz muniċipali: x'jagħmel u fejn tistgħu tagħmlu llum f'Civitas.",
+    "openRecords": "Paġni tar-Reġistru Ċiviku",
+    "ficha": "Skeda tas-servizz",
+    "details": "Dettalji tas-servizz",
+    "whatTitle": "X'inhu dan is-servizz",
+    "todayTitle": "Kif tikkuntattja lill-muniċipalità llum",
+    "todayBody": "Dan is-servizz għad m'għandux modulu online f'Civitas. Uża l-kuntatti ppubblikati tal-muniċipalità fil-paġna ewlenija jew mur personalment fl-uffiċċju tas-servizzi muniċipali.",
+    "back": "Is-servizzi muniċipali kollha",
+    "unavailableTitle": "L-iskeda tas-servizz mhix disponibbli",
+    "unavailableBody": "Dan is-servizz mhuwiex fid-direttorju muniċipali.",
+    "railLabel": "Dettalji tas-servizz",
+    "listed": "Servizzi elenkati",
+    "pulse": {
+      "civil_protection": "Protezzjoni ċivili",
+      "road_closure": "Torq u traffiku",
+      "event": "Avvenimenti",
+      "budget_vote": "Baġit u kunsill",
+      "suggestion": "Suġġerimenti u rapporti",
+      "environment": "Ambjent"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Protezzjoni ċivili u emerġenzi",
+        "summary": "Twissijiet, nirien, għargħar, kenn u l-pjan ta' emerġenza muniċipali."
+      },
+      "estradas-mobilidade": {
+        "title": "Torq, traffiku u mobilità",
+        "summary": "Għeluq tat-toroq, devjazzjonijiet, trasport pubbliku, parkeġġ u rotot tar-roti."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Pulizija muniċipali u infurzar",
+        "summary": "Pulizija lokali, kontroll tat-traffiku, użu tal-ispazju fit-triq, regoli tal-ħsejjes u sigurtà."
+      },
+      "eventos-cultura": {
+        "title": "Kultura, festivals u turiżmu",
+        "summary": "Festivals, kunċerti, swieq, mużewijiet, libreriji u rotot tal-wirt."
+      },
+      "educacao-juventude": {
+        "title": "Edukazzjoni, sport u żgħażagħ",
+        "summary": "Skoli, ikliet, trasport skolastiku, faċilitajiet sportivi u programmi taż-żgħażagħ."
+      },
+      "saude-bem-estar": {
+        "title": "Saħħa pubblika u benesseri tal-annimali",
+        "summary": "Faċilitajiet tas-saħħa, sikurezza tal-ikel, kontroll tal-pesti u servizz tal-kenn għall-annimali."
+      },
+      "acao-social-habitacao": {
+        "title": "Kura soċjali u djar",
+        "summary": "Appoġġ għall-familji, kura tal-anzjani, djar soċjali u inklużjoni komunitarja."
+      },
+      "ambiente-residuos": {
+        "title": "Ambjent, skart u ilma",
+        "summary": "Ġbir tal-iskart, tindif tat-toroq, parks, ilma, forestrija u kwalità tal-arja."
+      },
+      "urbanismo-obras": {
+        "title": "Ippjanar urban, żoni u xogħlijiet",
+        "summary": "Pjani taż-żoni, permessi tal-bini, spezzjonijiet, indirizzar u art muniċipali."
+      },
+      "sugestoes-311": {
+        "title": "Suġġerimenti u rapporti",
+        "summary": "Irrapporta problema, issuġġerixxi titjib u segwi r-risposta tal-muniċipalità."
+      },
+      "inovacao-smart-city": {
+        "title": "Innovazzjoni, GIS u data miftuħa",
+        "summary": "Data tal-mappa diretta, saffi ġeospazjali, data miftuħa, aċċessibilità u sigurtà diġitali."
+      },
+      "orcamento-assembleia": {
+        "title": "Baġit u kunsill muniċipali",
+        "summary": "Baġit muniċipali, minuti u voti tal-kunsill u parteċipazzjoni taċ-ċittadini."
+      },
+      "registo-atendimento": {
+        "title": "Reġistru ċiviku u uffiċċju tas-servizzi",
+        "summary": "Ċertifikati, reġistri, appuntamenti, arkivji u affarijiet legali."
+      },
+      "financas-taxas": {
+        "title": "Finanzi, taxxi u ekonomija lokali",
+        "summary": "Taxxi u miżati lokali, akkwist, appoġġ għan-negozju u kummerċ lokali."
+      }
+    }
   }
 }

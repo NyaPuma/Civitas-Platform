@@ -102,6 +102,7 @@ services:
       PORT: "4002"
       OPERATIONS_DATABASE_URL: postgres://civitas_app:${CIVITAS_DB_PASSWORD:-civitas_dev_only}@postgres:5432/civitas_operations
       AUTH_PUBLIC_KEY_BASE64: ${AUTH_PUBLIC_KEY_BASE64:?Run npm run keys:generate}
+      IDENTITY_URL: http://identity:4001
       TRUST_PROXY: "true"
     ports:
       - "127.0.0.1:4002:4002"

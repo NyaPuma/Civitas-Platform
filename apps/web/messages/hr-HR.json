@@ -42,7 +42,10 @@
     "emergencyPhone": "Telefon za hitne slučajeve",
     "publicEmail": "Javna e-pošta",
     "website": "Web-mjesto",
-    "internalNotes": "Interne bilješke (nikad javne)"
+    "internalNotes": "Interne bilješke (nikad javne)",
+    "startsAt": "Početak",
+    "endsAt": "Kraj",
+    "placeLabel": "Mjesto"
   },
   "actions": {
     "saving": "Spremanje…",
@@ -69,7 +72,8 @@
     "offlineUpdates": "Ažuriranja uživo izvan mreže - ponovno povezivanje",
     "liveAvailability": "Ažuriranja dostupnosti uživo",
     "liveLayers": "Ažuriranja slojeva uživo",
-    "liveAssessments": "Ažuriranja procjena uživo"
+    "liveAssessments": "Ažuriranja procjena uživo",
+    "liveMapUpdates": "Ažuriranja karte uživo"
   },
   "nav": {
     "home": "Početna",
@@ -87,7 +91,12 @@
     "platform": "Platforma",
     "publicList": "Javni popis",
     "workspace": "Radni prostor",
-    "menu": "Meni"
+    "menu": "Meni",
+    "events": "Događaji",
+    "alerts": "Upozorenja",
+    "roads": "Ceste",
+    "suggest": "Prijavite problem",
+    "services": "Usluge"
   },
   "home": {
     "unknownMunicipalityHint": "Ova adresa nije povezana s općinom. Provjerite URL ili kontaktirajte općinskog administratora.",
@@ -143,6 +152,7 @@
       "fire": "Požar",
       "flood": "Poplava",
       "roadAccident": "Prometna nesreća",
+      "roadClosure": "Zatvaranje ceste",
       "medical": "Medicinski",
       "hazmat": "Opasne tvari",
       "other": "Ostalo"
@@ -159,7 +169,22 @@
       "resolved": "Riješeno"
     },
     "resourceAssigned": "Resurs dodijeljen",
-    "resourceRemoved": "Resurs uklonjen"
+    "resourceRemoved": "Resurs uklonjen",
+    "sources": {
+      "staff": "Općinsko osoblje",
+      "publicReport": "Prijava građana"
+    },
+    "reportCategories": {
+      "pothole": "Rupa na cesti",
+      "lighting": "Rasvjeta",
+      "waste": "Otpad",
+      "signage": "Signalizacija",
+      "vegetation": "Vegetacija",
+      "obstacle": "Prepreka",
+      "other": "Ostalo"
+    },
+    "pointMapLabel": "Karta za odabir lokacije incidenta",
+    "clearPoint": "Očisti točku"
   },
   "resources": {
     "title": "Resursi",
@@ -296,6 +321,16 @@
       "failed": "Neuspješno"
     }
   },
+  "liveMap": {
+    "title": "Karta uživo",
+    "body": "Objavljena upozorenja i zatvaranja ove općine, ažuriraju se tijekom događanja.",
+    "registerTitle": "Događa se sada",
+    "noPins": "Trenutačno na karti nema ničega.",
+    "canvasLabel": "Interaktivna karta uživo. Popis pokraj karte pristupačna je alternativa.",
+    "updatedAt": "Ažurirano {date} UTC",
+    "loadFailed": "Kartu uživo trenutačno nije moguće učitati.",
+    "eventsTitle": "Nadolazeći događaji"
+  },
   "territorial": {
     "title": "Teritorijalne procjene",
     "signInToAnalyse": "Prijavite se za analizu razvojnih zemljišta u odnosu na općinske slojeve i rizike.",
@@ -429,6 +464,33 @@
       "archived": "Arhivirano"
     }
   },
+  "events": {
+    "title": "Općinska agenda događaja",
+    "body": "Nadolazeći događaji koje je objavila ova općina.",
+    "boardTitle": "Oglasna ploča događaja",
+    "boardBody": "Skice su privatne. Samo objavljeni nadolazeći događaji prikazuju se u javnoj agendi i na karti uživo.",
+    "agendaTitle": "Nadolazeći događaji",
+    "noPublicEvents": "Trenutačno nema objavljenih nadolazećih događaja.",
+    "emptyBoard": "Za ovu općinu još nema događaja.",
+    "createFailed": "Događaj se nije mogao izraditi",
+    "updateFailed": "Događaj se nije mogao ažurirati",
+    "createDraft": "Stvori skicu",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Kultura",
+      "sport": "Sport",
+      "market": "Tržnica",
+      "meeting": "Sastanak",
+      "festival": "Festival",
+      "other": "Ostalo"
+    },
+    "statuses": {
+      "draft": "Nacrt",
+      "published": "Objavljeno",
+      "archived": "Arhivirano"
+    }
+  },
   "team": {
     "title": "Tim",
     "signInToManage": "Prijavite se za upravljanje općinskim korisnicima i ulogama.",
@@ -547,5 +609,123 @@
     "version": "Verzija",
     "viewport": "Prikaz",
     "reference": "Referenca"
+  },
+  "alerts": {
+    "title": "Upozorenja",
+    "body": "Trenutna upozorenja koja je objavila ova općina s karte uživo.",
+    "empty": "Trenutačno nisu objavljena nikakva upozorenja.",
+    "railLabel": "Detalji upozorenja",
+    "listed": "Navedeno upozorenja",
+    "mapLink": "Pogledaj na karti"
+  },
+  "roads": {
+    "title": "Zatvaranja cesta",
+    "body": "Trenutna zatvaranja cesta koja je objavila ova općina.",
+    "empty": "Trenutačno nisu objavljena nikakva zatvaranja cesta.",
+    "railLabel": "Detalji zatvaranja ceste",
+    "listed": "Navedeno zatvaranja cesta",
+    "mapLink": "Pogledaj na karti"
+  },
+  "suggest": {
+    "title": "Prijavite problem",
+    "body": "Kliknite na kartu kako biste označili gdje je problem, odaberite kategoriju i pošaljite prijavu. Općinsko osoblje pregledava svaku prijavu prije nego što se pojavi na javnoj karti.",
+    "mapLabel": "Karta za odabir lokacije problema",
+    "category": "Kategorija",
+    "chooseCategory": "Odaberite kategoriju",
+    "text": "Detalji (neobavezno)",
+    "textHint": "Do 2000 znakova. Nemojte navoditi osobne podatke.",
+    "website": "Web-mjesto",
+    "submit": "Pošalji prijavu",
+    "submitting": "Šalje se…",
+    "successTitle": "Prijava zaprimljena",
+    "successBody": "Hvala. Vaša referenca je {reference}. Općinsko osoblje pregledat će je prije nego što se pojavi na javnoj karti.",
+    "failed": "Prijava nije mogla biti poslana. Provjerite detalje i pokušajte ponovno.",
+    "rateLimited": "Previše prijava s ove veze. Pričekajte minutu i pokušajte ponovno.",
+    "railLabel": "Prijava građana",
+    "moderationLabel": "Moderacija",
+    "moderationNote": "Pregled osoblja prije objave",
+    "privacyLabel": "Osobni podaci",
+    "privacyNote": "Ništa nije prikupljeno"
+  },
+  "services": {
+    "title": "Općinske usluge",
+    "body": "Jedna stranica za svaku općinsku uslugu: što radi i gdje je danas možete obaviti u Civitasu.",
+    "openRecords": "Stranice građanskog registra",
+    "ficha": "Kartica usluge",
+    "details": "Detalji usluge",
+    "whatTitle": "Što je ova usluga",
+    "todayTitle": "Kako danas doći do općine",
+    "todayBody": "Ova usluga još nema online modul u Civitasu. Koristite objavljene kontakte općine na početnoj stranici ili osobno dođite na općinski šalter.",
+    "back": "Sve općinske usluge",
+    "unavailableTitle": "Kartica usluge nije dostupna",
+    "unavailableBody": "Ove usluge nema u općinskom imeniku.",
+    "railLabel": "Detalji usluge",
+    "listed": "Usluge na popisu",
+    "pulse": {
+      "civil_protection": "Civilna zaštita",
+      "road_closure": "Ceste i promet",
+      "event": "Događanja",
+      "budget_vote": "Proračun i skupština",
+      "suggestion": "Prijedlozi i prijave",
+      "environment": "Okoliš"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Civilna zaštita i hitne situacije",
+        "summary": "Upozorenja, požari, poplave, skloništa i općinski plan za hitne situacije."
+      },
+      "estradas-mobilidade": {
+        "title": "Ceste, promet i mobilnost",
+        "summary": "Zatvaranje cesta, obilaznice, javni prijevoz, parkiranje i biciklističke staze."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Općinska policija i inspekcija",
+        "summary": "Lokalno policiranje, kontrola prometa, zauzimanje javnih površina, pravila o buci i sigurnost."
+      },
+      "eventos-cultura": {
+        "title": "Kultura, festivali i turizam",
+        "summary": "Festivali, koncerti, tržnice, muzeji, knjižnice i rute baštine."
+      },
+      "educacao-juventude": {
+        "title": "Obrazovanje, sport i mladi",
+        "summary": "Škole, obroci, školski prijevoz, sportski objekti i programi za mlade."
+      },
+      "saude-bem-estar": {
+        "title": "Javno zdravlje i dobrobit životinja",
+        "summary": "Zdravstvene ustanove, sigurnost hrane, suzbijanje štetočina i služba za prihvat životinja."
+      },
+      "acao-social-habitacao": {
+        "title": "Socijalna skrb i stanovanje",
+        "summary": "Podrška obiteljima, skrb o starijima, socijalno stanovanje i uključivanje u zajednicu."
+      },
+      "ambiente-residuos": {
+        "title": "Okoliš, otpad i voda",
+        "summary": "Prikupljanje otpada, čišćenje ulica, parkovi, voda, šumarstvo i kvaliteta zraka."
+      },
+      "urbanismo-obras": {
+        "title": "Urbanizam, prostorno uređenje i radovi",
+        "summary": "Prostorni planovi, građevinske dozvole, inspekcije, adresiranje i općinsko zemljište."
+      },
+      "sugestoes-311": {
+        "title": "Prijedlozi i prijave",
+        "summary": "Prijavite problem, predložite poboljšanje i pratite odgovor općine."
+      },
+      "inovacao-smart-city": {
+        "title": "Inovacije, GIS i otvoreni podaci",
+        "summary": "Podaci karte uživo, geoprostorni slojevi, otvoreni podaci, pristupačnost i digitalna sigurnost."
+      },
+      "orcamento-assembleia": {
+        "title": "Proračun i općinska skupština",
+        "summary": "Općinski proračun, zapisnici i glasovanja skupštine te sudjelovanje građana."
+      },
+      "registo-atendimento": {
+        "title": "Građanski registar i šalter",
+        "summary": "Uvjerenja, evidencija, termini, arhive i pravni poslovi."
+      },
+      "financas-taxas": {
+        "title": "Financije, porezi i lokalno gospodarstvo",
+        "summary": "Lokalni porezi i pristojbe, javna nabava, potpora poduzetništvu i lokalna trgovina."
+      }
+    }
   }
 }

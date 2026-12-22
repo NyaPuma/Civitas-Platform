@@ -42,7 +42,10 @@
     "emergencyPhone": "Hätäpuhelinnumero",
     "publicEmail": "Julkinen sähköposti",
     "website": "Verkkosivusto",
-    "internalNotes": "Sisäiset muistiinpanot (eivät koskaan julkisia)"
+    "internalNotes": "Sisäiset muistiinpanot (eivät koskaan julkisia)",
+    "startsAt": "Alku",
+    "endsAt": "Loppu",
+    "placeLabel": "Paikka"
   },
   "actions": {
     "saving": "Tallennetaan…",
@@ -69,7 +72,8 @@
     "offlineUpdates": "Reaaliaikaiset päivitykset offline-tilassa – yhdistetään uudelleen",
     "liveAvailability": "Reaaliaikaiset saatavuuspäivitykset",
     "liveLayers": "Reaaliaikaiset tasopäivitykset",
-    "liveAssessments": "Reaaliaikaiset arviointipäivitykset"
+    "liveAssessments": "Reaaliaikaiset arviointipäivitykset",
+    "liveMapUpdates": "Reaaliaikaisen kartan päivitykset"
   },
   "nav": {
     "home": "Etusivu",
@@ -87,7 +91,12 @@
     "platform": "Alusta",
     "publicList": "Julkinen luettelo",
     "workspace": "Työtila",
-    "menu": "Valikko"
+    "menu": "Valikko",
+    "events": "Tapahtumat",
+    "alerts": "Hälytykset",
+    "roads": "Tiet",
+    "suggest": "Ilmoita ongelmasta",
+    "services": "Palvelut"
   },
   "home": {
     "unknownMunicipalityHint": "Tämä osoite ei ole liitetty kuntaan. Tarkista URL-osoite tai ota yhteyttä kunnan ylläpitäjään.",
@@ -143,6 +152,7 @@
       "fire": "Tulipalo",
       "flood": "Tulva",
       "roadAccident": "Liikenneonnettomuus",
+      "roadClosure": "Tien sulkeminen",
       "medical": "Lääketieteellinen",
       "hazmat": "Vaaralliset aineet",
       "other": "Muu"
@@ -159,7 +169,22 @@
       "resolved": "Ratkaistu"
     },
     "resourceAssigned": "Resurssi määritetty",
-    "resourceRemoved": "Resurssi poistettu"
+    "resourceRemoved": "Resurssi poistettu",
+    "sources": {
+      "staff": "Kunnan henkilöstö",
+      "publicReport": "Kansalaisilmoitus"
+    },
+    "reportCategories": {
+      "pothole": "Kuoppa",
+      "lighting": "Valaistus",
+      "waste": "Jätteet",
+      "signage": "Opasteet",
+      "vegetation": "Kasvillisuus",
+      "obstacle": "Este",
+      "other": "Muu"
+    },
+    "pointMapLabel": "Kartta tapahtuman sijainnin valitsemiseen",
+    "clearPoint": "Tyhjennä piste"
   },
   "resources": {
     "title": "Resurssit",
@@ -296,6 +321,16 @@
       "failed": "Epäonnistui"
     }
   },
+  "liveMap": {
+    "title": "Reaaliaikainen kartta",
+    "body": "Tämän kunnan julkaistut hälytykset ja sulkemiset, päivittyvät tapahtumien mukaan.",
+    "registerTitle": "Tapahtuu nyt",
+    "noPins": "Kartalla ei ole juuri nyt mitään.",
+    "canvasLabel": "Vuorovaikutteinen reaaliaikainen kartta. Kartan vieressä oleva luettelo on saavutettava vaihtoehto.",
+    "updatedAt": "Päivitetty {date} UTC",
+    "loadFailed": "Reaaliaikaista karttaa ei voitu ladata juuri nyt.",
+    "eventsTitle": "Tulevat tapahtumat"
+  },
   "territorial": {
     "title": "Alueelliset arvioinnit",
     "signInToAnalyse": "Kirjaudu sisään analysoidaksesi kehityskohteita kunnan tasoja ja riskejä vasten.",
@@ -429,6 +464,33 @@
       "archived": "Arkistoitu"
     }
   },
+  "events": {
+    "title": "Kunnan tapahtumakalenteri",
+    "body": "Tämän kunnan julkaisemat tulevat tapahtumat.",
+    "boardTitle": "Tapahtumataulu",
+    "boardBody": "Luonnokset ovat yksityisiä. Vain julkaistut tulevat tapahtumat näkyvät julkisessa kalenterissa ja elävässä kartassa.",
+    "agendaTitle": "Tulevat tapahtumat",
+    "noPublicEvents": "Tällä hetkellä ei ole julkaistuja tulevia tapahtumia.",
+    "emptyBoard": "Tällä kunnalla ei ole vielä tapahtumia.",
+    "createFailed": "Tapahtumaa ei voitu luoda",
+    "updateFailed": "Tapahtumaa ei voitu päivittää",
+    "createDraft": "Luo luonnos",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Kulttuuri",
+      "sport": "Urheilu",
+      "market": "Tori",
+      "meeting": "Kokous",
+      "festival": "Festivaali",
+      "other": "Muu"
+    },
+    "statuses": {
+      "draft": "Luonnos",
+      "published": "Julkaistu",
+      "archived": "Arkistoitu"
+    }
+  },
   "team": {
     "title": "Tiimi",
     "signInToManage": "Kirjaudu sisään hallitaksesi kunnan käyttäjiä ja rooleja.",
@@ -547,5 +609,123 @@
     "version": "Versio",
     "viewport": "Näkymä",
     "reference": "Viite"
+  },
+  "alerts": {
+    "title": "Hälytykset",
+    "body": "Tämän kunnan reaaliaikaiselta kartalta julkaisemat hälytykset.",
+    "empty": "Hälytyksiä ei ole tällä hetkellä julkaistu.",
+    "railLabel": "Hälytystiedot",
+    "listed": "Luettellut hälytykset",
+    "mapLink": "Näytä kartalla"
+  },
+  "roads": {
+    "title": "Tiesulut",
+    "body": "Tämän kunnan julkaisemat tiesulut.",
+    "empty": "Tiesulkuja ei ole tällä hetkellä julkaistu.",
+    "railLabel": "Tiesulun tiedot",
+    "listed": "Luettellut tiesulut",
+    "mapLink": "Näytä kartalla"
+  },
+  "suggest": {
+    "title": "Ilmoita ongelmasta",
+    "body": "Merkitse ongelman sijainti klikkaamalla karttaa, valitse luokka ja lähetä ilmoitus. Kunnan henkilöstö tarkistaa jokaisen ilmoituksen ennen kuin se näkyy julkisella kartalla.",
+    "mapLabel": "Kartta ongelman sijainnin valintaan",
+    "category": "Luokka",
+    "chooseCategory": "Valitse luokka",
+    "text": "Tiedot (valinnainen)",
+    "textHint": "Enintään 2000 merkkiä. Älä anna henkilötietoja.",
+    "website": "Verkkosivusto",
+    "submit": "Lähetä ilmoitus",
+    "submitting": "Lähetetään…",
+    "successTitle": "Ilmoitus vastaanotettu",
+    "successBody": "Kiitos. Viitteesi on {reference}. Kunnan henkilöstö tarkistaa sen ennen kuin se näkyy julkisella kartalla.",
+    "failed": "Ilmoitusta ei voitu lähettää. Tarkista tiedot ja yritä uudelleen.",
+    "rateLimited": "Liian monta ilmoitusta tästä yhteydestä. Odota minuutti ja yritä uudelleen.",
+    "railLabel": "Kansalaisilmoitus",
+    "moderationLabel": "Moderointi",
+    "moderationNote": "Henkilöstön tarkistus ennen julkaisua",
+    "privacyLabel": "Henkilötiedot",
+    "privacyNote": "Ei kerätä"
+  },
+  "services": {
+    "title": "Kunnalliset palvelut",
+    "body": "Yksi sivu jokaista kunnallista palvelua kohden: mitä se tekee ja missä sen voi hoitaa Civitasissa tänään.",
+    "openRecords": "Kansalaisrekisterin sivut",
+    "ficha": "Palvelukortti",
+    "details": "Palvelun tiedot",
+    "whatTitle": "Mikä tämä palvelu on",
+    "todayTitle": "Näin tavoitat kunnan tänään",
+    "todayBody": "Tällä palvelulla ei ole vielä verkkomoduulia Civitasissa. Käytä kunnan julkaistuja yhteystietoja etusivulla tai asioi henkilökohtaisesti kunnan palvelupisteessä.",
+    "back": "Kaikki kunnalliset palvelut",
+    "unavailableTitle": "Palvelukortti ei ole saatavilla",
+    "unavailableBody": "Tämä palvelu ei ole kunnan hakemistossa.",
+    "railLabel": "Palvelun tiedot",
+    "listed": "Listatut palvelut",
+    "pulse": {
+      "civil_protection": "Väestönsuojelu",
+      "road_closure": "Tiet ja liikenne",
+      "event": "Tapahtumat",
+      "budget_vote": "Talousarvio ja valtuusto",
+      "suggestion": "Ehdotukset ja ilmoitukset",
+      "environment": "Ympäristö"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Väestönsuojelu ja hätätilanteet",
+        "summary": "Varoitukset, tulipalot, tulvat, suojat ja kunnan valmiussuunnitelma."
+      },
+      "estradas-mobilidade": {
+        "title": "Tiet, liikenne ja liikkuvuus",
+        "summary": "Tiesulut, kiertotiet, joukkoliikenne, pysäköinti ja pyörätiet."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Kunnallispoliisi ja valvonta",
+        "summary": "Paikallinen poliisitoimi, liikenteenohjaus, katutilan käyttö, melusäännöt ja turvallisuus."
+      },
+      "eventos-cultura": {
+        "title": "Kulttuuri, festivaalit ja matkailu",
+        "summary": "Festivaalit, konsertit, markkinat, museot, kirjastot ja perinnereitit."
+      },
+      "educacao-juventude": {
+        "title": "Koulutus, liikunta ja nuoret",
+        "summary": "Koulut, ateriat, koulukuljetukset, liikuntapaikat ja nuoriso-ohjelmat."
+      },
+      "saude-bem-estar": {
+        "title": "Kansanterveys ja eläinten hyvinvointi",
+        "summary": "Terveyspalvelut, elintarviketurvallisuus, tuholaistorjunta ja eläinsuojatoiminta."
+      },
+      "acao-social-habitacao": {
+        "title": "Sosiaalihuolto ja asuminen",
+        "summary": "Perheiden tuki, vanhustenhoito, sosiaalinen asuminen ja yhteisöön osallistuminen."
+      },
+      "ambiente-residuos": {
+        "title": "Ympäristö, jätteet ja vesi",
+        "summary": "Jätteenkeräys, katujen puhtaanapito, puistot, vesi, metsätalous ja ilmanlaatu."
+      },
+      "urbanismo-obras": {
+        "title": "Kaavoitus, maankäyttö ja rakentaminen",
+        "summary": "Kaavat, rakennusluvat, tarkastukset, osoitteet ja kunnan maa-alueet."
+      },
+      "sugestoes-311": {
+        "title": "Ehdotukset ja ilmoitukset",
+        "summary": "Ilmoita ongelmasta, ehdota parannusta ja seuraa kunnan vastausta."
+      },
+      "inovacao-smart-city": {
+        "title": "Innovaatiot, GIS ja avoin data",
+        "summary": "Live-karttatiedot, paikkatietokerrokset, avoin data, saavutettavuus ja digitaalinen turvallisuus."
+      },
+      "orcamento-assembleia": {
+        "title": "Talousarvio ja kunnanvaltuusto",
+        "summary": "Kunnan talousarvio, valtuuston pöytäkirjat ja äänestykset sekä kuntalaisten osallistuminen."
+      },
+      "registo-atendimento": {
+        "title": "Maistraatti ja palvelupiste",
+        "summary": "Todistukset, rekisterit, ajanvaraukset, arkistot ja oikeudelliset asiat."
+      },
+      "financas-taxas": {
+        "title": "Talous, verot ja paikallistalous",
+        "summary": "Paikalliset verot ja maksut, hankinnat, yritystuki ja paikallinen kauppa."
+      }
+    }
   }
 }

@@ -1,9 +1,12 @@
 import type {
   DocumentCategory,
+  EventCategory,
+  EventStatus,
   GeometryType,
   ImportJobStatus,
   IncidentHistoryEntry,
   IncidentSeverity,
+  IncidentSource,
   IncidentStatus,
   IncidentType,
   LayerCategory,
@@ -12,6 +15,7 @@ import type {
   NoticeStatus,
   NoticeVisibility,
   PlatformTenant,
+  ReportCategory,
   ResourceKind,
   ResourceStatus,
   RiskCategory,
@@ -37,6 +41,7 @@ export const incidentTypeLabels = {
   fire: "incidents.types.fire",
   flood: "incidents.types.flood",
   road_accident: "incidents.types.roadAccident",
+  road_closure: "incidents.types.roadClosure",
   medical: "incidents.types.medical",
   hazmat: "incidents.types.hazmat",
   other: "incidents.types.other",
@@ -61,6 +66,21 @@ export const incidentHistoryActionLabels = {
   resource_assigned: "incidents.resourceAssigned",
   resource_removed: "incidents.resourceRemoved",
 } as const satisfies Record<IncidentHistoryEntry["action"], string>;
+
+export const incidentSourceLabels = {
+  staff: "incidents.sources.staff",
+  public_report: "incidents.sources.publicReport",
+} as const satisfies Record<IncidentSource, string>;
+
+export const reportCategoryLabels = {
+  pothole: "incidents.reportCategories.pothole",
+  lighting: "incidents.reportCategories.lighting",
+  waste: "incidents.reportCategories.waste",
+  signage: "incidents.reportCategories.signage",
+  vegetation: "incidents.reportCategories.vegetation",
+  obstacle: "incidents.reportCategories.obstacle",
+  other: "incidents.reportCategories.other",
+} as const satisfies Record<ReportCategory, string>;
 
 export const resourceKindLabels = {
   vehicle: "resources.kinds.vehicle",
@@ -144,6 +164,21 @@ export const noticeStatusLabels = {
   archived: "notices.statuses.archived",
 } as const satisfies Record<NoticeStatus, string>;
 
+export const eventCategoryLabels = {
+  culture: "events.categories.culture",
+  sport: "events.categories.sport",
+  market: "events.categories.market",
+  meeting: "events.categories.meeting",
+  festival: "events.categories.festival",
+  other: "events.categories.other",
+} as const satisfies Record<EventCategory, string>;
+
+export const eventStatusLabels = {
+  draft: "events.statuses.draft",
+  published: "events.statuses.published",
+  archived: "events.statuses.archived",
+} as const satisfies Record<EventStatus, string>;
+
 /** Review state of a completed assessment. */
 export const territorialAssessmentStatusLabels = {
   completed: "territorial.assessmentStatuses.completed",
@@ -192,6 +227,8 @@ export const domainLabels = {
   incidentSeverity: incidentSeverityLabels,
   incidentStatus: incidentStatusLabels,
   incidentHistoryAction: incidentHistoryActionLabels,
+  incidentSource: incidentSourceLabels,
+  reportCategory: reportCategoryLabels,
   resourceKind: resourceKindLabels,
   resourceStatus: resourceStatusLabels,
   riskCategory: riskCategoryLabels,
@@ -204,6 +241,8 @@ export const domainLabels = {
   noticeSeverity: noticeSeverityLabels,
   noticeVisibility: noticeVisibilityLabels,
   noticeStatus: noticeStatusLabels,
+  eventCategory: eventCategoryLabels,
+  eventStatus: eventStatusLabels,
   territorialAssessmentStatus: territorialAssessmentStatusLabels,
   territorialAnalysisStatus: territorialAnalysisStatusLabels,
   layerCategory: layerCategoryLabels,

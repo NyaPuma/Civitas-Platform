@@ -7,11 +7,17 @@ export type RealtimeStatus = "connecting" | "live" | "offline";
 /**
  * Tenant-scoped realtime subscription. The server derives the tenant from the
  * host and the signed cookie; this hook only names an allowed topic.
+ *
+ * Anonymous mode (`public-map` for signed-out visitors): the gateway accepts
+ * a cookie-less host-scoped connection, so a dropped socket is simply
+ * reconnected with backoff - there is no session to refresh, and calling the
+ * refresh endpoint would only fail.
  */
 export function useRealtime(options: {
   port: string | null;
   topic: string;
   onEvent: () => void;
+  anonymous?: boolean;
 }): RealtimeStatus {
   const [status, setStatus] = useState<RealtimeStatus>("connecting");
   const attempts = useRef(0);
@@ -52,7 +58,7 @@ export function useRealtime(options: {
         setStatus("offline");
         socket = null;
         if (disposed) return;
-        if (event.code === 4401) {
+        if (event.code === 4401 && !options.anonymous) {
           void fetch("/api/auth/refresh", { method: "POST" }).then((response) => {
             if (response.ok) connect();
           });
@@ -71,7 +77,7 @@ export function useRealtime(options: {
       if (retryTimer) clearTimeout(retryTimer);
       socket?.close();
     };
-  }, [options.port, options.topic]);
+  }, [options.port, options.topic, options.anonymous]);
 
   return status;
 }

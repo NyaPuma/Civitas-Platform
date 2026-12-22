@@ -42,7 +42,10 @@
     "emergencyPhone": "Điện thoại khẩn cấp",
     "publicEmail": "Email công khai",
     "website": "Trang web",
-    "internalNotes": "Ghi chú nội bộ (không bao giờ công khai)"
+    "internalNotes": "Ghi chú nội bộ (không bao giờ công khai)",
+    "startsAt": "Bắt đầu",
+    "endsAt": "Kết thúc",
+    "placeLabel": "Địa điểm"
   },
   "actions": {
     "saving": "Đang lưu…",
@@ -69,7 +72,8 @@
     "offlineUpdates": "Cập nhật trực tiếp ngoại tuyến - đang kết nối lại",
     "liveAvailability": "Cập nhật tình trạng sẵn có trực tiếp",
     "liveLayers": "Cập nhật lớp trực tiếp",
-    "liveAssessments": "Cập nhật đánh giá trực tiếp"
+    "liveAssessments": "Cập nhật đánh giá trực tiếp",
+    "liveMapUpdates": "Cập nhật bản đồ trực tiếp"
   },
   "nav": {
     "home": "Trang chủ",
@@ -87,7 +91,12 @@
     "platform": "Nền tảng",
     "publicList": "Danh sách công khai",
     "workspace": "Không gian làm việc",
-    "menu": "Trình đơn"
+    "menu": "Trình đơn",
+    "events": "Sự kiện",
+    "alerts": "Cảnh báo",
+    "roads": "Đường bộ",
+    "suggest": "Báo cáo sự cố",
+    "services": "Dịch vụ"
   },
   "home": {
     "unknownMunicipalityHint": "Địa chỉ này không được liên kết với một đô thị. Hãy kiểm tra URL hoặc liên hệ quản trị viên đô thị của bạn.",
@@ -143,6 +152,7 @@
       "fire": "Cháy",
       "flood": "Lũ lụt",
       "roadAccident": "Tai nạn giao thông",
+      "roadClosure": "Đóng đường",
       "medical": "Y tế",
       "hazmat": "Vật liệu nguy hiểm",
       "other": "Khác"
@@ -159,7 +169,22 @@
       "resolved": "Đã giải quyết"
     },
     "resourceAssigned": "Đã phân công tài nguyên",
-    "resourceRemoved": "Đã gỡ tài nguyên"
+    "resourceRemoved": "Đã gỡ tài nguyên",
+    "sources": {
+      "staff": "Nhân viên chính quyền",
+      "publicReport": "Báo cáo của người dân"
+    },
+    "reportCategories": {
+      "pothole": "Ổ gà trên đường",
+      "lighting": "Chiếu sáng",
+      "waste": "Rác thải",
+      "signage": "Biển báo",
+      "vegetation": "Cây xanh",
+      "obstacle": "Vật cản",
+      "other": "Khác"
+    },
+    "pointMapLabel": "Bản đồ để chọn vị trí sự cố",
+    "clearPoint": "Xóa điểm"
   },
   "resources": {
     "title": "Tài nguyên",
@@ -296,6 +321,16 @@
       "failed": "Thất bại"
     }
   },
+  "liveMap": {
+    "title": "Bản đồ trực tiếp",
+    "body": "Các cảnh báo và việc đóng cửa đã công bố của đô thị này, được cập nhật khi xảy ra.",
+    "registerTitle": "Đang diễn ra",
+    "noPins": "Hiện không có gì hiển thị trên bản đồ.",
+    "canvasLabel": "Bản đồ trực tiếp tương tác. Danh sách bên cạnh bản đồ là phương án thay thế dễ tiếp cận.",
+    "updatedAt": "Đã cập nhật {date} UTC",
+    "loadFailed": "Không thể tải bản đồ trực tiếp lúc này.",
+    "eventsTitle": "Sự kiện sắp tới"
+  },
   "territorial": {
     "title": "Đánh giá lãnh thổ",
     "signInToAnalyse": "Đăng nhập để phân tích các khu đất phát triển so với các lớp và rủi ro của đô thị.",
@@ -429,6 +464,33 @@
       "archived": "Đã lưu trữ"
     }
   },
+  "events": {
+    "title": "Lịch sự kiện của đô thị",
+    "body": "Các sự kiện sắp tới do đô thị này công bố.",
+    "boardTitle": "Bảng sự kiện",
+    "boardBody": "Bản nháp là riêng tư. Chỉ các sự kiện sắp tới đã công bố mới xuất hiện trong lịch công khai và trên bản đồ trực tiếp.",
+    "agendaTitle": "Sự kiện sắp tới",
+    "noPublicEvents": "Hiện không có sự kiện sắp tới nào được công bố.",
+    "emptyBoard": "Chưa có sự kiện nào cho đô thị này.",
+    "createFailed": "Không thể tạo sự kiện",
+    "updateFailed": "Không thể cập nhật sự kiện",
+    "createDraft": "Tạo bản nháp",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Văn hóa",
+      "sport": "Thể thao",
+      "market": "Chợ",
+      "meeting": "Cuộc họp",
+      "festival": "Lễ hội",
+      "other": "Khác"
+    },
+    "statuses": {
+      "draft": "Bản nháp",
+      "published": "Đã xuất bản",
+      "archived": "Đã lưu trữ"
+    }
+  },
   "team": {
     "title": "Đội ngũ",
     "signInToManage": "Đăng nhập để quản lý người dùng và vai trò của đô thị.",
@@ -547,5 +609,123 @@
     "version": "Phiên bản",
     "viewport": "Vùng hiển thị",
     "reference": "Tham chiếu"
+  },
+  "alerts": {
+    "title": "Cảnh báo",
+    "body": "Các cảnh báo hiện tại do đô thị này công bố từ bản đồ trực tiếp.",
+    "empty": "Hiện không có cảnh báo nào được công bố.",
+    "railLabel": "Chi tiết cảnh báo",
+    "listed": "Các cảnh báo đã liệt kê",
+    "mapLink": "Xem trên bản đồ"
+  },
+  "roads": {
+    "title": "Đóng đường",
+    "body": "Các vụ đóng đường hiện tại do đô thị này công bố.",
+    "empty": "Hiện không có vụ đóng đường nào được công bố.",
+    "railLabel": "Chi tiết đóng đường",
+    "listed": "Các vụ đóng đường đã liệt kê",
+    "mapLink": "Xem trên bản đồ"
+  },
+  "suggest": {
+    "title": "Báo cáo sự cố",
+    "body": "Nhấp vào bản đồ để đánh dấu vị trí sự cố, chọn danh mục và gửi báo cáo. Nhân viên chính quyền xem xét mọi báo cáo trước khi báo cáo xuất hiện trên bản đồ công khai.",
+    "mapLabel": "Bản đồ để chọn vị trí sự cố",
+    "category": "Danh mục",
+    "chooseCategory": "Chọn danh mục",
+    "text": "Chi tiết (không bắt buộc)",
+    "textHint": "Tối đa 2000 ký tự. Không bao gồm thông tin cá nhân.",
+    "website": "Trang web",
+    "submit": "Gửi báo cáo",
+    "submitting": "Đang gửi…",
+    "successTitle": "Đã nhận báo cáo",
+    "successBody": "Cảm ơn bạn. Mã tham chiếu của bạn là {reference}. Nhân viên chính quyền sẽ xem xét trước khi báo cáo xuất hiện trên bản đồ công khai.",
+    "failed": "Không thể gửi báo cáo. Hãy kiểm tra chi tiết và thử lại.",
+    "rateLimited": "Quá nhiều báo cáo từ kết nối này. Vui lòng đợi một phút và thử lại.",
+    "railLabel": "Báo cáo của người dân",
+    "moderationLabel": "Kiểm duyệt",
+    "moderationNote": "Nhân viên xem xét trước khi công bố",
+    "privacyLabel": "Dữ liệu cá nhân",
+    "privacyNote": "Không thu thập"
+  },
+  "services": {
+    "title": "Dịch vụ đô thị",
+    "body": "Mỗi trang cho một dịch vụ đô thị: dịch vụ làm gì và hôm nay bạn có thể thực hiện ở đâu trên Civitas.",
+    "openRecords": "Các trang Sổ đăng ký công dân",
+    "ficha": "Phiếu dịch vụ",
+    "details": "Chi tiết dịch vụ",
+    "whatTitle": "Dịch vụ này là gì",
+    "todayTitle": "Cách liên hệ chính quyền hôm nay",
+    "todayBody": "Dịch vụ này chưa có mô-đun trực tuyến trên Civitas. Hãy dùng thông tin liên hệ của chính quyền đã công bố ở trang chủ hoặc đến trực tiếp quầy dịch vụ.",
+    "back": "Tất cả dịch vụ đô thị",
+    "unavailableTitle": "Phiếu dịch vụ không khả dụng",
+    "unavailableBody": "Dịch vụ này không có trong danh mục đô thị.",
+    "railLabel": "Chi tiết dịch vụ",
+    "listed": "Dịch vụ được liệt kê",
+    "pulse": {
+      "civil_protection": "Phòng hộ dân sự",
+      "road_closure": "Đường sá và giao thông",
+      "event": "Sự kiện",
+      "budget_vote": "Ngân sách và hội đồng",
+      "suggestion": "Đề xuất và báo cáo",
+      "environment": "Môi trường"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Phòng hộ dân sự và khẩn cấp",
+        "summary": "Cảnh báo, cháy, lũ lụt, nơi trú ẩn và kế hoạch khẩn cấp của đô thị."
+      },
+      "estradas-mobilidade": {
+        "title": "Đường sá, giao thông và đi lại",
+        "summary": "Đóng đường, đường vòng, giao thông công cộng, bãi đỗ xe và làn xe đạp."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Cảnh sát đô thị và thanh tra",
+        "summary": "Công tác cảnh sát địa phương, điều tiết giao thông, sử dụng lòng đường, quy định tiếng ồn và an toàn."
+      },
+      "eventos-cultura": {
+        "title": "Văn hóa, lễ hội và du lịch",
+        "summary": "Lễ hội, hòa nhạc, chợ, bảo tàng, thư viện và tuyến di sản."
+      },
+      "educacao-juventude": {
+        "title": "Giáo dục, thể thao và thanh niên",
+        "summary": "Trường học, bữa ăn, xe đưa đón học sinh, cơ sở thể thao và chương trình thanh niên."
+      },
+      "saude-bem-estar": {
+        "title": "Y tế công cộng và phúc lợi động vật",
+        "summary": "Cơ sở y tế, an toàn thực phẩm, kiểm soát dịch hại và dịch vụ trại cứu hộ động vật."
+      },
+      "acao-social-habitacao": {
+        "title": "An sinh xã hội và nhà ở",
+        "summary": "Hỗ trợ gia đình, chăm sóc người cao tuổi, nhà ở xã hội và hòa nhập cộng đồng."
+      },
+      "ambiente-residuos": {
+        "title": "Môi trường, chất thải và nước",
+        "summary": "Thu gom chất thải, vệ sinh đường phố, công viên, nước, lâm nghiệp và chất lượng không khí."
+      },
+      "urbanismo-obras": {
+        "title": "Quy hoạch đô thị, phân vùng và công trình",
+        "summary": "Quy hoạch phân vùng, giấy phép xây dựng, kiểm tra, đánh số nhà và đất đô thị."
+      },
+      "sugestoes-311": {
+        "title": "Đề xuất và báo cáo",
+        "summary": "Báo cáo sự cố, đề xuất cải tiến và theo dõi phản hồi của chính quyền."
+      },
+      "inovacao-smart-city": {
+        "title": "Đổi mới, GIS và dữ liệu mở",
+        "summary": "Dữ liệu bản đồ trực tiếp, lớp không gian địa lý, dữ liệu mở, khả năng truy cập và an ninh số."
+      },
+      "orcamento-assembleia": {
+        "title": "Ngân sách và hội đồng đô thị",
+        "summary": "Ngân sách đô thị, biên bản và biểu quyết của hội đồng, sự tham gia của người dân."
+      },
+      "registo-atendimento": {
+        "title": "Hộ tịch và quầy dịch vụ",
+        "summary": "Giấy chứng nhận, sổ đăng ký, lịch hẹn, lưu trữ và các vấn đề pháp lý."
+      },
+      "financas-taxas": {
+        "title": "Tài chính, thuế và kinh tế địa phương",
+        "summary": "Thuế và phí địa phương, mua sắm công, hỗ trợ doanh nghiệp và thương mại địa phương."
+      }
+    }
   }
 }

@@ -5,8 +5,9 @@ import { RESOURCE_STATUSES, type LocaleCode } from "@civitas/contracts";
 import { CivicMarginRail } from "@/components/civic/civic-margin-rail";
 import { CivicSectionHeader } from "@/components/civic/civic-section-header";
 import { CivicSummaryStrip } from "@/components/civic/civic-summary-strip";
+import { LiveMap } from "@/components/live-map";
 import { OperationalFeed } from "@/components/operational-feed";
-import { realtimePort } from "@/lib/env";
+import { basemapConfig, realtimePort } from "@/lib/env";
 import { formatNumber } from "@/lib/format";
 import { domainLabel } from "@/lib/domain-labels";
 import { fetchTerritorialAssessments } from "@/lib/geospatial";
@@ -102,6 +103,8 @@ export default async function WorkspacePage() {
           ]}
         />
 
+        <LiveMap basemap={basemapConfig()} realtimePort={realtimePort()} />
+
         <section
           className="card"
           id="operational-feed"
@@ -123,6 +126,7 @@ export default async function WorkspacePage() {
               initialIncidents={incidents.slice(0, FEED_LIMIT)}
               realtimePort={realtimePort()}
               canWrite={canWrite(session)}
+              basemap={basemapConfig()}
             />
           ) : (
             <p className="alert" role="alert">

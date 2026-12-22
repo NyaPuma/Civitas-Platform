@@ -42,7 +42,10 @@
     "emergencyPhone": "Tísňový telefon",
     "publicEmail": "Veřejný e-mail",
     "website": "Webová stránka",
-    "internalNotes": "Interní poznámky (nikdy veřejné)"
+    "internalNotes": "Interní poznámky (nikdy veřejné)",
+    "startsAt": "Začátek",
+    "endsAt": "Konec",
+    "placeLabel": "Místo"
   },
   "actions": {
     "saving": "Ukládání…",
@@ -69,7 +72,8 @@
     "offlineUpdates": "Živé aktualizace offline – opětovné připojování",
     "liveAvailability": "Živá dostupnost",
     "liveLayers": "Živé aktualizace vrstev",
-    "liveAssessments": "Živé aktualizace hodnocení"
+    "liveAssessments": "Živé aktualizace hodnocení",
+    "liveMapUpdates": "Aktualizace živé mapy"
   },
   "nav": {
     "home": "Domů",
@@ -87,7 +91,12 @@
     "platform": "Platforma",
     "publicList": "Veřejný seznam",
     "workspace": "Pracovní prostor",
-    "menu": "Menu"
+    "menu": "Menu",
+    "events": "Události",
+    "alerts": "Upozornění",
+    "roads": "Silnice",
+    "suggest": "Nahlásit problém",
+    "services": "Služby"
   },
   "home": {
     "unknownMunicipalityHint": "Tato adresa není propojena s žádnou obcí. Zkontrolujte URL nebo kontaktujte správce obce.",
@@ -143,6 +152,7 @@
       "fire": "Požár",
       "flood": "Povodeň",
       "roadAccident": "Dopravní nehoda",
+      "roadClosure": "Uzavírka silnice",
       "medical": "Zdravotní",
       "hazmat": "Nebezpečné látky",
       "other": "Jiné"
@@ -159,7 +169,22 @@
       "resolved": "Vyřešeno"
     },
     "resourceAssigned": "Prostředek přiřazen",
-    "resourceRemoved": "Prostředek odebrán"
+    "resourceRemoved": "Prostředek odebrán",
+    "sources": {
+      "staff": "Zaměstnanci obce",
+      "publicReport": "Hlášení občana"
+    },
+    "reportCategories": {
+      "pothole": "Výtluk",
+      "lighting": "Osvětlení",
+      "waste": "Odpad",
+      "signage": "Dopravní značení",
+      "vegetation": "Vegetace",
+      "obstacle": "Překážka",
+      "other": "Jiné"
+    },
+    "pointMapLabel": "Mapa pro výběr místa incidentu",
+    "clearPoint": "Vymazat bod"
   },
   "resources": {
     "title": "Prostředky",
@@ -296,6 +321,16 @@
       "failed": "Nezdařilo se"
     }
   },
+  "liveMap": {
+    "title": "Živá mapa",
+    "body": "Zveřejněná upozornění a uzavírky této obce, aktualizované průběžně.",
+    "registerTitle": "Děje se teď",
+    "noPins": "Na mapě teď nic není.",
+    "canvasLabel": "Interaktivní živá mapa. Seznam vedle mapy je přístupnou alternativou.",
+    "updatedAt": "Aktualizováno {date} UTC",
+    "loadFailed": "Živou mapu se teď nepodařilo načíst.",
+    "eventsTitle": "Nadcházející události"
+  },
   "territorial": {
     "title": "Územní hodnocení",
     "signInToAnalyse": "Přihlaste se pro analýzu rozvojových lokalit vůči obecním vrstvám a rizikům.",
@@ -429,6 +464,33 @@
       "archived": "Archivované"
     }
   },
+  "events": {
+    "title": "Městská agenda událostí",
+    "body": "Nadcházející události zveřejněné touto obcí.",
+    "boardTitle": "Nástěnka událostí",
+    "boardBody": "Koncepty jsou soukromé. Veřejnou agendu a živou mapu zobrazují pouze zveřejněné nadcházející události.",
+    "agendaTitle": "Nadcházející události",
+    "noPublicEvents": "Aktuálně nejsou zveřejněny žádné nadcházející události.",
+    "emptyBoard": "Pro tuto obec zatím nejsou žádné události.",
+    "createFailed": "Událost se nepodařilo vytvořit",
+    "updateFailed": "Událost se nepodařilo aktualizovat",
+    "createDraft": "Vytvořit koncept",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Kultura",
+      "sport": "Sport",
+      "market": "Trh",
+      "meeting": "Schůze",
+      "festival": "Festival",
+      "other": "Jiné"
+    },
+    "statuses": {
+      "draft": "Koncept",
+      "published": "Zveřejněné",
+      "archived": "Archivované"
+    }
+  },
   "team": {
     "title": "Tým",
     "signInToManage": "Přihlaste se pro správu uživatelů a rolí obce.",
@@ -547,5 +609,123 @@
     "version": "Verze",
     "viewport": "Zobrazená oblast",
     "reference": "Odkaz"
+  },
+  "alerts": {
+    "title": "Upozornění",
+    "body": "Aktuální upozornění zveřejněná touto obcí z živé mapy.",
+    "empty": "Aktuálně nejsou zveřejněna žádná upozornění.",
+    "railLabel": "Podrobnosti upozornění",
+    "listed": "Vyjmenovaná upozornění",
+    "mapLink": "Zobrazit na mapě"
+  },
+  "roads": {
+    "title": "Uzavírky silnic",
+    "body": "Aktuální uzavírky silnic zveřejněné touto obcí.",
+    "empty": "Aktuálně nejsou zveřejněny žádné uzavírky silnic.",
+    "railLabel": "Podrobnosti uzavírky silnice",
+    "listed": "Vyjmenované uzavírky silnic",
+    "mapLink": "Zobrazit na mapě"
+  },
+  "suggest": {
+    "title": "Nahlásit problém",
+    "body": "Klikněte na mapu a označte, kde je problém, vyberte kategorii a odešlete hlášení. Zaměstnanci obce každé hlášení zkontrolují, než se objeví na veřejné mapě.",
+    "mapLabel": "Mapa pro výběr umístění problému",
+    "category": "Kategorie",
+    "chooseCategory": "Vyberte kategorii",
+    "text": "Podrobnosti (nepovinné)",
+    "textHint": "Až 2000 znaků. Neuvádějte osobní údaje.",
+    "website": "Webová stránka",
+    "submit": "Odeslat hlášení",
+    "submitting": "Odesílání…",
+    "successTitle": "Hlášení přijato",
+    "successBody": "Děkujeme. Vaše reference je {reference}. Zaměstnanci obce ji zkontrolují, než se objeví na veřejné mapě.",
+    "failed": "Hlášení se nepodařilo odeslat. Zkontrolujte údaje a zkuste to znovu.",
+    "rateLimited": "Příliš mnoho hlášení z tohoto připojení. Počkejte minutu a zkuste to znovu.",
+    "railLabel": "Hlášení občana",
+    "moderationLabel": "Moderace",
+    "moderationNote": "Kontrola zaměstnanci před zveřejněním",
+    "privacyLabel": "Osobní údaje",
+    "privacyNote": "Nejsou shromažďovány"
+  },
+  "services": {
+    "title": "Městské služby",
+    "body": "Jedna stránka pro každou městskou službu: co dělá a kde ji dnes v Civitas vyřídíte.",
+    "openRecords": "Stránky občanského registru",
+    "ficha": "Karta služby",
+    "details": "Podrobnosti služby",
+    "whatTitle": "Co je tato služba",
+    "todayTitle": "Jak se dnes obrátit na radnici",
+    "todayBody": "Tato služba zatím nemá v Civitas online modul. Využijte zveřejněné kontakty radnice na domovské stránce nebo se obraťte osobně na podatelnu městského úřadu.",
+    "back": "Všechny městské služby",
+    "unavailableTitle": "Karta služby není dostupná",
+    "unavailableBody": "Tato služba není v městském adresáři.",
+    "railLabel": "Podrobnosti služby",
+    "listed": "Uvedené služby",
+    "pulse": {
+      "civil_protection": "Civilní ochrana",
+      "road_closure": "Silnice a doprava",
+      "event": "Akce",
+      "budget_vote": "Rozpočet a zastupitelstvo",
+      "suggestion": "Návrhy a podněty",
+      "environment": "Životní prostředí"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Civilní ochrana a mimořádné situace",
+        "summary": "Výstrahy, požáry, povodně, úkryty a městský krizový plán."
+      },
+      "estradas-mobilidade": {
+        "title": "Silnice, doprava a mobilita",
+        "summary": "Uzavírky silnic, objížďky, veřejná doprava, parkování a cyklostezky."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Městská policie a kontrola",
+        "summary": "Místní policie, řízení dopravy, zábor veřejného prostranství, pravidla hluku a bezpečnost."
+      },
+      "eventos-cultura": {
+        "title": "Kultura, festivaly a turismus",
+        "summary": "Festivaly, koncerty, trhy, muzea, knihovny a trasy dědictví."
+      },
+      "educacao-juventude": {
+        "title": "Vzdělávání, sport a mládež",
+        "summary": "Školy, stravování, školní doprava, sportoviště a programy pro mládež."
+      },
+      "saude-bem-estar": {
+        "title": "Veřejné zdraví a dobré životní podmínky zvířat",
+        "summary": "Zdravotní zařízení, bezpečnost potravin, deratizace a služba útulku pro zvířata."
+      },
+      "acao-social-habitacao": {
+        "title": "Sociální péče a bydlení",
+        "summary": "Podpora rodin, péče o seniory, sociální bydlení a komunitní začlenění."
+      },
+      "ambiente-residuos": {
+        "title": "Životní prostředí, odpady a voda",
+        "summary": "Sběr odpadu, úklid ulic, parky, voda, lesnictví a kvalita ovzduší."
+      },
+      "urbanismo-obras": {
+        "title": "Územní plánování, zonace a stavby",
+        "summary": "Územní plány, stavební povolení, kontroly, adresy a městské pozemky."
+      },
+      "sugestoes-311": {
+        "title": "Návrhy a podněty",
+        "summary": "Nahlaste problém, navrhněte zlepšení a sledujte odpověď radnice."
+      },
+      "inovacao-smart-city": {
+        "title": "Inovace, GIS a otevřená data",
+        "summary": "Data živé mapy, geoprostorové vrstvy, otevřená data, přístupnost a digitální bezpečnost."
+      },
+      "orcamento-assembleia": {
+        "title": "Rozpočet a městské zastupitelstvo",
+        "summary": "Městský rozpočet, zápisy a hlasování zastupitelstva a účast občanů."
+      },
+      "registo-atendimento": {
+        "title": "Občanský registr a podatelna",
+        "summary": "Potvrzení, evidence, schůzky, archivy a právní záležitosti."
+      },
+      "financas-taxas": {
+        "title": "Finance, daně a místní ekonomika",
+        "summary": "Místní daně a poplatky, veřejné zakázky, podpora podnikání a místní obchod."
+      }
+    }
   }
 }

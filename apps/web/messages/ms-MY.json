@@ -42,7 +42,10 @@
     "emergencyPhone": "Telefon kecemasan",
     "publicEmail": "E-mel awam",
     "website": "Laman web",
-    "internalNotes": "Nota dalaman (tidak pernah awam)"
+    "internalNotes": "Nota dalaman (tidak pernah awam)",
+    "startsAt": "Mula",
+    "endsAt": "Tamat",
+    "placeLabel": "Tempat"
   },
   "actions": {
     "saving": "Menyimpan…",
@@ -69,7 +72,8 @@
     "offlineUpdates": "Kemas kini langsung luar talian - menyambung semula",
     "liveAvailability": "Kemas kini ketersediaan langsung",
     "liveLayers": "Kemas kini lapisan langsung",
-    "liveAssessments": "Kemas kini penilaian langsung"
+    "liveAssessments": "Kemas kini penilaian langsung",
+    "liveMapUpdates": "Kemas kini peta langsung"
   },
   "nav": {
     "home": "Utama",
@@ -87,7 +91,12 @@
     "platform": "Platform",
     "publicList": "Senarai awam",
     "workspace": "Ruang kerja",
-    "menu": "Menu"
+    "menu": "Menu",
+    "events": "Acara",
+    "alerts": "Amaran",
+    "roads": "Jalan",
+    "suggest": "Laporkan masalah",
+    "services": "Perkhidmatan"
   },
   "home": {
     "unknownMunicipalityHint": "Alamat ini tidak dikaitkan dengan mana-mana perbandaran. Semak URL atau hubungi pentadbir perbandaran anda.",
@@ -143,6 +152,7 @@
       "fire": "Kebakaran",
       "flood": "Banjir",
       "roadAccident": "Kemalangan jalan raya",
+      "roadClosure": "Penutupan jalan",
       "medical": "Perubatan",
       "hazmat": "Bahan berbahaya",
       "other": "Lain-lain"
@@ -159,7 +169,22 @@
       "resolved": "Selesai"
     },
     "resourceAssigned": "Sumber ditugaskan",
-    "resourceRemoved": "Sumber dialih keluar"
+    "resourceRemoved": "Sumber dialih keluar",
+    "sources": {
+      "staff": "Kakitangan majlis perbandaran",
+      "publicReport": "Laporan warganegara"
+    },
+    "reportCategories": {
+      "pothole": "Lubang jalan",
+      "lighting": "Pencahayaan",
+      "waste": "Sisa",
+      "signage": "Papan tanda",
+      "vegetation": "Tumbuhan",
+      "obstacle": "Halangan",
+      "other": "Lain-lain"
+    },
+    "pointMapLabel": "Peta untuk memilih lokasi insiden",
+    "clearPoint": "Kosongkan titik"
   },
   "resources": {
     "title": "Sumber",
@@ -296,6 +321,16 @@
       "failed": "Gagal"
     }
   },
+  "liveMap": {
+    "title": "Peta langsung",
+    "body": "Amaran dan penutupan yang diterbitkan oleh pihak berkuasa tempatan ini, dikemas kini semasa berlaku.",
+    "registerTitle": "Sedang berlaku",
+    "noPins": "Tiada apa-apa dipaparkan pada peta sekarang.",
+    "canvasLabel": "Peta langsung interaktif. Senarai di sebelah peta ialah alternatif yang boleh diakses.",
+    "updatedAt": "Dikemas kini {date} UTC",
+    "loadFailed": "Peta langsung tidak dapat dimuatkan sekarang.",
+    "eventsTitle": "Acara akan datang"
+  },
   "territorial": {
     "title": "Penilaian wilayah",
     "signInToAnalyse": "Log masuk untuk menganalisis tapak pembangunan terhadap lapisan dan risiko perbandaran.",
@@ -429,6 +464,33 @@
       "archived": "Diarkibkan"
     }
   },
+  "events": {
+    "title": "Agenda acara perbandaran",
+    "body": "Acara akan datang yang diterbitkan oleh pihak berkuasa tempatan ini.",
+    "boardTitle": "Papan acara",
+    "boardBody": "Draf adalah peribadi. Hanya acara akan datang yang diterbitkan muncul dalam agenda awam dan peta langsung.",
+    "agendaTitle": "Acara akan datang",
+    "noPublicEvents": "Tiada acara akan datang diterbitkan pada masa ini.",
+    "emptyBoard": "Belum ada acara untuk pihak berkuasa tempatan ini.",
+    "createFailed": "Acara tidak dapat dibuat",
+    "updateFailed": "Acara tidak dapat dikemas kini",
+    "createDraft": "Cipta draf",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Budaya",
+      "sport": "Sukan",
+      "market": "Pasaran",
+      "meeting": "Mesyuarat",
+      "festival": "Festival",
+      "other": "Lain-lain"
+    },
+    "statuses": {
+      "draft": "Draf",
+      "published": "Diterbitkan",
+      "archived": "Diarkibkan"
+    }
+  },
   "team": {
     "title": "Pasukan",
     "signInToManage": "Log masuk untuk mengurus pengguna dan peranan perbandaran.",
@@ -547,5 +609,123 @@
     "version": "Versi",
     "viewport": "Paparan",
     "reference": "Rujukan"
+  },
+  "alerts": {
+    "title": "Amaran",
+    "body": "Amaran semasa yang diterbitkan oleh pihak berkuasa tempatan ini daripada peta langsung.",
+    "empty": "Tiada amaran diterbitkan pada masa ini.",
+    "railLabel": "Butiran amaran",
+    "listed": "Amaran yang disenaraikan",
+    "mapLink": "Lihat pada peta"
+  },
+  "roads": {
+    "title": "Penutupan jalan",
+    "body": "Penutupan jalan semasa yang diterbitkan oleh pihak berkuasa tempatan ini.",
+    "empty": "Tiada penutupan jalan diterbitkan pada masa ini.",
+    "railLabel": "Butiran penutupan jalan",
+    "listed": "Penutupan jalan yang disenaraikan",
+    "mapLink": "Lihat pada peta"
+  },
+  "suggest": {
+    "title": "Laporkan masalah",
+    "body": "Klik peta untuk menandakan lokasi masalah, pilih kategori dan hantar laporan. Kakitangan majlis perbandaran menyemak setiap laporan sebelum ia dipaparkan pada peta awam.",
+    "mapLabel": "Peta untuk memilih lokasi masalah",
+    "category": "Kategori",
+    "chooseCategory": "Pilih kategori",
+    "text": "Butiran (pilihan)",
+    "textHint": "Sehingga 2000 aksara. Jangan sertakan maklumat peribadi.",
+    "website": "Laman web",
+    "submit": "Hantar laporan",
+    "submitting": "Menghantar…",
+    "successTitle": "Laporan diterima",
+    "successBody": "Terima kasih. Rujukan anda ialah {reference}. Kakitangan majlis perbandaran akan menyemaknya sebelum ia dipaparkan pada peta awam.",
+    "failed": "Laporan tidak dapat dihantar. Semak butiran dan cuba lagi.",
+    "rateLimited": "Terlalu banyak laporan dari sambungan ini. Tunggu seminit dan cuba lagi.",
+    "railLabel": "Laporan warganegara",
+    "moderationLabel": "Moderasi",
+    "moderationNote": "Semakan kakitangan sebelum penerbitan",
+    "privacyLabel": "Data peribadi",
+    "privacyNote": "Tiada yang dikumpul"
+  },
+  "services": {
+    "title": "Perkhidmatan perbandaran",
+    "body": "Satu halaman bagi setiap perkhidmatan perbandaran: apa yang dilakukannya dan di mana anda boleh menguruskannya di Civitas hari ini.",
+    "openRecords": "Halaman Rekod Sivil",
+    "ficha": "Lembaran perkhidmatan",
+    "details": "Butiran perkhidmatan",
+    "whatTitle": "Apakah perkhidmatan ini",
+    "todayTitle": "Cara menghubungi pihak berkuasa tempatan hari ini",
+    "todayBody": "Perkhidmatan ini belum mempunyai modul dalam talian di Civitas. Gunakan maklumat hubungan pihak berkuasa tempatan yang diterbitkan di halaman utama atau hadir sendiri ke kaunter perkhidmatan perbandaran.",
+    "back": "Semua perkhidmatan perbandaran",
+    "unavailableTitle": "Lembaran perkhidmatan tidak tersedia",
+    "unavailableBody": "Perkhidmatan ini tiada dalam direktori perbandaran.",
+    "railLabel": "Butiran perkhidmatan",
+    "listed": "Perkhidmatan tersenarai",
+    "pulse": {
+      "civil_protection": "Perlindungan awam",
+      "road_closure": "Jalan raya dan lalu lintas",
+      "event": "Acara",
+      "budget_vote": "Bajet dan majlis",
+      "suggestion": "Cadangan dan laporan",
+      "environment": "Alam sekitar"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Perlindungan awam dan kecemasan",
+        "summary": "Amaran, kebakaran, banjir, tempat perlindungan dan pelan kecemasan perbandaran."
+      },
+      "estradas-mobilidade": {
+        "title": "Jalan raya, lalu lintas dan mobiliti",
+        "summary": "Penutupan jalan, lencongan, pengangkutan awam, tempat letak kereta dan lorong basikal."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Polis perbandaran dan penguatkuasaan",
+        "summary": "Kepolisan setempat, kawalan lalu lintas, penggunaan ruang jalan, peraturan bunyi bising dan keselamatan."
+      },
+      "eventos-cultura": {
+        "title": "Budaya, festival dan pelancongan",
+        "summary": "Festival, konsert, pasar, muzium, perpustakaan dan laluan warisan."
+      },
+      "educacao-juventude": {
+        "title": "Pendidikan, sukan dan belia",
+        "summary": "Sekolah, makanan, pengangkutan sekolah, kemudahan sukan dan program belia."
+      },
+      "saude-bem-estar": {
+        "title": "Kesihatan awam dan kebajikan haiwan",
+        "summary": "Kemudahan kesihatan, keselamatan makanan, kawalan perosak dan perkhidmatan perlindungan haiwan."
+      },
+      "acao-social-habitacao": {
+        "title": "Penjagaan sosial dan perumahan",
+        "summary": "Sokongan keluarga, penjagaan warga emas, perumahan sosial dan keterangkuman komuniti."
+      },
+      "ambiente-residuos": {
+        "title": "Alam sekitar, sisa dan air",
+        "summary": "Pengumpulan sisa, pembersihan jalan, taman, air, perhutanan dan kualiti udara."
+      },
+      "urbanismo-obras": {
+        "title": "Perancangan bandar, pengezonan dan kerja",
+        "summary": "Pelan pengezonan, permit bangunan, pemeriksaan, pengalamatan dan tanah perbandaran."
+      },
+      "sugestoes-311": {
+        "title": "Cadangan dan laporan",
+        "summary": "Laporkan masalah, cadangkan penambahbaikan dan ikuti respons pihak berkuasa tempatan."
+      },
+      "inovacao-smart-city": {
+        "title": "Inovasi, GIS dan data terbuka",
+        "summary": "Data peta langsung, lapisan geospatial, data terbuka, kebolehcapaian dan keselamatan digital."
+      },
+      "orcamento-assembleia": {
+        "title": "Bajet dan dewan perbandaran",
+        "summary": "Bajet perbandaran, minit dan undian dewan serta penyertaan rakyat."
+      },
+      "registo-atendimento": {
+        "title": "Pendaftaran awam dan kaunter perkhidmatan",
+        "summary": "Sijil, rekod, temu janji, arkib dan urusan undang-undang."
+      },
+      "financas-taxas": {
+        "title": "Kewangan, cukai dan ekonomi tempatan",
+        "summary": "Cukai dan fi tempatan, perolehan, sokongan perniagaan dan perdagangan tempatan."
+      }
+    }
   }
 }

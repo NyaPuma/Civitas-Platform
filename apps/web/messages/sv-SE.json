@@ -42,7 +42,10 @@
     "emergencyPhone": "Nödnummer",
     "publicEmail": "Offentlig e-post",
     "website": "Webbplats",
-    "internalNotes": "Interna anteckningar (aldrig offentliga)"
+    "internalNotes": "Interna anteckningar (aldrig offentliga)",
+    "startsAt": "Start",
+    "endsAt": "Slut",
+    "placeLabel": "Plats"
   },
   "actions": {
     "saving": "Sparar…",
@@ -69,7 +72,8 @@
     "offlineUpdates": "Liveuppdateringar offline – återansluter",
     "liveAvailability": "Tillgänglighet i realtid",
     "liveLayers": "Lager i realtid",
-    "liveAssessments": "Bedömningar i realtid"
+    "liveAssessments": "Bedömningar i realtid",
+    "liveMapUpdates": "Uppdateringar av livekartan"
   },
   "nav": {
     "home": "Hem",
@@ -87,7 +91,12 @@
     "platform": "Plattform",
     "publicList": "Offentlig lista",
     "workspace": "Arbetsyta",
-    "menu": "Meny"
+    "menu": "Meny",
+    "events": "Evenemang",
+    "alerts": "Varningar",
+    "roads": "Vägar",
+    "suggest": "Rapportera ett problem",
+    "services": "Tjänster"
   },
   "home": {
     "unknownMunicipalityHint": "Den här adressen är inte kopplad till en kommun. Kontrollera webbadressen eller kontakta kommunens administratör.",
@@ -143,6 +152,7 @@
       "fire": "Brand",
       "flood": "Översvämning",
       "roadAccident": "Trafikolycka",
+      "roadClosure": "Vägavstängning",
       "medical": "Medicinsk",
       "hazmat": "Farliga ämnen",
       "other": "Övrigt"
@@ -159,7 +169,22 @@
       "resolved": "Löst"
     },
     "resourceAssigned": "Resurs tilldelad",
-    "resourceRemoved": "Resurs borttagen"
+    "resourceRemoved": "Resurs borttagen",
+    "sources": {
+      "staff": "Kommunal personal",
+      "publicReport": "Medborgarrapport"
+    },
+    "reportCategories": {
+      "pothole": "Potthål",
+      "lighting": "Belysning",
+      "waste": "Avfall",
+      "signage": "Skyltning",
+      "vegetation": "Vegetation",
+      "obstacle": "Hinder",
+      "other": "Övrigt"
+    },
+    "pointMapLabel": "Karta för att välja händelsens plats",
+    "clearPoint": "Rensa punkt"
   },
   "resources": {
     "title": "Resurser",
@@ -296,6 +321,16 @@
       "failed": "Misslyckades"
     }
   },
+  "liveMap": {
+    "title": "Livekarta",
+    "body": "Publicerade varningar och avstängningar för denna kommun, uppdateras löpande.",
+    "registerTitle": "Händer nu",
+    "noPins": "Ingenting visas på kartan just nu.",
+    "canvasLabel": "Interaktiv livekarta. Listan bredvid kartan är det tillgängliga alternativet.",
+    "updatedAt": "Uppdaterad {date} UTC",
+    "loadFailed": "Livekartan kunde inte läsas in just nu.",
+    "eventsTitle": "Kommande evenemang"
+  },
   "territorial": {
     "title": "Territoriella bedömningar",
     "signInToAnalyse": "Logga in för att analysera exploateringsområden mot kommunala lager och risker.",
@@ -429,6 +464,33 @@
       "archived": "Arkiverad"
     }
   },
+  "events": {
+    "title": "Kommunens evenemangskalender",
+    "body": "Kommande evenemang som publiceras av denna kommun.",
+    "boardTitle": "Evenemangstavla",
+    "boardBody": "Utkast är privata. Endast publicerade kommande evenemang visas i den offentliga kalendern och på den levande kartan.",
+    "agendaTitle": "Kommande evenemang",
+    "noPublicEvents": "Inga kommande evenemang är publicerade just nu.",
+    "emptyBoard": "Inga evenemang för denna kommun ännu.",
+    "createFailed": "Det gick inte att skapa evenemanget",
+    "updateFailed": "Det gick inte att uppdatera evenemanget",
+    "createDraft": "Skapa utkast",
+    "meta": "{date} UTC · v{version}",
+    "window": "{startsAt} – {endsAt}",
+    "categories": {
+      "culture": "Kultur",
+      "sport": "Sport",
+      "market": "Marknad",
+      "meeting": "Möte",
+      "festival": "Festival",
+      "other": "Övrigt"
+    },
+    "statuses": {
+      "draft": "Utkast",
+      "published": "Publicerad",
+      "archived": "Arkiverad"
+    }
+  },
   "team": {
     "title": "Team",
     "signInToManage": "Logga in för att hantera kommunala användare och roller.",
@@ -547,5 +609,123 @@
     "version": "Version",
     "viewport": "Vy",
     "reference": "Referens"
+  },
+  "alerts": {
+    "title": "Varningar",
+    "body": "Aktuella varningar som publicerats av den här kommunen från livelistan.",
+    "empty": "Inga varningar är publicerade för närvarande.",
+    "railLabel": "Varningsdetaljer",
+    "listed": "Listade varningar",
+    "mapLink": "Visa på kartan"
+  },
+  "roads": {
+    "title": "Vägavstängningar",
+    "body": "Aktuella vägavstängningar som publicerats av den här kommunen.",
+    "empty": "Inga vägavstängningar är publicerade för närvarande.",
+    "railLabel": "Detaljer om vägavstängning",
+    "listed": "Listade vägavstängningar",
+    "mapLink": "Visa på kartan"
+  },
+  "suggest": {
+    "title": "Rapportera ett problem",
+    "body": "Klicka på kartan för att markera var problemet finns, välj en kategori och skicka rapporten. Kommunal personal granskar varje rapport innan den visas på den offentliga kartan.",
+    "mapLabel": "Karta för att välja problemets plats",
+    "category": "Kategori",
+    "chooseCategory": "Välj en kategori",
+    "text": "Detaljer (valfritt)",
+    "textHint": "Upp till 2000 tecken. Ange inte personuppgifter.",
+    "website": "Webbplats",
+    "submit": "Skicka rapport",
+    "submitting": "Skickar…",
+    "successTitle": "Rapport mottagen",
+    "successBody": "Tack. Din referens är {reference}. Kommunal personal granskar den innan den visas på den offentliga kartan.",
+    "failed": "Rapporten kunde inte skickas. Kontrollera uppgifterna och försök igen.",
+    "rateLimited": "För många rapporter från den här anslutningen. Vänta en minut och försök igen.",
+    "railLabel": "Medborgarrapport",
+    "moderationLabel": "Moderering",
+    "moderationNote": "Granskning av personal före publicering",
+    "privacyLabel": "Personuppgifter",
+    "privacyNote": "Inga samlas in"
+  },
+  "services": {
+    "title": "Kommunala tjänster",
+    "body": "En sida per kommunal tjänst: vad den gör och var du idag kan använda den i Civitas.",
+    "openRecords": "Sidor i medborgarregistret",
+    "ficha": "Tjänsteblad",
+    "details": "Tjänstedetaljer",
+    "whatTitle": "Vad är den här tjänsten",
+    "todayTitle": "Så kontaktar du kommunen idag",
+    "todayBody": "Den här tjänsten har ännu ingen närmodul i Civitas. Använd kommunens publicerade kontaktuppgifter på startsidan eller besök kommunens servicekontor personligen.",
+    "back": "Alla kommunala tjänster",
+    "unavailableTitle": "Tjänstebladet är inte tillgängligt",
+    "unavailableBody": "Den här tjänsten finns inte i den kommunala katalogen.",
+    "railLabel": "Tjänstedetaljer",
+    "listed": "Tjänster i listan",
+    "pulse": {
+      "civil_protection": "Civilförsvar",
+      "road_closure": "Vägar och trafik",
+      "event": "Evenemang",
+      "budget_vote": "Budget och kommunfullmäktige",
+      "suggestion": "Förslag och anmälningar",
+      "environment": "Miljö"
+    },
+    "secretariats": {
+      "protecao-civil": {
+        "title": "Civilförsvar och nödlägen",
+        "summary": "Varningar, bränder, översvämningar, skyddsrum och kommunens krisplan."
+      },
+      "estradas-mobilidade": {
+        "title": "Vägar, trafik och mobilitet",
+        "summary": "Vägavstängningar, omledningar, kollektivtrafik, parkering och cykelbanor."
+      },
+      "seguranca-fiscalizacao": {
+        "title": "Kommunal polis och tillsyn",
+        "summary": "Lokalt polisarbete, trafikstyrning, gatuutrymme, bullerregler och säkerhet."
+      },
+      "eventos-cultura": {
+        "title": "Kultur, festivaler och turism",
+        "summary": "Festivaler, konserter, marknader, museer, bibliotek och kulturarvsrutter."
+      },
+      "educacao-juventude": {
+        "title": "Utbildning, idrott och ungdom",
+        "summary": "Skolor, måltider, skolskjuts, idrottsanläggningar och ungdomsprogram."
+      },
+      "saude-bem-estar": {
+        "title": "Folkhälsa och djurskydd",
+        "summary": "Hälsovårdsinrättningar, livsmedelssäkerhet, skadedjursbekämpning och djurskyddsverksamhet."
+      },
+      "acao-social-habitacao": {
+        "title": "Social omsorg och bostad",
+        "summary": "Familjestöd, äldreomsorg, socialbostäder och inkludering i samhället."
+      },
+      "ambiente-residuos": {
+        "title": "Miljö, avfall och vatten",
+        "summary": "Avfallsinsamling, gaturenhållning, parker, vatten, skogsbruk och luftkvalitet."
+      },
+      "urbanismo-obras": {
+        "title": "Stadsplanering, detaljplan och byggarbeten",
+        "summary": "Detaljplaner, bygglov, inspektioner, adressättning och kommunal mark."
+      },
+      "sugestoes-311": {
+        "title": "Förslag och anmälningar",
+        "summary": "Anmäl ett problem, föreslå en förbättring och följ kommunens svar."
+      },
+      "inovacao-smart-city": {
+        "title": "Innovation, GIS och öppna data",
+        "summary": "Kartdata i realtid, geodatalager, öppna data, tillgänglighet och digital säkerhet."
+      },
+      "orcamento-assembleia": {
+        "title": "Budget och kommunfullmäktige",
+        "summary": "Kommunbudget, protokoll och voteringar i fullmäktige samt medborgardeltagande."
+      },
+      "registo-atendimento": {
+        "title": "Medborgarkontor och folkbokföring",
+        "summary": "Intyg, register, bokningar, arkiv och juridiska frågor."
+      },
+      "financas-taxas": {
+        "title": "Ekonomi, skatter och lokalt näringsliv",
+        "summary": "Lokala skatter och avgifter, upphandling, företagsstöd och lokal handel."
+      }
+    }
   }
 }
