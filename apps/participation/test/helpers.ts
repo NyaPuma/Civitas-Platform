@@ -1,0 +1,77 @@
+import path from "node:path";
+import { randomUUID } from "node:crypto";
+import pg from "pg";
+import { runMigrations } from "@civitas/db";
+import { createTestKeys, tenantToken, type TestKeys } from "@civitas/testing";
+import { buildParticipationApp, type ParticipationApp } from "../src/app.ts";
+
+export const databaseUrl = process.env.TEST_PARTICIPATION_DATABASE_URL;
+export const migrationUrl = process.env.TEST_PARTICIPATION_MIGRATION_URL;
+export const integrationEnabled = Boolean(databaseUrl && migrationUrl);
+
+export interface TenantFixture {
+  tenantId: string;
+  userId: string;
+}
+
+export function newTenantFixture(): TenantFixture {
+  return { tenantId: randomUUID(), userId: randomUUID() };
+}
+
+export async function migrateParticipationTestDatabase(): Promise<void> {
+  await runMigrations({
+    connectionString: migrationUrl!,
+    migrationsDir: path.resolve(import.meta.dirname, "../migrations"),
+  });
+}
+
+export async function resetParticipationTestDatabase(): Promise<void> {
+  const client = new pg.Client({ connectionString: migrationUrl });
+  await client.connect();
+  try {
+    await client.query("TRUNCATE TABLE outbox");
+  } finally {
+    await client.end();
+  }
+}
+
+export interface ParticipationTestApp {
+  built: ParticipationApp;
+  keys: TestKeys;
+  alpha: TenantFixture;
+  beta: TenantFixture;
+}
+
+export async function createParticipationTestApp(
+  options: { rateLimitPerMinute?: number } = {},
+): Promise<ParticipationTestApp> {
+  const keys = await createTestKeys();
+  const alpha = newTenantFixture();
+  const beta = newTenantFixture();
+  const built = await buildParticipationApp({
+    config: {
+      port: 0,
+      databaseUrl: databaseUrl!,
+      publicKeyBase64: keys.publicKeyBase64,
+      trustProxy: true,
+      rateLimitPerMinute: options.rateLimitPerMinute ?? 600,
+      redisUrl: process.env.REDIS_URL ?? "redis://127.0.0.1:6379",
+    },
+    logLevel: "silent",
+  });
+  return { built, keys, alpha, beta };
+}
+
+export async function tokenFor(
+  keys: TestKeys,
+  tenant: TenantFixture,
+  permissions?: string[],
+  role: "tenant_admin" | "operator" | "viewer" = "tenant_admin",
+): Promise<string> {
+  return tenantToken(keys, {
+    tenantId: tenant.tenantId,
+    userId: tenant.userId,
+    role,
+    ...(permissions ? { permissions } : {}),
+  });
+}

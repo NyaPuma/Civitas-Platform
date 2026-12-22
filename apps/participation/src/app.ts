@@ -1,0 +1,74 @@
+import type { FastifyInstance } from "fastify";
+import { createPool, type Pool } from "@civitas/db";
+import {
+  createServiceApp,
+  connectRedis,
+  createQuotaBackend,
+  createTokenVerifier,
+  type TokenVerifier,
+} from "@civitas/service-kit";
+import type { ParticipationConfig } from "./config.ts";
+
+export interface ParticipationAppOptions {
+  config: ParticipationConfig;
+  databaseUrl?: string;
+  logLevel?: string;
+}
+
+export interface ParticipationApp {
+  app: FastifyInstance;
+  pool: Pool;
+  verifyToken: TokenVerifier;
+}
+
+export async function buildParticipationApp(
+  options: ParticipationAppOptions,
+): Promise<ParticipationApp> {
+  const { config } = options;
+  const pool = createPool({
+    connectionString: options.databaseUrl ?? config.databaseUrl,
+    applicationName: "civitas-participation",
+  });
+  const verifyToken = await createTokenVerifier({
+    publicKeyBase64: config.publicKeyBase64,
+  });
+  const redis = await connectRedis(config.redisUrl);
+  const tenantQuota = createQuotaBackend({
+    redis,
+    limitPerMinute: config.rateLimitPerMinute,
+    scope: "participation",
+  });
+  const { app } = await createServiceApp({
+    service: "participation",
+    trustProxy: config.trustProxy,
+    logLevel: options.logLevel,
+    tenantQuota,
+    verifyToken,
+    readinessChecks: [
+      {
+        name: "postgres",
+        check: async () => void (await pool.query("SELECT 1")),
+      },
+      ...(redis
+        ? [
+            {
+              name: "redis",
+              check: async () => {
+                await redis.ping();
+              },
+            },
+          ]
+        : []),
+    ],
+    onShutdown: [
+      async () => {
+        await pool.end();
+      },
+      async () => {
+        if (redis?.isOpen) await redis.quit();
+      },
+    ],
+  });
+
+  return { app, pool, verifyToken };
+}

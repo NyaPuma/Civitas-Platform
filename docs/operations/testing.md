@@ -68,6 +68,33 @@ done
 
 The geospatial databases already had PostGIS before this phase.
 
+### Participation databases on an existing volume
+
+The init script also creates `civitas_participation` and
+`civitas_participation_test` with their role grants, so an existing
+`postgres-data` volume needs the same provisioning once as the superuser:
+
+```bash
+for db in civitas_participation civitas_participation_test; do
+  docker compose exec -T postgres psql -U postgres \
+    -c "CREATE DATABASE $db OWNER civitas_migrator"
+  docker compose exec -T postgres psql -U postgres -d "$db" -v ON_ERROR_STOP=1 <<SQL
+REVOKE ALL ON SCHEMA public FROM PUBLIC;
+GRANT CONNECT ON DATABASE $db TO civitas_app;
+GRANT CONNECT ON DATABASE $db TO civitas_relay;
+GRANT USAGE ON SCHEMA public TO civitas_app;
+GRANT USAGE ON SCHEMA public TO civitas_relay;
+ALTER DEFAULT PRIVILEGES FOR ROLE civitas_migrator IN SCHEMA public
+  GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO civitas_app;
+ALTER DEFAULT PRIVILEGES FOR ROLE civitas_migrator IN SCHEMA public
+  GRANT USAGE, SELECT ON SEQUENCES TO civitas_app;
+SQL
+done
+```
+
+Run it only when the databases are missing (`CREATE DATABASE` fails if they
+already exist). The participation service needs no PostGIS extension.
+
 ## Seeded tenants
 
 `npm run db:seed` creates two municipalities and their users:
