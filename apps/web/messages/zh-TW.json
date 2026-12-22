@@ -92,7 +92,9 @@
     "publicList": "公開清單",
     "workspace": "工作區",
     "menu": "選單",
-    "events": "活動"
+    "events": "活動",
+    "alerts": "警報",
+    "roads": "道路"
   },
   "home": {
     "unknownMunicipalityHint": "此網址未連結至任何市鎮。請檢查 URL 或聯絡您的市政管理員。",
@@ -590,5 +592,21 @@
     "version": "版本",
     "viewport": "檢視區域",
     "reference": "參考編號"
+  },
+  "alerts": {
+    "title": "警報",
+    "body": "該市政當局透過即時地圖發布的目前警報。",
+    "empty": "目前沒有發布任何警報。",
+    "railLabel": "警報詳細資料",
+    "listed": "列出的警報",
+    "mapLink": "在地圖上查看"
+  },
+  "roads": {
+    "title": "道路封閉",
+    "body": "該市政當局發布的目前道路封閉。",
+    "empty": "目前沒有發布任何道路封閉。",
+    "railLabel": "道路封閉詳細資料",
+    "listed": "列出的道路封閉",
+    "mapLink": "在地圖上查看"
   }
 }

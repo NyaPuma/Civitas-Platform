@@ -92,7 +92,9 @@
     "publicList": "Öffentliche Liste",
     "workspace": "Arbeitsbereich",
     "menu": "Menü",
-    "events": "Veranstaltungen"
+    "events": "Veranstaltungen",
+    "alerts": "Warnungen",
+    "roads": "Straßen"
   },
   "home": {
     "unknownMunicipalityHint": "Diese Adresse ist keiner Kommune zugeordnet. Prüfen Sie die URL oder wenden Sie sich an Ihre Kommunalverwaltung.",
@@ -590,5 +592,21 @@
     "version": "Version",
     "viewport": "Ansicht",
     "reference": "Referenz"
+  },
+  "alerts": {
+    "title": "Warnungen",
+    "body": "Aktuelle, von dieser Gemeinde über die Live-Karte veröffentlichte Warnungen.",
+    "empty": "Aktuell sind keine Warnungen veröffentlicht.",
+    "railLabel": "Warnungsdetails",
+    "listed": "Aufgeführte Warnungen",
+    "mapLink": "Auf der Karte anzeigen"
+  },
+  "roads": {
+    "title": "Straßensperrungen",
+    "body": "Aktuelle, von dieser Gemeinde veröffentlichte Straßensperrungen.",
+    "empty": "Aktuell sind keine Straßensperrungen veröffentlicht.",
+    "railLabel": "Details zur Straßensperrung",
+    "listed": "Aufgeführte Straßensperrungen",
+    "mapLink": "Auf der Karte anzeigen"
   }
 }

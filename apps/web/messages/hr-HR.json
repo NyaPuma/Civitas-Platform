@@ -92,7 +92,9 @@
     "publicList": "Javni popis",
     "workspace": "Radni prostor",
     "menu": "Meni",
-    "events": "Događaji"
+    "events": "Događaji",
+    "alerts": "Upozorenja",
+    "roads": "Ceste"
   },
   "home": {
     "unknownMunicipalityHint": "Ova adresa nije povezana s općinom. Provjerite URL ili kontaktirajte općinskog administratora.",
@@ -590,5 +592,21 @@
     "version": "Verzija",
     "viewport": "Prikaz",
     "reference": "Referenca"
+  },
+  "alerts": {
+    "title": "Upozorenja",
+    "body": "Trenutna upozorenja koja je objavila ova općina s karte uživo.",
+    "empty": "Trenutačno nisu objavljena nikakva upozorenja.",
+    "railLabel": "Detalji upozorenja",
+    "listed": "Navedeno upozorenja",
+    "mapLink": "Pogledaj na karti"
+  },
+  "roads": {
+    "title": "Zatvaranja cesta",
+    "body": "Trenutna zatvaranja cesta koja je objavila ova općina.",
+    "empty": "Trenutačno nisu objavljena nikakva zatvaranja cesta.",
+    "railLabel": "Detalji zatvaranja ceste",
+    "listed": "Navedeno zatvaranja cesta",
+    "mapLink": "Pogledaj na karti"
   }
 }

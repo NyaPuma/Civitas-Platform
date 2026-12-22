@@ -92,7 +92,9 @@
     "publicList": "Viešas sąrašas",
     "workspace": "Darbo sritis",
     "menu": "Meniu",
-    "events": "Renginiai"
+    "events": "Renginiai",
+    "alerts": "Įspėjimai",
+    "roads": "Keliai"
   },
   "home": {
     "unknownMunicipalityHint": "Šis adresas nesusietas su jokia savivaldybe. Patikrinkite URL arba susisiekite su savivaldybės administratoriumi.",
@@ -590,5 +592,21 @@
     "version": "Versija",
     "viewport": "Rodinys",
     "reference": "Nuoroda"
+  },
+  "alerts": {
+    "title": "Įspėjimai",
+    "body": "Dabartiniai šios savivaldybės tiesioginiame žemėlapyje skelbiami įspėjimai.",
+    "empty": "Šiuo metu paskelbtų įspėjimų nėra.",
+    "railLabel": "Įspėjimo informacija",
+    "listed": "Išvardyti įspėjimai",
+    "mapLink": "Žiūrėti žemėlapyje"
+  },
+  "roads": {
+    "title": "Kelių uždarymai",
+    "body": "Šios savivaldybės paskelbti dabartiniai kelių uždarymai.",
+    "empty": "Šiuo metu paskelbtų kelių uždarymų nėra.",
+    "railLabel": "Kelių uždarymo informacija",
+    "listed": "Išvardyti kelių uždarymai",
+    "mapLink": "Žiūrėti žemėlapyje"
   }
 }

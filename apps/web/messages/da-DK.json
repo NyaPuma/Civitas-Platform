@@ -92,7 +92,9 @@
     "publicList": "Offentlig liste",
     "workspace": "Arbejdsområde",
     "menu": "Menu",
-    "events": "Begivenheder"
+    "events": "Begivenheder",
+    "alerts": "Advarsler",
+    "roads": "Veje"
   },
   "home": {
     "unknownMunicipalityHint": "Denne adresse er ikke knyttet til en kommune. Kontrollér webadressen, eller kontakt din kommunale administrator.",
@@ -590,5 +592,21 @@
     "version": "Version",
     "viewport": "Visningsområde",
     "reference": "Reference"
+  },
+  "alerts": {
+    "title": "Advarsler",
+    "body": "Aktuelle advarsler offentliggjort af denne kommune fra det direkte kort.",
+    "empty": "Der er i øjeblikket ingen offentliggjorte advarsler.",
+    "railLabel": "Advarselsdetaljer",
+    "listed": "Angivne advarsler",
+    "mapLink": "Se på kortet"
+  },
+  "roads": {
+    "title": "Vejlukninger",
+    "body": "Aktuelle vejlukninger offentliggjort af denne kommune.",
+    "empty": "Der er i øjeblikket ingen offentliggjorte vejlukninger.",
+    "railLabel": "Detaljer om vejlukning",
+    "listed": "Angivne vejlukninger",
+    "mapLink": "Se på kortet"
   }
 }

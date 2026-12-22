@@ -92,7 +92,9 @@
     "publicList": "Openbare lijst",
     "workspace": "Werkruimte",
     "menu": "Menu",
-    "events": "Evenementen"
+    "events": "Evenementen",
+    "alerts": "Waarschuwingen",
+    "roads": "Wegen"
   },
   "home": {
     "unknownMunicipalityHint": "Dit adres is niet gekoppeld aan een gemeente. Controleer de URL of neem contact op met uw gemeentelijke beheerder.",
@@ -590,5 +592,21 @@
     "version": "Versie",
     "viewport": "Weergave",
     "reference": "Referentie"
+  },
+  "alerts": {
+    "title": "Waarschuwingen",
+    "body": "Huidige waarschuwingen die door deze gemeente op de live kaart zijn gepubliceerd.",
+    "empty": "Er zijn momenteel geen waarschuwingen gepubliceerd.",
+    "railLabel": "Waarschuwingsdetails",
+    "listed": "Vermelde waarschuwingen",
+    "mapLink": "Bekijk op kaart"
+  },
+  "roads": {
+    "title": "Wegafsluitingen",
+    "body": "Huidige wegafsluitingen die door deze gemeente zijn gepubliceerd.",
+    "empty": "Er zijn momenteel geen wegafsluitingen gepubliceerd.",
+    "railLabel": "Details van de wegafsluiting",
+    "listed": "Vermelde wegafsluitingen",
+    "mapLink": "Bekijk op kaart"
   }
 }

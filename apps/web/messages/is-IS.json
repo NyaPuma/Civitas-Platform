@@ -92,7 +92,9 @@
     "publicList": "Opinber listi",
     "workspace": "Vinnusvæði",
     "menu": "Valmynd",
-    "events": "Viðburðir"
+    "events": "Viðburðir",
+    "alerts": "Viðvaranir",
+    "roads": "Vegir"
   },
   "home": {
     "unknownMunicipalityHint": "Þetta veffang er ekki tengt sveitarfélagi. Athugaðu slóðina eða hafðu samband við stjórnanda sveitarfélagsins.",
@@ -590,5 +592,21 @@
     "version": "Útgáfa",
     "viewport": "Sýn",
     "reference": "Tilvísun"
+  },
+  "alerts": {
+    "title": "Viðvaranir",
+    "body": "Núverandi viðvaranir sem sveitarfélagið hefur birt af lifandi kortinu.",
+    "empty": "Engar viðvaranir eru birtar um þessar mundir.",
+    "railLabel": "Upplýsingar um viðvörun",
+    "listed": "Skráðar viðvaranir",
+    "mapLink": "Sjá á kortinu"
+  },
+  "roads": {
+    "title": "Vegalokanir",
+    "body": "Núverandi vegalokanir sem sveitarfélagið hefur birt.",
+    "empty": "Engar vegalokanir eru birtar um þessar mundir.",
+    "railLabel": "Upplýsingar um vegalokun",
+    "listed": "Skráðar vegalokanir",
+    "mapLink": "Sjá á kortinu"
   }
 }

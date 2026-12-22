@@ -92,7 +92,9 @@
     "publicList": "Ëffentlech Lëscht",
     "workspace": "Aarbechtsberäich",
     "menu": "Menü",
-    "events": "Evenementer"
+    "events": "Evenementer",
+    "alerts": "Warnungen",
+    "roads": "Stroossen"
   },
   "home": {
     "unknownMunicipalityHint": "Dës Adress ass net mat enger Gemeng verbonnen. Iwwerpréift d'URL oder kontaktéiert Ären kommunale Administrateur.",
@@ -590,5 +592,21 @@
     "version": "Versioun",
     "viewport": "Usiicht",
     "reference": "Referenz"
+  },
+  "alerts": {
+    "title": "Warnungen",
+    "body": "Aktuell Warnungen, déi vun dëser Gemeng vun der Live-Kaart publizéiert goufen.",
+    "empty": "Aktuell sinn keng Warnungen publizéiert.",
+    "railLabel": "Detailer zu der Warnung",
+    "listed": "Opgezielt Warnungen",
+    "mapLink": "Op der Kaart weisen"
+  },
+  "roads": {
+    "title": "Stroossesperrungen",
+    "body": "Aktuell Stroossesperrungen, déi vun dëser Gemeng publizéiert goufen.",
+    "empty": "Aktuell sinn keng Stroossesperrungen publizéiert.",
+    "railLabel": "Detailer zu der Stroossesperrung",
+    "listed": "Opgezielt Stroossesperrungen",
+    "mapLink": "Op der Kaart weisen"
   }
 }

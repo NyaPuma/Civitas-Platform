@@ -92,7 +92,9 @@
     "publicList": "Offentlig liste",
     "workspace": "Arbeidsområde",
     "menu": "Meny",
-    "events": "Hendelser"
+    "events": "Hendelser",
+    "alerts": "Varsler",
+    "roads": "Veier"
   },
   "home": {
     "unknownMunicipalityHint": "Denne adressen er ikke knyttet til noen kommune. Sjekk URL-en eller kontakt kommunens administrator.",
@@ -590,5 +592,21 @@
     "version": "Versjon",
     "viewport": "Visningsområde",
     "reference": "Referanse"
+  },
+  "alerts": {
+    "title": "Varsler",
+    "body": "Aktuelle varsler publisert av denne kommunen fra livekartet.",
+    "empty": "Ingen varsler er for øyeblikket publisert.",
+    "railLabel": "Varseldetaljer",
+    "listed": "Oppførte varsler",
+    "mapLink": "Vis på kartet"
+  },
+  "roads": {
+    "title": "Veistenginger",
+    "body": "Aktuelle veistenginger publisert av denne kommunen.",
+    "empty": "Ingen veistenginger er for øyeblikket publisert.",
+    "railLabel": "Detaljer om veistenging",
+    "listed": "Oppførte veistenginger",
+    "mapLink": "Vis på kartet"
   }
 }

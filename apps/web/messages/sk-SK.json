@@ -92,7 +92,9 @@
     "publicList": "Verejný zoznam",
     "workspace": "Pracovný priestor",
     "menu": "Menu",
-    "events": "Udalosti"
+    "events": "Udalosti",
+    "alerts": "Upozornenia",
+    "roads": "Cesty"
   },
   "home": {
     "unknownMunicipalityHint": "Táto adresa nie je prepojená so žiadnou obcou. Skontrolujte URL alebo kontaktujte správcu obce.",
@@ -590,5 +592,21 @@
     "version": "Verzia",
     "viewport": "Zobrazená oblasť",
     "reference": "Odkaz"
+  },
+  "alerts": {
+    "title": "Upozornenia",
+    "body": "Aktuálne upozornenia zverejnené touto obcou z živej mapy.",
+    "empty": "Aktuálne nie sú zverejnené žiadne upozornenia.",
+    "railLabel": "Podrobnosti upozornenia",
+    "listed": "Vymenované upozornenia",
+    "mapLink": "Zobraziť na mape"
+  },
+  "roads": {
+    "title": "Uzatvárky ciest",
+    "body": "Aktuálne uzatvárky ciest zverejnené touto obcou.",
+    "empty": "Aktuálne nie sú zverejnené žiadne uzatvárky ciest.",
+    "railLabel": "Podrobnosti uzatvárky cesty",
+    "listed": "Vymenované uzatvárky ciest",
+    "mapLink": "Zobraziť na mape"
   }
 }

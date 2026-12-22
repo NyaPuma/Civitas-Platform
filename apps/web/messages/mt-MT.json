@@ -92,7 +92,9 @@
     "publicList": "Lista pubblika",
     "workspace": "Spazju tax-xogħol",
     "menu": "Menu",
-    "events": "Avvenimenti"
+    "events": "Avvenimenti",
+    "alerts": "Twissijiet",
+    "roads": "Triqat"
   },
   "home": {
     "unknownMunicipalityHint": "Dan l-indirizz mhuwiex marbut ma' muniċipalità. Iċċekkja l-URL jew ikkuntattja lill-amministratur muniċipali tiegħek.",
@@ -590,5 +592,21 @@
     "version": "Verżjoni",
     "viewport": "Veduta",
     "reference": "Referenza"
+  },
+  "alerts": {
+    "title": "Twissijiet",
+    "body": "Twissijiet kurrenti ppubblikati minn din il-muniċipalità mill-mappa diretta.",
+    "empty": "Attwalment m'hemmx twissijiet ippubblikati.",
+    "railLabel": "Dettalji tat-twissija",
+    "listed": "Twissijiet elenkati",
+    "mapLink": "Ara fuq il-mappa"
+  },
+  "roads": {
+    "title": "Għeluq tat-toroq",
+    "body": "Għeluq tat-toroq kurrenti ppubblikati minn din il-muniċipalità.",
+    "empty": "Attwalment m'hemmx għeluq tat-toroq ippubblikat.",
+    "railLabel": "Dettalji tal-għeluq tat-triq",
+    "listed": "Għeluq tat-toroq elenkati",
+    "mapLink": "Ara fuq il-mappa"
   }
 }

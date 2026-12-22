@@ -92,7 +92,9 @@
     "publicList": "Daftar publik",
     "workspace": "Ruang kerja",
     "menu": "Menu",
-    "events": "Acara"
+    "events": "Acara",
+    "alerts": "Peringatan",
+    "roads": "Jalan"
   },
   "home": {
     "unknownMunicipalityHint": "Alamat ini tidak tertaut ke kota mana pun. Periksa URL atau hubungi administrator kota Anda.",
@@ -590,5 +592,21 @@
     "version": "Versi",
     "viewport": "Area tampilan",
     "reference": "Referensi"
+  },
+  "alerts": {
+    "title": "Peringatan",
+    "body": "Peringatan saat ini yang diterbitkan kotamadya ini dari peta langsung.",
+    "empty": "Saat ini tidak ada peringatan yang diterbitkan.",
+    "railLabel": "Detail peringatan",
+    "listed": "Peringatan yang terdaftar",
+    "mapLink": "Lihat di peta"
+  },
+  "roads": {
+    "title": "Penutupan jalan",
+    "body": "Penutupan jalan saat ini yang diterbitkan oleh kotamadya ini.",
+    "empty": "Saat ini tidak ada penutupan jalan yang diterbitkan.",
+    "railLabel": "Detail penutupan jalan",
+    "listed": "Penutupan jalan yang terdaftar",
+    "mapLink": "Lihat di peta"
   }
 }

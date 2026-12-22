@@ -92,7 +92,9 @@
     "publicList": "İctimai siyahı",
     "workspace": "İş sahəsi",
     "menu": "Menyu",
-    "events": "Tədbirlər"
+    "events": "Tədbirlər",
+    "alerts": "Xəbərdarlıqlar",
+    "roads": "Yollar"
   },
   "home": {
     "unknownMunicipalityHint": "Bu ünvan heç bir bələdiyyəyə bağlı deyil. URL-i yoxlayın və ya bələdiyyə administratorunuzla əlaqə saxlayın.",
@@ -590,5 +592,21 @@
     "version": "Versiya",
     "viewport": "Görünüş sahəsi",
     "reference": "İstinad"
+  },
+  "alerts": {
+    "title": "Xəbərdarlıqlar",
+    "body": "Bu bələdiyyə tərəfindən canlı xəritədən dərc olunmuş cari xəbərdarlıqlar.",
+    "empty": "Hazırda heç bir xəbərdarlıq dərc olunmayıb.",
+    "railLabel": "Xəbərdarlıq təfərrüatları",
+    "listed": "Siyahıya alınmış xəbərdarlıqlar",
+    "mapLink": "Xəritədə bax"
+  },
+  "roads": {
+    "title": "Yol bağlanmaları",
+    "body": "Bu bələdiyyə tərəfindən dərc olunmuş cari yol bağlanmaları.",
+    "empty": "Hazırda heç bir yol bağlanması dərc olunmayıb.",
+    "railLabel": "Yol bağlanması təfərrüatları",
+    "listed": "Siyahıya alınmış yol bağlanmaları",
+    "mapLink": "Xəritədə bax"
   }
 }

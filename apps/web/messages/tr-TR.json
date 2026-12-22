@@ -92,7 +92,9 @@
     "publicList": "Kamu listesi",
     "workspace": "Çalışma alanı",
     "menu": "Menü",
-    "events": "Etkinlikler"
+    "events": "Etkinlikler",
+    "alerts": "Uyarılar",
+    "roads": "Yollar"
   },
   "home": {
     "unknownMunicipalityHint": "Bu adres bir belediyeye bağlı değil. URL adresini kontrol edin veya belediye yöneticinizle iletişime geçin.",
@@ -590,5 +592,21 @@
     "version": "Sürüm",
     "viewport": "Görünüm",
     "reference": "Başvuru"
+  },
+  "alerts": {
+    "title": "Uyarılar",
+    "body": "Bu belediye tarafından canlı haritadan yayımlanan güncel uyarılar.",
+    "empty": "Şu anda yayımlanmış uyarı yok.",
+    "railLabel": "Uyarı ayrıntıları",
+    "listed": "Listelenen uyarılar",
+    "mapLink": "Haritada görüntüle"
+  },
+  "roads": {
+    "title": "Yol kapanmaları",
+    "body": "Bu belediye tarafından yayımlanan güncel yol kapanmaları.",
+    "empty": "Şu anda yayımlanmış yol kapanması yok.",
+    "railLabel": "Yol kapanması ayrıntıları",
+    "listed": "Listelenen yol kapanmaları",
+    "mapLink": "Haritada görüntüle"
   }
 }

@@ -92,7 +92,9 @@
     "publicList": "Listă publică",
     "workspace": "Spațiu de lucru",
     "menu": "Meniu",
-    "events": "Evenimente"
+    "events": "Evenimente",
+    "alerts": "Alerte",
+    "roads": "Drumuri"
   },
   "home": {
     "unknownMunicipalityHint": "Această adresă nu este asociată unui municipiu. Verificați URL-ul sau contactați administratorul municipiului.",
@@ -590,5 +592,21 @@
     "version": "Versiune",
     "viewport": "Zonă de vizualizare",
     "reference": "Referință"
+  },
+  "alerts": {
+    "title": "Alerte",
+    "body": "Alerte actuale publicate de această municipalitate de pe harta live.",
+    "empty": "În prezent nu sunt publicate alerte.",
+    "railLabel": "Detalii alertă",
+    "listed": "Alerte listate",
+    "mapLink": "Vezi pe hartă"
+  },
+  "roads": {
+    "title": "Închideri de drumuri",
+    "body": "Închideri de drumuri actuale publicate de această municipalitate.",
+    "empty": "În prezent nu sunt publicate închideri de drumuri.",
+    "railLabel": "Detalii închidere de drum",
+    "listed": "Închideri de drumuri listate",
+    "mapLink": "Vezi pe hartă"
   }
 }

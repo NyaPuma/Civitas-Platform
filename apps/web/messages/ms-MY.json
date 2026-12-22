@@ -92,7 +92,9 @@
     "publicList": "Senarai awam",
     "workspace": "Ruang kerja",
     "menu": "Menu",
-    "events": "Acara"
+    "events": "Acara",
+    "alerts": "Amaran",
+    "roads": "Jalan"
   },
   "home": {
     "unknownMunicipalityHint": "Alamat ini tidak dikaitkan dengan mana-mana perbandaran. Semak URL atau hubungi pentadbir perbandaran anda.",
@@ -590,5 +592,21 @@
     "version": "Versi",
     "viewport": "Paparan",
     "reference": "Rujukan"
+  },
+  "alerts": {
+    "title": "Amaran",
+    "body": "Amaran semasa yang diterbitkan oleh pihak berkuasa tempatan ini daripada peta langsung.",
+    "empty": "Tiada amaran diterbitkan pada masa ini.",
+    "railLabel": "Butiran amaran",
+    "listed": "Amaran yang disenaraikan",
+    "mapLink": "Lihat pada peta"
+  },
+  "roads": {
+    "title": "Penutupan jalan",
+    "body": "Penutupan jalan semasa yang diterbitkan oleh pihak berkuasa tempatan ini.",
+    "empty": "Tiada penutupan jalan diterbitkan pada masa ini.",
+    "railLabel": "Butiran penutupan jalan",
+    "listed": "Penutupan jalan yang disenaraikan",
+    "mapLink": "Lihat pada peta"
   }
 }

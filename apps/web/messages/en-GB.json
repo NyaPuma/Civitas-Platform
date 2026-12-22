@@ -92,7 +92,9 @@
     "publicList": "Public list",
     "workspace": "Workspace",
     "menu": "Menu",
-    "events": "Events"
+    "events": "Events",
+    "alerts": "Alerts",
+    "roads": "Roads"
   },
   "home": {
     "unknownMunicipalityHint": "This address is not linked to a municipality. Check the URL or contact your municipal administrator.",
@@ -590,5 +592,21 @@
     "version": "Version",
     "viewport": "Viewport",
     "reference": "Reference"
+  },
+  "alerts": {
+    "title": "Alerts",
+    "body": "Current alerts published by this municipality from the live map.",
+    "empty": "No alerts are currently published.",
+    "railLabel": "Alert details",
+    "listed": "Alerts listed",
+    "mapLink": "View on map"
+  },
+  "roads": {
+    "title": "Road closures",
+    "body": "Current road closures published by this municipality.",
+    "empty": "No road closures are currently published.",
+    "railLabel": "Road closure details",
+    "listed": "Road closures listed",
+    "mapLink": "View on map"
   }
 }

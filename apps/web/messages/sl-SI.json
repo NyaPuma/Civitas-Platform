@@ -92,7 +92,9 @@
     "publicList": "Javni seznam",
     "workspace": "Delovni prostor",
     "menu": "Meni",
-    "events": "Dogodki"
+    "events": "Dogodki",
+    "alerts": "Opozorila",
+    "roads": "Ceste"
   },
   "home": {
     "unknownMunicipalityHint": "Ta naslov ni povezan z nobeno občino. Preverite URL ali se obrnite na občinskega administratorja.",
@@ -590,5 +592,21 @@
     "version": "Različica",
     "viewport": "Pogled",
     "reference": "Sklic"
+  },
+  "alerts": {
+    "title": "Opozorila",
+    "body": "Trenutna opozorila, ki jih je ta občina objavila z zemljevida v živo.",
+    "empty": "Trenutno ni objavljenih opozoril.",
+    "railLabel": "Podrobnosti opozorila",
+    "listed": "Navedeno opozorila",
+    "mapLink": "Ogled na zemljevidu"
+  },
+  "roads": {
+    "title": "Zaprtja cest",
+    "body": "Trenutna zaprtja cest, ki jih je ta občina objavila.",
+    "empty": "Trenutno ni objavljenih zaprtj cest.",
+    "railLabel": "Podrobnosti zaprtja ceste",
+    "listed": "Navedeno zaprtja cest",
+    "mapLink": "Ogled na zemljevidu"
   }
 }

@@ -92,7 +92,9 @@
     "publicList": "공개 목록",
     "workspace": "작업 공간",
     "menu": "메뉴",
-    "events": "행사"
+    "events": "행사",
+    "alerts": "경보",
+    "roads": "도로"
   },
   "home": {
     "unknownMunicipalityHint": "이 주소는 어떤 지방자치단체와도 연결되어 있지 않습니다. URL을 확인하거나 지자체 관리자에게 문의하세요.",
@@ -590,5 +592,21 @@
     "version": "버전",
     "viewport": "표시 영역",
     "reference": "참조"
+  },
+  "alerts": {
+    "title": "경보",
+    "body": "이 지방자치단체가 실시간 지도에서 발표한 현재 경보.",
+    "empty": "현재 발표된 경보가 없습니다.",
+    "railLabel": "경보 세부 정보",
+    "listed": "나열된 경보",
+    "mapLink": "지도에서 보기"
+  },
+  "roads": {
+    "title": "도로 폐쇄",
+    "body": "이 지방자치단체가 발표한 현재 도로 폐쇄.",
+    "empty": "현재 발표된 도로 폐쇄가 없습니다.",
+    "railLabel": "도로 폐쇄 세부 정보",
+    "listed": "나열된 도로 폐쇄",
+    "mapLink": "지도에서 보기"
   }
 }

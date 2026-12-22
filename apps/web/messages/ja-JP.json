@@ -92,7 +92,9 @@
     "publicList": "公開一覧",
     "workspace": "ワークスペース",
     "menu": "メニュー",
-    "events": "イベント"
+    "events": "イベント",
+    "alerts": "警報",
+    "roads": "道路"
   },
   "home": {
     "unknownMunicipalityHint": "このアドレスはどの自治体にも紐付けられていません。URL を確認するか、自治体の管理者に連絡してください。",
@@ -590,5 +592,21 @@
     "version": "バージョン",
     "viewport": "表示範囲",
     "reference": "参照"
+  },
+  "alerts": {
+    "title": "警報",
+    "body": "この自治体がライブマップから公開した現在の警報。",
+    "empty": "現在公開されている警報はありません。",
+    "railLabel": "警報の詳細",
+    "listed": "掲載中の警報",
+    "mapLink": "地図で見る"
+  },
+  "roads": {
+    "title": "道路閉鎖",
+    "body": "この自治体が公開した現在の道路閉鎖。",
+    "empty": "現在公開されている道路閉鎖はありません。",
+    "railLabel": "道路閉鎖の詳細",
+    "listed": "掲載中の道路閉鎖",
+    "mapLink": "地図で見る"
   }
 }

@@ -92,7 +92,9 @@
     "publicList": "Llista pública",
     "workspace": "Espai de treball",
     "menu": "Menú",
-    "events": "Esdeveniments"
+    "events": "Esdeveniments",
+    "alerts": "Alertes",
+    "roads": "Carreteres"
   },
   "home": {
     "unknownMunicipalityHint": "Aquesta adreça no està vinculada a cap municipi. Comprova l'URL o contacta amb l'administrador municipal.",
@@ -590,5 +592,21 @@
     "version": "Versió",
     "viewport": "Àrea de visualització",
     "reference": "Referència"
+  },
+  "alerts": {
+    "title": "Alertes",
+    "body": "Alertes actuals publicades per aquest municipi des del mapa en directe.",
+    "empty": "Actualment no hi ha alertes publicades.",
+    "railLabel": "Detalls de l'alerta",
+    "listed": "Alertes llistades",
+    "mapLink": "Veure al mapa"
+  },
+  "roads": {
+    "title": "Tancaments de carreteres",
+    "body": "Tancaments de carreteres actuals publicats per aquest municipi.",
+    "empty": "Actualment no hi ha tancaments de carreteres publicats.",
+    "railLabel": "Detalls del tancament de carretera",
+    "listed": "Tancaments de carreteres llistats",
+    "mapLink": "Veure al mapa"
   }
 }

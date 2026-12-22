@@ -92,7 +92,9 @@
     "publicList": "Avalik nimekiri",
     "workspace": "Tööruum",
     "menu": "Menüü",
-    "events": "Sündmused"
+    "events": "Sündmused",
+    "alerts": "Häired",
+    "roads": "Teed"
   },
   "home": {
     "unknownMunicipalityHint": "See aadress ei ole ühegi omavalitsusega seotud. Kontrollige URL-i või võtke ühendust omavalitsuse administraatoriga.",
@@ -590,5 +592,21 @@
     "version": "Versioon",
     "viewport": "Vaade",
     "reference": "Viide"
+  },
+  "alerts": {
+    "title": "Häired",
+    "body": "Selle valla reaalajas kaardilt avaldatud praegused häired.",
+    "empty": "Praegu ei ole häireid avaldatud.",
+    "railLabel": "Häire üksikasjad",
+    "listed": "Loetletud häired",
+    "mapLink": "Vaata kaardil"
+  },
+  "roads": {
+    "title": "Tee sulgemised",
+    "body": "Selle valla avaldatud praegused tee sulgemised.",
+    "empty": "Praegu ei ole tee sulgemisi avaldatud.",
+    "railLabel": "Tee sulgemise üksikasjad",
+    "listed": "Loetletud tee sulgemised",
+    "mapLink": "Vaata kaardil"
   }
 }

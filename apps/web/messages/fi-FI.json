@@ -92,7 +92,9 @@
     "publicList": "Julkinen luettelo",
     "workspace": "Työtila",
     "menu": "Valikko",
-    "events": "Tapahtumat"
+    "events": "Tapahtumat",
+    "alerts": "Hälytykset",
+    "roads": "Tiet"
   },
   "home": {
     "unknownMunicipalityHint": "Tämä osoite ei ole liitetty kuntaan. Tarkista URL-osoite tai ota yhteyttä kunnan ylläpitäjään.",
@@ -590,5 +592,21 @@
     "version": "Versio",
     "viewport": "Näkymä",
     "reference": "Viite"
+  },
+  "alerts": {
+    "title": "Hälytykset",
+    "body": "Tämän kunnan reaaliaikaiselta kartalta julkaisemat hälytykset.",
+    "empty": "Hälytyksiä ei ole tällä hetkellä julkaistu.",
+    "railLabel": "Hälytystiedot",
+    "listed": "Luettellut hälytykset",
+    "mapLink": "Näytä kartalla"
+  },
+  "roads": {
+    "title": "Tiesulut",
+    "body": "Tämän kunnan julkaisemat tiesulut.",
+    "empty": "Tiesulkuja ei ole tällä hetkellä julkaistu.",
+    "railLabel": "Tiesulun tiedot",
+    "listed": "Luettellut tiesulut",
+    "mapLink": "Näytä kartalla"
   }
 }

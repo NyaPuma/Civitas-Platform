@@ -92,7 +92,9 @@
     "publicList": "公开列表",
     "workspace": "工作区",
     "menu": "菜单",
-    "events": "活动"
+    "events": "活动",
+    "alerts": "警报",
+    "roads": "道路"
   },
   "home": {
     "unknownMunicipalityHint": "此地址未关联到任何市镇。请检查 URL 或联系您的市政管理员。",
@@ -590,5 +592,21 @@
     "version": "版本",
     "viewport": "视口",
     "reference": "参考编号"
+  },
+  "alerts": {
+    "title": "警报",
+    "body": "该市政当局通过实时地图发布的当前警报。",
+    "empty": "目前没有发布任何警报。",
+    "railLabel": "警报详情",
+    "listed": "列出的警报",
+    "mapLink": "在地图上查看"
+  },
+  "roads": {
+    "title": "道路封闭",
+    "body": "该市政当局发布的当前道路封闭。",
+    "empty": "目前没有发布任何道路封闭。",
+    "railLabel": "道路封闭详情",
+    "listed": "列出的道路封闭",
+    "mapLink": "在地图上查看"
   }
 }

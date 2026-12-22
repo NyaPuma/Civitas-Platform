@@ -92,7 +92,9 @@
     "publicList": "Lista publiczna",
     "workspace": "Obszar roboczy",
     "menu": "Menu",
-    "events": "Wydarzenia"
+    "events": "Wydarzenia",
+    "alerts": "Alerty",
+    "roads": "Drogi"
   },
   "home": {
     "unknownMunicipalityHint": "Ten adres nie jest powiązany z żadną gminą. Sprawdź URL lub skontaktuj się z administratorem gminy.",
@@ -590,5 +592,21 @@
     "version": "Wersja",
     "viewport": "Widok",
     "reference": "Odniesienie"
+  },
+  "alerts": {
+    "title": "Alerty",
+    "body": "Bieżące alerty opublikowane przez tę gminę z mapy na żywo.",
+    "empty": "Obecnie nie są opublikowane żadne alerty.",
+    "railLabel": "Szczegóły alertu",
+    "listed": "Wymienione alerty",
+    "mapLink": "Zobacz na mapie"
+  },
+  "roads": {
+    "title": "Zamknięcia dróg",
+    "body": "Bieżące zamknięcia dróg opublikowane przez tę gminę.",
+    "empty": "Obecnie nie są opublikowane żadne zamknięcia dróg.",
+    "railLabel": "Szczegóły zamknięcia drogi",
+    "listed": "Wymienione zamknięcia dróg",
+    "mapLink": "Zobacz na mapie"
   }
 }

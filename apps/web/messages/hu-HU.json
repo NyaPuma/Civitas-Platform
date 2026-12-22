@@ -92,7 +92,9 @@
     "publicList": "Nyilvános lista",
     "workspace": "Munkaterület",
     "menu": "Menü",
-    "events": "Események"
+    "events": "Események",
+    "alerts": "Riasztások",
+    "roads": "Utak"
   },
   "home": {
     "unknownMunicipalityHint": "Ez a cím nincs önkormányzathoz társítva. Ellenőrizze az URL-t, vagy forduljon az önkormányzati adminisztrátorhoz.",
@@ -590,5 +592,21 @@
     "version": "Verzió",
     "viewport": "Nézet",
     "reference": "Hivatkozás"
+  },
+  "alerts": {
+    "title": "Riasztások",
+    "body": "A település által az élő térképről közzétett aktuális riasztások.",
+    "empty": "Jelenleg nincs közzétett riasztás.",
+    "railLabel": "Riasztás részletei",
+    "listed": "Felsorolt riasztások",
+    "mapLink": "Megtekintés a térképen"
+  },
+  "roads": {
+    "title": "Útzárások",
+    "body": "A település által közzétett aktuális útzárások.",
+    "empty": "Jelenleg nincs közzétett útzárás.",
+    "railLabel": "Útzárás részletei",
+    "listed": "Felsorolt útzárások",
+    "mapLink": "Megtekintés a térképen"
   }
 }

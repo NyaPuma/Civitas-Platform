@@ -92,7 +92,9 @@
     "publicList": "Lista publike",
     "workspace": "Hapësira e punës",
     "menu": "Menuja",
-    "events": "Ngjarje"
+    "events": "Ngjarje",
+    "alerts": "Njoftime",
+    "roads": "Rrugë"
   },
   "home": {
     "unknownMunicipalityHint": "Kjo adresë nuk është e lidhur me ndonjë bashki. Kontrolloni URL-në ose kontaktoni administratorin e bashkisë.",
@@ -590,5 +592,21 @@
     "version": "Versioni",
     "viewport": "Pamja",
     "reference": "Referenca"
+  },
+  "alerts": {
+    "title": "Njoftime",
+    "body": "Njoftime aktuale të publikuara nga kjo komunë nga harta drejtpërdrejt.",
+    "empty": "Aktualisht nuk ka njoftime të publikuara.",
+    "railLabel": "Detajet e njoftimit",
+    "listed": "Njoftimet e listuara",
+    "mapLink": "Shiko në hartë"
+  },
+  "roads": {
+    "title": "Mbyllje rrugësh",
+    "body": "Mbyllje aktuale rrugësh të publikuara nga kjo komunë.",
+    "empty": "Aktualisht nuk ka mbyllje rrugësh të publikuara.",
+    "railLabel": "Detajet e mbylljes së rrugës",
+    "listed": "Mbylljet e listuara të rrugëve",
+    "mapLink": "Shiko në hartë"
   }
 }

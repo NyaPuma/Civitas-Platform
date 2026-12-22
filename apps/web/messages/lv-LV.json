@@ -92,7 +92,9 @@
     "publicList": "Publiskais saraksts",
     "workspace": "Darbvieta",
     "menu": "Izvēlne",
-    "events": "Pasākumi"
+    "events": "Pasākumi",
+    "alerts": "Brīdinājumi",
+    "roads": "Ceļi"
   },
   "home": {
     "unknownMunicipalityHint": "Šī adrese nav saistīta ar nevienu pašvaldību. Pārbaudiet URL vai sazinieties ar pašvaldības administratoru.",
@@ -590,5 +592,21 @@
     "version": "Versija",
     "viewport": "Skats",
     "reference": "Atsauce"
+  },
+  "alerts": {
+    "title": "Brīdinājumi",
+    "body": "Pašvaldības publiskotie pašreizējie brīdinājumi no tiešraides kartes.",
+    "empty": "Pašlaik nav publicētu brīdinājumu.",
+    "railLabel": "Brīdinājuma informācija",
+    "listed": "Uzskaitītie brīdinājumi",
+    "mapLink": "Skatīt kartē"
+  },
+  "roads": {
+    "title": "Ceļu slēgumi",
+    "body": "Pašvaldības publiskotie pašreizējie ceļu slēgumi.",
+    "empty": "Pašlaik nav publicētu ceļu slēgumu.",
+    "railLabel": "Ceļa slēguma informācija",
+    "listed": "Uzskaitītie ceļu slēgumi",
+    "mapLink": "Skatīt kartē"
   }
 }

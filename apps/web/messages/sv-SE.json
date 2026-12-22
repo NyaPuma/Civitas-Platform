@@ -92,7 +92,9 @@
     "publicList": "Offentlig lista",
     "workspace": "Arbetsyta",
     "menu": "Meny",
-    "events": "Evenemang"
+    "events": "Evenemang",
+    "alerts": "Varningar",
+    "roads": "Vägar"
   },
   "home": {
     "unknownMunicipalityHint": "Den här adressen är inte kopplad till en kommun. Kontrollera webbadressen eller kontakta kommunens administratör.",
@@ -590,5 +592,21 @@
     "version": "Version",
     "viewport": "Vy",
     "reference": "Referens"
+  },
+  "alerts": {
+    "title": "Varningar",
+    "body": "Aktuella varningar som publicerats av den här kommunen från livelistan.",
+    "empty": "Inga varningar är publicerade för närvarande.",
+    "railLabel": "Varningsdetaljer",
+    "listed": "Listade varningar",
+    "mapLink": "Visa på kartan"
+  },
+  "roads": {
+    "title": "Vägavstängningar",
+    "body": "Aktuella vägavstängningar som publicerats av den här kommunen.",
+    "empty": "Inga vägavstängningar är publicerade för närvarande.",
+    "railLabel": "Detaljer om vägavstängning",
+    "listed": "Listade vägavstängningar",
+    "mapLink": "Visa på kartan"
   }
 }

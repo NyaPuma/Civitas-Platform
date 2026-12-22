@@ -92,7 +92,9 @@
     "publicList": "Veřejný seznam",
     "workspace": "Pracovní prostor",
     "menu": "Menu",
-    "events": "Události"
+    "events": "Události",
+    "alerts": "Upozornění",
+    "roads": "Silnice"
   },
   "home": {
     "unknownMunicipalityHint": "Tato adresa není propojena s žádnou obcí. Zkontrolujte URL nebo kontaktujte správce obce.",
@@ -590,5 +592,21 @@
     "version": "Verze",
     "viewport": "Zobrazená oblast",
     "reference": "Odkaz"
+  },
+  "alerts": {
+    "title": "Upozornění",
+    "body": "Aktuální upozornění zveřejněná touto obcí z živé mapy.",
+    "empty": "Aktuálně nejsou zveřejněna žádná upozornění.",
+    "railLabel": "Podrobnosti upozornění",
+    "listed": "Vyjmenovaná upozornění",
+    "mapLink": "Zobrazit na mapě"
+  },
+  "roads": {
+    "title": "Uzavírky silnic",
+    "body": "Aktuální uzavírky silnic zveřejněné touto obcí.",
+    "empty": "Aktuálně nejsou zveřejněny žádné uzavírky silnic.",
+    "railLabel": "Podrobnosti uzavírky silnice",
+    "listed": "Vyjmenované uzavírky silnic",
+    "mapLink": "Zobrazit na mapě"
   }
 }

@@ -92,7 +92,9 @@
     "publicList": "Danh sách công khai",
     "workspace": "Không gian làm việc",
     "menu": "Trình đơn",
-    "events": "Sự kiện"
+    "events": "Sự kiện",
+    "alerts": "Cảnh báo",
+    "roads": "Đường bộ"
   },
   "home": {
     "unknownMunicipalityHint": "Địa chỉ này không được liên kết với một đô thị. Hãy kiểm tra URL hoặc liên hệ quản trị viên đô thị của bạn.",
@@ -590,5 +592,21 @@
     "version": "Phiên bản",
     "viewport": "Vùng hiển thị",
     "reference": "Tham chiếu"
+  },
+  "alerts": {
+    "title": "Cảnh báo",
+    "body": "Các cảnh báo hiện tại do đô thị này công bố từ bản đồ trực tiếp.",
+    "empty": "Hiện không có cảnh báo nào được công bố.",
+    "railLabel": "Chi tiết cảnh báo",
+    "listed": "Các cảnh báo đã liệt kê",
+    "mapLink": "Xem trên bản đồ"
+  },
+  "roads": {
+    "title": "Đóng đường",
+    "body": "Các vụ đóng đường hiện tại do đô thị này công bố.",
+    "empty": "Hiện không có vụ đóng đường nào được công bố.",
+    "railLabel": "Chi tiết đóng đường",
+    "listed": "Các vụ đóng đường đã liệt kê",
+    "mapLink": "Xem trên bản đồ"
   }
 }

@@ -92,7 +92,9 @@
     "publicList": "Lista pública",
     "workspace": "Espaço de trabalho",
     "menu": "Menu",
-    "events": "Eventos"
+    "events": "Eventos",
+    "alerts": "Alertas",
+    "roads": "Estradas"
   },
   "home": {
     "unknownMunicipalityHint": "Este endereço não está associado a um município. Verifique o URL ou contacte o administrador municipal.",
@@ -590,5 +592,21 @@
     "version": "Versão",
     "viewport": "Área de visualização",
     "reference": "Referência"
+  },
+  "alerts": {
+    "title": "Alertas",
+    "body": "Alertas atuais publicados por este município a partir do mapa ao vivo.",
+    "empty": "Não há alertas publicados neste momento.",
+    "railLabel": "Detalhes do alerta",
+    "listed": "Alertas listados",
+    "mapLink": "Ver no mapa"
+  },
+  "roads": {
+    "title": "Encerramentos de via",
+    "body": "Encerramentos de via atuais publicados por este município.",
+    "empty": "Não há encerramentos de via publicados neste momento.",
+    "railLabel": "Detalhes do encerramento de via",
+    "listed": "Encerramentos de via listados",
+    "mapLink": "Ver no mapa"
   }
 }
