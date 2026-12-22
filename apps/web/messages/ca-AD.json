@@ -761,6 +761,20 @@
       "approved": "Aprovada",
       "rejected": "Rebutjada",
       "published": "Publicada"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Viable",
+      "conditional": "Viable amb condicions",
+      "infeasible": "No viable"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Elegible",
+      "ineligible": "No elegible"
+    },
+    "assessmentDecisions": {
+      "approve": "Recomanar aprovació",
+      "reject": "Recomanar rebuig",
+      "request_info": "Demanar més informació"
     }
   },
   "proposals": {
@@ -780,5 +794,28 @@
     "mapLink": "Veure al mapa",
     "submittedAt": "Enviada",
     "estimatedCost": "Cost estimat"
+  },
+  "review": {
+    "title": "Tauler d'avaluació de propostes",
+    "body": "Avalueu les propostes ciutadanes, reviseu-ne el text públic i conduïu-les per l'avaluació tècnica.",
+    "empty": "Encara no s'ha presentat cap proposta.",
+    "noPermission": "No teniu permís per avaluar propostes.",
+    "revised": "Revisada pel comú",
+    "revisedNotice": "El comú ha revisat aquest text. La presentació original de la ciutadania resta registrada.",
+    "assessTitle": "Avaluació tècnica",
+    "feasibility": "Viabilitat",
+    "eligibility": "Elegibilitat",
+    "decision": "Decisió",
+    "recordAssessment": "Registrar avaluació",
+    "failed": "No s'ha pogut completar l'acció.",
+    "documentId": "Identificador del document",
+    "linkDocument": "Vincular document",
+    "reason": "Motiu",
+    "conflict": "Aquesta proposta ha canviat mentrestant. Recarregueu la pàgina.",
+    "reviseTitle": "Revisar text públic",
+    "saveRevision": "Desar revisió",
+    "history": "Historial d'avaluacions",
+    "revisionHistory": "Historial de revisions",
+    "costInEuros": "Import en euros"
   }
 }

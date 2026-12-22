@@ -761,6 +761,20 @@
       "approved": "Godkendt",
       "rejected": "Afvist",
       "published": "Offentliggjort"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Gennemførligt",
+      "conditional": "Gennemførligt med betingelser",
+      "infeasible": "Ikke gennemførligt"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Berettiget",
+      "ineligible": "Ikke berettiget"
+    },
+    "assessmentDecisions": {
+      "approve": "Anbefal godkendelse",
+      "reject": "Anbefal afvisning",
+      "request_info": "Anmod om flere oplysninger"
     }
   },
   "proposals": {
@@ -780,5 +794,28 @@
     "mapLink": "Se på kortet",
     "submittedAt": "Indsendt",
     "estimatedCost": "Anslået pris"
+  },
+  "review": {
+    "title": "Vurderingsudvalg for forslag",
+    "body": "Vurder borgerforslag, revider deres offentlige tekst og før dem gennem den tekniske vurdering.",
+    "empty": "Der er endnu ikke indsendt noget forslag.",
+    "noPermission": "Du har ikke tilladelse til at vurdere forslag.",
+    "revised": "Revideret af kommunen",
+    "revisedNotice": "Kommunen har revideret denne tekst. Borgerens oprindelige indsendelse forbliver registreret.",
+    "assessTitle": "Teknisk vurdering",
+    "feasibility": "Gennemførlighed",
+    "eligibility": "Berettigelse",
+    "decision": "Beslutning",
+    "recordAssessment": "Registrér vurdering",
+    "failed": "Handlingen kunne ikke gennemføres.",
+    "documentId": "Dokument-id",
+    "linkDocument": "Knyt dokument",
+    "reason": "Begrundelse",
+    "conflict": "Dette forslag er ændret i mellemtiden. Genindlæs siden.",
+    "reviseTitle": "Revider offentlig tekst",
+    "saveRevision": "Gem revision",
+    "history": "Vurderingshistorik",
+    "revisionHistory": "Revisionshistorik",
+    "costInEuros": "Beløb i euro"
   }
 }

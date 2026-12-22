@@ -761,6 +761,20 @@
       "approved": "Miratuar",
       "rejected": "Refuzuar",
       "published": "Publikuar"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "I realizueshëm",
+      "conditional": "I realizueshëm me kushte",
+      "infeasible": "I parealizueshëm"
+    },
+    "assessmentEligibilities": {
+      "eligible": "I përshtatshëm",
+      "ineligible": "I papërshtatshëm"
+    },
+    "assessmentDecisions": {
+      "approve": "Rekomando miratimin",
+      "reject": "Rekomando refuzimin",
+      "request_info": "Kërko më shumë informacion"
     }
   },
   "proposals": {
@@ -780,5 +794,28 @@
     "mapLink": "Shiko në hartë",
     "submittedAt": "Dorëzuar",
     "estimatedCost": "Kostoja e vlerësuar"
+  },
+  "review": {
+    "title": "Komisioni i vlerësimit të propozimeve",
+    "body": "Vlerësoni propozimet e qytetarëve, rishikoni tekstin e tyre publik dhe kalojini nëpër vlerësimin teknik.",
+    "empty": "Nuk është dorëzuar ende asnjë propozim.",
+    "noPermission": "Nuk keni leje për të vlerësuar propozime.",
+    "revised": "Rishikuar nga bashkia",
+    "revisedNotice": "Bashkia e rishikoi këtë tekst. Paraqitja origjinale e qytetarit mbetet e regjistruar.",
+    "assessTitle": "Vlerësim teknik",
+    "feasibility": "Realizueshmëria",
+    "eligibility": "Përshtatshmëria",
+    "decision": "Vendimi",
+    "recordAssessment": "Regjistro vlerësimin",
+    "failed": "Veprimi nuk mundi të përfundojë.",
+    "documentId": "Identifikuesi i dokumentit",
+    "linkDocument": "Lidh dokumentin",
+    "reason": "Arsyeja",
+    "conflict": "Ky propozim ka ndryshuar ndërkohë. Ringarkoni faqen.",
+    "reviseTitle": "Rishiko tekstin publik",
+    "saveRevision": "Ruaj rishikimin",
+    "history": "Historiku i vlerësimeve",
+    "revisionHistory": "Historiku i rishikimeve",
+    "costInEuros": "Shuma në euro"
   }
 }

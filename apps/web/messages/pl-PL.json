@@ -761,6 +761,20 @@
       "approved": "Zatwierdzona",
       "rejected": "Odrzucona",
       "published": "Opublikowana"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Wykonalne",
+      "conditional": "Wykonalne z warunkami",
+      "infeasible": "Niewykonalne"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Kwalifikuje się",
+      "ineligible": "Nie kwalifikuje się"
+    },
+    "assessmentDecisions": {
+      "approve": "Zalec zatwierdzenie",
+      "reject": "Zalec odrzucenie",
+      "request_info": "Poproś o więcej informacji"
     }
   },
   "proposals": {
@@ -780,5 +794,28 @@
     "mapLink": "Zobacz na mapie",
     "submittedAt": "Zgłoszona",
     "estimatedCost": "Szacowany koszt"
+  },
+  "review": {
+    "title": "Komisja oceny wniosków",
+    "body": "Oceniaj wnioski obywatelskie, poprawiaj ich publiczny tekst i prowadź je przez ocenę techniczną.",
+    "empty": "Nie złożono jeszcze żadnego wniosku.",
+    "noPermission": "Nie masz uprawnień do oceniania wniosków.",
+    "revised": "Zmienione przez gminę",
+    "revisedNotice": "Gmina zmieniła ten tekst. Oryginalne zgłoszenie obywatela pozostaje w rejestrze.",
+    "assessTitle": "Ocena techniczna",
+    "feasibility": "Wykonalność",
+    "eligibility": "Kwalifikowalność",
+    "decision": "Decyzja",
+    "recordAssessment": "Zapisz ocenę",
+    "failed": "Nie udało się ukończyć działania.",
+    "documentId": "Identyfikator dokumentu",
+    "linkDocument": "Powiąż dokument",
+    "reason": "Uzasadnienie",
+    "conflict": "Ten wniosek został w międzyczasie zmieniony. Odśwież stronę.",
+    "reviseTitle": "Popraw publiczny tekst",
+    "saveRevision": "Zapisz zmianę",
+    "history": "Historia ocen",
+    "revisionHistory": "Historia zmian",
+    "costInEuros": "Kwota w euro"
   }
 }

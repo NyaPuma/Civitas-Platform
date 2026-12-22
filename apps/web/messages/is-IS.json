@@ -761,6 +761,20 @@
       "approved": "Samþykkt",
       "rejected": "Hafnað",
       "published": "Birt"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Framkvæmanlegt",
+      "conditional": "Framkvæmanlegt með skilyrðum",
+      "infeasible": "Ekki framkvæmanlegt"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Hæft",
+      "ineligible": "Óhæft"
+    },
+    "assessmentDecisions": {
+      "approve": "Mæla með samþykki",
+      "reject": "Mæla með synjun",
+      "request_info": "Óska eftir frekari upplýsingum"
     }
   },
   "proposals": {
@@ -780,5 +794,28 @@
     "mapLink": "Skoða á kortinu",
     "submittedAt": "Sent inn",
     "estimatedCost": "Áætlaður kostnaður"
+  },
+  "review": {
+    "title": "Matsnefnd um tillögur",
+    "body": "Metið tillögur borgara, endurskoðið opinberan texta þeirra og leiðið þær í gegnum tæknilegt mat.",
+    "empty": "Eng tillaga hefur verið lögð fram ennþá.",
+    "noPermission": "Þú hefur ekki heimild til að meta tillögur.",
+    "revised": "Endurskoðað af sveitarfélaginu",
+    "revisedNotice": "Sveitarfélagið hefur endurskoðað þennan texta. Upprunaleg framlagning borgarans er áfram skráð.",
+    "assessTitle": "Tæknilegt mat",
+    "feasibility": "Framkvæmanleiki",
+    "eligibility": "Hæfni",
+    "decision": "Ákvörðun",
+    "recordAssessment": "Skrá mat",
+    "failed": "Ekki tókst að ljúka aðgerðinni.",
+    "documentId": "Skjalsauðkenni",
+    "linkDocument": "Tengja skjal",
+    "reason": "Rökstuðningur",
+    "conflict": "Tillagan hefur breyst í millitíðinni. Endurhlaðið síðuna.",
+    "reviseTitle": "Endurskoða opinberan texta",
+    "saveRevision": "Vista endurskoðun",
+    "history": "Matssaga",
+    "revisionHistory": "Endurskoðunarsaga",
+    "costInEuros": "Upphæð í evrum"
   }
 }

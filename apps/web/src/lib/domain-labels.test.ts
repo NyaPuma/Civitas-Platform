@@ -2,6 +2,9 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
+  ASSESSMENT_DECISIONS,
+  ASSESSMENT_ELIGIBILITIES,
+  ASSESSMENT_FEASIBILITIES,
   BUDGET_CYCLE_STATUSES,
   DOCUMENT_CATEGORIES,
   EVENT_CATEGORIES,
@@ -85,6 +88,9 @@ const vocabularyCases: Array<[DomainVocabulary, readonly string[]]> = [
   ["cycleStatus", BUDGET_CYCLE_STATUSES],
   ["proposalCategory", PROPOSAL_CATEGORIES],
   ["proposalStatus", PROPOSAL_STATUSES],
+  ["assessmentFeasibility", ASSESSMENT_FEASIBILITIES],
+  ["assessmentEligibility", ASSESSMENT_ELIGIBILITIES],
+  ["assessmentDecision", ASSESSMENT_DECISIONS],
   ["territorialAssessmentStatus", TERRITORIAL_ASSESSMENT_STATUSES],
   ["territorialAnalysisStatus", TERRITORIAL_ANALYSIS_STATUSES],
   ["layerCategory", LAYER_CATEGORIES],

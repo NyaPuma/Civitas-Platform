@@ -10,7 +10,9 @@ import { ConflictError, NotFoundError } from "@civitas/service-kit";
 
 const PUBLIC_COLUMNS = `id, cycle_id, reference, title, description, category,
                         estimated_cost_cents, geometry_lon, geometry_lat,
-                        status, submitted_at`;
+                        status, submitted_at,
+                        EXISTS (SELECT 1 FROM proposal_revisions r
+                                WHERE r.proposal_id = proposals.id) AS revised`;
 
 interface ProposalRow {
   id: string;
@@ -24,6 +26,7 @@ interface ProposalRow {
   geometry_lat: number | null;
   status: ProposalStatus;
   submitted_at: Date;
+  revised: boolean;
 }
 
 function geometryOf(
@@ -48,6 +51,7 @@ function mapPublicProposal(row: ProposalRow): PublicProposal {
         : Number(row.estimated_cost_cents),
     geometry: geometryOf(row),
     status: "published",
+    revised: row.revised,
     submittedAt: row.submitted_at.toISOString(),
   };
 }

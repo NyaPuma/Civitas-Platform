@@ -237,6 +237,7 @@ describe.skipIf(!integrationEnabled)("public proposals", () => {
         "geometry",
         "id",
         "reference",
+        "revised",
         "status",
         "submittedAt",
         "title",

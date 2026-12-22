@@ -761,6 +761,20 @@
       "approved": "Onaylandı",
       "rejected": "Reddedildi",
       "published": "Yayınlandı"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Uygulanabilir",
+      "conditional": "Koşullu uygulanabilir",
+      "infeasible": "Uygulanamaz"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Uygun",
+      "ineligible": "Uygun değil"
+    },
+    "assessmentDecisions": {
+      "approve": "Onayı öner",
+      "reject": "Reddi öner",
+      "request_info": "Daha fazla bilgi iste"
     }
   },
   "proposals": {
@@ -780,5 +794,28 @@
     "mapLink": "Haritada gör",
     "submittedAt": "Gönderildi",
     "estimatedCost": "Tahmini maliyet"
+  },
+  "review": {
+    "title": "Öneri değerlendirme kurulu",
+    "body": "Vatandaş önerilerini değerlendirin, kamuya açık metinlerini gözden geçirin ve teknik değerlendirmeden geçirin.",
+    "empty": "Henüz hiçbir öneri sunulmadı.",
+    "noPermission": "Önerileri değerlendirme yetkiniz yok.",
+    "revised": "Belediye tarafından gözden geçirildi",
+    "revisedNotice": "Belediye bu metni gözden geçirdi. Vatandaşın özgün başvurusu kayıtlı kalır.",
+    "assessTitle": "Teknik değerlendirme",
+    "feasibility": "Uygulanabilirlik",
+    "eligibility": "Uygunluk",
+    "decision": "Karar",
+    "recordAssessment": "Değerlendirmeyi kaydet",
+    "failed": "İşlem tamamlanamadı.",
+    "documentId": "Belge kimliği",
+    "linkDocument": "Belge bağla",
+    "reason": "Gerekçe",
+    "conflict": "Bu öneri bu arada değişti. Sayfayı yenileyin.",
+    "reviseTitle": "Kamuya açık metni gözden geçir",
+    "saveRevision": "Revizyonu kaydet",
+    "history": "Değerlendirme geçmişi",
+    "revisionHistory": "Revizyon geçmişi",
+    "costInEuros": "Euro cinsinden tutar"
   }
 }

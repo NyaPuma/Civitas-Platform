@@ -1,4 +1,7 @@
 import type {
+  AssessmentDecision,
+  AssessmentEligibility,
+  AssessmentFeasibility,
   BudgetCycleStatus,
   DocumentCategory,
   EventCategory,
@@ -214,6 +217,25 @@ export const proposalStatusLabels = {
   published: "participation.proposalStatuses.published",
 } as const satisfies Record<ProposalStatus, string>;
 
+/** Technical verdict recorded by an assessor. */
+export const assessmentFeasibilityLabels = {
+  feasible: "participation.assessmentFeasibilities.feasible",
+  conditional: "participation.assessmentFeasibilities.conditional",
+  infeasible: "participation.assessmentFeasibilities.infeasible",
+} as const satisfies Record<AssessmentFeasibility, string>;
+
+export const assessmentEligibilityLabels = {
+  eligible: "participation.assessmentEligibilities.eligible",
+  ineligible: "participation.assessmentEligibilities.ineligible",
+} as const satisfies Record<AssessmentEligibility, string>;
+
+/** The assessor's recommendation, not the official status. */
+export const assessmentDecisionLabels = {
+  approve: "participation.assessmentDecisions.approve",
+  reject: "participation.assessmentDecisions.reject",
+  request_info: "participation.assessmentDecisions.request_info",
+} as const satisfies Record<AssessmentDecision, string>;
+
 /** Review state of a completed assessment. */
 export const territorialAssessmentStatusLabels = {
   completed: "territorial.assessmentStatuses.completed",
@@ -281,6 +303,9 @@ export const domainLabels = {
   cycleStatus: cycleStatusLabels,
   proposalCategory: proposalCategoryLabels,
   proposalStatus: proposalStatusLabels,
+  assessmentFeasibility: assessmentFeasibilityLabels,
+  assessmentEligibility: assessmentEligibilityLabels,
+  assessmentDecision: assessmentDecisionLabels,
   territorialAssessmentStatus: territorialAssessmentStatusLabels,
   territorialAnalysisStatus: territorialAnalysisStatusLabels,
   layerCategory: layerCategoryLabels,

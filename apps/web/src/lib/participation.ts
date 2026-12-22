@@ -1,10 +1,14 @@
 import { headers } from "next/headers";
 import {
   listPublicProposalsResponseSchema,
+  listStaffProposalsResponseSchema,
   publicProposalSchema,
+  staffProposalDetailSchema,
   type ListPublicBudgetCyclesResponse,
   type PublicBudgetCycle,
   type PublicProposal,
+  type StaffProposal,
+  type StaffProposalDetail,
 } from "@civitas/contracts";
 import { participationUrl } from "./env.ts";
 
@@ -96,6 +100,51 @@ export async function fetchPublicProposal(
     );
     if (!response.ok) return null;
     const parsed = publicProposalSchema.safeParse(await response.json());
+    return parsed.success ? parsed.data : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Staff board list. The token carries the principal; the participation
+ * service scopes every row to that tenant and rechecks the permission.
+ */
+export async function fetchStaffProposals(
+  token: string,
+): Promise<StaffProposal[]> {
+  try {
+    const response = await fetch(`${participationUrl()}/participation/proposals`, {
+      headers: { authorization: `Bearer ${token}` },
+      cache: "no-store",
+      signal: AbortSignal.timeout(2_000),
+    });
+    if (!response.ok) return [];
+    const parsed = listStaffProposalsResponseSchema.safeParse(
+      await response.json(),
+    );
+    return parsed.success ? parsed.data.items : [];
+  } catch {
+    return [];
+  }
+}
+
+/** Staff detail with the full audit trail; unknown or foreign ids resolve to null. */
+export async function fetchStaffProposal(
+  token: string,
+  id: string,
+): Promise<StaffProposalDetail | null> {
+  try {
+    const response = await fetch(
+      `${participationUrl()}/participation/proposals/${encodeURIComponent(id)}`,
+      {
+        headers: { authorization: `Bearer ${token}` },
+        cache: "no-store",
+        signal: AbortSignal.timeout(2_000),
+      },
+    );
+    if (!response.ok) return null;
+    const parsed = staffProposalDetailSchema.safeParse(await response.json());
     return parsed.success ? parsed.data : null;
   } catch {
     return null;

@@ -54,6 +54,12 @@ export default async function ProposalPage({
           }
         >
           <p>{proposal.description}</p>
+          {proposal.revised ? (
+            <p className="muted">
+              <span className="badge">{t("review.revised")}</span>{" "}
+              {t("review.revisedNotice")}
+            </p>
+          ) : null}
           {proposal.geometry ? (
             <p className="muted">
               {proposal.geometry.lat.toFixed(4)},{" "}

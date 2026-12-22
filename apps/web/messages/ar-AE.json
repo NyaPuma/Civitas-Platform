@@ -761,6 +761,20 @@
       "approved": "معتمد",
       "rejected": "مرفوض",
       "published": "منشور"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "مجدٍ",
+      "conditional": "مجدٍ بشروط",
+      "infeasible": "غير مجدٍ"
+    },
+    "assessmentEligibilities": {
+      "eligible": "مؤهل",
+      "ineligible": "غير مؤهل"
+    },
+    "assessmentDecisions": {
+      "approve": "التوصية بالموافقة",
+      "reject": "التوصية بالرفض",
+      "request_info": "طلب مزيد من المعلومات"
     }
   },
   "proposals": {
@@ -780,5 +794,28 @@
     "mapLink": "عرض على الخريطة",
     "submittedAt": "مقدَّم",
     "estimatedCost": "التكلفة التقديرية"
+  },
+  "review": {
+    "title": "مجلس مراجعة المقترحات",
+    "body": "قيّم مقترحات المواطنين، وراجع نصوصها العامة، ووجّهها عبر التقييم الفني.",
+    "empty": "لم يُقدَّم أي مقترح بعد.",
+    "noPermission": "ليست لديك صلاحية مراجعة المقترحات.",
+    "revised": "عُدِّل من قبل البلدية",
+    "revisedNotice": "عدّلت البلدية هذا النص. يبقى تقديم المواطن الأصلي محفوظًا في السجل.",
+    "assessTitle": "التقييم الفني",
+    "feasibility": "الجدوى",
+    "eligibility": "الأهلية",
+    "decision": "القرار",
+    "recordAssessment": "تسجيل التقييم",
+    "failed": "تعذّر إتمام الإجراء.",
+    "documentId": "معرّف المستند",
+    "linkDocument": "ربط مستند",
+    "reason": "السبب",
+    "conflict": "تغيّر هذا المقترح في الأثناء. أعد تحميل الصفحة.",
+    "reviseTitle": "مراجعة النص العام",
+    "saveRevision": "حفظ المراجعة",
+    "history": "سجل التقييمات",
+    "revisionHistory": "سجل المراجعات",
+    "costInEuros": "المبلغ باليورو"
   }
 }

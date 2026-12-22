@@ -761,6 +761,20 @@
       "approved": "Disetujui",
       "rejected": "Ditolak",
       "published": "Diterbitkan"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Layak",
+      "conditional": "Layak dengan syarat",
+      "infeasible": "Tidak layak"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Memenuhi syarat",
+      "ineligible": "Tidak memenuhi syarat"
+    },
+    "assessmentDecisions": {
+      "approve": "Rekomendasikan persetujuan",
+      "reject": "Rekomendasikan penolakan",
+      "request_info": "Minta informasi lebih lanjut"
     }
   },
   "proposals": {
@@ -780,5 +794,28 @@
     "mapLink": "Lihat di peta",
     "submittedAt": "Dikirim",
     "estimatedCost": "Perkiraan biaya"
+  },
+  "review": {
+    "title": "Dewan penilaian usulan",
+    "body": "Nilai usulan warga, tinjau teks publiknya, dan jalankan melalui penilaian teknis.",
+    "empty": "Belum ada usulan yang diajukan.",
+    "noPermission": "Anda tidak memiliki izin untuk menilai usulan.",
+    "revised": "Direvisi oleh pemerintah kota",
+    "revisedNotice": "Pemerintah kota merevisi teks ini. Pengajuan asli warga tetap tercatat.",
+    "assessTitle": "Penilaian teknis",
+    "feasibility": "Kelayakan",
+    "eligibility": "Kesesuaian",
+    "decision": "Keputusan",
+    "recordAssessment": "Catat penilaian",
+    "failed": "Tindakan tidak dapat diselesaikan.",
+    "documentId": "Pengenal dokumen",
+    "linkDocument": "Tautkan dokumen",
+    "reason": "Alasan",
+    "conflict": "Usulan ini berubah sejak saat itu. Muat ulang halaman.",
+    "reviseTitle": "Revisi teks publik",
+    "saveRevision": "Simpan revisi",
+    "history": "Riwayat penilaian",
+    "revisionHistory": "Riwayat revisi",
+    "costInEuros": "Jumlah dalam euro"
   }
 }

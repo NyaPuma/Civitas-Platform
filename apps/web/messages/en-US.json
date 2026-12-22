@@ -761,6 +761,20 @@
       "approved": "Approved",
       "rejected": "Rejected",
       "published": "Published"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Feasible",
+      "conditional": "Feasible with conditions",
+      "infeasible": "Not feasible"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Eligible",
+      "ineligible": "Not eligible"
+    },
+    "assessmentDecisions": {
+      "approve": "Recommend approval",
+      "reject": "Recommend rejection",
+      "request_info": "Request more information"
     }
   },
   "proposals": {
@@ -780,5 +794,28 @@
     "mapLink": "View on map",
     "submittedAt": "Submitted",
     "estimatedCost": "Estimated cost"
+  },
+  "review": {
+    "title": "Proposal review board",
+    "body": "Assess citizen proposals, revise their public text and move them through technical review.",
+    "empty": "No proposal has been submitted yet.",
+    "noPermission": "You do not have permission to review proposals.",
+    "revised": "Revised by the municipality",
+    "revisedNotice": "The municipality revised this text. The citizen's original submission remains on record.",
+    "assessTitle": "Technical assessment",
+    "feasibility": "Feasibility",
+    "eligibility": "Eligibility",
+    "decision": "Decision",
+    "recordAssessment": "Record assessment",
+    "failed": "The action could not be completed.",
+    "documentId": "Document identifier",
+    "linkDocument": "Link document",
+    "reason": "Reason",
+    "conflict": "This proposal changed in the meantime. Reload the page.",
+    "reviseTitle": "Revise public text",
+    "saveRevision": "Save revision",
+    "history": "Assessment history",
+    "revisionHistory": "Revision history",
+    "costInEuros": "Amount in euros"
   }
 }

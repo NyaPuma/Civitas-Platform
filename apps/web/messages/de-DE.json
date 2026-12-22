@@ -761,6 +761,20 @@
       "approved": "Genehmigt",
       "rejected": "Abgelehnt",
       "published": "Veröffentlicht"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Machbar",
+      "conditional": "Machbar mit Auflagen",
+      "infeasible": "Nicht machbar"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Zulässig",
+      "ineligible": "Nicht zulässig"
+    },
+    "assessmentDecisions": {
+      "approve": "Genehmigung empfehlen",
+      "reject": "Ablehnung empfehlen",
+      "request_info": "Weitere Informationen anfordern"
     }
   },
   "proposals": {
@@ -780,5 +794,28 @@
     "mapLink": "Auf der Karte ansehen",
     "submittedAt": "Eingereicht",
     "estimatedCost": "Geschätzte Kosten"
+  },
+  "review": {
+    "title": "Prüfungsausschuss für Vorschläge",
+    "body": "Bewerten Sie Bürgervorschläge, überarbeiten Sie deren öffentlichen Text und führen Sie sie durch die fachliche Prüfung.",
+    "empty": "Es wurde noch kein Vorschlag eingereicht.",
+    "noPermission": "Sie haben keine Berechtigung, Vorschläge zu prüfen.",
+    "revised": "Von der Gemeinde überarbeitet",
+    "revisedNotice": "Die Gemeinde hat diesen Text überarbeitet. Die ursprüngliche Einreichung bleibt dokumentiert.",
+    "assessTitle": "Fachliche Bewertung",
+    "feasibility": "Machbarkeit",
+    "eligibility": "Zulässigkeit",
+    "decision": "Entscheidung",
+    "recordAssessment": "Bewertung erfassen",
+    "failed": "Die Aktion konnte nicht abgeschlossen werden.",
+    "documentId": "Dokumentkennung",
+    "linkDocument": "Dokument verknüpfen",
+    "reason": "Begründung",
+    "conflict": "Dieser Vorschlag wurde inzwischen geändert. Laden Sie die Seite neu.",
+    "reviseTitle": "Öffentlichen Text überarbeiten",
+    "saveRevision": "Überarbeitung speichern",
+    "history": "Bewertungsverlauf",
+    "revisionHistory": "Überarbeitungsverlauf",
+    "costInEuros": "Betrag in Euro"
   }
 }

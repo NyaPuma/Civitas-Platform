@@ -761,6 +761,20 @@
       "approved": "Jóváhagyva",
       "rejected": "Elutasítva",
       "published": "Közzétéve"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Megvalósítható",
+      "conditional": "Feltételekkel megvalósítható",
+      "infeasible": "Nem megvalósítható"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Jogosult",
+      "ineligible": "Nem jogosult"
+    },
+    "assessmentDecisions": {
+      "approve": "Javasoljon jóváhagyást",
+      "reject": "Javasoljon elutasítást",
+      "request_info": "Kérjen további információt"
     }
   },
   "proposals": {
@@ -780,5 +794,28 @@
     "mapLink": "Megtekintés a térképen",
     "submittedAt": "Beküldve",
     "estimatedCost": "Becsült költség"
+  },
+  "review": {
+    "title": "Javaslatértékelő testület",
+    "body": "Értékelje a polgári javaslatokat, szerkessze nyilvános szövegüket, és vezesse végig őket a szakmai értékelésen.",
+    "empty": "Még nem nyújtottak be javaslatot.",
+    "noPermission": "Nincs jogosultsága javaslatok értékeléséhez.",
+    "revised": "Az önkormányzat által átdolgozva",
+    "revisedNotice": "Az önkormányzat átdolgozta ezt a szöveget. A polgár eredeti beküldése továbbra is nyilvántartva marad.",
+    "assessTitle": "Szakmai értékelés",
+    "feasibility": "Megvalósíthatóság",
+    "eligibility": "Jogosultság",
+    "decision": "Döntés",
+    "recordAssessment": "Értékelés rögzítése",
+    "failed": "A műveletet nem sikerült végrehajtani.",
+    "documentId": "Dokumentumazonosító",
+    "linkDocument": "Dokumentum hozzárendelése",
+    "reason": "Indok",
+    "conflict": "A javaslat közben megváltozott. Töltse újra az oldalt.",
+    "reviseTitle": "Nyilvános szöveg átdolgozása",
+    "saveRevision": "Módosítás mentése",
+    "history": "Értékelési előzmények",
+    "revisionHistory": "Módosítási előzmények",
+    "costInEuros": "Összeg euróban"
   }
 }

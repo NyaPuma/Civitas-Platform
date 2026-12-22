@@ -761,6 +761,20 @@
       "approved": "تأییدشده",
       "rejected": "ردشده",
       "published": "منتشرشده"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "امکان‌پذیر",
+      "conditional": "امکان‌پذیر با شرایط",
+      "infeasible": "غیرممکن"
+    },
+    "assessmentEligibilities": {
+      "eligible": "واجد شرایط",
+      "ineligible": "غیر واجد شرایط"
+    },
+    "assessmentDecisions": {
+      "approve": "توصیه به تأیید",
+      "reject": "توصیه به رد",
+      "request_info": "درخواست اطلاعات بیشتر"
     }
   },
   "proposals": {
@@ -780,5 +794,28 @@
     "mapLink": "مشاهده روی نقشه",
     "submittedAt": "ارسال‌شده",
     "estimatedCost": "هزینه برآوردی"
+  },
+  "review": {
+    "title": "هیئت بازبینی پیشنهادها",
+    "body": "پیشنهادهای شهروندان را ارزیابی کنید، متن عمومی آن‌ها را بازبینی کنید و آن‌ها را از ارزیابی فنی بگذرانید.",
+    "empty": "هنوز هیچ پیشنهادی ارائه نشده است.",
+    "noPermission": "شما اجازه بازبینی پیشنهادها را ندارید.",
+    "revised": "توسط شهرداری بازبینی شده",
+    "revisedNotice": "شهرداری این متن را بازبینی کرده است. ارائه اصلی شهروند در سوابق باقی می‌ماند.",
+    "assessTitle": "ارزیابی فنی",
+    "feasibility": "امکان‌سنجی",
+    "eligibility": "واجد شرایط بودن",
+    "decision": "تصمیم",
+    "recordAssessment": "ثبت ارزیابی",
+    "failed": "اقدام تکمیل نشد.",
+    "documentId": "شناسه سند",
+    "linkDocument": "پیوند سند",
+    "reason": "دلیل",
+    "conflict": "این پیشنهاد در این فاصله تغییر کرده است. صفحه را دوباره بارگذاری کنید.",
+    "reviseTitle": "بازبینی متن عمومی",
+    "saveRevision": "ذخیره بازبینی",
+    "history": "سابقه ارزیابی‌ها",
+    "revisionHistory": "سابقه بازبینی‌ها",
+    "costInEuros": "مبلغ به یورو"
   }
 }

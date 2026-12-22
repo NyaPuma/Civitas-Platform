@@ -761,6 +761,20 @@
       "approved": "Godkänt",
       "rejected": "Avvisat",
       "published": "Publicerat"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Genomförbart",
+      "conditional": "Genomförbart med villkor",
+      "infeasible": "Inte genomförbart"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Behörig",
+      "ineligible": "Inte behörig"
+    },
+    "assessmentDecisions": {
+      "approve": "Rekommendera godkännande",
+      "reject": "Rekommendera avslag",
+      "request_info": "Begär mer information"
     }
   },
   "proposals": {
@@ -780,5 +794,28 @@
     "mapLink": "Visa på kartan",
     "submittedAt": "Inskickat",
     "estimatedCost": "Uppskattad kostnad"
+  },
+  "review": {
+    "title": "Bedömningsnämnd för förslag",
+    "body": "Bedöm medborgarförslag, revidera deras offentliga text och för dem genom den tekniska granskningen.",
+    "empty": "Inget förslag har lämnats in ännu.",
+    "noPermission": "Du har inte behörighet att bedöma förslag.",
+    "revised": "Reviderad av kommunen",
+    "revisedNotice": "Kommunen har reviderat denna text. Medborgarens ursprungliga inlämning finns kvar i registret.",
+    "assessTitle": "Teknisk bedömning",
+    "feasibility": "Genomförbarhet",
+    "eligibility": "Behörighet",
+    "decision": "Beslut",
+    "recordAssessment": "Registrera bedömning",
+    "failed": "Åtgärden kunde inte slutföras.",
+    "documentId": "Dokument-id",
+    "linkDocument": "Koppla dokument",
+    "reason": "Motivering",
+    "conflict": "Förslaget har ändrats sedan dess. Ladda om sidan.",
+    "reviseTitle": "Revidera offentlig text",
+    "saveRevision": "Spara revision",
+    "history": "Bedömningshistorik",
+    "revisionHistory": "Revisionshistorik",
+    "costInEuros": "Belopp i euro"
   }
 }

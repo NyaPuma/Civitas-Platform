@@ -761,6 +761,20 @@
       "approved": "Diluluskan",
       "rejected": "Ditolak",
       "published": "Diterbitkan"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Boleh dilaksanakan",
+      "conditional": "Boleh dilaksanakan dengan syarat",
+      "infeasible": "Tidak boleh dilaksanakan"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Layak",
+      "ineligible": "Tidak layak"
+    },
+    "assessmentDecisions": {
+      "approve": "Syorkan kelulusan",
+      "reject": "Syorkan penolakan",
+      "request_info": "Minta maklumat lanjut"
     }
   },
   "proposals": {
@@ -780,5 +794,28 @@
     "mapLink": "Lihat pada peta",
     "submittedAt": "Dihantar",
     "estimatedCost": "Anggaran kos"
+  },
+  "review": {
+    "title": "Lembaga penilaian cadangan",
+    "body": "Nilai cadangan rakyat, semak semula teks awamnya dan bawa melalui penilaian teknikal.",
+    "empty": "Belum ada cadangan yang dikemukakan.",
+    "noPermission": "Anda tiada kebenaran untuk menilai cadangan.",
+    "revised": "Disemak semula oleh pihak berkuasa tempatan",
+    "revisedNotice": "Pihak berkuasa tempatan telah menyemak semula teks ini. Penyerahan asal rakyat kekal direkodkan.",
+    "assessTitle": "Penilaian teknikal",
+    "feasibility": "Kemungkinan dilaksanakan",
+    "eligibility": "Kelayakan",
+    "decision": "Keputusan",
+    "recordAssessment": "Rekod penilaian",
+    "failed": "Tindakan tidak dapat diselesaikan.",
+    "documentId": "Pengecam dokumen",
+    "linkDocument": "Pautkan dokumen",
+    "reason": "Sebab",
+    "conflict": "Cadangan ini berubah sejak itu. Muat semula halaman.",
+    "reviseTitle": "Semak semula teks awam",
+    "saveRevision": "Simpan semakan",
+    "history": "Sejarah penilaian",
+    "revisionHistory": "Sejarah semakan",
+    "costInEuros": "Jumlah dalam euro"
   }
 }

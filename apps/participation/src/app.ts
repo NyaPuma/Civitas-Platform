@@ -11,6 +11,7 @@ import { createHostResolver, type TenantResolver } from "@civitas/tenancy";
 import type { ParticipationConfig } from "./config.ts";
 import { registerParticipationRoutes } from "./routes/participation.ts";
 import { registerProposalRoutes } from "./routes/proposals.ts";
+import { registerAssessmentRoutes } from "./routes/assessments.ts";
 import { registerPublicRoutes } from "./routes/public.ts";
 
 export interface ParticipationAppOptions {
@@ -86,6 +87,7 @@ export async function buildParticipationApp(
   });
 
   registerParticipationRoutes(app, { pool, verifyToken });
+  registerAssessmentRoutes(app, { pool, verifyToken });
   const resolveTenant =
     options.resolveTenant ?? createHostResolver(config.identityUrl);
   registerPublicRoutes(app, {

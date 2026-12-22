@@ -761,6 +761,20 @@
       "approved": "Patvirtinta",
       "rejected": "Atmesta",
       "published": "Paskelbta"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Įgyvendinama",
+      "conditional": "Įgyvendinama su sąlygomis",
+      "infeasible": "Neįgyvendinama"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Tinkama",
+      "ineligible": "Netinkama"
+    },
+    "assessmentDecisions": {
+      "approve": "Rekomenduoti patvirtinti",
+      "reject": "Rekomenduoti atmesti",
+      "request_info": "Prašyti daugiau informacijos"
     }
   },
   "proposals": {
@@ -780,5 +794,28 @@
     "mapLink": "Rodyti žemėlapyje",
     "submittedAt": "Pateikta",
     "estimatedCost": "Numatoma kaina"
+  },
+  "review": {
+    "title": "Pasiūlymų vertinimo komisija",
+    "body": "Vertinkite gyventojų pasiūlymus, redaguokite jų viešą tekstą ir veskite per techninį vertinimą.",
+    "empty": "Dar nebuvo pateiktas nė vienas pasiūlymas.",
+    "noPermission": "Neturite teisės vertinti pasiūlymų.",
+    "revised": "Pataisyta savivaldybės",
+    "revisedNotice": "Savivaldybė pataisė šį tekstą. Originalus gyventojo pateikimas lieka užregistruotas.",
+    "assessTitle": "Techninis vertinimas",
+    "feasibility": "Įgyvendinamumas",
+    "eligibility": "Tinkamumas",
+    "decision": "Sprendimas",
+    "recordAssessment": "Užregistruoti vertinimą",
+    "failed": "Veiksmo nepavyko užbaigti.",
+    "documentId": "Dokumento identifikatorius",
+    "linkDocument": "Susieti dokumentą",
+    "reason": "Pagrindimas",
+    "conflict": "Pasiūlymas tuo metu pasikeitė. Įkelkite puslapį iš naujo.",
+    "reviseTitle": "Redaguoti viešą tekstą",
+    "saveRevision": "Išsaugoti pataisą",
+    "history": "Vertinimų istorija",
+    "revisionHistory": "Pataisų istorija",
+    "costInEuros": "Suma eurais"
   }
 }

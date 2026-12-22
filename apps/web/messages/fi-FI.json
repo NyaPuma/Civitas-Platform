@@ -761,6 +761,20 @@
       "approved": "Hyväksytty",
       "rejected": "Hylätty",
       "published": "Julkaistu"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Toteutettavissa",
+      "conditional": "Toteutettavissa ehdoin",
+      "infeasible": "Ei toteutettavissa"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Kelpoinen",
+      "ineligible": "Ei kelpoinen"
+    },
+    "assessmentDecisions": {
+      "approve": "Suosittele hyväksymistä",
+      "reject": "Suosittele hylkäämistä",
+      "request_info": "Pyydä lisätietoja"
     }
   },
   "proposals": {
@@ -780,5 +794,28 @@
     "mapLink": "Näytä kartalla",
     "submittedAt": "Lähetetty",
     "estimatedCost": "Arvioidut kustannukset"
+  },
+  "review": {
+    "title": "Ehdotusten arviointilautakunta",
+    "body": "Arvioi kansalaisten ehdotuksia, tarkista niiden julkinen teksti ja vie ne teknisen arvioinnin läpi.",
+    "empty": "Yhtään ehdotusta ei ole vielä jätetty.",
+    "noPermission": "Sinulla ei ole oikeutta arvioida ehdotuksia.",
+    "revised": "Kunnan tarkistama",
+    "revisedNotice": "Kunta on tarkistanut tämän tekstin. Kansalaisen alkuperäinen ehdotus säilyy kirjattuna.",
+    "assessTitle": "Tekninen arviointi",
+    "feasibility": "Toteutettavuus",
+    "eligibility": "Kelpoisuus",
+    "decision": "Päätös",
+    "recordAssessment": "Tallenna arviointi",
+    "failed": "Toimintoa ei voitu suorittaa loppuun.",
+    "documentId": "Asiakirjan tunniste",
+    "linkDocument": "Liitä asiakirja",
+    "reason": "Perustelu",
+    "conflict": "Ehdotus on muuttunut sillä välin. Lataa sivu uudelleen.",
+    "reviseTitle": "Tarkista julkinen teksti",
+    "saveRevision": "Tallenna tarkistus",
+    "history": "Arviointihistoria",
+    "revisionHistory": "Tarkistushistoria",
+    "costInEuros": "Määrä euroina"
   }
 }

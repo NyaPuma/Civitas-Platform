@@ -761,6 +761,20 @@
       "approved": "已核准",
       "rejected": "已駁回",
       "published": "已發布"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "可行",
+      "conditional": "有條件可行",
+      "infeasible": "不可行"
+    },
+    "assessmentEligibilities": {
+      "eligible": "符合資格",
+      "ineligible": "不符合資格"
+    },
+    "assessmentDecisions": {
+      "approve": "建議核准",
+      "reject": "建議駁回",
+      "request_info": "要求補充資訊"
     }
   },
   "proposals": {
@@ -780,5 +794,28 @@
     "mapLink": "在地圖上查看",
     "submittedAt": "已提交",
     "estimatedCost": "預計費用"
+  },
+  "review": {
+    "title": "提案審查委員會",
+    "body": "評估市民提案，修訂其公開文本，並推動其通過技術審查。",
+    "empty": "尚未提交任何提案。",
+    "noPermission": "您沒有審查提案的權限。",
+    "revised": "經市政府修訂",
+    "revisedNotice": "市政府已修訂此文本。市民的原始提交仍留檔。",
+    "assessTitle": "技術評估",
+    "feasibility": "可行性",
+    "eligibility": "資格",
+    "decision": "決定",
+    "recordAssessment": "記錄評估",
+    "failed": "無法完成該操作。",
+    "documentId": "文件識別碼",
+    "linkDocument": "關聯文件",
+    "reason": "理由",
+    "conflict": "該提案在此期間已變更。請重新載入頁面。",
+    "reviseTitle": "修訂公開文本",
+    "saveRevision": "儲存修訂",
+    "history": "評估歷史",
+    "revisionHistory": "修訂歷史",
+    "costInEuros": "金額（歐元）"
   }
 }

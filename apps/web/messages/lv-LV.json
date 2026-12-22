@@ -761,6 +761,20 @@
       "approved": "Apstiprināts",
       "rejected": "Noraidīts",
       "published": "Publicēts"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Īstenojams",
+      "conditional": "Īstenojams ar nosacījumiem",
+      "infeasible": "Neīstenojams"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Atbilstīgs",
+      "ineligible": "Neatbilstīgs"
+    },
+    "assessmentDecisions": {
+      "approve": "Ieteikt apstiprināšanu",
+      "reject": "Ieteikt noraidīšanu",
+      "request_info": "Pieprasīt papildu informāciju"
     }
   },
   "proposals": {
@@ -780,5 +794,28 @@
     "mapLink": "Skatīt kartē",
     "submittedAt": "Iesniegts",
     "estimatedCost": "Paredzamās izmaksas"
+  },
+  "review": {
+    "title": "Priekšlikumu izvērtēšanas komisija",
+    "body": "Izvērtējiet iedzīvotāju priekšlikumus, pārskatiet to publisko tekstu un virziet tos caur tehnisko izvērtēšanu.",
+    "empty": "Vēl neviens priekšlikums nav iesniegts.",
+    "noPermission": "Jums nav tiesību izvērtēt priekšlikumus.",
+    "revised": "Pārskatījusi pašvaldība",
+    "revisedNotice": "Pašvaldība ir pārskatījusi šo tekstu. Iedzīvotāja sākotnējais iesniegums paliek reģistrēts.",
+    "assessTitle": "Tehniskais izvērtējums",
+    "feasibility": "Īstenojamība",
+    "eligibility": "Atbilstība",
+    "decision": "Lēmums",
+    "recordAssessment": "Reģistrēt vērtējumu",
+    "failed": "Darbību neizdevās pabeigt.",
+    "documentId": "Dokumenta identifikators",
+    "linkDocument": "Piesaistīt dokumentu",
+    "reason": "Pamatojums",
+    "conflict": "Priekšlikums starplaikā ir mainījies. Pārlādējiet lapu.",
+    "reviseTitle": "Pārskatīt publisko tekstu",
+    "saveRevision": "Saglabāt labojumu",
+    "history": "Vērtējumu vēsture",
+    "revisionHistory": "Labojumu vēsture",
+    "costInEuros": "Summa eiro"
   }
 }

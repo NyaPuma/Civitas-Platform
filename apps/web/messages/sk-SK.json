@@ -761,6 +761,20 @@
       "approved": "Schválené",
       "rejected": "Zamietnuté",
       "published": "Zverejnené"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Uskutočniteľné",
+      "conditional": "Uskutočniteľné s podmienkami",
+      "infeasible": "Neuskutočniteľné"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Oprávnené",
+      "ineligible": "Neoprávnené"
+    },
+    "assessmentDecisions": {
+      "approve": "Odporučiť schválenie",
+      "reject": "Odporučiť zamietnutie",
+      "request_info": "Požiadať o viac informácií"
     }
   },
   "proposals": {
@@ -780,5 +794,28 @@
     "mapLink": "Zobraziť na mape",
     "submittedAt": "Odoslané",
     "estimatedCost": "Odhadované náklady"
+  },
+  "review": {
+    "title": "Hodnotiaca komisia pre návrhy",
+    "body": "Hodnoťte občianske návrhy, upravujte ich verejný text a preveďte ich technickým posúdením.",
+    "empty": "Zatiaľ nebol podaný žiadny návrh.",
+    "noPermission": "Nemáte oprávnenie hodnotiť návrhy.",
+    "revised": "Upravené samosprávou",
+    "revisedNotice": "Samospráva upravila tento text. Pôvodné podanie občana zostáva v evidencii.",
+    "assessTitle": "Technické posúdenie",
+    "feasibility": "Uskutočniteľnosť",
+    "eligibility": "Oprávnenosť",
+    "decision": "Rozhodnutie",
+    "recordAssessment": "Zaznamenať posúdenie",
+    "failed": "Akciu sa nepodarilo dokončiť.",
+    "documentId": "Identifikátor dokumentu",
+    "linkDocument": "Pripojiť dokument",
+    "reason": "Odôvodnenie",
+    "conflict": "Návrh sa medzitým zmenil. Načítajte stránku znova.",
+    "reviseTitle": "Upraviť verejný text",
+    "saveRevision": "Uložiť revíziu",
+    "history": "História posúdení",
+    "revisionHistory": "História revízií",
+    "costInEuros": "Suma v eurách"
   }
 }

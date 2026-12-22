@@ -761,6 +761,20 @@
       "approved": "Odobreno",
       "rejected": "Zavrnjeno",
       "published": "Objavljeno"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Izvedljivo",
+      "conditional": "Izvedljivo s pogoji",
+      "infeasible": "Ni izvedljivo"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Upravičeno",
+      "ineligible": "Ni upravičeno"
+    },
+    "assessmentDecisions": {
+      "approve": "Priporoči odobritev",
+      "reject": "Priporoči zavrnitev",
+      "request_info": "Zaprosi za več informacij"
     }
   },
   "proposals": {
@@ -780,5 +794,28 @@
     "mapLink": "Prikaži na zemljevidu",
     "submittedAt": "Poslano",
     "estimatedCost": "Ocenjeni strošek"
+  },
+  "review": {
+    "title": "Ocenjevalna komisija za predloge",
+    "body": "Ocenjujte predloge občanov, urejajte njihovo javno besedilo in jih vodite skozi tehnično oceno.",
+    "empty": "Noben predlog še ni bil oddan.",
+    "noPermission": "Nimate dovoljenja za ocenjevanje predlogov.",
+    "revised": "Revizija občine",
+    "revisedNotice": "Občina je revidirala to besedilo. Prvotna oddaja občana ostaja evidentirana.",
+    "assessTitle": "Tehnična ocena",
+    "feasibility": "Izvedljivost",
+    "eligibility": "Upravičenost",
+    "decision": "Odločitev",
+    "recordAssessment": "Zabeleži oceno",
+    "failed": "Dejanja ni bilo mogoče dokončati.",
+    "documentId": "Identifikator dokumenta",
+    "linkDocument": "Poveži dokument",
+    "reason": "Razlog",
+    "conflict": "Predlog se je medtem spremenil. Znova naložite stran.",
+    "reviseTitle": "Revidiraj javno besedilo",
+    "saveRevision": "Shrani revizijo",
+    "history": "Zgodovina ocen",
+    "revisionHistory": "Zgodovina revizij",
+    "costInEuros": "Znesek v eurih"
   }
 }

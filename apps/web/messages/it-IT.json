@@ -761,6 +761,20 @@
       "approved": "Approvata",
       "rejected": "Respinta",
       "published": "Pubblicata"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Fattibile",
+      "conditional": "Fattibile con condizioni",
+      "infeasible": "Non fattibile"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Ammissibile",
+      "ineligible": "Non ammissibile"
+    },
+    "assessmentDecisions": {
+      "approve": "Raccomanda approvazione",
+      "reject": "Raccomanda rifiuto",
+      "request_info": "Richiedi maggiori informazioni"
     }
   },
   "proposals": {
@@ -780,5 +794,28 @@
     "mapLink": "Vedi sulla mappa",
     "submittedAt": "Inviata",
     "estimatedCost": "Costo stimato"
+  },
+  "review": {
+    "title": "Commissione di valutazione delle proposte",
+    "body": "Valuta le proposte dei cittadini, rivedi il loro testo pubblico e falle avanzare nella valutazione tecnica.",
+    "empty": "Nessuna proposta è ancora stata presentata.",
+    "noPermission": "Non hai l'autorizzazione per valutare le proposte.",
+    "revised": "Rivista dal comune",
+    "revisedNotice": "Il comune ha rivisto questo testo. La presentazione originale del cittadino resta agli atti.",
+    "assessTitle": "Valutazione tecnica",
+    "feasibility": "Fattibilità",
+    "eligibility": "Ammissibilità",
+    "decision": "Decisione",
+    "recordAssessment": "Registra valutazione",
+    "failed": "Non è stato possibile completare l'azione.",
+    "documentId": "Identificativo del documento",
+    "linkDocument": "Collega documento",
+    "reason": "Motivo",
+    "conflict": "Questa proposta è cambiata nel frattempo. Ricarica la pagina.",
+    "reviseTitle": "Rivedi il testo pubblico",
+    "saveRevision": "Salva revisione",
+    "history": "Cronologia delle valutazioni",
+    "revisionHistory": "Cronologia delle revisioni",
+    "costInEuros": "Importo in euro"
   }
 }

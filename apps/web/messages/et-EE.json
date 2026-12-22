@@ -761,6 +761,20 @@
       "approved": "Kinnitatud",
       "rejected": "Tagasi lükatud",
       "published": "Avaldatud"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Teostatav",
+      "conditional": "Tingimuslikult teostatav",
+      "infeasible": "Mitteteostatav"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Kõlblik",
+      "ineligible": "Mittekõlblik"
+    },
+    "assessmentDecisions": {
+      "approve": "Soovita heakskiitmist",
+      "reject": "Soovita tagasilükkamist",
+      "request_info": "Küsi lisateavet"
     }
   },
   "proposals": {
@@ -780,5 +794,28 @@
     "mapLink": "Vaata kaardil",
     "submittedAt": "Esitatud",
     "estimatedCost": "Hinnanguline maksumus"
+  },
+  "review": {
+    "title": "Ettepanekute hindamiskomisjon",
+    "body": "Hinnake kodanike ettepanekuid, toimetage nende avalikku teksti ja viige need läbi tehnilise hindamise.",
+    "empty": "Ühtegi ettepanekut pole veel esitatud.",
+    "noPermission": "Teil pole õigust ettepanekuid hinnata.",
+    "revised": "Omavalitsuse poolt muudetud",
+    "revisedNotice": "Omavalitsus muutis seda teksti. Kodaniku algne esitus jääb registrisse.",
+    "assessTitle": "Tehniline hindamine",
+    "feasibility": "Teostatavus",
+    "eligibility": "Kõlblikkus",
+    "decision": "Otsus",
+    "recordAssessment": "Registreeri hinnang",
+    "failed": "Toimingut ei õnnestunud lõpule viia.",
+    "documentId": "Dokumendi identifikaator",
+    "linkDocument": "Seo dokument",
+    "reason": "Põhjendus",
+    "conflict": "Ettepanek on vahepeal muutunud. Laadige leht uuesti.",
+    "reviseTitle": "Toimeta avalikku teksti",
+    "saveRevision": "Salvesta muudatus",
+    "history": "Hinnangute ajalugu",
+    "revisionHistory": "Muudatuste ajalugu",
+    "costInEuros": "Summa eurodes"
   }
 }

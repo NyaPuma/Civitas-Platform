@@ -761,6 +761,20 @@
       "approved": "Approvata",
       "rejected": "Miċħuda",
       "published": "Ippubblikata"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Fattibbli",
+      "conditional": "Fattibbli b'kundizzjonijiet",
+      "infeasible": "Mhux fattibbli"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Eliġibbli",
+      "ineligible": "Mhux eliġibbli"
+    },
+    "assessmentDecisions": {
+      "approve": "Iffrakkomanda approvazzjoni",
+      "reject": "Iffrakkomanda rifjut",
+      "request_info": "Itlob aktar informazzjoni"
     }
   },
   "proposals": {
@@ -780,5 +794,28 @@
     "mapLink": "Ara fuq il-mappa",
     "submittedAt": "Sottomessa",
     "estimatedCost": "Spiża stmata"
+  },
+  "review": {
+    "title": "Bord ta' reviżjoni tal-proposti",
+    "body": "Ivvaluta l-proposti taċ-ċittadini, irrevedi t-test pubbliku tagħhom u mexxihom mill-valutazzjoni teknika.",
+    "empty": "Għadha ma ġiet sottomessa l-ebda proposta.",
+    "noPermission": "M'għandekx permess tirrevedi proposti.",
+    "revised": "Rivedut mill-kunsill lokali",
+    "revisedNotice": "Il-kunsill lokali rreveda dan it-test. Is-sottomissjoni oriġinali taċ-ċittadin tibqa' reġistrata.",
+    "assessTitle": "Valutazzjoni teknika",
+    "feasibility": "Fattibilità",
+    "eligibility": "Eliġibilità",
+    "decision": "Deċiżjoni",
+    "recordAssessment": "Irreġistra l-valutazzjoni",
+    "failed": "L-azzjoni ma setgħetx titkompla.",
+    "documentId": "Identifikatur tad-dokument",
+    "linkDocument": "Ikkollega d-dokument",
+    "reason": "Raġuni",
+    "conflict": "Din il-proposta nbidlet sadanittant. Erġa' għabbi l-paġna.",
+    "reviseTitle": "Irrevedi t-test pubbliku",
+    "saveRevision": "Issejvja r-reviżjoni",
+    "history": "Storja tal-valutazzjonijiet",
+    "revisionHistory": "Storja tar-reviżjonijiet",
+    "costInEuros": "Ammont f'ewro"
   }
 }

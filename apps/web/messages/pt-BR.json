@@ -761,6 +761,20 @@
       "approved": "Aprovada",
       "rejected": "Rejeitada",
       "published": "Publicada"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Viável",
+      "conditional": "Viável com condições",
+      "infeasible": "Inviável"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Elegível",
+      "ineligible": "Não elegível"
+    },
+    "assessmentDecisions": {
+      "approve": "Recomendar aprovação",
+      "reject": "Recomendar rejeição",
+      "request_info": "Solicitar mais informações"
     }
   },
   "proposals": {
@@ -780,5 +794,28 @@
     "mapLink": "Ver no mapa",
     "submittedAt": "Enviada",
     "estimatedCost": "Custo estimado"
+  },
+  "review": {
+    "title": "Painel de avaliação de propostas",
+    "body": "Avalie as propostas dos cidadãos, revise o texto público e conduza-as na avaliação técnica.",
+    "empty": "Nenhuma proposta foi enviada ainda.",
+    "noPermission": "Você não tem permissão para avaliar propostas.",
+    "revised": "Revisada pela prefeitura",
+    "revisedNotice": "A prefeitura revisou este texto. O envio original do cidadão permanece registrado.",
+    "assessTitle": "Avaliação técnica",
+    "feasibility": "Viabilidade",
+    "eligibility": "Elegibilidade",
+    "decision": "Decisão",
+    "recordAssessment": "Registrar avaliação",
+    "failed": "Não foi possível concluir a ação.",
+    "documentId": "Identificador do documento",
+    "linkDocument": "Vincular documento",
+    "reason": "Motivo",
+    "conflict": "Esta proposta mudou enquanto isso. Recarregue a página.",
+    "reviseTitle": "Revisar texto público",
+    "saveRevision": "Salvar revisão",
+    "history": "Histórico de avaliações",
+    "revisionHistory": "Histórico de revisões",
+    "costInEuros": "Valor em euros"
   }
 }

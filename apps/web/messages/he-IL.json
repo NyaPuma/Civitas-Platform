@@ -761,6 +761,20 @@
       "approved": "אושר",
       "rejected": "נדחה",
       "published": "פורסם"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "בר-ביצוע",
+      "conditional": "בר-ביצוע בתנאים",
+      "infeasible": "לא בר-ביצוע"
+    },
+    "assessmentEligibilities": {
+      "eligible": "זכאי",
+      "ineligible": "לא זכאי"
+    },
+    "assessmentDecisions": {
+      "approve": "המלצה על אישור",
+      "reject": "המלצה על דחייה",
+      "request_info": "בקשת מידע נוסף"
     }
   },
   "proposals": {
@@ -780,5 +794,28 @@
     "mapLink": "הצגה במפה",
     "submittedAt": "הוגש",
     "estimatedCost": "עלות משוערת"
+  },
+  "review": {
+    "title": "ועדת בדיקת הצעות",
+    "body": "העריכו הצעות אזרחים, עדכנו את הטקסט הפומבי שלהן והובילו אותן בבדיקה הטכנית.",
+    "empty": "עוד לא הוגשה הצעה.",
+    "noPermission": "אין לכם הרשאה לבדוק הצעות.",
+    "revised": "עודכן על ידי העירייה",
+    "revisedNotice": "העירייה עדכנה את הטקסט הזה. ההגשה המקורית של האזרח נשמרת בתיעוד.",
+    "assessTitle": "הערכה טכנית",
+    "feasibility": "היתכנות",
+    "eligibility": "זכאות",
+    "decision": "החלטה",
+    "recordAssessment": "רישום הערכה",
+    "failed": "לא ניתן היה להשלים את הפעולה.",
+    "documentId": "מזהה מסמך",
+    "linkDocument": "קישור מסמך",
+    "reason": "נימוק",
+    "conflict": "ההצעה השתנתה בינתיים. רעננו את העמוד.",
+    "reviseTitle": "עדכון הטקסט הפומבי",
+    "saveRevision": "שמירת עדכון",
+    "history": "היסטוריית הערכות",
+    "revisionHistory": "היסטוריית עדכונים",
+    "costInEuros": "סכום ביורו"
   }
 }

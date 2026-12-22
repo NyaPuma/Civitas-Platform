@@ -761,6 +761,20 @@
       "approved": "승인됨",
       "rejected": "반려됨",
       "published": "공개됨"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "실현 가능",
+      "conditional": "조건부 실현 가능",
+      "infeasible": "실현 불가"
+    },
+    "assessmentEligibilities": {
+      "eligible": "자격 있음",
+      "ineligible": "자격 없음"
+    },
+    "assessmentDecisions": {
+      "approve": "승인 권고",
+      "reject": "반려 권고",
+      "request_info": "추가 정보 요청"
     }
   },
   "proposals": {
@@ -780,5 +794,28 @@
     "mapLink": "지도에서 보기",
     "submittedAt": "제출됨",
     "estimatedCost": "예상 비용"
+  },
+  "review": {
+    "title": "제안 심사 위원회",
+    "body": "시민 제안을 평가하고 공개 문안을 수정하며 기술 심사를 진행합니다.",
+    "empty": "아직 제출된 제안이 없습니다.",
+    "noPermission": "제안을 심사할 권한이 없습니다.",
+    "revised": "지방자치단체가 수정함",
+    "revisedNotice": "지방자치단체가 이 문안을 수정했습니다. 시민의 원본 제출은 기록에 남습니다.",
+    "assessTitle": "기술 평가",
+    "feasibility": "실현 가능성",
+    "eligibility": "자격 요건",
+    "decision": "결정",
+    "recordAssessment": "평가 기록",
+    "failed": "작업을 완료할 수 없습니다.",
+    "documentId": "문서 식별자",
+    "linkDocument": "문서 연결",
+    "reason": "사유",
+    "conflict": "이 제안은 그 사이 변경되었습니다. 페이지를 새로 고치세요.",
+    "reviseTitle": "공개 문안 수정",
+    "saveRevision": "수정 저장",
+    "history": "평가 이력",
+    "revisionHistory": "수정 이력",
+    "costInEuros": "금액(유로)"
   }
 }

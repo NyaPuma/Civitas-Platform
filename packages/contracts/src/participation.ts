@@ -234,6 +234,40 @@ export const PROPOSAL_STATUSES = [
 ] as const;
 export type ProposalStatus = (typeof PROPOSAL_STATUSES)[number];
 
+/**
+ * Staff status graph: triage starts at `under_review`, information may be
+ * requested and resumed, a decision is final, and only an approved proposal
+ * can be published. `rejected` and `published` are terminal.
+ */
+export const PROPOSAL_TRANSITIONS: Record<
+  ProposalStatus,
+  readonly ProposalStatus[]
+> = {
+  submitted: ["under_review"],
+  under_review: ["needs_info", "approved", "rejected"],
+  needs_info: ["under_review"],
+  approved: ["published"],
+  rejected: [],
+  published: [],
+};
+
+export function canTransitionProposal(
+  from: ProposalStatus,
+  to: ProposalStatus,
+): boolean {
+  return PROPOSAL_TRANSITIONS[from].includes(to);
+}
+
+export function nextProposalStatus(
+  from: ProposalStatus,
+  to: ProposalStatus,
+): ProposalStatus {
+  if (!canTransitionProposal(from, to)) {
+    throw new Error(`Invalid proposal transition: ${from} cannot become ${to}`);
+  }
+  return to;
+}
+
 /** Optional map point for a proposal; the pair is validated together. */
 export const proposalGeometrySchema = z.object({
   lon: z.number().min(-180).max(180),
@@ -262,7 +296,9 @@ export type Proposal = z.infer<typeof proposalSchema>;
 /**
  * Citizen-facing projection. Only `published` proposals are ever served, so
  * the status is pinned to the one public value: a leaked draft fails
- * validation at the BFF instead of reaching a page.
+ * validation at the BFF instead of reaching a page. `revised` is true when
+ * staff have superseded the citizen's original text (the original stays in
+ * the staff-only revision history).
  */
 export const publicProposalSchema = z.object({
   id: z.string().uuid(),
@@ -274,9 +310,129 @@ export const publicProposalSchema = z.object({
   estimatedCostCents: z.number().int().positive().nullable(),
   geometry: proposalGeometrySchema.nullable(),
   status: z.literal("published"),
+  revised: z.boolean(),
   submittedAt: z.string(),
 });
 export type PublicProposal = z.infer<typeof publicProposalSchema>;
+
+/** Staff projection: the proposal plus its evaluation summary. */
+export const staffProposalSchema = proposalSchema.extend({
+  revised: z.boolean(),
+  assessmentCount: z.number().int().nonnegative(),
+});
+export type StaffProposal = z.infer<typeof staffProposalSchema>;
+
+export const listStaffProposalsResponseSchema = z.object({
+  items: z.array(staffProposalSchema),
+});
+export type ListStaffProposalsResponse = z.infer<
+  typeof listStaffProposalsResponseSchema
+>;
+
+export const ASSESSMENT_FEASIBILITIES = [
+  "feasible",
+  "conditional",
+  "infeasible",
+] as const;
+export type AssessmentFeasibility =
+  (typeof ASSESSMENT_FEASIBILITIES)[number];
+
+export const ASSESSMENT_ELIGIBILITIES = ["eligible", "ineligible"] as const;
+export type AssessmentEligibility =
+  (typeof ASSESSMENT_ELIGIBILITIES)[number];
+
+/** The assessor's recommendation; the status route makes the official move. */
+export const ASSESSMENT_DECISIONS = [
+  "approve",
+  "reject",
+  "request_info",
+] as const;
+export type AssessmentDecision = (typeof ASSESSMENT_DECISIONS)[number];
+
+export const createProposalAssessmentRequestSchema = z.object({
+  feasibility: z.enum(ASSESSMENT_FEASIBILITIES),
+  eligibility: z.enum(ASSESSMENT_ELIGIBILITIES),
+  estimatedCostCents: z.number().int().positive().optional(),
+  internalNotes: z.string().trim().max(10_000).optional(),
+  decision: z.enum(ASSESSMENT_DECISIONS),
+});
+export type CreateProposalAssessmentRequest = z.infer<
+  typeof createProposalAssessmentRequestSchema
+>;
+
+export const proposalAssessmentSchema = z.object({
+  id: z.string().uuid(),
+  proposalId: z.string().uuid(),
+  feasibility: z.enum(ASSESSMENT_FEASIBILITIES),
+  eligibility: z.enum(ASSESSMENT_ELIGIBILITIES),
+  estimatedCostCents: z.number().int().positive().nullable(),
+  internalNotes: z.string().nullable(),
+  decision: z.enum(ASSESSMENT_DECISIONS),
+  assessorId: z.string().uuid(),
+  createdAt: z.string(),
+});
+export type ProposalAssessment = z.infer<typeof proposalAssessmentSchema>;
+
+/** One superseded state; the proposal row always holds the latest text. */
+export const proposalRevisionSchema = z.object({
+  id: z.string().uuid(),
+  proposalId: z.string().uuid(),
+  title: z.string(),
+  description: z.string(),
+  category: z.enum(PROPOSAL_CATEGORIES),
+  estimatedCostCents: z.number().int().positive().nullable(),
+  editorId: z.string().uuid(),
+  reason: z.string(),
+  createdAt: z.string(),
+});
+export type ProposalRevision = z.infer<typeof proposalRevisionSchema>;
+
+export const proposalDocumentSchema = z.object({
+  documentId: z.string().uuid(),
+  linkedBy: z.string().uuid(),
+  linkedAt: z.string(),
+});
+export type ProposalDocument = z.infer<typeof proposalDocumentSchema>;
+
+export const staffProposalDetailSchema = staffProposalSchema.extend({
+  assessments: z.array(proposalAssessmentSchema),
+  revisions: z.array(proposalRevisionSchema),
+  documents: z.array(proposalDocumentSchema),
+});
+export type StaffProposalDetail = z.infer<typeof staffProposalDetailSchema>;
+
+export const updateProposalStatusRequestSchema = z.object({
+  status: z.enum(PROPOSAL_STATUSES),
+  expectedVersion: z.number().int().positive(),
+  reason: z.string().trim().min(3).max(2_000),
+});
+export type UpdateProposalStatusRequest = z.infer<
+  typeof updateProposalStatusRequestSchema
+>;
+
+export const editProposalRequestSchema = z.object({
+  title: z.string().trim().min(5).max(200).optional(),
+  description: z.string().trim().min(20).max(10_000).optional(),
+  category: z.enum(PROPOSAL_CATEGORIES).optional(),
+  estimatedCostCents: z.number().int().positive().nullable().optional(),
+  reason: z.string().trim().min(3).max(2_000),
+  expectedVersion: z.number().int().positive(),
+});
+export type EditProposalRequest = z.infer<typeof editProposalRequestSchema>;
+
+export const linkProposalDocumentRequestSchema = z.object({
+  documentId: z.string().uuid(),
+});
+export type LinkProposalDocumentRequest = z.infer<
+  typeof linkProposalDocumentRequestSchema
+>;
+
+export const listProposalDocumentsResponseSchema = z.object({
+  items: z.array(proposalDocumentSchema),
+});
+export type ListProposalDocumentsResponse = z.infer<
+  typeof listProposalDocumentsResponseSchema
+>;
 
 /**
  * Anonymous submission. No personal data is accepted: the free text is the

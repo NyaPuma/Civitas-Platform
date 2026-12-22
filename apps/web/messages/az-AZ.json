@@ -761,6 +761,20 @@
       "approved": "Təsdiqlənib",
       "rejected": "Rədd edilib",
       "published": "Dərc edilib"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Mümkün",
+      "conditional": "Şərtlərlə mümkün",
+      "infeasible": "Mümkün deyil"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Uyğun",
+      "ineligible": "Uyğun deyil"
+    },
+    "assessmentDecisions": {
+      "approve": "Təsdiqi tövsiyə et",
+      "reject": "Rəddi tövsiyə et",
+      "request_info": "Əlavə məlumat tələb et"
     }
   },
   "proposals": {
@@ -780,5 +794,28 @@
     "mapLink": "Xəritədə bax",
     "submittedAt": "Göndərilib",
     "estimatedCost": "Təxmini məbləğ"
+  },
+  "review": {
+    "title": "Təkliflərin qiymətləndirmə şurası",
+    "body": "Vətəndaş təkliflərini qiymətləndirin, onların ictimai mətnini yeniləyin və texniki qiymətləndirmədən keçirin.",
+    "empty": "Hələ heç bir təklif təqdim edilməyib.",
+    "noPermission": "Təklifləri qiymətləndirmək üçün icazəniz yoxdur.",
+    "revised": "Bələdiyyə tərəfindən yeniləndi",
+    "revisedNotice": "Bələdiyyə bu mətni yenilədi. Vətəndaşın ilkin müraciəti qeydiyyatda qalır.",
+    "assessTitle": "Texniki qiymətləndirmə",
+    "feasibility": "Mümkünlük",
+    "eligibility": "Uyğunluq",
+    "decision": "Qərar",
+    "recordAssessment": "Qiymətləndirməni qeyd et",
+    "failed": "Əməliyyatı tamamlamaq mümkün olmadı.",
+    "documentId": "Sənəd identifikatoru",
+    "linkDocument": "Sənədi bağla",
+    "reason": "Əsaslandırma",
+    "conflict": "Təklif bu arada dəyişdi. Səhifəni yeniləyin.",
+    "reviseTitle": "İctimai mətni yenilə",
+    "saveRevision": "Düzəlişi saxla",
+    "history": "Qiymətləndirmə tarixçəsi",
+    "revisionHistory": "Düzəlişlər tarixçəsi",
+    "costInEuros": "Məbləğ avro ilə"
   }
 }

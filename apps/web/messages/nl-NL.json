@@ -761,6 +761,20 @@
       "approved": "Goedgekeurd",
       "rejected": "Afgewezen",
       "published": "Gepubliceerd"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Haalbaar",
+      "conditional": "Haalbaar onder voorwaarden",
+      "infeasible": "Niet haalbaar"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Geschikt",
+      "ineligible": "Niet geschikt"
+    },
+    "assessmentDecisions": {
+      "approve": "Goedkeuring aanbevelen",
+      "reject": "Afwijzing aanbevelen",
+      "request_info": "Meer informatie vragen"
     }
   },
   "proposals": {
@@ -780,5 +794,28 @@
     "mapLink": "Bekijk op de kaart",
     "submittedAt": "Ingediend",
     "estimatedCost": "Geraamde kosten"
+  },
+  "review": {
+    "title": "Beoordelingscommissie voor voorstellen",
+    "body": "Beoordeel burgervoorstellen, herzie hun openbare tekst en begeleid ze door de technische beoordeling.",
+    "empty": "Er is nog geen voorstel ingediend.",
+    "noPermission": "Je hebt geen toestemming om voorstellen te beoordelen.",
+    "revised": "Herzien door de gemeente",
+    "revisedNotice": "De gemeente heeft deze tekst herzien. De oorspronkelijke inzending van de burger blijft geregistreerd.",
+    "assessTitle": "Technische beoordeling",
+    "feasibility": "Haalbaarheid",
+    "eligibility": "Geschiktheid",
+    "decision": "Beslissing",
+    "recordAssessment": "Beoordeling vastleggen",
+    "failed": "De actie kon niet worden voltooid.",
+    "documentId": "Documentidentificatie",
+    "linkDocument": "Document koppelen",
+    "reason": "Reden",
+    "conflict": "Dit voorstel is intussen gewijzigd. Herlaad de pagina.",
+    "reviseTitle": "Openbare tekst herzien",
+    "saveRevision": "Herziening opslaan",
+    "history": "Beoordelingsgeschiedenis",
+    "revisionHistory": "Herzieningsgeschiedenis",
+    "costInEuros": "Bedrag in euro"
   }
 }

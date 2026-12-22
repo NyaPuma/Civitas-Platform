@@ -761,6 +761,20 @@
       "approved": "承認済み",
       "rejected": "却下",
       "published": "公開済み"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "実現可能",
+      "conditional": "条件付きで実現可能",
+      "infeasible": "実現不可能"
+    },
+    "assessmentEligibilities": {
+      "eligible": "対象",
+      "ineligible": "対象外"
+    },
+    "assessmentDecisions": {
+      "approve": "承認を推奨",
+      "reject": "却下を推奨",
+      "request_info": "追加情報を求める"
     }
   },
   "proposals": {
@@ -780,5 +794,28 @@
     "mapLink": "地図で見る",
     "submittedAt": "提出済み",
     "estimatedCost": "推定費用"
+  },
+  "review": {
+    "title": "提案審査会",
+    "body": "市民提案を評価し、公開文を修正し、技術審査に通します。",
+    "empty": "まだ提案は提出されていません。",
+    "noPermission": "提案を審査する権限がありません。",
+    "revised": "市による修正済み",
+    "revisedNotice": "市がこの文を修正しました。市民の元の提出内容は記録に残ります。",
+    "assessTitle": "技術評価",
+    "feasibility": "実現可能性",
+    "eligibility": "対象資格",
+    "decision": "決定",
+    "recordAssessment": "評価を記録",
+    "failed": "操作を完了できませんでした。",
+    "documentId": "文書識別子",
+    "linkDocument": "文書を関連付け",
+    "reason": "理由",
+    "conflict": "この提案はその間に変更されました。ページを再読み込みしてください。",
+    "reviseTitle": "公開文を修正",
+    "saveRevision": "修正を保存",
+    "history": "評価履歴",
+    "revisionHistory": "修正履歴",
+    "costInEuros": "金額（ユーロ）"
   }
 }

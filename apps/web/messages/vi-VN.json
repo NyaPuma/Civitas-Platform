@@ -761,6 +761,20 @@
       "approved": "Đã chấp thuận",
       "rejected": "Bị từ chối",
       "published": "Đã công bố"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Khả thi",
+      "conditional": "Khả thi có điều kiện",
+      "infeasible": "Không khả thi"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Hợp lệ",
+      "ineligible": "Không hợp lệ"
+    },
+    "assessmentDecisions": {
+      "approve": "Đề nghị phê duyệt",
+      "reject": "Đề nghị từ chối",
+      "request_info": "Yêu cầu thêm thông tin"
     }
   },
   "proposals": {
@@ -780,5 +794,28 @@
     "mapLink": "Xem trên bản đồ",
     "submittedAt": "Đã gửi",
     "estimatedCost": "Chi phí ước tính"
+  },
+  "review": {
+    "title": "Hội đồng đánh giá đề xuất",
+    "body": "Đánh giá đề xuất của người dân, chỉnh sửa nội dung công khai và đưa qua quy trình thẩm định kỹ thuật.",
+    "empty": "Chưa có đề xuất nào được gửi.",
+    "noPermission": "Bạn không có quyền đánh giá đề xuất.",
+    "revised": "Được chính quyền địa phương chỉnh sửa",
+    "revisedNotice": "Chính quyền địa phương đã chỉnh sửa nội dung này. Hồ sơ gốc của người dân vẫn được lưu giữ.",
+    "assessTitle": "Thẩm định kỹ thuật",
+    "feasibility": "Tính khả thi",
+    "eligibility": "Tính hợp lệ",
+    "decision": "Quyết định",
+    "recordAssessment": "Ghi nhận đánh giá",
+    "failed": "Không thể hoàn tất thao tác.",
+    "documentId": "Mã tài liệu",
+    "linkDocument": "Liên kết tài liệu",
+    "reason": "Lý do",
+    "conflict": "Đề xuất đã thay đổi trong lúc đó. Tải lại trang.",
+    "reviseTitle": "Chỉnh sửa nội dung công khai",
+    "saveRevision": "Lưu chỉnh sửa",
+    "history": "Lịch sử đánh giá",
+    "revisionHistory": "Lịch sử chỉnh sửa",
+    "costInEuros": "Số tiền bằng euro"
   }
 }

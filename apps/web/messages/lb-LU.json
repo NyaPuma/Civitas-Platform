@@ -761,6 +761,20 @@
       "approved": "Genehmegt",
       "rejected": "Ofgeleent",
       "published": "Verëffentlecht"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Méiglech",
+      "conditional": "Méiglech mat Konditiounen",
+      "infeasible": "Net méiglech"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Berechtegt",
+      "ineligible": "Net berechtegt"
+    },
+    "assessmentDecisions": {
+      "approve": "Approbatioun empfelen",
+      "reject": "Aflaach empfelen",
+      "request_info": "Méi Informatioune froen"
     }
   },
   "proposals": {
@@ -780,5 +794,28 @@
     "mapLink": "Op der Kaart kucken",
     "submittedAt": "Agereecht",
     "estimatedCost": "Geschätzte Käschten"
+  },
+  "review": {
+    "title": "Prüfkommissioun fir Proposen",
+    "body": "Bewäert Biergerproposen, iwwerschafft hiren ëffentlechen Text a féiert se duerch d'technesch Bewäertung.",
+    "empty": "Et gouf nach kee Propos agecinn.",
+    "noPermission": "Dir hutt keng Berechtegung, Proposen ze bewäerten.",
+    "revised": "Vun der Gemeng iwwerschafft",
+    "revisedNotice": "D'Gemeng huet dësen Text iwwerschafft. D'originär Agab vum Bierger bleift agedroen.",
+    "assessTitle": "Technesch Bewäertung",
+    "feasibility": "Méiglechkeet",
+    "eligibility": "Berechtegung",
+    "decision": "Entscheedung",
+    "recordAssessment": "Bewäertung festhalen",
+    "failed": "D'Aktioun konnt net ofgeschloss ginn.",
+    "documentId": "Dokumentidentifiant",
+    "linkDocument": "Dokument verknëppen",
+    "reason": "Begrënnung",
+    "conflict": "Dëse Propos gouf tëschentdeem geännert. Lued d'Säit nei.",
+    "reviseTitle": "Ëffentlechen Text iwwerschaffen",
+    "saveRevision": "Iwwerschaffung späicheren",
+    "history": "Bewäertungsverlauf",
+    "revisionHistory": "Iwwerschaffungsverlauf",
+    "costInEuros": "Betrag an Euro"
   }
 }

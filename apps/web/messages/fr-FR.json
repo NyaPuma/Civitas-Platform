@@ -761,6 +761,20 @@
       "approved": "Approuvée",
       "rejected": "Rejetée",
       "published": "Publiée"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Faisable",
+      "conditional": "Faisable sous conditions",
+      "infeasible": "Non faisable"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Éligible",
+      "ineligible": "Non éligible"
+    },
+    "assessmentDecisions": {
+      "approve": "Recommander l'approbation",
+      "reject": "Recommander le rejet",
+      "request_info": "Demander plus d'informations"
     }
   },
   "proposals": {
@@ -780,5 +794,28 @@
     "mapLink": "Voir sur la carte",
     "submittedAt": "Soumise",
     "estimatedCost": "Coût estimé"
+  },
+  "review": {
+    "title": "Commission d'évaluation des propositions",
+    "body": "Évaluez les propositions citoyennes, révisez leur texte public et faites-les progresser dans l'évaluation technique.",
+    "empty": "Aucune proposition n'a encore été déposée.",
+    "noPermission": "Vous n'avez pas l'autorisation d'évaluer des propositions.",
+    "revised": "Révisée par la municipalité",
+    "revisedNotice": "La municipalité a révisé ce texte. La soumission originale du citoyen reste archivée.",
+    "assessTitle": "Évaluation technique",
+    "feasibility": "Faisabilité",
+    "eligibility": "Éligibilité",
+    "decision": "Décision",
+    "recordAssessment": "Enregistrer l'évaluation",
+    "failed": "L'action n'a pas pu être terminée.",
+    "documentId": "Identifiant du document",
+    "linkDocument": "Associer un document",
+    "reason": "Motif",
+    "conflict": "Cette proposition a changé entre-temps. Rechargez la page.",
+    "reviseTitle": "Réviser le texte public",
+    "saveRevision": "Enregistrer la révision",
+    "history": "Historique des évaluations",
+    "revisionHistory": "Historique des révisions",
+    "costInEuros": "Montant en euros"
   }
 }

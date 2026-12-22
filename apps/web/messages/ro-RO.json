@@ -761,6 +761,20 @@
       "approved": "Aprobată",
       "rejected": "Respinsă",
       "published": "Publicată"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Fezabil",
+      "conditional": "Fezabil cu condiții",
+      "infeasible": "Nefezabil"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Eligibil",
+      "ineligible": "Neeligibil"
+    },
+    "assessmentDecisions": {
+      "approve": "Recomandă aprobarea",
+      "reject": "Recomandă respingerea",
+      "request_info": "Solicită mai multe informații"
     }
   },
   "proposals": {
@@ -780,5 +794,28 @@
     "mapLink": "Vezi pe hartă",
     "submittedAt": "Trimisă",
     "estimatedCost": "Cost estimat"
+  },
+  "review": {
+    "title": "Comisia de evaluare a propunerilor",
+    "body": "Evaluați propunerile cetățenilor, revizuiți textul lor public și conduceți-le prin evaluarea tehnică.",
+    "empty": "Nicio propunere nu a fost încă depusă.",
+    "noPermission": "Nu aveți permisiunea de a evalua propuneri.",
+    "revised": "Revizuită de primărie",
+    "revisedNotice": "Primăria a revizuit acest text. Depunerea originală a cetățeanului rămâne înregistrată.",
+    "assessTitle": "Evaluare tehnică",
+    "feasibility": "Fezabilitate",
+    "eligibility": "Eligibilitate",
+    "decision": "Decizie",
+    "recordAssessment": "Înregistrează evaluarea",
+    "failed": "Acțiunea nu a putut fi finalizată.",
+    "documentId": "Identificatorul documentului",
+    "linkDocument": "Asociază documentul",
+    "reason": "Motivul",
+    "conflict": "Această propunere s-a modificat între timp. Reîncărcați pagina.",
+    "reviseTitle": "Revizuiește textul public",
+    "saveRevision": "Salvează revizia",
+    "history": "Istoricul evaluărilor",
+    "revisionHistory": "Istoricul reviziilor",
+    "costInEuros": "Suma în euro"
   }
 }

@@ -761,6 +761,20 @@
       "approved": "已批准",
       "rejected": "已驳回",
       "published": "已发布"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "可行",
+      "conditional": "有条件可行",
+      "infeasible": "不可行"
+    },
+    "assessmentEligibilities": {
+      "eligible": "符合资格",
+      "ineligible": "不符合资格"
+    },
+    "assessmentDecisions": {
+      "approve": "建议批准",
+      "reject": "建议驳回",
+      "request_info": "要求补充信息"
     }
   },
   "proposals": {
@@ -780,5 +794,28 @@
     "mapLink": "在地图上查看",
     "submittedAt": "已提交",
     "estimatedCost": "预计费用"
+  },
+  "review": {
+    "title": "提案评审委员会",
+    "body": "评估市民提案，修订其公开文本，并推动其通过技术审查。",
+    "empty": "尚未提交任何提案。",
+    "noPermission": "您没有评审提案的权限。",
+    "revised": "经市政府修订",
+    "revisedNotice": "市政府已修订此文本。市民的原始提交仍留档。",
+    "assessTitle": "技术评估",
+    "feasibility": "可行性",
+    "eligibility": "资格",
+    "decision": "决定",
+    "recordAssessment": "记录评估",
+    "failed": "无法完成该操作。",
+    "documentId": "文档标识符",
+    "linkDocument": "关联文档",
+    "reason": "理由",
+    "conflict": "该提案在此期间已变更。请重新加载页面。",
+    "reviseTitle": "修订公开文本",
+    "saveRevision": "保存修订",
+    "history": "评估历史",
+    "revisionHistory": "修订历史",
+    "costInEuros": "金额（欧元）"
   }
 }

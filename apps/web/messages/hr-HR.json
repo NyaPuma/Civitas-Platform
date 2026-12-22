@@ -761,6 +761,20 @@
       "approved": "Odobreno",
       "rejected": "Odbijeno",
       "published": "Objavljeno"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Izvedivo",
+      "conditional": "Izvedivo uz uvjete",
+      "infeasible": "Nije izvedivo"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Prihvatljivo",
+      "ineligible": "Nije prihvatljivo"
+    },
+    "assessmentDecisions": {
+      "approve": "Preporuči odobrenje",
+      "reject": "Preporuči odbijanje",
+      "request_info": "Zatraži više informacija"
     }
   },
   "proposals": {
@@ -780,5 +794,28 @@
     "mapLink": "Prikaži na karti",
     "submittedAt": "Poslano",
     "estimatedCost": "Procijenjeni trošak"
+  },
+  "review": {
+    "title": "Povjerenstvo za ocjenu prijedloga",
+    "body": "Ocjenjujte građanske prijedloge, uređujte njihov javni tekst i vodite ih kroz tehničku ocjenu.",
+    "empty": "Još nije predan nijedan prijedlog.",
+    "noPermission": "Nemate ovlasti za ocjenu prijedloga.",
+    "revised": "Revizija grada",
+    "revisedNotice": "Grad je revidirao ovaj tekst. Izvorni građanski unos ostaje evidentiran.",
+    "assessTitle": "Tehnička ocjena",
+    "feasibility": "Izvedivost",
+    "eligibility": "Prihvatljivost",
+    "decision": "Odluka",
+    "recordAssessment": "Zabilježi ocjenu",
+    "failed": "Radnju nije bilo moguće dovršiti.",
+    "documentId": "Identifikator dokumenta",
+    "linkDocument": "Poveži dokument",
+    "reason": "Razlog",
+    "conflict": "Prijedlog se u međuvremenu promijenio. Ponovno učitajte stranicu.",
+    "reviseTitle": "Revizija javnog teksta",
+    "saveRevision": "Spremi reviziju",
+    "history": "Povijest ocjena",
+    "revisionHistory": "Povijest revizija",
+    "costInEuros": "Iznos u eurima"
   }
 }
