@@ -743,6 +743,42 @@
       "voting": "Oylama açık",
       "closed": "Oylama kapandı",
       "published": "Sonuçlar yayımlandı"
+    },
+    "proposalCategories": {
+      "mobility": "Hareketlilik",
+      "environment": "Çevre",
+      "education": "Eğitim",
+      "culture": "Kültür",
+      "social": "Sosyal hizmet",
+      "urbanism": "Şehircilik",
+      "health": "Sağlık",
+      "other": "Diğer"
+    },
+    "proposalStatuses": {
+      "submitted": "Gönderildi",
+      "under_review": "İnceleniyor",
+      "needs_info": "Bilgi gerekli",
+      "approved": "Onaylandı",
+      "rejected": "Reddedildi",
+      "published": "Yayınlandı"
     }
+  },
+  "proposals": {
+    "title": "Vatandaş önerileri",
+    "body": "Vatandaşların bu bütçe dönemi için ilettiği fikirler. Öneriler ancak belediye incelemesinden sonra herkese açılır.",
+    "formTitle": "Öneri gönder",
+    "descriptionLabel": "Açıklama",
+    "submit": "Öneri gönder",
+    "submitting": "Gönderiliyor…",
+    "confirmationTitle": "Öneri alındı",
+    "confirmation": "Belediye yayınlamadan önce inceler. Bu referansı saklayın: {reference}",
+    "rateLimited": "Çok fazla gönderim. Bir dakika sonra tekrar deneyin.",
+    "failed": "Öneri gönderilemedi. Tekrar deneyin.",
+    "publishedTitle": "Yayınlanan öneriler",
+    "empty": "Bu dönem için henüz hiçbir öneri yayınlanmadı.",
+    "backToCycle": "Bütçe dönemine dön",
+    "mapLink": "Haritada gör",
+    "submittedAt": "Gönderildi",
+    "estimatedCost": "Tahmini maliyet"
   }
 }

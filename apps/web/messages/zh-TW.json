@@ -743,6 +743,42 @@
       "voting": "投票開放中",
       "closed": "投票已結束",
       "published": "結果已公布"
+    },
+    "proposalCategories": {
+      "mobility": "交通移動",
+      "environment": "環境",
+      "education": "教育",
+      "culture": "文化",
+      "social": "社會服務",
+      "urbanism": "都市規劃",
+      "health": "醫療衛生",
+      "other": "其他"
+    },
+    "proposalStatuses": {
+      "submitted": "已提交",
+      "under_review": "審核中",
+      "needs_info": "需要補充資訊",
+      "approved": "已核准",
+      "rejected": "已駁回",
+      "published": "已發布"
     }
+  },
+  "proposals": {
+    "title": "市民提案",
+    "body": "市民為本預算週期提交的想法。提案只有經市政府審核後才會公開。",
+    "formTitle": "提交提案",
+    "descriptionLabel": "說明",
+    "submit": "提交提案",
+    "submitting": "提交中…",
+    "confirmationTitle": "已收到提案",
+    "confirmation": "市政府將在發布前審核。請保留此編號：{reference}",
+    "rateLimited": "提交過於頻繁。請於一分鐘後重試。",
+    "failed": "無法提交提案。請重試。",
+    "publishedTitle": "已發布的提案",
+    "empty": "本週期尚無已發布的提案。",
+    "backToCycle": "返回預算週期",
+    "mapLink": "在地圖上查看",
+    "submittedAt": "已提交",
+    "estimatedCost": "預計費用"
   }
 }

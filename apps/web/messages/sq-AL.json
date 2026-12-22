@@ -743,6 +743,42 @@
       "voting": "Votimi është i hapur",
       "closed": "Votimi është mbyllur",
       "published": "Rezultatet janë botuar"
+    },
+    "proposalCategories": {
+      "mobility": "Mobiliteti",
+      "environment": "Mjedisi",
+      "education": "Arsimi",
+      "culture": "Kultura",
+      "social": "Punë sociale",
+      "urbanism": "Urbanistika",
+      "health": "Shëndetësia",
+      "other": "Tjetër"
+    },
+    "proposalStatuses": {
+      "submitted": "Dorëzuar",
+      "under_review": "Në shqyrtim",
+      "needs_info": "Mungon informacioni",
+      "approved": "Miratuar",
+      "rejected": "Refuzuar",
+      "published": "Publikuar"
     }
+  },
+  "proposals": {
+    "title": "Propozimet e qytetarëve",
+    "body": "Idetë e dërguara nga qytetarët për këtë cikël buxhetor. Propozimet bëhen publike vetëm pas shqyrtimit komunal.",
+    "formTitle": "Dërgo një propozim",
+    "descriptionLabel": "Përshkrimi",
+    "submit": "Dërgo propozimin",
+    "submitting": "Po dërgohet…",
+    "confirmationTitle": "Propozimi u prit",
+    "confirmation": "Komuna do ta shqyrtojë përpara publikimit. Ruani këtë referencë: {reference}",
+    "rateLimited": "Shumë dërgime. Provoni përsëri pas një minute.",
+    "failed": "Propozimi nuk mund të dërgohej. Provoni përsëri.",
+    "publishedTitle": "Propozimet e publikuara",
+    "empty": "Nuk është publikuar ende asnjë propozim për këtë cikël.",
+    "backToCycle": "Kthehu te cikli buxhetor",
+    "mapLink": "Shiko në hartë",
+    "submittedAt": "Dorëzuar",
+    "estimatedCost": "Kostoja e vlerësuar"
   }
 }

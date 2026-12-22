@@ -743,6 +743,42 @@
       "voting": "Votació oberta",
       "closed": "Votació tancada",
       "published": "Resultats publicats"
+    },
+    "proposalCategories": {
+      "mobility": "Mobilitat",
+      "environment": "Medi ambient",
+      "education": "Educació",
+      "culture": "Cultura",
+      "social": "Acció social",
+      "urbanism": "Urbanisme",
+      "health": "Salut",
+      "other": "Altres"
+    },
+    "proposalStatuses": {
+      "submitted": "Enviada",
+      "under_review": "En revisió",
+      "needs_info": "Informació pendent",
+      "approved": "Aprovada",
+      "rejected": "Rebutjada",
+      "published": "Publicada"
     }
+  },
+  "proposals": {
+    "title": "Propostes ciutadanes",
+    "body": "Idees presentades per la ciutadania per a aquest cicle pressupostari. Les propostes només es fan públiques després de la revisió municipal.",
+    "formTitle": "Presenta una proposta",
+    "descriptionLabel": "Descripció",
+    "submit": "Envia la proposta",
+    "submitting": "S'està enviant…",
+    "confirmationTitle": "Proposta rebuda",
+    "confirmation": "L'ajuntament la revisa abans de publicar-la. Guarda aquesta referència: {reference}",
+    "rateLimited": "Massa enviaments. Torna-ho a provar d'aquí a un minut.",
+    "failed": "No s'ha pogut enviar la proposta. Torna-ho a provar.",
+    "publishedTitle": "Propostes publicades",
+    "empty": "Encara no s'ha publicat cap proposta per a aquest cicle.",
+    "backToCycle": "Torna al cicle pressupostari",
+    "mapLink": "Veure al mapa",
+    "submittedAt": "Enviada",
+    "estimatedCost": "Cost estimat"
   }
 }

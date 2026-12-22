@@ -743,6 +743,42 @@
       "voting": "Il-votazzjoni miftuħa",
       "closed": "Il-votazzjoni magħluqa",
       "published": "Ir-riżultati ppubblikati"
+    },
+    "proposalCategories": {
+      "mobility": "Mobilità",
+      "environment": "Ambjent",
+      "education": "Edukazzjoni",
+      "culture": "Kultura",
+      "social": "Xogħol soċjali",
+      "urbanism": "Urbanistika",
+      "health": "Saħħa",
+      "other": "Oħra"
+    },
+    "proposalStatuses": {
+      "submitted": "Sottomessa",
+      "under_review": "Taħt reviżjoni",
+      "needs_info": "Informazzjoni nieqsa",
+      "approved": "Approvata",
+      "rejected": "Miċħuda",
+      "published": "Ippubblikata"
     }
+  },
+  "proposals": {
+    "title": "Proposti taċ-ċittadini",
+    "body": "Ideat sottomessi miċ-ċittadini għal dan iċ-ċiklu baġitarju. Il-proposti jsiru pubbliċi biss wara r-reviżjoni tal-kunsill.",
+    "formTitle": "Issottometti proposta",
+    "descriptionLabel": "Deskrizzjoni",
+    "submit": "Issottometti l-proposta",
+    "submitting": "Qed tintbagħat…",
+    "confirmationTitle": "Proposta rċevuta",
+    "confirmation": "Il-kunsill jirrevediha qabel il-pubblikazzjoni. Żomm dan ir-referenza: {reference}",
+    "rateLimited": "Wisq sottomissjonijiet. Erġa' pprova f'minuta.",
+    "failed": "Il-proposta ma setgħetx tintbagħat. Erġa' pprova.",
+    "publishedTitle": "Proposti ppubblikati",
+    "empty": "Għadha ma ġiet ippubblikata l-ebda proposta għal dan iċ-ċiklu.",
+    "backToCycle": "Lura għaċ-ċiklu baġitarju",
+    "mapLink": "Ara fuq il-mappa",
+    "submittedAt": "Sottomessa",
+    "estimatedCost": "Spiża stmata"
   }
 }

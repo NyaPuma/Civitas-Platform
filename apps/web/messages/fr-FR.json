@@ -743,6 +743,42 @@
       "voting": "Vote ouvert",
       "closed": "Vote clos",
       "published": "Résultats publiés"
+    },
+    "proposalCategories": {
+      "mobility": "Mobilité",
+      "environment": "Environnement",
+      "education": "Éducation",
+      "culture": "Culture",
+      "social": "Action sociale",
+      "urbanism": "Urbanisme",
+      "health": "Santé",
+      "other": "Autre"
+    },
+    "proposalStatuses": {
+      "submitted": "Soumise",
+      "under_review": "En cours d'examen",
+      "needs_info": "Informations requises",
+      "approved": "Approuvée",
+      "rejected": "Rejetée",
+      "published": "Publiée"
     }
+  },
+  "proposals": {
+    "title": "Propositions citoyennes",
+    "body": "Idées soumises par les citoyens pour ce cycle budgétaire. Les propositions ne deviennent publiques qu'après examen municipal.",
+    "formTitle": "Soumettre une proposition",
+    "descriptionLabel": "Description",
+    "submit": "Soumettre la proposition",
+    "submitting": "Envoi…",
+    "confirmationTitle": "Proposition reçue",
+    "confirmation": "La mairie l'examine avant publication. Conservez cette référence : {reference}",
+    "rateLimited": "Trop d'envois. Réessayez dans une minute.",
+    "failed": "La proposition n'a pas pu être envoyée. Réessayez.",
+    "publishedTitle": "Propositions publiées",
+    "empty": "Aucune proposition n'a encore été publiée pour ce cycle.",
+    "backToCycle": "Retour au cycle budgétaire",
+    "mapLink": "Voir sur la carte",
+    "submittedAt": "Soumise",
+    "estimatedCost": "Coût estimé"
   }
 }

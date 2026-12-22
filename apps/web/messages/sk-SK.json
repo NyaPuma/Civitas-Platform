@@ -743,6 +743,42 @@
       "voting": "Hlasovanie otvorené",
       "closed": "Hlasovanie uzavreté",
       "published": "Výsledky zverejnené"
+    },
+    "proposalCategories": {
+      "mobility": "Mobilita",
+      "environment": "Životné prostredie",
+      "education": "Vzdelávanie",
+      "culture": "Kultúra",
+      "social": "Sociálna oblasť",
+      "urbanism": "Urbanizmus",
+      "health": "Zdravie",
+      "other": "Iné"
+    },
+    "proposalStatuses": {
+      "submitted": "Odoslané",
+      "under_review": "V posudzovaní",
+      "needs_info": "Chýbajú informácie",
+      "approved": "Schválené",
+      "rejected": "Zamietnuté",
+      "published": "Zverejnené"
     }
+  },
+  "proposals": {
+    "title": "Občianske návrhy",
+    "body": "Nápady občanov pre tento rozpočtový cyklus. Návrhy sa zverejňujú až po posúdení mestom.",
+    "formTitle": "Odoslať návrh",
+    "descriptionLabel": "Popis",
+    "submit": "Odoslať návrh",
+    "submitting": "Odosiela sa…",
+    "confirmationTitle": "Návrh prijatý",
+    "confirmation": "Mesto ho posúdi pred zverejnením. Uschovajte si tento odkaz: {reference}",
+    "rateLimited": "Príliš veľa odoslaní. Skúste to o minútu znova.",
+    "failed": "Návrh sa nepodarilo odoslať. Skúste to znova.",
+    "publishedTitle": "Zverejnené návrhy",
+    "empty": "Pre tento cyklus zatiaľ nebol zverejnený žiadny návrh.",
+    "backToCycle": "Späť na rozpočtový cyklus",
+    "mapLink": "Zobraziť na mape",
+    "submittedAt": "Odoslané",
+    "estimatedCost": "Odhadované náklady"
   }
 }

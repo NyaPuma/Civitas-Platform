@@ -207,3 +207,105 @@ export const updateBudgetCycleRequestSchema = z.object({
 export type UpdateBudgetCycleRequest = z.infer<
   typeof updateBudgetCycleRequestSchema
 >;
+
+export const PROPOSAL_CATEGORIES = [
+  "mobility",
+  "environment",
+  "education",
+  "culture",
+  "social",
+  "urbanism",
+  "health",
+  "other",
+] as const;
+export type ProposalCategory = (typeof PROPOSAL_CATEGORIES)[number];
+
+/**
+ * Proposal lifecycle: staff triage moves a submission through review to a
+ * final decision; only `published` crosses the public boundary.
+ */
+export const PROPOSAL_STATUSES = [
+  "submitted",
+  "under_review",
+  "needs_info",
+  "approved",
+  "rejected",
+  "published",
+] as const;
+export type ProposalStatus = (typeof PROPOSAL_STATUSES)[number];
+
+/** Optional map point for a proposal; the pair is validated together. */
+export const proposalGeometrySchema = z.object({
+  lon: z.number().min(-180).max(180),
+  lat: z.number().min(-90).max(90),
+});
+export type ProposalGeometry = z.infer<typeof proposalGeometrySchema>;
+
+/** Staff projection: everything the management board needs, no join data. */
+export const proposalSchema = z.object({
+  id: z.string().uuid(),
+  cycleId: z.string().uuid(),
+  reference: z.string().min(1),
+  title: z.string(),
+  description: z.string(),
+  category: z.enum(PROPOSAL_CATEGORIES),
+  estimatedCostCents: z.number().int().positive().nullable(),
+  geometry: proposalGeometrySchema.nullable(),
+  status: z.enum(PROPOSAL_STATUSES),
+  version: z.number().int().positive(),
+  submittedAt: z.string(),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+});
+export type Proposal = z.infer<typeof proposalSchema>;
+
+/**
+ * Citizen-facing projection. Only `published` proposals are ever served, so
+ * the status is pinned to the one public value: a leaked draft fails
+ * validation at the BFF instead of reaching a page.
+ */
+export const publicProposalSchema = z.object({
+  id: z.string().uuid(),
+  cycleId: z.string().uuid(),
+  reference: z.string().min(1),
+  title: z.string(),
+  description: z.string(),
+  category: z.enum(PROPOSAL_CATEGORIES),
+  estimatedCostCents: z.number().int().positive().nullable(),
+  geometry: proposalGeometrySchema.nullable(),
+  status: z.literal("published"),
+  submittedAt: z.string(),
+});
+export type PublicProposal = z.infer<typeof publicProposalSchema>;
+
+/**
+ * Anonymous submission. No personal data is accepted: the free text is the
+ * citizen's own proposal and the `honeypot` field is invisible to people (a
+ * filled value means a bot and is silently dropped).
+ */
+export const createPublicProposalRequestSchema = z.object({
+  cycleId: z.string().uuid(),
+  title: z.string().trim().min(5).max(200),
+  description: z.string().trim().min(20).max(10_000),
+  category: z.enum(PROPOSAL_CATEGORIES),
+  geometry: proposalGeometrySchema.optional(),
+  honeypot: z.string().max(200).optional(),
+});
+export type CreatePublicProposalRequest = z.infer<
+  typeof createPublicProposalRequestSchema
+>;
+
+/** Receipt for a submission; the proposal itself stays staff-only. */
+export const publicProposalConfirmationSchema = z.object({
+  reference: z.string().min(1),
+});
+export type PublicProposalConfirmation = z.infer<
+  typeof publicProposalConfirmationSchema
+>;
+
+export const listPublicProposalsResponseSchema = z.object({
+  items: z.array(publicProposalSchema),
+});
+export type ListPublicProposalsResponse = z.infer<
+  typeof listPublicProposalsResponseSchema
+>;

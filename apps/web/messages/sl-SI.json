@@ -743,6 +743,42 @@
       "voting": "Glasovanje odprto",
       "closed": "Glasovanje zaprto",
       "published": "Rezultati objavljeni"
+    },
+    "proposalCategories": {
+      "mobility": "Mobilnost",
+      "environment": "Okolje",
+      "education": "Izobraževanje",
+      "culture": "Kultura",
+      "social": "Socialno delo",
+      "urbanism": "Urbanizem",
+      "health": "Zdravje",
+      "other": "Drugo"
+    },
+    "proposalStatuses": {
+      "submitted": "Poslano",
+      "under_review": "V pregledu",
+      "needs_info": "Manjkajo podatki",
+      "approved": "Odobreno",
+      "rejected": "Zavrnjeno",
+      "published": "Objavljeno"
     }
+  },
+  "proposals": {
+    "title": "Predlogi občanov",
+    "body": "Ideje, ki so jih občani poslali za ta proračunski cikel. Predlogi postanejo javni šele po občinskem pregledu.",
+    "formTitle": "Pošlji predlog",
+    "descriptionLabel": "Opis",
+    "submit": "Pošlji predlog",
+    "submitting": "Pošiljanje…",
+    "confirmationTitle": "Predlog prejet",
+    "confirmation": "Občina ga bo pregledala pred objavo. Shranite to referenco: {reference}",
+    "rateLimited": "Preveč pošiljanj. Poskusite znova čez minuto.",
+    "failed": "Predloga ni bilo mogoče poslati. Poskusite znova.",
+    "publishedTitle": "Objavljeni predlogi",
+    "empty": "Za ta cikel še ni bil objavljen noben predlog.",
+    "backToCycle": "Nazaj na proračunski cikel",
+    "mapLink": "Prikaži na zemljevidu",
+    "submittedAt": "Poslano",
+    "estimatedCost": "Ocenjeni strošek"
   }
 }

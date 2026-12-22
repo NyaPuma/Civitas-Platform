@@ -743,6 +743,42 @@
       "voting": "Votação aberta",
       "closed": "Votação encerrada",
       "published": "Resultados publicados"
+    },
+    "proposalCategories": {
+      "mobility": "Mobilidade",
+      "environment": "Meio ambiente",
+      "education": "Educação",
+      "culture": "Cultura",
+      "social": "Ação social",
+      "urbanism": "Urbanismo",
+      "health": "Saúde",
+      "other": "Outro"
+    },
+    "proposalStatuses": {
+      "submitted": "Enviada",
+      "under_review": "Em análise",
+      "needs_info": "Informação pendente",
+      "approved": "Aprovada",
+      "rejected": "Rejeitada",
+      "published": "Publicada"
     }
+  },
+  "proposals": {
+    "title": "Propostas dos cidadãos",
+    "body": "Ideias enviadas pelos cidadãos para este ciclo orçamentário. As propostas só se tornam públicas após a análise municipal.",
+    "formTitle": "Enviar uma proposta",
+    "descriptionLabel": "Descrição",
+    "submit": "Enviar proposta",
+    "submitting": "Enviando…",
+    "confirmationTitle": "Proposta recebida",
+    "confirmation": "A prefeitura a analisa antes da publicação. Guarde esta referência: {reference}",
+    "rateLimited": "Muitos envios. Tente novamente em um minuto.",
+    "failed": "Não foi possível enviar a proposta. Tente novamente.",
+    "publishedTitle": "Propostas publicadas",
+    "empty": "Nenhuma proposta foi publicada para este ciclo ainda.",
+    "backToCycle": "Voltar ao ciclo orçamentário",
+    "mapLink": "Ver no mapa",
+    "submittedAt": "Enviada",
+    "estimatedCost": "Custo estimado"
   }
 }

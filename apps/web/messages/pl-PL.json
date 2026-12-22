@@ -743,6 +743,42 @@
       "voting": "Głosowanie otwarte",
       "closed": "Głosowanie zamknięte",
       "published": "Wyniki opublikowane"
+    },
+    "proposalCategories": {
+      "mobility": "Mobilność",
+      "environment": "Środowisko",
+      "education": "Edukacja",
+      "culture": "Kultura",
+      "social": "Pomoc społeczna",
+      "urbanism": "Urbanistyka",
+      "health": "Zdrowie",
+      "other": "Inne"
+    },
+    "proposalStatuses": {
+      "submitted": "Zgłoszona",
+      "under_review": "W ocenie",
+      "needs_info": "Brak informacji",
+      "approved": "Zatwierdzona",
+      "rejected": "Odrzucona",
+      "published": "Opublikowana"
     }
+  },
+  "proposals": {
+    "title": "Propozycje mieszkańców",
+    "body": "Pomysły zgłoszone przez mieszkańców na ten cykl budżetowy. Propozycje stają się publiczne dopiero po ocenie urzędu.",
+    "formTitle": "Zgłoś propozycję",
+    "descriptionLabel": "Opis",
+    "submit": "Zgłoś propozycję",
+    "submitting": "Wysyłanie…",
+    "confirmationTitle": "Propozycja przyjęta",
+    "confirmation": "Urząd oceni ją przed publikacją. Zachowaj ten numer: {reference}",
+    "rateLimited": "Zbyt wiele zgłoszeń. Spróbuj ponownie za minutę.",
+    "failed": "Nie udało się wysłać propozycji. Spróbuj ponownie.",
+    "publishedTitle": "Opublikowane propozycje",
+    "empty": "W tym cyklu nie opublikowano jeszcze żadnej propozycji.",
+    "backToCycle": "Wróć do cyklu budżetowego",
+    "mapLink": "Zobacz na mapie",
+    "submittedAt": "Zgłoszona",
+    "estimatedCost": "Szacowany koszt"
   }
 }

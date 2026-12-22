@@ -743,6 +743,42 @@
       "voting": "Atkvæðagreiðsla opin",
       "closed": "Atkvæðagreiðslu lokað",
       "published": "Niðurstöður birtar"
+    },
+    "proposalCategories": {
+      "mobility": "Hreyfanleiki",
+      "environment": "Umhverfi",
+      "education": "Menntun",
+      "culture": "Menning",
+      "social": "Félagsleg þjónusta",
+      "urbanism": "Skipulagsmál",
+      "health": "Heilsa",
+      "other": "Annað"
+    },
+    "proposalStatuses": {
+      "submitted": "Sent inn",
+      "under_review": "Í skoðun",
+      "needs_info": "Vantar upplýsingar",
+      "approved": "Samþykkt",
+      "rejected": "Hafnað",
+      "published": "Birt"
     }
+  },
+  "proposals": {
+    "title": "Borgartillögur",
+    "body": "Hugmyndir borgara fyrir þetta fjárhagstímabil. Tillögur verða aðeins opinberar eftir sveitarfélagslega skoðun.",
+    "formTitle": "Senda tillögu",
+    "descriptionLabel": "Lýsing",
+    "submit": "Senda tillögu",
+    "submitting": "Sendi…",
+    "confirmationTitle": "Tillaga móttekin",
+    "confirmation": "Sveitarfélagið skoðar hana fyrir birtingu. Geymdu þessa tilvísun: {reference}",
+    "rateLimited": "Of margar sendingar. Reyndu aftur eftir mínútu.",
+    "failed": "Ekki tókst að senda tillöguna. Reyndu aftur.",
+    "publishedTitle": "Birtar tillögur",
+    "empty": "Engin tillaga hefur verið birt fyrir þetta tímabil ennþá.",
+    "backToCycle": "Til baka á fjárhagstímabilið",
+    "mapLink": "Skoða á kortinu",
+    "submittedAt": "Sent inn",
+    "estimatedCost": "Áætlaður kostnaður"
   }
 }

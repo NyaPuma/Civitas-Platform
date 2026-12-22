@@ -743,6 +743,42 @@
       "voting": "投票受付中",
       "closed": "投票終了",
       "published": "結果公開済み"
+    },
+    "proposalCategories": {
+      "mobility": "モビリティ",
+      "environment": "環境",
+      "education": "教育",
+      "culture": "文化",
+      "social": "社会福祉",
+      "urbanism": "都市計画",
+      "health": "健康",
+      "other": "その他"
+    },
+    "proposalStatuses": {
+      "submitted": "提出済み",
+      "under_review": "審査中",
+      "needs_info": "情報不足",
+      "approved": "承認済み",
+      "rejected": "却下",
+      "published": "公開済み"
     }
+  },
+  "proposals": {
+    "title": "市民の提案",
+    "body": "この予算サイクルに向けた市民のアイデア。提案は市の審査後にのみ公開されます。",
+    "formTitle": "提案を提出",
+    "descriptionLabel": "説明",
+    "submit": "提案を提出",
+    "submitting": "送信中…",
+    "confirmationTitle": "提案を受け付けました",
+    "confirmation": "市が公開前に審査します。この参照番号を保管してください: {reference}",
+    "rateLimited": "送信が多すぎます。1分後にもう一度お試しください。",
+    "failed": "提案を送信できませんでした。もう一度お試しください。",
+    "publishedTitle": "公開された提案",
+    "empty": "このサイクルではまだ提案が公開されていません。",
+    "backToCycle": "予算サイクルに戻る",
+    "mapLink": "地図で見る",
+    "submittedAt": "提出済み",
+    "estimatedCost": "推定費用"
   }
 }

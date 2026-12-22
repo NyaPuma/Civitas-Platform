@@ -743,6 +743,42 @@
       "voting": "Hääletamine avatud",
       "closed": "Hääletamine lõpetatud",
       "published": "Tulemused avaldatud"
+    },
+    "proposalCategories": {
+      "mobility": "Liikuvus",
+      "environment": "Keskkond",
+      "education": "Haridus",
+      "culture": "Kultuur",
+      "social": "Sotsiaaltöö",
+      "urbanism": "Linnaplaneerimine",
+      "health": "Tervis",
+      "other": "Muu"
+    },
+    "proposalStatuses": {
+      "submitted": "Esitatud",
+      "under_review": "Ülevaatamisel",
+      "needs_info": "Puudub teave",
+      "approved": "Kinnitatud",
+      "rejected": "Tagasi lükatud",
+      "published": "Avaldatud"
     }
+  },
+  "proposals": {
+    "title": "Kodanike ettepanekud",
+    "body": "Kodanike ideed selle eelarveaasta jaoks. Ettepanekud muutuvad avalikuks alles pärast omavalitsuse ülevaatamist.",
+    "formTitle": "Esita ettepanek",
+    "descriptionLabel": "Kirjeldus",
+    "submit": "Esita ettepanek",
+    "submitting": "Saadetakse…",
+    "confirmationTitle": "Ettepanek vastu võetud",
+    "confirmation": "Omavalitsus vaatab selle enne avaldamist üle. Hoidke see viide alles: {reference}",
+    "rateLimited": "Liiga palju esitamisi. Proovige minuti pärast uuesti.",
+    "failed": "Ettepanekut ei saanud esitada. Proovige uuesti.",
+    "publishedTitle": "Avaldatud ettepanekud",
+    "empty": "Selle tsükli kohta pole veel ühtegi ettepanekut avaldatud.",
+    "backToCycle": "Tagasi eelarveaasta juurde",
+    "mapLink": "Vaata kaardil",
+    "submittedAt": "Esitatud",
+    "estimatedCost": "Hinnanguline maksumus"
   }
 }

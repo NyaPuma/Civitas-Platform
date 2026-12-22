@@ -743,6 +743,42 @@
       "voting": "Szavazás nyitva",
       "closed": "Szavazás lezárva",
       "published": "Eredmények közzétéve"
+    },
+    "proposalCategories": {
+      "mobility": "Mobilitás",
+      "environment": "Környezet",
+      "education": "Oktatás",
+      "culture": "Kultúra",
+      "social": "Szociális terület",
+      "urbanism": "Várostervezés",
+      "health": "Egészségügy",
+      "other": "Egyéb"
+    },
+    "proposalStatuses": {
+      "submitted": "Beküldve",
+      "under_review": "Vizsgálat alatt",
+      "needs_info": "Hiányzó információ",
+      "approved": "Jóváhagyva",
+      "rejected": "Elutasítva",
+      "published": "Közzétéve"
     }
+  },
+  "proposals": {
+    "title": "Lakossági javaslatok",
+    "body": "A lakosok ötletei ehhez a költségvetési ciklushoz. A javaslatok csak az önkormányzati vizsgálat után válnak nyilvánossá.",
+    "formTitle": "Javaslat beküldése",
+    "descriptionLabel": "Leírás",
+    "submit": "Javaslat beküldése",
+    "submitting": "Beküldés…",
+    "confirmationTitle": "Javaslat beérkezett",
+    "confirmation": "Az önkormányzat a közzététel előtt megvizsgálja. Őrizze meg ezt a hivatkozást: {reference}",
+    "rateLimited": "Túl sok beküldés. Próbálja újra egy perc múlva.",
+    "failed": "A javaslatot nem sikerült beküldeni. Próbálja újra.",
+    "publishedTitle": "Közzétett javaslatok",
+    "empty": "Ehhez a ciklushoz még nem tettek közzé javaslatot.",
+    "backToCycle": "Vissza a költségvetési ciklushoz",
+    "mapLink": "Megtekintés a térképen",
+    "submittedAt": "Beküldve",
+    "estimatedCost": "Becsült költség"
   }
 }

@@ -743,6 +743,42 @@
       "voting": "Votarea este deschisă",
       "closed": "Votarea s-a închis",
       "published": "Rezultatele au fost publicate"
+    },
+    "proposalCategories": {
+      "mobility": "Mobilitate",
+      "environment": "Mediu",
+      "education": "Educație",
+      "culture": "Cultură",
+      "social": "Acțiune socială",
+      "urbanism": "Urbanism",
+      "health": "Sănătate",
+      "other": "Altele"
+    },
+    "proposalStatuses": {
+      "submitted": "Trimisă",
+      "under_review": "În evaluare",
+      "needs_info": "Informații lipsă",
+      "approved": "Aprobată",
+      "rejected": "Respinsă",
+      "published": "Publicată"
     }
+  },
+  "proposals": {
+    "title": "Propuneri cetățenești",
+    "body": "Idei trimise de cetățeni pentru acest ciclu bugetar. Propunerile devin publice doar după evaluarea municipală.",
+    "formTitle": "Trimite o propunere",
+    "descriptionLabel": "Descriere",
+    "submit": "Trimite propunerea",
+    "submitting": "Se trimite…",
+    "confirmationTitle": "Propunere primită",
+    "confirmation": "Primăria o evaluează înainte de publicare. Păstrați această referință: {reference}",
+    "rateLimited": "Prea multe trimiteri. Încercați din nou într-un minut.",
+    "failed": "Propunerea nu a putut fi trimisă. Încercați din nou.",
+    "publishedTitle": "Propuneri publicate",
+    "empty": "Încă nu a fost publicată nicio propunere pentru acest ciclu.",
+    "backToCycle": "Înapoi la ciclul bugetar",
+    "mapLink": "Vezi pe hartă",
+    "submittedAt": "Trimisă",
+    "estimatedCost": "Cost estimat"
   }
 }

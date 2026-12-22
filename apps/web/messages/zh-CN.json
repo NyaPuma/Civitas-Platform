@@ -743,6 +743,42 @@
       "voting": "投票开放中",
       "closed": "投票已结束",
       "published": "结果已公布"
+    },
+    "proposalCategories": {
+      "mobility": "交通出行",
+      "environment": "环境",
+      "education": "教育",
+      "culture": "文化",
+      "social": "社会服务",
+      "urbanism": "城市规划",
+      "health": "医疗健康",
+      "other": "其他"
+    },
+    "proposalStatuses": {
+      "submitted": "已提交",
+      "under_review": "审核中",
+      "needs_info": "需要补充信息",
+      "approved": "已批准",
+      "rejected": "已驳回",
+      "published": "已发布"
     }
+  },
+  "proposals": {
+    "title": "市民提案",
+    "body": "市民为本预算周期提交的想法。提案只有经市政府审核后才会公开。",
+    "formTitle": "提交提案",
+    "descriptionLabel": "说明",
+    "submit": "提交提案",
+    "submitting": "提交中…",
+    "confirmationTitle": "已收到提案",
+    "confirmation": "市政府将在发布前审核。请保留此编号：{reference}",
+    "rateLimited": "提交过于频繁。请在一分钟后重试。",
+    "failed": "无法提交提案。请重试。",
+    "publishedTitle": "已发布的提案",
+    "empty": "本周期尚无已发布的提案。",
+    "backToCycle": "返回预算周期",
+    "mapLink": "在地图上查看",
+    "submittedAt": "已提交",
+    "estimatedCost": "预计费用"
   }
 }

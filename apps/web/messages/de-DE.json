@@ -743,6 +743,42 @@
       "voting": "Abstimmung offen",
       "closed": "Abstimmung geschlossen",
       "published": "Ergebnisse veröffentlicht"
+    },
+    "proposalCategories": {
+      "mobility": "Mobilität",
+      "environment": "Umwelt",
+      "education": "Bildung",
+      "culture": "Kultur",
+      "social": "Soziale Arbeit",
+      "urbanism": "Stadtplanung",
+      "health": "Gesundheit",
+      "other": "Sonstiges"
+    },
+    "proposalStatuses": {
+      "submitted": "Eingereicht",
+      "under_review": "In Prüfung",
+      "needs_info": "Informationen fehlen",
+      "approved": "Genehmigt",
+      "rejected": "Abgelehnt",
+      "published": "Veröffentlicht"
     }
+  },
+  "proposals": {
+    "title": "Bürgervorschläge",
+    "body": "Ideen von Bürgerinnen und Bürgern für diesen Haushaltszyklus. Vorschläge werden erst nach kommunaler Prüfung öffentlich.",
+    "formTitle": "Vorschlag einreichen",
+    "descriptionLabel": "Beschreibung",
+    "submit": "Vorschlag einreichen",
+    "submitting": "Wird gesendet…",
+    "confirmationTitle": "Vorschlag erhalten",
+    "confirmation": "Die Gemeinde prüft ihn vor der Veröffentlichung. Bewahren Sie diese Referenz auf: {reference}",
+    "rateLimited": "Zu viele Einsendungen. Versuchen Sie es in einer Minute erneut.",
+    "failed": "Der Vorschlag konnte nicht gesendet werden. Versuchen Sie es erneut.",
+    "publishedTitle": "Veröffentlichte Vorschläge",
+    "empty": "Für diesen Zyklus wurde noch kein Vorschlag veröffentlicht.",
+    "backToCycle": "Zurück zum Haushaltszyklus",
+    "mapLink": "Auf der Karte ansehen",
+    "submittedAt": "Eingereicht",
+    "estimatedCost": "Geschätzte Kosten"
   }
 }

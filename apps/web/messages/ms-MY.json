@@ -743,6 +743,42 @@
       "voting": "Pengundian dibuka",
       "closed": "Pengundian ditutup",
       "published": "Keputusan diterbitkan"
+    },
+    "proposalCategories": {
+      "mobility": "Mobiliti",
+      "environment": "Alam sekitar",
+      "education": "Pendidikan",
+      "culture": "Budaya",
+      "social": "Kerja sosial",
+      "urbanism": "Perancangan bandar",
+      "health": "Kesihatan",
+      "other": "Lain-lain"
+    },
+    "proposalStatuses": {
+      "submitted": "Dihantar",
+      "under_review": "Dalam semakan",
+      "needs_info": "Maklumat diperlukan",
+      "approved": "Diluluskan",
+      "rejected": "Ditolak",
+      "published": "Diterbitkan"
     }
+  },
+  "proposals": {
+    "title": "Cadangan rakyat",
+    "body": "Idea yang dihantar oleh rakyat untuk kitaran belanjawan ini. Cadangan hanya menjadi awam selepas semakan pihak berkuasa tempatan.",
+    "formTitle": "Hantar cadangan",
+    "descriptionLabel": "Penerangan",
+    "submit": "Hantar cadangan",
+    "submitting": "Menghantar…",
+    "confirmationTitle": "Cadangan diterima",
+    "confirmation": "Pihak berkuasa tempatan akan menyemaknya sebelum diterbitkan. Simpan rujukan ini: {reference}",
+    "rateLimited": "Terlalu banyak penghantaran. Cuba lagi dalam satu minit.",
+    "failed": "Cadangan tidak dapat dihantar. Cuba lagi.",
+    "publishedTitle": "Cadangan yang diterbitkan",
+    "empty": "Belum ada cadangan diterbitkan untuk kitaran ini.",
+    "backToCycle": "Kembali ke kitaran belanjawan",
+    "mapLink": "Lihat pada peta",
+    "submittedAt": "Dihantar",
+    "estimatedCost": "Anggaran kos"
   }
 }

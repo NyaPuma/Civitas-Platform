@@ -16,6 +16,8 @@ import type {
   NoticeStatus,
   NoticeVisibility,
   PlatformTenant,
+  ProposalCategory,
+  ProposalStatus,
   ReportCategory,
   ResourceKind,
   ResourceStatus,
@@ -190,6 +192,28 @@ export const cycleStatusLabels = {
   published: "participation.statuses.published",
 } as const satisfies Record<BudgetCycleStatus, string>;
 
+/** Subject area of a citizen proposal. */
+export const proposalCategoryLabels = {
+  mobility: "participation.proposalCategories.mobility",
+  environment: "participation.proposalCategories.environment",
+  education: "participation.proposalCategories.education",
+  culture: "participation.proposalCategories.culture",
+  social: "participation.proposalCategories.social",
+  urbanism: "participation.proposalCategories.urbanism",
+  health: "participation.proposalCategories.health",
+  other: "participation.proposalCategories.other",
+} as const satisfies Record<ProposalCategory, string>;
+
+/** Triage state of a citizen proposal; only `published` is public. */
+export const proposalStatusLabels = {
+  submitted: "participation.proposalStatuses.submitted",
+  under_review: "participation.proposalStatuses.under_review",
+  needs_info: "participation.proposalStatuses.needs_info",
+  approved: "participation.proposalStatuses.approved",
+  rejected: "participation.proposalStatuses.rejected",
+  published: "participation.proposalStatuses.published",
+} as const satisfies Record<ProposalStatus, string>;
+
 /** Review state of a completed assessment. */
 export const territorialAssessmentStatusLabels = {
   completed: "territorial.assessmentStatuses.completed",
@@ -255,6 +279,8 @@ export const domainLabels = {
   eventCategory: eventCategoryLabels,
   eventStatus: eventStatusLabels,
   cycleStatus: cycleStatusLabels,
+  proposalCategory: proposalCategoryLabels,
+  proposalStatus: proposalStatusLabels,
   territorialAssessmentStatus: territorialAssessmentStatusLabels,
   territorialAnalysisStatus: territorialAnalysisStatusLabels,
   layerCategory: layerCategoryLabels,

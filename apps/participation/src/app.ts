@@ -10,6 +10,7 @@ import {
 import { createHostResolver, type TenantResolver } from "@civitas/tenancy";
 import type { ParticipationConfig } from "./config.ts";
 import { registerParticipationRoutes } from "./routes/participation.ts";
+import { registerProposalRoutes } from "./routes/proposals.ts";
 import { registerPublicRoutes } from "./routes/public.ts";
 
 export interface ParticipationAppOptions {
@@ -41,6 +42,16 @@ export async function buildParticipationApp(
     redis,
     limitPerMinute: config.rateLimitPerMinute,
     scope: "participation",
+  });
+  const proposalQuota = createQuotaBackend({
+    redis,
+    limitPerMinute: config.publicProposalRateLimitPerMinute,
+    scope: "participation-public-proposal",
+  });
+  const proposalGlobalQuota = createQuotaBackend({
+    redis,
+    limitPerMinute: config.publicProposalGlobalRateLimitPerMinute,
+    scope: "participation-public-proposal-global",
   });
   const { app } = await createServiceApp({
     service: "participation",
@@ -75,11 +86,19 @@ export async function buildParticipationApp(
   });
 
   registerParticipationRoutes(app, { pool, verifyToken });
+  const resolveTenant =
+    options.resolveTenant ?? createHostResolver(config.identityUrl);
   registerPublicRoutes(app, {
     pool,
-    resolveTenant:
-      options.resolveTenant ?? createHostResolver(config.identityUrl),
+    resolveTenant,
     trustProxy: config.trustProxy,
+  });
+  registerProposalRoutes(app, {
+    pool,
+    resolveTenant,
+    trustProxy: config.trustProxy,
+    proposalQuota,
+    proposalGlobalQuota,
   });
 
   return { app, pool, verifyToken };

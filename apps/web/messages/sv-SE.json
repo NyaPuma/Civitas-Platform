@@ -743,6 +743,42 @@
       "voting": "Omröstning öppen",
       "closed": "Omröstning stängd",
       "published": "Resultat publicerade"
+    },
+    "proposalCategories": {
+      "mobility": "Mobilitet",
+      "environment": "Miljö",
+      "education": "Utbildning",
+      "culture": "Kultur",
+      "social": "Socialt arbete",
+      "urbanism": "Stadsplanering",
+      "health": "Hälsa",
+      "other": "Övrigt"
+    },
+    "proposalStatuses": {
+      "submitted": "Inskickat",
+      "under_review": "Under granskning",
+      "needs_info": "Uppgifter saknas",
+      "approved": "Godkänt",
+      "rejected": "Avvisat",
+      "published": "Publicerat"
     }
+  },
+  "proposals": {
+    "title": "Medborgarförslag",
+    "body": "Idéer från medborgare för denna budgetomgång. Förslag blir offentliga först efter kommunal granskning.",
+    "formTitle": "Skicka in ett förslag",
+    "descriptionLabel": "Beskrivning",
+    "submit": "Skicka förslag",
+    "submitting": "Skickar…",
+    "confirmationTitle": "Förslag mottaget",
+    "confirmation": "Kommunen granskar det före publicering. Spara den här referensen: {reference}",
+    "rateLimited": "För många inskick. Försök igen om en minut.",
+    "failed": "Förslaget kunde inte skickas. Försök igen.",
+    "publishedTitle": "Publicerade förslag",
+    "empty": "Inget förslag har publicerats för den här omgången ännu.",
+    "backToCycle": "Tillbaka till budgetomgången",
+    "mapLink": "Visa på kartan",
+    "submittedAt": "Inskickat",
+    "estimatedCost": "Uppskattad kostnad"
   }
 }

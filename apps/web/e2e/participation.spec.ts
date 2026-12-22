@@ -103,3 +103,50 @@ test("a citizen discovers a published cycle and never sees a draft", async ({
     expect(overflow, path).toBeLessThanOrEqual(1);
   }
 });
+
+test("a citizen submits a proposal in Portuguese and it stays private", async ({
+  page,
+  request,
+}) => {
+  await login(page, "admin@riverton.test", "riverton.localhost");
+  const token = (await page.context().cookies()).find(
+    (cookie) => cookie.name === "civitas_access",
+  )?.value;
+  expect(token).toBeTruthy();
+  const stamp = Date.now();
+  const cycle = await createCycle(request, token!, `OP Propostas ${stamp}`);
+  const transition = await request.post(
+    `${SERVICE}/participation/cycles/${cycle.id}/transition`,
+    {
+      headers: { authorization: `Bearer ${token}` },
+      data: { action: "publish", expectedVersion: cycle.version },
+    },
+  );
+  expect(transition.status()).toBe(200);
+
+  // The citizen is anonymous and reads in Portuguese.
+  await page.context().clearCookies();
+  await page.context().addCookies([
+    { name: "civitas_locale", value: "pt-PT", url: HOST },
+  ]);
+  await page.goto(`${HOST}/participation/${cycle.id}`);
+
+  const title = `Mais sombra na avenida ${stamp}`;
+  await page.getByLabel("Título").fill(title);
+  await page
+    .getByLabel("Descrição")
+    .fill("Plantar árvores autóctones ao longo da avenida ribeirinha para dar sombra no verão.");
+  await page.getByLabel("Categoria").selectOption("environment");
+  await page.getByRole("button", { name: "Submeter proposta" }).click();
+
+  const receipt = page.getByRole("status");
+  await expect(receipt).toBeVisible();
+  await expect(receipt).toContainText("Proposta recebida");
+  await expect(receipt).toContainText(/PB-\d{4}-\d+/);
+
+  // A submitted proposal is moderated first: it is not on any public path.
+  const publicList = await request.get(`${HOST}/api/public/proposals`);
+  expect(publicList.status()).toBe(200);
+  expect(await publicList.text()).not.toContain(title);
+  await expect(page.getByText(title)).toHaveCount(0);
+});

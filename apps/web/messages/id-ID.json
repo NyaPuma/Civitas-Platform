@@ -743,6 +743,42 @@
       "voting": "Pemungutan suara dibuka",
       "closed": "Pemungutan suara ditutup",
       "published": "Hasil diterbitkan"
+    },
+    "proposalCategories": {
+      "mobility": "Mobilitas",
+      "environment": "Lingkungan",
+      "education": "Pendidikan",
+      "culture": "Budaya",
+      "social": "Sosial",
+      "urbanism": "Tata kota",
+      "health": "Kesehatan",
+      "other": "Lainnya"
+    },
+    "proposalStatuses": {
+      "submitted": "Dikirim",
+      "under_review": "Sedang ditinjau",
+      "needs_info": "Informasi kurang",
+      "approved": "Disetujui",
+      "rejected": "Ditolak",
+      "published": "Diterbitkan"
     }
+  },
+  "proposals": {
+    "title": "Usulan warga",
+    "body": "Ide yang dikirim warga untuk siklus anggaran ini. Usulan baru dipublikasikan setelah ditinjau pemerintah kota.",
+    "formTitle": "Kirim usulan",
+    "descriptionLabel": "Deskripsi",
+    "submit": "Kirim usulan",
+    "submitting": "Mengirim…",
+    "confirmationTitle": "Usulan diterima",
+    "confirmation": "Pemerintah kota akan meninjaunya sebelum diterbitkan. Simpan referensi ini: {reference}",
+    "rateLimited": "Terlalu banyak pengiriman. Coba lagi dalam satu menit.",
+    "failed": "Usulan tidak dapat dikirim. Coba lagi.",
+    "publishedTitle": "Usulan yang diterbitkan",
+    "empty": "Belum ada usulan yang diterbitkan untuk siklus ini.",
+    "backToCycle": "Kembali ke siklus anggaran",
+    "mapLink": "Lihat di peta",
+    "submittedAt": "Dikirim",
+    "estimatedCost": "Perkiraan biaya"
   }
 }

@@ -743,6 +743,42 @@
       "voting": "Avstemning åpen",
       "closed": "Avstemning lukket",
       "published": "Resultater publisert"
+    },
+    "proposalCategories": {
+      "mobility": "Mobilitet",
+      "environment": "Miljø",
+      "education": "Utdanning",
+      "culture": "Kultur",
+      "social": "Sosialt arbeid",
+      "urbanism": "Byplanlegging",
+      "health": "Helse",
+      "other": "Annet"
+    },
+    "proposalStatuses": {
+      "submitted": "Sendt inn",
+      "under_review": "Under behandling",
+      "needs_info": "Informasjon mangler",
+      "approved": "Godkjent",
+      "rejected": "Avvist",
+      "published": "Publisert"
     }
+  },
+  "proposals": {
+    "title": "Innbyggerforslag",
+    "body": "Ideer sendt inn av innbyggere for denne budsjettrunden. Forslag blir offentlige først etter kommunal behandling.",
+    "formTitle": "Send inn et forslag",
+    "descriptionLabel": "Beskrivelse",
+    "submit": "Send inn forslag",
+    "submitting": "Sender…",
+    "confirmationTitle": "Forslag mottatt",
+    "confirmation": "Kommunen behandler det før publisering. Ta vare på denne referansen: {reference}",
+    "rateLimited": "For mange innsendinger. Prøv igjen om et minutt.",
+    "failed": "Forslaget kunne ikke sendes inn. Prøv igjen.",
+    "publishedTitle": "Publiserte forslag",
+    "empty": "Det er ennå ikke publisert noe forslag for denne runden.",
+    "backToCycle": "Tilbake til budsjettrunden",
+    "mapLink": "Se på kartet",
+    "submittedAt": "Sendt inn",
+    "estimatedCost": "Anslått kostnad"
   }
 }

@@ -7,6 +7,10 @@ export interface ParticipationConfig {
   identityUrl: string;
   trustProxy: boolean;
   rateLimitPerMinute: number;
+  /** Anonymous proposals allowed per tenant+IP per minute. */
+  publicProposalRateLimitPerMinute: number;
+  /** Anonymous proposals allowed per tenant per minute across all IPs. */
+  publicProposalGlobalRateLimitPerMinute: number;
   redisUrl: string;
 }
 
@@ -18,6 +22,14 @@ export function loadParticipationConfig(): ParticipationConfig {
     identityUrl: requireEnv("IDENTITY_URL"),
     trustProxy: envBool("TRUST_PROXY", false),
     rateLimitPerMinute: envInt("RATE_LIMIT_HTTP_PER_MINUTE", 600),
+    publicProposalRateLimitPerMinute: envInt(
+      "PUBLIC_PROPOSAL_RATE_LIMIT_PER_MINUTE",
+      10,
+    ),
+    publicProposalGlobalRateLimitPerMinute: envInt(
+      "PUBLIC_PROPOSAL_GLOBAL_RATE_LIMIT_PER_MINUTE",
+      120,
+    ),
     redisUrl: env("REDIS_URL", "redis://127.0.0.1:6379"),
   };
 }

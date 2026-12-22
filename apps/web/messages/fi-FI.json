@@ -743,6 +743,42 @@
       "voting": "Äänestys avoinna",
       "closed": "Äänestys päättynyt",
       "published": "Tulokset julkaistu"
+    },
+    "proposalCategories": {
+      "mobility": "Liikkuvuus",
+      "environment": "Ympäristö",
+      "education": "Koulutus",
+      "culture": "Kulttuuri",
+      "social": "Sosiaalitoimi",
+      "urbanism": "Kaupunkisuunnittelu",
+      "health": "Terveys",
+      "other": "Muu"
+    },
+    "proposalStatuses": {
+      "submitted": "Lähetetty",
+      "under_review": "Käsittelyssä",
+      "needs_info": "Tietoja puuttuu",
+      "approved": "Hyväksytty",
+      "rejected": "Hylätty",
+      "published": "Julkaistu"
     }
+  },
+  "proposals": {
+    "title": "Kansalaisehdotukset",
+    "body": "Kansalaisten ideoita tähän budjettikierrokseen. Ehdotukset tulevat julkisiksi vasta kunnan käsittelyn jälkeen.",
+    "formTitle": "Lähetä ehdotus",
+    "descriptionLabel": "Kuvaus",
+    "submit": "Lähetä ehdotus",
+    "submitting": "Lähetetään…",
+    "confirmationTitle": "Ehdotus vastaanotettu",
+    "confirmation": "Kunta käsittelee sen ennen julkaisua. Säilytä tämä viite: {reference}",
+    "rateLimited": "Liian monta lähetystä. Yritä uudelleen minuutin kuluttua.",
+    "failed": "Ehdotusta ei voitu lähettää. Yritä uudelleen.",
+    "publishedTitle": "Julkaistut ehdotukset",
+    "empty": "Tälle kierrokselle ei ole vielä julkaistu yhtään ehdotusta.",
+    "backToCycle": "Takaisin budjettikierrokseen",
+    "mapLink": "Näytä kartalla",
+    "submittedAt": "Lähetetty",
+    "estimatedCost": "Arvioidut kustannukset"
   }
 }

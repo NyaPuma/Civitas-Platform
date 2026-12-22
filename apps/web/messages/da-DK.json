@@ -743,6 +743,42 @@
       "voting": "Afstemning åben",
       "closed": "Afstemning lukket",
       "published": "Resultater offentliggjort"
+    },
+    "proposalCategories": {
+      "mobility": "Mobilitet",
+      "environment": "Miljø",
+      "education": "Uddannelse",
+      "culture": "Kultur",
+      "social": "Socialt arbejde",
+      "urbanism": "Byplanlægning",
+      "health": "Sundhed",
+      "other": "Andet"
+    },
+    "proposalStatuses": {
+      "submitted": "Indsendt",
+      "under_review": "Under behandling",
+      "needs_info": "Oplysninger mangler",
+      "approved": "Godkendt",
+      "rejected": "Afvist",
+      "published": "Offentliggjort"
     }
+  },
+  "proposals": {
+    "title": "Borgerforslag",
+    "body": "Idéer indsendt af borgere til denne budgetrunde. Forslag bliver først offentlige efter kommunal behandling.",
+    "formTitle": "Indsend et forslag",
+    "descriptionLabel": "Beskrivelse",
+    "submit": "Indsend forslag",
+    "submitting": "Sender…",
+    "confirmationTitle": "Forslag modtaget",
+    "confirmation": "Kommunen behandler det før offentliggørelse. Gem denne reference: {reference}",
+    "rateLimited": "For mange indsendelser. Prøv igen om et minut.",
+    "failed": "Forslaget kunne ikke indsendes. Prøv igen.",
+    "publishedTitle": "Offentliggjorte forslag",
+    "empty": "Der er endnu ikke offentliggjort noget forslag for denne runde.",
+    "backToCycle": "Tilbage til budgetrunden",
+    "mapLink": "Se på kortet",
+    "submittedAt": "Indsendt",
+    "estimatedCost": "Anslået pris"
   }
 }

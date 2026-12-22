@@ -743,6 +743,42 @@
       "voting": "Ofstëmmung op",
       "closed": "Ofstëmmung zou",
       "published": "Resultater veröffentlicht"
+    },
+    "proposalCategories": {
+      "mobility": "Mobilitéit",
+      "environment": "Ëmwelt",
+      "education": "Bildung",
+      "culture": "Kultur",
+      "social": "Sozial Aarbecht",
+      "urbanism": "Urbanismus",
+      "health": "Gesondheet",
+      "other": "Aneres"
+    },
+    "proposalStatuses": {
+      "submitted": "Agereecht",
+      "under_review": "An Iwwerpréiwung",
+      "needs_info": "Informatioune feelen",
+      "approved": "Genehmegt",
+      "rejected": "Ofgeleent",
+      "published": "Verëffentlecht"
     }
+  },
+  "proposals": {
+    "title": "Biergerproposen",
+    "body": "Iddien vun de Bierger fir dëse Budgetszyklus. Propose ginn eréischt no der kommunaler Iwwerpréiwung ëffentlech.",
+    "formTitle": "Eng Propos ofginn",
+    "descriptionLabel": "Beschreiwung",
+    "submit": "Propos ofginn",
+    "submitting": "Gëtt geschéckt…",
+    "confirmationTitle": "Propos kritt",
+    "confirmation": "D'Gemeng iwwerpréift se virun der Verëffentlechung. Halt dës Referenz op: {reference}",
+    "rateLimited": "Ze vill Ofginn. Probéiert an enger Minutt nach emol.",
+    "failed": "D'Propos konnt net geschéckt ginn. Probéiert nach emol.",
+    "publishedTitle": "Verëffentlecht Proposen",
+    "empty": "Fir dësen Zyklus ass nach keng Propos verëffentlecht ginn.",
+    "backToCycle": "Zréck zum Budgetszyklus",
+    "mapLink": "Op der Kaart kucken",
+    "submittedAt": "Agereecht",
+    "estimatedCost": "Geschätzte Käschten"
   }
 }

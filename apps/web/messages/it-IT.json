@@ -743,6 +743,42 @@
       "voting": "Votazione aperta",
       "closed": "Votazione chiusa",
       "published": "Risultati pubblicati"
+    },
+    "proposalCategories": {
+      "mobility": "Mobilità",
+      "environment": "Ambiente",
+      "education": "Istruzione",
+      "culture": "Cultura",
+      "social": "Azione sociale",
+      "urbanism": "Urbanistica",
+      "health": "Salute",
+      "other": "Altro"
+    },
+    "proposalStatuses": {
+      "submitted": "Inviata",
+      "under_review": "In revisione",
+      "needs_info": "Informazioni mancanti",
+      "approved": "Approvata",
+      "rejected": "Respinta",
+      "published": "Pubblicata"
     }
+  },
+  "proposals": {
+    "title": "Proposte dei cittadini",
+    "body": "Idee inviate dai cittadini per questo ciclo di bilancio. Le proposte diventano pubbliche solo dopo la revisione comunale.",
+    "formTitle": "Invia una proposta",
+    "descriptionLabel": "Descrizione",
+    "submit": "Invia proposta",
+    "submitting": "Invio in corso…",
+    "confirmationTitle": "Proposta ricevuta",
+    "confirmation": "Il comune la esamina prima della pubblicazione. Conserva questo riferimento: {reference}",
+    "rateLimited": "Troppi invii. Riprova tra un minuto.",
+    "failed": "Non è stato possibile inviare la proposta. Riprova.",
+    "publishedTitle": "Proposte pubblicate",
+    "empty": "Nessuna proposta è ancora stata pubblicata per questo ciclo.",
+    "backToCycle": "Torna al ciclo di bilancio",
+    "mapLink": "Vedi sulla mappa",
+    "submittedAt": "Inviata",
+    "estimatedCost": "Costo stimato"
   }
 }

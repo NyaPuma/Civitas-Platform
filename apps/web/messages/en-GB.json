@@ -743,6 +743,42 @@
       "voting": "Voting open",
       "closed": "Voting closed",
       "published": "Results published"
+    },
+    "proposalCategories": {
+      "mobility": "Mobility",
+      "environment": "Environment",
+      "education": "Education",
+      "culture": "Culture",
+      "social": "Social action",
+      "urbanism": "Urban planning",
+      "health": "Health",
+      "other": "Other"
+    },
+    "proposalStatuses": {
+      "submitted": "Submitted",
+      "under_review": "Under review",
+      "needs_info": "Information needed",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "published": "Published"
     }
+  },
+  "proposals": {
+    "title": "Citizen proposals",
+    "body": "Ideas submitted by citizens for this budget cycle. Proposals become public only after municipal review.",
+    "formTitle": "Submit a proposal",
+    "descriptionLabel": "Description",
+    "submit": "Submit proposal",
+    "submitting": "Submitting…",
+    "confirmationTitle": "Proposal received",
+    "confirmation": "The municipality reviews it before publication. Keep this reference: {reference}",
+    "rateLimited": "Too many submissions. Try again in a minute.",
+    "failed": "The proposal could not be submitted. Try again.",
+    "publishedTitle": "Published proposals",
+    "empty": "No proposal has been published for this cycle yet.",
+    "backToCycle": "Back to the budget cycle",
+    "mapLink": "View on map",
+    "submittedAt": "Submitted",
+    "estimatedCost": "Estimated cost"
   }
 }

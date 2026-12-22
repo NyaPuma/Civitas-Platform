@@ -743,6 +743,42 @@
       "voting": "투표 진행 중",
       "closed": "투표 마감",
       "published": "결과 공개됨"
+    },
+    "proposalCategories": {
+      "mobility": "이동성",
+      "environment": "환경",
+      "education": "교육",
+      "culture": "문화",
+      "social": "사회복지",
+      "urbanism": "도시계획",
+      "health": "보건",
+      "other": "기타"
+    },
+    "proposalStatuses": {
+      "submitted": "제출됨",
+      "under_review": "검토 중",
+      "needs_info": "정보 필요",
+      "approved": "승인됨",
+      "rejected": "반려됨",
+      "published": "공개됨"
     }
+  },
+  "proposals": {
+    "title": "시민 제안",
+    "body": "이 예산 주기를 위해 시민이 제출한 아이디어입니다. 제안은 시의 검토 후에만 공개됩니다.",
+    "formTitle": "제안 제출",
+    "descriptionLabel": "설명",
+    "submit": "제안 제출",
+    "submitting": "제출 중…",
+    "confirmationTitle": "제안이 접수되었습니다",
+    "confirmation": "시가 공개 전에 검토합니다. 이 참조 번호를 보관하세요: {reference}",
+    "rateLimited": "제출이 너무 많습니다. 1분 후 다시 시도하세요.",
+    "failed": "제안을 제출하지 못했습니다. 다시 시도하세요.",
+    "publishedTitle": "공개된 제안",
+    "empty": "이 주기에는 아직 공개된 제안이 없습니다.",
+    "backToCycle": "예산 주기로 돌아가기",
+    "mapLink": "지도에서 보기",
+    "submittedAt": "제출됨",
+    "estimatedCost": "예상 비용"
   }
 }

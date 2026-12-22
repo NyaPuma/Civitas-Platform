@@ -743,6 +743,42 @@
       "voting": "Balsošana atvērta",
       "closed": "Balsošana slēgta",
       "published": "Rezultāti publicēti"
+    },
+    "proposalCategories": {
+      "mobility": "Mobilitāte",
+      "environment": "Vide",
+      "education": "Izglītība",
+      "culture": "Kultūra",
+      "social": "Sociālā joma",
+      "urbanism": "Pilsētplānošana",
+      "health": "Veselība",
+      "other": "Cits"
+    },
+    "proposalStatuses": {
+      "submitted": "Iesniegts",
+      "under_review": "Tiek izskatīts",
+      "needs_info": "Trūkst informācijas",
+      "approved": "Apstiprināts",
+      "rejected": "Noraidīts",
+      "published": "Publicēts"
     }
+  },
+  "proposals": {
+    "title": "Iedzīvotāju priekšlikumi",
+    "body": "Iedzīvotāju idejas šim budžeta ciklam. Priekšlikumi kļūst publiski tikai pēc pašvaldības izskatīšanas.",
+    "formTitle": "Iesniegt priekšlikumu",
+    "descriptionLabel": "Apraksts",
+    "submit": "Iesniegt priekšlikumu",
+    "submitting": "Notiek iesniegšana…",
+    "confirmationTitle": "Priekšlikums saņemts",
+    "confirmation": "Pašvaldība to izskatīs pirms publicēšanas. Saglabājiet šo atsauci: {reference}",
+    "rateLimited": "Pārāk daudz iesniegumu. Mēģiniet vēlreiz pēc minūtes.",
+    "failed": "Priekšlikumu nevarēja iesniegt. Mēģiniet vēlreiz.",
+    "publishedTitle": "Publicētie priekšlikumi",
+    "empty": "Šim ciklam vēl nav publicēts neviens priekšlikums.",
+    "backToCycle": "Atgriezties pie budžeta cikla",
+    "mapLink": "Skatīt kartē",
+    "submittedAt": "Iesniegts",
+    "estimatedCost": "Paredzamās izmaksas"
   }
 }

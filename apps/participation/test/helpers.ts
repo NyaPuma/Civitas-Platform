@@ -30,7 +30,9 @@ export async function resetParticipationTestDatabase(): Promise<void> {
   const client = new pg.Client({ connectionString: migrationUrl });
   await client.connect();
   try {
-    await client.query("TRUNCATE TABLE outbox, budget_cycles");
+    await client.query(
+      "TRUNCATE TABLE outbox, proposals, proposal_counters, budget_cycles",
+    );
   } finally {
     await client.end();
   }
@@ -46,6 +48,8 @@ export interface ParticipationTestApp {
 export async function createParticipationTestApp(
   options: {
     rateLimitPerMinute?: number;
+    publicProposalRateLimitPerMinute?: number;
+    publicProposalGlobalRateLimitPerMinute?: number;
     resolveTenant?: TenantResolver;
   } = {},
 ): Promise<ParticipationTestApp> {
@@ -60,6 +64,10 @@ export async function createParticipationTestApp(
       identityUrl: process.env.IDENTITY_URL ?? "http://127.0.0.1:4001",
       trustProxy: true,
       rateLimitPerMinute: options.rateLimitPerMinute ?? 600,
+      publicProposalRateLimitPerMinute:
+        options.publicProposalRateLimitPerMinute ?? 10,
+      publicProposalGlobalRateLimitPerMinute:
+        options.publicProposalGlobalRateLimitPerMinute ?? 120,
       redisUrl: process.env.REDIS_URL ?? "redis://127.0.0.1:6379",
     },
     ...(options.resolveTenant ? { resolveTenant: options.resolveTenant } : {}),

@@ -743,6 +743,42 @@
       "voting": "Stemming open",
       "closed": "Stemming gesloten",
       "published": "Resultaten gepubliceerd"
+    },
+    "proposalCategories": {
+      "mobility": "Mobiliteit",
+      "environment": "Milieu",
+      "education": "Onderwijs",
+      "culture": "Cultuur",
+      "social": "Sociaal werk",
+      "urbanism": "Stedenbouw",
+      "health": "Gezondheid",
+      "other": "Overig"
+    },
+    "proposalStatuses": {
+      "submitted": "Ingediend",
+      "under_review": "In beoordeling",
+      "needs_info": "Informatie nodig",
+      "approved": "Goedgekeurd",
+      "rejected": "Afgewezen",
+      "published": "Gepubliceerd"
     }
+  },
+  "proposals": {
+    "title": "Burgervoorstellen",
+    "body": "Ideeën van burgers voor deze begrotingsronde. Voorstellen worden pas openbaar na gemeentelijke beoordeling.",
+    "formTitle": "Een voorstel indienen",
+    "descriptionLabel": "Beschrijving",
+    "submit": "Voorstel indienen",
+    "submitting": "Verzenden…",
+    "confirmationTitle": "Voorstel ontvangen",
+    "confirmation": "De gemeente beoordeelt het voor publicatie. Bewaar deze referentie: {reference}",
+    "rateLimited": "Te veel inzendingen. Probeer het over een minuut opnieuw.",
+    "failed": "Het voorstel kon niet worden verzonden. Probeer het opnieuw.",
+    "publishedTitle": "Gepubliceerde voorstellen",
+    "empty": "Voor deze ronde is nog geen voorstel gepubliceerd.",
+    "backToCycle": "Terug naar de begrotingsronde",
+    "mapLink": "Bekijk op de kaart",
+    "submittedAt": "Ingediend",
+    "estimatedCost": "Geraamde kosten"
   }
 }

@@ -743,6 +743,42 @@
       "voting": "Səsvermə açıqdır",
       "closed": "Səsvermə bağlanıb",
       "published": "Nəticələr dərc edilib"
+    },
+    "proposalCategories": {
+      "mobility": "Hərəkətlik",
+      "environment": "Ətraf mühit",
+      "education": "Təhsil",
+      "culture": "Mədəniyyət",
+      "social": "Sosial iş",
+      "urbanism": "Şəhərsalma",
+      "health": "Səhiyyə",
+      "other": "Digər"
+    },
+    "proposalStatuses": {
+      "submitted": "Göndərilib",
+      "under_review": "Baxılır",
+      "needs_info": "Məlumat çatışmır",
+      "approved": "Təsdiqlənib",
+      "rejected": "Rədd edilib",
+      "published": "Dərc edilib"
     }
+  },
+  "proposals": {
+    "title": "Vətəndaş təklifləri",
+    "body": "Vətəndaşların bu büdcə dövrü üçün təklif etdiyi ideyalar. Təkliflər yalnız bələdiyyə yoxlamasından sonra ictimai olur.",
+    "formTitle": "Təklif göndər",
+    "descriptionLabel": "Təsvir",
+    "submit": "Təklif göndər",
+    "submitting": "Göndərilir…",
+    "confirmationTitle": "Təklif alındı",
+    "confirmation": "Bələdiyyə dərc etməzdən əvvəl onu nəzərdən keçirəcək. Bu istinadı saxlayın: {reference}",
+    "rateLimited": "Həddindən artıq çox göndəriş. Bir dəqiqə sonra yenidən cəhd edin.",
+    "failed": "Təklifi göndərmək mümkün olmadı. Yenidən cəhd edin.",
+    "publishedTitle": "Dərc edilmiş təkliflər",
+    "empty": "Bu dövr üçün hələ heç bir təklif dərc edilməyib.",
+    "backToCycle": "Büdcə dövrünə qayıt",
+    "mapLink": "Xəritədə bax",
+    "submittedAt": "Göndərilib",
+    "estimatedCost": "Təxmini məbləğ"
   }
 }

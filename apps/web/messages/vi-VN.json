@@ -743,6 +743,42 @@
       "voting": "Đang mở bình chọn",
       "closed": "Đã đóng bình chọn",
       "published": "Đã công bố kết quả"
+    },
+    "proposalCategories": {
+      "mobility": "Di chuyển",
+      "environment": "Môi trường",
+      "education": "Giáo dục",
+      "culture": "Văn hóa",
+      "social": "Công tác xã hội",
+      "urbanism": "Quy hoạch đô thị",
+      "health": "Y tế",
+      "other": "Khác"
+    },
+    "proposalStatuses": {
+      "submitted": "Đã gửi",
+      "under_review": "Đang xem xét",
+      "needs_info": "Thiếu thông tin",
+      "approved": "Đã chấp thuận",
+      "rejected": "Bị từ chối",
+      "published": "Đã công bố"
     }
+  },
+  "proposals": {
+    "title": "Đề xuất của người dân",
+    "body": "Ý tưởng do người dân gửi cho chu kỳ ngân sách này. Đề xuất chỉ được công khai sau khi thành phố xem xét.",
+    "formTitle": "Gửi đề xuất",
+    "descriptionLabel": "Mô tả",
+    "submit": "Gửi đề xuất",
+    "submitting": "Đang gửi…",
+    "confirmationTitle": "Đã nhận đề xuất",
+    "confirmation": "Thành phố sẽ xem xét trước khi công bố. Hãy giữ mã tham chiếu này: {reference}",
+    "rateLimited": "Gửi quá nhiều. Thử lại sau một phút.",
+    "failed": "Không thể gửi đề xuất. Hãy thử lại.",
+    "publishedTitle": "Đề xuất đã công bố",
+    "empty": "Chưa có đề xuất nào được công bố cho chu kỳ này.",
+    "backToCycle": "Quay lại chu kỳ ngân sách",
+    "mapLink": "Xem trên bản đồ",
+    "submittedAt": "Đã gửi",
+    "estimatedCost": "Chi phí ước tính"
   }
 }

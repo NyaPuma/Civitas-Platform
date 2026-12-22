@@ -743,6 +743,42 @@
       "voting": "Balsavimas atidarytas",
       "closed": "Balsavimas uždarytas",
       "published": "Rezultatai paskelbti"
+    },
+    "proposalCategories": {
+      "mobility": "Judumas",
+      "environment": "Aplinka",
+      "education": "Švietimas",
+      "culture": "Kultūra",
+      "social": "Socialinė sritis",
+      "urbanism": "Urbanistika",
+      "health": "Sveikata",
+      "other": "Kita"
+    },
+    "proposalStatuses": {
+      "submitted": "Pateikta",
+      "under_review": "Peržiūrima",
+      "needs_info": "Trūksta informacijos",
+      "approved": "Patvirtinta",
+      "rejected": "Atmesta",
+      "published": "Paskelbta"
     }
+  },
+  "proposals": {
+    "title": "Gyventojų pasiūlymai",
+    "body": "Gyventojų idėjos šiam biudžeto ciklui. Pasiūlymai tampa vieši tik po savivaldybės peržiūros.",
+    "formTitle": "Pateikti pasiūlymą",
+    "descriptionLabel": "Aprašymas",
+    "submit": "Pateikti pasiūlymą",
+    "submitting": "Siunčiama…",
+    "confirmationTitle": "Pasiūlymas gautas",
+    "confirmation": "Savivaldybė jį peržiūrės prieš paskelbdama. Išsaugokite šią nuorodą: {reference}",
+    "rateLimited": "Per daug pateikimų. Bandykite dar kartą po minutės.",
+    "failed": "Pasiūlymo nepavyko pateikti. Bandykite dar kartą.",
+    "publishedTitle": "Paskelbti pasiūlymai",
+    "empty": "Šiam ciklui dar nepaskelbta nė vieno pasiūlymo.",
+    "backToCycle": "Grįžti į biudžeto ciklą",
+    "mapLink": "Rodyti žemėlapyje",
+    "submittedAt": "Pateikta",
+    "estimatedCost": "Numatoma kaina"
   }
 }

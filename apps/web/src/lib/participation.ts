@@ -1,7 +1,10 @@
 import { headers } from "next/headers";
-import type {
-  ListPublicBudgetCyclesResponse,
-  PublicBudgetCycle,
+import {
+  listPublicProposalsResponseSchema,
+  publicProposalSchema,
+  type ListPublicBudgetCyclesResponse,
+  type PublicBudgetCycle,
+  type PublicProposal,
 } from "@civitas/contracts";
 import { participationUrl } from "./env.ts";
 
@@ -46,6 +49,54 @@ export async function fetchPublicCycle(
     );
     if (!response.ok) return null;
     return (await response.json()) as PublicBudgetCycle;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Public proposal list, optionally for one cycle. Every item is re-validated
+ * so a non-published status or an internal field never reaches a page.
+ */
+export async function fetchPublicProposals(
+  cycleId?: string,
+): Promise<PublicProposal[]> {
+  try {
+    const query = cycleId ? `?cycleId=${encodeURIComponent(cycleId)}` : "";
+    const response = await fetch(
+      `${participationUrl()}/public/proposals${query}`,
+      {
+        headers: { "x-forwarded-host": await forwardedHost() },
+        cache: "no-store",
+        signal: AbortSignal.timeout(2_000),
+      },
+    );
+    if (!response.ok) return [];
+    const parsed = listPublicProposalsResponseSchema.safeParse(
+      await response.json(),
+    );
+    return parsed.success ? parsed.data.items : [];
+  } catch {
+    return [];
+  }
+}
+
+/** Public proposal detail; unpublished, rejected or unknown ids resolve to null. */
+export async function fetchPublicProposal(
+  id: string,
+): Promise<PublicProposal | null> {
+  try {
+    const response = await fetch(
+      `${participationUrl()}/public/proposals/${encodeURIComponent(id)}`,
+      {
+        headers: { "x-forwarded-host": await forwardedHost() },
+        cache: "no-store",
+        signal: AbortSignal.timeout(2_000),
+      },
+    );
+    if (!response.ok) return null;
+    const parsed = publicProposalSchema.safeParse(await response.json());
+    return parsed.success ? parsed.data : null;
   } catch {
     return null;
   }

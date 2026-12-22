@@ -743,6 +743,42 @@
       "voting": "ההצבעה פתוחה",
       "closed": "ההצבעה נסגרה",
       "published": "התוצאות פורסמו"
+    },
+    "proposalCategories": {
+      "mobility": "ניידות",
+      "environment": "סביבה",
+      "education": "חינוך",
+      "culture": "תרבות",
+      "social": "רווחה",
+      "urbanism": "תכנון ערים",
+      "health": "בריאות",
+      "other": "אחר"
+    },
+    "proposalStatuses": {
+      "submitted": "הוגש",
+      "under_review": "בבדיקה",
+      "needs_info": "חסר מידע",
+      "approved": "אושר",
+      "rejected": "נדחה",
+      "published": "פורסם"
     }
+  },
+  "proposals": {
+    "title": "הצעות תושבים",
+    "body": "רעיונות שהתושבים הגישו למחזור התקציב הזה. ההצעות נהפכות לפומביות רק לאחר בדיקה עירונית.",
+    "formTitle": "הגשת הצעה",
+    "descriptionLabel": "תיאור",
+    "submit": "הגשת הצעה",
+    "submitting": "שולח…",
+    "confirmationTitle": "ההצעה התקבלה",
+    "confirmation": "העירייה תבדוק אותה לפני הפרסום. שמרו את המזהה הזה: {reference}",
+    "rateLimited": "יותר מדי הגשות. נסו שוב בעוד דקה.",
+    "failed": "לא ניתן היה להגיש את ההצעה. נסו שוב.",
+    "publishedTitle": "הצעות שפורסמו",
+    "empty": "עדיין לא פורסמה הצעה למחזור הזה.",
+    "backToCycle": "חזרה למחזור התקציב",
+    "mapLink": "הצגה במפה",
+    "submittedAt": "הוגש",
+    "estimatedCost": "עלות משוערת"
   }
 }

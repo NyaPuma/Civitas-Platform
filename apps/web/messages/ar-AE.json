@@ -743,6 +743,42 @@
       "voting": "التصويت مفتوح",
       "closed": "التصويت مغلق",
       "published": "تم نشر النتائج"
+    },
+    "proposalCategories": {
+      "mobility": "التنقل",
+      "environment": "البيئة",
+      "education": "التعليم",
+      "culture": "الثقافة",
+      "social": "العمل الاجتماعي",
+      "urbanism": "التخطيط العمراني",
+      "health": "الصحة",
+      "other": "أخرى"
+    },
+    "proposalStatuses": {
+      "submitted": "مقدَّم",
+      "under_review": "قيد المراجعة",
+      "needs_info": "معلومات مطلوبة",
+      "approved": "معتمد",
+      "rejected": "مرفوض",
+      "published": "منشور"
     }
+  },
+  "proposals": {
+    "title": "مقترحات المواطنين",
+    "body": "أفكار يقدّمها المواطنون لهذه الدورة من الميزانية. لا تصبح المقترحات عامة إلا بعد مراجعة البلدية.",
+    "formTitle": "تقديم مقترح",
+    "descriptionLabel": "الوصف",
+    "submit": "تقديم المقترح",
+    "submitting": "جارٍ الإرسال…",
+    "confirmationTitle": "تم استلام المقترح",
+    "confirmation": "ستراجعه البلدية قبل النشر. احتفظ بهذا المرجع: {reference}",
+    "rateLimited": "طلبات كثيرة جدًا. أعد المحاولة بعد دقيقة.",
+    "failed": "تعذّر إرسال المقترح. أعد المحاولة.",
+    "publishedTitle": "المقترحات المنشورة",
+    "empty": "لم يُنشر أي مقترح لهذه الدورة بعد.",
+    "backToCycle": "العودة إلى دورة الميزانية",
+    "mapLink": "عرض على الخريطة",
+    "submittedAt": "مقدَّم",
+    "estimatedCost": "التكلفة التقديرية"
   }
 }
