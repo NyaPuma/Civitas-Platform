@@ -11,10 +11,10 @@ services.
 | `apps/web` | Next.js App Router portal and thin BFF | 3000 |
 | `apps/identity` | Identity and tenant registry, sessions, provisioning | 4001 |
 | `apps/operations` | Operational domain API (incidents, outbox) | 4002 |
-| `apps/realtime` | Authenticated WebSocket gateway, tenant rooms | 4003 |
+| `apps/realtime` | WebSocket gateway: authenticated tenant rooms plus the anonymous `public-map` hint topic | 4003 |
 | `apps/worker` | Outbox relay, durable consumers, audit projection, GIS import, tenant-fair territorial analysis scheduling and recovery | 4004 |
 | `apps/geospatial` | Tenant-scoped layers, features, viewport queries, vector tiles, imports | 4005 |
-| `apps/content` | Public content bounded context: municipal notices, public read projection | 4006 |
+| `apps/content` | Public content bounded context: municipal notices, events and the public read projection | 4006 |
 | `apps/documents` | Document and media metadata, streamed uploads, scoped signed URLs | 4007 |
 
 Shared packages: `@civitas/contracts` (versioned schemas), `@civitas/tenancy`
@@ -60,9 +60,9 @@ npm run e2e -w @civitas/web   # browser tests: infra up, seed applied, stack run
 `npm test` runs the Vitest suites of every workspace, including integration
 tests that need the Docker infrastructure and `.env`. Playwright tests live in
 `apps/web/e2e/` and are never collected by Vitest; the suite includes the axe
-accessibility scans (`e2e/a11y.spec.ts`) and the visual regression matrix
-(`e2e/visual.spec.ts`), and [testing.md](docs/operations/testing.md) records
-their focused commands.
+accessibility scans (`e2e/a11y.spec.ts`), the visual regression matrix
+(`e2e/visual.spec.ts`) and the live-map, services, suggestion and events flows,
+and [testing.md](docs/operations/testing.md) records their focused commands.
 
 Security boundaries are tested explicitly: RLS isolation as the restricted
 database role, cross-tenant API access, socket subscription authorization
@@ -75,18 +75,21 @@ dependency updates, security reporting) is documented in
 ## Documentation
 
 - [Design system](DESIGN.md): the Civic Record philosophy, tokens, components,
-  portal/workspace split, Margin Rail, branding boundaries, responsive and RTL
+  portal/workspace split, the live map and its pulse and visibility rules, the
+  services directory, Margin Rail, branding boundaries, responsive and RTL
   rules, accessibility and how to extend it.
 - [Tenant branding](docs/architecture/tenant-branding.md): ownership,
-  isolation, the four tokens, logo limits, contrast rules, routes and caching.
+  isolation, the four tokens, logo limits, contrast rules, host-resolved
+  routes and caching.
 - [Design tokens](docs/architecture/design-tokens.md): `--brand-*`, the aliases
-  they feed, the scales, the MapLibre mirror and the Civitas-owned severity
-  palette.
+  they feed, the scales, the MapLibre mirror, the live-map markers and the
+  Civitas-owned severity palette.
 - [Accessibility](docs/architecture/accessibility.md): automated scans,
   contrast, focus, keyboard, RTL, non-Latin scripts and form announcements.
-- [Testing](docs/operations/testing.md): commands, infrastructure, seeded
-  tenants, branding and Civic Record coverage, axe and visual regression, and
-  the machine-translation caveat.
+- [Testing](docs/operations/testing.md): commands, infrastructure (including
+  the one-time PostGIS provision), seeded tenants, branding, Civic Record and
+  live-map coverage, axe and visual regression, and the machine-translation
+  caveat.
 
 ## Principles
 

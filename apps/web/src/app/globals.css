@@ -1476,8 +1476,8 @@ body:has(.login-page) .civic-menu {
 }
 
 /* MapLibre's own stylesheet strips the focus outline from its controls;
-   keyboard users tabbing through the map must still see where they are. */
-.live-map-canvas .maplibregl-ctrl button:focus-visible {
+   keyboard users tabbing through any map must still see where they are. */
+.maplibregl-ctrl button:focus-visible {
   outline: 3px solid var(--brand-accent);
   outline-offset: 2px;
 }

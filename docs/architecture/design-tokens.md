@@ -135,6 +135,21 @@ Rules enforced by `apps/web/src/lib/palette.test.ts`:
   read custom properties, so map colours are the plain hex values above.
 - Support-point kinds map to brand/reference roles, never to severity colours.
 
+## Live-map markers
+
+The live map draws HTML markers rather than MapLibre layers, so its pins
+consume the CSS tokens directly (`globals.css`, `.live-pin*`):
+
+| Class | Meaning | Paint |
+|---|---|---|
+| `.live-pin-low`, `.live-pin-medium`, `.live-pin-high`, `.live-pin-critical` | Incident pin by severity | Dot from `--severity-low` … `--severity-critical` |
+| `.live-pin-pulsing` + `.live-pin-ring` | Pulse ring for `critical` and `high` only | Ring border from `--severity-high`, `--severity-critical` for critical |
+| `.live-pin-event` | Static event pin | Square dot from `--accent` |
+
+The ring animation (`live-pin-pulse`, 1.8 s) is removed under
+`prefers-reduced-motion: reduce`; the dot keeps its severity colour. Severity is
+never carried by colour alone: the register beside the map repeats it as text.
+
 ## The preview wrapper
 
 `previewStyle` (`apps/web/src/components/branding-preview.tsx`) redeclares the

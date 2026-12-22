@@ -38,7 +38,7 @@ test("a citizen reports a problem by clicking the map and staff keep canonical v
   await page.goto(`${HOST}/suggest`);
   await switchLocale(page, "pt-PT");
   await expect(
-    page.getByRole("heading", { name: "Reportar um problema" }),
+    page.getByRole("heading", { name: "Comunicar um problema" }),
   ).toBeVisible();
 
   // Clicking the map places the point and fills the coordinate fields.

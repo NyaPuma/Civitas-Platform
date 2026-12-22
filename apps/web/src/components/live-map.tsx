@@ -40,6 +40,8 @@ function eventPinElement(view: EventPinView, label: string): HTMLDivElement {
   const element = document.createElement("div");
   element.className = EVENT_PIN_CLASS;
   element.dataset.eventId = view.id;
+  // A marker is a labelled graphic; aria-label needs a role to be permitted.
+  element.setAttribute("role", "img");
   element.setAttribute("aria-label", label);
   element.title = label;
   const dot = document.createElement("span");
@@ -54,6 +56,8 @@ function pinElement(view: PublicPinView, label: string): HTMLDivElement {
   element.className = pinMarkerClass(view);
   element.dataset.reference = view.reference;
   element.dataset.severity = view.severity;
+  // A marker is a labelled graphic; aria-label needs a role to be permitted.
+  element.setAttribute("role", "img");
   element.setAttribute("aria-label", label);
   element.title = label;
   const dot = document.createElement("span");

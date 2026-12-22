@@ -232,7 +232,7 @@ test.describe("visual", () => {
         )
       ) {
         await expect(
-          page.locator('[data-map-ready="true"]'),
+          page.locator('.live-map-canvas[data-map-ready="true"]'),
         ).toBeVisible({ timeout: 60_000 });
       }
       if (name === "territorial") {

@@ -174,16 +174,16 @@ children, never fetch.
 | `CivicShell` | Skip link, masthead and the content grid that every route renders into | `app/layout.tsx` |
 | `CivicMasthead` | Tenant identity, section navigation, mobile menu disclosure, language switcher and sign-out | `CivicShell` |
 | `CivicNav` (client) | The session-derived section list, marking the current destination with `aria-current="page"` | `CivicMasthead` (desktop bar and mobile disclosure) |
-| `CivicMarginRail` | The labelled `<aside>` of contextual page metadata | 12 routes plus `map-explorer` and `territorial-workspace` |
-| `CivicSectionHeader` | Section title, description and actions on one ruled header | 11 routes plus `map-explorer` and `territorial-workspace` |
+| `CivicMarginRail` | The labelled `<aside>` of contextual page metadata | 15 routes plus `live-map`, `public-incident-records`, `map-explorer` and `territorial-workspace` |
+| `CivicSectionHeader` | Section title, description and actions on one ruled header | 12 routes plus `live-map`, `map-explorer` and `territorial-workspace` |
 | `CivicSummaryStrip` | Headline figures as a ruled ledger row | `/workspace` |
-| `CivicRecordList` + `CivicRecordRow` | A semantic register of records, one ruled row per record | `/`, `/risks`, `/support-points` |
+| `CivicRecordList` + `CivicRecordRow` | A semantic register of records, one ruled row per record | `/`, `/alerts`, `/roads`, `/risks`, `/services/[slug]`, `/support-points` |
 | `CivicRecordDetail` | One record's detail: identity header, then tables, history and actions | `/incidents/[id]`, `territorial-workspace` |
 | `CivicStatusStamp` | A textual state stamp carrying a Civic tone | `/`, `/risks`, `/incidents/[id]`, `territorial-workspace` |
 | `CivicMetadata` | A labelled description list for key/value metadata | No page composes it yet; exercised by `civic-primitives.test.tsx` |
 | `CivicTimeline` | A record's history as an ordered list | `/incidents/[id]`, `territorial-workspace` |
 | `CivicDataTable` | A data table that scrolls inside its own labelled region | `territorial-workspace` |
-| `CivicEmptyState` | The empty state for a list | `/risks`, `/support-points` |
+| `CivicEmptyState` | The empty state for a list | `/alerts`, `/roads`, `/risks`, `/support-points` |
 
 `CivicStatusStamp` takes its tone from `statusTone`
 (`apps/web/src/lib/civic-status.ts`): `reported` and `assigned` are warning,
@@ -199,25 +199,32 @@ Unit tests render the components to static markup:
 `notice-board`, `document-board`, `support-point-board`, `team-board`,
 `platform-tenant-board`, `incident-assignments`, `incident-status-controls`,
 `operational-feed`) are client components that share the same token vocabulary
-and CSS conventions; they do not import the civic primitives.
+and CSS conventions; they do not import the civic primitives. The live-map
+surfaces add `live-map`, the `public-incident-records` register, and the
+`event-board`, `suggestion-form` and `point-picker` boards, which follow the
+same vocabulary.
 
 ## The published edition and the operational record
 
-Two routes carry the product's two modes; every other URL is unchanged.
+Two routes carry the product's two modes. The municipal service pages
+(`/services`, `/alerts`, `/roads`, `/events`, `/suggest`) are additive: no
+existing URL was removed and no permission changed meaning.
 
 | Surface | Route | Audience | What it shows |
 |---|---|---|---|
-| Published edition | `/` | Anonymous | Lead notice, ruled notice articles, public documents register, support and emergency contacts, edition rail |
-| Operational record | `/workspace` | Signed-in member | Summary strip, live operational feed, quick record links, workspace rail |
+| Published edition | `/` | Anonymous | Live map and register, lead notice, ruled notice articles, public documents register, support and emergency contacts, edition rail |
+| Operational record | `/workspace` | Signed-in member | Summary strip, live map, live operational feed, quick record links, workspace rail |
 
 - `/workspace` redirects an anonymous request to `/login`; `/login` redirects
   an already signed-in visitor to `/workspace`, and the sign-in form navigates
   there on success.
 - `/` never renders staff-only controls or incident data. `/notices` and
   `/documents` remain authenticated management boards.
-- `/support-points` and `/risks` are Read surfaces available anonymously;
-  `/map` and `/documents` are reachable anonymously but render a sign-in
-  surface until a session exists.
+- `/services`, `/alerts`, `/roads`, `/events`, `/suggest`, `/support-points` and
+  `/risks` are Read surfaces available anonymously; `/map` and `/documents` are
+  reachable anonymously but render a sign-in surface until a session exists.
+  `/events` adds its management board for members with `content:write` on the
+  same page.
 - `/login` is a narrow Read surface with no rail; the masthead keeps identity
   and language but hides the section navigation (`body:has(.login-page)`).
 
@@ -226,10 +233,12 @@ Two routes carry the product's two modes; every other URL is unchanged.
 `navigationFor(session)` in `apps/web/src/lib/navigation.ts` is the only
 navigation model.
 
-- Anonymous: Home (`/`), Support points, Risks, Map, Documents, Sign in.
-- Signed in: Workspace, Territorial, Resources, Risks, Support points, Map,
-  Notices, Documents, Settings; Team and Audit are appended only with
-  `admin:manage`; Platform only when `platformAdmin`.
+- Anonymous: Home (`/`), Services, Alerts, Roads, Support points, Risks, Map,
+  Documents, Events, Suggest, Sign in.
+- Signed in: Workspace, Services, Territorial, Resources, Risks, Support
+  points, Map, Alerts, Roads, Notices, Events, Suggest, Documents, Settings;
+  Team and Audit are appended only with `admin:manage`; Platform only when
+  `platformAdmin`.
 
 Navigation only hides links a page would reject anyway. Every page keeps its
 own authorization guard, so hiding a link is never the security boundary.
@@ -237,6 +246,132 @@ Below 1024 px the same list is rendered inside a native `<details>` disclosure
 (`.civic-menu`); at 1024 px and above it is the masthead bar. Sign-out is a POST
 form in the always-visible utility bar, never inside the disclosure, so a
 shared workstation can always end the session.
+
+## The live map
+
+Both editions render the same `LiveMap` composition
+(`apps/web/src/components/live-map.tsx`): a MapLibre canvas with HTML markers
+and a readable register beside it. The editions differ in the realtime
+connection and the surrounding page, not in the pins.
+
+| Edition | Route | Realtime | Page |
+|---|---|---|---|
+| Published edition | `/` | Anonymous, host-scoped `public-map` hints | Map and register first, then notices, documents, contacts and the edition rail |
+| Operational record | `/workspace` | The staff session's `public-map` hints | Summary strip, map, operational feed, quick links and the workspace rail |
+
+- Markers are reconciled against the projection on every refetch: a new pin
+  appears, a moved or reclassified pin updates, and a pin the projection no
+  longer returns is removed. The map fits the first pins once and keeps the
+  user's viewport afterwards; with nothing to fit it opens on the Civitas
+  fallback centre.
+- Hint messages carry no incident data. Every hint (debounced by 250 ms)
+  refetches the authoritative projection, so sanitization lives in one place.
+- Event markers refresh on load, window focus and reconnect only; the content
+  service has no outbox hints (see Recorded limitations).
+- The connection state is text plus a dot: live, connecting or offline. The
+  gateway accepts an anonymous connection only for a known host, subscribes it
+  to `public-map` only, and counts it against a separate anonymous quota
+  (`REALTIME_ANON_MAX_CONNECTIONS_PER_TENANT`, default 200); authenticated
+  topics and staff quotas are unchanged.
+
+### The public projection and its visibility rule
+
+`GET /public-incidents` (operations) resolves the tenant from the request host
+and fails closed with the same 404 for unknown, suspended or unresolvable
+hosts. Each pin carries only `reference` (the incident id), `type`, `severity`,
+`status`, `geometry` and `updatedAt` - never a title, description, location
+text or report category. The rule is:
+
+> Located incidents that are not resolved, where the incident was created by
+> staff **or** its status is `active`.
+
+A staff-created incident is therefore public from creation while located, and
+a citizen report becomes public only when staff accept it (`active`);
+resolving it removes the pin. The response is capped at 500 pins, ordered by
+last update, and carries `cache-control: public, max-age=30`. The web BFF
+(`/api/public/pins`) re-validates the payload and drops resolved or
+out-of-range pins again before the browser sees it.
+
+### Pulse rules and reduced motion
+
+Pulse is decoration over meaning, never the meaning itself:
+
+- `critical` and `high` severity pins carry the pulse ring; `medium` and `low`
+  are static dots. Marker colour always follows severity, and the register
+  repeats the severity as a text stamp.
+- Event pins are static accent squares: an event is a date, not an emergency.
+- `@media (prefers-reduced-motion: reduce)` removes the ring animation
+  entirely; the marker stays visible.
+- Status is never colour-only: register rows carry the type, severity and
+  updated time as text, and the canvas is labelled with the register as its
+  accessible alternative.
+
+## Anonymous citizen reports
+
+`/suggest` is the citizen report flow: click the map to place the problem,
+choose one of the seven canonical categories (pothole, lighting, waste,
+signage, vegetation, obstacle, other), optionally add up to 2000 characters of
+detail, and send. The interface translates the labels; the API stores the
+canonical English values.
+
+`POST /public/reports` (operations, proxied by `/api/public/reports`) resolves
+the tenant from the host and accepts no tenant id and no personal data. The
+stored incident is `source = public_report`, `type = other`, `severity = low`,
+status `reported`, with a server-generated title (`Public report: <category>`)
+and the optional text as the staff-only description. Staff triage it through
+the normal incident flow (accept → `active`, resolve) and may correct type,
+severity or geometry.
+
+Limits:
+
+- A per tenant+IP token bucket in Redis (`PUBLIC_REPORT_RATE_LIMIT_PER_MINUTE`,
+  default 10) is consumed before any database write; burst capacity is about
+  ten seconds of budget (minimum five). A rejected burst is a 429 and inserts
+  nothing.
+- The honeypot field is invisible to people; a filled value receives the same
+  201 shape with a fresh reference but writes nothing.
+- A Redis outage fails open for anonymous reports, with a warning logged;
+  moderation and the database constraints still bound what can be stored.
+- The free text is staff-only in this phase; the public projection never
+  carries it.
+
+## Events agenda
+
+Events live in the content service (`events`, PostGIS point geometry, RLS like
+notices): title, body, category (culture, sport, market, meeting, festival,
+other), `startsAt`/`endsAt` with `endsAt > startsAt`, an optional place label,
+an optional point, and a draft/published/archived status with a version.
+`/events` is dual-mode: everyone reads the public agenda, and members with
+`content:write` manage drafts (create, publish, archive) on the same page.
+
+The public list (`GET /public/events`, host-resolved) returns only published
+events whose `endsAt` is in the future, ordered by start, capped at 100, with
+no workflow state, version or authorship. The live map renders located ones as
+static pins, and the register lists them under "Upcoming events".
+
+## Municipal services directory
+
+`/services` is the directory of 14 municipal services, one section per
+secretariat, and `/services/[slug]` is the detail page. The taxonomy is fixed
+in `apps/web/src/lib/municipal-services.ts`: each service names its pulse
+category and either the Civic Record pages that already serve it or an honest
+service sheet. A service with no module yet says what it is and how to reach
+the municipality today; it never invents contacts, fees, hours or live data.
+Every label comes from the catalogs.
+
+## Recorded limitations
+
+- Event pins and agenda rows refresh on load, focus and reconnect; the content
+  service has no outbox, so events have no live hint yet.
+- Road closures are points (the place), not line geometry; a diversion or
+  affected segment is a later phase.
+- A rejected citizen report is resolved, not deleted: it stays visible to
+  staff to preserve the audit trail. There is no hard delete.
+- The report's free text is staff-only; the public projection shows the pin and
+  its category, never the text.
+- The anonymous report limiter fails open when Redis is unavailable.
+- The public projection is capped (500 incident pins, 100 events); a tenant
+  with more located records than that would need pagination or clustering.
 
 ## Margin Rail behaviour per surface
 
@@ -252,6 +387,12 @@ cannot see page data, so each page renders its own rail as a sibling of
 | `/workspace` | Workspace | Sections, Incidents at load, Municipality |
 | `/incidents/[id]` | Incident record | Reference, Status, Version, Last update, Assigned resources |
 | `/map` | Map details | Layer, Viewport, Features in view, Support points |
+| `/alerts` | Alert details | Issuing authority, Alerts listed |
+| `/roads` | Road closure details | Issuing authority, Road closures listed |
+| `/events` | No rail | The agenda and its management board are the page |
+| `/suggest` | Citizen report | Issuing authority, Moderation, Personal data |
+| `/services` | Service details | Issuing authority, Services listed |
+| `/services/[slug]` | Service details | Issuing authority |
 | `/territorial` | Assessment record | Sections, Selection, Version, Analysis |
 | `/support-points` | Directory details | Listed points, Municipality |
 | `/support-points/manage` | Support points | Municipality, Role, Last update |
@@ -320,9 +461,9 @@ captures both sizes.
   `CivicDataTable` adds the region role and accessible label.
 - **Targets.** Controls are at least 44 px high; the language select is the one
   documented exception at 40 px.
-- **No horizontal overflow** is asserted at 390 px in the workspace and
-  locale suites, including German and right-to-left; the visual suite
-  captures the same widths as screenshots.
+- **No horizontal overflow** is asserted at 390 px in the workspace,
+  locale and live-map suites, including German and right-to-left; the visual
+  suite captures the same widths as screenshots.
 
 ## Accessibility requirements
 
@@ -342,7 +483,7 @@ captures both sizes.
   asserted in `a11y.spec.ts`.
 - **Motion.** The only transitions (140 ms colour and shadow, plus the
   button's 1 px hover lift) are removed under `prefers-reduced-motion:
-  reduce`.
+  reduce`, which also stops the live-map pulse ring.
 - **Automated scans.** `apps/web/e2e/a11y.spec.ts` runs axe-core
   (`@axe-core/playwright`) against the real stack on `/`, `/login`, the portal
   in Arabic, `/workspace`, `/settings`, `/territorial` and `/platform`, failing

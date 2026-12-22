@@ -134,6 +134,15 @@ Public and internal routes (resolved by host):
 | `GET /internal/tenants/resolve?host=` | Returns tenant identity and branding for a host, or 404 for an unknown host. Used by the web app server-side. |
 | `GET /public/tenant-info` | Active tenants only: identity, branding and public contact fields; `Cache-Control: public, max-age=30` |
 | `GET /public/tenant-logo` | Active tenants only: the stored image, or 404 when there is none |
+| `GET /public-incidents` | Operations: the sanitized public pin projection for the host tenant; unknown or suspended host 404; `Cache-Control: public, max-age=30` |
+| `POST /public/reports` | Operations: an anonymous citizen report for the host tenant, rate-limited per tenant+IP; unknown host 404 |
+| `GET /public/events` | Content: published upcoming events for the host tenant; unknown host 404; `Cache-Control: public, max-age=30` |
+
+The live-map endpoints take the tenant from the host exactly like the tenant
+info routes, and fail closed with the same 404. The realtime gateway resolves
+the tenant from the host as well: an anonymous WebSocket (no access cookie) is
+accepted only for a known active host, may subscribe to `public-map` only, and
+never receives another tenant's hints or an authenticated topic.
 
 The web BFF proxies the tenant surface: `GET/PUT /api/tenant/branding`,
 `PUT/DELETE /api/tenant/branding/logo` and `GET /api/tenant/logo`. The platform
