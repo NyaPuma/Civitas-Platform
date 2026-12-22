@@ -96,7 +96,8 @@
     "alerts": "Alerty",
     "roads": "Drogi",
     "suggest": "Zgłoś problem",
-    "services": "Usługi"
+    "services": "Usługi",
+    "participation": "Partycypacja"
   },
   "home": {
     "unknownMunicipalityHint": "Ten adres nie jest powiązany z żadną gminą. Sprawdź URL lub skontaktuj się z administratorem gminy.",
@@ -726,6 +727,22 @@
         "title": "Finanse, podatki i gospodarka lokalna",
         "summary": "Podatki i opłaty lokalne, zamówienia publiczne, wsparcie przedsiębiorczości i handel lokalny."
       }
+    }
+  },
+  "participation": {
+    "title": "Budżet obywatelski",
+    "body": "Opublikowane cykle budżetowe, otwarte na propozycje i głosy mieszkańców.",
+    "empty": "Obecnie nie opublikowano żadnego cyklu budżetu obywatelskiego.",
+    "submissionWindow": "Propozycje",
+    "votingWindow": "Głosowanie",
+    "budget": "Budżet",
+    "statuses": {
+      "draft": "Szkic",
+      "submission": "Propozycje otwarte",
+      "review": "W ocenie",
+      "voting": "Głosowanie otwarte",
+      "closed": "Głosowanie zamknięte",
+      "published": "Wyniki opublikowane"
     }
   }
 }

@@ -7,6 +7,7 @@ function intlTag(locale: LocaleCode): string {
 const dateFormatters = new Map<string, Intl.DateTimeFormat>();
 const dateTimeFormatters = new Map<string, Intl.DateTimeFormat>();
 const numberFormatters = new Map<string, Intl.NumberFormat>();
+const currencyFormatters = new Map<string, Intl.NumberFormat>();
 const percentFormatters = new Map<string, Intl.NumberFormat>();
 
 function dateCacheKey(locale: LocaleCode, timeZone?: string): string {
@@ -60,6 +61,18 @@ function numberFormatter(locale: LocaleCode): Intl.NumberFormat {
   return formatter;
 }
 
+function currencyFormatter(locale: LocaleCode): Intl.NumberFormat {
+  let formatter = currencyFormatters.get(locale);
+  if (!formatter) {
+    formatter = new Intl.NumberFormat(intlTag(locale), {
+      style: "currency",
+      currency: "EUR",
+    });
+    currencyFormatters.set(locale, formatter);
+  }
+  return formatter;
+}
+
 function percentFormatter(locale: LocaleCode): Intl.NumberFormat {
   let formatter = percentFormatters.get(locale);
   if (!formatter) {
@@ -91,6 +104,13 @@ export function formatDateTime(
 
 export function formatNumber(locale: LocaleCode, value: number): string {
   return numberFormatter(locale).format(value);
+}
+
+/** Euro amounts arrive in cents from the API; the browser only formats them. */
+// shortcut: EUR is the only currency, add a tenant currency setting when a
+// municipality outside the euro area uses the platform.
+export function formatCurrency(locale: LocaleCode, cents: number): string {
+  return currencyFormatter(locale).format(cents / 100);
 }
 
 /** A share in percent, two decimals: 50 -> "50.00%" (en-GB), "50,00%" (pt-PT). */

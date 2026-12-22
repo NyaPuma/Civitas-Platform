@@ -96,7 +96,8 @@
     "alerts": "Cảnh báo",
     "roads": "Đường bộ",
     "suggest": "Báo cáo sự cố",
-    "services": "Dịch vụ"
+    "services": "Dịch vụ",
+    "participation": "Tham gia"
   },
   "home": {
     "unknownMunicipalityHint": "Địa chỉ này không được liên kết với một đô thị. Hãy kiểm tra URL hoặc liên hệ quản trị viên đô thị của bạn.",
@@ -726,6 +727,22 @@
         "title": "Tài chính, thuế và kinh tế địa phương",
         "summary": "Thuế và phí địa phương, mua sắm công, hỗ trợ doanh nghiệp và thương mại địa phương."
       }
+    }
+  },
+  "participation": {
+    "title": "Ngân sách tham gia",
+    "body": "Các chu kỳ ngân sách đã công bố, mở cho đề xuất và bình chọn của người dân.",
+    "empty": "Hiện chưa có chu kỳ ngân sách tham gia nào được công bố.",
+    "submissionWindow": "Đề xuất",
+    "votingWindow": "Bình chọn",
+    "budget": "Ngân sách",
+    "statuses": {
+      "draft": "Bản nháp",
+      "submission": "Đang mở đề xuất",
+      "review": "Đang xem xét",
+      "voting": "Đang mở bình chọn",
+      "closed": "Đã đóng bình chọn",
+      "published": "Đã công bố kết quả"
     }
   }
 }

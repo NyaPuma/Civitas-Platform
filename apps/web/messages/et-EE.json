@@ -96,7 +96,8 @@
     "alerts": "Häired",
     "roads": "Teed",
     "suggest": "Teata probleemist",
-    "services": "Teenused"
+    "services": "Teenused",
+    "participation": "Osalemine"
   },
   "home": {
     "unknownMunicipalityHint": "See aadress ei ole ühegi omavalitsusega seotud. Kontrollige URL-i või võtke ühendust omavalitsuse administraatoriga.",
@@ -726,6 +727,22 @@
         "title": "Finantsid, maksud ja kohalik majandus",
         "summary": "Kohalikud maksud ja tasud, hankimine, ettevõtluse toetamine ja kohalik kaubandus."
       }
+    }
+  },
+  "participation": {
+    "title": "Kaasav eelarve",
+    "body": "Avaldatud eelarvefaasid, avatud kodanike ettepanekutele ja häältele.",
+    "empty": "Hetkel ei ole ühtegi kaasava eelarve faasi avaldatud.",
+    "submissionWindow": "Ettepanekud",
+    "votingWindow": "Hääletamine",
+    "budget": "Eelarve",
+    "statuses": {
+      "draft": "Mustand",
+      "submission": "Ettepanekud avatud",
+      "review": "Hindamisel",
+      "voting": "Hääletamine avatud",
+      "closed": "Hääletamine lõpetatud",
+      "published": "Tulemused avaldatud"
     }
   }
 }

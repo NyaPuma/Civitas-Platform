@@ -96,7 +96,8 @@
     "alerts": "Advarsler",
     "roads": "Veje",
     "suggest": "Rapporter et problem",
-    "services": "Tjenester"
+    "services": "Tjenester",
+    "participation": "Deltagelse"
   },
   "home": {
     "unknownMunicipalityHint": "Denne adresse er ikke knyttet til en kommune. Kontrollér webadressen, eller kontakt din kommunale administrator.",
@@ -726,6 +727,22 @@
         "title": "Økonomi, skatter og lokal erhverv",
         "summary": "Lokale skatter og gebyrer, indkøb, erhvervsstøtte og lokal handel."
       }
+    }
+  },
+  "participation": {
+    "title": "Borgerbudget",
+    "body": "Offentliggjorte budgetrunder, åbne for borgernes forslag og stemmer.",
+    "empty": "Der er ingen offentliggjorte runder af borgerbudgettet lige nu.",
+    "submissionWindow": "Forslag",
+    "votingWindow": "Afstemning",
+    "budget": "Budget",
+    "statuses": {
+      "draft": "Kladde",
+      "submission": "Forslag åbne",
+      "review": "Under vurdering",
+      "voting": "Afstemning åben",
+      "closed": "Afstemning lukket",
+      "published": "Resultater offentliggjort"
     }
   }
 }

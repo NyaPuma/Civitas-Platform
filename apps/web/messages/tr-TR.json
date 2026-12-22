@@ -96,7 +96,8 @@
     "alerts": "Uyarılar",
     "roads": "Yollar",
     "suggest": "Sorun bildir",
-    "services": "Hizmetler"
+    "services": "Hizmetler",
+    "participation": "Katılım"
   },
   "home": {
     "unknownMunicipalityHint": "Bu adres bir belediyeye bağlı değil. URL adresini kontrol edin veya belediye yöneticinizle iletişime geçin.",
@@ -726,6 +727,22 @@
         "title": "Finans, vergiler ve yerel ekonomi",
         "summary": "Yerel vergiler ve harçlar, kamu alımları, işletme desteği ve yerel ticaret."
       }
+    }
+  },
+  "participation": {
+    "title": "Katılımcı bütçe",
+    "body": "Vatandaşların öneri ve oylarına açık, yayımlanmış bütçe dönemleri.",
+    "empty": "Şu anda yayımlanmış bir katılımcı bütçe dönemi yok.",
+    "submissionWindow": "Öneriler",
+    "votingWindow": "Oylama",
+    "budget": "Bütçe",
+    "statuses": {
+      "draft": "Taslak",
+      "submission": "Öneriler açık",
+      "review": "İnceleniyor",
+      "voting": "Oylama açık",
+      "closed": "Oylama kapandı",
+      "published": "Sonuçlar yayımlandı"
     }
   }
 }

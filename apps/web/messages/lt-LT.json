@@ -96,7 +96,8 @@
     "alerts": "Įspėjimai",
     "roads": "Keliai",
     "suggest": "Pranešti apie problemą",
-    "services": "Paslaugos"
+    "services": "Paslaugos",
+    "participation": "Dalyvavimas"
   },
   "home": {
     "unknownMunicipalityHint": "Šis adresas nesusietas su jokia savivaldybe. Patikrinkite URL arba susisiekite su savivaldybės administratoriumi.",
@@ -726,6 +727,22 @@
         "title": "Finansai, mokesčiai ir vietos ekonomika",
         "summary": "Vietiniai mokesčiai ir rinkliavos, viešieji pirkimai, verslo parama ir vietinė prekyba."
       }
+    }
+  },
+  "participation": {
+    "title": "Dalyvaujamasis biudžetas",
+    "body": "Paskelbti biudžeto ciklai, atviri gyventojų pasiūlymams ir balsams.",
+    "empty": "Šiuo metu nėra paskelbto dalyvaujamojo biudžeto ciklo.",
+    "submissionWindow": "Pasiūlymai",
+    "votingWindow": "Balsavimas",
+    "budget": "Biudžetas",
+    "statuses": {
+      "draft": "Juodraštis",
+      "submission": "Pasiūlymai atidaryti",
+      "review": "Vertinama",
+      "voting": "Balsavimas atidarytas",
+      "closed": "Balsavimas uždarytas",
+      "published": "Rezultatai paskelbti"
     }
   }
 }

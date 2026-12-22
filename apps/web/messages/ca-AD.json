@@ -96,7 +96,8 @@
     "alerts": "Alertes",
     "roads": "Carreteres",
     "suggest": "Notifica un problema",
-    "services": "Serveis"
+    "services": "Serveis",
+    "participation": "Participació"
   },
   "home": {
     "unknownMunicipalityHint": "Aquesta adreça no està vinculada a cap municipi. Comprova l'URL o contacta amb l'administrador municipal.",
@@ -726,6 +727,22 @@
         "title": "Finances, taxes i economia local",
         "summary": "Impostos i taxes locals, contractació pública, suport a empreses i comerç local."
       }
+    }
+  },
+  "participation": {
+    "title": "Pressupostos participatius",
+    "body": "Cicles pressupostaris publicats, oberts a propostes i vots de la ciutadania.",
+    "empty": "Ara mateix no hi ha cap cicle de pressupostos participatius publicat.",
+    "submissionWindow": "Propostes",
+    "votingWindow": "Votació",
+    "budget": "Pressupost",
+    "statuses": {
+      "draft": "Esborrany",
+      "submission": "Propostes obertes",
+      "review": "En avaluació",
+      "voting": "Votació oberta",
+      "closed": "Votació tancada",
+      "published": "Resultats publicats"
     }
   }
 }

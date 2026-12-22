@@ -96,7 +96,8 @@
     "alerts": "Upozorenja",
     "roads": "Putevi",
     "suggest": "Prijavi problem",
-    "services": "Usluge"
+    "services": "Usluge",
+    "participation": "Učešće"
   },
   "home": {
     "unknownMunicipalityHint": "Ova adresa nije povezana sa opštinom. Provjerite URL ili kontaktirajte opštinsku upravu.",
@@ -726,6 +727,22 @@
         "title": "Finansije, porezi i lokalna ekonomija",
         "summary": "Lokalni porezi i takse, javne nabavke, podrška biznisu i lokalna trgovina."
       }
+    }
+  },
+  "participation": {
+    "title": "Participativni budžet",
+    "body": "Objavljeni budžetski ciklusi otvoreni za predloge i glasove građana.",
+    "empty": "Trenutno nema objavljenog ciklusa participativnog budžeta.",
+    "submissionWindow": "Predlozi",
+    "votingWindow": "Glasanje",
+    "budget": "Budžet",
+    "statuses": {
+      "draft": "Nacrt",
+      "submission": "Predlozi otvoreni",
+      "review": "U razmatranju",
+      "voting": "Glasanje otvoreno",
+      "closed": "Glasanje zatvoreno",
+      "published": "Rezultati objavljeni"
     }
   }
 }

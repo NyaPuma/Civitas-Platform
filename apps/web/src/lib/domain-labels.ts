@@ -1,4 +1,5 @@
 import type {
+  BudgetCycleStatus,
   DocumentCategory,
   EventCategory,
   EventStatus,
@@ -179,6 +180,16 @@ export const eventStatusLabels = {
   archived: "events.statuses.archived",
 } as const satisfies Record<EventStatus, string>;
 
+/** Lifecycle of a participatory budget cycle. */
+export const cycleStatusLabels = {
+  draft: "participation.statuses.draft",
+  submission: "participation.statuses.submission",
+  review: "participation.statuses.review",
+  voting: "participation.statuses.voting",
+  closed: "participation.statuses.closed",
+  published: "participation.statuses.published",
+} as const satisfies Record<BudgetCycleStatus, string>;
+
 /** Review state of a completed assessment. */
 export const territorialAssessmentStatusLabels = {
   completed: "territorial.assessmentStatuses.completed",
@@ -243,6 +254,7 @@ export const domainLabels = {
   noticeStatus: noticeStatusLabels,
   eventCategory: eventCategoryLabels,
   eventStatus: eventStatusLabels,
+  cycleStatus: cycleStatusLabels,
   territorialAssessmentStatus: territorialAssessmentStatusLabels,
   territorialAnalysisStatus: territorialAnalysisStatusLabels,
   layerCategory: layerCategoryLabels,

@@ -96,7 +96,8 @@
     "alerts": "Brīdinājumi",
     "roads": "Ceļi",
     "suggest": "Ziņot par problēmu",
-    "services": "Pakalpojumi"
+    "services": "Pakalpojumi",
+    "participation": "Līdzdalība"
   },
   "home": {
     "unknownMunicipalityHint": "Šī adrese nav saistīta ar nevienu pašvaldību. Pārbaudiet URL vai sazinieties ar pašvaldības administratoru.",
@@ -726,6 +727,22 @@
         "title": "Finanses, nodokļi un vietējā ekonomika",
         "summary": "Vietējie nodokļi un nodevas, iepirkumi, uzņēmējdarbības atbalsts un vietējā tirdzniecība."
       }
+    }
+  },
+  "participation": {
+    "title": "Līdzdalības budžets",
+    "body": "Publicēti budžeta cikli, atvērti iedzīvotāju priekšlikumiem un balsīm.",
+    "empty": "Šobrīd neviens līdzdalības budžeta cikls nav publicēts.",
+    "submissionWindow": "Priekšlikumi",
+    "votingWindow": "Balsošana",
+    "budget": "Budžets",
+    "statuses": {
+      "draft": "Melnraksts",
+      "submission": "Priekšlikumi atvērti",
+      "review": "Tiek izskatīts",
+      "voting": "Balsošana atvērta",
+      "closed": "Balsošana slēgta",
+      "published": "Rezultāti publicēti"
     }
   }
 }

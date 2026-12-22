@@ -96,7 +96,8 @@
     "alerts": "Alertas",
     "roads": "Carreteras",
     "suggest": "Informar de un problema",
-    "services": "Servicios"
+    "services": "Servicios",
+    "participation": "Participación"
   },
   "home": {
     "unknownMunicipalityHint": "Esta dirección no está vinculada a ningún municipio. Compruebe la URL o contacte con su administrador municipal.",
@@ -726,6 +727,22 @@
         "title": "Finanzas, tasas y economía local",
         "summary": "Impuestos y tasas locales, contratación pública, apoyo a empresas y comercio local."
       }
+    }
+  },
+  "participation": {
+    "title": "Presupuestos participativos",
+    "body": "Ciclos presupuestarios publicados, abiertos a propuestas y votos de la ciudadanía.",
+    "empty": "Ahora mismo no hay ningún ciclo de presupuestos participativos publicado.",
+    "submissionWindow": "Propuestas",
+    "votingWindow": "Votación",
+    "budget": "Presupuesto",
+    "statuses": {
+      "draft": "Borrador",
+      "submission": "Propuestas abiertas",
+      "review": "En evaluación",
+      "voting": "Votación abierta",
+      "closed": "Votación cerrada",
+      "published": "Resultados publicados"
     }
   }
 }

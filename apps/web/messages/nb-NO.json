@@ -96,7 +96,8 @@
     "alerts": "Varsler",
     "roads": "Veier",
     "suggest": "Rapporter et problem",
-    "services": "Tjenester"
+    "services": "Tjenester",
+    "participation": "Medvirkning"
   },
   "home": {
     "unknownMunicipalityHint": "Denne adressen er ikke knyttet til noen kommune. Sjekk URL-en eller kontakt kommunens administrator.",
@@ -726,6 +727,22 @@
         "title": "Økonomi, skatt og lokal næring",
         "summary": "Lokale skatter og avgifter, anskaffelser, næringsstøtte og lokal handel."
       }
+    }
+  },
+  "participation": {
+    "title": "Medvirkningsbudsjett",
+    "body": "Publiserte budsjettrunder, åpne for innbyggernes forslag og stemmer.",
+    "empty": "Det er ingen publiserte runder av medvirkningsbudsjettet akkurat nå.",
+    "submissionWindow": "Forslag",
+    "votingWindow": "Avstemning",
+    "budget": "Budsjett",
+    "statuses": {
+      "draft": "Utkast",
+      "submission": "Forslag åpne",
+      "review": "Under vurdering",
+      "voting": "Avstemning åpen",
+      "closed": "Avstemning lukket",
+      "published": "Resultater publisert"
     }
   }
 }

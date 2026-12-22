@@ -96,7 +96,8 @@
     "alerts": "Riasztások",
     "roads": "Utak",
     "suggest": "Hiba bejelentése",
-    "services": "Szolgáltatások"
+    "services": "Szolgáltatások",
+    "participation": "Részvétel"
   },
   "home": {
     "unknownMunicipalityHint": "Ez a cím nincs önkormányzathoz társítva. Ellenőrizze az URL-t, vagy forduljon az önkormányzati adminisztrátorhoz.",
@@ -726,6 +727,22 @@
         "title": "Pénzügyek, adók és helyi gazdaság",
         "summary": "Helyi adók és díjak, közbeszerzés, vállalkozástámogatás és helyi kereskedelem."
       }
+    }
+  },
+  "participation": {
+    "title": "Részvételi költségvetés",
+    "body": "Közzétett költségvetési ciklusok, nyitva a lakossági javaslatok és szavazatok előtt.",
+    "empty": "Jelenleg nincs közzétett részvételi költségvetési ciklus.",
+    "submissionWindow": "Javaslatok",
+    "votingWindow": "Szavazás",
+    "budget": "Költségvetés",
+    "statuses": {
+      "draft": "Piszkozat",
+      "submission": "Javaslatok nyitva",
+      "review": "Értékelés alatt",
+      "voting": "Szavazás nyitva",
+      "closed": "Szavazás lezárva",
+      "published": "Eredmények közzétéve"
     }
   }
 }

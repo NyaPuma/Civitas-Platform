@@ -7,12 +7,15 @@ import {
   createTokenVerifier,
   type TokenVerifier,
 } from "@civitas/service-kit";
+import { createHostResolver, type TenantResolver } from "@civitas/tenancy";
 import type { ParticipationConfig } from "./config.ts";
 import { registerParticipationRoutes } from "./routes/participation.ts";
+import { registerPublicRoutes } from "./routes/public.ts";
 
 export interface ParticipationAppOptions {
   config: ParticipationConfig;
   databaseUrl?: string;
+  resolveTenant?: TenantResolver;
   logLevel?: string;
 }
 
@@ -72,6 +75,12 @@ export async function buildParticipationApp(
   });
 
   registerParticipationRoutes(app, { pool, verifyToken });
+  registerPublicRoutes(app, {
+    pool,
+    resolveTenant:
+      options.resolveTenant ?? createHostResolver(config.identityUrl),
+    trustProxy: config.trustProxy,
+  });
 
   return { app, pool, verifyToken };
 }

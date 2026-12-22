@@ -96,7 +96,8 @@
     "alerts": "Peringatan",
     "roads": "Jalan",
     "suggest": "Laporkan masalah",
-    "services": "Layanan"
+    "services": "Layanan",
+    "participation": "Partisipasi"
   },
   "home": {
     "unknownMunicipalityHint": "Alamat ini tidak tertaut ke kota mana pun. Periksa URL atau hubungi administrator kota Anda.",
@@ -726,6 +727,22 @@
         "title": "Keuangan, pajak, dan ekonomi lokal",
         "summary": "Pajak dan retribusi daerah, pengadaan, dukungan usaha, dan perdagangan lokal."
       }
+    }
+  },
+  "participation": {
+    "title": "Anggaran partisipatif",
+    "body": "Siklus anggaran terbitan, terbuka untuk usulan dan suara warga.",
+    "empty": "Saat ini belum ada siklus anggaran partisipatif yang diterbitkan.",
+    "submissionWindow": "Usulan",
+    "votingWindow": "Pemungutan suara",
+    "budget": "Anggaran",
+    "statuses": {
+      "draft": "Draf",
+      "submission": "Usulan dibuka",
+      "review": "Sedang ditinjau",
+      "voting": "Pemungutan suara dibuka",
+      "closed": "Pemungutan suara ditutup",
+      "published": "Hasil diterbitkan"
     }
   }
 }

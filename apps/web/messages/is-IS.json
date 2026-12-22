@@ -96,7 +96,8 @@
     "alerts": "Viðvaranir",
     "roads": "Vegir",
     "suggest": "Tilkynna vandamál",
-    "services": "Þjónusta"
+    "services": "Þjónusta",
+    "participation": "Þátttaka"
   },
   "home": {
     "unknownMunicipalityHint": "Þetta veffang er ekki tengt sveitarfélagi. Athugaðu slóðina eða hafðu samband við stjórnanda sveitarfélagsins.",
@@ -726,6 +727,22 @@
         "title": "Fjármál, skattar og staðbundið atvinnulíf",
         "summary": "Staðbundnir skattar og gjöld, innkaup, stuðningur við fyrirtæki og staðbundin viðskipti."
       }
+    }
+  },
+  "participation": {
+    "title": "Þátttökufjárhagsáætlun",
+    "body": "Birtar fjárhagslotur opnar fyrir tillögum og atkvæðum borgara.",
+    "empty": "Engin lota þátttökufjárhagsáætlunar er birt núna.",
+    "submissionWindow": "Tillögur",
+    "votingWindow": "Atkvæðagreiðsla",
+    "budget": "Fjárhagsáætlun",
+    "statuses": {
+      "draft": "Drög",
+      "submission": "Tillögur opnar",
+      "review": "Í mati",
+      "voting": "Atkvæðagreiðsla opin",
+      "closed": "Atkvæðagreiðslu lokað",
+      "published": "Niðurstöður birtar"
     }
   }
 }

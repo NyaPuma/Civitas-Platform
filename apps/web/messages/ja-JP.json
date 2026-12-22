@@ -96,7 +96,8 @@
     "alerts": "警報",
     "roads": "道路",
     "suggest": "問題を報告",
-    "services": "サービス"
+    "services": "サービス",
+    "participation": "参加"
   },
   "home": {
     "unknownMunicipalityHint": "このアドレスはどの自治体にも紐付けられていません。URL を確認するか、自治体の管理者に連絡してください。",
@@ -726,6 +727,22 @@
         "title": "財政、税、地域経済",
         "summary": "地方税と手数料、公共調達、企業支援、地域商業。"
       }
+    }
+  },
+  "participation": {
+    "title": "参加型予算",
+    "body": "市民の提案と投票に開かれた、公開済みの予算サイクル。",
+    "empty": "現在、参加型予算のサイクルは公開されていません。",
+    "submissionWindow": "提案",
+    "votingWindow": "投票",
+    "budget": "予算",
+    "statuses": {
+      "draft": "下書き",
+      "submission": "提案受付中",
+      "review": "審査中",
+      "voting": "投票受付中",
+      "closed": "投票終了",
+      "published": "結果公開済み"
     }
   }
 }

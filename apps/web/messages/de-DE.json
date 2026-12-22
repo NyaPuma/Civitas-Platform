@@ -96,7 +96,8 @@
     "alerts": "Warnungen",
     "roads": "Straßen",
     "suggest": "Ein Problem melden",
-    "services": "Leistungen"
+    "services": "Leistungen",
+    "participation": "Beteiligung"
   },
   "home": {
     "unknownMunicipalityHint": "Diese Adresse ist keiner Kommune zugeordnet. Prüfen Sie die URL oder wenden Sie sich an Ihre Kommunalverwaltung.",
@@ -726,6 +727,22 @@
         "title": "Finanzen, Steuern und lokale Wirtschaft",
         "summary": "Lokale Steuern und Gebühren, Beschaffung, Wirtschaftsförderung und lokaler Handel."
       }
+    }
+  },
+  "participation": {
+    "title": "Bürgerhaushalt",
+    "body": "Veröffentlichte Haushaltszyklen, offen für Vorschläge und Stimmen der Bürgerschaft.",
+    "empty": "Derzeit ist kein Zyklus des Bürgerhaushalts veröffentlicht.",
+    "submissionWindow": "Vorschläge",
+    "votingWindow": "Abstimmung",
+    "budget": "Haushalt",
+    "statuses": {
+      "draft": "Entwurf",
+      "submission": "Vorschläge offen",
+      "review": "In Prüfung",
+      "voting": "Abstimmung offen",
+      "closed": "Abstimmung geschlossen",
+      "published": "Ergebnisse veröffentlicht"
     }
   }
 }

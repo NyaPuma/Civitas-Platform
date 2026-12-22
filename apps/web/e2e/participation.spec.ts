@@ -1,0 +1,105 @@
+/**
+ * The citizen participation portal against the real local stack. A staff
+ * administrator creates one draft and one published cycle through the
+ * participation API; the citizen (signed out) must see only the published one,
+ * with its dates and budget, and never the draft.
+ * Requires: infra up, migrations + seed applied, `npm run dev` running.
+ */
+import { expect, test, type APIRequestContext } from "@playwright/test";
+import { login } from "./auth";
+
+const HOST = "http://riverton.localhost:3000";
+const SERVICE = process.env.PARTICIPATION_URL ?? "http://127.0.0.1:4008";
+
+const cycleWindow = {
+  year: 2027,
+  budgetCents: 10_000_000,
+  minProposalCents: 100_000,
+  maxProposalCents: 500_000,
+  submissionOpensAt: "2027-01-01T00:00:00.000Z",
+  submissionClosesAt: "2027-02-01T00:00:00.000Z",
+  reviewClosesAt: "2027-02-15T00:00:00.000Z",
+  votingOpensAt: "2027-03-01T00:00:00.000Z",
+  votingClosesAt: "2027-03-31T00:00:00.000Z",
+};
+
+async function createCycle(
+  request: APIRequestContext,
+  token: string,
+  name: string,
+): Promise<{ id: string; version: number }> {
+  const response = await request.post(`${SERVICE}/participation/cycles`, {
+    headers: { authorization: `Bearer ${token}` },
+    data: { name, description: "Orçamento participativo", ...cycleWindow },
+  });
+  expect(response.status()).toBe(201);
+  return (await response.json()) as { id: string; version: number };
+}
+
+test("a citizen discovers a published cycle and never sees a draft", async ({
+  page,
+  request,
+}) => {
+  await login(page, "admin@riverton.test", "riverton.localhost");
+  const token = (await page.context().cookies()).find(
+    (cookie) => cookie.name === "civitas_access",
+  )?.value;
+  expect(token).toBeTruthy();
+
+  const stamp = Date.now();
+  const publishedName = `OP E2E ${stamp}`;
+  const draftName = `Draft E2E ${stamp}`;
+  const published = await createCycle(request, token!, publishedName);
+  await createCycle(request, token!, draftName);
+  const transition = await request.post(
+    `${SERVICE}/participation/cycles/${published.id}/transition`,
+    {
+      headers: { authorization: `Bearer ${token}` },
+      data: { action: "publish", expectedVersion: published.version },
+    },
+  );
+  expect(transition.status()).toBe(200);
+
+  // The citizen is anonymous and reads in en-GB.
+  await page.context().clearCookies();
+  await page.context().addCookies([
+    { name: "civitas_locale", value: "en-GB", url: HOST },
+  ]);
+  await page.goto(`${HOST}/participation`);
+  await expect(
+    page.getByRole("heading", { name: "Participatory budgeting" }),
+  ).toBeVisible();
+
+  const cycleLink = page.getByRole("link", { name: publishedName, exact: true });
+  await expect(cycleLink).toBeVisible();
+  await expect(page.getByText(draftName)).toHaveCount(0);
+  await expect(page.getByText(/draft/i)).toHaveCount(0);
+
+  await cycleLink.click();
+  await expect(
+    page.getByRole("heading", { name: publishedName }),
+  ).toBeVisible();
+  const budget = new Intl.NumberFormat("en-GB", {
+    style: "currency",
+    currency: "EUR",
+  }).format(cycleWindow.budgetCents / 100);
+  await expect(page.getByText(budget, { exact: false })).toBeVisible();
+  const submissionDate = new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  }).format(new Date(cycleWindow.submissionOpensAt));
+  await expect(page.getByText(submissionDate, { exact: false })).toBeVisible();
+  await expect(page.getByRole("complementary", { name: /participat/i })).toBeVisible();
+  await expect(page.getByText(/draft/i)).toHaveCount(0);
+
+  // Phone width keeps both records usable without horizontal overflow.
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const path of ["/participation", `/participation/${published.id}`]) {
+    await page.goto(`${HOST}${path}`);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
+    expect(overflow, path).toBeLessThanOrEqual(1);
+  }
+});

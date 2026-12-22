@@ -96,7 +96,8 @@
     "alerts": "Xəbərdarlıqlar",
     "roads": "Yollar",
     "suggest": "Problemi bildirin",
-    "services": "Xidmətlər"
+    "services": "Xidmətlər",
+    "participation": "İştirak"
   },
   "home": {
     "unknownMunicipalityHint": "Bu ünvan heç bir bələdiyyəyə bağlı deyil. URL-i yoxlayın və ya bələdiyyə administratorunuzla əlaqə saxlayın.",
@@ -726,6 +727,22 @@
         "title": "Maliyyə, vergilər və yerli iqtisadiyyat",
         "summary": "Yerli vergilər və rüsumlar, satınalmalar, biznesin dəstəyi və yerli ticarət."
       }
+    }
+  },
+  "participation": {
+    "title": "İştirakçı büdcə",
+    "body": "Vətəndaş təklifləri və səslərinə açıq dərc edilmiş büdcə dövrləri.",
+    "empty": "Hazırda iştirakçı büdcə dövrü dərc edilməyib.",
+    "submissionWindow": "Təkliflər",
+    "votingWindow": "Səsvermə",
+    "budget": "Büdcə",
+    "statuses": {
+      "draft": "Qaralama",
+      "submission": "Təkliflər açıqdır",
+      "review": "Baxılır",
+      "voting": "Səsvermə açıqdır",
+      "closed": "Səsvermə bağlanıb",
+      "published": "Nəticələr dərc edilib"
     }
   }
 }

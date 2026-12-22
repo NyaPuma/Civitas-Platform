@@ -96,7 +96,8 @@
     "alerts": "Alertes",
     "roads": "Routes",
     "suggest": "Signaler un problème",
-    "services": "Services"
+    "services": "Services",
+    "participation": "Participation"
   },
   "home": {
     "unknownMunicipalityHint": "Cette adresse n'est associée à aucune municipalité. Vérifiez l'URL ou contactez votre administrateur municipal.",
@@ -726,6 +727,22 @@
         "title": "Finances, taxes et économie locale",
         "summary": "Taxes et redevances locales, marchés publics, aide aux entreprises et commerce local."
       }
+    }
+  },
+  "participation": {
+    "title": "Budget participatif",
+    "body": "Cycles budgétaires publiés, ouverts aux propositions et aux votes des citoyens.",
+    "empty": "Aucun cycle de budget participatif n'est publié pour le moment.",
+    "submissionWindow": "Propositions",
+    "votingWindow": "Vote",
+    "budget": "Budget",
+    "statuses": {
+      "draft": "Brouillon",
+      "submission": "Propositions ouvertes",
+      "review": "En évaluation",
+      "voting": "Vote ouvert",
+      "closed": "Vote clos",
+      "published": "Résultats publiés"
     }
   }
 }

@@ -96,7 +96,8 @@
     "alerts": "Alerte",
     "roads": "Drumuri",
     "suggest": "Raportează o problemă",
-    "services": "Servicii"
+    "services": "Servicii",
+    "participation": "Participare"
   },
   "home": {
     "unknownMunicipalityHint": "Această adresă nu este asociată unui municipiu. Verificați URL-ul sau contactați administratorul municipiului.",
@@ -726,6 +727,22 @@
         "title": "Finanțe, taxe și economia locală",
         "summary": "Taxe și impozite locale, achiziții publice, sprijin pentru afaceri și comerț local."
       }
+    }
+  },
+  "participation": {
+    "title": "Buget participativ",
+    "body": "Cicluri bugetare publicate, deschise propunerilor și voturilor cetățenilor.",
+    "empty": "Momentan nu este publicat niciun ciclu al bugetului participativ.",
+    "submissionWindow": "Propuneri",
+    "votingWindow": "Votare",
+    "budget": "Buget",
+    "statuses": {
+      "draft": "Ciornă",
+      "submission": "Propunerile sunt deschise",
+      "review": "În evaluare",
+      "voting": "Votarea este deschisă",
+      "closed": "Votarea s-a închis",
+      "published": "Rezultatele au fost publicate"
     }
   }
 }

@@ -96,7 +96,8 @@
     "alerts": "警报",
     "roads": "道路",
     "suggest": "报告问题",
-    "services": "服务"
+    "services": "服务",
+    "participation": "参与"
   },
   "home": {
     "unknownMunicipalityHint": "此地址未关联到任何市镇。请检查 URL 或联系您的市政管理员。",
@@ -726,6 +727,22 @@
         "title": "财政、税收与地方经济",
         "summary": "地方税费、公共采购、企业支持和本地商业。"
       }
+    }
+  },
+  "participation": {
+    "title": "参与式预算",
+    "body": "已发布的预算周期，向市民的建议和投票开放。",
+    "empty": "目前没有已发布的参与式预算周期。",
+    "submissionWindow": "建议",
+    "votingWindow": "投票",
+    "budget": "预算",
+    "statuses": {
+      "draft": "草稿",
+      "submission": "建议开放中",
+      "review": "审核中",
+      "voting": "投票开放中",
+      "closed": "投票已结束",
+      "published": "结果已公布"
     }
   }
 }

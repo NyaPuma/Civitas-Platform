@@ -279,6 +279,7 @@ services:
       PORT: "4008"
       PARTICIPATION_DATABASE_URL: postgres://civitas_app:${CIVITAS_DB_PASSWORD:-civitas_dev_only}@postgres:5432/civitas_participation
       AUTH_PUBLIC_KEY_BASE64: ${AUTH_PUBLIC_KEY_BASE64:?Run npm run keys:generate}
+      IDENTITY_URL: http://identity:4001
       REDIS_URL: redis://redis:6379
       TRUST_PROXY: "true"
     ports:
@@ -308,6 +309,7 @@ services:
       GEOSPATIAL_URL: http://geospatial:4005
       CONTENT_URL: http://content:4006
       DOCUMENTS_URL: http://documents:4007
+      PARTICIPATION_URL: http://participation:4008
       REALTIME_PORT: "4003"
     ports:
       - "127.0.0.1:3000:3000"

@@ -1,10 +1,11 @@
 import type { Pool } from "@civitas/db";
-import { withTenantTransaction } from "@civitas/db";
+import { SYSTEM_ACTOR_ID, withTenantTransaction } from "@civitas/db";
 import type {
   BudgetCycle,
   BudgetCycleStatus,
   CreateBudgetCycleRequest,
   CycleTransitionAction,
+  PublicBudgetCycle,
   UpdateBudgetCycleRequest,
 } from "@civitas/contracts";
 import { nextCycleStatus, validateCycleWindow } from "@civitas/contracts";
@@ -91,6 +92,84 @@ export async function listBudgetCycles(
     );
     return result.rows.map(mapCycle);
   });
+}
+
+interface PublicBudgetCycleRow {
+  id: string;
+  name: string;
+  description: string | null;
+  year: number;
+  budget_cents: string;
+  submission_opens_at: Date;
+  submission_closes_at: Date;
+  voting_opens_at: Date;
+  voting_closes_at: Date;
+  status: PublicBudgetCycle["status"];
+}
+
+const PUBLIC_COLUMNS = `id, name, description, year, budget_cents,
+                        submission_opens_at, submission_closes_at,
+                        voting_opens_at, voting_closes_at, status`;
+
+function mapPublicCycle(row: PublicBudgetCycleRow): PublicBudgetCycle {
+  return {
+    id: row.id,
+    name: row.name,
+    description: row.description,
+    year: row.year,
+    budgetCents: Number(row.budget_cents),
+    submissionOpensAt: row.submission_opens_at.toISOString(),
+    submissionClosesAt: row.submission_closes_at.toISOString(),
+    votingOpensAt: row.voting_opens_at.toISOString(),
+    votingClosesAt: row.voting_closes_at.toISOString(),
+    status: row.status,
+  };
+}
+
+/**
+ * Public read path: the tenant comes from the verified host only. Draft cycles
+ * are staff-only, so they are filtered in SQL, not in the browser.
+ */
+export async function listPublicBudgetCycles(
+  pool: Pool,
+  tenantId: string,
+): Promise<PublicBudgetCycle[]> {
+  return withTenantTransaction(
+    pool,
+    { tenantId, actorId: SYSTEM_ACTOR_ID },
+    async (client) => {
+      const result = await client.query<PublicBudgetCycleRow>(
+        `SELECT ${PUBLIC_COLUMNS} FROM budget_cycles
+         WHERE tenant_id = $1 AND status <> 'draft'
+         ORDER BY year DESC, submission_opens_at DESC, id
+         LIMIT 100`,
+        [tenantId],
+      );
+      return result.rows.map(mapPublicCycle);
+    },
+  );
+}
+
+/** Public read path for one cycle; drafts and other tenants' cycles 404. */
+export async function getPublicBudgetCycle(
+  pool: Pool,
+  tenantId: string,
+  id: string,
+): Promise<PublicBudgetCycle> {
+  return withTenantTransaction(
+    pool,
+    { tenantId, actorId: SYSTEM_ACTOR_ID },
+    async (client) => {
+      const result = await client.query<PublicBudgetCycleRow>(
+        `SELECT ${PUBLIC_COLUMNS} FROM budget_cycles
+         WHERE id = $1 AND tenant_id = $2 AND status <> 'draft'`,
+        [id, tenantId],
+      );
+      const row = result.rows[0];
+      if (!row) throw new NotFoundError("Budget cycle not found");
+      return mapPublicCycle(row);
+    },
+  );
 }
 
 export async function getBudgetCycle(

@@ -96,7 +96,8 @@
     "alerts": "Upozornenia",
     "roads": "Cesty",
     "suggest": "Nahlásiť problém",
-    "services": "Služby"
+    "services": "Služby",
+    "participation": "Participácia"
   },
   "home": {
     "unknownMunicipalityHint": "Táto adresa nie je prepojená so žiadnou obcou. Skontrolujte URL alebo kontaktujte správcu obce.",
@@ -726,6 +727,22 @@
         "title": "Financie, dane a miestna ekonomika",
         "summary": "Miestne dane a poplatky, verejné obstarávanie, podpora podnikania a miestny obchod."
       }
+    }
+  },
+  "participation": {
+    "title": "Participatívny rozpočet",
+    "body": "Zverejnené rozpočtové cykly otvorené návrhom a hlasom občanov.",
+    "empty": "Momentálne nie je zverejnený žiadny cyklus participatívneho rozpočtu.",
+    "submissionWindow": "Návrhy",
+    "votingWindow": "Hlasovanie",
+    "budget": "Rozpočet",
+    "statuses": {
+      "draft": "Koncept",
+      "submission": "Návrhy otvorené",
+      "review": "V posudzovaní",
+      "voting": "Hlasovanie otvorené",
+      "closed": "Hlasovanie uzavreté",
+      "published": "Výsledky zverejnené"
     }
   }
 }

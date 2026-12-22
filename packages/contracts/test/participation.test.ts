@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   BUDGET_CYCLE_STATUSES,
   nextCycleStatus,
+  publicBudgetCycleSchema,
   validateCycleWindow,
 } from "../src/participation.ts";
 import { PARTICIPATION_PERMISSIONS, permissionsForRole } from "../src/roles.ts";
@@ -52,6 +53,37 @@ describe("participation cycles", () => {
         votingClosesAt: "2026-03-31T00:00:00.000Z",
       }),
     ).toEqual([]);
+  });
+});
+
+describe("public participation projection", () => {
+  const cycle = {
+    id: "6f9619ff-8b86-4d01-b42d-00cf4fc964ff",
+    name: "OP 2027",
+    description: "Orçamento participativo",
+    year: 2027,
+    budgetCents: 10_000_000,
+    submissionOpensAt: "2027-01-01T00:00:00.000Z",
+    submissionClosesAt: "2027-02-01T00:00:00.000Z",
+    votingOpensAt: "2027-03-01T00:00:00.000Z",
+    votingClosesAt: "2027-03-31T00:00:00.000Z",
+    status: "submission",
+  };
+
+  it("accepts a published cycle and drops fields that are not public", () => {
+    const parsed = publicBudgetCycleSchema.parse({
+      ...cycle,
+      version: 3,
+      createdBy: "6f9619ff-8b86-4d01-b42d-00cf4fc964ff",
+      internalNotes: "assessor only",
+    });
+    expect(parsed).toEqual(cycle);
+  });
+
+  it("never accepts a draft cycle as public", () => {
+    expect(
+      publicBudgetCycleSchema.safeParse({ ...cycle, status: "draft" }).success,
+    ).toBe(false);
   });
 });
 

@@ -2,6 +2,7 @@ import path from "node:path";
 import { randomUUID } from "node:crypto";
 import pg from "pg";
 import { runMigrations } from "@civitas/db";
+import type { TenantResolver } from "@civitas/tenancy";
 import { createTestKeys, tenantToken, type TestKeys } from "@civitas/testing";
 import { buildParticipationApp, type ParticipationApp } from "../src/app.ts";
 
@@ -43,7 +44,10 @@ export interface ParticipationTestApp {
 }
 
 export async function createParticipationTestApp(
-  options: { rateLimitPerMinute?: number } = {},
+  options: {
+    rateLimitPerMinute?: number;
+    resolveTenant?: TenantResolver;
+  } = {},
 ): Promise<ParticipationTestApp> {
   const keys = await createTestKeys();
   const alpha = newTenantFixture();
@@ -53,10 +57,12 @@ export async function createParticipationTestApp(
       port: 0,
       databaseUrl: databaseUrl!,
       publicKeyBase64: keys.publicKeyBase64,
+      identityUrl: process.env.IDENTITY_URL ?? "http://127.0.0.1:4001",
       trustProxy: true,
       rateLimitPerMinute: options.rateLimitPerMinute ?? 600,
       redisUrl: process.env.REDIS_URL ?? "redis://127.0.0.1:6379",
     },
+    ...(options.resolveTenant ? { resolveTenant: options.resolveTenant } : {}),
     logLevel: "silent",
   });
   return { built, keys, alpha, beta };

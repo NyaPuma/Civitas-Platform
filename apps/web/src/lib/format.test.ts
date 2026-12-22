@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   formatArea,
+  formatCurrency,
   formatDate,
   formatDateTime,
   formatNumber,
@@ -19,6 +20,14 @@ describe("format helpers", () => {
   it("formats numbers with the locale decimal separator", () => {
     expect(formatNumber("de-DE", 1234.5)).toContain(",");
     expect(formatNumber("de-DE", 1234.5)).not.toContain(".5");
+  });
+
+  it("formats cents as a locale-aware euro amount", () => {
+    expect(formatCurrency("en-GB", 10_000_000)).toContain("100,000.00");
+    expect(formatCurrency("pt-PT", 10_000_000)).toContain("100");
+    expect(formatCurrency("pt-PT", 10_000_000)).not.toBe(
+      formatCurrency("en-GB", 10_000_000),
+    );
   });
 
   it("formats areas in square metres", () => {

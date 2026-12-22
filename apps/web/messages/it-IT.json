@@ -96,7 +96,8 @@
     "alerts": "Allerte",
     "roads": "Strade",
     "suggest": "Segnala un problema",
-    "services": "Servizi"
+    "services": "Servizi",
+    "participation": "Partecipazione"
   },
   "home": {
     "unknownMunicipalityHint": "Questo indirizzo non è collegato a un comune. Controlla l'URL o contatta l'amministratore comunale.",
@@ -726,6 +727,22 @@
         "title": "Finanze, tasse ed economia locale",
         "summary": "Tributi e tariffe locali, appalti, sostegno alle imprese e commercio locale."
       }
+    }
+  },
+  "participation": {
+    "title": "Bilancio partecipativo",
+    "body": "Cicli di bilancio pubblicati, aperti a proposte e voti dei cittadini.",
+    "empty": "Al momento non è pubblicato alcun ciclo di bilancio partecipativo.",
+    "submissionWindow": "Proposte",
+    "votingWindow": "Votazione",
+    "budget": "Bilancio",
+    "statuses": {
+      "draft": "Bozza",
+      "submission": "Proposte aperte",
+      "review": "In valutazione",
+      "voting": "Votazione aperta",
+      "closed": "Votazione chiusa",
+      "published": "Risultati pubblicati"
     }
   }
 }

@@ -96,7 +96,8 @@
     "alerts": "Njoftime",
     "roads": "Rrugë",
     "suggest": "Raporto një problem",
-    "services": "Shërbimet"
+    "services": "Shërbimet",
+    "participation": "Pjesëmarrje"
   },
   "home": {
     "unknownMunicipalityHint": "Kjo adresë nuk është e lidhur me ndonjë bashki. Kontrolloni URL-në ose kontaktoni administratorin e bashkisë.",
@@ -726,6 +727,22 @@
         "title": "Financat, taksat dhe ekonomia lokale",
         "summary": "Taksat dhe tarifat lokale, prokurimet, mbështetja e biznesit dhe tregtia lokale."
       }
+    }
+  },
+  "participation": {
+    "title": "Buxheti pjesëmarrës",
+    "body": "Cikle buxhetore të botuara, të hapura për propozimet dhe votat e qytetarëve.",
+    "empty": "Aktualisht nuk është botuar asnjë cikël i buxhetit pjesëmarrës.",
+    "submissionWindow": "Propozime",
+    "votingWindow": "Votim",
+    "budget": "Buxhet",
+    "statuses": {
+      "draft": "Skicë",
+      "submission": "Propozimet janë të hapura",
+      "review": "Në shqyrtim",
+      "voting": "Votimi është i hapur",
+      "closed": "Votimi është mbyllur",
+      "published": "Rezultatet janë botuar"
     }
   }
 }

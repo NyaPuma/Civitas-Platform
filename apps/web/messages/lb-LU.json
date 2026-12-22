@@ -96,7 +96,8 @@
     "alerts": "Warnungen",
     "roads": "Stroossen",
     "suggest": "E Problem mellen",
-    "services": "Servicer"
+    "services": "Servicer",
+    "participation": "Beteiligung"
   },
   "home": {
     "unknownMunicipalityHint": "Dës Adress ass net mat enger Gemeng verbonnen. Iwwerpréift d'URL oder kontaktéiert Ären kommunale Administrateur.",
@@ -726,6 +727,22 @@
         "title": "Finanzen, Steieren a lokal Economie",
         "summary": "Lokal Steieren a Gebühren, ëffentlech Beschafung, Betribsënnerstëtzung a lokalen Handel."
       }
+    }
+  },
+  "participation": {
+    "title": "Partizipativen Budget",
+    "body": "Veröffentlicht Budgetszyklusen, op fir Biergervirschléi an Ofstëmmungen.",
+    "empty": "Et ass de Moment kee Zyklus vum partizipativen Budget veröffentlicht.",
+    "submissionWindow": "Virschléi",
+    "votingWindow": "Ofstëmmung",
+    "budget": "Budget",
+    "statuses": {
+      "draft": "Entworf",
+      "submission": "Virschléi op",
+      "review": "An der Bewäertung",
+      "voting": "Ofstëmmung op",
+      "closed": "Ofstëmmung zou",
+      "published": "Resultater veröffentlicht"
     }
   }
 }

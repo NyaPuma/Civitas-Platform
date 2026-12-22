@@ -96,7 +96,8 @@
     "alerts": "警報",
     "roads": "道路",
     "suggest": "回報問題",
-    "services": "服務"
+    "services": "服務",
+    "participation": "參與"
   },
   "home": {
     "unknownMunicipalityHint": "此網址未連結至任何市鎮。請檢查 URL 或聯絡您的市政管理員。",
@@ -726,6 +727,22 @@
         "title": "財政、稅收與地方經濟",
         "summary": "地方稅費、公共採購、企業支持和本地商業。"
       }
+    }
+  },
+  "participation": {
+    "title": "參與式預算",
+    "body": "已發布的預算週期，開放市民提案與投票。",
+    "empty": "目前沒有已發布的參與式預算週期。",
+    "submissionWindow": "提案",
+    "votingWindow": "投票",
+    "budget": "預算",
+    "statuses": {
+      "draft": "草稿",
+      "submission": "提案開放中",
+      "review": "審查中",
+      "voting": "投票開放中",
+      "closed": "投票已結束",
+      "published": "結果已公布"
     }
   }
 }

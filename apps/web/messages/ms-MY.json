@@ -96,7 +96,8 @@
     "alerts": "Amaran",
     "roads": "Jalan",
     "suggest": "Laporkan masalah",
-    "services": "Perkhidmatan"
+    "services": "Perkhidmatan",
+    "participation": "Penyertaan"
   },
   "home": {
     "unknownMunicipalityHint": "Alamat ini tidak dikaitkan dengan mana-mana perbandaran. Semak URL atau hubungi pentadbir perbandaran anda.",
@@ -726,6 +727,22 @@
         "title": "Kewangan, cukai dan ekonomi tempatan",
         "summary": "Cukai dan fi tempatan, perolehan, sokongan perniagaan dan perdagangan tempatan."
       }
+    }
+  },
+  "participation": {
+    "title": "Bajet penyertaan",
+    "body": "Kitaran bajet yang diterbitkan, terbuka kepada cadangan dan undian warga.",
+    "empty": "Tiada kitaran bajet penyertaan diterbitkan sekarang.",
+    "submissionWindow": "Cadangan",
+    "votingWindow": "Pengundian",
+    "budget": "Bajet",
+    "statuses": {
+      "draft": "Draf",
+      "submission": "Cadangan dibuka",
+      "review": "Dalam semakan",
+      "voting": "Pengundian dibuka",
+      "closed": "Pengundian ditutup",
+      "published": "Keputusan diterbitkan"
     }
   }
 }

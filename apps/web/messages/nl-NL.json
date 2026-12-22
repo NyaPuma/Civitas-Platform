@@ -96,7 +96,8 @@
     "alerts": "Waarschuwingen",
     "roads": "Wegen",
     "suggest": "Probleem melden",
-    "services": "Diensten"
+    "services": "Diensten",
+    "participation": "Participatie"
   },
   "home": {
     "unknownMunicipalityHint": "Dit adres is niet gekoppeld aan een gemeente. Controleer de URL of neem contact op met uw gemeentelijke beheerder.",
@@ -726,6 +727,22 @@
         "title": "Financiën, belastingen en lokale economie",
         "summary": "Lokale belastingen en heffingen, aanbestedingen, ondernemerssteun en lokale handel."
       }
+    }
+  },
+  "participation": {
+    "title": "Participatieve begroting",
+    "body": "Gepubliceerde begrotingsrondes, open voor voorstellen en stemmen van inwoners.",
+    "empty": "Er is momenteel geen ronde van de participatieve begroting gepubliceerd.",
+    "submissionWindow": "Voorstellen",
+    "votingWindow": "Stemming",
+    "budget": "Begroting",
+    "statuses": {
+      "draft": "Concept",
+      "submission": "Voorstellen open",
+      "review": "In beoordeling",
+      "voting": "Stemming open",
+      "closed": "Stemming gesloten",
+      "published": "Resultaten gepubliceerd"
     }
   }
 }

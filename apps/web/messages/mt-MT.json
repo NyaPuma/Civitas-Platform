@@ -96,7 +96,8 @@
     "alerts": "Twissijiet",
     "roads": "Triqat",
     "suggest": "Irrapporta problema",
-    "services": "Servizzi"
+    "services": "Servizzi",
+    "participation": "Parteċipazzjoni"
   },
   "home": {
     "unknownMunicipalityHint": "Dan l-indirizz mhuwiex marbut ma' muniċipalità. Iċċekkja l-URL jew ikkuntattja lill-amministratur muniċipali tiegħek.",
@@ -726,6 +727,22 @@
         "title": "Finanzi, taxxi u ekonomija lokali",
         "summary": "Taxxi u miżati lokali, akkwist, appoġġ għan-negozju u kummerċ lokali."
       }
+    }
+  },
+  "participation": {
+    "title": "Baġit parteċipattiv",
+    "body": "Ċikli tal-baġit ippubblikati, miftuħa għall-proposti u l-voti taċ-ċittadini.",
+    "empty": "Bħalissa m'hemm l-ebda ċiklu tal-baġit parteċipattiv ippubblikat.",
+    "submissionWindow": "Proposti",
+    "votingWindow": "Votazzjoni",
+    "budget": "Baġit",
+    "statuses": {
+      "draft": "Abbozz",
+      "submission": "Il-proposti miftuħa",
+      "review": "Taħt reviżjoni",
+      "voting": "Il-votazzjoni miftuħa",
+      "closed": "Il-votazzjoni magħluqa",
+      "published": "Ir-riżultati ppubblikati"
     }
   }
 }

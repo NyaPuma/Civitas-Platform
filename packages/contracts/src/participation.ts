@@ -105,6 +105,46 @@ export function validateCycleWindow(input: CycleWindowInput): string[] {
   return errors;
 }
 
+/**
+ * Statuses a cycle can have once it is publicly visible. `draft` is staff-only
+ * and must never cross the public boundary.
+ */
+export const PUBLIC_BUDGET_CYCLE_STATUSES = [
+  "submission",
+  "review",
+  "voting",
+  "closed",
+  "published",
+] as const;
+export type PublicBudgetCycleStatus =
+  (typeof PUBLIC_BUDGET_CYCLE_STATUSES)[number];
+
+/**
+ * The citizen-facing projection of a cycle: scheduling and budget only. Staff
+ * fields (author, version, timestamps) are never part of it.
+ */
+export const publicBudgetCycleSchema = z.object({
+  id: z.string().uuid(),
+  name: z.string(),
+  description: z.string().nullable(),
+  year: z.number().int(),
+  budgetCents: z.number().int().positive(),
+  submissionOpensAt: z.string(),
+  submissionClosesAt: z.string(),
+  votingOpensAt: z.string(),
+  votingClosesAt: z.string(),
+  status: z.enum(PUBLIC_BUDGET_CYCLE_STATUSES),
+});
+export type PublicBudgetCycle = z.infer<typeof publicBudgetCycleSchema>;
+
+export const listPublicBudgetCyclesResponseSchema = z.object({
+  tenantName: z.string(),
+  items: z.array(publicBudgetCycleSchema),
+});
+export type ListPublicBudgetCyclesResponse = z.infer<
+  typeof listPublicBudgetCyclesResponseSchema
+>;
+
 const isoDateTime = z.string().datetime();
 
 export const budgetCycleSchema = z.object({

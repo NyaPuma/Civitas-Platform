@@ -96,7 +96,8 @@
     "alerts": "Varningar",
     "roads": "Vägar",
     "suggest": "Rapportera ett problem",
-    "services": "Tjänster"
+    "services": "Tjänster",
+    "participation": "Delaktighet"
   },
   "home": {
     "unknownMunicipalityHint": "Den här adressen är inte kopplad till en kommun. Kontrollera webbadressen eller kontakta kommunens administratör.",
@@ -726,6 +727,22 @@
         "title": "Ekonomi, skatter och lokalt näringsliv",
         "summary": "Lokala skatter och avgifter, upphandling, företagsstöd och lokal handel."
       }
+    }
+  },
+  "participation": {
+    "title": "Medborgarbudget",
+    "body": "Publicerade budgetomgångar, öppna för invånarnas förslag och röster.",
+    "empty": "Det finns ingen publicerad omgång av medborgarbudgeten just nu.",
+    "submissionWindow": "Förslag",
+    "votingWindow": "Omröstning",
+    "budget": "Budget",
+    "statuses": {
+      "draft": "Utkast",
+      "submission": "Förslag öppna",
+      "review": "Under granskning",
+      "voting": "Omröstning öppen",
+      "closed": "Omröstning stängd",
+      "published": "Resultat publicerade"
     }
   }
 }

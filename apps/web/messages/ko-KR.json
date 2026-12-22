@@ -96,7 +96,8 @@
     "alerts": "경보",
     "roads": "도로",
     "suggest": "문제 신고",
-    "services": "서비스"
+    "services": "서비스",
+    "participation": "참여"
   },
   "home": {
     "unknownMunicipalityHint": "이 주소는 어떤 지방자치단체와도 연결되어 있지 않습니다. URL을 확인하거나 지자체 관리자에게 문의하세요.",
@@ -726,6 +727,22 @@
         "title": "재정, 세금, 지역 경제",
         "summary": "지방세와 수수료, 공공 조달, 기업 지원 및 지역 상권."
       }
+    }
+  },
+  "participation": {
+    "title": "주민참여예산",
+    "body": "시민의 제안과 투표에 열린, 공개된 예산 주기.",
+    "empty": "현재 공개된 주민참여예산 주기가 없습니다.",
+    "submissionWindow": "제안",
+    "votingWindow": "투표",
+    "budget": "예산",
+    "statuses": {
+      "draft": "초안",
+      "submission": "제안 접수 중",
+      "review": "검토 중",
+      "voting": "투표 진행 중",
+      "closed": "투표 마감",
+      "published": "결과 공개됨"
     }
   }
 }

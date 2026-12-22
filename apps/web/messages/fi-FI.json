@@ -96,7 +96,8 @@
     "alerts": "Hälytykset",
     "roads": "Tiet",
     "suggest": "Ilmoita ongelmasta",
-    "services": "Palvelut"
+    "services": "Palvelut",
+    "participation": "Osallistuminen"
   },
   "home": {
     "unknownMunicipalityHint": "Tämä osoite ei ole liitetty kuntaan. Tarkista URL-osoite tai ota yhteyttä kunnan ylläpitäjään.",
@@ -726,6 +727,22 @@
         "title": "Talous, verot ja paikallistalous",
         "summary": "Paikalliset verot ja maksut, hankinnat, yritystuki ja paikallinen kauppa."
       }
+    }
+  },
+  "participation": {
+    "title": "Osallistuva budjetointi",
+    "body": "Julkaistuja budjettikierroksia, avoinna kansalaisten ehdotuksille ja äänille.",
+    "empty": "Osallistuvan budjetoinnin kierrosta ei ole tällä hetkellä julkaistu.",
+    "submissionWindow": "Ehdotukset",
+    "votingWindow": "Äänestys",
+    "budget": "Budjetti",
+    "statuses": {
+      "draft": "Luonnos",
+      "submission": "Ehdotukset avoinna",
+      "review": "Arvioitavana",
+      "voting": "Äänestys avoinna",
+      "closed": "Äänestys päättynyt",
+      "published": "Tulokset julkaistu"
     }
   }
 }
