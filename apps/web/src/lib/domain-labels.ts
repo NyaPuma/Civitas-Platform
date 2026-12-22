@@ -6,6 +6,7 @@ import type {
   ImportJobStatus,
   IncidentHistoryEntry,
   IncidentSeverity,
+  IncidentSource,
   IncidentStatus,
   IncidentType,
   LayerCategory,
@@ -14,6 +15,7 @@ import type {
   NoticeStatus,
   NoticeVisibility,
   PlatformTenant,
+  ReportCategory,
   ResourceKind,
   ResourceStatus,
   RiskCategory,
@@ -64,6 +66,21 @@ export const incidentHistoryActionLabels = {
   resource_assigned: "incidents.resourceAssigned",
   resource_removed: "incidents.resourceRemoved",
 } as const satisfies Record<IncidentHistoryEntry["action"], string>;
+
+export const incidentSourceLabels = {
+  staff: "incidents.sources.staff",
+  public_report: "incidents.sources.publicReport",
+} as const satisfies Record<IncidentSource, string>;
+
+export const reportCategoryLabels = {
+  pothole: "incidents.reportCategories.pothole",
+  lighting: "incidents.reportCategories.lighting",
+  waste: "incidents.reportCategories.waste",
+  signage: "incidents.reportCategories.signage",
+  vegetation: "incidents.reportCategories.vegetation",
+  obstacle: "incidents.reportCategories.obstacle",
+  other: "incidents.reportCategories.other",
+} as const satisfies Record<ReportCategory, string>;
 
 export const resourceKindLabels = {
   vehicle: "resources.kinds.vehicle",
@@ -210,6 +227,8 @@ export const domainLabels = {
   incidentSeverity: incidentSeverityLabels,
   incidentStatus: incidentStatusLabels,
   incidentHistoryAction: incidentHistoryActionLabels,
+  incidentSource: incidentSourceLabels,
+  reportCategory: reportCategoryLabels,
   resourceKind: resourceKindLabels,
   resourceStatus: resourceStatusLabels,
   riskCategory: riskCategoryLabels,

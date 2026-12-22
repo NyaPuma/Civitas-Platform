@@ -23,6 +23,9 @@ export async function upstreamJson(
     status: upstream.status,
     headers: {
       "content-type": upstream.headers.get("content-type") ?? "application/json",
+      ...(upstream.headers.get("retry-after")
+        ? { "retry-after": upstream.headers.get("retry-after")! }
+        : {}),
     },
   });
 }

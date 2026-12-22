@@ -94,7 +94,8 @@
     "menu": "Menu",
     "events": "Udalosti",
     "alerts": "Upozornenia",
-    "roads": "Cesty"
+    "roads": "Cesty",
+    "suggest": "Report a problem"
   },
   "home": {
     "unknownMunicipalityHint": "Táto adresa nie je prepojená so žiadnou obcou. Skontrolujte URL alebo kontaktujte správcu obce.",
@@ -167,7 +168,22 @@
       "resolved": "Vyriešený"
     },
     "resourceAssigned": "Zdroj priradený",
-    "resourceRemoved": "Zdroj odstránený"
+    "resourceRemoved": "Zdroj odstránený",
+    "sources": {
+      "staff": "Municipal staff",
+      "publicReport": "Citizen report"
+    },
+    "reportCategories": {
+      "pothole": "Pothole",
+      "lighting": "Lighting",
+      "waste": "Waste",
+      "signage": "Signage",
+      "vegetation": "Vegetation",
+      "obstacle": "Obstacle",
+      "other": "Other"
+    },
+    "pointMapLabel": "Map for choosing the incident location",
+    "clearPoint": "Clear point"
   },
   "resources": {
     "title": "Zdroje",
@@ -608,5 +624,26 @@
     "railLabel": "Podrobnosti uzatvárky cesty",
     "listed": "Vymenované uzatvárky ciest",
     "mapLink": "Zobraziť na mape"
+  },
+  "suggest": {
+    "title": "Report a problem",
+    "body": "Click the map to mark where the problem is, choose a category and send the report. Municipal staff review every report before it appears on the public map.",
+    "mapLabel": "Map for choosing the problem location",
+    "category": "Category",
+    "chooseCategory": "Choose a category",
+    "text": "Details (optional)",
+    "textHint": "Up to 2000 characters. Do not include personal information.",
+    "website": "Website",
+    "submit": "Send report",
+    "submitting": "Sending…",
+    "successTitle": "Report received",
+    "successBody": "Thank you. Your reference is {reference}. Municipal staff will review it before it appears on the public map.",
+    "failed": "The report could not be sent. Check the details and try again.",
+    "rateLimited": "Too many reports from this connection. Wait a minute and try again.",
+    "railLabel": "Citizen report",
+    "moderationLabel": "Moderation",
+    "moderationNote": "Staff review before publication",
+    "privacyLabel": "Personal data",
+    "privacyNote": "None collected"
   }
 }

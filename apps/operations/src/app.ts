@@ -43,6 +43,11 @@ export async function buildOperationsApp(
     limitPerMinute: config.rateLimitPerMinute,
     scope: "operations",
   });
+  const publicReportQuota = createQuotaBackend({
+    redis,
+    limitPerMinute: config.publicReportRateLimitPerMinute,
+    scope: "operations-public-report",
+  });
   const { app } = await createServiceApp({
     service: "operations",
     trustProxy: config.trustProxy,
@@ -64,6 +69,7 @@ export async function buildOperationsApp(
     pool,
     resolveTenant: options.resolveTenant ?? createHostResolver(config.identityUrl),
     trustProxy: config.trustProxy,
+    publicReportQuota,
   });
   return { app, pool, verifyToken };
 }

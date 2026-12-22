@@ -7,6 +7,8 @@ export interface OperationsConfig {
   identityUrl: string;
   trustProxy: boolean;
   rateLimitPerMinute: number;
+  /** Anonymous citizen reports allowed per tenant+IP per minute (burst cap 5). */
+  publicReportRateLimitPerMinute: number;
   redisUrl: string;
 }
 
@@ -18,6 +20,10 @@ export function loadOperationsConfig(): OperationsConfig {
     identityUrl: requireEnv("IDENTITY_URL"),
     trustProxy: envBool("TRUST_PROXY", false),
     rateLimitPerMinute: envInt("RATE_LIMIT_HTTP_PER_MINUTE", 600),
+    publicReportRateLimitPerMinute: envInt(
+      "PUBLIC_REPORT_RATE_LIMIT_PER_MINUTE",
+      10,
+    ),
     redisUrl: env("REDIS_URL", "redis://127.0.0.1:6379"),
   };
 }

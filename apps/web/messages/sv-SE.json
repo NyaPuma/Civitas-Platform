@@ -94,7 +94,8 @@
     "menu": "Meny",
     "events": "Evenemang",
     "alerts": "Varningar",
-    "roads": "Vägar"
+    "roads": "Vägar",
+    "suggest": "Report a problem"
   },
   "home": {
     "unknownMunicipalityHint": "Den här adressen är inte kopplad till en kommun. Kontrollera webbadressen eller kontakta kommunens administratör.",
@@ -167,7 +168,22 @@
       "resolved": "Löst"
     },
     "resourceAssigned": "Resurs tilldelad",
-    "resourceRemoved": "Resurs borttagen"
+    "resourceRemoved": "Resurs borttagen",
+    "sources": {
+      "staff": "Municipal staff",
+      "publicReport": "Citizen report"
+    },
+    "reportCategories": {
+      "pothole": "Pothole",
+      "lighting": "Lighting",
+      "waste": "Waste",
+      "signage": "Signage",
+      "vegetation": "Vegetation",
+      "obstacle": "Obstacle",
+      "other": "Other"
+    },
+    "pointMapLabel": "Map for choosing the incident location",
+    "clearPoint": "Clear point"
   },
   "resources": {
     "title": "Resurser",
@@ -608,5 +624,26 @@
     "railLabel": "Detaljer om vägavstängning",
     "listed": "Listade vägavstängningar",
     "mapLink": "Visa på kartan"
+  },
+  "suggest": {
+    "title": "Report a problem",
+    "body": "Click the map to mark where the problem is, choose a category and send the report. Municipal staff review every report before it appears on the public map.",
+    "mapLabel": "Map for choosing the problem location",
+    "category": "Category",
+    "chooseCategory": "Choose a category",
+    "text": "Details (optional)",
+    "textHint": "Up to 2000 characters. Do not include personal information.",
+    "website": "Website",
+    "submit": "Send report",
+    "submitting": "Sending…",
+    "successTitle": "Report received",
+    "successBody": "Thank you. Your reference is {reference}. Municipal staff will review it before it appears on the public map.",
+    "failed": "The report could not be sent. Check the details and try again.",
+    "rateLimited": "Too many reports from this connection. Wait a minute and try again.",
+    "railLabel": "Citizen report",
+    "moderationLabel": "Moderation",
+    "moderationNote": "Staff review before publication",
+    "privacyLabel": "Personal data",
+    "privacyNote": "None collected"
   }
 }

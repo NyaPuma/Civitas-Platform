@@ -126,6 +126,7 @@ export default async function WorkspacePage() {
               initialIncidents={incidents.slice(0, FEED_LIMIT)}
               realtimePort={realtimePort()}
               canWrite={canWrite(session)}
+              basemap={basemapConfig()}
             />
           ) : (
             <p className="alert" role="alert">

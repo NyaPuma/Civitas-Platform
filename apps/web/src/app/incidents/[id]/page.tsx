@@ -79,6 +79,12 @@ export default async function IncidentPage({
           metadata={
             <>
               <span>{domainLabel(t, "incidentType", incident.type)}</span>
+              {incident.reportCategory ? (
+                <span>
+                  {domainLabel(t, "reportCategory", incident.reportCategory)}
+                </span>
+              ) : null}
+              <span>{domainLabel(t, "incidentSource", incident.source)}</span>
               {incident.location ? <span>{incident.location}</span> : null}
               <span>
                 {t("incidents.reported", {

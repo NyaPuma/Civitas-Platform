@@ -11,13 +11,16 @@ import type {
   LocaleCode,
 } from "@civitas/contracts";
 import { domainLabel } from "@/lib/domain-labels";
+import type { BasemapConfig } from "@/lib/env.ts";
 import { formatDateTime } from "@/lib/format";
 import { useRealtime } from "@/lib/use-realtime";
+import { PointPicker, type MapPoint } from "./point-picker";
 
 const TYPES: IncidentType[] = [
   "fire",
   "flood",
   "road_accident",
+  "road_closure",
   "medical",
   "hazmat",
   "other",
@@ -28,18 +31,21 @@ export interface OperationalFeedProps {
   initialIncidents: Incident[];
   realtimePort: string | null;
   canWrite: boolean;
+  basemap: BasemapConfig | null;
 }
 
 export function OperationalFeed({
   initialIncidents,
   realtimePort,
   canWrite,
+  basemap,
 }: OperationalFeedProps) {
   const t = useTranslations();
   const locale = useLocale() as LocaleCode;
   const [incidents, setIncidents] = useState<Incident[]>(initialIncidents);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
+  const [point, setPoint] = useState<MapPoint | null>(null);
 
   const refresh = useCallback(async () => {
     const response = await fetch("/api/incidents", { cache: "no-store" });
@@ -69,6 +75,7 @@ export function OperationalFeed({
           type: data.get("type"),
           severity: data.get("severity"),
           location: data.get("location") || undefined,
+          ...(point ? { geometry: point } : {}),
         }),
       });
       if (!response.ok) {
@@ -79,6 +86,7 @@ export function OperationalFeed({
         return;
       }
       form.reset();
+      setPoint(null);
       await refresh();
     } catch {
       setError(t("errors.networkTryAgain"));
@@ -104,38 +112,47 @@ export function OperationalFeed({
       </div>
 
       {canWrite ? (
-        <form className="form row-form" onSubmit={createIncident}>
-          <label className="field grow">
-            <span>{t("fields.incidentTitle")}</span>
-            <input name="title" required minLength={3} maxLength={200} />
-          </label>
-          <label className="field">
-            <span>{t("fields.type")}</span>
-            <select name="type" defaultValue="fire">
-              {TYPES.map((type) => (
-                <option key={type} value={type}>
-                  {domainLabel(t, "incidentType", type)}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="field">
-            <span>{t("fields.severity")}</span>
-            <select name="severity" defaultValue="medium">
-              {SEVERITIES.map((severity) => (
-                <option key={severity} value={severity}>
-                  {domainLabel(t, "incidentSeverity", severity)}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="field">
-            <span>{t("fields.location")}</span>
-            <input name="location" maxLength={200} />
-          </label>
-          <button className="button" type="submit" disabled={pending}>
-            {pending ? t("incidents.reporting") : t("incidents.report")}
-          </button>
+        <form className="form stack" onSubmit={createIncident}>
+          <PointPicker
+            basemap={basemap}
+            value={point}
+            onChange={setPoint}
+            ariaLabel={t("incidents.pointMapLabel")}
+            className="incident-point-picker"
+          />
+          <div className="row-form">
+            <label className="field grow">
+              <span>{t("fields.incidentTitle")}</span>
+              <input name="title" required minLength={3} maxLength={200} />
+            </label>
+            <label className="field">
+              <span>{t("fields.type")}</span>
+              <select name="type" defaultValue="fire">
+                {TYPES.map((type) => (
+                  <option key={type} value={type}>
+                    {domainLabel(t, "incidentType", type)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="field">
+              <span>{t("fields.severity")}</span>
+              <select name="severity" defaultValue="medium">
+                {SEVERITIES.map((severity) => (
+                  <option key={severity} value={severity}>
+                    {domainLabel(t, "incidentSeverity", severity)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="field">
+              <span>{t("fields.location")}</span>
+              <input name="location" maxLength={200} />
+            </label>
+            <button className="button" type="submit" disabled={pending}>
+              {pending ? t("incidents.reporting") : t("incidents.report")}
+            </button>
+          </div>
         </form>
       ) : null}
 
@@ -160,10 +177,18 @@ export function OperationalFeed({
                 </Link>
                 <span className="muted">
                   {domainLabel(t, "incidentType", incident.type)}
+                  {incident.reportCategory
+                    ? ` · ${domainLabel(t, "reportCategory", incident.reportCategory)}`
+                    : ""}
                   {incident.location ? ` · ${incident.location}` : ""}
                 </span>
               </div>
               <div className="incident-meta">
+                {incident.source === "public_report" ? (
+                  <span className="badge">
+                    {domainLabel(t, "incidentSource", incident.source)}
+                  </span>
+                ) : null}
                 <span className={`badge status-${incident.status}`}>
                   {domainLabel(t, "incidentStatus", incident.status)}
                 </span>

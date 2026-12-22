@@ -9,6 +9,8 @@ import type {
   ListIncidentsQuery,
   ListIncidentsResponse,
   PublicIncidentPin,
+  PublicReportRequest,
+  PublicReportResponse,
   UpdateIncidentRequest,
 } from "@civitas/contracts";
 import type { TenantContext } from "@civitas/tenancy";
@@ -34,7 +36,7 @@ interface IncidentRow {
   geometry_lon: number | null;
   geometry_lat: number | null;
   source: Incident["source"];
-  report_category: string | null;
+  report_category: Incident["reportCategory"];
   version: number;
   occurred_at: Date;
   created_at: Date;
@@ -330,6 +332,69 @@ export async function listPublicIncidentPins(
         geometry: { lon: row.geometry_lon, lat: row.geometry_lat },
         updatedAt: row.updated_at.toISOString(),
       }));
+    },
+  );
+}
+
+/**
+ * Anonymous citizen report: stored as a staff-only incident until staff accept
+ * it (status `active`). No personal data is stored - the optional free text is
+ * the incident description, visible to staff only. The system actor is the
+ * same sentinel used by public reads, so RLS authorization never depends on a
+ * citizen identity that does not exist.
+ */
+export async function createPublicReport(
+  pool: Pool,
+  tenantId: string,
+  input: PublicReportRequest,
+  correlationId: string,
+): Promise<PublicReportResponse> {
+  return withTenantTransaction(
+    pool,
+    { tenantId, actorId: SYSTEM_ACTOR_ID },
+    async (client) => {
+      const result = await client.query<IncidentRow>(
+        `INSERT INTO incidents
+           (tenant_id, title, description, type, severity, geometry,
+            source, report_category, created_by)
+         VALUES ($1, $2, $3, 'other', 'low',
+                 ST_SetSRID(ST_MakePoint($4::float8, $5::float8), 4326),
+                 'public_report', $6, $7)
+         RETURNING ${COLUMNS}`,
+        [
+          tenantId,
+          `Public report: ${input.category}`,
+          input.text ?? null,
+          input.geometry.lon,
+          input.geometry.lat,
+          input.category,
+          SYSTEM_ACTOR_ID,
+        ],
+      );
+      const row = result.rows[0];
+      if (!row) throw new Error("Public report insert returned no row");
+      const incident = mapIncident(row);
+      await client.query(
+        `INSERT INTO incident_history
+           (tenant_id, incident_id, action, to_status, actor_user_id)
+         VALUES ($1, $2, 'created', $3, $4)`,
+        [tenantId, incident.id, incident.status, SYSTEM_ACTOR_ID],
+      );
+      // Staff triage sees the pending report in the operational feed without
+      // a reload; the public map hint is harmless because the projection
+      // hides unaccepted reports.
+      const event = buildIncidentEvent({
+        eventType: "operations.incident.created",
+        tenantId,
+        actorId: SYSTEM_ACTOR_ID,
+        incident,
+        correlationId,
+      });
+      await client.query(
+        "INSERT INTO outbox (tenant_id, event_type, payload) VALUES ($1, $2, $3)",
+        [tenantId, event.eventType, event],
+      );
+      return { reference: incident.id };
     },
   );
 }

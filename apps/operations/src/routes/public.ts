@@ -1,44 +1,100 @@
-import type { FastifyInstance } from "fastify";
+import { randomUUID } from "node:crypto";
+import type { FastifyInstance, FastifyRequest } from "fastify";
 import type { Pool } from "@civitas/db";
-import { NotFoundError } from "@civitas/service-kit";
-import { requestHost, type TenantResolver } from "@civitas/tenancy";
-import { listPublicIncidentPins } from "../incidents.ts";
+import {
+  NotFoundError,
+  RateLimitError,
+  type QuotaBackend,
+  type QuotaResult,
+} from "@civitas/service-kit";
+import { publicReportRequestSchema } from "@civitas/contracts";
+import { requestHost, type HostTenant, type TenantResolver } from "@civitas/tenancy";
+import { createPublicReport, listPublicIncidentPins } from "../incidents.ts";
 
 export interface PublicRouteDeps {
   pool: Pool;
   resolveTenant: TenantResolver;
   trustProxy: boolean;
+  /** Anonymous report bucket, keyed per tenant+IP by the route. */
+  publicReportQuota: QuotaBackend;
 }
 
 /**
- * Unauthenticated read path for the public map pins. Tenant comes from the
- * host (never from a query parameter); unknown or suspended tenants fail
- * closed. Only the sanitized pin projection is returned.
+ * Host-resolved tenant for an anonymous request. Unknown, suspended or
+ * failing resolution all fail closed with the same 404 so a probe cannot tell
+ * tenants apart.
+ */
+async function requireTenant(
+  request: FastifyRequest,
+  deps: PublicRouteDeps,
+): Promise<HostTenant> {
+  const host = requestHost({
+    host: request.headers.host,
+    forwardedHost: request.headers["x-forwarded-host"] as string | undefined,
+    trustProxy: deps.trustProxy,
+  });
+  if (!host) throw new NotFoundError("Unknown tenant");
+  let tenant: HostTenant | null;
+  try {
+    tenant = await deps.resolveTenant(host);
+  } catch {
+    throw new NotFoundError("Unknown tenant");
+  }
+  if (!tenant || tenant.status !== "active") {
+    throw new NotFoundError("Unknown tenant");
+  }
+  return tenant;
+}
+
+/**
+ * Unauthenticated paths for the public map. Tenant comes from the host (never
+ * from a query parameter or body); unknown tenants fail closed.
  */
 export function registerPublicRoutes(
   app: FastifyInstance,
   deps: PublicRouteDeps,
 ): void {
   app.get("/public-incidents", async (request, reply) => {
-    const host = requestHost({
-      host: request.headers.host,
-      forwardedHost: request.headers["x-forwarded-host"] as string | undefined,
-      trustProxy: deps.trustProxy,
-    });
-    if (!host) throw new NotFoundError("Unknown tenant");
-    let tenant;
-    try {
-      tenant = await deps.resolveTenant(host);
-    } catch {
-      throw new NotFoundError("Unknown tenant");
-    }
-    if (!tenant || tenant.status !== "active") {
-      throw new NotFoundError("Unknown tenant");
-    }
+    const tenant = await requireTenant(request, deps);
     const items = await listPublicIncidentPins(deps.pool, tenant.tenantId);
     return reply
       .code(200)
       .header("cache-control", "public, max-age=30")
       .send({ items });
+  });
+
+  app.post("/public/reports", async (request, reply) => {
+    const tenant = await requireTenant(request, deps);
+    const input = publicReportRequestSchema.parse(request.body);
+
+    // Honeypot: a filled invisible field means a bot. Reply exactly like a
+    // real submission (a fresh reference) but write nothing, so the bot
+    // cannot tell the difference.
+    if (input.honeypot) {
+      return reply.code(201).send({ reference: randomUUID() });
+    }
+
+    let decision: QuotaResult;
+    try {
+      decision = await deps.publicReportQuota.consume(
+        `${tenant.tenantId}:${request.ip}`,
+      );
+    } catch {
+      // Redis outage: fail open for anonymous reports (moderation and the
+      // database constraints still bound the damage) and keep the failure
+      // visible in the logs. A boot-time Redis outage degrades to the
+      // per-process limiter inside createQuotaBackend instead.
+      request.log.warn("public report rate limit unavailable; allowing request");
+      decision = { allowed: true, retryAfterSeconds: 0 };
+    }
+    if (!decision.allowed) throw new RateLimitError(decision.retryAfterSeconds);
+
+    const report = await createPublicReport(
+      deps.pool,
+      tenant.tenantId,
+      input,
+      request.id,
+    );
+    return reply.code(201).send(report);
   });
 }

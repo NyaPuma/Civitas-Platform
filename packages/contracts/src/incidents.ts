@@ -20,6 +20,18 @@ export type IncidentStatus = (typeof INCIDENT_STATUSES)[number];
 export const INCIDENT_SOURCES = ["staff", "public_report"] as const;
 export type IncidentSource = (typeof INCIDENT_SOURCES)[number];
 
+/** Canonical citizen-report categories; labels are presentation only. */
+export const REPORT_CATEGORIES = [
+  "pothole",
+  "lighting",
+  "waste",
+  "signage",
+  "vegetation",
+  "obstacle",
+  "other",
+] as const;
+export type ReportCategory = (typeof REPORT_CATEGORIES)[number];
+
 /** A WGS84 point. Bounds are checked here so bad coordinates never reach PostGIS. */
 export const incidentGeometrySchema = z.object({
   lon: z.number().finite().min(-180).max(180),
@@ -71,6 +83,24 @@ export const publicIncidentPinSchema = z.object({
 });
 export type PublicIncidentPin = z.infer<typeof publicIncidentPinSchema>;
 
+/**
+ * Anonymous citizen report. No personal data is accepted or stored. The
+ * `honeypot` field is invisible to people: a filled value means a bot, and
+ * the service silently drops the submission with a success-shaped reply.
+ */
+export const publicReportRequestSchema = z.object({
+  category: z.enum(REPORT_CATEGORIES),
+  text: z.string().trim().min(1).max(2000).optional(),
+  geometry: incidentGeometrySchema,
+  honeypot: z.string().max(200).optional(),
+});
+export type PublicReportRequest = z.infer<typeof publicReportRequestSchema>;
+
+export const publicReportResponseSchema = z.object({
+  reference: z.string().uuid(),
+});
+export type PublicReportResponse = z.infer<typeof publicReportResponseSchema>;
+
 export const publicIncidentPinsResponseSchema = z.object({
   items: z.array(publicIncidentPinSchema),
 });
@@ -89,7 +119,7 @@ export const incidentSchema = z.object({
   geometry: incidentGeometrySchema.nullable(),
   source: z.enum(INCIDENT_SOURCES),
   // Canonical citizen-report category (e.g. "pothole"); null for staff incidents.
-  reportCategory: z.string().nullable(),
+  reportCategory: z.enum(REPORT_CATEGORIES).nullable(),
   version: z.number().int().positive(),
   occurredAt: z.string(),
   createdAt: z.string(),

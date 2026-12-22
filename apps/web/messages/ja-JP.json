@@ -94,7 +94,8 @@
     "menu": "メニュー",
     "events": "イベント",
     "alerts": "警報",
-    "roads": "道路"
+    "roads": "道路",
+    "suggest": "Report a problem"
   },
   "home": {
     "unknownMunicipalityHint": "このアドレスはどの自治体にも紐付けられていません。URL を確認するか、自治体の管理者に連絡してください。",
@@ -167,7 +168,22 @@
       "resolved": "解決済み"
     },
     "resourceAssigned": "リソースを割り当てました",
-    "resourceRemoved": "リソースを解除しました"
+    "resourceRemoved": "リソースを解除しました",
+    "sources": {
+      "staff": "Municipal staff",
+      "publicReport": "Citizen report"
+    },
+    "reportCategories": {
+      "pothole": "Pothole",
+      "lighting": "Lighting",
+      "waste": "Waste",
+      "signage": "Signage",
+      "vegetation": "Vegetation",
+      "obstacle": "Obstacle",
+      "other": "Other"
+    },
+    "pointMapLabel": "Map for choosing the incident location",
+    "clearPoint": "Clear point"
   },
   "resources": {
     "title": "リソース",
@@ -608,5 +624,26 @@
     "railLabel": "道路閉鎖の詳細",
     "listed": "掲載中の道路閉鎖",
     "mapLink": "地図で見る"
+  },
+  "suggest": {
+    "title": "Report a problem",
+    "body": "Click the map to mark where the problem is, choose a category and send the report. Municipal staff review every report before it appears on the public map.",
+    "mapLabel": "Map for choosing the problem location",
+    "category": "Category",
+    "chooseCategory": "Choose a category",
+    "text": "Details (optional)",
+    "textHint": "Up to 2000 characters. Do not include personal information.",
+    "website": "Website",
+    "submit": "Send report",
+    "submitting": "Sending…",
+    "successTitle": "Report received",
+    "successBody": "Thank you. Your reference is {reference}. Municipal staff will review it before it appears on the public map.",
+    "failed": "The report could not be sent. Check the details and try again.",
+    "rateLimited": "Too many reports from this connection. Wait a minute and try again.",
+    "railLabel": "Citizen report",
+    "moderationLabel": "Moderation",
+    "moderationNote": "Staff review before publication",
+    "privacyLabel": "Personal data",
+    "privacyNote": "None collected"
   }
 }

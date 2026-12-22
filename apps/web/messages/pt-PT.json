@@ -94,7 +94,8 @@
     "menu": "Menu",
     "events": "Eventos",
     "alerts": "Alertas",
-    "roads": "Estradas"
+    "roads": "Estradas",
+    "suggest": "Reportar problema"
   },
   "home": {
     "unknownMunicipalityHint": "Este endereço não está associado a um município. Verifique o URL ou contacte o administrador municipal.",
@@ -167,7 +168,22 @@
       "resolved": "Resolvido"
     },
     "resourceAssigned": "Recurso afetado",
-    "resourceRemoved": "Recurso removido"
+    "resourceRemoved": "Recurso removido",
+    "sources": {
+      "staff": "Serviços municipais",
+      "publicReport": "Relato de cidadão"
+    },
+    "reportCategories": {
+      "pothole": "Buraco na estrada",
+      "lighting": "Iluminação",
+      "waste": "Resíduos",
+      "signage": "Sinalização",
+      "vegetation": "Vegetação",
+      "obstacle": "Obstáculo",
+      "other": "Outro"
+    },
+    "pointMapLabel": "Mapa para escolher a localização do incidente",
+    "clearPoint": "Limpar ponto"
   },
   "resources": {
     "title": "Recursos",
@@ -608,5 +624,26 @@
     "railLabel": "Detalhes do encerramento de via",
     "listed": "Encerramentos de via listados",
     "mapLink": "Ver no mapa"
+  },
+  "suggest": {
+    "title": "Reportar um problema",
+    "body": "Clique no mapa para marcar onde está o problema, escolha uma categoria e envie o relato. Os serviços municipais analisam cada relato antes de este aparecer no mapa público.",
+    "mapLabel": "Mapa para escolher a localização do problema",
+    "category": "Categoria",
+    "chooseCategory": "Escolha uma categoria",
+    "text": "Detalhes (opcional)",
+    "textHint": "Até 2000 caracteres. Não inclua dados pessoais.",
+    "website": "Sítio web",
+    "submit": "Enviar relato",
+    "submitting": "A enviar…",
+    "successTitle": "Relato recebido",
+    "successBody": "Obrigado. A sua referência é {reference}. Os serviços municipais irão analisá-la antes de aparecer no mapa público.",
+    "failed": "Não foi possível enviar o relato. Verifique os dados e tente novamente.",
+    "rateLimited": "Demasiados relatos a partir desta ligação. Aguarde um minuto e tente novamente.",
+    "railLabel": "Relato de cidadão",
+    "moderationLabel": "Moderação",
+    "moderationNote": "Análise dos serviços antes da publicação",
+    "privacyLabel": "Dados pessoais",
+    "privacyNote": "Nenhum recolhido"
   }
 }

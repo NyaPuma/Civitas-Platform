@@ -830,6 +830,16 @@ a:hover {
   overflow: hidden;
 }
 
+.point-picker-canvas {
+  height: 260px;
+}
+
+/* Honeypot: unreachable for people, still a plausible field for bots. */
+.honeypot {
+  left: -10000px;
+  position: absolute;
+}
+
 .map-placeholder {
   align-items: center;
   background: var(--row-alt);
