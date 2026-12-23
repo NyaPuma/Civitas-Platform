@@ -15,6 +15,7 @@ import { registerAssessmentRoutes } from "./routes/assessments.ts";
 import { registerPublicRoutes } from "./routes/public.ts";
 import { registerVotingRoutes } from "./routes/voting.ts";
 import { registerResultsRoutes } from "./routes/results.ts";
+import { registerAssemblyRoutes } from "./routes/assemblies.ts";
 import { createVoterIdentityProvider } from "./voter-identity.ts";
 import { createNonceStore } from "./voting.ts";
 
@@ -129,6 +130,7 @@ export async function buildParticipationApp(
     resolveTenant,
     trustProxy: config.trustProxy,
   });
+  registerAssemblyRoutes(app, { pool, verifyToken });
 
   return { app, pool, verifyToken };
 }
