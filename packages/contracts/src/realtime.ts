@@ -8,6 +8,7 @@ export const REALTIME_TOPICS = [
   "documents",
   "resources",
   "territorial",
+  "participation",
   "admin",
   "public-map",
 ] as const;
@@ -25,6 +26,7 @@ export const TOPIC_PERMISSIONS: Record<RealtimeTopic, Permission | null> = {
   documents: "documents:read",
   resources: "resources:read",
   territorial: "territorial:read",
+  participation: "participation:read",
   admin: "admin:manage",
   "public-map": null,
 };

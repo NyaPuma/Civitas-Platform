@@ -9,6 +9,7 @@ import type {
   UpdateBudgetCycleRequest,
 } from "@civitas/contracts";
 import { DEFAULT_BALLOT_LIMIT, nextCycleStatus, validateCycleWindow } from "@civitas/contracts";
+import { randomUUID } from "node:crypto";
 import type { TenantContext } from "@civitas/tenancy";
 import {
   BadRequestError,
@@ -340,6 +341,30 @@ export async function transitionBudgetCycle(
     );
     const row = result.rows[0];
     if (!row) throw new ConflictError("Budget cycle was modified by another request");
+    const eventType =
+      input.action === "publish"
+        ? "participation.cycle.published"
+        : input.action === "open_voting"
+          ? "participation.voting.opened"
+          : input.action === "close_voting"
+            ? "participation.voting.closed"
+            : null;
+    if (eventType) {
+      // Staff hint only: identifiers and the new state, never proposal text.
+      const event = {
+        eventType,
+        tenantId: context.tenantId,
+        actorId: context.userId,
+        cycleId: id,
+        status: target,
+        correlationId: randomUUID(),
+        occurredAt: new Date().toISOString(),
+      };
+      await client.query(
+        "INSERT INTO outbox (tenant_id, event_type, payload) VALUES ($1, $2, $3)",
+        [context.tenantId, eventType, event],
+      );
+    }
     return mapCycle(row);
   });
 }

@@ -1,5 +1,6 @@
 import type { Pool, PoolClient } from "@civitas/db";
 import { SYSTEM_ACTOR_ID, withTenantTransaction } from "@civitas/db";
+import { randomUUID } from "node:crypto";
 import type {
   AmendAssemblyMotionRequest,
   AssemblyAgendaItem,
@@ -555,6 +556,21 @@ export async function transitionAssemblyMeeting(
        RETURNING ${MEETING_COLUMNS}`,
       [id, context.tenantId, target],
     );
+    if (target === "published" && current.status !== "published") {
+      // Staff hint only: no minutes content, no motion text.
+      const event = {
+        eventType: "participation.meeting.published",
+        tenantId: context.tenantId,
+        actorId: context.userId,
+        meetingId: id,
+        correlationId: randomUUID(),
+        occurredAt: new Date().toISOString(),
+      };
+      await client.query(
+        "INSERT INTO outbox (tenant_id, event_type, payload) VALUES ($1, $2, $3)",
+        [context.tenantId, event.eventType, event],
+      );
+    }
     return mapMeeting(result.rows[0]!);
   });
 }
@@ -877,7 +893,24 @@ export async function recordVotingRecord(
         input.publishedAt ?? null,
       ],
     );
-    return mapVotingRecord(result.rows[0]!);
+    const record = mapVotingRecord(result.rows[0]!);
+    // Staff hint only: aggregate outcome, no counts beyond the result itself.
+    const event = {
+      eventType: "participation.resolution.recorded",
+      tenantId: context.tenantId,
+      actorId: context.userId,
+      meetingId,
+      motionId,
+      recordId: record.id,
+      outcome: record.outcome,
+      correlationId: randomUUID(),
+      occurredAt: new Date().toISOString(),
+    };
+    await client.query(
+      "INSERT INTO outbox (tenant_id, event_type, payload) VALUES ($1, $2, $3)",
+      [context.tenantId, event.eventType, event],
+    );
+    return record;
   });
 }
 

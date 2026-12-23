@@ -8,6 +8,7 @@ export interface WorkerConfig {
   geospatialRelayDatabaseUrl: string;
   geospatialSchedulerDatabaseUrl: string;
   documentsRelayDatabaseUrl: string;
+  participationRelayDatabaseUrl: string;
   redisUrl: string;
   natsUrl: string;
   trustProxy: boolean;
@@ -26,6 +27,9 @@ export function loadWorkerConfig(): WorkerConfig {
       "GEOSPATIAL_SCHEDULER_DATABASE_URL",
     ),
     documentsRelayDatabaseUrl: requireEnv("DOCUMENTS_RELAY_DATABASE_URL"),
+    participationRelayDatabaseUrl: requireEnv(
+      "PARTICIPATION_RELAY_DATABASE_URL",
+    ),
     redisUrl: requireEnv("REDIS_URL"),
     natsUrl: requireEnv("NATS_URL"),
     trustProxy: envBool("TRUST_PROXY", false),

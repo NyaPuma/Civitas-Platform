@@ -131,6 +131,33 @@ describe.skipIf(!integrationEnabled)("realtime gateway", () => {
     });
   });
 
+  it("gates the participation topic on participation:read", async () => {
+    const denied = await open({ host: ctx.hostA, tenantId: ctx.tenantA });
+    await denied.next();
+    expect(await subscribe(denied, "participation")).toMatchObject({
+      type: "error",
+      code: "forbidden",
+    });
+    denied.close();
+
+    const allowed = await open({
+      host: ctx.hostA,
+      tenantId: ctx.tenantA,
+      permissions: ["participation:read"],
+    });
+    await allowed.next();
+    expect(await subscribe(allowed, "participation")).toMatchObject({
+      type: "subscribed",
+      topic: "participation",
+    });
+    await publish(ctx.tenantA, "participation");
+    expect(await allowed.next()).toMatchObject({
+      type: "event",
+      topic: "participation",
+    });
+    allowed.close();
+  });
+
   it("rejects a token whose tenant does not match the host", async () => {
     await expect(
       open({ host: ctx.hostA, tenantId: ctx.tenantB }),

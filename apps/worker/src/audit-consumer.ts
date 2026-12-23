@@ -56,6 +56,7 @@ export function realtimeTopicFor(eventType: string): RealtimeTopic {
   }
   if (eventType.startsWith("geospatial.")) return "geospatial-layers";
   if (eventType.startsWith("documents.")) return "documents";
+  if (eventType.startsWith("participation.")) return "participation";
   return "admin";
 }
 

@@ -18,6 +18,15 @@ export const EVENT_TYPES = [
   "documents.document.uploaded",
   "documents.document.deleted",
   "documents.document.updated",
+  "participation.cycle.published",
+  "participation.proposal.submitted",
+  "participation.proposal.approved",
+  "participation.proposal.rejected",
+  "participation.voting.opened",
+  "participation.voting.closed",
+  "participation.results.published",
+  "participation.meeting.published",
+  "participation.resolution.recorded",
 ] as const;
 export type EventType = (typeof EVENT_TYPES)[number];
 
