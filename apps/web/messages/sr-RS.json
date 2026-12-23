@@ -97,7 +97,9 @@
     "roads": "Путеви",
     "suggest": "Пријави проблем",
     "services": "Услуге",
-    "participation": "Учешће"
+    "participation": "Учешће",
+    "assemblies": "Седнице",
+    "assembliesManage": "Управљај седницама"
   },
   "home": {
     "unknownMunicipalityHint": "Ова адреса није повезана ни са једном општином. Проверите URL или контактирајте општинског администратора.",
@@ -849,5 +851,66 @@
     "noSnapshot": "За овај циклус још нису израчунати резултати.",
     "conflict": "Овај циклус се у међувремену променио. Поново учитајте страницу.",
     "failed": "Радња није могла да се заврши."
+  },
+  "assemblies": {
+    "title": "Општинске седнице",
+    "body": "Објављене седнице, дневни редови и забележени исходи.",
+    "empty": "Тренутно није објављена ниједна седница.",
+    "manageTitle": "Управљање седницама",
+    "manageBody": "Креирајте седнице и забележите њихове званичне исходе. Грађани виде само објављене седнице.",
+    "noPermission": "Немате дозволу за управљање седницама.",
+    "createMeetingTitle": "Нова седница",
+    "createMeeting": "Креирај седницу",
+    "description": "Опис",
+    "minutesDocumentId": "Идентификатор документа записника (опционо)",
+    "minutes": "Записник",
+    "agendaTitle": "Дневни ред",
+    "addAgendaItemTitle": "Додај тачку дневног реда",
+    "agendaItemTitle": "Наслов тачке",
+    "position": "Положај",
+    "emptyAgenda": "Ова седница још нема тачака дневног реда.",
+    "addMotionTitle": "Додај предлог",
+    "motionText": "Текст предлога",
+    "motionsTitle": "Предлози",
+    "recordVoteTitle": "Забележи исход гласања",
+    "outcome": "Исход",
+    "votesFor": "Гласови за",
+    "votesAgainst": "Гласови против",
+    "abstentions": "Уздржани",
+    "recordVote": "Забележи исход",
+    "notPublished": "Још није објављено",
+    "votesSummary": "{votesFor, number} за · {votesAgainst, number} против · {abstentions, number} уздржаних",
+    "failed": "Радња није завршена. Покушајте поново.",
+    "conflict": "Овај запис је изменила друга особа. Страница је освежена.",
+    "types": {
+      "ordinary": "Редовна седница",
+      "extraordinary": "Ванредна седница",
+      "council": "Седница већа"
+    },
+    "statuses": {
+      "draft": "Скица",
+      "scheduled": "Заказана",
+      "published": "Објављена",
+      "completed": "Завршена",
+      "archived": "Архивирана"
+    },
+    "motionStatuses": {
+      "draft": "Скица",
+      "submitted": "Поднет",
+      "approved": "Прихваћен",
+      "rejected": "Одбијен",
+      "withdrawn": "Повучен"
+    },
+    "voteOutcomes": {
+      "approved": "Прихваћен",
+      "rejected": "Одбијен",
+      "abstained": "Уздржан"
+    },
+    "agendaItemStatuses": {
+      "pending": "На чекању",
+      "discussed": "Расправљено",
+      "decided": "Одлучено",
+      "withdrawn": "Повучен"
+    }
   }
 }

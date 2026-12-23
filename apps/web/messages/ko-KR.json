@@ -97,7 +97,9 @@
     "roads": "도로",
     "suggest": "문제 신고",
     "services": "서비스",
-    "participation": "참여"
+    "participation": "참여",
+    "assemblies": "회의",
+    "assembliesManage": "회의 관리"
   },
   "home": {
     "unknownMunicipalityHint": "이 주소는 어떤 지방자치단체와도 연결되어 있지 않습니다. URL을 확인하거나 지자체 관리자에게 문의하세요.",
@@ -849,5 +851,66 @@
     "noSnapshot": "이 주기에 대한 결과가 아직 계산되지 않았습니다.",
     "conflict": "이 주기가 그 사이에 변경되었습니다. 페이지를 새로고침하세요.",
     "failed": "작업을 완료할 수 없었습니다."
+  },
+  "assemblies": {
+    "title": "의회 회의",
+    "body": "게시된 회의, 의사일정, 기록된 결과입니다.",
+    "empty": "현재 게시된 회의가 없습니다.",
+    "manageTitle": "회의 관리",
+    "manageBody": "회의를 만들고 공식 결과를 기록하세요. 시민에게는 게시된 회의만 보입니다.",
+    "noPermission": "회의를 관리할 권한이 없습니다.",
+    "createMeetingTitle": "새 회의",
+    "createMeeting": "회의 만들기",
+    "description": "설명",
+    "minutesDocumentId": "회의록 문서 ID(선택)",
+    "minutes": "회의록",
+    "agendaTitle": "의사일정",
+    "addAgendaItemTitle": "의사일정 항목 추가",
+    "agendaItemTitle": "항목 제목",
+    "position": "위치",
+    "emptyAgenda": "이 회의에는 아직 의사일정 항목이 없습니다.",
+    "addMotionTitle": "동의안 추가",
+    "motionText": "동의안 내용",
+    "motionsTitle": "동의안",
+    "recordVoteTitle": "투표 결과 기록",
+    "outcome": "결과",
+    "votesFor": "찬성표",
+    "votesAgainst": "반대표",
+    "abstentions": "기권표",
+    "recordVote": "결과 기록",
+    "notPublished": "아직 게시되지 않음",
+    "votesSummary": "찬성 {votesFor, number} · 반대 {votesAgainst, number} · 기권 {abstentions, number}",
+    "failed": "작업을 완료할 수 없습니다. 다시 시도하세요.",
+    "conflict": "다른 사용자가 이 레코드를 변경했습니다. 페이지가 새로고침되었습니다.",
+    "types": {
+      "ordinary": "정기 회의",
+      "extraordinary": "임시 회의",
+      "council": "의회 회의"
+    },
+    "statuses": {
+      "draft": "초안",
+      "scheduled": "예정됨",
+      "published": "게시됨",
+      "completed": "완료됨",
+      "archived": "보관됨"
+    },
+    "motionStatuses": {
+      "draft": "초안",
+      "submitted": "제출됨",
+      "approved": "승인됨",
+      "rejected": "거부됨",
+      "withdrawn": "철회됨"
+    },
+    "voteOutcomes": {
+      "approved": "승인됨",
+      "rejected": "거부됨",
+      "abstained": "기권됨"
+    },
+    "agendaItemStatuses": {
+      "pending": "대기 중",
+      "discussed": "논의됨",
+      "decided": "결정됨",
+      "withdrawn": "철회됨"
+    }
   }
 }

@@ -97,7 +97,9 @@
     "roads": "Utak",
     "suggest": "Hiba bejelentése",
     "services": "Szolgáltatások",
-    "participation": "Részvétel"
+    "participation": "Részvétel",
+    "assemblies": "Közgyűlések",
+    "assembliesManage": "Közgyűlések kezelése"
   },
   "home": {
     "unknownMunicipalityHint": "Ez a cím nincs önkormányzathoz társítva. Ellenőrizze az URL-t, vagy forduljon az önkormányzati adminisztrátorhoz.",
@@ -849,5 +851,66 @@
     "noSnapshot": "Ehhez a ciklushoz még nem számítottak eredményeket.",
     "conflict": "Ez a ciklus közben megváltozott. Töltse újra az oldalt.",
     "failed": "A művelet nem fejezhető be."
+  },
+  "assemblies": {
+    "title": "Önkormányzati közgyűlések",
+    "body": "Közzétett ülések, napirendek és rögzített eredmények.",
+    "empty": "Jelenleg nincs közzétett ülés.",
+    "manageTitle": "Ülések kezelése",
+    "manageBody": "Hozzon létre üléseket, és rögzítse hivatalos eredményeiket. Csak a közzétett ülések láthatók a polgárok számára.",
+    "noPermission": "Nincs jogosultsága ülések kezelésére.",
+    "createMeetingTitle": "Új ülés",
+    "createMeeting": "Ülés létrehozása",
+    "description": "Leírás",
+    "minutesDocumentId": "A jegyzőkönyv dokumentumazonosítója (nem kötelező)",
+    "minutes": "Jegyzőkönyv",
+    "agendaTitle": "Napirend",
+    "addAgendaItemTitle": "Napirendi pont hozzáadása",
+    "agendaItemTitle": "Napirendi pont címe",
+    "position": "Sorszám",
+    "emptyAgenda": "Ennek az ülésnek még nincs napirendi pontja.",
+    "addMotionTitle": "Indítvány hozzáadása",
+    "motionText": "Indítvány szövege",
+    "motionsTitle": "Indítványok",
+    "recordVoteTitle": "Szavazás eredményének rögzítése",
+    "outcome": "Eredmény",
+    "votesFor": "Szavazat mellette",
+    "votesAgainst": "Szavazat ellene",
+    "abstentions": "Tartózkodások",
+    "recordVote": "Eredmény rögzítése",
+    "notPublished": "Még nincs közzétéve",
+    "votesSummary": "{votesFor, number} mellette · {votesAgainst, number} ellene · {abstentions, number} tartózkodás",
+    "failed": "A művelet nem fejeződött be. Próbálja újra.",
+    "conflict": "Ezt a bejegyzést más módosította. Az oldal frissült.",
+    "types": {
+      "ordinary": "Rendes ülés",
+      "extraordinary": "Rendkívüli ülés",
+      "council": "Tanácsülés"
+    },
+    "statuses": {
+      "draft": "Piszkozat",
+      "scheduled": "Ütemezve",
+      "published": "Közzétéve",
+      "completed": "Befejezve",
+      "archived": "Archiválva"
+    },
+    "motionStatuses": {
+      "draft": "Piszkozat",
+      "submitted": "Bennyújtva",
+      "approved": "Elfogadva",
+      "rejected": "Elutasítva",
+      "withdrawn": "Visszavonva"
+    },
+    "voteOutcomes": {
+      "approved": "Elfogadva",
+      "rejected": "Elutasítva",
+      "abstained": "Tartózkodás"
+    },
+    "agendaItemStatuses": {
+      "pending": "Függőben",
+      "discussed": "Megtárgyalva",
+      "decided": "Elbírálva",
+      "withdrawn": "Visszavonva"
+    }
   }
 }

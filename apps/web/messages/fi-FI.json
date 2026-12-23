@@ -97,7 +97,9 @@
     "roads": "Tiet",
     "suggest": "Ilmoita ongelmasta",
     "services": "Palvelut",
-    "participation": "Osallistuminen"
+    "participation": "Osallistuminen",
+    "assemblies": "Kokoukset",
+    "assembliesManage": "Hallitse kokouksia"
   },
   "home": {
     "unknownMunicipalityHint": "Tämä osoite ei ole liitetty kuntaan. Tarkista URL-osoite tai ota yhteyttä kunnan ylläpitäjään.",
@@ -849,5 +851,66 @@
     "noSnapshot": "Tämän kauden tuloksia ei ole vielä laskettu.",
     "conflict": "Tämä kausi muuttui sillä välin. Lataa sivu uudelleen.",
     "failed": "Toimintoa ei voitu suorittaa loppuun."
+  },
+  "assemblies": {
+    "title": "Kunnalliskokoukset",
+    "body": "Julkaistut kokoukset, esityslistat ja rekisteröidyt tulokset.",
+    "empty": "Yhtäkään kokousta ei ole tällä hetkellä julkaistu.",
+    "manageTitle": "Kokousten hallinta",
+    "manageBody": "Luo kokouksia ja rekisteröi niiden viralliset tulokset. Vain julkaistut kokoukset näkyvät kansalaisille.",
+    "noPermission": "Sinulla ei ole lupaa hallita kokouksia.",
+    "createMeetingTitle": "Uusi kokous",
+    "createMeeting": "Luo kokous",
+    "description": "Kuvaus",
+    "minutesDocumentId": "Pöytäkirjan asiakirjatunniste (valinnainen)",
+    "minutes": "Pöytäkirja",
+    "agendaTitle": "Esityslista",
+    "addAgendaItemTitle": "Lisää esityslistakohta",
+    "agendaItemTitle": "Esityslistakohdan otsikko",
+    "position": "Sija",
+    "emptyAgenda": "Tässä kokouksessa ei ole vielä esityslistakohtia.",
+    "addMotionTitle": "Lisää aloite",
+    "motionText": "Aloitteen teksti",
+    "motionsTitle": "Aloitteet",
+    "recordVoteTitle": "Kirjaa äänestystulos",
+    "outcome": "Tulos",
+    "votesFor": "Äänet puolesta",
+    "votesAgainst": "Äänet vastaan",
+    "abstentions": "Tyhjät äänet",
+    "recordVote": "Kirjaa tulos",
+    "notPublished": "Ei vielä julkaistu",
+    "votesSummary": "{votesFor, number} puolesta · {votesAgainst, number} vastaan · {abstentions, number} tyhjiä",
+    "failed": "Toimintoa ei voitu suorittaa loppuun. Yritä uudelleen.",
+    "conflict": "Tätä tietuetta muutti joku muu. Sivu on päivitetty.",
+    "types": {
+      "ordinary": "Varsinainen kokous",
+      "extraordinary": "Ylimääräinen kokous",
+      "council": "Valtuuston kokous"
+    },
+    "statuses": {
+      "draft": "Luonnos",
+      "scheduled": "Aikataulutettu",
+      "published": "Julkaistu",
+      "completed": "Päättynyt",
+      "archived": "Arkistoitu"
+    },
+    "motionStatuses": {
+      "draft": "Luonnos",
+      "submitted": "Toimitettu",
+      "approved": "Hyväksytty",
+      "rejected": "Hylätty",
+      "withdrawn": "Peruutettu"
+    },
+    "voteOutcomes": {
+      "approved": "Hyväksytty",
+      "rejected": "Hylätty",
+      "abstained": "Tyhjä"
+    },
+    "agendaItemStatuses": {
+      "pending": "Odottaa",
+      "discussed": "Keskusteltu",
+      "decided": "Päätetty",
+      "withdrawn": "Peruutettu"
+    }
   }
 }

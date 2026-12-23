@@ -2,6 +2,10 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
+  ASSEMBLY_AGENDA_ITEM_STATUSES,
+  ASSEMBLY_MEETING_STATUSES,
+  ASSEMBLY_MEETING_TYPES,
+  ASSEMBLY_MOTION_STATUSES,
   ASSESSMENT_DECISIONS,
   ASSESSMENT_ELIGIBILITIES,
   ASSESSMENT_FEASIBILITIES,
@@ -30,6 +34,7 @@ import {
   SUPPORT_POINT_KINDS,
   TERRITORIAL_ANALYSIS_STATUSES,
   TERRITORIAL_ASSESSMENT_STATUSES,
+  VOTE_OUTCOMES,
   importJobStatusSchema,
   incidentHistoryEntrySchema,
   memberSchema,
@@ -91,6 +96,11 @@ const vocabularyCases: Array<[DomainVocabulary, readonly string[]]> = [
   ["assessmentFeasibility", ASSESSMENT_FEASIBILITIES],
   ["assessmentEligibility", ASSESSMENT_ELIGIBILITIES],
   ["assessmentDecision", ASSESSMENT_DECISIONS],
+  ["meetingType", ASSEMBLY_MEETING_TYPES],
+  ["meetingStatus", ASSEMBLY_MEETING_STATUSES],
+  ["motionStatus", ASSEMBLY_MOTION_STATUSES],
+  ["voteOutcome", VOTE_OUTCOMES],
+  ["agendaItemStatus", ASSEMBLY_AGENDA_ITEM_STATUSES],
   ["territorialAssessmentStatus", TERRITORIAL_ASSESSMENT_STATUSES],
   ["territorialAnalysisStatus", TERRITORIAL_ANALYSIS_STATUSES],
   ["layerCategory", LAYER_CATEGORIES],

@@ -97,7 +97,9 @@
     "roads": "Vegir",
     "suggest": "Tilkynna vandamál",
     "services": "Þjónusta",
-    "participation": "Þátttaka"
+    "participation": "Þátttaka",
+    "assemblies": "Fundir",
+    "assembliesManage": "Stjórna fundum"
   },
   "home": {
     "unknownMunicipalityHint": "Þetta veffang er ekki tengt sveitarfélagi. Athugaðu slóðina eða hafðu samband við stjórnanda sveitarfélagsins.",
@@ -849,5 +851,66 @@
     "noSnapshot": "Engar niðurstöður hafa verið reiknaðar fyrir þessa lotu enn.",
     "conflict": "Þessi lotu breyttist á meðan. Hlaðið síðunni aftur.",
     "failed": "Ekki tókst að ljúka aðgerðinni."
+  },
+  "assemblies": {
+    "title": "Sveitarfélagsfundir",
+    "body": "Birta fundir, dagskrá og skráðar niðurstöður.",
+    "empty": "Engin fundur er birtur að svo stöddu.",
+    "manageTitle": "Umsýsla funda",
+    "manageBody": "Búðu til fundi og skráðu opinberar niðurstöður þeirra. Aðeins birtir fundir eru sýnilegir íbúum.",
+    "noPermission": "Þú hefur ekki heimild til að stjórna fundum.",
+    "createMeetingTitle": "Nýr fundur",
+    "createMeeting": "Búa til fund",
+    "description": "Lýsing",
+    "minutesDocumentId": "Skjalaauðkenni fundargerðar (valfrjálst)",
+    "minutes": "Fundargerð",
+    "agendaTitle": "Dagskrá",
+    "addAgendaItemTitle": "Bæta við dagskrárlið",
+    "agendaItemTitle": "Titill dagskrárliðar",
+    "position": "Staða",
+    "emptyAgenda": "Þessi fundur hefur engin dagskrárlið enn.",
+    "addMotionTitle": "Bæta við tillögu",
+    "motionText": "Texti tillögu",
+    "motionsTitle": "Tillögur",
+    "recordVoteTitle": "Skrá niðurstöðu atkvæðagreiðslu",
+    "outcome": "Niðurstaða",
+    "votesFor": "Atkvæði með",
+    "votesAgainst": "Atkvæði á móti",
+    "abstentions": "Atkvæði standa hjá",
+    "recordVote": "Skrá niðurstöðu",
+    "notPublished": "Ekki enn birt",
+    "votesSummary": "{votesFor, number} með · {votesAgainst, number} á móti · {abstentions, number} standa hjá",
+    "failed": "Ekki tókst að ljúka aðgerðinni. Reyndu aftur.",
+    "conflict": "Þessari færslu var breytt af öðrum. Síðan hefur verið uppfærð.",
+    "types": {
+      "ordinary": "Venjulegur fundur",
+      "extraordinary": "Aukafundur",
+      "council": "Ráðsfundur"
+    },
+    "statuses": {
+      "draft": "Drög",
+      "scheduled": "Áætlaður",
+      "published": "Birt",
+      "completed": "Lokinn",
+      "archived": "Geymdur"
+    },
+    "motionStatuses": {
+      "draft": "Drög",
+      "submitted": "Lögð fram",
+      "approved": "Samþykkt",
+      "rejected": "Höfnuð",
+      "withdrawn": "Dregin til baka"
+    },
+    "voteOutcomes": {
+      "approved": "Samþykkt",
+      "rejected": "Höfnuð",
+      "abstained": "Staðið hjá"
+    },
+    "agendaItemStatuses": {
+      "pending": "Bíður",
+      "discussed": "Rætt",
+      "decided": "Ákveðið",
+      "withdrawn": "Dregið til baka"
+    }
   }
 }

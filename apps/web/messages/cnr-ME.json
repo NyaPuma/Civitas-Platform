@@ -97,7 +97,9 @@
     "roads": "Putevi",
     "suggest": "Prijavi problem",
     "services": "Usluge",
-    "participation": "Učešće"
+    "participation": "Učešće",
+    "assemblies": "Sjednice",
+    "assembliesManage": "Upravljaj sjednicama"
   },
   "home": {
     "unknownMunicipalityHint": "Ova adresa nije povezana sa opštinom. Provjerite URL ili kontaktirajte opštinsku upravu.",
@@ -849,5 +851,66 @@
     "noSnapshot": "Za ovaj ciklus još nijesu izračunati rezultati.",
     "conflict": "Ovaj ciklus se u međuvremenu promijenio. Ponovo učitajte stranicu.",
     "failed": "Radnja se nije mogla završiti."
+  },
+  "assemblies": {
+    "title": "Opštinske sjednice",
+    "body": "Objavljene sjednice, dnevni redovi i zabilježeni ishodi.",
+    "empty": "Trenutno nijedna sjednica nije objavljena.",
+    "manageTitle": "Upravljanje sjednicama",
+    "manageBody": "Kreirajte sjednice i zabilježite njihove zvanične ishode. Građani vide samo objavljene sjednice.",
+    "noPermission": "Nemate dozvolu za upravljanje sjednicama.",
+    "createMeetingTitle": "Nova sjednica",
+    "createMeeting": "Kreiraj sjednicu",
+    "description": "Opis",
+    "minutesDocumentId": "Identifikator dokumenta zapisnika (opciono)",
+    "minutes": "Zapisnik",
+    "agendaTitle": "Dnevni red",
+    "addAgendaItemTitle": "Dodaj tačku dnevnog reda",
+    "agendaItemTitle": "Naslov tačke",
+    "position": "Položaj",
+    "emptyAgenda": "Ova sjednica još nema tačaka dnevnog reda.",
+    "addMotionTitle": "Dodaj predlog",
+    "motionText": "Tekst predloga",
+    "motionsTitle": "Predlozi",
+    "recordVoteTitle": "Zabilježi ishod glasanja",
+    "outcome": "Ishod",
+    "votesFor": "Glasovi za",
+    "votesAgainst": "Glasovi protiv",
+    "abstentions": "Uzdržani",
+    "recordVote": "Zabilježi ishod",
+    "notPublished": "Još nije objavljeno",
+    "votesSummary": "{votesFor, number} za · {votesAgainst, number} protiv · {abstentions, number} uzdržanih",
+    "failed": "Radnja nije završena. Pokušajte ponovo.",
+    "conflict": "Ovaj zapis izmijenila je druga osoba. Stranica je osvježena.",
+    "types": {
+      "ordinary": "Redovna sjednica",
+      "extraordinary": "Vanredna sjednica",
+      "council": "Sjednica savjeta"
+    },
+    "statuses": {
+      "draft": "Skica",
+      "scheduled": "Zakazana",
+      "published": "Objavljena",
+      "completed": "Završena",
+      "archived": "Arhivirana"
+    },
+    "motionStatuses": {
+      "draft": "Skica",
+      "submitted": "Podnijet",
+      "approved": "Prihvaćen",
+      "rejected": "Odbijen",
+      "withdrawn": "Povučen"
+    },
+    "voteOutcomes": {
+      "approved": "Prihvaćen",
+      "rejected": "Odbijen",
+      "abstained": "Uzdržan"
+    },
+    "agendaItemStatuses": {
+      "pending": "Na čekanju",
+      "discussed": "Raspravljeno",
+      "decided": "Odlučeno",
+      "withdrawn": "Povučen"
+    }
   }
 }

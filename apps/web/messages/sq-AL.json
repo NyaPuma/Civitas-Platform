@@ -97,7 +97,9 @@
     "roads": "Rrugë",
     "suggest": "Raporto një problem",
     "services": "Shërbimet",
-    "participation": "Pjesëmarrje"
+    "participation": "Pjesëmarrje",
+    "assemblies": "Mbledhjet",
+    "assembliesManage": "Menaxho mbledhjet"
   },
   "home": {
     "unknownMunicipalityHint": "Kjo adresë nuk është e lidhur me ndonjë bashki. Kontrolloni URL-në ose kontaktoni administratorin e bashkisë.",
@@ -849,5 +851,66 @@
     "noSnapshot": "Ende nuk janë llogaritur rezultate për këtë cikël.",
     "conflict": "Ky cikël ka ndryshuar ndërkohë. Ringarkoni faqen.",
     "failed": "Veprimi nuk mund të përfundonte."
+  },
+  "assemblies": {
+    "title": "Kuvendet bashkiake",
+    "body": "Mbledhje të publikuara, rend dite dhe rezultate të regjistruara.",
+    "empty": "Aktualisht nuk është publikuar asnjë mbledhje.",
+    "manageTitle": "Menaxhimi i mbledhjeve",
+    "manageBody": "Krijoni mbledhje dhe regjistroni rezultatet e tyre zyrtare. Qytetarët shohin vetëm mbledhjet e publikuara.",
+    "noPermission": "Nuk keni leje për të menaxhuar mbledhjet.",
+    "createMeetingTitle": "Mbledhje e re",
+    "createMeeting": "Krijo mbledhjen",
+    "description": "Përshkrimi",
+    "minutesDocumentId": "ID-ja e dokumentit të procesverbalit (opsionale)",
+    "minutes": "Procesverbal",
+    "agendaTitle": "Rendi i ditës",
+    "addAgendaItemTitle": "Shto pikë të rendit të ditës",
+    "agendaItemTitle": "Titulli i pikës",
+    "position": "Pozicioni",
+    "emptyAgenda": "Kjo mbledhje ende nuk ka pika të rendit të ditës.",
+    "addMotionTitle": "Shto mocion",
+    "motionText": "Teksti i mocionit",
+    "motionsTitle": "Mocionet",
+    "recordVoteTitle": "Regjistro rezultatin e votimit",
+    "outcome": "Rezultati",
+    "votesFor": "Vota pro",
+    "votesAgainst": "Vota kundër",
+    "abstentions": "Abstenimet",
+    "recordVote": "Regjistro rezultatin",
+    "notPublished": "Ende nuk është publikuar",
+    "votesSummary": "{votesFor, number} pro · {votesAgainst, number} kundër · {abstentions, number} abstenime",
+    "failed": "Veprimi nuk u përfundua. Provoni përsëri.",
+    "conflict": "Kjo regjistrim u ndryshua nga dikush tjetër. Faqja u rifreskua.",
+    "types": {
+      "ordinary": "Seancë e zakonshme",
+      "extraordinary": "Seancë e jashtëzakonshme",
+      "council": "Mbledhje këshilli"
+    },
+    "statuses": {
+      "draft": "Draft",
+      "scheduled": "E planifikuar",
+      "published": "E publikuar",
+      "completed": "E përfunduar",
+      "archived": "E arkivuar"
+    },
+    "motionStatuses": {
+      "draft": "Draft",
+      "submitted": "Paraqitur",
+      "approved": "Miratuar",
+      "rejected": "Refuzuar",
+      "withdrawn": "Tërhequr"
+    },
+    "voteOutcomes": {
+      "approved": "Miratuar",
+      "rejected": "Refuzuar",
+      "abstained": "Abstenim"
+    },
+    "agendaItemStatuses": {
+      "pending": "Në pritje",
+      "discussed": "Diskutuar",
+      "decided": "Vendosur",
+      "withdrawn": "Tërhequr"
+    }
   }
 }

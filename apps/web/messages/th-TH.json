@@ -97,7 +97,9 @@
     "roads": "ถนน",
     "suggest": "รายงานปัญหา",
     "services": "บริการ",
-    "participation": "การมีส่วนร่วม"
+    "participation": "การมีส่วนร่วม",
+    "assemblies": "การประชุม",
+    "assembliesManage": "จัดการการประชุม"
   },
   "home": {
     "unknownMunicipalityHint": "ที่อยู่นี้ไม่ได้เชื่อมโยงกับเทศบาล โปรดตรวจสอบ URL หรือติดต่อผู้ดูแลเทศบาลของคุณ",
@@ -849,5 +851,66 @@
     "noSnapshot": "ยังไม่ได้คำนวณผลสำหรับรอบนี้",
     "conflict": "รอบนี้เปลี่ยนแปลงไปในขณะนี้ โหลดหน้าใหม่",
     "failed": "ไม่สามารถดำเนินการให้เสร็จสิ้นได้"
+  },
+  "assemblies": {
+    "title": "การประชุมสภาเทศบาล",
+    "body": "การประชุมที่เผยแพร่ วาระ และผลที่บันทึกไว้",
+    "empty": "ขณะนี้ไม่มีการประชุมที่เผยแพร่",
+    "manageTitle": "การจัดการการประชุม",
+    "manageBody": "สร้างการประชุมและบันทึกผลอย่างเป็นทางการ เฉพาะการประชุมที่เผยแพร่เท่านั้นที่ประชาชนเห็นได้",
+    "noPermission": "คุณไม่มีสิทธิ์จัดการการประชุม",
+    "createMeetingTitle": "การประชุมใหม่",
+    "createMeeting": "สร้างการประชุม",
+    "description": "คำอธิบาย",
+    "minutesDocumentId": "รหัสเอกสารรายงานการประชุม (ไม่บังคับ)",
+    "minutes": "รายงานการประชุม",
+    "agendaTitle": "วาระการประชุม",
+    "addAgendaItemTitle": "เพิ่มวาระการประชุม",
+    "agendaItemTitle": "ชื่อวาระ",
+    "position": "ตำแหน่ง",
+    "emptyAgenda": "การประชุมนี้ยังไม่มีวาระการประชุม",
+    "addMotionTitle": "เพิ่มญัตติ",
+    "motionText": "ข้อความญัตติ",
+    "motionsTitle": "ญัตติ",
+    "recordVoteTitle": "บันทึกผลการลงคะแนน",
+    "outcome": "ผลลัพธ์",
+    "votesFor": "เสียงเห็นด้วย",
+    "votesAgainst": "เสียงไม่เห็นด้วย",
+    "abstentions": "เสียงงดออกเสียง",
+    "recordVote": "บันทึกผล",
+    "notPublished": "ยังไม่เผยแพร่",
+    "votesSummary": "เห็นด้วย {votesFor, number} · ไม่เห็นด้วย {votesAgainst, number} · งดออกเสียง {abstentions, number}",
+    "failed": "ไม่สามารถดำเนินการให้เสร็จสิ้นได้ โปรดลองอีกครั้ง",
+    "conflict": "ระเบียนนี้ถูกบุคคลอื่นแก้ไขแล้ว หน้าเว็บได้รับการรีเฟรชแล้ว",
+    "types": {
+      "ordinary": "การประชุมปกติ",
+      "extraordinary": "การประชุมพิเศษ",
+      "council": "การประชุมสภา"
+    },
+    "statuses": {
+      "draft": "ร่าง",
+      "scheduled": "กำหนดไว้",
+      "published": "เผยแพร่แล้ว",
+      "completed": "เสร็จสิ้น",
+      "archived": "จัดเก็บแล้ว"
+    },
+    "motionStatuses": {
+      "draft": "ร่าง",
+      "submitted": "เสนอแล้ว",
+      "approved": "อนุมัติแล้ว",
+      "rejected": "ปฏิเสธแล้ว",
+      "withdrawn": "ถอนแล้ว"
+    },
+    "voteOutcomes": {
+      "approved": "อนุมัติ",
+      "rejected": "ปฏิเสธ",
+      "abstained": "งดออกเสียง"
+    },
+    "agendaItemStatuses": {
+      "pending": "รอดำเนินการ",
+      "discussed": "หารือแล้ว",
+      "decided": "ตัดสินแล้ว",
+      "withdrawn": "ถอนแล้ว"
+    }
   }
 }

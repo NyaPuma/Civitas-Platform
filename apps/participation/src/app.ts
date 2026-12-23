@@ -16,6 +16,11 @@ import { registerPublicRoutes } from "./routes/public.ts";
 import { registerVotingRoutes } from "./routes/voting.ts";
 import { registerResultsRoutes } from "./routes/results.ts";
 import { registerAssemblyRoutes } from "./routes/assemblies.ts";
+import {
+  createPublicMinutesResolver,
+  registerPublicAssemblyRoutes,
+  type MinutesResolver,
+} from "./routes/public-assembly.ts";
 import { createVoterIdentityProvider } from "./voter-identity.ts";
 import { createNonceStore } from "./voting.ts";
 
@@ -23,6 +28,7 @@ export interface ParticipationAppOptions {
   config: ParticipationConfig;
   databaseUrl?: string;
   resolveTenant?: TenantResolver;
+  resolveMinutes?: MinutesResolver;
   logLevel?: string;
 }
 
@@ -131,6 +137,13 @@ export async function buildParticipationApp(
     trustProxy: config.trustProxy,
   });
   registerAssemblyRoutes(app, { pool, verifyToken });
+  registerPublicAssemblyRoutes(app, {
+    pool,
+    resolveTenant,
+    trustProxy: config.trustProxy,
+    resolveMinutes:
+      options.resolveMinutes ?? createPublicMinutesResolver(config.documentsUrl),
+  });
 
   return { app, pool, verifyToken };
 }

@@ -97,7 +97,9 @@
     "roads": "Stroossen",
     "suggest": "E Problem mellen",
     "services": "Servicer",
-    "participation": "Beteiligung"
+    "participation": "Beteiligung",
+    "assemblies": "Versammlungen",
+    "assembliesManage": "Versammlungen verwalten"
   },
   "home": {
     "unknownMunicipalityHint": "Dës Adress ass net mat enger Gemeng verbonnen. Iwwerpréift d'URL oder kontaktéiert Ären kommunale Administrateur.",
@@ -849,5 +851,66 @@
     "noSnapshot": "Fir dësen Zyklus goufe nach keng Resultater berechent.",
     "conflict": "Dëse Zyklus huet sech middestzäit geännert. Luet d'Säit nei.",
     "failed": "D'Aktioun konnt net ofgeschloss ginn."
+  },
+  "assemblies": {
+    "title": "Gemengesversammlungen",
+    "body": "Verëffentlecht Sëtzungen, Tagesuerdnungen a festgehalen Resultater.",
+    "empty": "Am Moment ass keng Sëtzung verëffentlecht.",
+    "manageTitle": "Sëtzungen verwalten",
+    "manageBody": "Erstellt Sëtzungen a haelt hir offiziell Resultater fest. Bierger gesinn nëmme verëffentlecht Sëtzunge.",
+    "noPermission": "Dir hutt keng Erlaabnis, Sëtzungen ze verwalten.",
+    "createMeetingTitle": "Nei Sëtzung",
+    "createMeeting": "Sëtzung erstellen",
+    "description": "Beschreiwung",
+    "minutesDocumentId": "Dokument-ID vum Protokoll (optional)",
+    "minutes": "Protokoll",
+    "agendaTitle": "Tagesuerdnung",
+    "addAgendaItemTitle": "Tagesuerdnungspunkt derbäisetzen",
+    "agendaItemTitle": "Titel vum Punkt",
+    "position": "Positioun",
+    "emptyAgenda": "Dës Sëtzung huet nach keng Tagesuerdnungspunkten.",
+    "addMotionTitle": "Antrag derbäisetzen",
+    "motionText": "Text vum Antrag",
+    "motionsTitle": "Uetréger",
+    "recordVoteTitle": "Ofstëmmungsresultat festhalen",
+    "outcome": "Resultat",
+    "votesFor": "Stëmme dofir",
+    "votesAgainst": "Stëmme dogéint",
+    "abstentions": "Enthalungen",
+    "recordVote": "Resultat festhalen",
+    "notPublished": "Nach net verëffentlecht",
+    "votesSummary": "{votesFor, number} dofir · {votesAgainst, number} dogéint · {abstentions, number} Enthalungen",
+    "failed": "D'Aktioun konnt net ofgeschloss ginn. Probéiert et nach eng Kéier.",
+    "conflict": "Dëse Record gouf vun engem anere geännert. D'Säit gouf aktualiséiert.",
+    "types": {
+      "ordinary": "Ordinal Sëtzung",
+      "extraordinary": "Ausseruerdentlech Sëtzung",
+      "council": "Conseilsëtzung"
+    },
+    "statuses": {
+      "draft": "Entworf",
+      "scheduled": "Geplangt",
+      "published": "Verëffentlecht",
+      "completed": "Fäerdeg",
+      "archived": "Archivéiert"
+    },
+    "motionStatuses": {
+      "draft": "Entworf",
+      "submitted": "Ageereecht",
+      "approved": "Ugeholl",
+      "rejected": "Ofgewisen",
+      "withdrawn": "Zréckgeholl"
+    },
+    "voteOutcomes": {
+      "approved": "Ugeholl",
+      "rejected": "Ofgewisen",
+      "abstained": "Enthalen"
+    },
+    "agendaItemStatuses": {
+      "pending": "Ausstehend",
+      "discussed": "Diskutéiert",
+      "decided": "Beschloss",
+      "withdrawn": "Zréckgeholl"
+    }
   }
 }

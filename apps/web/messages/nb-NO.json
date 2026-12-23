@@ -97,7 +97,9 @@
     "roads": "Veier",
     "suggest": "Rapporter et problem",
     "services": "Tjenester",
-    "participation": "Medvirkning"
+    "participation": "Medvirkning",
+    "assemblies": "Forsamlinger",
+    "assembliesManage": "Administrer forsamlinger"
   },
   "home": {
     "unknownMunicipalityHint": "Denne adressen er ikke knyttet til noen kommune. Sjekk URL-en eller kontakt kommunens administrator.",
@@ -849,5 +851,66 @@
     "noSnapshot": "Ingen resultater er beregnet for denne syklusen ennå.",
     "conflict": "Denne syklusen har endret seg i mellomtiden. Last siden på nytt.",
     "failed": "Handlingen kunne ikke fullføres."
+  },
+  "assemblies": {
+    "title": "Kommunale forsamlinger",
+    "body": "Publiserte forsamlingssesjoner, saksagender og registrerte resultater.",
+    "empty": "Det er for øyeblikket ingen publisert forsamlingssesjon.",
+    "manageTitle": "Administrer forsamlinger",
+    "manageBody": "Opprett sesjoner og registrer deres offisielle resultater. Kun publiserte sesjoner er synlige for innbyggerne.",
+    "noPermission": "Du har ikke tillatelse til å administrere forsamlingssesjoner.",
+    "createMeetingTitle": "Ny sesjon",
+    "createMeeting": "Opprett sesjon",
+    "description": "Beskrivelse",
+    "minutesDocumentId": "Dokument-ID for protokollen (valgfritt)",
+    "minutes": "Protokoll",
+    "agendaTitle": "Dagsorden",
+    "addAgendaItemTitle": "Legg til dagsordenpunkt",
+    "agendaItemTitle": "Tittel på dagsordenpunkt",
+    "position": "Posisjon",
+    "emptyAgenda": "Denne sesjonen har ennå ingen dagsordenpunkter.",
+    "addMotionTitle": "Legg til forslag",
+    "motionText": "Forslagstekst",
+    "motionsTitle": "Forslag",
+    "recordVoteTitle": "Registrer avstemningsresultatet",
+    "outcome": "Resultat",
+    "votesFor": "Stemmer for",
+    "votesAgainst": "Stemmer mot",
+    "abstentions": "Avholdte stemmer",
+    "recordVote": "Registrer resultat",
+    "notPublished": "Ikke publisert ennå",
+    "votesSummary": "{votesFor, number} for · {votesAgainst, number} mot · {abstentions, number} avholdte",
+    "failed": "Handlingen kunne ikke fullføres. Prøv igjen.",
+    "conflict": "Denne posten ble endret av noen andre. Siden er oppdatert.",
+    "types": {
+      "ordinary": "Ordinær sesjon",
+      "extraordinary": "Ekstraordinær sesjon",
+      "council": "Rådsmøte"
+    },
+    "statuses": {
+      "draft": "Utkast",
+      "scheduled": "Planlagt",
+      "published": "Publisert",
+      "completed": "Avsluttet",
+      "archived": "Arkivert"
+    },
+    "motionStatuses": {
+      "draft": "Utkast",
+      "submitted": "Innsendt",
+      "approved": "Godkjent",
+      "rejected": "Avslått",
+      "withdrawn": "Trukket tilbake"
+    },
+    "voteOutcomes": {
+      "approved": "Godkjent",
+      "rejected": "Avslått",
+      "abstained": "Avholdt"
+    },
+    "agendaItemStatuses": {
+      "pending": "Ventende",
+      "discussed": "Diskutert",
+      "decided": "Avgjort",
+      "withdrawn": "Trukket tilbake"
+    }
   }
 }

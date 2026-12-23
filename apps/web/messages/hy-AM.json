@@ -97,7 +97,9 @@
     "roads": "Ճանապարհներ",
     "suggest": "Հայտնել խնդրի մասին",
     "services": "Ծառայություններ",
-    "participation": "Մասնակցություն"
+    "participation": "Մասնակցություն",
+    "assemblies": "Ժողովներ",
+    "assembliesManage": "Կառավարել ժողովները"
   },
   "home": {
     "unknownMunicipalityHint": "Այս հասցեն կապված չէ համայնքի հետ։ Ստուգեք հղումը կամ դիմեք համայնքի ադմինիստրատորին։",
@@ -849,5 +851,66 @@
     "noSnapshot": "Այս ցիկլի համար արդյունքներ դեռ չեն հաշվարկվել։",
     "conflict": "Այս ցիկլը միջաժամանակում փոխվել է։ Վերաբեռնեք էջը։",
     "failed": "Գործողությունը չհաջողվեց ավարտել։"
+  },
+  "assemblies": {
+    "title": "Համայնքային ժողովներ",
+    "body": "Հրապարակված նիստեր, օրակարգեր և գրանցված արդյունքներ։",
+    "empty": "Այժմ հրապարակված նիստ չկա։",
+    "manageTitle": "Ժողովների կառավարում",
+    "manageBody": "Ստեղծեք նիստեր և գրանցեք դրանց պաշտոնական արդյունքները։ Քաղաքացիները տեսնում են միայն հրապարակված նիստեր։",
+    "noPermission": "Դուք չունեք նիստերը կառավարելու թույլտվություն։",
+    "createMeetingTitle": "Նոր նիստ",
+    "createMeeting": "Ստեղծել նիստ",
+    "description": "Նկարագրություն",
+    "minutesDocumentId": "Արձանագրության փաստաթղթի ID (ընտրովի)",
+    "minutes": "Արձանագրություն",
+    "agendaTitle": "Օրակարգ",
+    "addAgendaItemTitle": "Ավելացնել օրակարգի կետ",
+    "agendaItemTitle": "Կետի վերնագիր",
+    "position": "Դիրք",
+    "emptyAgenda": "Այս նիստը դեռ օրակարգի կետեր չունի։",
+    "addMotionTitle": "Ավելացնել առաջարկ",
+    "motionText": "Առաջարկի տեքստ",
+    "motionsTitle": "Առաջարկներ",
+    "recordVoteTitle": "Գրանցել քվեարկության արդյունքը",
+    "outcome": "Արդյունք",
+    "votesFor": "Կողմ ձայներ",
+    "votesAgainst": "Դեմ ձայներ",
+    "abstentions": "Ձեռնպահ մնացածներ",
+    "recordVote": "Գրանցել արդյունքը",
+    "notPublished": "Դեռ չի հրապարակվել",
+    "votesSummary": "{votesFor, number} կողմ · {votesAgainst, number} դեմ · {abstentions, number} ձեռնպահ",
+    "failed": "Գործողությունը չհաջողվեց ավարտել։ Կրկին փորձեք։",
+    "conflict": "Այս գրառումը փոխել է մեկ ուրիշը։ Էջը թարմացվեց։",
+    "types": {
+      "ordinary": "Հերթական նիստ",
+      "extraordinary": "Արտահերթ նիստ",
+      "council": "Խորհրդի նիստ"
+    },
+    "statuses": {
+      "draft": "Սևագիր",
+      "scheduled": "Ժամանակացույցով",
+      "published": "Հրապարակված",
+      "completed": "Ավարտված",
+      "archived": "Արխիվացված"
+    },
+    "motionStatuses": {
+      "draft": "Սևագիր",
+      "submitted": "Ներկայացված",
+      "approved": "Հաստատված",
+      "rejected": "Մերժված",
+      "withdrawn": "Հետ վերցված"
+    },
+    "voteOutcomes": {
+      "approved": "Հաստատված",
+      "rejected": "Մերժված",
+      "abstained": "Ձեռնպահ"
+    },
+    "agendaItemStatuses": {
+      "pending": "Սպասում է",
+      "discussed": "Քննարկված",
+      "decided": "Որոշված",
+      "withdrawn": "Հետ վերցված"
+    }
   }
 }

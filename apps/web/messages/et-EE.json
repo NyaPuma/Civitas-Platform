@@ -97,7 +97,9 @@
     "roads": "Teed",
     "suggest": "Teata probleemist",
     "services": "Teenused",
-    "participation": "Osalemine"
+    "participation": "Osalemine",
+    "assemblies": "Istungid",
+    "assembliesManage": "Halda istungeid"
   },
   "home": {
     "unknownMunicipalityHint": "See aadress ei ole ühegi omavalitsusega seotud. Kontrollige URL-i või võtke ühendust omavalitsuse administraatoriga.",
@@ -849,5 +851,66 @@
     "noSnapshot": "Selle tsükli tulemusi ei ole veel arvutatud.",
     "conflict": "See tsükkel muutus vahepeal. Laadige leht uuesti.",
     "failed": "Toimingut ei õnnestunud lõpetada."
+  },
+  "assemblies": {
+    "title": "Vallavolikogu istungid",
+    "body": "Avaldatud istungid, päevakorrad ja registreeritud tulemused.",
+    "empty": "Praegu ei ole ühtegi avaldatud istungit.",
+    "manageTitle": "Istungite haldamine",
+    "manageBody": "Looge istungeid ja registreerige nende ametlikud tulemused. Kodanikud näevad ainult avaldatud istungeid.",
+    "noPermission": "Teil ei ole luba istungeid hallata.",
+    "createMeetingTitle": "Uus istung",
+    "createMeeting": "Loo istung",
+    "description": "Kirjeldus",
+    "minutesDocumentId": "Protokolli dokumendi identifikaator (valikuline)",
+    "minutes": "Protokoll",
+    "agendaTitle": "Päevakord",
+    "addAgendaItemTitle": "Lisa päevakorrapunkt",
+    "agendaItemTitle": "Päevakorrapunkti pealkiri",
+    "position": "Asukoht",
+    "emptyAgenda": "Sellel istungil pole veel päevakorrapunkte.",
+    "addMotionTitle": "Lisa ettepanek",
+    "motionText": "Ettepaneku tekst",
+    "motionsTitle": "Ettepanekud",
+    "recordVoteTitle": "Registreeri hääletustulemus",
+    "outcome": "Tulemus",
+    "votesFor": "Hääled poolt",
+    "votesAgainst": "Hääled vastu",
+    "abstentions": "Erapooletud hääled",
+    "recordVote": "Registreeri tulemus",
+    "notPublished": "Veel avaldamata",
+    "votesSummary": "{votesFor, number} poolt · {votesAgainst, number} vastu · {abstentions, number} erapooletud",
+    "failed": "Toimingut ei õnnestunud lõpetada. Proovige uuesti.",
+    "conflict": "Seda kirjet muutis keegi teine. Lehte värskendati.",
+    "types": {
+      "ordinary": "Korraline istung",
+      "extraordinary": "Erakorraline istung",
+      "council": "Nõukogu istung"
+    },
+    "statuses": {
+      "draft": "Mustand",
+      "scheduled": "Kavas",
+      "published": "Avaldatud",
+      "completed": "Lõppenud",
+      "archived": "Arhiveeritud"
+    },
+    "motionStatuses": {
+      "draft": "Mustand",
+      "submitted": "Esitatud",
+      "approved": "Heaks kiidetud",
+      "rejected": "Tagasi lükatud",
+      "withdrawn": "Tagasi võetud"
+    },
+    "voteOutcomes": {
+      "approved": "Heaks kiidetud",
+      "rejected": "Tagasi lükatud",
+      "abstained": "Erapooletu"
+    },
+    "agendaItemStatuses": {
+      "pending": "Ootel",
+      "discussed": "Arutatud",
+      "decided": "Otsustatud",
+      "withdrawn": "Tagasi võetud"
+    }
   }
 }

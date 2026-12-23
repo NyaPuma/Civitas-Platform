@@ -1,14 +1,22 @@
 import { headers } from "next/headers";
 import {
+  assemblyMeetingDetailSchema,
+  listAssemblyMeetingsResponseSchema,
   listBudgetCyclesResponseSchema,
+  listPublicAssemblyMeetingsResponseSchema,
   listPublicProposalsResponseSchema,
   listStaffProposalsResponseSchema,
+  publicAssemblyMeetingDetailSchema,
   publicProposalSchema,
   resultSnapshotSchema,
   staffProposalDetailSchema,
   votingStateSchema,
+  type AssemblyMeeting,
+  type AssemblyMeetingDetail,
   type BudgetCycle,
+  type ListPublicAssemblyMeetingsResponse,
   type ListPublicBudgetCyclesResponse,
+  type PublicAssemblyMeetingDetail,
   type PublicBudgetCycle,
   type PublicProposal,
   type ResultSnapshot,
@@ -194,6 +202,97 @@ export async function fetchStaffResults(
     );
     if (!response.ok) return null;
     const parsed = resultSnapshotSchema.safeParse(await response.json());
+    return parsed.success ? parsed.data : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Public assembly list. No credential: the participation service resolves the
+ * tenant from the forwarded host and only published, completed or archived
+ * meetings come back. Responses are re-validated so staff fields (versions,
+ * internal document ids) can never reach a page through a malformed payload.
+ */
+export async function fetchPublicAssemblies(): Promise<ListPublicAssemblyMeetingsResponse> {
+  try {
+    const response = await fetch(
+      `${participationUrl()}/public/assemblies`,
+      {
+        headers: { "x-forwarded-host": await forwardedHost() },
+        cache: "no-store",
+        signal: AbortSignal.timeout(2_000),
+      },
+    );
+    if (!response.ok) return { items: [] };
+    const parsed = listPublicAssemblyMeetingsResponseSchema.safeParse(
+      await response.json(),
+    );
+    return parsed.success ? parsed.data : { items: [] };
+  } catch {
+    return { items: [] };
+  }
+}
+
+/** Public assembly detail; draft, scheduled or unknown ids resolve to null. */
+export async function fetchPublicAssembly(
+  id: string,
+): Promise<PublicAssemblyMeetingDetail | null> {
+  try {
+    const response = await fetch(
+      `${participationUrl()}/public/assemblies/${encodeURIComponent(id)}`,
+      {
+        headers: { "x-forwarded-host": await forwardedHost() },
+        cache: "no-store",
+        signal: AbortSignal.timeout(2_000),
+      },
+    );
+    if (!response.ok) return null;
+    const parsed = publicAssemblyMeetingDetailSchema.safeParse(
+      await response.json(),
+    );
+    return parsed.success ? parsed.data : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Staff meeting list for the management board; failures resolve to empty. */
+export async function fetchStaffMeetings(
+  token: string,
+): Promise<AssemblyMeeting[]> {
+  try {
+    const response = await fetch(`${participationUrl()}/assemblies`, {
+      headers: { authorization: `Bearer ${token}` },
+      cache: "no-store",
+      signal: AbortSignal.timeout(2_000),
+    });
+    if (!response.ok) return [];
+    const parsed = listAssemblyMeetingsResponseSchema.safeParse(
+      await response.json(),
+    );
+    return parsed.success ? parsed.data.items : [];
+  } catch {
+    return [];
+  }
+}
+
+/** Staff meeting detail; unknown or foreign ids resolve to null. */
+export async function fetchStaffMeeting(
+  token: string,
+  id: string,
+): Promise<AssemblyMeetingDetail | null> {
+  try {
+    const response = await fetch(
+      `${participationUrl()}/assemblies/${encodeURIComponent(id)}`,
+      {
+        headers: { authorization: `Bearer ${token}` },
+        cache: "no-store",
+        signal: AbortSignal.timeout(2_000),
+      },
+    );
+    if (!response.ok) return null;
+    const parsed = assemblyMeetingDetailSchema.safeParse(await response.json());
     return parsed.success ? parsed.data : null;
   } catch {
     return null;

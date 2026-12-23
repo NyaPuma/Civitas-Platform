@@ -280,6 +280,7 @@ services:
       PARTICIPATION_DATABASE_URL: postgres://civitas_app:${CIVITAS_DB_PASSWORD:-civitas_dev_only}@postgres:5432/civitas_participation
       AUTH_PUBLIC_KEY_BASE64: ${AUTH_PUBLIC_KEY_BASE64:?Run npm run keys:generate}
       IDENTITY_URL: http://identity:4001
+      DOCUMENTS_URL: http://documents:4007
       REDIS_URL: redis://redis:6379
       TRUST_PROXY: "true"
     ports:

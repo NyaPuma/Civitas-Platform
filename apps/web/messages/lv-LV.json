@@ -97,7 +97,9 @@
     "roads": "Ceļi",
     "suggest": "Ziņot par problēmu",
     "services": "Pakalpojumi",
-    "participation": "Līdzdalība"
+    "participation": "Līdzdalība",
+    "assemblies": "Sēdes",
+    "assembliesManage": "Pārvaldīt sēdes"
   },
   "home": {
     "unknownMunicipalityHint": "Šī adrese nav saistīta ar nevienu pašvaldību. Pārbaudiet URL vai sazinieties ar pašvaldības administratoru.",
@@ -849,5 +851,66 @@
     "noSnapshot": "Šim ciklam rezultāti vēl nav aprēķināti.",
     "conflict": "Šis cikls tikmēr ir mainījies. Pārlādējiet lapu.",
     "failed": "Darbību nevarēja pabeigt."
+  },
+  "assemblies": {
+    "title": "Pašvaldību sēdes",
+    "body": "Publicētas sēdes, darba kārtības un reģistrētie rezultāti.",
+    "empty": "Šobrīd nav publicēta neviena sēde.",
+    "manageTitle": "Sēžu pārvaldība",
+    "manageBody": "Izveidojiet sēdes un reģistrējiet to oficiālos rezultātus. Iedzīvotāji redz tikai publicētās sēdes.",
+    "noPermission": "Jums nav atļaujas pārvaldīt sēdes.",
+    "createMeetingTitle": "Jauna sēde",
+    "createMeeting": "Izveidot sēdi",
+    "description": "Apraksts",
+    "minutesDocumentId": "Protokola dokumenta identifikators (pēc izvēles)",
+    "minutes": "Protokols",
+    "agendaTitle": "Darba kārtība",
+    "addAgendaItemTitle": "Pievienot darba kārtības punktu",
+    "agendaItemTitle": "Punkta nosaukums",
+    "position": "Pozīcija",
+    "emptyAgenda": "Šai sēdei vēl nav darba kārtības punktu.",
+    "addMotionTitle": "Pievienot priekšlikumu",
+    "motionText": "Priekšlikuma teksts",
+    "motionsTitle": "Priekšlikumi",
+    "recordVoteTitle": "Reģistrēt balsojuma rezultātu",
+    "outcome": "Rezultāts",
+    "votesFor": "Balsis par",
+    "votesAgainst": "Balsis pret",
+    "abstentions": "Atturējušies",
+    "recordVote": "Reģistrēt rezultātu",
+    "notPublished": "Vēl nav publicēts",
+    "votesSummary": "{votesFor, number} par · {votesAgainst, number} pret · {abstentions, number} atturējās",
+    "failed": "Darbību nevarēja pabeigt. Mēģiniet vēlreiz.",
+    "conflict": "Šo ierakstu mainīja cita persona. Lapa ir atsvaidzināta.",
+    "types": {
+      "ordinary": "Kārtējā sēde",
+      "extraordinary": "Ārkārtas sēde",
+      "council": "Padomes sēde"
+    },
+    "statuses": {
+      "draft": "Melnraksts",
+      "scheduled": "Ieplānota",
+      "published": "Publicēta",
+      "completed": "Pabeigta",
+      "archived": "Arhivēta"
+    },
+    "motionStatuses": {
+      "draft": "Melnraksts",
+      "submitted": "Iesniegts",
+      "approved": "Apstiprināts",
+      "rejected": "Noraidīts",
+      "withdrawn": "Atsaukts"
+    },
+    "voteOutcomes": {
+      "approved": "Apstiprināts",
+      "rejected": "Noraidīts",
+      "abstained": "Atturējās"
+    },
+    "agendaItemStatuses": {
+      "pending": "Gaida",
+      "discussed": "Apspriests",
+      "decided": "Lemts",
+      "withdrawn": "Atsaukts"
+    }
   }
 }

@@ -97,7 +97,9 @@
     "roads": "الطرق",
     "suggest": "الإبلاغ عن مشكلة",
     "services": "الخدمات",
-    "participation": "المشاركة"
+    "participation": "المشاركة",
+    "assemblies": "الجلسات",
+    "assembliesManage": "إدارة الجلسات"
   },
   "home": {
     "unknownMunicipalityHint": "هذا العنوان غير مرتبط بأي بلدية. تحقق من عنوان URL أو اتصل بمسؤول البلدية.",
@@ -849,5 +851,66 @@
     "noSnapshot": "لم يتم حساب النتائج لهذه الدورة بعد.",
     "conflict": "تغيرت هذه الدورة في هذه الأثناء. أعد تحميل الصفحة.",
     "failed": "تعذر إتمام الإجراء."
+  },
+  "assemblies": {
+    "title": "جلسات المجلس البلدي",
+    "body": "جلسات منشورة وجداول أعمال ونتائج مسجلة.",
+    "empty": "لا توجد جلسة منشورة حالياً.",
+    "manageTitle": "إدارة الجلسات",
+    "manageBody": "أنشئ الجلسات وسجّل نتائجها الرسمية. لا يرى المواطنون إلا الجلسات المنشورة.",
+    "noPermission": "ليس لديك إذن بإدارة الجلسات.",
+    "createMeetingTitle": "جلسة جديدة",
+    "createMeeting": "إنشاء الجلسة",
+    "description": "الوصف",
+    "minutesDocumentId": "معرّف مستند المحضر (اختياري)",
+    "minutes": "المحضر",
+    "agendaTitle": "جدول الأعمال",
+    "addAgendaItemTitle": "إضافة بند إلى جدول الأعمال",
+    "agendaItemTitle": "عنوان البند",
+    "position": "الموضع",
+    "emptyAgenda": "لا توجد بنود في جدول أعمال هذه الجلسة بعد.",
+    "addMotionTitle": "إضافة اقتراح",
+    "motionText": "نص الاقتراح",
+    "motionsTitle": "الاقتراحات",
+    "recordVoteTitle": "تسجيل نتيجة التصويت",
+    "outcome": "النتيجة",
+    "votesFor": "الأصوات المؤيدة",
+    "votesAgainst": "الأصوات المعارضة",
+    "abstentions": "الممتنعون",
+    "recordVote": "تسجيل النتيجة",
+    "notPublished": "لم تُنشر بعد",
+    "votesSummary": "{votesFor, number} مؤيدة · {votesAgainst, number} معارضة · {abstentions, number} ممتنعة",
+    "failed": "تعذّر إكمال الإجراء. حاول مرة أخرى.",
+    "conflict": "غيّر شخص آخر هذا السجل. تم تحديث الصفحة.",
+    "types": {
+      "ordinary": "جلسة عادية",
+      "extraordinary": "جلسة استثنائية",
+      "council": "جلسة المجلس"
+    },
+    "statuses": {
+      "draft": "مسودة",
+      "scheduled": "مجدولة",
+      "published": "منشورة",
+      "completed": "مكتملة",
+      "archived": "مؤرشفة"
+    },
+    "motionStatuses": {
+      "draft": "مسودة",
+      "submitted": "مقدم",
+      "approved": "موافق عليه",
+      "rejected": "مرفوض",
+      "withdrawn": "مسحوب"
+    },
+    "voteOutcomes": {
+      "approved": "تمت الموافقة",
+      "rejected": "تم الرفض",
+      "abstained": "امتنع"
+    },
+    "agendaItemStatuses": {
+      "pending": "قيد الانتظار",
+      "discussed": "تمت مناقشته",
+      "decided": "تم البت فيه",
+      "withdrawn": "مسحوب"
+    }
   }
 }

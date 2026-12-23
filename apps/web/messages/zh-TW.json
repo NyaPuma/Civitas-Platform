@@ -97,7 +97,9 @@
     "roads": "道路",
     "suggest": "回報問題",
     "services": "服務",
-    "participation": "參與"
+    "participation": "參與",
+    "assemblies": "會議",
+    "assembliesManage": "管理會議"
   },
   "home": {
     "unknownMunicipalityHint": "此網址未連結至任何市鎮。請檢查 URL 或聯絡您的市政管理員。",
@@ -849,5 +851,66 @@
     "noSnapshot": "此週期尚未計算結果。",
     "conflict": "此週期已發生變化。請重新載入頁面。",
     "failed": "操作無法完成。"
+  },
+  "assemblies": {
+    "title": "議會會議",
+    "body": "已公布的會議、議程和記錄結果。",
+    "empty": "目前沒有已公布的會議。",
+    "manageTitle": "會議管理",
+    "manageBody": "建立會議並記錄其正式結果。僅已公布的會議對市民可見。",
+    "noPermission": "您沒有管理會議的權限。",
+    "createMeetingTitle": "新會議",
+    "createMeeting": "建立會議",
+    "description": "說明",
+    "minutesDocumentId": "會議紀錄文件編號（選填）",
+    "minutes": "會議紀錄",
+    "agendaTitle": "議程",
+    "addAgendaItemTitle": "新增議程項目",
+    "agendaItemTitle": "項目標題",
+    "position": "位置",
+    "emptyAgenda": "此會議尚無議程項目。",
+    "addMotionTitle": "新增動議",
+    "motionText": "動議文字",
+    "motionsTitle": "動議",
+    "recordVoteTitle": "記錄投票結果",
+    "outcome": "結果",
+    "votesFor": "贊成票",
+    "votesAgainst": "反對票",
+    "abstentions": "棄權票",
+    "recordVote": "記錄結果",
+    "notPublished": "尚未公布",
+    "votesSummary": "贊成 {votesFor, number} · 反對 {votesAgainst, number} · 棄權 {abstentions, number}",
+    "failed": "操作無法完成。請再試一次。",
+    "conflict": "此紀錄已被其他人變更。頁面已重新整理。",
+    "types": {
+      "ordinary": "常規會議",
+      "extraordinary": "臨時會議",
+      "council": "理事會會議"
+    },
+    "statuses": {
+      "draft": "草稿",
+      "scheduled": "已排程",
+      "published": "已公布",
+      "completed": "已完成",
+      "archived": "已封存"
+    },
+    "motionStatuses": {
+      "draft": "草稿",
+      "submitted": "已提交",
+      "approved": "已通過",
+      "rejected": "已否決",
+      "withdrawn": "已撤回"
+    },
+    "voteOutcomes": {
+      "approved": "已通過",
+      "rejected": "已否決",
+      "abstained": "棄權"
+    },
+    "agendaItemStatuses": {
+      "pending": "待處理",
+      "discussed": "已討論",
+      "decided": "已決定",
+      "withdrawn": "已撤回"
+    }
   }
 }

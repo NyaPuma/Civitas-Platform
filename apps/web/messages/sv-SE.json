@@ -97,7 +97,9 @@
     "roads": "Vägar",
     "suggest": "Rapportera ett problem",
     "services": "Tjänster",
-    "participation": "Delaktighet"
+    "participation": "Delaktighet",
+    "assemblies": "Församlingar",
+    "assembliesManage": "Hantera församlingar"
   },
   "home": {
     "unknownMunicipalityHint": "Den här adressen är inte kopplad till en kommun. Kontrollera webbadressen eller kontakta kommunens administratör.",
@@ -849,5 +851,66 @@
     "noSnapshot": "Inga resultat har beräknats för denna cykel ännu.",
     "conflict": "Denna cykel har ändrats under tiden. Ladda om sidan.",
     "failed": "Åtgärden kunde inte slutföras."
+  },
+  "assemblies": {
+    "title": "Kommunala församlingar",
+    "body": "Publicerade församlingssessioner, dagordningar och registrerade resultat.",
+    "empty": "Det finns för närvarande ingen publicerad församlingssession.",
+    "manageTitle": "Hantera församlingar",
+    "manageBody": "Skapa sessioner och registrera deras officiella resultat. Endast publicerade sessioner är synliga för medborgarna.",
+    "noPermission": "Du har inte behörighet att hantera församlingssessioner.",
+    "createMeetingTitle": "Ny session",
+    "createMeeting": "Skapa session",
+    "description": "Beskrivning",
+    "minutesDocumentId": "Dokument-ID för protokollet (valfritt)",
+    "minutes": "Protokoll",
+    "agendaTitle": "Dagordning",
+    "addAgendaItemTitle": "Lägg till dagordningspunkt",
+    "agendaItemTitle": "Titel på dagordningspunkt",
+    "position": "Position",
+    "emptyAgenda": "Den här sessionen har ännu inga dagordningspunkter.",
+    "addMotionTitle": "Lägg till motion",
+    "motionText": "Motionens text",
+    "motionsTitle": "Motioner",
+    "recordVoteTitle": "Registrera omröstningsresultatet",
+    "outcome": "Resultat",
+    "votesFor": "Röster för",
+    "votesAgainst": "Röster mot",
+    "abstentions": "Nedlagda röster",
+    "recordVote": "Registrera resultat",
+    "notPublished": "Inte publicerad än",
+    "votesSummary": "{votesFor, number} för · {votesAgainst, number} mot · {abstentions, number} nedlagda",
+    "failed": "Åtgärden kunde inte slutföras. Försök igen.",
+    "conflict": "Den här posten ändrades av någon annan. Sidan har uppdaterats.",
+    "types": {
+      "ordinary": "Ordinarie session",
+      "extraordinary": "Extraordinär session",
+      "council": "Rådssammanträde"
+    },
+    "statuses": {
+      "draft": "Utkast",
+      "scheduled": "Schemalagd",
+      "published": "Publicerad",
+      "completed": "Avslutad",
+      "archived": "Arkiverad"
+    },
+    "motionStatuses": {
+      "draft": "Utkast",
+      "submitted": "Inlämnad",
+      "approved": "Godkänd",
+      "rejected": "Avvisad",
+      "withdrawn": "Återtagen"
+    },
+    "voteOutcomes": {
+      "approved": "Godkänd",
+      "rejected": "Avvisad",
+      "abstained": "Nedlagd"
+    },
+    "agendaItemStatuses": {
+      "pending": "Väntande",
+      "discussed": "Diskuterad",
+      "decided": "Beslutad",
+      "withdrawn": "Återtagen"
+    }
   }
 }

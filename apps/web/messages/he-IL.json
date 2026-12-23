@@ -97,7 +97,9 @@
     "roads": "כבישים",
     "suggest": "דיווח על בעיה",
     "services": "שירותים",
-    "participation": "השתתפות"
+    "participation": "השתתפות",
+    "assemblies": "ישיבות",
+    "assembliesManage": "נהל ישיבות"
   },
   "home": {
     "unknownMunicipalityHint": "הכתובת הזו אינה משויכת לרשות מקומית. בדקו את הכתובת או פנו למנהל הרשות המקומית.",
@@ -849,5 +851,66 @@
     "noSnapshot": "טרם חושבו תוצאות למחזור זה.",
     "conflict": "מחזור זה השתנה בינתיים. טענו את הדף מחדש.",
     "failed": "לא ניתן היה להשלים את הפעולה."
+  },
+  "assemblies": {
+    "title": "ישיבות המועצה",
+    "body": "ישיבות שפורסמו, סדרי יום ותוצאות שתועדו.",
+    "empty": "כרגע לא פורסמה שום ישיבה.",
+    "manageTitle": "ניהול ישיבות",
+    "manageBody": "צרו ישיבות ותעדו את התוצאות הרשמיות שלהן. אזרחים רואים רק ישיבות שפורסמו.",
+    "noPermission": "אין לך הרשאה לנהל ישיבות.",
+    "createMeetingTitle": "ישיבה חדשה",
+    "createMeeting": "צור ישיבה",
+    "description": "תיאור",
+    "minutesDocumentId": "מזהה מסמך הפרוטוקול (אופציונלי)",
+    "minutes": "פרוטוקול",
+    "agendaTitle": "סדר יום",
+    "addAgendaItemTitle": "הוסף פריט לסדר יום",
+    "agendaItemTitle": "כותרת הפריט",
+    "position": "מיקום",
+    "emptyAgenda": "לישיבה זו עדיין אין פריטים בסדר היום.",
+    "addMotionTitle": "הוסף הצעה",
+    "motionText": "טקסט ההצעה",
+    "motionsTitle": "הצעות",
+    "recordVoteTitle": "תעד את תוצאת ההצבעה",
+    "outcome": "תוצאה",
+    "votesFor": "קולות בעד",
+    "votesAgainst": "קולות נגד",
+    "abstentions": "נמנעים",
+    "recordVote": "תעד תוצאה",
+    "notPublished": "עדיין לא פורסם",
+    "votesSummary": "{votesFor, number} בעד · {votesAgainst, number} נגד · {abstentions, number} נמנעים",
+    "failed": "לא ניתן היה להשלים את הפעולה. נסה שוב.",
+    "conflict": "רשומה זו שונתה על ידי מישהו אחר. הדף רוענן.",
+    "types": {
+      "ordinary": "ישיבה רגילה",
+      "extraordinary": "ישיבה שלא מן המניין",
+      "council": "ישיבת מועצה"
+    },
+    "statuses": {
+      "draft": "טיוטה",
+      "scheduled": "מתוזמן",
+      "published": "פורסם",
+      "completed": "הושלם",
+      "archived": "בארכיון"
+    },
+    "motionStatuses": {
+      "draft": "טיוטה",
+      "submitted": "הוגש",
+      "approved": "אושר",
+      "rejected": "נדחה",
+      "withdrawn": "נמשך"
+    },
+    "voteOutcomes": {
+      "approved": "אושר",
+      "rejected": "נדחה",
+      "abstained": "נמנע"
+    },
+    "agendaItemStatuses": {
+      "pending": "ממתין",
+      "discussed": "נדון",
+      "decided": "הוחלט",
+      "withdrawn": "נמשך"
+    }
   }
 }

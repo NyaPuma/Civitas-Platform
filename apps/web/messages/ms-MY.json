@@ -97,7 +97,9 @@
     "roads": "Jalan",
     "suggest": "Laporkan masalah",
     "services": "Perkhidmatan",
-    "participation": "Penyertaan"
+    "participation": "Penyertaan",
+    "assemblies": "Persidangan",
+    "assembliesManage": "Urus persidangan"
   },
   "home": {
     "unknownMunicipalityHint": "Alamat ini tidak dikaitkan dengan mana-mana perbandaran. Semak URL atau hubungi pentadbir perbandaran anda.",
@@ -849,5 +851,66 @@
     "noSnapshot": "Belum ada hasil yang dikira untuk kitaran ini.",
     "conflict": "Kitaran ini telah berubah. Muat semula halaman.",
     "failed": "Tindakan tidak dapat diselesaikan."
+  },
+  "assemblies": {
+    "title": "Persidangan majlis",
+    "body": "Persidangan yang diterbitkan, agenda dan keputusan yang direkodkan.",
+    "empty": "Tiada persidangan diterbitkan pada masa ini.",
+    "manageTitle": "Pengurusan persidangan",
+    "manageBody": "Cipta persidangan dan rekod keputusan rasminya. Warga hanya melihat persidangan yang diterbitkan.",
+    "noPermission": "Anda tidak mempunyai kebenaran untuk mengurus persidangan.",
+    "createMeetingTitle": "Persidangan baharu",
+    "createMeeting": "Cipta persidangan",
+    "description": "Penerangan",
+    "minutesDocumentId": "ID dokumen minit (pilihan)",
+    "minutes": "Minit",
+    "agendaTitle": "Agenda",
+    "addAgendaItemTitle": "Tambah agenda",
+    "agendaItemTitle": "Tajuk agenda",
+    "position": "Kedudukan",
+    "emptyAgenda": "Persidangan ini belum mempunyai agenda.",
+    "addMotionTitle": "Tambah usul",
+    "motionText": "Teks usul",
+    "motionsTitle": "Usul",
+    "recordVoteTitle": "Rekod keputusan pengundian",
+    "outcome": "Keputusan",
+    "votesFor": "Undi menyokong",
+    "votesAgainst": "Undi menentang",
+    "abstentions": "Berkecuali",
+    "recordVote": "Rekod keputusan",
+    "notPublished": "Belum diterbitkan",
+    "votesSummary": "{votesFor, number} menyokong · {votesAgainst, number} menentang · {abstentions, number} berkecuali",
+    "failed": "Tindakan tidak dapat diselesaikan. Sila cuba lagi.",
+    "conflict": "Rekod ini telah diubah oleh orang lain. Halaman telah dimuat semula.",
+    "types": {
+      "ordinary": "Persidangan biasa",
+      "extraordinary": "Persidangan khas",
+      "council": "Persidangan majlis"
+    },
+    "statuses": {
+      "draft": "Draf",
+      "scheduled": "Dijadualkan",
+      "published": "Diterbitkan",
+      "completed": "Selesai",
+      "archived": "Diarkibkan"
+    },
+    "motionStatuses": {
+      "draft": "Draf",
+      "submitted": "Dikemukakan",
+      "approved": "Diluluskan",
+      "rejected": "Ditolak",
+      "withdrawn": "Ditarik balik"
+    },
+    "voteOutcomes": {
+      "approved": "Diluluskan",
+      "rejected": "Ditolak",
+      "abstained": "Berkecuali"
+    },
+    "agendaItemStatuses": {
+      "pending": "Menunggu",
+      "discussed": "Dibincangkan",
+      "decided": "Diputuskan",
+      "withdrawn": "Ditarik balik"
+    }
   }
 }

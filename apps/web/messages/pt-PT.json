@@ -97,7 +97,9 @@
     "roads": "Estradas",
     "suggest": "Reportar problema",
     "services": "Serviços",
-    "participation": "Participação"
+    "participation": "Participação",
+    "assemblies": "Assembleias",
+    "assembliesManage": "Gerir assembleias"
   },
   "home": {
     "unknownMunicipalityHint": "Este endereço não está associado a um município. Verifique o URL ou contacte o administrador municipal.",
@@ -849,5 +851,66 @@
     "noSnapshot": "Ainda não foram calculados resultados para este ciclo.",
     "conflict": "Este ciclo foi alterado entretanto. Recarregue a página.",
     "failed": "Não foi possível concluir a ação."
+  },
+  "assemblies": {
+    "title": "Assembleias municipais",
+    "body": "Reuniões da assembleia publicadas, agendas e resultados registados.",
+    "empty": "Não há nenhuma reunião da assembleia publicada neste momento.",
+    "manageTitle": "Gestão da assembleia",
+    "manageBody": "Crie reuniões e registe os seus resultados oficiais. Só as reuniões publicadas são visíveis para os cidadãos.",
+    "noPermission": "Não tem permissão para gerir as reuniões da assembleia.",
+    "createMeetingTitle": "Nova reunião",
+    "createMeeting": "Criar reunião",
+    "description": "Descrição",
+    "minutesDocumentId": "ID do documento da ata (opcional)",
+    "minutes": "Ata",
+    "agendaTitle": "Ordem de trabalhos",
+    "addAgendaItemTitle": "Adicionar ponto da ordem de trabalhos",
+    "agendaItemTitle": "Título do ponto",
+    "position": "Posição",
+    "emptyAgenda": "Esta reunião ainda não tem pontos na ordem de trabalhos.",
+    "addMotionTitle": "Adicionar moção",
+    "motionText": "Texto da moção",
+    "motionsTitle": "Moções",
+    "recordVoteTitle": "Registar resultado da votação",
+    "outcome": "Resultado",
+    "votesFor": "Votos a favor",
+    "votesAgainst": "Votos contra",
+    "abstentions": "Abstenções",
+    "recordVote": "Registar resultado",
+    "notPublished": "Ainda não publicado",
+    "votesSummary": "{votesFor, number} a favor · {votesAgainst, number} contra · {abstentions, number} abstenções",
+    "failed": "A ação não pôde ser concluída. Tente novamente.",
+    "conflict": "Este registo foi alterado por outra pessoa. A página foi atualizada.",
+    "types": {
+      "ordinary": "Sessão ordinária",
+      "extraordinary": "Sessão extraordinária",
+      "council": "Reunião do conselho"
+    },
+    "statuses": {
+      "draft": "Rascunho",
+      "scheduled": "Agendada",
+      "published": "Publicada",
+      "completed": "Concluída",
+      "archived": "Arquivada"
+    },
+    "motionStatuses": {
+      "draft": "Rascunho",
+      "submitted": "Submetida",
+      "approved": "Aprovada",
+      "rejected": "Rejeitada",
+      "withdrawn": "Retirada"
+    },
+    "voteOutcomes": {
+      "approved": "Aprovado",
+      "rejected": "Rejeitado",
+      "abstained": "Abstenção"
+    },
+    "agendaItemStatuses": {
+      "pending": "Pendente",
+      "discussed": "Discutido",
+      "decided": "Decidido",
+      "withdrawn": "Retirado"
+    }
   }
 }

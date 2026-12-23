@@ -97,7 +97,9 @@
     "roads": "Wegen",
     "suggest": "Probleem melden",
     "services": "Diensten",
-    "participation": "Participatie"
+    "participation": "Participatie",
+    "assemblies": "Vergaderingen",
+    "assembliesManage": "Vergaderingen beheren"
   },
   "home": {
     "unknownMunicipalityHint": "Dit adres is niet gekoppeld aan een gemeente. Controleer de URL of neem contact op met uw gemeentelijke beheerder.",
@@ -849,5 +851,66 @@
     "noSnapshot": "Er zijn voor deze cyclus nog geen resultaten berekend.",
     "conflict": "Deze cyclus is tussentijds gewijzigd. Herlaad de pagina.",
     "failed": "De actie kon niet worden voltooid."
+  },
+  "assemblies": {
+    "title": "Gemeentevergaderingen",
+    "body": "Gepubliceerde vergaderingen, agenda's en vastgelegde uitkomsten.",
+    "empty": "Er is momenteel geen vergadering gepubliceerd.",
+    "manageTitle": "Vergaderbeheer",
+    "manageBody": "Maak vergaderingen aan en leg hun officiële uitkomsten vast. Alleen gepubliceerde vergaderingen zijn zichtbaar voor burgers.",
+    "noPermission": "U hebt geen toestemming om vergaderingen te beheren.",
+    "createMeetingTitle": "Nieuwe vergadering",
+    "createMeeting": "Vergadering aanmaken",
+    "description": "Beschrijving",
+    "minutesDocumentId": "Document-ID van de notulen (optioneel)",
+    "minutes": "Notulen",
+    "agendaTitle": "Agenda",
+    "addAgendaItemTitle": "Agendapunt toevoegen",
+    "agendaItemTitle": "Titel agendapunt",
+    "position": "Positie",
+    "emptyAgenda": "Deze vergadering heeft nog geen agendapunten.",
+    "addMotionTitle": "Motie toevoegen",
+    "motionText": "Tekst van de motie",
+    "motionsTitle": "Moties",
+    "recordVoteTitle": "Stemuitkomst vastleggen",
+    "outcome": "Uitkomst",
+    "votesFor": "Stemmen voor",
+    "votesAgainst": "Stemmen tegen",
+    "abstentions": "Onthoudingen",
+    "recordVote": "Uitkomst vastleggen",
+    "notPublished": "Nog niet gepubliceerd",
+    "votesSummary": "{votesFor, number} voor · {votesAgainst, number} tegen · {abstentions, number} onthoudingen",
+    "failed": "De actie kon niet worden voltooid. Probeer het opnieuw.",
+    "conflict": "Dit record is door iemand anders gewijzigd. De pagina is vernieuwd.",
+    "types": {
+      "ordinary": "Gewone vergadering",
+      "extraordinary": "Buitengewone vergadering",
+      "council": "Raadsvergadering"
+    },
+    "statuses": {
+      "draft": "Concept",
+      "scheduled": "Gepland",
+      "published": "Gepubliceerd",
+      "completed": "Afgerond",
+      "archived": "Gearchiveerd"
+    },
+    "motionStatuses": {
+      "draft": "Concept",
+      "submitted": "Ingediend",
+      "approved": "Aangenomen",
+      "rejected": "Verworpen",
+      "withdrawn": "Ingetrokken"
+    },
+    "voteOutcomes": {
+      "approved": "Aangenomen",
+      "rejected": "Verworpen",
+      "abstained": "Onthouding"
+    },
+    "agendaItemStatuses": {
+      "pending": "In afwachting",
+      "discussed": "Besproken",
+      "decided": "Besloten",
+      "withdrawn": "Ingetrokken"
+    }
   }
 }

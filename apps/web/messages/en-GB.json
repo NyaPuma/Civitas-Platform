@@ -97,7 +97,9 @@
     "roads": "Roads",
     "suggest": "Report a problem",
     "services": "Services",
-    "participation": "Participation"
+    "participation": "Participation",
+    "assemblies": "Assemblies",
+    "assembliesManage": "Manage assemblies"
   },
   "home": {
     "unknownMunicipalityHint": "This address is not linked to a municipality. Check the URL or contact your municipal administrator.",
@@ -849,5 +851,66 @@
     "noSnapshot": "No results have been computed for this cycle yet.",
     "conflict": "This cycle changed in the meantime. Reload the page.",
     "failed": "The action could not be completed."
+  },
+  "assemblies": {
+    "title": "Municipal assemblies",
+    "body": "Published assembly meetings, agendas and recorded outcomes.",
+    "empty": "No assembly meeting is published right now.",
+    "manageTitle": "Assembly management",
+    "manageBody": "Create meetings and record their official outcomes. Only published meetings are visible to citizens.",
+    "noPermission": "You do not have permission to manage assembly meetings.",
+    "createMeetingTitle": "New meeting",
+    "createMeeting": "Create meeting",
+    "description": "Description",
+    "minutesDocumentId": "Minutes document id (optional)",
+    "minutes": "Minutes",
+    "agendaTitle": "Agenda",
+    "addAgendaItemTitle": "Add agenda item",
+    "agendaItemTitle": "Agenda item title",
+    "position": "Position",
+    "emptyAgenda": "This meeting has no agenda items yet.",
+    "addMotionTitle": "Add motion",
+    "motionText": "Motion text",
+    "motionsTitle": "Motions",
+    "recordVoteTitle": "Record voting outcome",
+    "outcome": "Outcome",
+    "votesFor": "Votes in favour",
+    "votesAgainst": "Votes against",
+    "abstentions": "Abstentions",
+    "recordVote": "Record outcome",
+    "notPublished": "Not published yet",
+    "votesSummary": "{votesFor, number} in favour · {votesAgainst, number} against · {abstentions, number} abstentions",
+    "failed": "The action could not be completed. Try again.",
+    "conflict": "This record was changed by someone else. The page has been refreshed.",
+    "types": {
+      "ordinary": "Ordinary session",
+      "extraordinary": "Extraordinary session",
+      "council": "Council meeting"
+    },
+    "statuses": {
+      "draft": "Draft",
+      "scheduled": "Scheduled",
+      "published": "Published",
+      "completed": "Completed",
+      "archived": "Archived"
+    },
+    "motionStatuses": {
+      "draft": "Draft",
+      "submitted": "Submitted",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "withdrawn": "Withdrawn"
+    },
+    "voteOutcomes": {
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "abstained": "Abstained"
+    },
+    "agendaItemStatuses": {
+      "pending": "Pending",
+      "discussed": "Discussed",
+      "decided": "Decided",
+      "withdrawn": "Withdrawn"
+    }
   }
 }

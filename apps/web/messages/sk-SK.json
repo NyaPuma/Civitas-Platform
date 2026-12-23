@@ -97,7 +97,9 @@
     "roads": "Cesty",
     "suggest": "Nahlásiť problém",
     "services": "Služby",
-    "participation": "Participácia"
+    "participation": "Participácia",
+    "assemblies": "Zasadnutia",
+    "assembliesManage": "Spravovať zasadnutia"
   },
   "home": {
     "unknownMunicipalityHint": "Táto adresa nie je prepojená so žiadnou obcou. Skontrolujte URL alebo kontaktujte správcu obce.",
@@ -849,5 +851,66 @@
     "noSnapshot": "Pre tento cyklus zatiaľ neboli vypočítané žiadne výsledky.",
     "conflict": "Tento cyklus sa medzitým zmenil. Znova načítajte stránku.",
     "failed": "Akciu sa nepodarilo dokončiť."
+  },
+  "assemblies": {
+    "title": "Zastupiteľstvá",
+    "body": "Zverejnené zasadnutia, programy a zaznamenané výsledky.",
+    "empty": "Momentálne nie je zverejnené žiadne zasadnutie.",
+    "manageTitle": "Správa zasadnutí",
+    "manageBody": "Vytvárajte zasadnutia a zaznamenávajte ich oficiálne výsledky. Občanom sú viditeľné iba zverejnené zasadnutia.",
+    "noPermission": "Nemáte oprávnenie spravovať zasadnutia.",
+    "createMeetingTitle": "Nové zasadnutie",
+    "createMeeting": "Vytvoriť zasadnutie",
+    "description": "Popis",
+    "minutesDocumentId": "Identifikátor dokumentu zápisnice (nepovinné)",
+    "minutes": "Zápisnica",
+    "agendaTitle": "Program",
+    "addAgendaItemTitle": "Pridať bod programu",
+    "agendaItemTitle": "Názov bodu programu",
+    "position": "Poradie",
+    "emptyAgenda": "Toto zasadnutie zatiaľ nemá žiadne body programu.",
+    "addMotionTitle": "Pridať návrh",
+    "motionText": "Text návrhu",
+    "motionsTitle": "Návrhy",
+    "recordVoteTitle": "Zaznamenať výsledok hlasovania",
+    "outcome": "Výsledok",
+    "votesFor": "Hlasy za",
+    "votesAgainst": "Hlasy proti",
+    "abstentions": "Zdržania",
+    "recordVote": "Zaznamenať výsledok",
+    "notPublished": "Zatiaľ nezverejnené",
+    "votesSummary": "{votesFor, number} za · {votesAgainst, number} proti · {abstentions, number} zdržaní",
+    "failed": "Akciu sa nepodarilo dokončiť. Skúste to znova.",
+    "conflict": "Tento záznam zmenil niekto iný. Stránka bola aktualizovaná.",
+    "types": {
+      "ordinary": "Riadne zasadnutie",
+      "extraordinary": "Mimoriadne zasadnutie",
+      "council": "Zasadnutie rady"
+    },
+    "statuses": {
+      "draft": "Koncept",
+      "scheduled": "Naplánované",
+      "published": "Zverejnené",
+      "completed": "Dokončené",
+      "archived": "Archivované"
+    },
+    "motionStatuses": {
+      "draft": "Koncept",
+      "submitted": "Predložený",
+      "approved": "Schválený",
+      "rejected": "Zamietnutý",
+      "withdrawn": "Stiahnuté"
+    },
+    "voteOutcomes": {
+      "approved": "Schválené",
+      "rejected": "Zamietnuté",
+      "abstained": "Zdržanie"
+    },
+    "agendaItemStatuses": {
+      "pending": "Čakajúce",
+      "discussed": "Prerokované",
+      "decided": "Rozhodnuté",
+      "withdrawn": "Stiahnuté"
+    }
   }
 }

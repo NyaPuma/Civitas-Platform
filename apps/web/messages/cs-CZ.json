@@ -97,7 +97,9 @@
     "roads": "Silnice",
     "suggest": "Nahlásit problém",
     "services": "Služby",
-    "participation": "Participace"
+    "participation": "Participace",
+    "assemblies": "Zasedání",
+    "assembliesManage": "Spravovat zasedání"
   },
   "home": {
     "unknownMunicipalityHint": "Tato adresa není propojena s žádnou obcí. Zkontrolujte URL nebo kontaktujte správce obce.",
@@ -849,5 +851,66 @@
     "noSnapshot": "Pro tento cyklus zatím nebyly vypočítány žádné výsledky.",
     "conflict": "Tento cyklus se mezitím změnil. Znovu načtěte stránku.",
     "failed": "Akci se nepodařilo dokončit."
+  },
+  "assemblies": {
+    "title": "Zastupitelstva",
+    "body": "Zveřejněná zasedání, programy a zaznamenané výsledky.",
+    "empty": "Momentálně není zveřejněno žádné zasedání.",
+    "manageTitle": "Správa zasedání",
+    "manageBody": "Vytvářejte zasedání a zaznamenávejte jejich oficiální výsledky. Občanům jsou viditelná pouze zveřejněná zasedání.",
+    "noPermission": "Nemáte oprávnění spravovat zasedání.",
+    "createMeetingTitle": "Nové zasedání",
+    "createMeeting": "Vytvořit zasedání",
+    "description": "Popis",
+    "minutesDocumentId": "Identifikátor dokumentu zápisu (nepovinné)",
+    "minutes": "Zápis",
+    "agendaTitle": "Program",
+    "addAgendaItemTitle": "Přidat bod programu",
+    "agendaItemTitle": "Název bodu programu",
+    "position": "Pořadí",
+    "emptyAgenda": "Toto zasedání zatím nemá žádné body programu.",
+    "addMotionTitle": "Přidat návrh",
+    "motionText": "Text návrhu",
+    "motionsTitle": "Návrhy",
+    "recordVoteTitle": "Zaznamenat výsledek hlasování",
+    "outcome": "Výsledek",
+    "votesFor": "Hlasy pro",
+    "votesAgainst": "Hlasy proti",
+    "abstentions": "Zdržení se",
+    "recordVote": "Zaznamenat výsledek",
+    "notPublished": "Zatím nezveřejněno",
+    "votesSummary": "{votesFor, number} pro · {votesAgainst, number} proti · {abstentions, number} se zdrželo",
+    "failed": "Akci se nepodařilo dokončit. Zkuste to znovu.",
+    "conflict": "Tento záznam změnil někdo jiný. Stránka byla aktualizována.",
+    "types": {
+      "ordinary": "Řádné zasedání",
+      "extraordinary": "Mimořádné zasedání",
+      "council": "Zasedání rady"
+    },
+    "statuses": {
+      "draft": "Koncept",
+      "scheduled": "Naplánováno",
+      "published": "Zveřejněno",
+      "completed": "Dokončeno",
+      "archived": "Archivováno"
+    },
+    "motionStatuses": {
+      "draft": "Koncept",
+      "submitted": "Předložen",
+      "approved": "Schválen",
+      "rejected": "Zamítnut",
+      "withdrawn": "Staženo"
+    },
+    "voteOutcomes": {
+      "approved": "Schváleno",
+      "rejected": "Zamítnuto",
+      "abstained": "Zdržení"
+    },
+    "agendaItemStatuses": {
+      "pending": "Čekající",
+      "discussed": "Projednáno",
+      "decided": "Rozhodnuto",
+      "withdrawn": "Staženo"
+    }
   }
 }

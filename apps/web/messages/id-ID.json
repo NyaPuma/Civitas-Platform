@@ -97,7 +97,9 @@
     "roads": "Jalan",
     "suggest": "Laporkan masalah",
     "services": "Layanan",
-    "participation": "Partisipasi"
+    "participation": "Partisipasi",
+    "assemblies": "Sidang",
+    "assembliesManage": "Kelola sidang"
   },
   "home": {
     "unknownMunicipalityHint": "Alamat ini tidak tertaut ke kota mana pun. Periksa URL atau hubungi administrator kota Anda.",
@@ -849,5 +851,66 @@
     "noSnapshot": "Belum ada hasil yang dihitung untuk siklus ini.",
     "conflict": "Siklus ini telah berubah. Muat ulang halaman.",
     "failed": "Tindakan tidak dapat diselesaikan."
+  },
+  "assemblies": {
+    "title": "Sidang majelis",
+    "body": "Sidang yang diterbitkan, agenda, dan hasil yang tercatat.",
+    "empty": "Saat ini belum ada sidang yang diterbitkan.",
+    "manageTitle": "Pengelolaan sidang",
+    "manageBody": "Buat sidang dan catat hasil resminya. Warga hanya melihat sidang yang diterbitkan.",
+    "noPermission": "Anda tidak memiliki izin untuk mengelola sidang.",
+    "createMeetingTitle": "Sidang baru",
+    "createMeeting": "Buat sidang",
+    "description": "Deskripsi",
+    "minutesDocumentId": "ID dokumen risalah (opsional)",
+    "minutes": "Risalah",
+    "agendaTitle": "Agenda",
+    "addAgendaItemTitle": "Tambah agenda",
+    "agendaItemTitle": "Judul agenda",
+    "position": "Posisi",
+    "emptyAgenda": "Sidang ini belum memiliki agenda.",
+    "addMotionTitle": "Tambah mosi",
+    "motionText": "Teks mosi",
+    "motionsTitle": "Mosi",
+    "recordVoteTitle": "Catat hasil pemungutan suara",
+    "outcome": "Hasil",
+    "votesFor": "Suara mendukung",
+    "votesAgainst": "Suara menolak",
+    "abstentions": "Abstain",
+    "recordVote": "Catat hasil",
+    "notPublished": "Belum diterbitkan",
+    "votesSummary": "{votesFor, number} mendukung · {votesAgainst, number} menolak · {abstentions, number} abstain",
+    "failed": "Tindakan tidak dapat diselesaikan. Coba lagi.",
+    "conflict": "Catatan ini diubah oleh orang lain. Halaman telah diperbarui.",
+    "types": {
+      "ordinary": "Sidang biasa",
+      "extraordinary": "Sidang luar biasa",
+      "council": "Sidang dewan"
+    },
+    "statuses": {
+      "draft": "Draf",
+      "scheduled": "Terjadwal",
+      "published": "Diterbitkan",
+      "completed": "Selesai",
+      "archived": "Diarsipkan"
+    },
+    "motionStatuses": {
+      "draft": "Draf",
+      "submitted": "Diajukan",
+      "approved": "Disetujui",
+      "rejected": "Ditolak",
+      "withdrawn": "Ditarik"
+    },
+    "voteOutcomes": {
+      "approved": "Disetujui",
+      "rejected": "Ditolak",
+      "abstained": "Abstain"
+    },
+    "agendaItemStatuses": {
+      "pending": "Menunggu",
+      "discussed": "Dibahas",
+      "decided": "Diputuskan",
+      "withdrawn": "Ditarik"
+    }
   }
 }

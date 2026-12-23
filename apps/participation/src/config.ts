@@ -5,6 +5,8 @@ export interface ParticipationConfig {
   databaseUrl: string;
   publicKeyBase64: string;
   identityUrl: string;
+  /** Documents service base URL, used only for its public minutes route. */
+  documentsUrl: string;
   trustProxy: boolean;
   rateLimitPerMinute: number;
   /** Anonymous proposals allowed per tenant+IP per minute. */
@@ -26,6 +28,7 @@ export function loadParticipationConfig(): ParticipationConfig {
     databaseUrl: requireEnv("PARTICIPATION_DATABASE_URL"),
     publicKeyBase64: requireEnv("AUTH_PUBLIC_KEY_BASE64"),
     identityUrl: requireEnv("IDENTITY_URL"),
+    documentsUrl: env("DOCUMENTS_URL", "http://127.0.0.1:4007"),
     trustProxy: envBool("TRUST_PROXY", false),
     rateLimitPerMinute: envInt("RATE_LIMIT_HTTP_PER_MINUTE", 600),
     publicProposalRateLimitPerMinute: envInt(

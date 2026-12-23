@@ -97,7 +97,9 @@
     "roads": "Yollar",
     "suggest": "Problemi bildirin",
     "services": "Xidmətlər",
-    "participation": "İştirak"
+    "participation": "İştirak",
+    "assemblies": "İclaslar",
+    "assembliesManage": "İclasları idarə et"
   },
   "home": {
     "unknownMunicipalityHint": "Bu ünvan heç bir bələdiyyəyə bağlı deyil. URL-i yoxlayın və ya bələdiyyə administratorunuzla əlaqə saxlayın.",
@@ -849,5 +851,66 @@
     "noSnapshot": "Bu dövr üçün hələ nəticələr hesablanmayıb.",
     "conflict": "Bu dövr bu arada dəyişdi. Səhifəni yenidən yükləyin.",
     "failed": "Əməliyyatı tamamlamaq mümkün olmadı."
+  },
+  "assemblies": {
+    "title": "Şura iclasları",
+    "body": "Dərc olunmuş iclaslar, gündəliklər və qeydə alınmış nəticələr.",
+    "empty": "Hazırda dərc olunmuş iclas yoxdur.",
+    "manageTitle": "İclasların idarə edilməsi",
+    "manageBody": "İclaslar yaradın və rəsmi nəticələrini qeydə alın. Vətəndaşlar yalnız dərc olunmuş iclasları görür.",
+    "noPermission": "İclasları idarə etmək icazəniz yoxdur.",
+    "createMeetingTitle": "Yeni iclas",
+    "createMeeting": "İclas yarat",
+    "description": "Təsvir",
+    "minutesDocumentId": "Protokol sənədinin ID-si (ixtiyari)",
+    "minutes": "Protokol",
+    "agendaTitle": "Gündəlik",
+    "addAgendaItemTitle": "Gündəlik bəndi əlavə et",
+    "agendaItemTitle": "Bəndin başlığı",
+    "position": "Mövqe",
+    "emptyAgenda": "Bu iclasın hələ gündəlik bəndləri yoxdur.",
+    "addMotionTitle": "Təklif əlavə et",
+    "motionText": "Təklifin mətni",
+    "motionsTitle": "Təkliflər",
+    "recordVoteTitle": "Səsvermənin nəticəsini qeydə al",
+    "outcome": "Nəticə",
+    "votesFor": "Lehinə səslər",
+    "votesAgainst": "Əleyhinə səslər",
+    "abstentions": "Çəkinənlər",
+    "recordVote": "Nəticəni qeydə al",
+    "notPublished": "Hələ dərc olunmayıb",
+    "votesSummary": "{votesFor, number} lehinə · {votesAgainst, number} əleyhinə · {abstentions, number} çəkinən",
+    "failed": "Əməliyyat tamamlanmadı. Yenidən cəhd edin.",
+    "conflict": "Bu qeydi başqa şəxs dəyişdi. Səhifə yeniləndi.",
+    "types": {
+      "ordinary": "Növbəti iclas",
+      "extraordinary": "Növbədənkənar iclas",
+      "council": "Şura iclası"
+    },
+    "statuses": {
+      "draft": "Qaralama",
+      "scheduled": "Planlaşdırılıb",
+      "published": "Dərc olunub",
+      "completed": "Tamamlanıb",
+      "archived": "Arxivləşdirilib"
+    },
+    "motionStatuses": {
+      "draft": "Qaralama",
+      "submitted": "Təqdim edilib",
+      "approved": "Təsdiqləndi",
+      "rejected": "Rədd edildi",
+      "withdrawn": "Geri götürüldü"
+    },
+    "voteOutcomes": {
+      "approved": "Təsdiqləndi",
+      "rejected": "Rədd edildi",
+      "abstained": "Çəkindi"
+    },
+    "agendaItemStatuses": {
+      "pending": "Gözləyir",
+      "discussed": "Müzakirə olundu",
+      "decided": "Qərar verildi",
+      "withdrawn": "Geri götürüldü"
+    }
   }
 }

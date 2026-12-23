@@ -97,7 +97,9 @@
     "roads": "Routes",
     "suggest": "Signaler un problème",
     "services": "Services",
-    "participation": "Participation"
+    "participation": "Participation",
+    "assemblies": "Assemblées",
+    "assembliesManage": "Gérer les assemblées"
   },
   "home": {
     "unknownMunicipalityHint": "Cette adresse n'est associée à aucune municipalité. Vérifiez l'URL ou contactez votre administrateur municipal.",
@@ -849,5 +851,66 @@
     "noSnapshot": "Aucun résultat n'a encore été calculé pour ce cycle.",
     "conflict": "Ce cycle a changé entre-temps. Rechargez la page.",
     "failed": "L'action n'a pas pu être terminée."
+  },
+  "assemblies": {
+    "title": "Assemblées municipales",
+    "body": "Réunions d'assemblée publiées, ordres du jour et résultats consignés.",
+    "empty": "Aucune réunion d'assemblée n'est publiée pour le moment.",
+    "manageTitle": "Gestion des assemblées",
+    "manageBody": "Créez des réunions et consignez leurs résultats officiels. Seules les réunions publiées sont visibles par les citoyens.",
+    "noPermission": "Vous n'avez pas l'autorisation de gérer les réunions d'assemblée.",
+    "createMeetingTitle": "Nouvelle réunion",
+    "createMeeting": "Créer la réunion",
+    "description": "Description",
+    "minutesDocumentId": "Identifiant du document du procès-verbal (facultatif)",
+    "minutes": "Procès-verbal",
+    "agendaTitle": "Ordre du jour",
+    "addAgendaItemTitle": "Ajouter un point à l'ordre du jour",
+    "agendaItemTitle": "Titre du point",
+    "position": "Position",
+    "emptyAgenda": "Cette réunion n'a pas encore de points à l'ordre du jour.",
+    "addMotionTitle": "Ajouter une motion",
+    "motionText": "Texte de la motion",
+    "motionsTitle": "Motions",
+    "recordVoteTitle": "Consigner le résultat du vote",
+    "outcome": "Résultat",
+    "votesFor": "Voix pour",
+    "votesAgainst": "Voix contre",
+    "abstentions": "Abstentions",
+    "recordVote": "Consigner le résultat",
+    "notPublished": "Pas encore publié",
+    "votesSummary": "{votesFor, number} pour · {votesAgainst, number} contre · {abstentions, number} abstentions",
+    "failed": "L'action n'a pas pu être terminée. Réessayez.",
+    "conflict": "Cet enregistrement a été modifié par quelqu'un d'autre. La page a été actualisée.",
+    "types": {
+      "ordinary": "Session ordinaire",
+      "extraordinary": "Session extraordinaire",
+      "council": "Réunion du conseil"
+    },
+    "statuses": {
+      "draft": "Brouillon",
+      "scheduled": "Programmée",
+      "published": "Publiée",
+      "completed": "Terminée",
+      "archived": "Archivée"
+    },
+    "motionStatuses": {
+      "draft": "Brouillon",
+      "submitted": "Déposée",
+      "approved": "Approuvée",
+      "rejected": "Rejetée",
+      "withdrawn": "Retirée"
+    },
+    "voteOutcomes": {
+      "approved": "Approuvé",
+      "rejected": "Rejeté",
+      "abstained": "Abstention"
+    },
+    "agendaItemStatuses": {
+      "pending": "En attente",
+      "discussed": "Discuté",
+      "decided": "Décidé",
+      "withdrawn": "Retiré"
+    }
   }
 }

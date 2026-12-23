@@ -97,7 +97,9 @@
     "roads": "Ceste",
     "suggest": "Prijavi težavo",
     "services": "Storitve",
-    "participation": "Sodelovanje"
+    "participation": "Sodelovanje",
+    "assemblies": "Seje",
+    "assembliesManage": "Upravljaj seje"
   },
   "home": {
     "unknownMunicipalityHint": "Ta naslov ni povezan z nobeno občino. Preverite URL ali se obrnite na občinskega administratorja.",
@@ -849,5 +851,66 @@
     "noSnapshot": "Za ta cikel še niso bili izračunani nobeni rezultati.",
     "conflict": "Ta cikel se je vmes spremenil. Znova naložite stran.",
     "failed": "Dejanja ni bilo mogoče dokončati."
+  },
+  "assemblies": {
+    "title": "Občinske seje",
+    "body": "Objavljene seje, dnevni redi in zabeleženi izidi.",
+    "empty": "Trenutno ni objavljene nobene seje.",
+    "manageTitle": "Upravljanje sej",
+    "manageBody": "Ustvarite seje in zabeležite njihove uradne izide. Državljani vidijo samo objavljene seje.",
+    "noPermission": "Nimate dovoljenja za upravljanje sej.",
+    "createMeetingTitle": "Nova seja",
+    "createMeeting": "Ustvari sejo",
+    "description": "Opis",
+    "minutesDocumentId": "Identifikator dokumenta zapisnika (izbirno)",
+    "minutes": "Zapisnik",
+    "agendaTitle": "Dnevni red",
+    "addAgendaItemTitle": "Dodaj točko dnevnega reda",
+    "agendaItemTitle": "Naslov točke",
+    "position": "Položaj",
+    "emptyAgenda": "Ta seja še nima točk dnevnega reda.",
+    "addMotionTitle": "Dodaj predlog",
+    "motionText": "Besedilo predloga",
+    "motionsTitle": "Predlogi",
+    "recordVoteTitle": "Zabeleži izid glasovanja",
+    "outcome": "Izid",
+    "votesFor": "Glasovi za",
+    "votesAgainst": "Glasovi proti",
+    "abstentions": "Vzdržani",
+    "recordVote": "Zabeleži izid",
+    "notPublished": "Še ni objavljeno",
+    "votesSummary": "{votesFor, number} za · {votesAgainst, number} proti · {abstentions, number} vzdržanih",
+    "failed": "Dejanja ni bilo mogoče dokončati. Poskusite znova.",
+    "conflict": "Ta zapis je spremenila druga oseba. Stran je bila osvežena.",
+    "types": {
+      "ordinary": "Redna seja",
+      "extraordinary": "Izredna seja",
+      "council": "Seja sveta"
+    },
+    "statuses": {
+      "draft": "Osnutek",
+      "scheduled": "Načrtovana",
+      "published": "Objavljena",
+      "completed": "Zaključena",
+      "archived": "Arhivirana"
+    },
+    "motionStatuses": {
+      "draft": "Osnutek",
+      "submitted": "Vložen",
+      "approved": "Sprejet",
+      "rejected": "Zavrnjen",
+      "withdrawn": "Umiknjena"
+    },
+    "voteOutcomes": {
+      "approved": "Sprejeto",
+      "rejected": "Zavrnjeno",
+      "abstained": "Vzdržan"
+    },
+    "agendaItemStatuses": {
+      "pending": "V čakanju",
+      "discussed": "Razpravljeno",
+      "decided": "Odločeno",
+      "withdrawn": "Umiknjeno"
+    }
   }
 }

@@ -17,6 +17,7 @@ const anonymousNavigation: NavItem[] = [
   { href: "/documents", labelKey: "nav.documents" },
   { href: "/events", labelKey: "nav.events" },
   { href: "/participation", labelKey: "nav.participation" },
+  { href: "/assemblies", labelKey: "nav.assemblies" },
   { href: "/suggest", labelKey: "nav.suggest" },
   { href: "/login", labelKey: "common.signIn" },
 ];
@@ -41,6 +42,10 @@ export function navigationFor(session: SessionUser | null): NavItem[] {
     { href: "/events", labelKey: "nav.events" },
     ...(session.permissions.includes("participation:read")
       ? [{ href: "/participation", labelKey: "nav.participation" }]
+      : []),
+    { href: "/assemblies", labelKey: "nav.assemblies" },
+    ...(session.permissions.includes("assembly:manage")
+      ? [{ href: "/assemblies/manage", labelKey: "nav.assembliesManage" }]
       : []),
     { href: "/suggest", labelKey: "nav.suggest" },
     { href: "/documents", labelKey: "nav.documents" },

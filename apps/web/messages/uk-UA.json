@@ -97,7 +97,9 @@
     "roads": "Дороги",
     "suggest": "Повідомити про проблему",
     "services": "Послуги",
-    "participation": "Участь"
+    "participation": "Участь",
+    "assemblies": "Збори",
+    "assembliesManage": "Керувати зборами"
   },
   "home": {
     "unknownMunicipalityHint": "Ця адреса не повʼязана з муніципалітетом. Перевірте URL-адресу або зверніться до адміністратора муніципалітету.",
@@ -849,5 +851,66 @@
     "noSnapshot": "Результати для цього циклу ще не розраховані.",
     "conflict": "Цей цикл тим часом змінився. Перезавантажте сторінку.",
     "failed": "Дію не вдалося завершити."
+  },
+  "assemblies": {
+    "title": "Муніципальні збори",
+    "body": "Опубліковані засідання, порядки денні та записані результати.",
+    "empty": "Наразі немає опублікованого засідання.",
+    "manageTitle": "Керування зборами",
+    "manageBody": "Створюйте засідання та записуйте їхні офіційні результати. Громадянам видно лише опубліковані засідання.",
+    "noPermission": "Ви не маєте дозволу керувати засіданнями.",
+    "createMeetingTitle": "Нове засідання",
+    "createMeeting": "Створити засідання",
+    "description": "Опис",
+    "minutesDocumentId": "Ідентифікатор документа протоколу (необов'язково)",
+    "minutes": "Протокол",
+    "agendaTitle": "Порядок денний",
+    "addAgendaItemTitle": "Додати пункт порядку денного",
+    "agendaItemTitle": "Назва пункту",
+    "position": "Позиція",
+    "emptyAgenda": "Це засідання ще не має пунктів порядку денного.",
+    "addMotionTitle": "Додати пропозицію",
+    "motionText": "Текст пропозиції",
+    "motionsTitle": "Пропозиції",
+    "recordVoteTitle": "Записати результат голосування",
+    "outcome": "Результат",
+    "votesFor": "Голоси за",
+    "votesAgainst": "Голоси проти",
+    "abstentions": "Утрималися",
+    "recordVote": "Записати результат",
+    "notPublished": "Ще не опубліковано",
+    "votesSummary": "{votesFor, number} за · {votesAgainst, number} проти · {abstentions, number} утрималися",
+    "failed": "Не вдалося виконати дію. Спробуйте ще раз.",
+    "conflict": "Цей запис змінила інша особа. Сторінку оновлено.",
+    "types": {
+      "ordinary": "Звичайне засідання",
+      "extraordinary": "Позачергове засідання",
+      "council": "Засідання ради"
+    },
+    "statuses": {
+      "draft": "Чернетка",
+      "scheduled": "Заплановано",
+      "published": "Опубліковано",
+      "completed": "Завершено",
+      "archived": "Заархівовано"
+    },
+    "motionStatuses": {
+      "draft": "Чернетка",
+      "submitted": "Внесено",
+      "approved": "Схвалено",
+      "rejected": "Відхилено",
+      "withdrawn": "Відкликано"
+    },
+    "voteOutcomes": {
+      "approved": "Схвалено",
+      "rejected": "Відхилено",
+      "abstained": "Утримався"
+    },
+    "agendaItemStatuses": {
+      "pending": "Очікує",
+      "discussed": "Обговорено",
+      "decided": "Вирішено",
+      "withdrawn": "Відкликано"
+    }
   }
 }

@@ -12,7 +12,12 @@ const hrefs = (session: SessionUser | null) => navigationFor(session).map((item)
 
 describe("navigationFor", () => {
   it("gives anonymous visitors only public destinations", () => {
-    expect(hrefs(null)).toEqual(["/", "/services", "/alerts", "/roads", "/support-points", "/risks", "/map", "/documents", "/events", "/participation", "/suggest", "/login"]);
+    expect(hrefs(null)).toEqual(["/", "/services", "/alerts", "/roads", "/support-points", "/risks", "/map", "/documents", "/events", "/participation", "/assemblies", "/suggest", "/login"]);
+  });
+  it("shows assembly management only with assembly:manage", () => {
+    expect(hrefs(base)).toContain("/assemblies");
+    expect(hrefs(base)).not.toContain("/assemblies/manage");
+    expect(hrefs({ ...base, permissions: ["assembly:manage"] })).toContain("/assemblies/manage");
   });
   it("shows participation to members only with participation:read", () => {
     expect(hrefs(base)).not.toContain("/participation");

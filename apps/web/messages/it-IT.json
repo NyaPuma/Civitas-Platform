@@ -97,7 +97,9 @@
     "roads": "Strade",
     "suggest": "Segnala un problema",
     "services": "Servizi",
-    "participation": "Partecipazione"
+    "participation": "Partecipazione",
+    "assemblies": "Assemblee",
+    "assembliesManage": "Gestione assemblee"
   },
   "home": {
     "unknownMunicipalityHint": "Questo indirizzo non è collegato a un comune. Controlla l'URL o contatta l'amministratore comunale.",
@@ -849,5 +851,66 @@
     "noSnapshot": "Nessun risultato è stato ancora calcolato per questo ciclo.",
     "conflict": "Questo ciclo è cambiato nel frattempo. Ricarica la pagina.",
     "failed": "L'azione non è stata completata."
+  },
+  "assemblies": {
+    "title": "Assemblee comunali",
+    "body": "Riunioni dell'assemblea pubblicate, ordini del giorno e risultati registrati.",
+    "empty": "Al momento non è pubblicata nessuna riunione dell'assemblea.",
+    "manageTitle": "Gestione dell'assemblea",
+    "manageBody": "Crei riunioni e registri i loro risultati ufficiali. Solo le riunioni pubblicate sono visibili ai cittadini.",
+    "noPermission": "Non dispone dell'autorizzazione per gestire le riunioni dell'assemblea.",
+    "createMeetingTitle": "Nuova riunione",
+    "createMeeting": "Crea riunione",
+    "description": "Descrizione",
+    "minutesDocumentId": "ID del documento del verbale (facoltativo)",
+    "minutes": "Verbale",
+    "agendaTitle": "Ordine del giorno",
+    "addAgendaItemTitle": "Aggiungi punto all'ordine del giorno",
+    "agendaItemTitle": "Titolo del punto",
+    "position": "Posizione",
+    "emptyAgenda": "Questa riunione non ha ancora punti all'ordine del giorno.",
+    "addMotionTitle": "Aggiungi mozione",
+    "motionText": "Testo della mozione",
+    "motionsTitle": "Mozioni",
+    "recordVoteTitle": "Registra l'esito della votazione",
+    "outcome": "Esito",
+    "votesFor": "Voti a favore",
+    "votesAgainst": "Voti contrari",
+    "abstentions": "Astenuti",
+    "recordVote": "Registra esito",
+    "notPublished": "Non ancora pubblicato",
+    "votesSummary": "{votesFor, number} a favore · {votesAgainst, number} contrari · {abstentions, number} astenuti",
+    "failed": "L'azione non è stata completata. Riprovi.",
+    "conflict": "Questo record è stato modificato da qualcun altro. La pagina è stata aggiornata.",
+    "types": {
+      "ordinary": "Sessione ordinaria",
+      "extraordinary": "Sessione straordinaria",
+      "council": "Riunione del consiglio"
+    },
+    "statuses": {
+      "draft": "Bozza",
+      "scheduled": "Programmata",
+      "published": "Pubblicata",
+      "completed": "Conclusa",
+      "archived": "Archiviata"
+    },
+    "motionStatuses": {
+      "draft": "Bozza",
+      "submitted": "Presentata",
+      "approved": "Approvata",
+      "rejected": "Respinta",
+      "withdrawn": "Ritirata"
+    },
+    "voteOutcomes": {
+      "approved": "Approvato",
+      "rejected": "Respinto",
+      "abstained": "Astenuto"
+    },
+    "agendaItemStatuses": {
+      "pending": "In sospeso",
+      "discussed": "Discusso",
+      "decided": "Deciso",
+      "withdrawn": "Ritirato"
+    }
   }
 }

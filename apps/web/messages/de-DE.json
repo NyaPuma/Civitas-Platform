@@ -97,7 +97,9 @@
     "roads": "Straßen",
     "suggest": "Ein Problem melden",
     "services": "Leistungen",
-    "participation": "Beteiligung"
+    "participation": "Beteiligung",
+    "assemblies": "Versammlungen",
+    "assembliesManage": "Versammlungen verwalten"
   },
   "home": {
     "unknownMunicipalityHint": "Diese Adresse ist keiner Kommune zugeordnet. Prüfen Sie die URL oder wenden Sie sich an Ihre Kommunalverwaltung.",
@@ -849,5 +851,66 @@
     "noSnapshot": "Für diesen Zyklus wurden noch keine Ergebnisse berechnet.",
     "conflict": "Dieser Zyklus hat sich inzwischen geändert. Laden Sie die Seite neu.",
     "failed": "Die Aktion konnte nicht abgeschlossen werden."
+  },
+  "assemblies": {
+    "title": "Gemeindeversammlungen",
+    "body": "Veröffentlichte Versammlungssitzungen, Tagesordnungen und festgehaltene Ergebnisse.",
+    "empty": "Zurzeit ist keine Versammlungssitzung veröffentlicht.",
+    "manageTitle": "Versammlungsverwaltung",
+    "manageBody": "Erstellen Sie Sitzungen und halten Sie ihre offiziellen Ergebnisse fest. Nur veröffentlichte Sitzungen sind für Bürger sichtbar.",
+    "noPermission": "Sie haben keine Berechtigung, Versammlungssitzungen zu verwalten.",
+    "createMeetingTitle": "Neue Sitzung",
+    "createMeeting": "Sitzung erstellen",
+    "description": "Beschreibung",
+    "minutesDocumentId": "Dokumenten-ID des Protokolls (optional)",
+    "minutes": "Protokoll",
+    "agendaTitle": "Tagesordnung",
+    "addAgendaItemTitle": "Tagesordnungspunkt hinzufügen",
+    "agendaItemTitle": "Titel des Tagesordnungspunkts",
+    "position": "Position",
+    "emptyAgenda": "Diese Sitzung hat noch keine Tagesordnungspunkte.",
+    "addMotionTitle": "Antrag hinzufügen",
+    "motionText": "Antragstext",
+    "motionsTitle": "Anträge",
+    "recordVoteTitle": "Abstimmungsergebnis festhalten",
+    "outcome": "Ergebnis",
+    "votesFor": "Stimmen dafür",
+    "votesAgainst": "Stimmen dagegen",
+    "abstentions": "Enthaltungen",
+    "recordVote": "Ergebnis festhalten",
+    "notPublished": "Noch nicht veröffentlicht",
+    "votesSummary": "{votesFor, number} dafür · {votesAgainst, number} dagegen · {abstentions, number} Enthaltungen",
+    "failed": "Die Aktion konnte nicht abgeschlossen werden. Bitte versuchen Sie es erneut.",
+    "conflict": "Dieser Eintrag wurde von jemand anderem geändert. Die Seite wurde aktualisiert.",
+    "types": {
+      "ordinary": "Ordentliche Sitzung",
+      "extraordinary": "Außerordentliche Sitzung",
+      "council": "Ratssitzung"
+    },
+    "statuses": {
+      "draft": "Entwurf",
+      "scheduled": "Geplant",
+      "published": "Veröffentlicht",
+      "completed": "Abgeschlossen",
+      "archived": "Archiviert"
+    },
+    "motionStatuses": {
+      "draft": "Entwurf",
+      "submitted": "Eingereicht",
+      "approved": "Angenommen",
+      "rejected": "Abgelehnt",
+      "withdrawn": "Zurückgezogen"
+    },
+    "voteOutcomes": {
+      "approved": "Angenommen",
+      "rejected": "Abgelehnt",
+      "abstained": "Enthaltung"
+    },
+    "agendaItemStatuses": {
+      "pending": "Ausstehend",
+      "discussed": "Besprochen",
+      "decided": "Beschlossen",
+      "withdrawn": "Zurückgezogen"
+    }
   }
 }

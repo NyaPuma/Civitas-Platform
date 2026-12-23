@@ -1,5 +1,5 @@
 import type { Pool, PoolClient } from "@civitas/db";
-import { withTenantTransaction } from "@civitas/db";
+import { SYSTEM_ACTOR_ID, withTenantTransaction } from "@civitas/db";
 import type {
   AmendAssemblyMotionRequest,
   AssemblyAgendaItem,
@@ -15,6 +15,8 @@ import type {
   CreateAssemblyMeetingRequest,
   CreateAssemblyMotionRequest,
   CreateAssemblyVotingRecordRequest,
+  PublicAssemblyAgendaItem,
+  PublicAssemblyMeeting,
   TransitionAssemblyMeetingRequest,
   UpdateAssemblyAgendaItemRequest,
   UpdateAssemblyMeetingRequest,
@@ -268,6 +270,91 @@ export async function listAssemblyMeetings(
 }
 
 /**
+ * Meeting detail with its agenda in position order, each motion at its latest
+ * text version, and its aggregate voting records. The public variant filters
+ * in SQL: only published/completed/archived meetings exist, and only voting
+ * records whose own published_at is set are loaded.
+ */
+async function loadMeetingDetail(
+  client: PoolClient,
+  tenantId: string,
+  id: string,
+  publicOnly: boolean,
+): Promise<AssemblyMeetingDetail> {
+  let meeting: AssemblyMeeting;
+  if (publicOnly) {
+    const result = await client.query<MeetingRow>(
+      `SELECT ${MEETING_COLUMNS} FROM assembly_meetings
+       WHERE id = $1 AND tenant_id = $2 AND status = ANY($3::text[])`,
+      [id, tenantId, [...PUBLIC_ASSEMBLY_MEETING_STATUSES]],
+    );
+    const row = result.rows[0];
+    if (!row) throw new NotFoundError("Assembly meeting not found");
+    meeting = mapMeeting(row);
+  } else {
+    meeting = mapMeeting(await selectMeeting(client, tenantId, id));
+  }
+  const items = await client.query<AgendaItemRow>(
+    `SELECT ${ITEM_COLUMNS} FROM assembly_agenda_items
+     WHERE meeting_id = $1 AND tenant_id = $2
+     ORDER BY position ASC, created_at ASC, id ASC
+     LIMIT 500`,
+    [id, tenantId],
+  );
+  const itemIds = items.rows.map((row) => row.id);
+  let motionRows: MotionRow[] = [];
+  if (itemIds.length > 0) {
+    motionRows = (
+      await client.query<MotionRow>(
+        `SELECT ${MOTION_SELECT}
+         FROM assembly_motions m
+         JOIN assembly_agenda_items i
+           ON i.id = m.agenda_item_id AND i.tenant_id = m.tenant_id
+         WHERE m.tenant_id = $1 AND m.agenda_item_id = ANY($2::uuid[])
+         ORDER BY m.created_at ASC, m.id ASC`,
+        [tenantId, itemIds],
+      )
+    ).rows;
+  }
+  const motionIds = motionRows.map((row) => row.id);
+  let recordRows: VotingRecordRow[] = [];
+  if (motionIds.length > 0) {
+    recordRows = (
+      await client.query<VotingRecordRow>(
+        `SELECT ${RECORD_COLUMNS} FROM assembly_voting_records
+         WHERE tenant_id = $1 AND motion_id = ANY($2::uuid[])
+         ${publicOnly ? "AND published_at IS NOT NULL" : ""}
+         ORDER BY recorded_at ASC, id ASC`,
+        [tenantId, motionIds],
+      )
+    ).rows;
+  }
+  const recordsByMotion = new Map<string, AssemblyVotingRecord[]>();
+  for (const row of recordRows) {
+    const list = recordsByMotion.get(row.motion_id) ?? [];
+    list.push(mapVotingRecord(row));
+    recordsByMotion.set(row.motion_id, list);
+  }
+  const motionsByItem = new Map<
+    string,
+    AssemblyMeetingDetail["agendaItems"][number]["motions"]
+  >();
+  for (const row of motionRows) {
+    const list = motionsByItem.get(row.agenda_item_id) ?? [];
+    list.push({
+      ...mapMotion(row),
+      votingRecords: recordsByMotion.get(row.id) ?? [],
+    });
+    motionsByItem.set(row.agenda_item_id, list);
+  }
+  const agendaItems: AssemblyAgendaItemDetail[] = items.rows.map((row) => ({
+    ...mapAgendaItem(row),
+    motions: motionsByItem.get(row.id) ?? [],
+  }));
+  return { ...meeting, agendaItems };
+}
+
+/**
  * Staff detail: the meeting with its agenda in position order, each motion at
  * its latest text version, and its aggregate voting records.
  */
@@ -276,68 +363,105 @@ export async function getAssemblyMeeting(
   context: TenantContext,
   id: string,
 ): Promise<AssemblyMeetingDetail> {
-  return withTenantTransaction(pool, tenantScope(context), async (client) => {
-    const meeting = mapMeeting(
-      await selectMeeting(client, context.tenantId, id),
-    );
-    const items = await client.query<AgendaItemRow>(
-      `SELECT ${ITEM_COLUMNS} FROM assembly_agenda_items
-       WHERE meeting_id = $1 AND tenant_id = $2
-       ORDER BY position ASC, created_at ASC, id ASC
-       LIMIT 500`,
-      [id, context.tenantId],
-    );
-    const itemIds = items.rows.map((row) => row.id);
-    let motionRows: MotionRow[] = [];
-    if (itemIds.length > 0) {
-      motionRows = (
-        await client.query<MotionRow>(
-          `SELECT ${MOTION_SELECT}
-           FROM assembly_motions m
-           JOIN assembly_agenda_items i
-             ON i.id = m.agenda_item_id AND i.tenant_id = m.tenant_id
-           WHERE m.tenant_id = $1 AND m.agenda_item_id = ANY($2::uuid[])
-           ORDER BY m.created_at ASC, m.id ASC`,
-          [context.tenantId, itemIds],
-        )
-      ).rows;
-    }
-    const motionIds = motionRows.map((row) => row.id);
-    let recordRows: VotingRecordRow[] = [];
-    if (motionIds.length > 0) {
-      recordRows = (
-        await client.query<VotingRecordRow>(
-          `SELECT ${RECORD_COLUMNS} FROM assembly_voting_records
-           WHERE tenant_id = $1 AND motion_id = ANY($2::uuid[])
-           ORDER BY recorded_at ASC, id ASC`,
-          [context.tenantId, motionIds],
-        )
-      ).rows;
-    }
-    const recordsByMotion = new Map<string, AssemblyVotingRecord[]>();
-    for (const row of recordRows) {
-      const list = recordsByMotion.get(row.motion_id) ?? [];
-      list.push(mapVotingRecord(row));
-      recordsByMotion.set(row.motion_id, list);
-    }
-    const motionsByItem = new Map<
-      string,
-      AssemblyMeetingDetail["agendaItems"][number]["motions"]
-    >();
-    for (const row of motionRows) {
-      const list = motionsByItem.get(row.agenda_item_id) ?? [];
-      list.push({
-        ...mapMotion(row),
-        votingRecords: recordsByMotion.get(row.id) ?? [],
-      });
-      motionsByItem.set(row.agenda_item_id, list);
-    }
-    const agendaItems: AssemblyAgendaItemDetail[] = items.rows.map((row) => ({
-      ...mapAgendaItem(row),
-      motions: motionsByItem.get(row.id) ?? [],
-    }));
-    return { ...meeting, agendaItems };
-  });
+  return withTenantTransaction(pool, tenantScope(context), async (client) =>
+    loadMeetingDetail(client, context.tenantId, id, false),
+  );
+}
+
+export function mapPublicMeeting(
+  meeting: AssemblyMeeting,
+): PublicAssemblyMeeting {
+  return {
+    id: meeting.id,
+    title: meeting.title,
+    description: meeting.description,
+    type: meeting.type,
+    startsAt: meeting.startsAt,
+    location: meeting.location,
+    status: meeting.status as PublicAssemblyMeeting["status"],
+    publishedAt: meeting.publishedAt,
+  };
+}
+
+/**
+ * Public read path: the tenant comes from the verified host only. Draft and
+ * scheduled meetings never appear; agenda items and motions follow the
+ * meeting, and voting records were already filtered to published ones by the
+ * loader.
+ */
+export async function listPublicAssemblyMeetings(
+  pool: Pool,
+  tenantId: string,
+): Promise<PublicAssemblyMeeting[]> {
+  return withTenantTransaction(
+    pool,
+    { tenantId, actorId: SYSTEM_ACTOR_ID },
+    async (client) => {
+      const result = await client.query<MeetingRow>(
+        `SELECT ${MEETING_COLUMNS} FROM assembly_meetings
+         WHERE tenant_id = $1 AND status = ANY($2::text[])
+         ORDER BY starts_at DESC, created_at DESC, id DESC
+         LIMIT 200`,
+        [tenantId, [...PUBLIC_ASSEMBLY_MEETING_STATUSES]],
+      );
+      return result.rows.map((row) => mapPublicMeeting(mapMeeting(row)));
+    },
+  );
+}
+
+export interface PublicAssemblyMeetingInternal {
+  meeting: AssemblyMeeting;
+  agendaItems: PublicAssemblyAgendaItem[];
+}
+
+/**
+ * Public detail without the public minutes link: the staff meeting is
+ * returned alongside so the route can resolve minutes through the documents
+ * service's public route without ever exposing the internal document id.
+ */
+export async function getPublicAssemblyMeeting(
+  pool: Pool,
+  tenantId: string,
+  id: string,
+): Promise<PublicAssemblyMeetingInternal> {
+  return withTenantTransaction(
+    pool,
+    { tenantId, actorId: SYSTEM_ACTOR_ID },
+    async (client) => {
+      const detail = await loadMeetingDetail(client, tenantId, id, true);
+      const { agendaItems, ...meeting } = detail;
+      return {
+        meeting,
+        agendaItems: agendaItems.map((item) => ({
+          id: item.id,
+          meetingId: item.meetingId,
+          position: item.position,
+          title: item.title,
+          description: item.description,
+          status: item.status,
+          motions: item.motions.map((motion) => ({
+            id: motion.id,
+            agendaItemId: motion.agendaItemId,
+            meetingId: motion.meetingId,
+            text: motion.text,
+            status: motion.status,
+            decisionText: motion.decisionText,
+            votingRecords: motion.votingRecords
+              .filter((record) => record.publishedAt !== null)
+              .map((record) => ({
+                id: record.id,
+                motionId: record.motionId,
+                outcome: record.outcome,
+                votesFor: record.votesFor,
+                votesAgainst: record.votesAgainst,
+                abstentions: record.abstentions,
+                publishedAt: record.publishedAt as string,
+              })),
+          })),
+        })),
+      };
+    },
+  );
 }
 
 export async function createAssemblyMeeting(

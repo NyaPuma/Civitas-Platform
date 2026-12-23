@@ -97,7 +97,9 @@
     "roads": "सड़कें",
     "suggest": "समस्या की रिपोर्ट करें",
     "services": "सेवाएँ",
-    "participation": "सहभागिता"
+    "participation": "सहभागिता",
+    "assemblies": "सभाएँ",
+    "assembliesManage": "सभाओं का प्रबंधन करें"
   },
   "home": {
     "unknownMunicipalityHint": "यह पता किसी नगरपालिका से जुड़ा नहीं है। URL जाँचें या अपने नगरपालिका प्रशासक से संपर्क करें।",
@@ -849,5 +851,66 @@
     "noSnapshot": "इस चक्र के लिए अभी तक कोई परिणाम गणना नहीं की गई है।",
     "conflict": "यह चक्र इस बीच बदल गया है। पृष्ठ पुनः लोड करें।",
     "failed": "कार्रवाई पूरी नहीं हो सकी।"
+  },
+  "assemblies": {
+    "title": "नगर सभाएँ",
+    "body": "प्रकाशित सभाएँ, कार्यसूची और दर्ज परिणाम।",
+    "empty": "अभी कोई सभा प्रकाशित नहीं है।",
+    "manageTitle": "सभाओं का प्रबंधन",
+    "manageBody": "सभाएँ बनाएँ और उनके आधिकारिक परिणाम दर्ज करें। नागरिक केवल प्रकाशित सभाएँ देखते हैं।",
+    "noPermission": "आपके पास सभाओं का प्रबंधन करने की अनुमति नहीं है।",
+    "createMeetingTitle": "नई सभा",
+    "createMeeting": "सभा बनाएँ",
+    "description": "विवरण",
+    "minutesDocumentId": "कार्यवृत्त दस्तावेज़ आईडी (वैकल्पिक)",
+    "minutes": "कार्यवृत्त",
+    "agendaTitle": "कार्यसूची",
+    "addAgendaItemTitle": "कार्यसूची मद जोड़ें",
+    "agendaItemTitle": "मद का शीर्षक",
+    "position": "स्थान",
+    "emptyAgenda": "इस सभा में अभी कोई कार्यसूची मद नहीं है।",
+    "addMotionTitle": "प्रस्ताव जोड़ें",
+    "motionText": "प्रस्ताव का पाठ",
+    "motionsTitle": "प्रस्ताव",
+    "recordVoteTitle": "मतदान परिणाम दर्ज करें",
+    "outcome": "परिणाम",
+    "votesFor": "पक्ष में मत",
+    "votesAgainst": "विपक्ष में मत",
+    "abstentions": "मतदान से विरत",
+    "recordVote": "परिणाम दर्ज करें",
+    "notPublished": "अभी प्रकाशित नहीं",
+    "votesSummary": "{votesFor, number} पक्ष में · {votesAgainst, number} विपक्ष में · {abstentions, number} विरत",
+    "failed": "कार्रवाई पूरी नहीं हो सकी। पुनः प्रयास करें।",
+    "conflict": "यह रिकॉर्ड किसी और ने बदला है। पृष्ठ ताज़ा किया गया है।",
+    "types": {
+      "ordinary": "साधारण सत्र",
+      "extraordinary": "असाधारण सत्र",
+      "council": "परिषद बैठक"
+    },
+    "statuses": {
+      "draft": "मसौदा",
+      "scheduled": "निर्धारित",
+      "published": "प्रकाशित",
+      "completed": "पूर्ण",
+      "archived": "संग्रहित"
+    },
+    "motionStatuses": {
+      "draft": "मसौदा",
+      "submitted": "प्रस्तुत",
+      "approved": "स्वीकृत",
+      "rejected": "अस्वीकृत",
+      "withdrawn": "वापस लिया गया"
+    },
+    "voteOutcomes": {
+      "approved": "स्वीकृत",
+      "rejected": "अस्वीकृत",
+      "abstained": "विरत"
+    },
+    "agendaItemStatuses": {
+      "pending": "लंबित",
+      "discussed": "चर्चित",
+      "decided": "निर्णीत",
+      "withdrawn": "वापस लिया गया"
+    }
   }
 }

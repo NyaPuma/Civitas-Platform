@@ -1,4 +1,8 @@
 import type {
+  AssemblyAgendaItemStatus,
+  AssemblyMeetingStatus,
+  AssemblyMeetingType,
+  AssemblyMotionStatus,
   AssessmentDecision,
   AssessmentEligibility,
   AssessmentFeasibility,
@@ -31,6 +35,7 @@ import type {
   SupportPointKind,
   TerritorialAnalysisStatus,
   TerritorialAssessmentStatus,
+  VoteOutcome,
 } from "@civitas/contracts";
 
 /**
@@ -236,6 +241,46 @@ export const assessmentDecisionLabels = {
   request_info: "participation.assessmentDecisions.request_info",
 } as const satisfies Record<AssessmentDecision, string>;
 
+/** Kind of municipal assembly meeting. */
+export const meetingTypeLabels = {
+  ordinary: "assemblies.types.ordinary",
+  extraordinary: "assemblies.types.extraordinary",
+  council: "assemblies.types.council",
+} as const satisfies Record<AssemblyMeetingType, string>;
+
+/** Lifecycle of an assembly meeting; only the last three are public. */
+export const meetingStatusLabels = {
+  draft: "assemblies.statuses.draft",
+  scheduled: "assemblies.statuses.scheduled",
+  published: "assemblies.statuses.published",
+  completed: "assemblies.statuses.completed",
+  archived: "assemblies.statuses.archived",
+} as const satisfies Record<AssemblyMeetingStatus, string>;
+
+/** Lifecycle of a motion inside an agenda item. */
+export const motionStatusLabels = {
+  draft: "assemblies.motionStatuses.draft",
+  submitted: "assemblies.motionStatuses.submitted",
+  approved: "assemblies.motionStatuses.approved",
+  rejected: "assemblies.motionStatuses.rejected",
+  withdrawn: "assemblies.motionStatuses.withdrawn",
+} as const satisfies Record<AssemblyMotionStatus, string>;
+
+/** Official aggregate outcome recorded for a motion's vote. */
+export const voteOutcomeLabels = {
+  approved: "assemblies.voteOutcomes.approved",
+  rejected: "assemblies.voteOutcomes.rejected",
+  abstained: "assemblies.voteOutcomes.abstained",
+} as const satisfies Record<VoteOutcome, string>;
+
+/** Progress of one agenda item inside its meeting. */
+export const agendaItemStatusLabels = {
+  pending: "assemblies.agendaItemStatuses.pending",
+  discussed: "assemblies.agendaItemStatuses.discussed",
+  decided: "assemblies.agendaItemStatuses.decided",
+  withdrawn: "assemblies.agendaItemStatuses.withdrawn",
+} as const satisfies Record<AssemblyAgendaItemStatus, string>;
+
 /** Review state of a completed assessment. */
 export const territorialAssessmentStatusLabels = {
   completed: "territorial.assessmentStatuses.completed",
@@ -306,6 +351,11 @@ export const domainLabels = {
   assessmentFeasibility: assessmentFeasibilityLabels,
   assessmentEligibility: assessmentEligibilityLabels,
   assessmentDecision: assessmentDecisionLabels,
+  meetingType: meetingTypeLabels,
+  meetingStatus: meetingStatusLabels,
+  motionStatus: motionStatusLabels,
+  voteOutcome: voteOutcomeLabels,
+  agendaItemStatus: agendaItemStatusLabels,
   territorialAssessmentStatus: territorialAssessmentStatusLabels,
   territorialAnalysisStatus: territorialAnalysisStatusLabels,
   layerCategory: layerCategoryLabels,

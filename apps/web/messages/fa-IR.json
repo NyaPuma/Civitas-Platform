@@ -97,7 +97,9 @@
     "roads": "جاده‌ها",
     "suggest": "گزارش مشکل",
     "services": "خدمات",
-    "participation": "مشارکت"
+    "participation": "مشارکت",
+    "assemblies": "جلسات",
+    "assembliesManage": "مدیریت جلسات"
   },
   "home": {
     "unknownMunicipalityHint": "این نشانی به هیچ شهرداری مرتبط نیست. نشانی اینترنتی را بررسی کنید یا با مدیر شهرداری تماس بگیرید.",
@@ -849,5 +851,66 @@
     "noSnapshot": "برای این چرخه هنوز نتایجی محاسبه نشده است.",
     "conflict": "این چرخه در این فاصله تغییر کرده است. صفحه را دوباره بارگیری کنید.",
     "failed": "انجام عمل ممکن نشد."
+  },
+  "assemblies": {
+    "title": "جلسات انجمن شهر",
+    "body": "جلسات منتشرشده، دستور جلسه و نتایج ثبت‌شده.",
+    "empty": "در حال حاضر هیچ جلسه‌ای منتشر نشده است.",
+    "manageTitle": "مدیریت جلسات",
+    "manageBody": "جلسات ایجاد کنید و نتایج رسمی آن‌ها را ثبت کنید. شهروندان فقط جلسات منتشرشده را می‌بینند.",
+    "noPermission": "شما اجازه مدیریت جلسات را ندارید.",
+    "createMeetingTitle": "جلسه جدید",
+    "createMeeting": "ایجاد جلسه",
+    "description": "توضیحات",
+    "minutesDocumentId": "شناسه سند صورت‌جلسه (اختیاری)",
+    "minutes": "صورت‌جلسه",
+    "agendaTitle": "دستور جلسه",
+    "addAgendaItemTitle": "افزودن موضوع دستور جلسه",
+    "agendaItemTitle": "عنوان موضوع",
+    "position": "موقعیت",
+    "emptyAgenda": "این جلسه هنوز موضوعی در دستور جلسه ندارد.",
+    "addMotionTitle": "افزودن پیشنهاد",
+    "motionText": "متن پیشنهاد",
+    "motionsTitle": "پیشنهادها",
+    "recordVoteTitle": "ثبت نتیجه رأی‌گیری",
+    "outcome": "نتیجه",
+    "votesFor": "آرای موافق",
+    "votesAgainst": "آرای مخالف",
+    "abstentions": "ممتنع‌ها",
+    "recordVote": "ثبت نتیجه",
+    "notPublished": "هنوز منتشر نشده است",
+    "votesSummary": "{votesFor, number} موافق · {votesAgainst, number} مخالف · {abstentions, number} ممتنع",
+    "failed": "اقدام تکمیل نشد. دوباره تلاش کنید.",
+    "conflict": "شخص دیگری این رکورد را تغییر داد. صفحه به‌روز شد.",
+    "types": {
+      "ordinary": "جلسه عادی",
+      "extraordinary": "جلسه فوق‌العاده",
+      "council": "جلسه شورا"
+    },
+    "statuses": {
+      "draft": "پیش‌نویس",
+      "scheduled": "زمان‌بندی شده",
+      "published": "منتشر شده",
+      "completed": "به پایان رسیده",
+      "archived": "بایگانی شده"
+    },
+    "motionStatuses": {
+      "draft": "پیش‌نویس",
+      "submitted": "ارائه شده",
+      "approved": "تصویب شده",
+      "rejected": "رد شده",
+      "withdrawn": "پس گرفته شده"
+    },
+    "voteOutcomes": {
+      "approved": "تصویب شد",
+      "rejected": "رد شد",
+      "abstained": "ممتنع"
+    },
+    "agendaItemStatuses": {
+      "pending": "در انتظار",
+      "discussed": "بحث شده",
+      "decided": "تصمیم‌گیری شده",
+      "withdrawn": "پس گرفته شده"
+    }
   }
 }

@@ -97,7 +97,9 @@
     "roads": "道路",
     "suggest": "問題を報告",
     "services": "サービス",
-    "participation": "参加"
+    "participation": "参加",
+    "assemblies": "会議",
+    "assembliesManage": "会議を管理"
   },
   "home": {
     "unknownMunicipalityHint": "このアドレスはどの自治体にも紐付けられていません。URL を確認するか、自治体の管理者に連絡してください。",
@@ -849,5 +851,66 @@
     "noSnapshot": "このサイクルの結果はまだ計算されていません。",
     "conflict": "このサイクルはその間に変更されました。ページを再読み込みしてください。",
     "failed": "操作を完了できませんでした。"
+  },
+  "assemblies": {
+    "title": "議会会議",
+    "body": "公開された会議、議事日程、記録された結果。",
+    "empty": "現在、公開されている会議はありません。",
+    "manageTitle": "会議の管理",
+    "manageBody": "会議を作成し、公式結果を記録します。市民に公開されるのは公開済みの会議のみです。",
+    "noPermission": "会議を管理する権限がありません。",
+    "createMeetingTitle": "新しい会議",
+    "createMeeting": "会議を作成",
+    "description": "説明",
+    "minutesDocumentId": "議事録文書ID（任意）",
+    "minutes": "議事録",
+    "agendaTitle": "議事日程",
+    "addAgendaItemTitle": "議題を追加",
+    "agendaItemTitle": "議題のタイトル",
+    "position": "順位",
+    "emptyAgenda": "この会議にはまだ議題がありません。",
+    "addMotionTitle": "動議を追加",
+    "motionText": "動議の文面",
+    "motionsTitle": "動議",
+    "recordVoteTitle": "採決結果を記録",
+    "outcome": "結果",
+    "votesFor": "賛成票",
+    "votesAgainst": "反対票",
+    "abstentions": "棄権票",
+    "recordVote": "結果を記録",
+    "notPublished": "まだ公開されていません",
+    "votesSummary": "賛成 {votesFor, number} · 反対 {votesAgainst, number} · 棄権 {abstentions, number}",
+    "failed": "操作を完了できませんでした。再試行してください。",
+    "conflict": "このレコードは他のユーザーによって変更されました。ページを更新しました。",
+    "types": {
+      "ordinary": "通常会議",
+      "extraordinary": "臨時会議",
+      "council": "評議会会議"
+    },
+    "statuses": {
+      "draft": "下書き",
+      "scheduled": "予定済み",
+      "published": "公開済み",
+      "completed": "完了",
+      "archived": "アーカイブ済み"
+    },
+    "motionStatuses": {
+      "draft": "下書き",
+      "submitted": "提出済み",
+      "approved": "可決",
+      "rejected": "否決",
+      "withdrawn": "取下げ済み"
+    },
+    "voteOutcomes": {
+      "approved": "可決",
+      "rejected": "否決",
+      "abstained": "棄権"
+    },
+    "agendaItemStatuses": {
+      "pending": "保留中",
+      "discussed": "審議済み",
+      "decided": "決定済み",
+      "withdrawn": "取下げ済み"
+    }
   }
 }

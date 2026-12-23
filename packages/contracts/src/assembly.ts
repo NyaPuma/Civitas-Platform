@@ -333,3 +333,88 @@ export const assemblyMeetingDetailSchema = assemblyMeetingSchema.extend({
 export type AssemblyMeetingDetail = z.infer<
   typeof assemblyMeetingDetailSchema
 >;
+
+/**
+ * Public projection of a meeting. Only published, completed or archived
+ * meetings exist here, and staff bookkeeping (version counters, the internal
+ * minutes document id, related-proposal links) is stripped: the minutes are
+ * resolved through the documents service's public route instead.
+ */
+export const publicAssemblyMeetingSchema = z.object({
+  id: z.string().uuid(),
+  title: z.string(),
+  description: z.string().nullable(),
+  type: z.enum(ASSEMBLY_MEETING_TYPES),
+  startsAt: z.string(),
+  location: z.string().nullable(),
+  status: z.enum(PUBLIC_ASSEMBLY_MEETING_STATUSES),
+  publishedAt: z.string().nullable(),
+});
+export type PublicAssemblyMeeting = z.infer<
+  typeof publicAssemblyMeetingSchema
+>;
+
+export const listPublicAssemblyMeetingsResponseSchema = z.object({
+  items: z.array(publicAssemblyMeetingSchema),
+});
+export type ListPublicAssemblyMeetingsResponse = z.infer<
+  typeof listPublicAssemblyMeetingsResponseSchema
+>;
+
+/** A minutes document already confirmed public by the documents service. */
+export const publicAssemblyMinutesSchema = z.object({
+  title: z.string(),
+  url: z.string(),
+});
+export type PublicAssemblyMinutes = z.infer<
+  typeof publicAssemblyMinutesSchema
+>;
+
+/** A voting record whose own published_at has been set by staff. */
+export const publicAssemblyVotingRecordSchema = z.object({
+  id: z.string().uuid(),
+  motionId: z.string().uuid(),
+  outcome: z.enum(VOTE_OUTCOMES),
+  votesFor: voteCount,
+  votesAgainst: voteCount,
+  abstentions: voteCount,
+  publishedAt: z.string(),
+});
+export type PublicAssemblyVotingRecord = z.infer<
+  typeof publicAssemblyVotingRecordSchema
+>;
+
+export const publicAssemblyMotionSchema = z.object({
+  id: z.string().uuid(),
+  agendaItemId: z.string().uuid(),
+  meetingId: z.string().uuid(),
+  text: z.string(),
+  status: z.enum(ASSEMBLY_MOTION_STATUSES),
+  decisionText: z.string().nullable(),
+  votingRecords: z.array(publicAssemblyVotingRecordSchema),
+});
+export type PublicAssemblyMotion = z.infer<
+  typeof publicAssemblyMotionSchema
+>;
+
+export const publicAssemblyAgendaItemSchema = z.object({
+  id: z.string().uuid(),
+  meetingId: z.string().uuid(),
+  position: z.number().int().positive(),
+  title: z.string(),
+  description: z.string().nullable(),
+  status: z.enum(ASSEMBLY_AGENDA_ITEM_STATUSES),
+  motions: z.array(publicAssemblyMotionSchema),
+});
+export type PublicAssemblyAgendaItem = z.infer<
+  typeof publicAssemblyAgendaItemSchema
+>;
+
+export const publicAssemblyMeetingDetailSchema =
+  publicAssemblyMeetingSchema.extend({
+    minutes: publicAssemblyMinutesSchema.nullable(),
+    agendaItems: z.array(publicAssemblyAgendaItemSchema),
+  });
+export type PublicAssemblyMeetingDetail = z.infer<
+  typeof publicAssemblyMeetingDetailSchema
+>;

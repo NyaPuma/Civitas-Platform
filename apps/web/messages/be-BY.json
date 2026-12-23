@@ -97,7 +97,9 @@
     "roads": "Дарогі",
     "suggest": "Паведаміць пра праблему",
     "services": "Паслугі",
-    "participation": "Удзел"
+    "participation": "Удзел",
+    "assemblies": "Сходы",
+    "assembliesManage": "Кіраваць сходамі"
   },
   "home": {
     "unknownMunicipalityHint": "Гэты адрас не звязаны з муніцыпалітэтам. Праверце URL або звярніцеся да муніцыпальнага адміністратара.",
@@ -849,5 +851,66 @@
     "noSnapshot": "Вынікі для гэтага цыклу яшчэ не разлічаны.",
     "conflict": "Гэты цыкл тым часам змяніўся. Перазагрузіце старонку.",
     "failed": "Не ўдалося выканаць дзеянне."
+  },
+  "assemblies": {
+    "title": "Мунцыпальныя сходы",
+    "body": "Апублікаваныя пасяджэнні, парадкі дня і запісаныя вынікі.",
+    "empty": "Цяпер не апублікавана ніводнага пасяджэння.",
+    "manageTitle": "Кіраванне сходамі",
+    "manageBody": "Стварайце пасяджэнні і запісвайце іх афіцыйныя вынікі. Грамадзянам бачныя толькі апублікаваныя пасяджэнні.",
+    "noPermission": "У вас няма дазволу кіраваць пасяджэннямі.",
+    "createMeetingTitle": "Новае пасяджэнне",
+    "createMeeting": "Стварыць пасяджэнне",
+    "description": "Апісанне",
+    "minutesDocumentId": "Ідэнтыфікатар дакумента пратакола (неабавязкова)",
+    "minutes": "Пратакол",
+    "agendaTitle": "Парадак дня",
+    "addAgendaItemTitle": "Дадаць пункт парадку дня",
+    "agendaItemTitle": "Назва пункта",
+    "position": "Пазіцыя",
+    "emptyAgenda": "У гэтага пасяджэння пакуль няма пунктаў парадку дня.",
+    "addMotionTitle": "Дадаць прапанову",
+    "motionText": "Тэкст прапановы",
+    "motionsTitle": "Прапановы",
+    "recordVoteTitle": "Запісаць вынік галасавання",
+    "outcome": "Вынік",
+    "votesFor": "Галасы за",
+    "votesAgainst": "Галасы супраць",
+    "abstentions": "Устрымаліся",
+    "recordVote": "Запісаць вынік",
+    "notPublished": "Яшчэ не апублікавана",
+    "votesSummary": "{votesFor, number} за · {votesAgainst, number} супраць · {abstentions, number} устрымаліся",
+    "failed": "Не ўдалося выканаць дзеянне. Паспрабуйце яшчэ раз.",
+    "conflict": "Гэты запіс змяніў іншы чалавек. Старонка абноўлена.",
+    "types": {
+      "ordinary": "Звычайнае пасяджэнне",
+      "extraordinary": "Пазачарговае пасяджэнне",
+      "council": "Пасяджэнне савета"
+    },
+    "statuses": {
+      "draft": "Чарнавік",
+      "scheduled": "Запланавана",
+      "published": "Апублікавана",
+      "completed": "Завершана",
+      "archived": "Архівавана"
+    },
+    "motionStatuses": {
+      "draft": "Чарнавік",
+      "submitted": "Унесена",
+      "approved": "Схвалёна",
+      "rejected": "Адхілена",
+      "withdrawn": "Адклікана"
+    },
+    "voteOutcomes": {
+      "approved": "Схвален",
+      "rejected": "Адхілена",
+      "abstained": "Устрымаўся"
+    },
+    "agendaItemStatuses": {
+      "pending": "Чакае",
+      "discussed": "Абмеркавана",
+      "decided": "Вырашана",
+      "withdrawn": "Адклікана"
+    }
   }
 }

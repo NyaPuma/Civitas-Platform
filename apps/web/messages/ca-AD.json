@@ -97,7 +97,9 @@
     "roads": "Carreteres",
     "suggest": "Notifica un problema",
     "services": "Serveis",
-    "participation": "Participació"
+    "participation": "Participació",
+    "assemblies": "Assemblees",
+    "assembliesManage": "Gestió d'assemblees"
   },
   "home": {
     "unknownMunicipalityHint": "Aquesta adreça no està vinculada a cap municipi. Comprova l'URL o contacta amb l'administrador municipal.",
@@ -849,5 +851,66 @@
     "noSnapshot": "Encara no s'han calculat resultats per a aquest cicle.",
     "conflict": "Aquest cicle ha canviat mentrestant. Torneu a carregar la pàgina.",
     "failed": "L'acció no s'ha pogut completar."
+  },
+  "assemblies": {
+    "title": "Assemblees municipals",
+    "body": "Reunions de l'assemblea publicades, ordres del dia i resultats registrats.",
+    "empty": "En aquest moment no hi ha cap reunió de l'assemblea publicada.",
+    "manageTitle": "Gestió de l'assemblea",
+    "manageBody": "Creeu reunions i registreu-ne els resultats oficials. Només les reunions publicades són visibles per a la ciutadania.",
+    "noPermission": "No teniu permís per gestionar les reunions de l'assemblea.",
+    "createMeetingTitle": "Nova reunió",
+    "createMeeting": "Crea una reunió",
+    "description": "Descripció",
+    "minutesDocumentId": "Identificador del document de l'acta (opcional)",
+    "minutes": "Acta",
+    "agendaTitle": "Ordre del dia",
+    "addAgendaItemTitle": "Afegeix un punt a l'ordre del dia",
+    "agendaItemTitle": "Títol del punt",
+    "position": "Posició",
+    "emptyAgenda": "Aquesta reunió encara no té punts a l'ordre del dia.",
+    "addMotionTitle": "Afegeix una moció",
+    "motionText": "Text de la moció",
+    "motionsTitle": "Mocions",
+    "recordVoteTitle": "Registra el resultat de la votació",
+    "outcome": "Resultat",
+    "votesFor": "Vots a favor",
+    "votesAgainst": "Vots en contra",
+    "abstentions": "Abstencions",
+    "recordVote": "Registra el resultat",
+    "notPublished": "Encara no publicat",
+    "votesSummary": "{votesFor, number} a favor · {votesAgainst, number} en contra · {abstentions, number} abstencions",
+    "failed": "L'acció no s'ha pogut completar. Torneu-ho a provar.",
+    "conflict": "Aquest registre l'ha modificat una altra persona. La pàgina s'ha actualitzat.",
+    "types": {
+      "ordinary": "Sessió ordinària",
+      "extraordinary": "Sessió extraordinària",
+      "council": "Reunió del consell"
+    },
+    "statuses": {
+      "draft": "Esborrany",
+      "scheduled": "Programada",
+      "published": "Publicada",
+      "completed": "Conclosa",
+      "archived": "Arxivada"
+    },
+    "motionStatuses": {
+      "draft": "Esborrany",
+      "submitted": "Presentada",
+      "approved": "Aprovada",
+      "rejected": "Rebutjada",
+      "withdrawn": "Retirada"
+    },
+    "voteOutcomes": {
+      "approved": "Aprovat",
+      "rejected": "Rebutjat",
+      "abstained": "Abstenció"
+    },
+    "agendaItemStatuses": {
+      "pending": "Pendent",
+      "discussed": "Debatut",
+      "decided": "Decidit",
+      "withdrawn": "Retirat"
+    }
   }
 }

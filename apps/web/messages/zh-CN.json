@@ -97,7 +97,9 @@
     "roads": "道路",
     "suggest": "报告问题",
     "services": "服务",
-    "participation": "参与"
+    "participation": "参与",
+    "assemblies": "会议",
+    "assembliesManage": "管理会议"
   },
   "home": {
     "unknownMunicipalityHint": "此地址未关联到任何市镇。请检查 URL 或联系您的市政管理员。",
@@ -849,5 +851,66 @@
     "noSnapshot": "此周期尚未计算结果。",
     "conflict": "此周期已发生变化。请重新加载页面。",
     "failed": "操作无法完成。"
+  },
+  "assemblies": {
+    "title": "议会会议",
+    "body": "已公布的会议、议程和记录结果。",
+    "empty": "目前没有已公布的会议。",
+    "manageTitle": "会议管理",
+    "manageBody": "创建会议并记录其正式结果。仅已公布的会议对市民可见。",
+    "noPermission": "您没有管理会议的权限。",
+    "createMeetingTitle": "新会议",
+    "createMeeting": "创建会议",
+    "description": "说明",
+    "minutesDocumentId": "会议纪要文档编号（可选）",
+    "minutes": "会议纪要",
+    "agendaTitle": "议程",
+    "addAgendaItemTitle": "添加议程项目",
+    "agendaItemTitle": "项目标题",
+    "position": "位置",
+    "emptyAgenda": "该会议尚无议程项目。",
+    "addMotionTitle": "添加动议",
+    "motionText": "动议文本",
+    "motionsTitle": "动议",
+    "recordVoteTitle": "记录投票结果",
+    "outcome": "结果",
+    "votesFor": "赞成票",
+    "votesAgainst": "反对票",
+    "abstentions": "弃权票",
+    "recordVote": "记录结果",
+    "notPublished": "尚未公布",
+    "votesSummary": "赞成 {votesFor, number} · 反对 {votesAgainst, number} · 弃权 {abstentions, number}",
+    "failed": "操作无法完成。请重试。",
+    "conflict": "此记录已被其他人更改。页面已刷新。",
+    "types": {
+      "ordinary": "例会",
+      "extraordinary": "临时会议",
+      "council": "理事会会议"
+    },
+    "statuses": {
+      "draft": "草稿",
+      "scheduled": "已安排",
+      "published": "已公布",
+      "completed": "已完成",
+      "archived": "已归档"
+    },
+    "motionStatuses": {
+      "draft": "草稿",
+      "submitted": "已提交",
+      "approved": "已通过",
+      "rejected": "已否决",
+      "withdrawn": "已撤回"
+    },
+    "voteOutcomes": {
+      "approved": "已通过",
+      "rejected": "已否决",
+      "abstained": "弃权"
+    },
+    "agendaItemStatuses": {
+      "pending": "待处理",
+      "discussed": "已讨论",
+      "decided": "已决定",
+      "withdrawn": "已撤回"
+    }
   }
 }

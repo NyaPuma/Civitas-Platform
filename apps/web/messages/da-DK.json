@@ -97,7 +97,9 @@
     "roads": "Veje",
     "suggest": "Rapporter et problem",
     "services": "Tjenester",
-    "participation": "Deltagelse"
+    "participation": "Deltagelse",
+    "assemblies": "Forsamlinger",
+    "assembliesManage": "Administrér forsamlinger"
   },
   "home": {
     "unknownMunicipalityHint": "Denne adresse er ikke knyttet til en kommune. Kontrollér webadressen, eller kontakt din kommunale administrator.",
@@ -849,5 +851,66 @@
     "noSnapshot": "Der er endnu ikke beregnet resultater for denne cyklus.",
     "conflict": "Denne cyklus er ændret i mellemtiden. Genindlæs siden.",
     "failed": "Handlingen kunne ikke gennemføres."
+  },
+  "assemblies": {
+    "title": "Kommunale forsamlinger",
+    "body": "Offentliggjorte forsamlingssessioner, dagsordener og registrerede resultater.",
+    "empty": "Der er i øjeblikket ingen offentliggjort forsamlingssession.",
+    "manageTitle": "Administration af forsamlinger",
+    "manageBody": "Opret sessioner, og registrér deres officielle resultater. Kun offentliggjorte sessioner er synlige for borgerne.",
+    "noPermission": "Du har ikke tilladelse til at administrere forsamlingssessioner.",
+    "createMeetingTitle": "Ny session",
+    "createMeeting": "Opret session",
+    "description": "Beskrivelse",
+    "minutesDocumentId": "Dokument-id for referatet (valgfrit)",
+    "minutes": "Referat",
+    "agendaTitle": "Dagsorden",
+    "addAgendaItemTitle": "Tilføj dagsordenpunkt",
+    "agendaItemTitle": "Titel på dagsordenpunkt",
+    "position": "Position",
+    "emptyAgenda": "Denne session har endnu ingen dagsordenpunkter.",
+    "addMotionTitle": "Tilføj forslag",
+    "motionText": "Forslagets tekst",
+    "motionsTitle": "Forslag",
+    "recordVoteTitle": "Registrér afstemningsresultatet",
+    "outcome": "Resultat",
+    "votesFor": "Stemmer for",
+    "votesAgainst": "Stemmer imod",
+    "abstentions": "Undladelser",
+    "recordVote": "Registrér resultat",
+    "notPublished": "Endnu ikke offentliggjort",
+    "votesSummary": "{votesFor, number} for · {votesAgainst, number} imod · {abstentions, number} undladelser",
+    "failed": "Handlingen kunne ikke gennemføres. Prøv igen.",
+    "conflict": "Denne post blev ændret af en anden person. Siden er blevet opdateret.",
+    "types": {
+      "ordinary": "Ordinær session",
+      "extraordinary": "Ekstraordinær session",
+      "council": "Rådsmøde"
+    },
+    "statuses": {
+      "draft": "Kladde",
+      "scheduled": "Planlagt",
+      "published": "Offentliggjort",
+      "completed": "Afsluttet",
+      "archived": "Arkiveret"
+    },
+    "motionStatuses": {
+      "draft": "Kladde",
+      "submitted": "Indsendt",
+      "approved": "Godkendt",
+      "rejected": "Afvist",
+      "withdrawn": "Tilbagetrukket"
+    },
+    "voteOutcomes": {
+      "approved": "Godkendt",
+      "rejected": "Afvist",
+      "abstained": "Undladt"
+    },
+    "agendaItemStatuses": {
+      "pending": "Afventer",
+      "discussed": "Drøftet",
+      "decided": "Afgjort",
+      "withdrawn": "Tilbagetrukket"
+    }
   }
 }

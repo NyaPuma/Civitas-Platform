@@ -5,6 +5,7 @@ import { runMigrations } from "@civitas/db";
 import type { TenantResolver } from "@civitas/tenancy";
 import { createTestKeys, tenantToken, type TestKeys } from "@civitas/testing";
 import { buildParticipationApp, type ParticipationApp } from "../src/app.ts";
+import type { MinutesResolver } from "../src/routes/public-assembly.ts";
 
 export const databaseUrl = process.env.TEST_PARTICIPATION_DATABASE_URL;
 export const migrationUrl = process.env.TEST_PARTICIPATION_MIGRATION_URL;
@@ -51,6 +52,7 @@ export async function createParticipationTestApp(
     publicProposalRateLimitPerMinute?: number;
     publicProposalGlobalRateLimitPerMinute?: number;
     resolveTenant?: TenantResolver;
+    resolveMinutes?: MinutesResolver;
     allowFixtureIdentity?: boolean;
   } = {},
 ): Promise<ParticipationTestApp> {
@@ -63,6 +65,7 @@ export async function createParticipationTestApp(
       databaseUrl: databaseUrl!,
       publicKeyBase64: keys.publicKeyBase64,
       identityUrl: process.env.IDENTITY_URL ?? "http://127.0.0.1:4001",
+      documentsUrl: process.env.DOCUMENTS_URL ?? "http://127.0.0.1:4007",
       trustProxy: true,
       rateLimitPerMinute: options.rateLimitPerMinute ?? 600,
       publicProposalRateLimitPerMinute:
@@ -76,6 +79,7 @@ export async function createParticipationTestApp(
       voterJwksUrl: "",
     },
     ...(options.resolveTenant ? { resolveTenant: options.resolveTenant } : {}),
+    ...(options.resolveMinutes ? { resolveMinutes: options.resolveMinutes } : {}),
     logLevel: "silent",
   });
   return { built, keys, alpha, beta };

@@ -97,7 +97,9 @@
     "roads": "Yollar",
     "suggest": "Sorun bildir",
     "services": "Hizmetler",
-    "participation": "Katılım"
+    "participation": "Katılım",
+    "assemblies": "Meclisler",
+    "assembliesManage": "Meclisleri yönet"
   },
   "home": {
     "unknownMunicipalityHint": "Bu adres bir belediyeye bağlı değil. URL adresini kontrol edin veya belediye yöneticinizle iletişime geçin.",
@@ -849,5 +851,66 @@
     "noSnapshot": "Bu döngü için henüz sonuç hesaplanmadı.",
     "conflict": "Bu döngü bu arada değişti. Sayfayı yeniden yükleyin.",
     "failed": "İşlem tamamlanamadı."
+  },
+  "assemblies": {
+    "title": "Belediye meclisleri",
+    "body": "Yayımlanmış toplantılar, gündemler ve kaydedilmiş sonuçlar.",
+    "empty": "Şu anda yayımlanmış bir toplantı yok.",
+    "manageTitle": "Meclis yönetimi",
+    "manageBody": "Toplantılar oluşturun ve resmi sonuçlarını kaydedin. Vatandaşlar yalnızca yayımlanmış toplantıları görür.",
+    "noPermission": "Toplantıları yönetme izniniz yok.",
+    "createMeetingTitle": "Yeni toplantı",
+    "createMeeting": "Toplantı oluştur",
+    "description": "Açıklama",
+    "minutesDocumentId": "Tutanak belge kimliği (isteğe bağlı)",
+    "minutes": "Tutanak",
+    "agendaTitle": "Gündem",
+    "addAgendaItemTitle": "Gündem maddesi ekle",
+    "agendaItemTitle": "Gündem maddesi başlığı",
+    "position": "Konum",
+    "emptyAgenda": "Bu toplantının henüz gündem maddesi yok.",
+    "addMotionTitle": "Önerge ekle",
+    "motionText": "Önerge metni",
+    "motionsTitle": "Önergeler",
+    "recordVoteTitle": "Oylama sonucunu kaydet",
+    "outcome": "Sonuç",
+    "votesFor": "Lehte oylar",
+    "votesAgainst": "Aleyhte oylar",
+    "abstentions": "Çekimserler",
+    "recordVote": "Sonucu kaydet",
+    "notPublished": "Henüz yayımlanmadı",
+    "votesSummary": "{votesFor, number} lehte · {votesAgainst, number} aleyhte · {abstentions, number} çekimser",
+    "failed": "İşlem tamamlanamadı. Tekrar deneyin.",
+    "conflict": "Bu kayıt başka biri tarafından değiştirildi. Sayfa yenilendi.",
+    "types": {
+      "ordinary": "Olağan toplantı",
+      "extraordinary": "Olağanüstü toplantı",
+      "council": "Meclis toplantısı"
+    },
+    "statuses": {
+      "draft": "Taslak",
+      "scheduled": "Planlandı",
+      "published": "Yayımlandı",
+      "completed": "Tamamlandı",
+      "archived": "Arşivlendi"
+    },
+    "motionStatuses": {
+      "draft": "Taslak",
+      "submitted": "Sunuldu",
+      "approved": "Kabul edildi",
+      "rejected": "Reddedildi",
+      "withdrawn": "Geri çekildi"
+    },
+    "voteOutcomes": {
+      "approved": "Kabul edildi",
+      "rejected": "Reddedildi",
+      "abstained": "Çekimser"
+    },
+    "agendaItemStatuses": {
+      "pending": "Bekliyor",
+      "discussed": "Görüşüldü",
+      "decided": "Karar verildi",
+      "withdrawn": "Geri çekildi"
+    }
   }
 }

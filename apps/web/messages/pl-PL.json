@@ -97,7 +97,9 @@
     "roads": "Drogi",
     "suggest": "Zgłoś problem",
     "services": "Usługi",
-    "participation": "Partycypacja"
+    "participation": "Partycypacja",
+    "assemblies": "Zgromadzenia",
+    "assembliesManage": "Zarządzaj zgromadzeniami"
   },
   "home": {
     "unknownMunicipalityHint": "Ten adres nie jest powiązany z żadną gminą. Sprawdź URL lub skontaktuj się z administratorem gminy.",
@@ -849,5 +851,66 @@
     "noSnapshot": "Dla tego cyklu nie obliczono jeszcze wyników.",
     "conflict": "Ten cykl zmienił się w międzyczasie. Załaduj ponownie stronę.",
     "failed": "Nie można było ukończyć działania."
+  },
+  "assemblies": {
+    "title": "Zgromadzenia gminne",
+    "body": "Opublikowane posiedzenia, porządki obrad i zarejestrowane wyniki.",
+    "empty": "Obecnie nie opublikowano żadnego posiedzenia.",
+    "manageTitle": "Zarządzanie zgromadzeniami",
+    "manageBody": "Twórz posiedzenia i rejestruj ich oficjalne wyniki. Tylko opublikowane posiedzenia są widoczne dla mieszkańców.",
+    "noPermission": "Nie masz uprawnień do zarządzania posiedzeniami.",
+    "createMeetingTitle": "Nowe posiedzenie",
+    "createMeeting": "Utwórz posiedzenie",
+    "description": "Opis",
+    "minutesDocumentId": "Identyfikator dokumentu protokołu (opcjonalnie)",
+    "minutes": "Protokół",
+    "agendaTitle": "Porządek obrad",
+    "addAgendaItemTitle": "Dodaj punkt porządku obrad",
+    "agendaItemTitle": "Tytuł punktu porządku",
+    "position": "Pozycja",
+    "emptyAgenda": "To posiedzenie nie ma jeszcze punktów porządku obrad.",
+    "addMotionTitle": "Dodaj wniosek",
+    "motionText": "Tekst wniosku",
+    "motionsTitle": "Wnioski",
+    "recordVoteTitle": "Zarejestruj wynik głosowania",
+    "outcome": "Wynik",
+    "votesFor": "Głosy za",
+    "votesAgainst": "Głosy przeciw",
+    "abstentions": "Wstrzymania",
+    "recordVote": "Zarejestruj wynik",
+    "notPublished": "Jeszcze nieopublikowane",
+    "votesSummary": "{votesFor, number} za · {votesAgainst, number} przeciw · {abstentions, number} wstrzymań",
+    "failed": "Nie udało się ukończyć działania. Spróbuj ponownie.",
+    "conflict": "Ten rekord zmieniła inna osoba. Strona została odświeżona.",
+    "types": {
+      "ordinary": "Sesja zwyczajna",
+      "extraordinary": "Sesja nadzwyczajna",
+      "council": "Posiedzenie rady"
+    },
+    "statuses": {
+      "draft": "Szkic",
+      "scheduled": "Zaplanowane",
+      "published": "Opublikowane",
+      "completed": "Zakończone",
+      "archived": "Zarchiwizowane"
+    },
+    "motionStatuses": {
+      "draft": "Szkic",
+      "submitted": "Złożony",
+      "approved": "Przyjęty",
+      "rejected": "Odrzucony",
+      "withdrawn": "Wycofany"
+    },
+    "voteOutcomes": {
+      "approved": "Przyjęty",
+      "rejected": "Odrzucony",
+      "abstained": "Wstrzymał się"
+    },
+    "agendaItemStatuses": {
+      "pending": "Oczekujące",
+      "discussed": "Omówione",
+      "decided": "Rozstrzygnięte",
+      "withdrawn": "Wycofane"
+    }
   }
 }

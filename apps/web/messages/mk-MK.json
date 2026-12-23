@@ -97,7 +97,9 @@
     "roads": "Патишта",
     "suggest": "Пријавете проблем",
     "services": "Услуги",
-    "participation": "Учество"
+    "participation": "Учество",
+    "assemblies": "Собранија",
+    "assembliesManage": "Управувај со собранија"
   },
   "home": {
     "unknownMunicipalityHint": "Оваа адреса не е поврзана со општина. Проверете ја URL-адресата или контактирајте го општинскиот администратор.",
@@ -849,5 +851,66 @@
     "noSnapshot": "За овој циклус сè уште не се пресметани резултати.",
     "conflict": "Овој циклус се промени во меѓувреме. Вчитајте ја страницата повторно.",
     "failed": "Дејството не можеше да се заврши."
+  },
+  "assemblies": {
+    "title": "Општински собранија",
+    "body": "Објавени седници, дневни редови и запишани резултати.",
+    "empty": "Моментално нема објавена седница.",
+    "manageTitle": "Управување со собранија",
+    "manageBody": "Креирајте седници и запишете ги нивните службени резултати. Граѓаните гледаат само објавени седници.",
+    "noPermission": "Немате дозвола за управување со седници.",
+    "createMeetingTitle": "Нова седница",
+    "createMeeting": "Креирај седница",
+    "description": "Опис",
+    "minutesDocumentId": "Идентификатор на документот на записникот (незадолжително)",
+    "minutes": "Записник",
+    "agendaTitle": "Дневен ред",
+    "addAgendaItemTitle": "Додај точка на дневниот ред",
+    "agendaItemTitle": "Наслов на точката",
+    "position": "Позиција",
+    "emptyAgenda": "Оваа седница сè уште нема точки на дневниот ред.",
+    "addMotionTitle": "Додај предлог",
+    "motionText": "Текст на предлогот",
+    "motionsTitle": "Предлози",
+    "recordVoteTitle": "Запиши го резултатот од гласањето",
+    "outcome": "Резултат",
+    "votesFor": "Гласови за",
+    "votesAgainst": "Гласови против",
+    "abstentions": "Воздржани",
+    "recordVote": "Запиши резултат",
+    "notPublished": "Сè уште не е објавено",
+    "votesSummary": "{votesFor, number} за · {votesAgainst, number} против · {abstentions, number} воздржани",
+    "failed": "Дејството не можеше да се заврши. Обидете се повторно.",
+    "conflict": "Овој запис го промени друг корисник. Страницата е освежена.",
+    "types": {
+      "ordinary": "Редовна седница",
+      "extraordinary": "Вонредна седница",
+      "council": "Седница на совет"
+    },
+    "statuses": {
+      "draft": "Нацрт",
+      "scheduled": "Закажана",
+      "published": "Објавена",
+      "completed": "Завршена",
+      "archived": "Архивирана"
+    },
+    "motionStatuses": {
+      "draft": "Нацрт",
+      "submitted": "Поднесен",
+      "approved": "Усвоен",
+      "rejected": "Одбиен",
+      "withdrawn": "Повлечен"
+    },
+    "voteOutcomes": {
+      "approved": "Усвоено",
+      "rejected": "Одбиено",
+      "abstained": "Воздржан"
+    },
+    "agendaItemStatuses": {
+      "pending": "Во исчекување",
+      "discussed": "Дискутирано",
+      "decided": "Одлучено",
+      "withdrawn": "Повлечено"
+    }
   }
 }

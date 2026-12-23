@@ -97,7 +97,9 @@
     "roads": "Drumuri",
     "suggest": "Raportează o problemă",
     "services": "Servicii",
-    "participation": "Participare"
+    "participation": "Participare",
+    "assemblies": "Adunări",
+    "assembliesManage": "Administrează adunările"
   },
   "home": {
     "unknownMunicipalityHint": "Această adresă nu este asociată unui municipiu. Verificați URL-ul sau contactați administratorul municipiului.",
@@ -849,5 +851,66 @@
     "noSnapshot": "Nu au fost încă calculate rezultate pentru acest ciclu.",
     "conflict": "Acest ciclu s-a schimbat între timp. Reîncărcați pagina.",
     "failed": "Acțiunea nu a putut fi finalizată."
+  },
+  "assemblies": {
+    "title": "Adunări municipale",
+    "body": "Ședințe ale adunării publicate, ordini de zi și rezultate înregistrate.",
+    "empty": "Momentan nu este publicată nicio ședință a adunării.",
+    "manageTitle": "Administrarea adunărilor",
+    "manageBody": "Creați ședințe și înregistrați rezultatele lor oficiale. Numai ședințele publicate sunt vizibile pentru cetățeni.",
+    "noPermission": "Nu aveți permisiunea de a administra ședințele adunării.",
+    "createMeetingTitle": "Ședință nouă",
+    "createMeeting": "Creează ședința",
+    "description": "Descriere",
+    "minutesDocumentId": "Identificatorul documentului procesului-verbal (opțional)",
+    "minutes": "Proces-verbal",
+    "agendaTitle": "Ordinea de zi",
+    "addAgendaItemTitle": "Adaugă punct la ordinea de zi",
+    "agendaItemTitle": "Titlul punctului",
+    "position": "Poziție",
+    "emptyAgenda": "Această ședință nu are încă puncte la ordinea de zi.",
+    "addMotionTitle": "Adaugă moțiune",
+    "motionText": "Textul moțiunii",
+    "motionsTitle": "Moțiuni",
+    "recordVoteTitle": "Înregistrează rezultatul votului",
+    "outcome": "Rezultat",
+    "votesFor": "Voturi pentru",
+    "votesAgainst": "Voturi împotrivă",
+    "abstentions": "Abțineri",
+    "recordVote": "Înregistrează rezultatul",
+    "notPublished": "Încă nepublicat",
+    "votesSummary": "{votesFor, number} pentru · {votesAgainst, number} împotrivă · {abstentions, number} abțineri",
+    "failed": "Acțiunea nu a putut fi finalizată. Încercați din nou.",
+    "conflict": "Această înregistrare a fost modificată de altcineva. Pagina a fost reîmprospătată.",
+    "types": {
+      "ordinary": "Ședință ordinară",
+      "extraordinary": "Ședință extraordinară",
+      "council": "Ședință a consiliului"
+    },
+    "statuses": {
+      "draft": "Ciornă",
+      "scheduled": "Programată",
+      "published": "Publicată",
+      "completed": "Finalizată",
+      "archived": "Arhivată"
+    },
+    "motionStatuses": {
+      "draft": "Ciornă",
+      "submitted": "Depusă",
+      "approved": "Aprobată",
+      "rejected": "Respinsă",
+      "withdrawn": "Retrasă"
+    },
+    "voteOutcomes": {
+      "approved": "Aprobat",
+      "rejected": "Respins",
+      "abstained": "Abținere"
+    },
+    "agendaItemStatuses": {
+      "pending": "În așteptare",
+      "discussed": "Discutat",
+      "decided": "Decis",
+      "withdrawn": "Retras"
+    }
   }
 }

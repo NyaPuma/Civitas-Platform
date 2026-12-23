@@ -97,7 +97,9 @@
     "roads": "Đường bộ",
     "suggest": "Báo cáo sự cố",
     "services": "Dịch vụ",
-    "participation": "Tham gia"
+    "participation": "Tham gia",
+    "assemblies": "Các phiên họp",
+    "assembliesManage": "Quản lý phiên họp"
   },
   "home": {
     "unknownMunicipalityHint": "Địa chỉ này không được liên kết với một đô thị. Hãy kiểm tra URL hoặc liên hệ quản trị viên đô thị của bạn.",
@@ -849,5 +851,66 @@
     "noSnapshot": "Chưa tính kết quả cho chu kỳ này.",
     "conflict": "Chu kỳ này đã thay đổi trong lúc chờ. Tải lại trang.",
     "failed": "Không thể hoàn thành thao tác."
+  },
+  "assemblies": {
+    "title": "Các phiên họp hội đồng",
+    "body": "Các phiên họp đã công bố, chương trình nghị sự và kết quả đã ghi lại.",
+    "empty": "Hiện không có phiên họp nào được công bố.",
+    "manageTitle": "Quản lý phiên họp",
+    "manageBody": "Tạo phiên họp và ghi lại kết quả chính thức. Công dân chỉ thấy các phiên họp đã công bố.",
+    "noPermission": "Bạn không có quyền quản lý các phiên họp.",
+    "createMeetingTitle": "Phiên họp mới",
+    "createMeeting": "Tạo phiên họp",
+    "description": "Mô tả",
+    "minutesDocumentId": "Mã tài liệu biên bản (tùy chọn)",
+    "minutes": "Biên bản",
+    "agendaTitle": "Chương trình nghị sự",
+    "addAgendaItemTitle": "Thêm mục chương trình nghị sự",
+    "agendaItemTitle": "Tiêu đề mục",
+    "position": "Vị trí",
+    "emptyAgenda": "Phiên họp này chưa có mục chương trình nghị sự.",
+    "addMotionTitle": "Thêm kiến nghị",
+    "motionText": "Nội dung kiến nghị",
+    "motionsTitle": "Kiến nghị",
+    "recordVoteTitle": "Ghi lại kết quả bỏ phiếu",
+    "outcome": "Kết quả",
+    "votesFor": "Phiếu thuận",
+    "votesAgainst": "Phiếu chống",
+    "abstentions": "Phiếu trắng",
+    "recordVote": "Ghi lại kết quả",
+    "notPublished": "Chưa công bố",
+    "votesSummary": "{votesFor, number} thuận · {votesAgainst, number} chống · {abstentions, number} trắng",
+    "failed": "Không thể hoàn tất thao tác. Hãy thử lại.",
+    "conflict": "Hồ sơ này đã bị người khác sửa. Trang đã được làm mới.",
+    "types": {
+      "ordinary": "Phiên họp thường kỳ",
+      "extraordinary": "Phiên họp bất thường",
+      "council": "Phiên họp hội đồng"
+    },
+    "statuses": {
+      "draft": "Bản nháp",
+      "scheduled": "Đã lên lịch",
+      "published": "Đã công bố",
+      "completed": "Đã kết thúc",
+      "archived": "Đã lưu trữ"
+    },
+    "motionStatuses": {
+      "draft": "Bản nháp",
+      "submitted": "Đã trình",
+      "approved": "Đã thông qua",
+      "rejected": "Đã bác bỏ",
+      "withdrawn": "Đã rút"
+    },
+    "voteOutcomes": {
+      "approved": "Thông qua",
+      "rejected": "Bác bỏ",
+      "abstained": "Trắng"
+    },
+    "agendaItemStatuses": {
+      "pending": "Đang chờ",
+      "discussed": "Đã thảo luận",
+      "decided": "Đã quyết định",
+      "withdrawn": "Đã rút"
+    }
   }
 }

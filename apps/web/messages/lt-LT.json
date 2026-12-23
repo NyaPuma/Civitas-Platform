@@ -97,7 +97,9 @@
     "roads": "Keliai",
     "suggest": "Pranešti apie problemą",
     "services": "Paslaugos",
-    "participation": "Dalyvavimas"
+    "participation": "Dalyvavimas",
+    "assemblies": "Susirinkimai",
+    "assembliesManage": "Valdyti susirinkimus"
   },
   "home": {
     "unknownMunicipalityHint": "Šis adresas nesusietas su jokia savivaldybe. Patikrinkite URL arba susisiekite su savivaldybės administratoriumi.",
@@ -849,5 +851,66 @@
     "noSnapshot": "Šiam ciklui rezultatai dar neapskaičiuoti.",
     "conflict": "Šis ciklas tuo tarpu pasikeitė. Iš naujo įkelkite puslapį.",
     "failed": "Veiksmo užbaigti nepavyko."
+  },
+  "assemblies": {
+    "title": "Savivaldybės susirinkimai",
+    "body": "Paskelbti posėdžiai, darbotvarkės ir užregistruoti rezultatai.",
+    "empty": "Šiuo metu nepaskelbtas nė vienas posėdis.",
+    "manageTitle": "Susirinkimų valdymas",
+    "manageBody": "Kurti posėdžius ir registruoti jų oficialius rezultatus. Piliečiai mato tik paskelbtus posėdžius.",
+    "noPermission": "Jūs neturite leidimo valdyti posėdžių.",
+    "createMeetingTitle": "Naujas posėdis",
+    "createMeeting": "Sukurti posėdį",
+    "description": "Aprašymas",
+    "minutesDocumentId": "Protokolo dokumento identifikatorius (neprivaloma)",
+    "minutes": "Protokolas",
+    "agendaTitle": "Darbotvarkė",
+    "addAgendaItemTitle": "Pridėti darbotvarkės punktą",
+    "agendaItemTitle": "Punkto pavadinimas",
+    "position": "Padėtis",
+    "emptyAgenda": "Šis posėdis dar neturi darbotvarkės punktų.",
+    "addMotionTitle": "Pridėti pasiūlymą",
+    "motionText": "Pasiūlymo tekstas",
+    "motionsTitle": "Pasiūlymai",
+    "recordVoteTitle": "Užregistruoti balsavimo rezultatą",
+    "outcome": "Rezultatas",
+    "votesFor": "Balsai už",
+    "votesAgainst": "Balsai prieš",
+    "abstentions": "Susilaikę",
+    "recordVote": "Užregistruoti rezultatą",
+    "notPublished": "Dar nepaskelbta",
+    "votesSummary": "{votesFor, number} už · {votesAgainst, number} prieš · {abstentions, number} susilaikė",
+    "failed": "Veiksmo nepavyko užbaigti. Bandykite dar kartą.",
+    "conflict": "Šį įrašą pakeitė kitas asmuo. Puslapis atnaujintas.",
+    "types": {
+      "ordinary": "Eilinis posėdis",
+      "extraordinary": "Neeilinis posėdis",
+      "council": "Tarybos posėdis"
+    },
+    "statuses": {
+      "draft": "Juodraštis",
+      "scheduled": "Suplanuota",
+      "published": "Paskelbta",
+      "completed": "Baigta",
+      "archived": "Archyvuota"
+    },
+    "motionStatuses": {
+      "draft": "Juodraštis",
+      "submitted": "Pateikta",
+      "approved": "Patvirtinta",
+      "rejected": "Atmesta",
+      "withdrawn": "Atsiimta"
+    },
+    "voteOutcomes": {
+      "approved": "Patvirtinta",
+      "rejected": "Atmesta",
+      "abstained": "Susilaikė"
+    },
+    "agendaItemStatuses": {
+      "pending": "Laukiama",
+      "discussed": "Aptarta",
+      "decided": "Nuspręsta",
+      "withdrawn": "Atsiimta"
+    }
   }
 }
