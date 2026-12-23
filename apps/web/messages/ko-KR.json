@@ -832,5 +832,22 @@
     "history": "평가 이력",
     "revisionHistory": "수정 이력",
     "costInEuros": "금액(유로)"
+  },
+  "results": {
+    "title": "예산 결과",
+    "body": "투표된 표로 배분을 계산하고 결과를 게시하세요.",
+    "empty": "아직 예산 주기가 생성되지 않았습니다.",
+    "noPermission": "예산 결과를 관리할 권한이 없습니다.",
+    "compute": "결과 계산",
+    "published": "결과가 게시되었습니다.",
+    "selected": "자금 지원됨",
+    "notSelected": "자금 지원되지 않음",
+    "noCost": "비용 추정 없음",
+    "votes": "표",
+    "ballots": "투표된 표",
+    "totalAllocated": "배분된 금액",
+    "noSnapshot": "이 주기에 대한 결과가 아직 계산되지 않았습니다.",
+    "conflict": "이 주기가 그 사이에 변경되었습니다. 페이지를 새로고침하세요.",
+    "failed": "작업을 완료할 수 없었습니다."
   }
 }

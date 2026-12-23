@@ -832,5 +832,22 @@
     "history": "Arviointihistoria",
     "revisionHistory": "Tarkistushistoria",
     "costInEuros": "Määrä euroina"
+  },
+  "results": {
+    "title": "Talousarvion tulokset",
+    "body": "Laske jako annetuista äänistä ja julkaise tulokset.",
+    "empty": "Talousarviokautta ei ole vielä luotu.",
+    "noPermission": "Sinulla ei ole lupaa hallita talousarvion tuloksia.",
+    "compute": "Laske tulokset",
+    "published": "Tulokset julkaistu.",
+    "selected": "Rahoitettu",
+    "notSelected": "Ei rahoitettu",
+    "noCost": "Ei kustannusarviota",
+    "votes": "Äänet",
+    "ballots": "Annetut äänet",
+    "totalAllocated": "Jaettu määrä",
+    "noSnapshot": "Tämän kauden tuloksia ei ole vielä laskettu.",
+    "conflict": "Tämä kausi muuttui sillä välin. Lataa sivu uudelleen.",
+    "failed": "Toimintoa ei voitu suorittaa loppuun."
   }
 }

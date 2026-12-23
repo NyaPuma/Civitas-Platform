@@ -832,5 +832,22 @@
     "history": "Hinnangute ajalugu",
     "revisionHistory": "Muudatuste ajalugu",
     "costInEuros": "Summa eurodes"
+  },
+  "results": {
+    "title": "Eelarve tulemused",
+    "body": "Arvutage jaotus antud häälte põhjal ja avaldage tulemused.",
+    "empty": "Eelarvetsüklit pole veel loodud.",
+    "noPermission": "Teil pole eelarve tulemuste haldamise õigust.",
+    "compute": "Arvuta tulemused",
+    "published": "Tulemused avaldati.",
+    "selected": "Rahastatud",
+    "notSelected": "Ei ole rahastatud",
+    "noCost": "Kulu hinnang puudub",
+    "votes": "Hääled",
+    "ballots": "Antud hääled",
+    "totalAllocated": "Eraldatud summa",
+    "noSnapshot": "Selle tsükli tulemusi ei ole veel arvutatud.",
+    "conflict": "See tsükkel muutus vahepeal. Laadige leht uuesti.",
+    "failed": "Toimingut ei õnnestunud lõpetada."
   }
 }

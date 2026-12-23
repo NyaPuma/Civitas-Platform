@@ -832,5 +832,22 @@
     "history": "Değerlendirme geçmişi",
     "revisionHistory": "Revizyon geçmişi",
     "costInEuros": "Euro cinsinden tutar"
+  },
+  "results": {
+    "title": "Bütçe sonuçları",
+    "body": "Oy verilen oy pusulalarından tahsisi hesaplayın ve sonuçları yayımlayın.",
+    "empty": "Henüz bir bütçe döngüsü oluşturulmadı.",
+    "noPermission": "Bütçe sonuçlarını yönetme izniniz yok.",
+    "compute": "Sonuçları hesapla",
+    "published": "Sonuçlar yayımlandı.",
+    "selected": "Finanse edildi",
+    "notSelected": "Finanse edilmedi",
+    "noCost": "Maliyet tahmini yok",
+    "votes": "Oylar",
+    "ballots": "Verilen oylar",
+    "totalAllocated": "Tahsis edilen tutar",
+    "noSnapshot": "Bu döngü için henüz sonuç hesaplanmadı.",
+    "conflict": "Bu döngü bu arada değişti. Sayfayı yeniden yükleyin.",
+    "failed": "İşlem tamamlanamadı."
   }
 }

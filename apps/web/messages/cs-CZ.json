@@ -832,5 +832,22 @@
     "history": "Historie posouzení",
     "revisionHistory": "Historie revizí",
     "costInEuros": "Částka v eurech"
+  },
+  "results": {
+    "title": "Výsledky rozpočtu",
+    "body": "Vypočítejte rozdělení z odevzdaných hlasů a publikujte výsledky.",
+    "empty": "Zatím nebyl vytvořen žádný rozpočtový cyklus.",
+    "noPermission": "Nemáte oprávnění spravovat výsledky rozpočtu.",
+    "compute": "Vypočítat výsledky",
+    "published": "Výsledky byly publikovány.",
+    "selected": "Financováno",
+    "notSelected": "Nefinancováno",
+    "noCost": "Žádný odhad nákladů",
+    "votes": "Hlasy",
+    "ballots": "Odevzdané hlasy",
+    "totalAllocated": "Přidělená částka",
+    "noSnapshot": "Pro tento cyklus zatím nebyly vypočítány žádné výsledky.",
+    "conflict": "Tento cyklus se mezitím změnil. Znovu načtěte stránku.",
+    "failed": "Akci se nepodařilo dokončit."
   }
 }

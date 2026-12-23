@@ -832,5 +832,22 @@
     "history": "Storja tal-valutazzjonijiet",
     "revisionHistory": "Storja tar-reviżjonijiet",
     "costInEuros": "Ammont f'ewro"
+  },
+  "results": {
+    "title": "Riżultati tal-baġit",
+    "body": "Ikkalkula l-assenjazzjoni mill-voti mogħtija u ippubblika r-riżultati.",
+    "empty": "Għad ma nħoloq l-ebda ċiklu tal-baġit.",
+    "noPermission": "M'għandekx permess biex tamministra r-riżultati tal-baġit.",
+    "compute": "Ikkalkula r-riżultati",
+    "published": "Ir-riżultati ġew ippubblikati.",
+    "selected": "Ifffinanzjat",
+    "notSelected": "Mhux ifffinanzjat",
+    "noCost": "L-ebda stima tal-ispejjeż",
+    "votes": "Voti",
+    "ballots": "Voti mogħtija",
+    "totalAllocated": "Ammont assenjat",
+    "noSnapshot": "Għad ma ġew ikkalkulati riżultati għal dan iċ-ċiklu.",
+    "conflict": "Dan iċ-ċiklu nbidlet fil-frattemp. Erġa' tagħbija l-paġna.",
+    "failed": "L-azzjoni ma setgħetx titlesta."
   }
 }

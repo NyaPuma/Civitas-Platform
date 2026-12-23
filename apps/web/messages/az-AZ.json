@@ -832,5 +832,22 @@
     "history": "Qiymətləndirmə tarixçəsi",
     "revisionHistory": "Düzəlişlər tarixçəsi",
     "costInEuros": "Məbləğ avro ilə"
+  },
+  "results": {
+    "title": "Büdcə nəticələri",
+    "body": "Bölgünü verilmiş səslərdən hesablayın və nəticələri dərc edin.",
+    "empty": "Hələ büdcə dövrü yaradılmayıb.",
+    "noPermission": "Büdcə nəticələrini idarə etmək üçün icazəniz yoxdur.",
+    "compute": "Nəticələri hesablayın",
+    "published": "Nəticələr dərc edildi.",
+    "selected": "Maliyyələşir",
+    "notSelected": "Maliyyələşmir",
+    "noCost": "Xərc təmini yoxdur",
+    "votes": "Səslər",
+    "ballots": "Verilmiş səslər",
+    "totalAllocated": "Ayrılmış məbləğ",
+    "noSnapshot": "Bu dövr üçün hələ nəticələr hesablanmayıb.",
+    "conflict": "Bu dövr bu arada dəyişdi. Səhifəni yenidən yükləyin.",
+    "failed": "Əməliyyatı tamamlamaq mümkün olmadı."
   }
 }

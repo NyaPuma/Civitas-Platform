@@ -832,5 +832,22 @@
     "history": "Vurderingshistorikk",
     "revisionHistory": "Revisjonshistorikk",
     "costInEuros": "Beløp i euro"
+  },
+  "results": {
+    "title": "Budsjettresultater",
+    "body": "Beregn fordelingen fra de avgitte stemmene og publiser resultatene.",
+    "empty": "Ingen budsjettsyklus er opprettet ennå.",
+    "noPermission": "Du har ikke tillatelse til å administrere budsjettresultater.",
+    "compute": "Beregn resultater",
+    "published": "Resultatene er publisert.",
+    "selected": "Finansiert",
+    "notSelected": "Ikke finansiert",
+    "noCost": "Ingen kostnadsestimering",
+    "votes": "Stemmer",
+    "ballots": "Avgitte stemmer",
+    "totalAllocated": "Tildelt beløp",
+    "noSnapshot": "Ingen resultater er beregnet for denne syklusen ennå.",
+    "conflict": "Denne syklusen har endret seg i mellomtiden. Last siden på nytt.",
+    "failed": "Handlingen kunne ikke fullføres."
   }
 }

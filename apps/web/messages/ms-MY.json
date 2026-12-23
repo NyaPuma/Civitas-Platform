@@ -832,5 +832,22 @@
     "history": "Sejarah penilaian",
     "revisionHistory": "Sejarah semakan",
     "costInEuros": "Jumlah dalam euro"
+  },
+  "results": {
+    "title": "Hasil belanjawan",
+    "body": "Kirakan peruntukan daripada undi yang diberikan dan terbitkan hasilnya.",
+    "empty": "Belum ada kitaran belanjawan yang dicipta.",
+    "noPermission": "Anda tidak mempunyai kebenaran untuk menguruskan hasil belanjawan.",
+    "compute": "Kirakan hasil",
+    "published": "Hasil diterbitkan.",
+    "selected": "Dibiayai",
+    "notSelected": "Tidak dibiayai",
+    "noCost": "Tiada anggaran kos",
+    "votes": "Undi",
+    "ballots": "Undi yang diberikan",
+    "totalAllocated": "Jumlah yang diperuntukkan",
+    "noSnapshot": "Belum ada hasil yang dikira untuk kitaran ini.",
+    "conflict": "Kitaran ini telah berubah. Muat semula halaman.",
+    "failed": "Tindakan tidak dapat diselesaikan."
   }
 }

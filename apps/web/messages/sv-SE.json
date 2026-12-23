@@ -832,5 +832,22 @@
     "history": "Bedömningshistorik",
     "revisionHistory": "Revisionshistorik",
     "costInEuros": "Belopp i euro"
+  },
+  "results": {
+    "title": "Budgetresultat",
+    "body": "Beräkna fördelningen från avgivna röster och publicera resultaten.",
+    "empty": "Ingen budgetcykel har skapats ännu.",
+    "noPermission": "Du har inte behörighet att hantera budgetresultat.",
+    "compute": "Beräkna resultat",
+    "published": "Resultaten har publicerats.",
+    "selected": "Finansierad",
+    "notSelected": "Inte finansierad",
+    "noCost": "Ingen kostnadsuppskattning",
+    "votes": "Röster",
+    "ballots": "Avgivna röster",
+    "totalAllocated": "Tilldelat belopp",
+    "noSnapshot": "Inga resultat har beräknats för denna cykel ännu.",
+    "conflict": "Denna cykel har ändrats under tiden. Ladda om sidan.",
+    "failed": "Åtgärden kunde inte slutföras."
   }
 }

@@ -832,5 +832,22 @@
     "history": "评估历史",
     "revisionHistory": "修订历史",
     "costInEuros": "金额（欧元）"
+  },
+  "results": {
+    "title": "预算结果",
+    "body": "根据已投选票计算分配并公布结果。",
+    "empty": "尚未创建预算周期。",
+    "noPermission": "您没有管理预算结果的权限。",
+    "compute": "计算结果",
+    "published": "结果已公布。",
+    "selected": "已资助",
+    "notSelected": "未资助",
+    "noCost": "无成本估算",
+    "votes": "选票",
+    "ballots": "已投选票",
+    "totalAllocated": "已分配金额",
+    "noSnapshot": "此周期尚未计算结果。",
+    "conflict": "此周期已发生变化。请重新加载页面。",
+    "failed": "操作无法完成。"
   }
 }

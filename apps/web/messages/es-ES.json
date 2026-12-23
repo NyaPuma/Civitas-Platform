@@ -832,5 +832,22 @@
     "history": "Historial de evaluaciones",
     "revisionHistory": "Historial de revisiones",
     "costInEuros": "Importe en euros"
+  },
+  "results": {
+    "title": "Resultados del presupuesto",
+    "body": "Calcule la asignación a partir de los votos emitidos y publique los resultados.",
+    "empty": "Aún no se ha creado ningún ciclo presupuestario.",
+    "noPermission": "No tiene permiso para gestionar los resultados del presupuesto.",
+    "compute": "Calcular resultados",
+    "published": "Resultados publicados.",
+    "selected": "Financiada",
+    "notSelected": "No financiada",
+    "noCost": "Sin estimación de coste",
+    "votes": "Votos",
+    "ballots": "Votos emitidos",
+    "totalAllocated": "Importe asignado",
+    "noSnapshot": "Aún no se han calculado resultados para este ciclo.",
+    "conflict": "Este ciclo ha cambiado mientras tanto. Recargue la página.",
+    "failed": "No se pudo completar la acción."
   }
 }

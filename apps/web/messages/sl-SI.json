@@ -832,5 +832,22 @@
     "history": "Zgodovina ocen",
     "revisionHistory": "Zgodovina revizij",
     "costInEuros": "Znesek v eurih"
+  },
+  "results": {
+    "title": "Rezultati proračuna",
+    "body": "Izračunajte razporeditev iz oddanih glasov in objavite rezultate.",
+    "empty": "Proračunski cikel še ni bil ustvarjen.",
+    "noPermission": "Nimate dovoljenja za upravljanje rezultatov proračuna.",
+    "compute": "Izračunaj rezultate",
+    "published": "Rezultati so objavljeni.",
+    "selected": "Financirano",
+    "notSelected": "Ni financirano",
+    "noCost": "Ni ocene stroškov",
+    "votes": "Glasovi",
+    "ballots": "Oddani glasovi",
+    "totalAllocated": "Dodeljeni znesek",
+    "noSnapshot": "Za ta cikel še niso bili izračunani nobeni rezultati.",
+    "conflict": "Ta cikel se je vmes spremenil. Znova naložite stran.",
+    "failed": "Dejanja ni bilo mogoče dokončati."
   }
 }

@@ -832,5 +832,22 @@
     "history": "Értékelési előzmények",
     "revisionHistory": "Módosítási előzmények",
     "costInEuros": "Összeg euróban"
+  },
+  "results": {
+    "title": "Költségvetési eredmények",
+    "body": "Számítsa ki az elosztást a leadott szavazatokból, és tegye közzé az eredményeket.",
+    "empty": "Még nem jött létre költségvetési ciklus.",
+    "noPermission": "Nincs jogosultsága a költségvetési eredmények kezelésére.",
+    "compute": "Eredmények kiszámítása",
+    "published": "Az eredmények közzétételre kerültek.",
+    "selected": "Finanszírozott",
+    "notSelected": "Nem finanszírozott",
+    "noCost": "Nincs költségbecslés",
+    "votes": "Szavazatok",
+    "ballots": "Leadott szavazatok",
+    "totalAllocated": "Kiosztott összeg",
+    "noSnapshot": "Ehhez a ciklushoz még nem számítottak eredményeket.",
+    "conflict": "Ez a ciklus közben megváltozott. Töltse újra az oldalt.",
+    "failed": "A művelet nem fejezhető be."
   }
 }

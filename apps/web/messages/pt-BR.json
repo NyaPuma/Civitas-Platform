@@ -832,5 +832,22 @@
     "history": "Histórico de avaliações",
     "revisionHistory": "Histórico de revisões",
     "costInEuros": "Valor em euros"
+  },
+  "results": {
+    "title": "Resultados orçamentários",
+    "body": "Calcule a alocação a partir dos votos registrados e publique os resultados.",
+    "empty": "Ainda não foi criado nenhum ciclo orçamentário.",
+    "noPermission": "Você não tem permissão para gerenciar os resultados orçamentários.",
+    "compute": "Calcular resultados",
+    "published": "Resultados publicados.",
+    "selected": "Financiada",
+    "notSelected": "Não financiada",
+    "noCost": "Sem estimativa de custo",
+    "votes": "Votos",
+    "ballots": "Votos registrados",
+    "totalAllocated": "Valor alocado",
+    "noSnapshot": "Ainda não foram calculados resultados para este ciclo.",
+    "conflict": "Este ciclo foi alterado nesse meio-tempo. Recarregue a página.",
+    "failed": "Não foi possível concluir a ação."
   }
 }

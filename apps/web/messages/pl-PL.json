@@ -832,5 +832,22 @@
     "history": "Historia ocen",
     "revisionHistory": "Historia zmian",
     "costInEuros": "Kwota w euro"
+  },
+  "results": {
+    "title": "Wyniki budżetu",
+    "body": "Oblicz przydział na podstawie oddanych głosów i opublikuj wyniki.",
+    "empty": "Nie utworzono jeszcze cyklu budżetowego.",
+    "noPermission": "Nie masz uprawnień do zarządzania wynikami budżetu.",
+    "compute": "Oblicz wyniki",
+    "published": "Wyniki opublikowane.",
+    "selected": "Sfinansowano",
+    "notSelected": "Niesfinansowano",
+    "noCost": "Brak oszacowania kosztów",
+    "votes": "Głosy",
+    "ballots": "Oddane głosy",
+    "totalAllocated": "Przydzielona kwota",
+    "noSnapshot": "Dla tego cyklu nie obliczono jeszcze wyników.",
+    "conflict": "Ten cykl zmienił się w międzyczasie. Załaduj ponownie stronę.",
+    "failed": "Nie można było ukończyć działania."
   }
 }

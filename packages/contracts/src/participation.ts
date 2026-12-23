@@ -215,6 +215,13 @@ export type UpdateBudgetCycleRequest = z.infer<
   typeof updateBudgetCycleRequestSchema
 >;
 
+export const listBudgetCyclesResponseSchema = z.object({
+  items: z.array(budgetCycleSchema),
+});
+export type ListBudgetCyclesResponse = z.infer<
+  typeof listBudgetCyclesResponseSchema
+>;
+
 export const PROPOSAL_CATEGORIES = [
   "mobility",
   "environment",
@@ -523,14 +530,125 @@ export const resultTallyEntrySchema = z.object({
 });
 export type ResultTallyEntry = z.infer<typeof resultTallyEntrySchema>;
 
+/** One eligible proposal as it enters the allocation, before any decision. */
+export interface AllocationCandidate {
+  proposalId: string;
+  reference: string;
+  /** Effective cost in cents; null when no cost is known — never selected. */
+  estimatedCostCents: number | null;
+  votes: number;
+  submittedAt: string;
+}
+
+export interface BudgetAllocation<
+  T extends AllocationCandidate = AllocationCandidate,
+> {
+  selected: T[];
+  unselected: T[];
+  totalCents: number;
+  ordered: T[];
+}
+
+function allocationCost(candidate: AllocationCandidate): number {
+  return candidate.estimatedCostCents ?? Number.POSITIVE_INFINITY;
+}
+
 /**
- * Deterministic aggregate over the ballots of a cycle, ordered by proposal
- * id. It contains no voter, no ballot and no choice list.
+ * The deterministic selection rule, implemented once here and executed
+ * server-side only: most votes first, then lowest cost, earliest submission
+ * and public reference. Selection is greedy — a proposal that does not fit
+ * the remaining budget is skipped and cheaper later ones may still be
+ * funded — and the total never exceeds the budget. Money is integer cents.
+ */
+export function allocateBudget<T extends AllocationCandidate>(
+  proposals: readonly T[],
+  budgetCents: number,
+): BudgetAllocation<T> {
+  if (!Number.isInteger(budgetCents) || budgetCents < 0) {
+    throw new Error("budgetCents must be a nonnegative integer");
+  }
+  const ordered = [...proposals].sort(
+    (left, right) =>
+      right.votes - left.votes ||
+      allocationCost(left) - allocationCost(right) ||
+      Date.parse(left.submittedAt) - Date.parse(right.submittedAt) ||
+      left.reference.localeCompare(right.reference) ||
+      left.proposalId.localeCompare(right.proposalId),
+  );
+  const selected: T[] = [];
+  const unselected: T[] = [];
+  let remainingCents = budgetCents;
+  let totalCents = 0;
+  for (const candidate of ordered) {
+    const cost = candidate.estimatedCostCents;
+    if (cost !== null && cost >= 0 && cost <= remainingCents) {
+      selected.push(candidate);
+      remainingCents -= cost;
+      totalCents += cost;
+    } else {
+      unselected.push(candidate);
+    }
+  }
+  return { selected, unselected, totalCents, ordered };
+}
+
+export const computeResultsRequestSchema = z.object({
+  expectedVersion: z.number().int().positive(),
+});
+export type ComputeResultsRequest = z.infer<
+  typeof computeResultsRequestSchema
+>;
+
+export const publishResultsRequestSchema = z.object({
+  expectedVersion: z.number().int().positive(),
+});
+export type PublishResultsRequest = z.infer<
+  typeof publishResultsRequestSchema
+>;
+
+/** One eligible proposal in a stored snapshot, in allocation order. */
+export const resultAllocationEntrySchema = z.object({
+  proposalId: z.string().uuid(),
+  reference: z.string().min(1),
+  title: z.string(),
+  votes: z.number().int().nonnegative(),
+  estimatedCostCents: z.number().int().positive().nullable(),
+  selected: z.boolean(),
+});
+export type ResultAllocationEntry = z.infer<
+  typeof resultAllocationEntrySchema
+>;
+
+/**
+ * Deterministic aggregate over the ballots of a cycle plus the allocation
+ * they produced. The stored payload is authoritative once published: a
+ * recomputation that does not reproduce it exactly fails closed. It
+ * contains no voter, no ballot and no choice list.
  */
 export const resultSnapshotSchema = z.object({
   cycleId: z.string().uuid(),
   ballotCount: z.number().int().nonnegative(),
   tally: z.array(resultTallyEntrySchema),
+  budgetCents: z.number().int().positive(),
+  totalCents: z.number().int().nonnegative(),
+  allocation: z.array(resultAllocationEntrySchema),
   createdAt: z.string(),
 });
 export type ResultSnapshot = z.infer<typeof resultSnapshotSchema>;
+
+/**
+ * Citizen-facing projection of a published snapshot. Internal fields (tally
+ * bookkeeping, snapshot creation time) and ballot-level data never cross
+ * this boundary; only the published allocation is visible.
+ */
+export const publicResultSnapshotSchema = z.object({
+  cycleId: z.string().uuid(),
+  ballotCount: z.number().int().nonnegative(),
+  budgetCents: z.number().int().positive(),
+  totalCents: z.number().int().nonnegative(),
+  allocation: z.array(resultAllocationEntrySchema),
+  publishedAt: z.string(),
+});
+export type PublicResultSnapshot = z.infer<
+  typeof publicResultSnapshotSchema
+>;

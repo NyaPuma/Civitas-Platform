@@ -7,7 +7,6 @@ import type {
   CastBallotResponse,
   PublicBudgetCycle,
   ResultSnapshot,
-  ResultTallyEntry,
   VoterAssertionRequest,
   VoterAssertionResponse,
   VotingState,
@@ -24,6 +23,7 @@ import {
   VotingUnavailableError,
   type VoterIdentityProvider,
 } from "./voter-identity.ts";
+import { computeSnapshotPayload } from "./results.ts";
 
 /** A verified assertion is a short-lived, single-use proof. */
 export const NONCE_TTL_SECONDS = 300;
@@ -296,35 +296,21 @@ export async function recomputeResults(
   cycleId: string,
 ): Promise<ResultSnapshot> {
   return withTenantTransaction(pool, tenantScope(context), async (client) => {
-    const cycle = await client.query(
-      `SELECT id FROM budget_cycles WHERE id = $1 AND tenant_id = $2`,
+    const cycle = await client.query<{ budget_cents: string }>(
+      `SELECT budget_cents FROM budget_cycles WHERE id = $1 AND tenant_id = $2`,
       [cycleId, context.tenantId],
     );
-    if (cycle.rowCount === 0) throw new NotFoundError("Budget cycle not found");
+    const budgetCents = cycle.rows[0]?.budget_cents;
+    if (budgetCents === undefined) {
+      throw new NotFoundError("Budget cycle not found");
+    }
 
-    const ballotCount = await client.query<{ count: number }>(
-      `SELECT count(*)::int AS count FROM ballots
-       WHERE tenant_id = $1 AND cycle_id = $2`,
-      [context.tenantId, cycleId],
-    );
-    const tally = await client.query<{ proposal_id: string; votes: number }>(
-      `SELECT choice.value AS proposal_id, count(*)::int AS votes
-       FROM ballots b
-       CROSS JOIN LATERAL jsonb_array_elements_text(b.choices) AS choice(value)
-       WHERE b.tenant_id = $1 AND b.cycle_id = $2
-       GROUP BY choice.value
-       ORDER BY choice.value`,
-      [context.tenantId, cycleId],
-    );
-    const entries: ResultTallyEntry[] = tally.rows.map((row) => ({
-      proposalId: row.proposal_id,
-      votes: row.votes,
-    }));
-    const payload = {
+    const payload = await computeSnapshotPayload(
+      client,
+      context.tenantId,
       cycleId,
-      ballotCount: ballotCount.rows[0]?.count ?? 0,
-      tally: entries,
-    };
+      Number(budgetCents),
+    );
 
     const existing = await client.query<{
       payload: typeof payload;

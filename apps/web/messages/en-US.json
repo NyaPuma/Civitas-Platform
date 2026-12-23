@@ -832,5 +832,22 @@
     "history": "Assessment history",
     "revisionHistory": "Revision history",
     "costInEuros": "Amount in euros"
+  },
+  "results": {
+    "title": "Budget results",
+    "body": "Compute the allocation from the cast ballots and publish the results.",
+    "empty": "No budget cycle has been created yet.",
+    "noPermission": "You do not have permission to manage budget results.",
+    "compute": "Compute results",
+    "published": "Results published.",
+    "selected": "Funded",
+    "notSelected": "Not funded",
+    "noCost": "No cost estimate",
+    "votes": "Votes",
+    "ballots": "Ballots cast",
+    "totalAllocated": "Allocated",
+    "noSnapshot": "No results have been computed for this cycle yet.",
+    "conflict": "This cycle changed in the meantime. Reload the page.",
+    "failed": "The action could not be completed."
   }
 }

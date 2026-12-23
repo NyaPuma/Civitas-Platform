@@ -832,5 +832,22 @@
     "history": "評価履歴",
     "revisionHistory": "修正履歴",
     "costInEuros": "金額（ユーロ）"
+  },
+  "results": {
+    "title": "予算結果",
+    "body": "投じられた票から配分を計算し、結果を公開します。",
+    "empty": "予算サイクルはまだ作成されていません。",
+    "noPermission": "予算結果を管理する権限がありません。",
+    "compute": "結果を計算",
+    "published": "結果が公開されました。",
+    "selected": "資金調達済み",
+    "notSelected": "未資金調達",
+    "noCost": "コスト見積もりなし",
+    "votes": "票数",
+    "ballots": "投じられた票",
+    "totalAllocated": "配分額",
+    "noSnapshot": "このサイクルの結果はまだ計算されていません。",
+    "conflict": "このサイクルはその間に変更されました。ページを再読み込みしてください。",
+    "failed": "操作を完了できませんでした。"
   }
 }

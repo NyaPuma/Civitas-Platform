@@ -832,5 +832,22 @@
     "history": "評估歷史",
     "revisionHistory": "修訂歷史",
     "costInEuros": "金額（歐元）"
+  },
+  "results": {
+    "title": "預算結果",
+    "body": "根據已投選票計算分配並公佈結果。",
+    "empty": "尚未建立預算週期。",
+    "noPermission": "您沒有管理預算結果的權限。",
+    "compute": "計算結果",
+    "published": "結果已公佈。",
+    "selected": "已資助",
+    "notSelected": "未資助",
+    "noCost": "無成本估算",
+    "votes": "選票",
+    "ballots": "已投選票",
+    "totalAllocated": "已分配金額",
+    "noSnapshot": "此週期尚未計算結果。",
+    "conflict": "此週期已發生變化。請重新載入頁面。",
+    "failed": "操作無法完成。"
   }
 }

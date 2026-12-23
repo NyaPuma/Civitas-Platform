@@ -832,5 +832,22 @@
     "history": "Vertinimų istorija",
     "revisionHistory": "Pataisų istorija",
     "costInEuros": "Suma eurais"
+  },
+  "results": {
+    "title": "Biudžeto rezultatai",
+    "body": "Apskaičiuokite paskirstymą iš atiduotų balsų ir paskelbkite rezultatus.",
+    "empty": "Biudžeto ciklas dar nesukurtas.",
+    "noPermission": "Neturite leidimo tvarkyti biudžeto rezultatus.",
+    "compute": "Apskaičiuoti rezultatus",
+    "published": "Rezultatai paskelbti.",
+    "selected": "Finansuojama",
+    "notSelected": "Nefinansuojama",
+    "noCost": "Nėra sąnaudų įverčio",
+    "votes": "Balsai",
+    "ballots": "Atiduoti balsai",
+    "totalAllocated": "Skirta suma",
+    "noSnapshot": "Šiam ciklui rezultatai dar neapskaičiuoti.",
+    "conflict": "Šis ciklas tuo tarpu pasikeitė. Iš naujo įkelkite puslapį.",
+    "failed": "Veiksmo užbaigti nepavyko."
   }
 }

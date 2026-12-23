@@ -832,5 +832,22 @@
     "history": "Lịch sử đánh giá",
     "revisionHistory": "Lịch sử chỉnh sửa",
     "costInEuros": "Số tiền bằng euro"
+  },
+  "results": {
+    "title": "Kết quả ngân sách",
+    "body": "Tính phân bổ từ các phiếu đã bỏ và công bố kết quả.",
+    "empty": "Chưa tạo chu kỳ ngân sách nào.",
+    "noPermission": "Bạn không có quyền quản lý kết quả ngân sách.",
+    "compute": "Tính kết quả",
+    "published": "Kết quả đã được công bố.",
+    "selected": "Đã tài trợ",
+    "notSelected": "Chưa tài trợ",
+    "noCost": "Không có ước tính chi phí",
+    "votes": "Phiếu bầu",
+    "ballots": "Các phiếu đã bỏ",
+    "totalAllocated": "Số tiền phân bổ",
+    "noSnapshot": "Chưa tính kết quả cho chu kỳ này.",
+    "conflict": "Chu kỳ này đã thay đổi trong lúc chờ. Tải lại trang.",
+    "failed": "Không thể hoàn thành thao tác."
   }
 }

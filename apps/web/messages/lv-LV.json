@@ -832,5 +832,22 @@
     "history": "Vērtējumu vēsture",
     "revisionHistory": "Labojumu vēsture",
     "costInEuros": "Summa eiro"
+  },
+  "results": {
+    "title": "Budžeta rezultāti",
+    "body": "Aprēķiniet sadalījumu no dotajām balsīm un publicējiet rezultātus.",
+    "empty": "Budžeta cikls vēl nav izveidots.",
+    "noPermission": "Jums nav atļaujas pārvaldīt budžeta rezultātus.",
+    "compute": "Aprēķināt rezultātus",
+    "published": "Rezultāti publicēti.",
+    "selected": "Finansēts",
+    "notSelected": "Nefinansēts",
+    "noCost": "Nav izmaksu aplēses",
+    "votes": "Balsis",
+    "ballots": "Dotās balsis",
+    "totalAllocated": "Piešķirtā summa",
+    "noSnapshot": "Šim ciklam rezultāti vēl nav aprēķināti.",
+    "conflict": "Šis cikls tikmēr ir mainījies. Pārlādējiet lapu.",
+    "failed": "Darbību nevarēja pabeigt."
   }
 }

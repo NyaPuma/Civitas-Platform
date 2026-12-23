@@ -832,5 +832,22 @@
     "history": "Historiku i vlerësimeve",
     "revisionHistory": "Historiku i rishikimeve",
     "costInEuros": "Shuma në euro"
+  },
+  "results": {
+    "title": "Rezultatet e buxhetit",
+    "body": "Llogaritni shpërndarjen nga votat e hedhura dhe publikoni rezultatet.",
+    "empty": "Ende nuk është krijuar asnjë cikël buxhetor.",
+    "noPermission": "Nuk keni leje për të menaxhuar rezultatet e buxhetit.",
+    "compute": "Llogarit rezultatet",
+    "published": "Rezultatet u publikuan.",
+    "selected": "Financuar",
+    "notSelected": "Pa financim",
+    "noCost": "Pa vlerësim të kostos",
+    "votes": "Vota",
+    "ballots": "Vota të hedhura",
+    "totalAllocated": "Shuma e ndarë",
+    "noSnapshot": "Ende nuk janë llogaritur rezultate për këtë cikël.",
+    "conflict": "Ky cikël ka ndryshuar ndërkohë. Ringarkoni faqen.",
+    "failed": "Veprimi nuk mund të përfundonte."
   }
 }

@@ -832,5 +832,22 @@
     "history": "Riwayat penilaian",
     "revisionHistory": "Riwayat revisi",
     "costInEuros": "Jumlah dalam euro"
+  },
+  "results": {
+    "title": "Hasil anggaran",
+    "body": "Hitung alokasi dari suara yang diberikan dan terbitkan hasilnya.",
+    "empty": "Belum ada siklus anggaran yang dibuat.",
+    "noPermission": "Anda tidak memiliki izin untuk mengelola hasil anggaran.",
+    "compute": "Hitung hasil",
+    "published": "Hasil diterbitkan.",
+    "selected": "Didanai",
+    "notSelected": "Tidak didanai",
+    "noCost": "Tidak ada estimasi biaya",
+    "votes": "Suara",
+    "ballots": "Suara yang diberikan",
+    "totalAllocated": "Jumlah yang dialokasikan",
+    "noSnapshot": "Belum ada hasil yang dihitung untuk siklus ini.",
+    "conflict": "Siklus ini telah berubah. Muat ulang halaman.",
+    "failed": "Tindakan tidak dapat diselesaikan."
   }
 }

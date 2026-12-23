@@ -832,5 +832,22 @@
     "history": "Bewertungsverlauf",
     "revisionHistory": "Überarbeitungsverlauf",
     "costInEuros": "Betrag in Euro"
+  },
+  "results": {
+    "title": "Budgetergebnisse",
+    "body": "Berechnen Sie die Zuteilung aus den abgegebenen Stimmen und veröffentlichen Sie die Ergebnisse.",
+    "empty": "Es wurde noch kein Budgetzyklus erstellt.",
+    "noPermission": "Sie haben keine Berechtigung, Budgetergebnisse zu verwalten.",
+    "compute": "Ergebnisse berechnen",
+    "published": "Ergebnisse veröffentlicht.",
+    "selected": "Finanziert",
+    "notSelected": "Nicht finanziert",
+    "noCost": "Keine Kostenschätzung",
+    "votes": "Stimmen",
+    "ballots": "Abgegebene Stimmen",
+    "totalAllocated": "Zugewiesener Betrag",
+    "noSnapshot": "Für diesen Zyklus wurden noch keine Ergebnisse berechnet.",
+    "conflict": "Dieser Zyklus hat sich inzwischen geändert. Laden Sie die Seite neu.",
+    "failed": "Die Aktion konnte nicht abgeschlossen werden."
   }
 }

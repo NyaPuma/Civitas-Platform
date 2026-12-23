@@ -14,6 +14,7 @@ import { registerProposalRoutes } from "./routes/proposals.ts";
 import { registerAssessmentRoutes } from "./routes/assessments.ts";
 import { registerPublicRoutes } from "./routes/public.ts";
 import { registerVotingRoutes } from "./routes/voting.ts";
+import { registerResultsRoutes } from "./routes/results.ts";
 import { createVoterIdentityProvider } from "./voter-identity.ts";
 import { createNonceStore } from "./voting.ts";
 
@@ -121,6 +122,12 @@ export async function buildParticipationApp(
     trustProxy: config.trustProxy,
     provider: voterProvider,
     nonceStore: createNonceStore(redis),
+  });
+  registerResultsRoutes(app, {
+    pool,
+    verifyToken,
+    resolveTenant,
+    trustProxy: config.trustProxy,
   });
 
   return { app, pool, verifyToken };

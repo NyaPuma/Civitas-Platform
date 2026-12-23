@@ -832,5 +832,22 @@
     "history": "Bewäertungsverlauf",
     "revisionHistory": "Iwwerschaffungsverlauf",
     "costInEuros": "Betrag an Euro"
+  },
+  "results": {
+    "title": "Budgetresultater",
+    "body": "Berechent d'Zoudeelung aus de ginnene Stimmen a publizéiert d'Resultater.",
+    "empty": "Et gouf nach kee Budgetzyklus erstallt.",
+    "noPermission": "Dir hutt keng Erlaabnes fir Budgetresultater ze verwalten.",
+    "compute": "Resultater berechnen",
+    "published": "Resultater publizéiert.",
+    "selected": "Finanzéiert",
+    "notSelected": "Net finanzéiert",
+    "noCost": "Keng Käschteschätzung",
+    "votes": "Stëmmen",
+    "ballots": "Ginnene Stëmmen",
+    "totalAllocated": "Zougedeelte Betrag",
+    "noSnapshot": "Fir dësen Zyklus goufe nach keng Resultater berechent.",
+    "conflict": "Dëse Zyklus huet sech middestzäit geännert. Luet d'Säit nei.",
+    "failed": "D'Aktioun konnt net ofgeschloss ginn."
   }
 }

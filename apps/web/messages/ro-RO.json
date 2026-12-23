@@ -832,5 +832,22 @@
     "history": "Istoricul evaluărilor",
     "revisionHistory": "Istoricul reviziilor",
     "costInEuros": "Suma în euro"
+  },
+  "results": {
+    "title": "Rezultatele bugetului",
+    "body": "Calculați alocarea din voturile exprimate și publicați rezultatele.",
+    "empty": "Niciun ciclu bugetar nu a fost creat încă.",
+    "noPermission": "Nu aveți permisiunea de a gestiona rezultatele bugetului.",
+    "compute": "Calculați rezultatele",
+    "published": "Rezultatele au fost publicate.",
+    "selected": "Finanțată",
+    "notSelected": "Nefinanțată",
+    "noCost": "Fără estimarea costurilor",
+    "votes": "Voturi",
+    "ballots": "Voturi exprimate",
+    "totalAllocated": "Sumă alocată",
+    "noSnapshot": "Nu au fost încă calculate rezultate pentru acest ciclu.",
+    "conflict": "Acest ciclu s-a schimbat între timp. Reîncărcați pagina.",
+    "failed": "Acțiunea nu a putut fi finalizată."
   }
 }

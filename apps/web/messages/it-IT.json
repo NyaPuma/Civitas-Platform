@@ -832,5 +832,22 @@
     "history": "Cronologia delle valutazioni",
     "revisionHistory": "Cronologia delle revisioni",
     "costInEuros": "Importo in euro"
+  },
+  "results": {
+    "title": "Risultati del bilancio",
+    "body": "Calcola l'assegnazione dai voti espressi e pubblica i risultati.",
+    "empty": "Nessun ciclo di bilancio è stato ancora creato.",
+    "noPermission": "Non hai il permesso di gestire i risultati del bilancio.",
+    "compute": "Calcola risultati",
+    "published": "Risultati pubblicati.",
+    "selected": "Finanziata",
+    "notSelected": "Non finanziata",
+    "noCost": "Nessuna stima dei costi",
+    "votes": "Voti",
+    "ballots": "Voti espressi",
+    "totalAllocated": "Importo assegnato",
+    "noSnapshot": "Nessun risultato è stato ancora calcolato per questo ciclo.",
+    "conflict": "Questo ciclo è cambiato nel frattempo. Ricarica la pagina.",
+    "failed": "L'azione non è stata completata."
   }
 }

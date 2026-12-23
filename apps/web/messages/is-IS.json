@@ -832,5 +832,22 @@
     "history": "Matssaga",
     "revisionHistory": "Endurskoðunarsaga",
     "costInEuros": "Upphæð í evrum"
+  },
+  "results": {
+    "title": "Niðurstöður fjárhagsáætlunar",
+    "body": "Reiknið úthlutunina út frá greiddum atkvæðum og birtið niðurstöðurnar.",
+    "empty": "Enginn fjárhagslotu hefur verið búin til enn.",
+    "noPermission": "Þú hefur ekki heimild til að stjórna niðurstöðum fjárhagsáætlunar.",
+    "compute": "Reikna niðurstöður",
+    "published": "Niðurstöður birtar.",
+    "selected": "Fjármagnað",
+    "notSelected": "Ekki fjármagnað",
+    "noCost": "Engin kostnaðaráætlun",
+    "votes": "Atkvæði",
+    "ballots": "Greidd atkvæði",
+    "totalAllocated": "Úthlutað upphæð",
+    "noSnapshot": "Engar niðurstöður hafa verið reiknaðar fyrir þessa lotu enn.",
+    "conflict": "Þessi lotu breyttist á meðan. Hlaðið síðunni aftur.",
+    "failed": "Ekki tókst að ljúka aðgerðinni."
   }
 }

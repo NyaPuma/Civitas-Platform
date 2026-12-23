@@ -832,5 +832,22 @@
     "history": "Historique des évaluations",
     "revisionHistory": "Historique des révisions",
     "costInEuros": "Montant en euros"
+  },
+  "results": {
+    "title": "Résultats du budget",
+    "body": "Calculez la répartition à partir des votes exprimés et publiez les résultats.",
+    "empty": "Aucun cycle budgétaire n'a encore été créé.",
+    "noPermission": "Vous n'êtes pas autorisé à gérer les résultats du budget.",
+    "compute": "Calculer les résultats",
+    "published": "Résultats publiés.",
+    "selected": "Financée",
+    "notSelected": "Non financée",
+    "noCost": "Aucune estimation de coût",
+    "votes": "Voix",
+    "ballots": "Votes exprimés",
+    "totalAllocated": "Montant attribué",
+    "noSnapshot": "Aucun résultat n'a encore été calculé pour ce cycle.",
+    "conflict": "Ce cycle a changé entre-temps. Rechargez la page.",
+    "failed": "L'action n'a pas pu être terminée."
   }
 }

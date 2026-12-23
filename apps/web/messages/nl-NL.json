@@ -832,5 +832,22 @@
     "history": "Beoordelingsgeschiedenis",
     "revisionHistory": "Herzieningsgeschiedenis",
     "costInEuros": "Bedrag in euro"
+  },
+  "results": {
+    "title": "Begrotingsresultaten",
+    "body": "Bereken de toewijzing uit de uitgebrachte stemmen en publiceer de resultaten.",
+    "empty": "Er is nog geen begrotingscyclus aangemaakt.",
+    "noPermission": "U heeft geen toestemming om begrotingsresultaten te beheren.",
+    "compute": "Resultaten berekenen",
+    "published": "Resultaten gepubliceerd.",
+    "selected": "Gefinancierd",
+    "notSelected": "Niet gefinancierd",
+    "noCost": "Geen kostenschatting",
+    "votes": "Stemmen",
+    "ballots": "Uitgebrachte stemmen",
+    "totalAllocated": "Toegewezen bedrag",
+    "noSnapshot": "Er zijn voor deze cyclus nog geen resultaten berekend.",
+    "conflict": "Deze cyclus is tussentijds gewijzigd. Herlaad de pagina.",
+    "failed": "De actie kon niet worden voltooid."
   }
 }

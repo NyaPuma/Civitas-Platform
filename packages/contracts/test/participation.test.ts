@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   BUDGET_CYCLE_STATUSES,
+  allocateBudget,
   nextCycleStatus,
   publicBudgetCycleSchema,
   validateCycleWindow,
@@ -84,6 +85,129 @@ describe("public participation projection", () => {
     expect(
       publicBudgetCycleSchema.safeParse({ ...cycle, status: "draft" }).success,
     ).toBe(false);
+  });
+});
+
+describe("budget allocation", () => {
+  const candidate = (
+    proposalId: string,
+    overrides: Partial<{
+      reference: string;
+      estimatedCostCents: number | null;
+      votes: number;
+      submittedAt: string;
+    }> = {},
+  ) => ({
+    proposalId,
+    reference: overrides.reference ?? `PB-2027-${proposalId}`,
+    estimatedCostCents:
+      overrides.estimatedCostCents !== undefined
+        ? overrides.estimatedCostCents
+        : 100,
+    votes: overrides.votes ?? 0,
+    submittedAt: overrides.submittedAt ?? "2027-01-01T00:00:00.000Z",
+  });
+
+  it("funds every proposal when the costs exactly consume the budget", () => {
+    const result = allocateBudget(
+      [
+        candidate("p1", { votes: 3, estimatedCostCents: 400 }),
+        candidate("p2", { votes: 2, estimatedCostCents: 600 }),
+      ],
+      1_000,
+    );
+    expect(result.totalCents).toBe(1_000);
+    expect(result.selected.map((item) => item.proposalId)).toEqual(["p1", "p2"]);
+    expect(result.unselected).toEqual([]);
+    expect(result.ordered.map((item) => item.proposalId)).toEqual(["p1", "p2"]);
+  });
+
+  it("breaks vote ties by cost, then submission time, then reference", () => {
+    const result = allocateBudget(
+      [
+        candidate("late-expensive", {
+          votes: 5,
+          estimatedCostCents: 300,
+          submittedAt: "2027-01-03T00:00:00.000Z",
+          reference: "PB-2027-3",
+        }),
+        candidate("same-time-later-reference", {
+          votes: 5,
+          estimatedCostCents: 100,
+          submittedAt: "2027-01-02T00:00:00.000Z",
+          reference: "PB-2027-2",
+        }),
+        candidate("same-time-earlier-reference", {
+          votes: 5,
+          estimatedCostCents: 100,
+          submittedAt: "2027-01-02T00:00:00.000Z",
+          reference: "PB-2027-1",
+        }),
+        candidate("earliest", {
+          votes: 5,
+          estimatedCostCents: 100,
+          submittedAt: "2027-01-01T00:00:00.000Z",
+          reference: "PB-2027-9",
+        }),
+        candidate("most-voted", {
+          votes: 9,
+          estimatedCostCents: 999,
+          submittedAt: "2027-01-09T00:00:00.000Z",
+          reference: "PB-2027-99",
+        }),
+      ],
+      10_000,
+    );
+    expect(result.ordered.map((item) => item.proposalId)).toEqual([
+      "most-voted",
+      "earliest",
+      "same-time-earlier-reference",
+      "same-time-later-reference",
+      "late-expensive",
+    ]);
+  });
+
+  it("skips a proposal that does not fit and funds a cheaper later one", () => {
+    const result = allocateBudget(
+      [
+        candidate("p1", { votes: 3, estimatedCostCents: 600 }),
+        candidate("p2", { votes: 2, estimatedCostCents: 600 }),
+        candidate("p3", { votes: 1, estimatedCostCents: 400 }),
+      ],
+      1_000,
+    );
+    expect(result.selected.map((item) => item.proposalId)).toEqual(["p1", "p3"]);
+    expect(result.unselected.map((item) => item.proposalId)).toEqual(["p2"]);
+    expect(result.totalCents).toBe(1_000);
+    expect(result.totalCents).toBeLessThanOrEqual(1_000);
+  });
+
+  it("never selects a proposal without a cost and never exceeds the budget", () => {
+    const result = allocateBudget(
+      [
+        candidate("no-cost", { votes: 10, estimatedCostCents: null }),
+        candidate("too-big", { votes: 9, estimatedCostCents: 2_000 }),
+        candidate("fits", { votes: 1, estimatedCostCents: 500 }),
+      ],
+      1_000,
+    );
+    expect(result.selected.map((item) => item.proposalId)).toEqual(["fits"]);
+    expect(result.totalCents).toBe(500);
+  });
+
+  it("handles an empty list and leaves the input untouched", () => {
+    expect(allocateBudget([], 1_000)).toEqual({
+      selected: [],
+      unselected: [],
+      totalCents: 0,
+      ordered: [],
+    });
+    const input = [
+      candidate("b", { votes: 1 }),
+      candidate("a", { votes: 2 }),
+    ];
+    allocateBudget(input, 1_000);
+    expect(input.map((item) => item.proposalId)).toEqual(["b", "a"]);
   });
 });
 

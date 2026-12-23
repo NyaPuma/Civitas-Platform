@@ -1,13 +1,17 @@
 import { headers } from "next/headers";
 import {
+  listBudgetCyclesResponseSchema,
   listPublicProposalsResponseSchema,
   listStaffProposalsResponseSchema,
   publicProposalSchema,
+  resultSnapshotSchema,
   staffProposalDetailSchema,
   votingStateSchema,
+  type BudgetCycle,
   type ListPublicBudgetCyclesResponse,
   type PublicBudgetCycle,
   type PublicProposal,
+  type ResultSnapshot,
   type StaffProposal,
   type StaffProposalDetail,
   type VotingState,
@@ -153,6 +157,46 @@ export async function fetchStaffProposals(
     return parsed.success ? parsed.data.items : [];
   } catch {
     return [];
+  }
+}
+
+/** Staff cycle list for the results board; failures resolve to an empty list. */
+export async function fetchStaffCycles(token: string): Promise<BudgetCycle[]> {
+  try {
+    const response = await fetch(`${participationUrl()}/participation/cycles`, {
+      headers: { authorization: `Bearer ${token}` },
+      cache: "no-store",
+      signal: AbortSignal.timeout(2_000),
+    });
+    if (!response.ok) return [];
+    const parsed = listBudgetCyclesResponseSchema.safeParse(
+      await response.json(),
+    );
+    return parsed.success ? parsed.data.items : [];
+  } catch {
+    return [];
+  }
+}
+
+/** Staff read of the stored results snapshot; none computed yet resolves to null. */
+export async function fetchStaffResults(
+  token: string,
+  cycleId: string,
+): Promise<ResultSnapshot | null> {
+  try {
+    const response = await fetch(
+      `${participationUrl()}/participation/cycles/${encodeURIComponent(cycleId)}/results`,
+      {
+        headers: { authorization: `Bearer ${token}` },
+        cache: "no-store",
+        signal: AbortSignal.timeout(2_000),
+      },
+    );
+    if (!response.ok) return null;
+    const parsed = resultSnapshotSchema.safeParse(await response.json());
+    return parsed.success ? parsed.data : null;
+  } catch {
+    return null;
   }
 }
 

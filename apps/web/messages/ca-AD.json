@@ -832,5 +832,22 @@
     "history": "Historial d'avaluacions",
     "revisionHistory": "Historial de revisions",
     "costInEuros": "Import en euros"
+  },
+  "results": {
+    "title": "Resultats del pressupost",
+    "body": "Calculeu l'assignació a partir dels vots emesos i publiqueu els resultats.",
+    "empty": "Encara no s'ha creat cap cicle pressupostari.",
+    "noPermission": "No teniu permís per gestionar els resultats del pressupost.",
+    "compute": "Calcular resultats",
+    "published": "Resultats publicats.",
+    "selected": "Finançada",
+    "notSelected": "No finançada",
+    "noCost": "Sense estimació de cost",
+    "votes": "Vots",
+    "ballots": "Vots emesos",
+    "totalAllocated": "Import assignat",
+    "noSnapshot": "Encara no s'han calculat resultats per a aquest cicle.",
+    "conflict": "Aquest cicle ha canviat mentrestant. Torneu a carregar la pàgina.",
+    "failed": "L'acció no s'ha pogut completar."
   }
 }
