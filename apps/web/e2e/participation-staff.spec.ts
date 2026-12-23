@@ -181,3 +181,75 @@ test("staff assesses, approves and publishes a proposal, marking only revised te
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+/**
+ * The management entries on the public participation page follow the real
+ * permissions of the signed-in member. The entries are a convenience only:
+ * every board keeps its own server-side gate.
+ */
+test("management entries follow the member's permissions, never the visitor's", async ({
+  page,
+}) => {
+  const staffEntries = () =>
+    page.getByRole("region", { name: "Municipal administration" });
+
+  // Anonymous visitors read the public page and see no management entry.
+  await page.goto(`${HOST}/participation`);
+  await expect(
+    page.getByRole("heading", { name: "Participatory budgeting" }),
+  ).toBeVisible();
+  await expect(staffEntries()).toHaveCount(0);
+
+  // Tenant administrator: the three management boards.
+  await login(page, "admin@riverton.test", "riverton.localhost");
+  await page.goto(`${HOST}/participation`);
+  await expect(
+    staffEntries().getByRole("link", { name: "Manage assemblies" }),
+  ).toHaveAttribute("href", "/assemblies/manage");
+  await expect(
+    staffEntries().getByRole("link", { name: "Proposal review board" }),
+  ).toHaveAttribute("href", "/participation/review");
+  await expect(
+    staffEntries().getByRole("link", { name: "Budget results" }),
+  ).toHaveAttribute("href", "/participation/results");
+
+  // Operator: the review board only.
+  await page.context().clearCookies();
+  await login(page, "ops@riverton.test", "riverton.localhost");
+  await page.goto(`${HOST}/participation`);
+  await expect(
+    staffEntries().getByRole("link", { name: "Proposal review board" }),
+  ).toBeVisible();
+  await expect(
+    staffEntries().getByRole("link", { name: "Manage assemblies" }),
+  ).toHaveCount(0);
+  await expect(
+    staffEntries().getByRole("link", { name: "Budget results" }),
+  ).toHaveCount(0);
+
+  // Viewer: no management entry, but the public pages still open.
+  await page.context().clearCookies();
+  await login(page, "viewer@riverton.test", "riverton.localhost");
+  await page.goto(`${HOST}/participation`);
+  await expect(
+    page.getByRole("heading", { name: "Participatory budgeting" }),
+  ).toBeVisible();
+  await expect(staffEntries()).toHaveCount(0);
+  await page.goto(`${HOST}/assemblies`);
+  await expect(
+    page.getByRole("heading", { name: "Municipal assemblies" }),
+  ).toBeVisible();
+
+  // Phone width keeps the entries usable without horizontal overflow.
+  await page.context().clearCookies();
+  await login(page, "admin@riverton.test", "riverton.localhost");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${HOST}/participation`);
+  await expect(
+    staffEntries().getByRole("link", { name: "Budget results" }),
+  ).toBeVisible();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});

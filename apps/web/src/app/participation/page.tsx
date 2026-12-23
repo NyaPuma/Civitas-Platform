@@ -10,7 +10,9 @@ import {
 import { CivicSectionHeader } from "@/components/civic/civic-section-header";
 import { domainLabel } from "@/lib/domain-labels";
 import { formatCurrency, formatDate } from "@/lib/format";
+import { participationManagementEntries } from "@/lib/navigation";
 import { fetchPublicCycles } from "@/lib/participation";
+import { getSession } from "@/lib/session";
 import { resolveTenant } from "@/lib/tenant";
 
 export const dynamic = "force-dynamic";
@@ -30,6 +32,7 @@ export default async function ParticipationPage() {
     );
   }
   const { items } = await fetchPublicCycles();
+  const management = participationManagementEntries(await getSession());
   return (
     <>
       <main id="main-content" tabIndex={-1} className="shell">
@@ -68,6 +71,25 @@ export default async function ParticipationPage() {
             </CivicRecordList>
           )}
         </section>
+        {management.length > 0 ? (
+          <section
+            className="card edition-block"
+            aria-label={t("common.municipalAdministration")}
+          >
+            <CivicSectionHeader title={t("common.municipalAdministration")} />
+            <div className="staff-entries">
+              {management.map((entry) => (
+                <Link
+                  key={entry.href}
+                  className="button ghost"
+                  href={entry.href}
+                >
+                  {t(entry.labelKey)}
+                </Link>
+              ))}
+            </div>
+          </section>
+        ) : null}
       </main>
       <CivicMarginRail
         label={t("participation.title")}

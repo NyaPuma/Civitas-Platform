@@ -23,6 +23,31 @@ const anonymousNavigation: NavItem[] = [
 ];
 
 /**
+ * Management boards of the participation domain this member may open. The
+ * entries only mirror the permissions the routes already enforce, so a hidden
+ * link is a convenience and never the gate.
+ */
+export function participationManagementEntries(
+  session: SessionUser | null,
+): NavItem[] {
+  if (!session) return [];
+  const entries: NavItem[] = [];
+  if (session.permissions.includes("assembly:manage")) {
+    entries.push({ href: "/assemblies/manage", labelKey: "nav.assembliesManage" });
+  }
+  if (session.permissions.includes("participation:review")) {
+    entries.push({ href: "/participation/review", labelKey: "review.title" });
+  }
+  if (
+    session.permissions.includes("participation:manage") ||
+    session.permissions.includes("participation:publish")
+  ) {
+    entries.push({ href: "/participation/results", labelKey: "results.title" });
+  }
+  return entries;
+}
+
+/**
  * The masthead's reading order for the current visitor. This only hides links
  * a page would reject anyway: every page keeps its own authorization guard.
  */

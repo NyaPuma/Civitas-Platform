@@ -1270,6 +1270,14 @@ dt {
   margin-block-start: var(--space-3);
 }
 
+/* Staff entries on a public record: the boards this member's role can open. */
+.staff-entries {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-start: var(--space-3);
+}
+
 /* Ruled articles: the lead notice opens the edition, the rest follow in a column. */
 .lead-record {
   border-block-end: var(--rule-strong);
