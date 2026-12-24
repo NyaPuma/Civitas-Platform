@@ -101,6 +101,13 @@ the service:
   normalized per claim: `sub` trimmed exact, e-mail lower-cased, `nif`
   digits only) and checks `voter_eligibility` for `(cycle_id, key_hash)`.
   No row → not eligible. Fail closed on empty registry.
+- Duplicate prevention keys on the **eligibility-key hash**, not the IdP
+  subject: one roll entry may cast at most one ballot even if the citizen
+  somehow authenticates with two subjects, and the nonce store binds the
+  same hash. The existing `subject_hash` columns store this HMAC value
+  (column names unchanged; raw subjects are never stored). Distinct
+  citizens must never share an eligibility identifier — that is the
+  roll's contract, enforced at import time by normalization.
 - Fixture mode (dev only): unchanged behaviour (`ineligible` prefix),
   registry skipped. The fixture path can never exist in production.
 
@@ -185,7 +192,18 @@ provider null, voting disabled as today):
   `PARTICIPATION_VOTER_CLIENT_ID`, `PARTICIPATION_VOTER_CLIENT_SECRET`,
   `PARTICIPATION_VOTER_REDIRECT_URI`
 - `PARTICIPATION_VOTER_ELIGIBILITY_CLAIM` (default `sub`)
+- `PARTICIPATION_VOTER_SCOPES` (default `openid`; the eligibility claim
+  must arrive in the id_token for v1 — no userinfo call this phase)
 - `PARTICIPATION_VOTER_HASH_PEPPER` (required in OIDC mode)
+
+The pepper is a static per-deployment secret. Rotating it invalidates
+every imported eligibility hash and all duplicate-prevention rows, and
+raw identifiers cannot be re-derived — rotation therefore means
+re-importing the roll and is only safe between cycles, pre-launch.
+Assumption at design time: no environment holds real ballots yet (dev
+and CI only, fixture mode), so adopting the pepper at first real
+configuration is safe; switching fixture→OIDC mid-cycle in a live
+environment is forbidden operationally and must be documented as such.
 
 `.env.example` and `docs/architecture/participation.md` gain a CMD
 example configuration with an explicit "take endpoints from the IdP's
@@ -199,6 +217,11 @@ hardcoded in code.
   (`GET /api/voter/login?cycleId=…` on the tenant host) to the
   participation login endpoint, preserving the tenant host; the service
   return origin is the tenant host either way.
+- Journey is **sign-in first, select after**: the ballot form stays
+  disabled until a nonce is present. Selections are intentionally not
+  preserved across the IdP redirect. The 5-minute nonce TTL runs from
+  the callback; an expired nonce at ballot time returns the existing
+  conflict/unauthorized path and the UI prompts re-authentication.
 - On return: `#voterNonce` enables the existing approval ballot form and
   is cleared from the URL via `history.replaceState`;
   `#voting=denied` shows the not-eligible message; `#voting=error` shows
