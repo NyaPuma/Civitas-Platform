@@ -359,6 +359,32 @@ service sheet. A service with no module yet says what it is and how to reach
 the municipality today; it never invents contacts, fees, hours or live data.
 Every label comes from the catalogs.
 
+## Participatory budgeting and assembly records
+
+Participation follows the same two-edition shape as the rest of the
+system: a public, host-resolved surface and a signed-in management
+surface, both composed from the civic primitives (`CivicRecordList`,
+`CivicRecordRow`, `CivicSectionHeader`, `CivicEmptyState`,
+`CivicMarginRail`, `CivicStatusStamp` with the `domain-labels.ts`
+vocabulary). No participation-specific styling was added; tenant
+branding tokens remain the only tenant styling.
+
+| Surface | Route | Audience | What it shows |
+|---|---|---|---|
+| Public cycles and proposals | `/participation`, `/participation/[cycle]` | Anonymous | Non-draft cycles, published proposals only, submission form in its window; the voting section reports the server-derived state and stays disabled (no verified citizen identity provider, so no digital vote is offered) |
+| Public assembly record | `/assemblies`, `/assemblies/[id]` | Anonymous | Published/completed/archived meetings, agenda, motions and the official aggregate voting record |
+| Evaluation board | `/participation/review` | `participation:review` | Staff proposals, assessments and triage; publish actions additionally need `participation:publish` |
+| Results board | `/participation/results` | `participation:manage`/`participation:publish` | Compute and publish the allocation snapshot (computed server-side only) |
+| Assembly management | `/assemblies/manage`, `/assemblies/[id]/manage` | `assembly:manage` | Meetings, agenda items, motions (`assembly-board`) and aggregate voting records |
+
+Management entries are permission-mirrored in the navigation
+(`participationManagementEntries`); they are never the gate — every page
+and API route re-checks the permission (see
+[permissions-participation.md](docs/architecture/permissions-participation.md)).
+Drafts, internal notes, assessor identity and rejected proposals never
+render on the public surfaces. Budget amounts render through
+`formatCurrency`, which assumes EUR.
+
 ## Recorded limitations
 
 - Event pins and agenda rows refresh on load, focus and reconnect; the content
@@ -372,6 +398,13 @@ Every label comes from the catalogs.
 - The anonymous report limiter fails open when Redis is unavailable.
 - The public projection is capped (500 incident pins, 100 events); a tenant
   with more located records than that would need pagination or clustering.
+- Public digital voting is disabled: no verified citizen identity provider
+  exists, so the participation voting section shows the unavailable state
+  and no ballot can be cast. The fixture provider is development-only.
+- Assembly voting records are official aggregates recorded by staff, never
+  a per-member roll-call or a digital vote conducted by the product.
+- Ballot receipts have a documented 90-day retention policy but no deletion
+  job yet.
 
 ## Margin Rail behaviour per surface
 
