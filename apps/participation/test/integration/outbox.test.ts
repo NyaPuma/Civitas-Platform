@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import pg from "pg";
-import { permissionsForRole } from "@civitas/contracts";
+import { eventEnvelopeSchema, permissionsForRole } from "@civitas/contracts";
 import { withTenantTransaction } from "@civitas/db";
 import {
   createParticipationTestApp,
@@ -112,7 +112,15 @@ describe.skipIf(!integrationEnabled)("participation outbox events", () => {
       expect(event.payload).toMatchObject({
         eventType: event.event_type,
         tenantId: test.alpha.tenantId,
-        cycleId: cycle.id,
+        schemaVersion: 1,
+        aggregate: { type: "budget_cycle", id: cycle.id },
+        data: { cycleId: cycle.id },
+      });
+      // The worker relay parses every payload against this envelope; a flat
+      // shape would be retained forever instead of published.
+      expect(eventEnvelopeSchema.parse(event.payload)).toMatchObject({
+        eventType: event.event_type,
+        tenantId: test.alpha.tenantId,
       });
       const raw = JSON.stringify(event.payload);
       expect(raw).not.toContain("Orçamento participativo");
@@ -245,11 +253,16 @@ describe.skipIf(!integrationEnabled)("participation outbox events", () => {
       "participation.resolution.recorded",
     ]);
     const resolution = events[1]!.payload;
-    expect(resolution).toMatchObject({
-      meetingId,
-      motionId,
-      outcome: "approved",
+    expect(eventEnvelopeSchema.parse(resolution)).toMatchObject({
+      eventType: "participation.resolution.recorded",
       tenantId: test.alpha.tenantId,
+    });
+    expect(resolution).toMatchObject({
+      data: {
+        meetingId,
+        motionId,
+        outcome: "approved",
+      },
     });
     const raw = JSON.stringify(resolution);
     expect(raw).not.toContain("Approve the annual budget");

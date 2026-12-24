@@ -1,6 +1,6 @@
 import type { Pool, PoolClient } from "@civitas/db";
 import { SYSTEM_ACTOR_ID, withTenantTransaction } from "@civitas/db";
-import { randomUUID } from "node:crypto";
+import { buildParticipationEvent, insertParticipationEvent } from "./events.ts";
 import type {
   AmendAssemblyMotionRequest,
   AssemblyAgendaItem,
@@ -558,17 +558,17 @@ export async function transitionAssemblyMeeting(
     );
     if (target === "published" && current.status !== "published") {
       // Staff hint only: no minutes content, no motion text.
-      const event = {
-        eventType: "participation.meeting.published",
-        tenantId: context.tenantId,
-        actorId: context.userId,
-        meetingId: id,
-        correlationId: randomUUID(),
-        occurredAt: new Date().toISOString(),
-      };
-      await client.query(
-        "INSERT INTO outbox (tenant_id, event_type, payload) VALUES ($1, $2, $3)",
-        [context.tenantId, event.eventType, event],
+      await insertParticipationEvent(
+        client,
+        buildParticipationEvent({
+          eventType: "participation.meeting.published",
+          tenantId: context.tenantId,
+          actorId: context.userId,
+          aggregateType: "assembly_meeting",
+          aggregateId: id,
+          aggregateVersion: result.rows[0]!.version,
+          data: { meetingId: id },
+        }),
       );
     }
     return mapMeeting(result.rows[0]!);
@@ -895,20 +895,21 @@ export async function recordVotingRecord(
     );
     const record = mapVotingRecord(result.rows[0]!);
     // Staff hint only: aggregate outcome, no counts beyond the result itself.
-    const event = {
-      eventType: "participation.resolution.recorded",
-      tenantId: context.tenantId,
-      actorId: context.userId,
-      meetingId,
-      motionId,
-      recordId: record.id,
-      outcome: record.outcome,
-      correlationId: randomUUID(),
-      occurredAt: new Date().toISOString(),
-    };
-    await client.query(
-      "INSERT INTO outbox (tenant_id, event_type, payload) VALUES ($1, $2, $3)",
-      [context.tenantId, event.eventType, event],
+    await insertParticipationEvent(
+      client,
+      buildParticipationEvent({
+        eventType: "participation.resolution.recorded",
+        tenantId: context.tenantId,
+        actorId: context.userId,
+        aggregateType: "assembly_voting_record",
+        aggregateId: record.id,
+        data: {
+          meetingId,
+          motionId,
+          recordId: record.id,
+          outcome: record.outcome,
+        },
+      }),
     );
     return record;
   });

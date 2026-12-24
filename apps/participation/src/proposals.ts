@@ -7,6 +7,7 @@ import type {
   PublicProposal,
 } from "@civitas/contracts";
 import { ConflictError, NotFoundError } from "@civitas/service-kit";
+import { buildParticipationEvent, insertParticipationEvent } from "./events.ts";
 
 const PUBLIC_COLUMNS = `id, cycle_id, reference, title, description, category,
                         estimated_cost_cents, geometry_lon, geometry_lat,
@@ -126,18 +127,21 @@ export async function createPublicProposal(
       if (!row) throw new Error("Proposal insert returned no row");
 
       // Staff hint only: the event carries no citizen text and no location.
-      const event = {
-        eventType: "participation.proposal.submitted",
-        tenantId,
-        actorId: SYSTEM_ACTOR_ID,
-        proposalId: row.id,
-        reference: row.reference,
-        correlationId,
-        occurredAt: new Date().toISOString(),
-      };
-      await client.query(
-        "INSERT INTO outbox (tenant_id, event_type, payload) VALUES ($1, $2, $3)",
-        [tenantId, event.eventType, event],
+      await insertParticipationEvent(
+        client,
+        buildParticipationEvent({
+          eventType: "participation.proposal.submitted",
+          tenantId,
+          actorId: SYSTEM_ACTOR_ID,
+          aggregateType: "proposal",
+          aggregateId: row.id,
+          correlationId,
+          data: {
+            proposalId: row.id,
+            reference: row.reference,
+            cycleId: input.cycleId,
+          },
+        }),
       );
       return { reference: row.reference };
     },

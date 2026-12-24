@@ -13,6 +13,7 @@ import {
 } from "@civitas/contracts";
 import type { TenantContext } from "@civitas/tenancy";
 import { ConflictError, NotFoundError } from "@civitas/service-kit";
+import { buildParticipationEvent, insertParticipationEvent } from "./events.ts";
 
 /** The stored snapshot minus its row timestamp. */
 export type ResultSnapshotPayload = Omit<ResultSnapshot, "createdAt">;
@@ -283,21 +284,18 @@ export async function publishResults(
        WHERE id = $1 AND tenant_id = $2`,
       [cycleId, context.tenantId, target],
     );
-    const eventType = "participation.results.published";
-    await client.query(
-      "INSERT INTO outbox (tenant_id, event_type, payload) VALUES ($1, $2, $3)",
-      [
-        context.tenantId,
-        eventType,
-        {
-          eventType,
-          tenantId: context.tenantId,
-          actorId: context.userId,
-          cycleId,
-          correlationId,
-          occurredAt: new Date().toISOString(),
-        },
-      ],
+    await insertParticipationEvent(
+      client,
+      buildParticipationEvent({
+        eventType: "participation.results.published",
+        tenantId: context.tenantId,
+        actorId: context.userId,
+        aggregateType: "budget_cycle",
+        aggregateId: cycleId,
+        aggregateVersion: cycle.version + 1,
+        correlationId,
+        data: { cycleId },
+      }),
     );
     return {
       ...existing.payload,

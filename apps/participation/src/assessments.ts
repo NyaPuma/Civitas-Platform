@@ -13,6 +13,7 @@ import type {
   UpdateProposalStatusRequest,
 } from "@civitas/contracts";
 import { nextProposalStatus } from "@civitas/contracts";
+import { buildParticipationEvent, insertParticipationEvent } from "./events.ts";
 import type { TenantContext } from "@civitas/tenancy";
 import { ConflictError, NotFoundError } from "@civitas/service-kit";
 
@@ -310,22 +311,22 @@ export async function transitionProposal(
       [id, context.tenantId, input.status],
     );
     if (input.status === "approved" || input.status === "rejected") {
-      const eventType = `participation.proposal.${input.status}`;
-      await client.query(
-        "INSERT INTO outbox (tenant_id, event_type, payload) VALUES ($1, $2, $3)",
-        [
-          context.tenantId,
-          eventType,
-          {
-            eventType,
-            tenantId: context.tenantId,
-            actorId: context.userId,
+      await insertParticipationEvent(
+        client,
+        buildParticipationEvent({
+          eventType: `participation.proposal.${input.status}`,
+          tenantId: context.tenantId,
+          actorId: context.userId,
+          aggregateType: "proposal",
+          aggregateId: id,
+          aggregateVersion: current.version + 1,
+          correlationId,
+          data: {
             proposalId: id,
             reference: current.reference,
-            correlationId,
-            occurredAt: new Date().toISOString(),
+            status: input.status,
           },
-        ],
+        }),
       );
     }
     return selectStaffProposal(client, context.tenantId, id);
