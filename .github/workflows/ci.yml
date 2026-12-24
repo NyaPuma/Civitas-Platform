@@ -93,6 +93,13 @@ jobs:
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
       - name: Start backend services
+        # Test-environment setting, not a product change: the full E2E suite
+        # makes far more than 600 HTTP requests per minute against one tenant,
+        # so the per-tenant quota would answer legitimate /auth/me calls with
+        # 429 and staff pages would render signed out. Production keeps the
+        # 600 default. The process environment wins over --env-file.
+        env:
+          RATE_LIMIT_HTTP_PER_MINUTE: 20000
         run: npm run dev:services > /tmp/civitas-services.log 2>&1 &
       - name: Start web application
         env:

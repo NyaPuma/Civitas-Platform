@@ -68,6 +68,33 @@ done
 
 The geospatial databases already had PostGIS before this phase.
 
+### Participation databases on an existing volume
+
+The init script also creates `civitas_participation` and
+`civitas_participation_test` with their role grants, so an existing
+`postgres-data` volume needs the same provisioning once as the superuser:
+
+```bash
+for db in civitas_participation civitas_participation_test; do
+  docker compose exec -T postgres psql -U postgres \
+    -c "CREATE DATABASE $db OWNER civitas_migrator"
+  docker compose exec -T postgres psql -U postgres -d "$db" -v ON_ERROR_STOP=1 <<SQL
+REVOKE ALL ON SCHEMA public FROM PUBLIC;
+GRANT CONNECT ON DATABASE $db TO civitas_app;
+GRANT CONNECT ON DATABASE $db TO civitas_relay;
+GRANT USAGE ON SCHEMA public TO civitas_app;
+GRANT USAGE ON SCHEMA public TO civitas_relay;
+ALTER DEFAULT PRIVILEGES FOR ROLE civitas_migrator IN SCHEMA public
+  GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO civitas_app;
+ALTER DEFAULT PRIVILEGES FOR ROLE civitas_migrator IN SCHEMA public
+  GRANT USAGE, SELECT ON SEQUENCES TO civitas_app;
+SQL
+done
+```
+
+Run it only when the databases are missing (`CREATE DATABASE` fails if they
+already exist). The participation service needs no PostGIS extension.
+
 ## Seeded tenants
 
 `npm run db:seed` creates two municipalities and their users:
@@ -193,6 +220,55 @@ Three environment values bound anonymous traffic:
 all IPs, so a rotated forwarded address cannot bypass the limiter) and
 `REALTIME_ANON_MAX_CONNECTIONS_PER_TENANT` (default 200). The live-map browser specs need the full stack and seed data,
 like the other signed-in suites.
+
+## Participation and assembly coverage
+
+Architecture and limitations are documented in
+[participation.md](../architecture/participation.md) and
+[permissions-participation.md](../architecture/permissions-participation.md).
+Public digital voting is disabled (no verified citizen identity provider);
+the ballot path is exercised only with the development fixture provider in
+tests, which production refuses at startup.
+
+Focused commands:
+
+```bash
+npm test -w @civitas/participation
+npm run test:integration -w @civitas/participation
+npm run migrate -w @civitas/participation
+npm run e2e -w @civitas/web -- e2e/participation.spec.ts e2e/participation-staff.spec.ts e2e/assemblies.spec.ts
+```
+
+| Layer | File | What it proves |
+|---|---|---|
+| Contracts unit | `packages/contracts/test/participation.test.ts` | Cycle/proposal state machines, window and budget validation, the greedy allocation order and budget ceiling, role matrix (tenant admin all five permissions; operator read+review; viewer read) |
+| Participation unit | `apps/participation/test/unit/voter-identity.test.ts` | Fixture provider is refused in production; unconfigured OIDC provider fails closed |
+| Participation integration | `apps/participation/test/integration/cycles.test.ts`, `proposals.test.ts`, `assessments.test.ts` | Cycle lifecycle and window rejection, anonymous submission only in `submission`, published-only public projection, evaluation board append-only rows, cross-tenant 404s |
+| Participation integration | `apps/participation/test/integration/voting.test.ts`, `results.test.ts` | Nonce single use, duplicate prevention via `voter_registry`, identity-separated ballots, allocation never exceeds budget, published snapshot recompute fails closed |
+| Participation integration | `apps/participation/test/integration/assemblies.test.ts`, `public-assemblies.test.ts`, `outbox.test.ts` | Meetings/agenda/motions/aggregate voting records, public projection without internal ids, outbox envelope shape |
+| Browser | `apps/web/e2e/participation.spec.ts` | Citizen sees only the published cycle/proposals; drafts never leak |
+| Browser | `apps/web/e2e/participation-staff.spec.ts`, `apps/web/e2e/assemblies.spec.ts` | Review/results and assembly management boards against the running stack |
+
+- Participation integration tests use `TEST_PARTICIPATION_DATABASE_URL` and
+  `TEST_PARTICIPATION_MIGRATION_URL` (the `civitas_participation_test`
+  database) and are skipped when they are unset (`describe.skipIf`), like
+  the identity suite.
+- On an existing volume those databases must exist first: the init script
+  only runs on an empty volume, so provision them once as the PostgreSQL
+  superuser (see *Participation databases on an existing volume* above).
+  The migrator role cannot create databases or extensions; the
+  participation service needs no PostGIS.
+- Fresh-database check: create a throwaway database as the superuser
+  (`CREATE DATABASE civitas_participation_fresh OWNER civitas_migrator`),
+  grant the same `civitas_app`/`civitas_relay` privileges as the snippet
+  above, run `apps/participation` migrations against it with
+  `PARTICIPATION_MIGRATION_URL` pointed at the new database, then verify
+  the tables and RLS policies exist. Existing volumes are unaffected;
+  `npm run db:migrate` stays idempotent against them.
+- The browser specs need the full stack with seed data. The full E2E suite
+  runs against one tenant, so start the stack with the raised test quota
+  `RATE_LIMIT_HTTP_PER_MINUTE=20000` (production keeps the default 600);
+  CI does the same.
 
 ## Translation caveat
 

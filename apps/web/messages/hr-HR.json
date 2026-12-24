@@ -96,7 +96,10 @@
     "alerts": "Upozorenja",
     "roads": "Ceste",
     "suggest": "Prijavite problem",
-    "services": "Usluge"
+    "services": "Usluge",
+    "participation": "Sudjelovanje",
+    "assemblies": "Sjednice",
+    "assembliesManage": "Upravljaj sjednicama"
   },
   "home": {
     "unknownMunicipalityHint": "Ova adresa nije povezana s općinom. Provjerite URL ili kontaktirajte općinskog administratora.",
@@ -726,6 +729,188 @@
         "title": "Financije, porezi i lokalno gospodarstvo",
         "summary": "Lokalni porezi i pristojbe, javna nabava, potpora poduzetništvu i lokalna trgovina."
       }
+    }
+  },
+  "participation": {
+    "title": "Participativni proračun",
+    "body": "Objavljeni proračunski ciklusi otvoreni za prijedloge i glasove građana.",
+    "empty": "Trenutačno nema objavljenog ciklusa participativnog proračuna.",
+    "submissionWindow": "Prijedlozi",
+    "votingWindow": "Glasanje",
+    "budget": "Proračun",
+    "statuses": {
+      "draft": "Nacrt",
+      "submission": "Prijedlozi otvoreni",
+      "review": "U razmatranju",
+      "voting": "Glasanje otvoreno",
+      "closed": "Glasanje zatvoreno",
+      "published": "Rezultati objavljeni"
+    },
+    "proposalCategories": {
+      "mobility": "Mobilnost",
+      "environment": "Okoliš",
+      "education": "Obrazovanje",
+      "culture": "Kultura",
+      "social": "Socijalna skrb",
+      "urbanism": "Urbanizam",
+      "health": "Zdravstvo",
+      "other": "Ostalo"
+    },
+    "proposalStatuses": {
+      "submitted": "Poslano",
+      "under_review": "U pregledu",
+      "needs_info": "Nedostaju podaci",
+      "approved": "Odobreno",
+      "rejected": "Odbijeno",
+      "published": "Objavljeno"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Izvedivo",
+      "conditional": "Izvedivo uz uvjete",
+      "infeasible": "Nije izvedivo"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Prihvatljivo",
+      "ineligible": "Nije prihvatljivo"
+    },
+    "assessmentDecisions": {
+      "approve": "Preporuči odobrenje",
+      "reject": "Preporuči odbijanje",
+      "request_info": "Zatraži više informacija"
+    },
+    "voting": {
+      "title": "Glasovanje",
+      "disabled": "Općina još nije omogućila provjereno glasovanje građana pa se u ovom ciklusu još ne može glasovati.",
+      "notOpen": "Glasovanje nije otvoreno za ovaj ciklus.",
+      "approvalHint": "Odaberite najviše {limit, number} prijedloga. Svako odobrenje računa se kao jedan glas.",
+      "limitReached": "Odabrali ste najviše {limit, number} prijedloga.",
+      "submit": "Pošalji glas",
+      "submitting": "Šalje se…",
+      "chooseAtLeastOne": "Odaberite barem jedan prijedlog.",
+      "receipt": "Sačuvajte ovu potvrdu. Prikazuje se samo jednom: {receipt}",
+      "duplicate": "Za ovog birača već je poslan glas u ovom ciklusu.",
+      "sessionExpired": "Sesija glasovanja je istekla. Počnite ponovno.",
+      "rateLimited": "Previše pokušaja. Pokušajte ponovno za minutu.",
+      "failed": "Glas nije mogao biti poslan. Pokušajte ponovno."
+    }
+  },
+  "proposals": {
+    "title": "Prijedlozi građana",
+    "body": "Ideje koje su građani poslali za ovaj proračunski ciklus. Prijedlozi postaju javni tek nakon gradske provjere.",
+    "formTitle": "Pošalji prijedlog",
+    "descriptionLabel": "Opis",
+    "submit": "Pošalji prijedlog",
+    "submitting": "Šalje se…",
+    "confirmationTitle": "Prijedlog zaprimljen",
+    "confirmation": "Grad će ga pregledati prije objave. Sačuvajte ovu referencu: {reference}",
+    "rateLimited": "Previše slanja. Pokušajte ponovno za minutu.",
+    "failed": "Prijedlog nije bilo moguće poslati. Pokušajte ponovno.",
+    "publishedTitle": "Objavljeni prijedlozi",
+    "empty": "Za ovaj ciklus još nije objavljen nijedan prijedlog.",
+    "backToCycle": "Povratak na proračunski ciklus",
+    "mapLink": "Prikaži na karti",
+    "submittedAt": "Poslano",
+    "estimatedCost": "Procijenjeni trošak"
+  },
+  "review": {
+    "title": "Povjerenstvo za ocjenu prijedloga",
+    "body": "Ocjenjujte građanske prijedloge, uređujte njihov javni tekst i vodite ih kroz tehničku ocjenu.",
+    "empty": "Još nije predan nijedan prijedlog.",
+    "noPermission": "Nemate ovlasti za ocjenu prijedloga.",
+    "revised": "Revizija grada",
+    "revisedNotice": "Grad je revidirao ovaj tekst. Izvorni građanski unos ostaje evidentiran.",
+    "assessTitle": "Tehnička ocjena",
+    "feasibility": "Izvedivost",
+    "eligibility": "Prihvatljivost",
+    "decision": "Odluka",
+    "recordAssessment": "Zabilježi ocjenu",
+    "failed": "Radnju nije bilo moguće dovršiti.",
+    "documentId": "Identifikator dokumenta",
+    "linkDocument": "Poveži dokument",
+    "reason": "Razlog",
+    "conflict": "Prijedlog se u međuvremenu promijenio. Ponovno učitajte stranicu.",
+    "reviseTitle": "Revizija javnog teksta",
+    "saveRevision": "Spremi reviziju",
+    "history": "Povijest ocjena",
+    "revisionHistory": "Povijest revizija",
+    "costInEuros": "Iznos u eurima"
+  },
+  "results": {
+    "title": "Rezultati proračuna",
+    "body": "Izračunajte raspodjelu iz danih glasova i objavite rezultate.",
+    "empty": "Još nije stvoren proračunski ciklus.",
+    "noPermission": "Nemate dopuštenje za upravljanje rezultatima proračuna.",
+    "compute": "Izračunaj rezultate",
+    "published": "Rezultati su objavljeni.",
+    "selected": "Financirano",
+    "notSelected": "Nije financirano",
+    "noCost": "Nema procjene troškova",
+    "votes": "Glasovi",
+    "ballots": "Dani glasovi",
+    "totalAllocated": "Dodijeljeni iznos",
+    "noSnapshot": "Za ovaj ciklus još nisu izračunati rezultati.",
+    "conflict": "Ovaj se ciklus u međuvremenu promijenio. Ponovno učitajte stranicu.",
+    "failed": "Radnja se nije mogla dovršiti."
+  },
+  "assemblies": {
+    "title": "Općinske sjednice",
+    "body": "Objavljene sjednice, dnevni redovi i zabilježeni ishodi.",
+    "empty": "Trenutačno nijedna sjednica nije objavljena.",
+    "manageTitle": "Upravljanje sjednicama",
+    "manageBody": "Izradite sjednice i zabilježite njihove službene ishode. Građani vide samo objavljene sjednice.",
+    "noPermission": "Nemate dopuštenje za upravljanje sjednicama.",
+    "createMeetingTitle": "Nova sjednica",
+    "createMeeting": "Izradi sjednicu",
+    "description": "Opis",
+    "minutesDocumentId": "Identifikator dokumenta zapisnika (neobvezno)",
+    "minutes": "Zapisnik",
+    "agendaTitle": "Dnevni red",
+    "addAgendaItemTitle": "Dodaj točku dnevnog reda",
+    "agendaItemTitle": "Naziv točke",
+    "position": "Položaj",
+    "emptyAgenda": "Ova sjednica još nema točaka dnevnog reda.",
+    "addMotionTitle": "Dodaj prijedlog",
+    "motionText": "Tekst prijedloga",
+    "motionsTitle": "Prijedlozi",
+    "recordVoteTitle": "Zabilježi ishod glasovanja",
+    "outcome": "Ishod",
+    "votesFor": "Glasovi za",
+    "votesAgainst": "Glasovi protiv",
+    "abstentions": "Suzdržani",
+    "recordVote": "Zabilježi ishod",
+    "notPublished": "Još nije objavljeno",
+    "votesSummary": "{votesFor, number} za · {votesAgainst, number} protiv · {abstentions, number} suzdržanih",
+    "failed": "Radnja nije dovršena. Pokušajte ponovno.",
+    "conflict": "Ovaj zapis izmijenila je druga osoba. Stranica je osvježena.",
+    "types": {
+      "ordinary": "Redovna sjednica",
+      "extraordinary": "Izvanredna sjednica",
+      "council": "Sjednica vijeća"
+    },
+    "statuses": {
+      "draft": "Skica",
+      "scheduled": "Zakazana",
+      "published": "Objavljena",
+      "completed": "Završena",
+      "archived": "Arhivirana"
+    },
+    "motionStatuses": {
+      "draft": "Skica",
+      "submitted": "Podnesen",
+      "approved": "Prihvaćen",
+      "rejected": "Odbijen",
+      "withdrawn": "Povucen"
+    },
+    "voteOutcomes": {
+      "approved": "Prihvaćen",
+      "rejected": "Odbijen",
+      "abstained": "Suzdržan"
+    },
+    "agendaItemStatuses": {
+      "pending": "Na čekanju",
+      "discussed": "Raspravljeno",
+      "decided": "Odlučeno",
+      "withdrawn": "Povucen"
     }
   }
 }

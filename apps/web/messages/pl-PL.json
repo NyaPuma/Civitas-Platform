@@ -96,7 +96,10 @@
     "alerts": "Alerty",
     "roads": "Drogi",
     "suggest": "Zgłoś problem",
-    "services": "Usługi"
+    "services": "Usługi",
+    "participation": "Partycypacja",
+    "assemblies": "Zgromadzenia",
+    "assembliesManage": "Zarządzaj zgromadzeniami"
   },
   "home": {
     "unknownMunicipalityHint": "Ten adres nie jest powiązany z żadną gminą. Sprawdź URL lub skontaktuj się z administratorem gminy.",
@@ -726,6 +729,188 @@
         "title": "Finanse, podatki i gospodarka lokalna",
         "summary": "Podatki i opłaty lokalne, zamówienia publiczne, wsparcie przedsiębiorczości i handel lokalny."
       }
+    }
+  },
+  "participation": {
+    "title": "Budżet obywatelski",
+    "body": "Opublikowane cykle budżetowe, otwarte na propozycje i głosy mieszkańców.",
+    "empty": "Obecnie nie opublikowano żadnego cyklu budżetu obywatelskiego.",
+    "submissionWindow": "Propozycje",
+    "votingWindow": "Głosowanie",
+    "budget": "Budżet",
+    "statuses": {
+      "draft": "Szkic",
+      "submission": "Propozycje otwarte",
+      "review": "W ocenie",
+      "voting": "Głosowanie otwarte",
+      "closed": "Głosowanie zamknięte",
+      "published": "Wyniki opublikowane"
+    },
+    "proposalCategories": {
+      "mobility": "Mobilność",
+      "environment": "Środowisko",
+      "education": "Edukacja",
+      "culture": "Kultura",
+      "social": "Pomoc społeczna",
+      "urbanism": "Urbanistyka",
+      "health": "Zdrowie",
+      "other": "Inne"
+    },
+    "proposalStatuses": {
+      "submitted": "Zgłoszona",
+      "under_review": "W ocenie",
+      "needs_info": "Brak informacji",
+      "approved": "Zatwierdzona",
+      "rejected": "Odrzucona",
+      "published": "Opublikowana"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Wykonalne",
+      "conditional": "Wykonalne z warunkami",
+      "infeasible": "Niewykonalne"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Kwalifikuje się",
+      "ineligible": "Nie kwalifikuje się"
+    },
+    "assessmentDecisions": {
+      "approve": "Zalec zatwierdzenie",
+      "reject": "Zalec odrzucenie",
+      "request_info": "Poproś o więcej informacji"
+    },
+    "voting": {
+      "title": "Głosowanie",
+      "disabled": "Gmina nie włączyła jeszcze zweryfikowanego głosowania obywateli, więc w tej edycji nie można jeszcze oddać głosu.",
+      "notOpen": "Głosowanie nie jest otwarte w tej edycji.",
+      "approvalHint": "Wybierz maksymalnie {limit, number} propozycji. Każda akceptacja liczy się jako jeden głos.",
+      "limitReached": "Wybrano maksymalnie {limit, number} propozycji.",
+      "submit": "Oddaj głos",
+      "submitting": "Wysyłanie…",
+      "chooseAtLeastOne": "Wybierz co najmniej jedną propozycję.",
+      "receipt": "Zachowaj ten dowód. Jest wyświetlany tylko raz: {receipt}",
+      "duplicate": "W tej edycji oddano już głos za tego wyborcę.",
+      "sessionExpired": "Sesja głosowania wygasła. Zacznij ponownie.",
+      "rateLimited": "Zbyt wiele prób. Spróbuj ponownie za minutę.",
+      "failed": "Nie udało się oddać głosu. Spróbuj ponownie."
+    }
+  },
+  "proposals": {
+    "title": "Propozycje mieszkańców",
+    "body": "Pomysły zgłoszone przez mieszkańców na ten cykl budżetowy. Propozycje stają się publiczne dopiero po ocenie urzędu.",
+    "formTitle": "Zgłoś propozycję",
+    "descriptionLabel": "Opis",
+    "submit": "Zgłoś propozycję",
+    "submitting": "Wysyłanie…",
+    "confirmationTitle": "Propozycja przyjęta",
+    "confirmation": "Urząd oceni ją przed publikacją. Zachowaj ten numer: {reference}",
+    "rateLimited": "Zbyt wiele zgłoszeń. Spróbuj ponownie za minutę.",
+    "failed": "Nie udało się wysłać propozycji. Spróbuj ponownie.",
+    "publishedTitle": "Opublikowane propozycje",
+    "empty": "W tym cyklu nie opublikowano jeszcze żadnej propozycji.",
+    "backToCycle": "Wróć do cyklu budżetowego",
+    "mapLink": "Zobacz na mapie",
+    "submittedAt": "Zgłoszona",
+    "estimatedCost": "Szacowany koszt"
+  },
+  "review": {
+    "title": "Komisja oceny wniosków",
+    "body": "Oceniaj wnioski obywatelskie, poprawiaj ich publiczny tekst i prowadź je przez ocenę techniczną.",
+    "empty": "Nie złożono jeszcze żadnego wniosku.",
+    "noPermission": "Nie masz uprawnień do oceniania wniosków.",
+    "revised": "Zmienione przez gminę",
+    "revisedNotice": "Gmina zmieniła ten tekst. Oryginalne zgłoszenie obywatela pozostaje w rejestrze.",
+    "assessTitle": "Ocena techniczna",
+    "feasibility": "Wykonalność",
+    "eligibility": "Kwalifikowalność",
+    "decision": "Decyzja",
+    "recordAssessment": "Zapisz ocenę",
+    "failed": "Nie udało się ukończyć działania.",
+    "documentId": "Identyfikator dokumentu",
+    "linkDocument": "Powiąż dokument",
+    "reason": "Uzasadnienie",
+    "conflict": "Ten wniosek został w międzyczasie zmieniony. Odśwież stronę.",
+    "reviseTitle": "Popraw publiczny tekst",
+    "saveRevision": "Zapisz zmianę",
+    "history": "Historia ocen",
+    "revisionHistory": "Historia zmian",
+    "costInEuros": "Kwota w euro"
+  },
+  "results": {
+    "title": "Wyniki budżetu",
+    "body": "Oblicz przydział na podstawie oddanych głosów i opublikuj wyniki.",
+    "empty": "Nie utworzono jeszcze cyklu budżetowego.",
+    "noPermission": "Nie masz uprawnień do zarządzania wynikami budżetu.",
+    "compute": "Oblicz wyniki",
+    "published": "Wyniki opublikowane.",
+    "selected": "Sfinansowano",
+    "notSelected": "Niesfinansowano",
+    "noCost": "Brak oszacowania kosztów",
+    "votes": "Głosy",
+    "ballots": "Oddane głosy",
+    "totalAllocated": "Przydzielona kwota",
+    "noSnapshot": "Dla tego cyklu nie obliczono jeszcze wyników.",
+    "conflict": "Ten cykl zmienił się w międzyczasie. Załaduj ponownie stronę.",
+    "failed": "Nie można było ukończyć działania."
+  },
+  "assemblies": {
+    "title": "Zgromadzenia gminne",
+    "body": "Opublikowane posiedzenia, porządki obrad i zarejestrowane wyniki.",
+    "empty": "Obecnie nie opublikowano żadnego posiedzenia.",
+    "manageTitle": "Zarządzanie zgromadzeniami",
+    "manageBody": "Twórz posiedzenia i rejestruj ich oficjalne wyniki. Tylko opublikowane posiedzenia są widoczne dla mieszkańców.",
+    "noPermission": "Nie masz uprawnień do zarządzania posiedzeniami.",
+    "createMeetingTitle": "Nowe posiedzenie",
+    "createMeeting": "Utwórz posiedzenie",
+    "description": "Opis",
+    "minutesDocumentId": "Identyfikator dokumentu protokołu (opcjonalnie)",
+    "minutes": "Protokół",
+    "agendaTitle": "Porządek obrad",
+    "addAgendaItemTitle": "Dodaj punkt porządku obrad",
+    "agendaItemTitle": "Tytuł punktu porządku",
+    "position": "Pozycja",
+    "emptyAgenda": "To posiedzenie nie ma jeszcze punktów porządku obrad.",
+    "addMotionTitle": "Dodaj wniosek",
+    "motionText": "Tekst wniosku",
+    "motionsTitle": "Wnioski",
+    "recordVoteTitle": "Zarejestruj wynik głosowania",
+    "outcome": "Wynik",
+    "votesFor": "Głosy za",
+    "votesAgainst": "Głosy przeciw",
+    "abstentions": "Wstrzymania",
+    "recordVote": "Zarejestruj wynik",
+    "notPublished": "Jeszcze nieopublikowane",
+    "votesSummary": "{votesFor, number} za · {votesAgainst, number} przeciw · {abstentions, number} wstrzymań",
+    "failed": "Nie udało się ukończyć działania. Spróbuj ponownie.",
+    "conflict": "Ten rekord zmieniła inna osoba. Strona została odświeżona.",
+    "types": {
+      "ordinary": "Sesja zwyczajna",
+      "extraordinary": "Sesja nadzwyczajna",
+      "council": "Posiedzenie rady"
+    },
+    "statuses": {
+      "draft": "Szkic",
+      "scheduled": "Zaplanowane",
+      "published": "Opublikowane",
+      "completed": "Zakończone",
+      "archived": "Zarchiwizowane"
+    },
+    "motionStatuses": {
+      "draft": "Szkic",
+      "submitted": "Złożony",
+      "approved": "Przyjęty",
+      "rejected": "Odrzucony",
+      "withdrawn": "Wycofany"
+    },
+    "voteOutcomes": {
+      "approved": "Przyjęty",
+      "rejected": "Odrzucony",
+      "abstained": "Wstrzymał się"
+    },
+    "agendaItemStatuses": {
+      "pending": "Oczekujące",
+      "discussed": "Omówione",
+      "decided": "Rozstrzygnięte",
+      "withdrawn": "Wycofane"
     }
   }
 }

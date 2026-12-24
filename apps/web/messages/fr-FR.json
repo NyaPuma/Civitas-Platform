@@ -96,7 +96,10 @@
     "alerts": "Alertes",
     "roads": "Routes",
     "suggest": "Signaler un problème",
-    "services": "Services"
+    "services": "Services",
+    "participation": "Participation",
+    "assemblies": "Assemblées",
+    "assembliesManage": "Gérer les assemblées"
   },
   "home": {
     "unknownMunicipalityHint": "Cette adresse n'est associée à aucune municipalité. Vérifiez l'URL ou contactez votre administrateur municipal.",
@@ -726,6 +729,188 @@
         "title": "Finances, taxes et économie locale",
         "summary": "Taxes et redevances locales, marchés publics, aide aux entreprises et commerce local."
       }
+    }
+  },
+  "participation": {
+    "title": "Budget participatif",
+    "body": "Cycles budgétaires publiés, ouverts aux propositions et aux votes des citoyens.",
+    "empty": "Aucun cycle de budget participatif n'est publié pour le moment.",
+    "submissionWindow": "Propositions",
+    "votingWindow": "Vote",
+    "budget": "Budget",
+    "statuses": {
+      "draft": "Brouillon",
+      "submission": "Propositions ouvertes",
+      "review": "En évaluation",
+      "voting": "Vote ouvert",
+      "closed": "Vote clos",
+      "published": "Résultats publiés"
+    },
+    "proposalCategories": {
+      "mobility": "Mobilité",
+      "environment": "Environnement",
+      "education": "Éducation",
+      "culture": "Culture",
+      "social": "Action sociale",
+      "urbanism": "Urbanisme",
+      "health": "Santé",
+      "other": "Autre"
+    },
+    "proposalStatuses": {
+      "submitted": "Soumise",
+      "under_review": "En cours d'examen",
+      "needs_info": "Informations requises",
+      "approved": "Approuvée",
+      "rejected": "Rejetée",
+      "published": "Publiée"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Faisable",
+      "conditional": "Faisable sous conditions",
+      "infeasible": "Non faisable"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Éligible",
+      "ineligible": "Non éligible"
+    },
+    "assessmentDecisions": {
+      "approve": "Recommander l'approbation",
+      "reject": "Recommander le rejet",
+      "request_info": "Demander plus d'informations"
+    },
+    "voting": {
+      "title": "Vote",
+      "disabled": "La municipalité n'a pas encore activé le vote citoyen vérifié : aucun bulletin ne peut être déposé pour ce cycle.",
+      "notOpen": "Le vote n'est pas ouvert pour ce cycle.",
+      "approvalHint": "Sélectionnez jusqu'à {limit, number} propositions. Chaque approbation compte pour une voix.",
+      "limitReached": "Vous avez sélectionné le maximum de {limit, number} propositions.",
+      "submit": "Déposer le bulletin",
+      "submitting": "Envoi…",
+      "chooseAtLeastOne": "Sélectionnez au moins une proposition.",
+      "receipt": "Conservez ce reçu. Il n'est affiché qu'une seule fois : {receipt}",
+      "duplicate": "Un bulletin a déjà été déposé pour cet électeur dans ce cycle.",
+      "sessionExpired": "La session de vote a expiré. Recommencez.",
+      "rateLimited": "Trop de tentatives. Réessayez dans une minute.",
+      "failed": "Le bulletin n'a pas pu être déposé. Réessayez."
+    }
+  },
+  "proposals": {
+    "title": "Propositions citoyennes",
+    "body": "Idées soumises par les citoyens pour ce cycle budgétaire. Les propositions ne deviennent publiques qu'après examen municipal.",
+    "formTitle": "Soumettre une proposition",
+    "descriptionLabel": "Description",
+    "submit": "Soumettre la proposition",
+    "submitting": "Envoi…",
+    "confirmationTitle": "Proposition reçue",
+    "confirmation": "La mairie l'examine avant publication. Conservez cette référence : {reference}",
+    "rateLimited": "Trop d'envois. Réessayez dans une minute.",
+    "failed": "La proposition n'a pas pu être envoyée. Réessayez.",
+    "publishedTitle": "Propositions publiées",
+    "empty": "Aucune proposition n'a encore été publiée pour ce cycle.",
+    "backToCycle": "Retour au cycle budgétaire",
+    "mapLink": "Voir sur la carte",
+    "submittedAt": "Soumise",
+    "estimatedCost": "Coût estimé"
+  },
+  "review": {
+    "title": "Commission d'évaluation des propositions",
+    "body": "Évaluez les propositions citoyennes, révisez leur texte public et faites-les progresser dans l'évaluation technique.",
+    "empty": "Aucune proposition n'a encore été déposée.",
+    "noPermission": "Vous n'avez pas l'autorisation d'évaluer des propositions.",
+    "revised": "Révisée par la municipalité",
+    "revisedNotice": "La municipalité a révisé ce texte. La soumission originale du citoyen reste archivée.",
+    "assessTitle": "Évaluation technique",
+    "feasibility": "Faisabilité",
+    "eligibility": "Éligibilité",
+    "decision": "Décision",
+    "recordAssessment": "Enregistrer l'évaluation",
+    "failed": "L'action n'a pas pu être terminée.",
+    "documentId": "Identifiant du document",
+    "linkDocument": "Associer un document",
+    "reason": "Motif",
+    "conflict": "Cette proposition a changé entre-temps. Rechargez la page.",
+    "reviseTitle": "Réviser le texte public",
+    "saveRevision": "Enregistrer la révision",
+    "history": "Historique des évaluations",
+    "revisionHistory": "Historique des révisions",
+    "costInEuros": "Montant en euros"
+  },
+  "results": {
+    "title": "Résultats du budget",
+    "body": "Calculez la répartition à partir des votes exprimés et publiez les résultats.",
+    "empty": "Aucun cycle budgétaire n'a encore été créé.",
+    "noPermission": "Vous n'êtes pas autorisé à gérer les résultats du budget.",
+    "compute": "Calculer les résultats",
+    "published": "Résultats publiés.",
+    "selected": "Financée",
+    "notSelected": "Non financée",
+    "noCost": "Aucune estimation de coût",
+    "votes": "Voix",
+    "ballots": "Votes exprimés",
+    "totalAllocated": "Montant attribué",
+    "noSnapshot": "Aucun résultat n'a encore été calculé pour ce cycle.",
+    "conflict": "Ce cycle a changé entre-temps. Rechargez la page.",
+    "failed": "L'action n'a pas pu être terminée."
+  },
+  "assemblies": {
+    "title": "Assemblées municipales",
+    "body": "Réunions d'assemblée publiées, ordres du jour et résultats consignés.",
+    "empty": "Aucune réunion d'assemblée n'est publiée pour le moment.",
+    "manageTitle": "Gestion des assemblées",
+    "manageBody": "Créez des réunions et consignez leurs résultats officiels. Seules les réunions publiées sont visibles par les citoyens.",
+    "noPermission": "Vous n'avez pas l'autorisation de gérer les réunions d'assemblée.",
+    "createMeetingTitle": "Nouvelle réunion",
+    "createMeeting": "Créer la réunion",
+    "description": "Description",
+    "minutesDocumentId": "Identifiant du document du procès-verbal (facultatif)",
+    "minutes": "Procès-verbal",
+    "agendaTitle": "Ordre du jour",
+    "addAgendaItemTitle": "Ajouter un point à l'ordre du jour",
+    "agendaItemTitle": "Titre du point",
+    "position": "Position",
+    "emptyAgenda": "Cette réunion n'a pas encore de points à l'ordre du jour.",
+    "addMotionTitle": "Ajouter une motion",
+    "motionText": "Texte de la motion",
+    "motionsTitle": "Motions",
+    "recordVoteTitle": "Consigner le résultat du vote",
+    "outcome": "Résultat",
+    "votesFor": "Voix pour",
+    "votesAgainst": "Voix contre",
+    "abstentions": "Abstentions",
+    "recordVote": "Consigner le résultat",
+    "notPublished": "Pas encore publié",
+    "votesSummary": "{votesFor, number} pour · {votesAgainst, number} contre · {abstentions, number} abstentions",
+    "failed": "L'action n'a pas pu être terminée. Réessayez.",
+    "conflict": "Cet enregistrement a été modifié par quelqu'un d'autre. La page a été actualisée.",
+    "types": {
+      "ordinary": "Session ordinaire",
+      "extraordinary": "Session extraordinaire",
+      "council": "Réunion du conseil"
+    },
+    "statuses": {
+      "draft": "Brouillon",
+      "scheduled": "Programmée",
+      "published": "Publiée",
+      "completed": "Terminée",
+      "archived": "Archivée"
+    },
+    "motionStatuses": {
+      "draft": "Brouillon",
+      "submitted": "Déposée",
+      "approved": "Approuvée",
+      "rejected": "Rejetée",
+      "withdrawn": "Retirée"
+    },
+    "voteOutcomes": {
+      "approved": "Approuvé",
+      "rejected": "Rejeté",
+      "abstained": "Abstention"
+    },
+    "agendaItemStatuses": {
+      "pending": "En attente",
+      "discussed": "Discuté",
+      "decided": "Décidé",
+      "withdrawn": "Retiré"
     }
   }
 }

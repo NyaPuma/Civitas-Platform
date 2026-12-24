@@ -96,7 +96,10 @@
     "alerts": "Twissijiet",
     "roads": "Triqat",
     "suggest": "Irrapporta problema",
-    "services": "Servizzi"
+    "services": "Servizzi",
+    "participation": "Parteċipazzjoni",
+    "assemblies": "Laqgħat",
+    "assembliesManage": "Imexxi l-laqgħat"
   },
   "home": {
     "unknownMunicipalityHint": "Dan l-indirizz mhuwiex marbut ma' muniċipalità. Iċċekkja l-URL jew ikkuntattja lill-amministratur muniċipali tiegħek.",
@@ -726,6 +729,188 @@
         "title": "Finanzi, taxxi u ekonomija lokali",
         "summary": "Taxxi u miżati lokali, akkwist, appoġġ għan-negozju u kummerċ lokali."
       }
+    }
+  },
+  "participation": {
+    "title": "Baġit parteċipattiv",
+    "body": "Ċikli tal-baġit ippubblikati, miftuħa għall-proposti u l-voti taċ-ċittadini.",
+    "empty": "Bħalissa m'hemm l-ebda ċiklu tal-baġit parteċipattiv ippubblikat.",
+    "submissionWindow": "Proposti",
+    "votingWindow": "Votazzjoni",
+    "budget": "Baġit",
+    "statuses": {
+      "draft": "Abbozz",
+      "submission": "Il-proposti miftuħa",
+      "review": "Taħt reviżjoni",
+      "voting": "Il-votazzjoni miftuħa",
+      "closed": "Il-votazzjoni magħluqa",
+      "published": "Ir-riżultati ppubblikati"
+    },
+    "proposalCategories": {
+      "mobility": "Mobilità",
+      "environment": "Ambjent",
+      "education": "Edukazzjoni",
+      "culture": "Kultura",
+      "social": "Xogħol soċjali",
+      "urbanism": "Urbanistika",
+      "health": "Saħħa",
+      "other": "Oħra"
+    },
+    "proposalStatuses": {
+      "submitted": "Sottomessa",
+      "under_review": "Taħt reviżjoni",
+      "needs_info": "Informazzjoni nieqsa",
+      "approved": "Approvata",
+      "rejected": "Miċħuda",
+      "published": "Ippubblikata"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Fattibbli",
+      "conditional": "Fattibbli b'kundizzjonijiet",
+      "infeasible": "Mhux fattibbli"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Eliġibbli",
+      "ineligible": "Mhux eliġibbli"
+    },
+    "assessmentDecisions": {
+      "approve": "Iffrakkomanda approvazzjoni",
+      "reject": "Iffrakkomanda rifjut",
+      "request_info": "Itlob aktar informazzjoni"
+    },
+    "voting": {
+      "title": "Votazzjoni",
+      "disabled": "Il-muniċipalità għadha ma attivatx il-votazzjoni verifikata taċ-ċittadini, għalhekk f'dan iċ-ċiklu għad ma jistax jiġi mitfugħ vot.",
+      "notOpen": "Il-votazzjoni mhix miftuħa għal dan iċ-ċiklu.",
+      "approvalHint": "Agħżel sa {limit, number} proposti. Kull approvazzjoni tgħodd bħala vot wieħed.",
+      "limitReached": "Għażilt il-massimu ta' {limit, number} proposti.",
+      "submit": "Itfa l-vot",
+      "submitting": "Qed jintbagħat…",
+      "chooseAtLeastOne": "Agħżel mill-inqas proposta waħda.",
+      "receipt": "Żomm dan ir-riċevuta. Jidher darba biss: {receipt}",
+      "duplicate": "Diġà ntefa' vot għal dan il-votant f'dan iċ-ċiklu.",
+      "sessionExpired": "Is-sessjoni tal-votazzjoni skadiet. Ibda mill-ġdid.",
+      "rateLimited": "Wisq tentattivi. Erġa' pprova wara minuta.",
+      "failed": "Il-vot ma setax jintefa'. Erġa' pprova."
+    }
+  },
+  "proposals": {
+    "title": "Proposti taċ-ċittadini",
+    "body": "Ideat sottomessi miċ-ċittadini għal dan iċ-ċiklu baġitarju. Il-proposti jsiru pubbliċi biss wara r-reviżjoni tal-kunsill.",
+    "formTitle": "Issottometti proposta",
+    "descriptionLabel": "Deskrizzjoni",
+    "submit": "Issottometti l-proposta",
+    "submitting": "Qed tintbagħat…",
+    "confirmationTitle": "Proposta rċevuta",
+    "confirmation": "Il-kunsill jirrevediha qabel il-pubblikazzjoni. Żomm dan ir-referenza: {reference}",
+    "rateLimited": "Wisq sottomissjonijiet. Erġa' pprova f'minuta.",
+    "failed": "Il-proposta ma setgħetx tintbagħat. Erġa' pprova.",
+    "publishedTitle": "Proposti ppubblikati",
+    "empty": "Għadha ma ġiet ippubblikata l-ebda proposta għal dan iċ-ċiklu.",
+    "backToCycle": "Lura għaċ-ċiklu baġitarju",
+    "mapLink": "Ara fuq il-mappa",
+    "submittedAt": "Sottomessa",
+    "estimatedCost": "Spiża stmata"
+  },
+  "review": {
+    "title": "Bord ta' reviżjoni tal-proposti",
+    "body": "Ivvaluta l-proposti taċ-ċittadini, irrevedi t-test pubbliku tagħhom u mexxihom mill-valutazzjoni teknika.",
+    "empty": "Għadha ma ġiet sottomessa l-ebda proposta.",
+    "noPermission": "M'għandekx permess tirrevedi proposti.",
+    "revised": "Rivedut mill-kunsill lokali",
+    "revisedNotice": "Il-kunsill lokali rreveda dan it-test. Is-sottomissjoni oriġinali taċ-ċittadin tibqa' reġistrata.",
+    "assessTitle": "Valutazzjoni teknika",
+    "feasibility": "Fattibilità",
+    "eligibility": "Eliġibilità",
+    "decision": "Deċiżjoni",
+    "recordAssessment": "Irreġistra l-valutazzjoni",
+    "failed": "L-azzjoni ma setgħetx titkompla.",
+    "documentId": "Identifikatur tad-dokument",
+    "linkDocument": "Ikkollega d-dokument",
+    "reason": "Raġuni",
+    "conflict": "Din il-proposta nbidlet sadanittant. Erġa' għabbi l-paġna.",
+    "reviseTitle": "Irrevedi t-test pubbliku",
+    "saveRevision": "Issejvja r-reviżjoni",
+    "history": "Storja tal-valutazzjonijiet",
+    "revisionHistory": "Storja tar-reviżjonijiet",
+    "costInEuros": "Ammont f'ewro"
+  },
+  "results": {
+    "title": "Riżultati tal-baġit",
+    "body": "Ikkalkula l-assenjazzjoni mill-voti mogħtija u ippubblika r-riżultati.",
+    "empty": "Għad ma nħoloq l-ebda ċiklu tal-baġit.",
+    "noPermission": "M'għandekx permess biex tamministra r-riżultati tal-baġit.",
+    "compute": "Ikkalkula r-riżultati",
+    "published": "Ir-riżultati ġew ippubblikati.",
+    "selected": "Ifffinanzjat",
+    "notSelected": "Mhux ifffinanzjat",
+    "noCost": "L-ebda stima tal-ispejjeż",
+    "votes": "Voti",
+    "ballots": "Voti mogħtija",
+    "totalAllocated": "Ammont assenjat",
+    "noSnapshot": "Għad ma ġew ikkalkulati riżultati għal dan iċ-ċiklu.",
+    "conflict": "Dan iċ-ċiklu nbidlet fil-frattemp. Erġa' tagħbija l-paġna.",
+    "failed": "L-azzjoni ma setgħetx titlesta."
+  },
+  "assemblies": {
+    "title": "Laqgħat tal-kunsill",
+    "body": "Laqgħat ippubblikati, aġendi u riżultati rreġistrati.",
+    "empty": "Bħalissa ma hemmx laqgħa ppubblikata.",
+    "manageTitle": "Ġestjoni tal-laqgħat",
+    "manageBody": "Oħloq laqgħat u rreġistra r-riżultati uffiċjali tagħhom. Iċ-ċittadini jaraw biss laqgħat ippubblikati.",
+    "noPermission": "M'għandekx permess biex tmexxi l-laqgħat.",
+    "createMeetingTitle": "Laqgħa ġdida",
+    "createMeeting": "Oħloq laqgħa",
+    "description": "Deskrizzjoni",
+    "minutesDocumentId": "ID tad-dokument tal-minuti (mhux obbligatorju)",
+    "minutes": "Minuti",
+    "agendaTitle": "Aġenda",
+    "addAgendaItemTitle": "Żid punt tal-aġenda",
+    "agendaItemTitle": "Titolu tal-punt",
+    "position": "Pożizzjoni",
+    "emptyAgenda": "Din il-laqgħa għadha ma għandhiex punti tal-aġenda.",
+    "addMotionTitle": "Żid mozzjoni",
+    "motionText": "Test tal-mozzjoni",
+    "motionsTitle": "Mozzjonijiet",
+    "recordVoteTitle": "Irreġistra r-riżultat tal-vot",
+    "outcome": "Riżultat",
+    "votesFor": "Voti favur",
+    "votesAgainst": "Voti kontra",
+    "abstentions": "Astensjonijiet",
+    "recordVote": "Irreġistra r-riżultat",
+    "notPublished": "Għadu ma ġiex ippubblikat",
+    "votesSummary": "{votesFor, number} favur · {votesAgainst, number} kontra · {abstentions, number} astensjonijiet",
+    "failed": "L-azzjoni ma setgħetx titlesta. Erġa' pprova.",
+    "conflict": "Dan ir-rekord inbidel minn xi ħadd ieħor. Il-paġna ġiet aġġornata.",
+    "types": {
+      "ordinary": "Laqgħa ordinarja",
+      "extraordinary": "Laqgħa straordinarja",
+      "council": "Laqgħa tal-kunsill"
+    },
+    "statuses": {
+      "draft": "Abbozz",
+      "scheduled": "Ippjanata",
+      "published": "Ippubblikata",
+      "completed": "Mtlesta",
+      "archived": "Arkivjata"
+    },
+    "motionStatuses": {
+      "draft": "Abbozz",
+      "submitted": "Imressqa",
+      "approved": "Approvata",
+      "rejected": "Miċħuda",
+      "withdrawn": "Irtirata"
+    },
+    "voteOutcomes": {
+      "approved": "Approvat",
+      "rejected": "Miċħud",
+      "abstained": "Astensjoni"
+    },
+    "agendaItemStatuses": {
+      "pending": "Pendenta",
+      "discussed": "Diskussa",
+      "decided": "Deċiża",
+      "withdrawn": "Irtirata"
     }
   }
 }

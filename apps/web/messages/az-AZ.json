@@ -96,7 +96,10 @@
     "alerts": "Xəbərdarlıqlar",
     "roads": "Yollar",
     "suggest": "Problemi bildirin",
-    "services": "Xidmətlər"
+    "services": "Xidmətlər",
+    "participation": "İştirak",
+    "assemblies": "İclaslar",
+    "assembliesManage": "İclasları idarə et"
   },
   "home": {
     "unknownMunicipalityHint": "Bu ünvan heç bir bələdiyyəyə bağlı deyil. URL-i yoxlayın və ya bələdiyyə administratorunuzla əlaqə saxlayın.",
@@ -726,6 +729,188 @@
         "title": "Maliyyə, vergilər və yerli iqtisadiyyat",
         "summary": "Yerli vergilər və rüsumlar, satınalmalar, biznesin dəstəyi və yerli ticarət."
       }
+    }
+  },
+  "participation": {
+    "title": "İştirakçı büdcə",
+    "body": "Vətəndaş təklifləri və səslərinə açıq dərc edilmiş büdcə dövrləri.",
+    "empty": "Hazırda iştirakçı büdcə dövrü dərc edilməyib.",
+    "submissionWindow": "Təkliflər",
+    "votingWindow": "Səsvermə",
+    "budget": "Büdcə",
+    "statuses": {
+      "draft": "Qaralama",
+      "submission": "Təkliflər açıqdır",
+      "review": "Baxılır",
+      "voting": "Səsvermə açıqdır",
+      "closed": "Səsvermə bağlanıb",
+      "published": "Nəticələr dərc edilib"
+    },
+    "proposalCategories": {
+      "mobility": "Hərəkətlik",
+      "environment": "Ətraf mühit",
+      "education": "Təhsil",
+      "culture": "Mədəniyyət",
+      "social": "Sosial iş",
+      "urbanism": "Şəhərsalma",
+      "health": "Səhiyyə",
+      "other": "Digər"
+    },
+    "proposalStatuses": {
+      "submitted": "Göndərilib",
+      "under_review": "Baxılır",
+      "needs_info": "Məlumat çatışmır",
+      "approved": "Təsdiqlənib",
+      "rejected": "Rədd edilib",
+      "published": "Dərc edilib"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Mümkün",
+      "conditional": "Şərtlərlə mümkün",
+      "infeasible": "Mümkün deyil"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Uyğun",
+      "ineligible": "Uyğun deyil"
+    },
+    "assessmentDecisions": {
+      "approve": "Təsdiqi tövsiyə et",
+      "reject": "Rəddi tövsiyə et",
+      "request_info": "Əlavə məlumat tələb et"
+    },
+    "voting": {
+      "title": "Səsvermə",
+      "disabled": "Bələdiyyə hələ təsdiqlənmiş vətəndaş səsverməsini aktivləşdirməyib, ona görə bu dövrdə hələ səs vermək mümkün deyil.",
+      "notOpen": "Bu dövr üçün səsvermə açıq deyil.",
+      "approvalHint": "Ən çox {limit, number} təklif seçin. Hər təsdiq bir səs sayılır.",
+      "limitReached": "Maksimum {limit, number} təklif seçdiniz.",
+      "submit": "Səs ver",
+      "submitting": "Göndərilir…",
+      "chooseAtLeastOne": "Ən azı bir təklif seçin.",
+      "receipt": "Bu qəbzi saxlayın. O yalnız bir dəfə göstərilir: {receipt}",
+      "duplicate": "Bu seçici üçün bu dövrdə artıq səs verilib.",
+      "sessionExpired": "Səsvermə sessiyası bitdi. Yenidən başlayın.",
+      "rateLimited": "Çox cəhd. Bir dəqiqə sonra yenidən cəhd edin.",
+      "failed": "Səs vermək mümkün olmadı. Yenidən cəhd edin."
+    }
+  },
+  "proposals": {
+    "title": "Vətəndaş təklifləri",
+    "body": "Vətəndaşların bu büdcə dövrü üçün təklif etdiyi ideyalar. Təkliflər yalnız bələdiyyə yoxlamasından sonra ictimai olur.",
+    "formTitle": "Təklif göndər",
+    "descriptionLabel": "Təsvir",
+    "submit": "Təklif göndər",
+    "submitting": "Göndərilir…",
+    "confirmationTitle": "Təklif alındı",
+    "confirmation": "Bələdiyyə dərc etməzdən əvvəl onu nəzərdən keçirəcək. Bu istinadı saxlayın: {reference}",
+    "rateLimited": "Həddindən artıq çox göndəriş. Bir dəqiqə sonra yenidən cəhd edin.",
+    "failed": "Təklifi göndərmək mümkün olmadı. Yenidən cəhd edin.",
+    "publishedTitle": "Dərc edilmiş təkliflər",
+    "empty": "Bu dövr üçün hələ heç bir təklif dərc edilməyib.",
+    "backToCycle": "Büdcə dövrünə qayıt",
+    "mapLink": "Xəritədə bax",
+    "submittedAt": "Göndərilib",
+    "estimatedCost": "Təxmini məbləğ"
+  },
+  "review": {
+    "title": "Təkliflərin qiymətləndirmə şurası",
+    "body": "Vətəndaş təkliflərini qiymətləndirin, onların ictimai mətnini yeniləyin və texniki qiymətləndirmədən keçirin.",
+    "empty": "Hələ heç bir təklif təqdim edilməyib.",
+    "noPermission": "Təklifləri qiymətləndirmək üçün icazəniz yoxdur.",
+    "revised": "Bələdiyyə tərəfindən yeniləndi",
+    "revisedNotice": "Bələdiyyə bu mətni yenilədi. Vətəndaşın ilkin müraciəti qeydiyyatda qalır.",
+    "assessTitle": "Texniki qiymətləndirmə",
+    "feasibility": "Mümkünlük",
+    "eligibility": "Uyğunluq",
+    "decision": "Qərar",
+    "recordAssessment": "Qiymətləndirməni qeyd et",
+    "failed": "Əməliyyatı tamamlamaq mümkün olmadı.",
+    "documentId": "Sənəd identifikatoru",
+    "linkDocument": "Sənədi bağla",
+    "reason": "Əsaslandırma",
+    "conflict": "Təklif bu arada dəyişdi. Səhifəni yeniləyin.",
+    "reviseTitle": "İctimai mətni yenilə",
+    "saveRevision": "Düzəlişi saxla",
+    "history": "Qiymətləndirmə tarixçəsi",
+    "revisionHistory": "Düzəlişlər tarixçəsi",
+    "costInEuros": "Məbləğ avro ilə"
+  },
+  "results": {
+    "title": "Büdcə nəticələri",
+    "body": "Bölgünü verilmiş səslərdən hesablayın və nəticələri dərc edin.",
+    "empty": "Hələ büdcə dövrü yaradılmayıb.",
+    "noPermission": "Büdcə nəticələrini idarə etmək üçün icazəniz yoxdur.",
+    "compute": "Nəticələri hesablayın",
+    "published": "Nəticələr dərc edildi.",
+    "selected": "Maliyyələşir",
+    "notSelected": "Maliyyələşmir",
+    "noCost": "Xərc təmini yoxdur",
+    "votes": "Səslər",
+    "ballots": "Verilmiş səslər",
+    "totalAllocated": "Ayrılmış məbləğ",
+    "noSnapshot": "Bu dövr üçün hələ nəticələr hesablanmayıb.",
+    "conflict": "Bu dövr bu arada dəyişdi. Səhifəni yenidən yükləyin.",
+    "failed": "Əməliyyatı tamamlamaq mümkün olmadı."
+  },
+  "assemblies": {
+    "title": "Şura iclasları",
+    "body": "Dərc olunmuş iclaslar, gündəliklər və qeydə alınmış nəticələr.",
+    "empty": "Hazırda dərc olunmuş iclas yoxdur.",
+    "manageTitle": "İclasların idarə edilməsi",
+    "manageBody": "İclaslar yaradın və rəsmi nəticələrini qeydə alın. Vətəndaşlar yalnız dərc olunmuş iclasları görür.",
+    "noPermission": "İclasları idarə etmək icazəniz yoxdur.",
+    "createMeetingTitle": "Yeni iclas",
+    "createMeeting": "İclas yarat",
+    "description": "Təsvir",
+    "minutesDocumentId": "Protokol sənədinin ID-si (ixtiyari)",
+    "minutes": "Protokol",
+    "agendaTitle": "Gündəlik",
+    "addAgendaItemTitle": "Gündəlik bəndi əlavə et",
+    "agendaItemTitle": "Bəndin başlığı",
+    "position": "Mövqe",
+    "emptyAgenda": "Bu iclasın hələ gündəlik bəndləri yoxdur.",
+    "addMotionTitle": "Təklif əlavə et",
+    "motionText": "Təklifin mətni",
+    "motionsTitle": "Təkliflər",
+    "recordVoteTitle": "Səsvermənin nəticəsini qeydə al",
+    "outcome": "Nəticə",
+    "votesFor": "Lehinə səslər",
+    "votesAgainst": "Əleyhinə səslər",
+    "abstentions": "Çəkinənlər",
+    "recordVote": "Nəticəni qeydə al",
+    "notPublished": "Hələ dərc olunmayıb",
+    "votesSummary": "{votesFor, number} lehinə · {votesAgainst, number} əleyhinə · {abstentions, number} çəkinən",
+    "failed": "Əməliyyat tamamlanmadı. Yenidən cəhd edin.",
+    "conflict": "Bu qeydi başqa şəxs dəyişdi. Səhifə yeniləndi.",
+    "types": {
+      "ordinary": "Növbəti iclas",
+      "extraordinary": "Növbədənkənar iclas",
+      "council": "Şura iclası"
+    },
+    "statuses": {
+      "draft": "Qaralama",
+      "scheduled": "Planlaşdırılıb",
+      "published": "Dərc olunub",
+      "completed": "Tamamlanıb",
+      "archived": "Arxivləşdirilib"
+    },
+    "motionStatuses": {
+      "draft": "Qaralama",
+      "submitted": "Təqdim edilib",
+      "approved": "Təsdiqləndi",
+      "rejected": "Rədd edildi",
+      "withdrawn": "Geri götürüldü"
+    },
+    "voteOutcomes": {
+      "approved": "Təsdiqləndi",
+      "rejected": "Rədd edildi",
+      "abstained": "Çəkindi"
+    },
+    "agendaItemStatuses": {
+      "pending": "Gözləyir",
+      "discussed": "Müzakirə olundu",
+      "decided": "Qərar verildi",
+      "withdrawn": "Geri götürüldü"
     }
   }
 }

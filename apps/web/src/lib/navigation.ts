@@ -16,9 +16,36 @@ const anonymousNavigation: NavItem[] = [
   { href: "/map", labelKey: "nav.map" },
   { href: "/documents", labelKey: "nav.documents" },
   { href: "/events", labelKey: "nav.events" },
+  { href: "/participation", labelKey: "nav.participation" },
+  { href: "/assemblies", labelKey: "nav.assemblies" },
   { href: "/suggest", labelKey: "nav.suggest" },
   { href: "/login", labelKey: "common.signIn" },
 ];
+
+/**
+ * Management boards of the participation domain this member may open. The
+ * entries only mirror the permissions the routes already enforce, so a hidden
+ * link is a convenience and never the gate.
+ */
+export function participationManagementEntries(
+  session: SessionUser | null,
+): NavItem[] {
+  if (!session) return [];
+  const entries: NavItem[] = [];
+  if (session.permissions.includes("assembly:manage")) {
+    entries.push({ href: "/assemblies/manage", labelKey: "nav.assembliesManage" });
+  }
+  if (session.permissions.includes("participation:review")) {
+    entries.push({ href: "/participation/review", labelKey: "review.title" });
+  }
+  if (
+    session.permissions.includes("participation:manage") ||
+    session.permissions.includes("participation:publish")
+  ) {
+    entries.push({ href: "/participation/results", labelKey: "results.title" });
+  }
+  return entries;
+}
 
 /**
  * The masthead's reading order for the current visitor. This only hides links
@@ -38,6 +65,13 @@ export function navigationFor(session: SessionUser | null): NavItem[] {
     { href: "/roads", labelKey: "nav.roads" },
     { href: "/notices", labelKey: "nav.notices" },
     { href: "/events", labelKey: "nav.events" },
+    ...(session.permissions.includes("participation:read")
+      ? [{ href: "/participation", labelKey: "nav.participation" }]
+      : []),
+    { href: "/assemblies", labelKey: "nav.assemblies" },
+    ...(session.permissions.includes("assembly:manage")
+      ? [{ href: "/assemblies/manage", labelKey: "nav.assembliesManage" }]
+      : []),
     { href: "/suggest", labelKey: "nav.suggest" },
     { href: "/documents", labelKey: "nav.documents" },
     { href: "/settings", labelKey: "nav.settings" },

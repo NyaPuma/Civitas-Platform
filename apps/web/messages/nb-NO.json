@@ -96,7 +96,10 @@
     "alerts": "Varsler",
     "roads": "Veier",
     "suggest": "Rapporter et problem",
-    "services": "Tjenester"
+    "services": "Tjenester",
+    "participation": "Medvirkning",
+    "assemblies": "Forsamlinger",
+    "assembliesManage": "Administrer forsamlinger"
   },
   "home": {
     "unknownMunicipalityHint": "Denne adressen er ikke knyttet til noen kommune. Sjekk URL-en eller kontakt kommunens administrator.",
@@ -726,6 +729,188 @@
         "title": "Økonomi, skatt og lokal næring",
         "summary": "Lokale skatter og avgifter, anskaffelser, næringsstøtte og lokal handel."
       }
+    }
+  },
+  "participation": {
+    "title": "Medvirkningsbudsjett",
+    "body": "Publiserte budsjettrunder, åpne for innbyggernes forslag og stemmer.",
+    "empty": "Det er ingen publiserte runder av medvirkningsbudsjettet akkurat nå.",
+    "submissionWindow": "Forslag",
+    "votingWindow": "Avstemning",
+    "budget": "Budsjett",
+    "statuses": {
+      "draft": "Utkast",
+      "submission": "Forslag åpne",
+      "review": "Under vurdering",
+      "voting": "Avstemning åpen",
+      "closed": "Avstemning lukket",
+      "published": "Resultater publisert"
+    },
+    "proposalCategories": {
+      "mobility": "Mobilitet",
+      "environment": "Miljø",
+      "education": "Utdanning",
+      "culture": "Kultur",
+      "social": "Sosialt arbeid",
+      "urbanism": "Byplanlegging",
+      "health": "Helse",
+      "other": "Annet"
+    },
+    "proposalStatuses": {
+      "submitted": "Sendt inn",
+      "under_review": "Under behandling",
+      "needs_info": "Informasjon mangler",
+      "approved": "Godkjent",
+      "rejected": "Avvist",
+      "published": "Publisert"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Gjennomførbart",
+      "conditional": "Gjennomførbart med vilkår",
+      "infeasible": "Ikke gjennomførbart"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Kvalifisert",
+      "ineligible": "Ikke kvalifisert"
+    },
+    "assessmentDecisions": {
+      "approve": "Anbefal godkjenning",
+      "reject": "Anbefal avslag",
+      "request_info": "Be om mer informasjon"
+    },
+    "voting": {
+      "title": "Avstemning",
+      "disabled": "Kommunen har ikke aktivert verifisert innbyggeravstemning ennå, så det kan ikke avgis stemme i denne runden.",
+      "notOpen": "Avstemningen er ikke åpen for denne runden.",
+      "approvalHint": "Velg opptil {limit, number} forslag. Hver godkjenning teller som én stemme.",
+      "limitReached": "Du har valgt maksimalt {limit, number} forslag.",
+      "submit": "Avgje stemme",
+      "submitting": "Sender…",
+      "chooseAtLeastOne": "Velg minst ett forslag.",
+      "receipt": "Ta vare på denne kvitteringen. Den vises bare én gang: {receipt}",
+      "duplicate": "Det er allerede avgitt en stemme for denne velgeren i denne runden.",
+      "sessionExpired": "Avstemningsøkten er utløpt. Start på nytt.",
+      "rateLimited": "For mange forsøk. Prøv igjen om et minutt.",
+      "failed": "Stemmen kunne ikke avgis. Prøv igjen."
+    }
+  },
+  "proposals": {
+    "title": "Innbyggerforslag",
+    "body": "Ideer sendt inn av innbyggere for denne budsjettrunden. Forslag blir offentlige først etter kommunal behandling.",
+    "formTitle": "Send inn et forslag",
+    "descriptionLabel": "Beskrivelse",
+    "submit": "Send inn forslag",
+    "submitting": "Sender…",
+    "confirmationTitle": "Forslag mottatt",
+    "confirmation": "Kommunen behandler det før publisering. Ta vare på denne referansen: {reference}",
+    "rateLimited": "For mange innsendinger. Prøv igjen om et minutt.",
+    "failed": "Forslaget kunne ikke sendes inn. Prøv igjen.",
+    "publishedTitle": "Publiserte forslag",
+    "empty": "Det er ennå ikke publisert noe forslag for denne runden.",
+    "backToCycle": "Tilbake til budsjettrunden",
+    "mapLink": "Se på kartet",
+    "submittedAt": "Sendt inn",
+    "estimatedCost": "Anslått kostnad"
+  },
+  "review": {
+    "title": "Vurderingsutvalg for forslag",
+    "body": "Vurder innbyggerforslag, revider den offentlige teksten og før dem gjennom den tekniske vurderingen.",
+    "empty": "Ingen forslag er sendt inn ennå.",
+    "noPermission": "Du har ikke tillatelse til å vurdere forslag.",
+    "revised": "Revidert av kommunen",
+    "revisedNotice": "Kommunen har revidert denne teksten. Innbyggerens opprinnelige innsending er fortsatt registrert.",
+    "assessTitle": "Teknisk vurdering",
+    "feasibility": "Gjennomførbarhet",
+    "eligibility": "Kvalifisering",
+    "decision": "Beslutning",
+    "recordAssessment": "Registrer vurdering",
+    "failed": "Handlingen kunne ikke fullføres.",
+    "documentId": "Dokument-ID",
+    "linkDocument": "Knytt dokument",
+    "reason": "Begrunnelse",
+    "conflict": "Dette forslaget er endret i mellomtiden. Last inn siden på nytt.",
+    "reviseTitle": "Revider offentlig tekst",
+    "saveRevision": "Lagre revisjon",
+    "history": "Vurderingshistorikk",
+    "revisionHistory": "Revisjonshistorikk",
+    "costInEuros": "Beløp i euro"
+  },
+  "results": {
+    "title": "Budsjettresultater",
+    "body": "Beregn fordelingen fra de avgitte stemmene og publiser resultatene.",
+    "empty": "Ingen budsjettsyklus er opprettet ennå.",
+    "noPermission": "Du har ikke tillatelse til å administrere budsjettresultater.",
+    "compute": "Beregn resultater",
+    "published": "Resultatene er publisert.",
+    "selected": "Finansiert",
+    "notSelected": "Ikke finansiert",
+    "noCost": "Ingen kostnadsestimering",
+    "votes": "Stemmer",
+    "ballots": "Avgitte stemmer",
+    "totalAllocated": "Tildelt beløp",
+    "noSnapshot": "Ingen resultater er beregnet for denne syklusen ennå.",
+    "conflict": "Denne syklusen har endret seg i mellomtiden. Last siden på nytt.",
+    "failed": "Handlingen kunne ikke fullføres."
+  },
+  "assemblies": {
+    "title": "Kommunale forsamlinger",
+    "body": "Publiserte forsamlingssesjoner, saksagender og registrerte resultater.",
+    "empty": "Det er for øyeblikket ingen publisert forsamlingssesjon.",
+    "manageTitle": "Administrer forsamlinger",
+    "manageBody": "Opprett sesjoner og registrer deres offisielle resultater. Kun publiserte sesjoner er synlige for innbyggerne.",
+    "noPermission": "Du har ikke tillatelse til å administrere forsamlingssesjoner.",
+    "createMeetingTitle": "Ny sesjon",
+    "createMeeting": "Opprett sesjon",
+    "description": "Beskrivelse",
+    "minutesDocumentId": "Dokument-ID for protokollen (valgfritt)",
+    "minutes": "Protokoll",
+    "agendaTitle": "Dagsorden",
+    "addAgendaItemTitle": "Legg til dagsordenpunkt",
+    "agendaItemTitle": "Tittel på dagsordenpunkt",
+    "position": "Posisjon",
+    "emptyAgenda": "Denne sesjonen har ennå ingen dagsordenpunkter.",
+    "addMotionTitle": "Legg til forslag",
+    "motionText": "Forslagstekst",
+    "motionsTitle": "Forslag",
+    "recordVoteTitle": "Registrer avstemningsresultatet",
+    "outcome": "Resultat",
+    "votesFor": "Stemmer for",
+    "votesAgainst": "Stemmer mot",
+    "abstentions": "Avholdte stemmer",
+    "recordVote": "Registrer resultat",
+    "notPublished": "Ikke publisert ennå",
+    "votesSummary": "{votesFor, number} for · {votesAgainst, number} mot · {abstentions, number} avholdte",
+    "failed": "Handlingen kunne ikke fullføres. Prøv igjen.",
+    "conflict": "Denne posten ble endret av noen andre. Siden er oppdatert.",
+    "types": {
+      "ordinary": "Ordinær sesjon",
+      "extraordinary": "Ekstraordinær sesjon",
+      "council": "Rådsmøte"
+    },
+    "statuses": {
+      "draft": "Utkast",
+      "scheduled": "Planlagt",
+      "published": "Publisert",
+      "completed": "Avsluttet",
+      "archived": "Arkivert"
+    },
+    "motionStatuses": {
+      "draft": "Utkast",
+      "submitted": "Innsendt",
+      "approved": "Godkjent",
+      "rejected": "Avslått",
+      "withdrawn": "Trukket tilbake"
+    },
+    "voteOutcomes": {
+      "approved": "Godkjent",
+      "rejected": "Avslått",
+      "abstained": "Avholdt"
+    },
+    "agendaItemStatuses": {
+      "pending": "Ventende",
+      "discussed": "Diskutert",
+      "decided": "Avgjort",
+      "withdrawn": "Trukket tilbake"
     }
   }
 }

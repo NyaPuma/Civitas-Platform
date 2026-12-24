@@ -96,7 +96,10 @@
     "alerts": "Njoftime",
     "roads": "Rrugë",
     "suggest": "Raporto një problem",
-    "services": "Shërbimet"
+    "services": "Shërbimet",
+    "participation": "Pjesëmarrje",
+    "assemblies": "Mbledhjet",
+    "assembliesManage": "Menaxho mbledhjet"
   },
   "home": {
     "unknownMunicipalityHint": "Kjo adresë nuk është e lidhur me ndonjë bashki. Kontrolloni URL-në ose kontaktoni administratorin e bashkisë.",
@@ -726,6 +729,188 @@
         "title": "Financat, taksat dhe ekonomia lokale",
         "summary": "Taksat dhe tarifat lokale, prokurimet, mbështetja e biznesit dhe tregtia lokale."
       }
+    }
+  },
+  "participation": {
+    "title": "Buxheti pjesëmarrës",
+    "body": "Cikle buxhetore të botuara, të hapura për propozimet dhe votat e qytetarëve.",
+    "empty": "Aktualisht nuk është botuar asnjë cikël i buxhetit pjesëmarrës.",
+    "submissionWindow": "Propozime",
+    "votingWindow": "Votim",
+    "budget": "Buxhet",
+    "statuses": {
+      "draft": "Skicë",
+      "submission": "Propozimet janë të hapura",
+      "review": "Në shqyrtim",
+      "voting": "Votimi është i hapur",
+      "closed": "Votimi është mbyllur",
+      "published": "Rezultatet janë botuar"
+    },
+    "proposalCategories": {
+      "mobility": "Mobiliteti",
+      "environment": "Mjedisi",
+      "education": "Arsimi",
+      "culture": "Kultura",
+      "social": "Punë sociale",
+      "urbanism": "Urbanistika",
+      "health": "Shëndetësia",
+      "other": "Tjetër"
+    },
+    "proposalStatuses": {
+      "submitted": "Dorëzuar",
+      "under_review": "Në shqyrtim",
+      "needs_info": "Mungon informacioni",
+      "approved": "Miratuar",
+      "rejected": "Refuzuar",
+      "published": "Publikuar"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "I realizueshëm",
+      "conditional": "I realizueshëm me kushte",
+      "infeasible": "I parealizueshëm"
+    },
+    "assessmentEligibilities": {
+      "eligible": "I përshtatshëm",
+      "ineligible": "I papërshtatshëm"
+    },
+    "assessmentDecisions": {
+      "approve": "Rekomando miratimin",
+      "reject": "Rekomando refuzimin",
+      "request_info": "Kërko më shumë informacion"
+    },
+    "voting": {
+      "title": "Votimi",
+      "disabled": "Bashkia nuk e ka aktivizuar ende votimin e verifikuar të qytetarëve, kështu që në këtë cikël ende nuk mund të jepet votë.",
+      "notOpen": "Votimi nuk është i hapur për këtë cikël.",
+      "approvalHint": "Zgjidhni deri në {limit, number} propozime. Çdo miratim llogaritet si një votë.",
+      "limitReached": "Keni zgjedhur maksimumin prej {limit, number} propozimesh.",
+      "submit": "Jep votën",
+      "submitting": "Po dërgohet…",
+      "chooseAtLeastOne": "Zgjidhni të paktën një propozim.",
+      "receipt": "Ruajeni këtë kupon. Shfaqet vetëm një herë: {receipt}",
+      "duplicate": "Për këtë votues tashmë është dhënë një votë në këtë cikël.",
+      "sessionExpired": "Sesioni i votimit skadoi. Filloni përsëri.",
+      "rateLimited": "Shumë përpjekje. Provoni përsëri pas një minute.",
+      "failed": "Vota nuk mund të jepej. Provoni përsëri."
+    }
+  },
+  "proposals": {
+    "title": "Propozimet e qytetarëve",
+    "body": "Idetë e dërguara nga qytetarët për këtë cikël buxhetor. Propozimet bëhen publike vetëm pas shqyrtimit komunal.",
+    "formTitle": "Dërgo një propozim",
+    "descriptionLabel": "Përshkrimi",
+    "submit": "Dërgo propozimin",
+    "submitting": "Po dërgohet…",
+    "confirmationTitle": "Propozimi u prit",
+    "confirmation": "Komuna do ta shqyrtojë përpara publikimit. Ruani këtë referencë: {reference}",
+    "rateLimited": "Shumë dërgime. Provoni përsëri pas një minute.",
+    "failed": "Propozimi nuk mund të dërgohej. Provoni përsëri.",
+    "publishedTitle": "Propozimet e publikuara",
+    "empty": "Nuk është publikuar ende asnjë propozim për këtë cikël.",
+    "backToCycle": "Kthehu te cikli buxhetor",
+    "mapLink": "Shiko në hartë",
+    "submittedAt": "Dorëzuar",
+    "estimatedCost": "Kostoja e vlerësuar"
+  },
+  "review": {
+    "title": "Komisioni i vlerësimit të propozimeve",
+    "body": "Vlerësoni propozimet e qytetarëve, rishikoni tekstin e tyre publik dhe kalojini nëpër vlerësimin teknik.",
+    "empty": "Nuk është dorëzuar ende asnjë propozim.",
+    "noPermission": "Nuk keni leje për të vlerësuar propozime.",
+    "revised": "Rishikuar nga bashkia",
+    "revisedNotice": "Bashkia e rishikoi këtë tekst. Paraqitja origjinale e qytetarit mbetet e regjistruar.",
+    "assessTitle": "Vlerësim teknik",
+    "feasibility": "Realizueshmëria",
+    "eligibility": "Përshtatshmëria",
+    "decision": "Vendimi",
+    "recordAssessment": "Regjistro vlerësimin",
+    "failed": "Veprimi nuk mundi të përfundojë.",
+    "documentId": "Identifikuesi i dokumentit",
+    "linkDocument": "Lidh dokumentin",
+    "reason": "Arsyeja",
+    "conflict": "Ky propozim ka ndryshuar ndërkohë. Ringarkoni faqen.",
+    "reviseTitle": "Rishiko tekstin publik",
+    "saveRevision": "Ruaj rishikimin",
+    "history": "Historiku i vlerësimeve",
+    "revisionHistory": "Historiku i rishikimeve",
+    "costInEuros": "Shuma në euro"
+  },
+  "results": {
+    "title": "Rezultatet e buxhetit",
+    "body": "Llogaritni shpërndarjen nga votat e hedhura dhe publikoni rezultatet.",
+    "empty": "Ende nuk është krijuar asnjë cikël buxhetor.",
+    "noPermission": "Nuk keni leje për të menaxhuar rezultatet e buxhetit.",
+    "compute": "Llogarit rezultatet",
+    "published": "Rezultatet u publikuan.",
+    "selected": "Financuar",
+    "notSelected": "Pa financim",
+    "noCost": "Pa vlerësim të kostos",
+    "votes": "Vota",
+    "ballots": "Vota të hedhura",
+    "totalAllocated": "Shuma e ndarë",
+    "noSnapshot": "Ende nuk janë llogaritur rezultate për këtë cikël.",
+    "conflict": "Ky cikël ka ndryshuar ndërkohë. Ringarkoni faqen.",
+    "failed": "Veprimi nuk mund të përfundonte."
+  },
+  "assemblies": {
+    "title": "Kuvendet bashkiake",
+    "body": "Mbledhje të publikuara, rend dite dhe rezultate të regjistruara.",
+    "empty": "Aktualisht nuk është publikuar asnjë mbledhje.",
+    "manageTitle": "Menaxhimi i mbledhjeve",
+    "manageBody": "Krijoni mbledhje dhe regjistroni rezultatet e tyre zyrtare. Qytetarët shohin vetëm mbledhjet e publikuara.",
+    "noPermission": "Nuk keni leje për të menaxhuar mbledhjet.",
+    "createMeetingTitle": "Mbledhje e re",
+    "createMeeting": "Krijo mbledhjen",
+    "description": "Përshkrimi",
+    "minutesDocumentId": "ID-ja e dokumentit të procesverbalit (opsionale)",
+    "minutes": "Procesverbal",
+    "agendaTitle": "Rendi i ditës",
+    "addAgendaItemTitle": "Shto pikë të rendit të ditës",
+    "agendaItemTitle": "Titulli i pikës",
+    "position": "Pozicioni",
+    "emptyAgenda": "Kjo mbledhje ende nuk ka pika të rendit të ditës.",
+    "addMotionTitle": "Shto mocion",
+    "motionText": "Teksti i mocionit",
+    "motionsTitle": "Mocionet",
+    "recordVoteTitle": "Regjistro rezultatin e votimit",
+    "outcome": "Rezultati",
+    "votesFor": "Vota pro",
+    "votesAgainst": "Vota kundër",
+    "abstentions": "Abstenimet",
+    "recordVote": "Regjistro rezultatin",
+    "notPublished": "Ende nuk është publikuar",
+    "votesSummary": "{votesFor, number} pro · {votesAgainst, number} kundër · {abstentions, number} abstenime",
+    "failed": "Veprimi nuk u përfundua. Provoni përsëri.",
+    "conflict": "Kjo regjistrim u ndryshua nga dikush tjetër. Faqja u rifreskua.",
+    "types": {
+      "ordinary": "Seancë e zakonshme",
+      "extraordinary": "Seancë e jashtëzakonshme",
+      "council": "Mbledhje këshilli"
+    },
+    "statuses": {
+      "draft": "Draft",
+      "scheduled": "E planifikuar",
+      "published": "E publikuar",
+      "completed": "E përfunduar",
+      "archived": "E arkivuar"
+    },
+    "motionStatuses": {
+      "draft": "Draft",
+      "submitted": "Paraqitur",
+      "approved": "Miratuar",
+      "rejected": "Refuzuar",
+      "withdrawn": "Tërhequr"
+    },
+    "voteOutcomes": {
+      "approved": "Miratuar",
+      "rejected": "Refuzuar",
+      "abstained": "Abstenim"
+    },
+    "agendaItemStatuses": {
+      "pending": "Në pritje",
+      "discussed": "Diskutuar",
+      "decided": "Vendosur",
+      "withdrawn": "Tërhequr"
     }
   }
 }

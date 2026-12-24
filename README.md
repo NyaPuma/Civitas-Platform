@@ -16,6 +16,7 @@ services.
 | `apps/geospatial` | Tenant-scoped layers, features, viewport queries, vector tiles, imports | 4005 |
 | `apps/content` | Public content bounded context: municipal notices, events and the public read projection | 4006 |
 | `apps/documents` | Document and media metadata, streamed uploads, scoped signed URLs | 4007 |
+| `apps/participation` | Participatory budget cycles, anonymous moderated proposals, technical evaluation, assembly records; ballot infrastructure present but public voting disabled (no verified citizen identity provider) | 4008 |
 
 Shared packages: `@civitas/contracts` (versioned schemas), `@civitas/tenancy`
 (tenant context and rooms), `@civitas/db` (pool, RLS transactions,
@@ -90,6 +91,13 @@ dependency updates, security reporting) is documented in
   the one-time PostGIS provision), seeded tenants, branding, Civic Record and
   live-map coverage, axe and visual regression, and the machine-translation
   caveat.
+- [Participation and assembly](docs/architecture/participation.md): service
+  boundary, cycle/proposal lifecycles, the (disabled) voter identity
+  boundary, greedy allocation, assembly aggregate records, realtime/audit
+  events and limitations (public voting disabled, no receipt deletion job
+  yet, EUR formatting).
+- [Participation permissions](docs/architecture/permissions-participation.md):
+  the five permissions, the role matrix and the routes each one gates.
 
 ## Principles
 

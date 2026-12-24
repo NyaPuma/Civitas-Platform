@@ -161,8 +161,8 @@ Transformar a Civitas numa **plataforma municipal multi-inquilino completa**, ca
 |---|---|---|---|---|
 | Registo de auditoria interno | ✅ Disponível | P0 | H1 | Eventos persistidos e consultáveis por administradores |
 | Portal da Transparência Municipal | 📋 Planeado | P0 | H2 | Orçamento, execução, dívida, contratos públicos, subsídios e RH agregados |
-| Atas, Ordens do Dia e Deliberações (CM / AM) | 📋 Planeado | P0 | H2 | Reuniões de Câmara e Assembleia Municipal com vídeo, votações e documentos |
-| Orçamento Participativo | 📋 Planeado | P1 | H3 | Submissão de propostas, validação técnica, votação segura e rastreio de obras |
+| Atas, Ordens do Dia e Deliberações (CM / AM) | ✅ Disponível | P0 | H2 | Reuniões, ordem do dia, moções com histórico de versões e registo oficial agregado de votação (sem chamada nominal por membro; vídeo continua planeado) |
+| Orçamento Participativo | ✅ Disponível | P1 | H3 | Ciclos, submissão anónima de propostas, validação técnica, alocação orçamental determinística e resultados publicados; **votação digital pública desativada** até existir provedor de identidade de cidadão verificado (sem provedor em produção, nenhuma votação legal é conduzida pelo produto) |
 | Consultas Públicas e Debates | 📋 Planeado | P1 | H3 | Comentários associados a documentos/mapas (ex.: revisão do PDM) com moderação |
 | Portal de Dados Abertos (DCAT-AP / CKAN) | 📋 Planeado | P1 | H3 | Conjuntos de dados em CSV/JSON/GeoJSON, licença aberta, API e metadados |
 | Indicadores de Desempenho (KPIs / ODS ONU) | 📋 Planeado | P2 | H3 | Metas anuais, evolução trimestral e alinhamento com ODS / Plano Municipal |

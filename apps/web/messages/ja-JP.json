@@ -96,7 +96,10 @@
     "alerts": "警報",
     "roads": "道路",
     "suggest": "問題を報告",
-    "services": "サービス"
+    "services": "サービス",
+    "participation": "参加",
+    "assemblies": "会議",
+    "assembliesManage": "会議を管理"
   },
   "home": {
     "unknownMunicipalityHint": "このアドレスはどの自治体にも紐付けられていません。URL を確認するか、自治体の管理者に連絡してください。",
@@ -726,6 +729,188 @@
         "title": "財政、税、地域経済",
         "summary": "地方税と手数料、公共調達、企業支援、地域商業。"
       }
+    }
+  },
+  "participation": {
+    "title": "参加型予算",
+    "body": "市民の提案と投票に開かれた、公開済みの予算サイクル。",
+    "empty": "現在、参加型予算のサイクルは公開されていません。",
+    "submissionWindow": "提案",
+    "votingWindow": "投票",
+    "budget": "予算",
+    "statuses": {
+      "draft": "下書き",
+      "submission": "提案受付中",
+      "review": "審査中",
+      "voting": "投票受付中",
+      "closed": "投票終了",
+      "published": "結果公開済み"
+    },
+    "proposalCategories": {
+      "mobility": "モビリティ",
+      "environment": "環境",
+      "education": "教育",
+      "culture": "文化",
+      "social": "社会福祉",
+      "urbanism": "都市計画",
+      "health": "健康",
+      "other": "その他"
+    },
+    "proposalStatuses": {
+      "submitted": "提出済み",
+      "under_review": "審査中",
+      "needs_info": "情報不足",
+      "approved": "承認済み",
+      "rejected": "却下",
+      "published": "公開済み"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "実現可能",
+      "conditional": "条件付きで実現可能",
+      "infeasible": "実現不可能"
+    },
+    "assessmentEligibilities": {
+      "eligible": "対象",
+      "ineligible": "対象外"
+    },
+    "assessmentDecisions": {
+      "approve": "承認を推奨",
+      "reject": "却下を推奨",
+      "request_info": "追加情報を求める"
+    },
+    "voting": {
+      "title": "投票",
+      "disabled": "自治体は本人確認済みの市民投票をまだ有効にしていないため、このサイクルではまだ投票できません。",
+      "notOpen": "このサイクルの投票は開始されていません。",
+      "approvalHint": "最大 {limit, number} 件の提案を選択できます。承認1件が1票として数えられます。",
+      "limitReached": "上限の {limit, number} 件を選択しました。",
+      "submit": "投票する",
+      "submitting": "送信中…",
+      "chooseAtLeastOne": "少なくとも1件の提案を選択してください。",
+      "receipt": "この控えは一度しか表示されません。大切に保管してください: {receipt}",
+      "duplicate": "この有権者はこのサイクルですでに投票済みです。",
+      "sessionExpired": "投票セッションの有効期限が切れました。もう一度やり直してください。",
+      "rateLimited": "試行が多すぎます。1分後にもう一度お試しください。",
+      "failed": "投票できませんでした。もう一度お試しください。"
+    }
+  },
+  "proposals": {
+    "title": "市民の提案",
+    "body": "この予算サイクルに向けた市民のアイデア。提案は市の審査後にのみ公開されます。",
+    "formTitle": "提案を提出",
+    "descriptionLabel": "説明",
+    "submit": "提案を提出",
+    "submitting": "送信中…",
+    "confirmationTitle": "提案を受け付けました",
+    "confirmation": "市が公開前に審査します。この参照番号を保管してください: {reference}",
+    "rateLimited": "送信が多すぎます。1分後にもう一度お試しください。",
+    "failed": "提案を送信できませんでした。もう一度お試しください。",
+    "publishedTitle": "公開された提案",
+    "empty": "このサイクルではまだ提案が公開されていません。",
+    "backToCycle": "予算サイクルに戻る",
+    "mapLink": "地図で見る",
+    "submittedAt": "提出済み",
+    "estimatedCost": "推定費用"
+  },
+  "review": {
+    "title": "提案審査会",
+    "body": "市民提案を評価し、公開文を修正し、技術審査に通します。",
+    "empty": "まだ提案は提出されていません。",
+    "noPermission": "提案を審査する権限がありません。",
+    "revised": "市による修正済み",
+    "revisedNotice": "市がこの文を修正しました。市民の元の提出内容は記録に残ります。",
+    "assessTitle": "技術評価",
+    "feasibility": "実現可能性",
+    "eligibility": "対象資格",
+    "decision": "決定",
+    "recordAssessment": "評価を記録",
+    "failed": "操作を完了できませんでした。",
+    "documentId": "文書識別子",
+    "linkDocument": "文書を関連付け",
+    "reason": "理由",
+    "conflict": "この提案はその間に変更されました。ページを再読み込みしてください。",
+    "reviseTitle": "公開文を修正",
+    "saveRevision": "修正を保存",
+    "history": "評価履歴",
+    "revisionHistory": "修正履歴",
+    "costInEuros": "金額（ユーロ）"
+  },
+  "results": {
+    "title": "予算結果",
+    "body": "投じられた票から配分を計算し、結果を公開します。",
+    "empty": "予算サイクルはまだ作成されていません。",
+    "noPermission": "予算結果を管理する権限がありません。",
+    "compute": "結果を計算",
+    "published": "結果が公開されました。",
+    "selected": "資金調達済み",
+    "notSelected": "未資金調達",
+    "noCost": "コスト見積もりなし",
+    "votes": "票数",
+    "ballots": "投じられた票",
+    "totalAllocated": "配分額",
+    "noSnapshot": "このサイクルの結果はまだ計算されていません。",
+    "conflict": "このサイクルはその間に変更されました。ページを再読み込みしてください。",
+    "failed": "操作を完了できませんでした。"
+  },
+  "assemblies": {
+    "title": "議会会議",
+    "body": "公開された会議、議事日程、記録された結果。",
+    "empty": "現在、公開されている会議はありません。",
+    "manageTitle": "会議の管理",
+    "manageBody": "会議を作成し、公式結果を記録します。市民に公開されるのは公開済みの会議のみです。",
+    "noPermission": "会議を管理する権限がありません。",
+    "createMeetingTitle": "新しい会議",
+    "createMeeting": "会議を作成",
+    "description": "説明",
+    "minutesDocumentId": "議事録文書ID（任意）",
+    "minutes": "議事録",
+    "agendaTitle": "議事日程",
+    "addAgendaItemTitle": "議題を追加",
+    "agendaItemTitle": "議題のタイトル",
+    "position": "順位",
+    "emptyAgenda": "この会議にはまだ議題がありません。",
+    "addMotionTitle": "動議を追加",
+    "motionText": "動議の文面",
+    "motionsTitle": "動議",
+    "recordVoteTitle": "採決結果を記録",
+    "outcome": "結果",
+    "votesFor": "賛成票",
+    "votesAgainst": "反対票",
+    "abstentions": "棄権票",
+    "recordVote": "結果を記録",
+    "notPublished": "まだ公開されていません",
+    "votesSummary": "賛成 {votesFor, number} · 反対 {votesAgainst, number} · 棄権 {abstentions, number}",
+    "failed": "操作を完了できませんでした。再試行してください。",
+    "conflict": "このレコードは他のユーザーによって変更されました。ページを更新しました。",
+    "types": {
+      "ordinary": "通常会議",
+      "extraordinary": "臨時会議",
+      "council": "評議会会議"
+    },
+    "statuses": {
+      "draft": "下書き",
+      "scheduled": "予定済み",
+      "published": "公開済み",
+      "completed": "完了",
+      "archived": "アーカイブ済み"
+    },
+    "motionStatuses": {
+      "draft": "下書き",
+      "submitted": "提出済み",
+      "approved": "可決",
+      "rejected": "否決",
+      "withdrawn": "取下げ済み"
+    },
+    "voteOutcomes": {
+      "approved": "可決",
+      "rejected": "否決",
+      "abstained": "棄権"
+    },
+    "agendaItemStatuses": {
+      "pending": "保留中",
+      "discussed": "審議済み",
+      "decided": "決定済み",
+      "withdrawn": "取下げ済み"
     }
   }
 }

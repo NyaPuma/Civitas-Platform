@@ -96,7 +96,10 @@
     "alerts": "Waarschuwingen",
     "roads": "Wegen",
     "suggest": "Probleem melden",
-    "services": "Diensten"
+    "services": "Diensten",
+    "participation": "Participatie",
+    "assemblies": "Vergaderingen",
+    "assembliesManage": "Vergaderingen beheren"
   },
   "home": {
     "unknownMunicipalityHint": "Dit adres is niet gekoppeld aan een gemeente. Controleer de URL of neem contact op met uw gemeentelijke beheerder.",
@@ -726,6 +729,188 @@
         "title": "Financiën, belastingen en lokale economie",
         "summary": "Lokale belastingen en heffingen, aanbestedingen, ondernemerssteun en lokale handel."
       }
+    }
+  },
+  "participation": {
+    "title": "Participatieve begroting",
+    "body": "Gepubliceerde begrotingsrondes, open voor voorstellen en stemmen van inwoners.",
+    "empty": "Er is momenteel geen ronde van de participatieve begroting gepubliceerd.",
+    "submissionWindow": "Voorstellen",
+    "votingWindow": "Stemming",
+    "budget": "Begroting",
+    "statuses": {
+      "draft": "Concept",
+      "submission": "Voorstellen open",
+      "review": "In beoordeling",
+      "voting": "Stemming open",
+      "closed": "Stemming gesloten",
+      "published": "Resultaten gepubliceerd"
+    },
+    "proposalCategories": {
+      "mobility": "Mobiliteit",
+      "environment": "Milieu",
+      "education": "Onderwijs",
+      "culture": "Cultuur",
+      "social": "Sociaal werk",
+      "urbanism": "Stedenbouw",
+      "health": "Gezondheid",
+      "other": "Overig"
+    },
+    "proposalStatuses": {
+      "submitted": "Ingediend",
+      "under_review": "In beoordeling",
+      "needs_info": "Informatie nodig",
+      "approved": "Goedgekeurd",
+      "rejected": "Afgewezen",
+      "published": "Gepubliceerd"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Haalbaar",
+      "conditional": "Haalbaar onder voorwaarden",
+      "infeasible": "Niet haalbaar"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Geschikt",
+      "ineligible": "Niet geschikt"
+    },
+    "assessmentDecisions": {
+      "approve": "Goedkeuring aanbevelen",
+      "reject": "Afwijzing aanbevelen",
+      "request_info": "Meer informatie vragen"
+    },
+    "voting": {
+      "title": "Stemmen",
+      "disabled": "De gemeente heeft geverifieerd stemmen door burgers nog niet ingeschakeld, dus in deze ronde kan nog geen stem worden uitgebracht.",
+      "notOpen": "Stemmen is niet geopend voor deze ronde.",
+      "approvalHint": "Selecteer maximaal {limit, number} voorstellen. Elke goedkeuring telt als één stem.",
+      "limitReached": "Je hebt het maximum van {limit, number} voorstellen geselecteerd.",
+      "submit": "Stem uitbrengen",
+      "submitting": "Bezig…",
+      "chooseAtLeastOne": "Selecteer ten minste één voorstel.",
+      "receipt": "Bewaar dit bewijs. Het wordt maar één keer getoond: {receipt}",
+      "duplicate": "Voor deze kiezer is in deze ronde al een stem uitgebracht.",
+      "sessionExpired": "De stemsessie is verlopen. Begin opnieuw.",
+      "rateLimited": "Te veel pogingen. Probeer het over een minuut opnieuw.",
+      "failed": "De stem kon niet worden uitgebracht. Probeer het opnieuw."
+    }
+  },
+  "proposals": {
+    "title": "Burgervoorstellen",
+    "body": "Ideeën van burgers voor deze begrotingsronde. Voorstellen worden pas openbaar na gemeentelijke beoordeling.",
+    "formTitle": "Een voorstel indienen",
+    "descriptionLabel": "Beschrijving",
+    "submit": "Voorstel indienen",
+    "submitting": "Verzenden…",
+    "confirmationTitle": "Voorstel ontvangen",
+    "confirmation": "De gemeente beoordeelt het voor publicatie. Bewaar deze referentie: {reference}",
+    "rateLimited": "Te veel inzendingen. Probeer het over een minuut opnieuw.",
+    "failed": "Het voorstel kon niet worden verzonden. Probeer het opnieuw.",
+    "publishedTitle": "Gepubliceerde voorstellen",
+    "empty": "Voor deze ronde is nog geen voorstel gepubliceerd.",
+    "backToCycle": "Terug naar de begrotingsronde",
+    "mapLink": "Bekijk op de kaart",
+    "submittedAt": "Ingediend",
+    "estimatedCost": "Geraamde kosten"
+  },
+  "review": {
+    "title": "Beoordelingscommissie voor voorstellen",
+    "body": "Beoordeel burgervoorstellen, herzie hun openbare tekst en begeleid ze door de technische beoordeling.",
+    "empty": "Er is nog geen voorstel ingediend.",
+    "noPermission": "Je hebt geen toestemming om voorstellen te beoordelen.",
+    "revised": "Herzien door de gemeente",
+    "revisedNotice": "De gemeente heeft deze tekst herzien. De oorspronkelijke inzending van de burger blijft geregistreerd.",
+    "assessTitle": "Technische beoordeling",
+    "feasibility": "Haalbaarheid",
+    "eligibility": "Geschiktheid",
+    "decision": "Beslissing",
+    "recordAssessment": "Beoordeling vastleggen",
+    "failed": "De actie kon niet worden voltooid.",
+    "documentId": "Documentidentificatie",
+    "linkDocument": "Document koppelen",
+    "reason": "Reden",
+    "conflict": "Dit voorstel is intussen gewijzigd. Herlaad de pagina.",
+    "reviseTitle": "Openbare tekst herzien",
+    "saveRevision": "Herziening opslaan",
+    "history": "Beoordelingsgeschiedenis",
+    "revisionHistory": "Herzieningsgeschiedenis",
+    "costInEuros": "Bedrag in euro"
+  },
+  "results": {
+    "title": "Begrotingsresultaten",
+    "body": "Bereken de toewijzing uit de uitgebrachte stemmen en publiceer de resultaten.",
+    "empty": "Er is nog geen begrotingscyclus aangemaakt.",
+    "noPermission": "U heeft geen toestemming om begrotingsresultaten te beheren.",
+    "compute": "Resultaten berekenen",
+    "published": "Resultaten gepubliceerd.",
+    "selected": "Gefinancierd",
+    "notSelected": "Niet gefinancierd",
+    "noCost": "Geen kostenschatting",
+    "votes": "Stemmen",
+    "ballots": "Uitgebrachte stemmen",
+    "totalAllocated": "Toegewezen bedrag",
+    "noSnapshot": "Er zijn voor deze cyclus nog geen resultaten berekend.",
+    "conflict": "Deze cyclus is tussentijds gewijzigd. Herlaad de pagina.",
+    "failed": "De actie kon niet worden voltooid."
+  },
+  "assemblies": {
+    "title": "Gemeentevergaderingen",
+    "body": "Gepubliceerde vergaderingen, agenda's en vastgelegde uitkomsten.",
+    "empty": "Er is momenteel geen vergadering gepubliceerd.",
+    "manageTitle": "Vergaderbeheer",
+    "manageBody": "Maak vergaderingen aan en leg hun officiële uitkomsten vast. Alleen gepubliceerde vergaderingen zijn zichtbaar voor burgers.",
+    "noPermission": "U hebt geen toestemming om vergaderingen te beheren.",
+    "createMeetingTitle": "Nieuwe vergadering",
+    "createMeeting": "Vergadering aanmaken",
+    "description": "Beschrijving",
+    "minutesDocumentId": "Document-ID van de notulen (optioneel)",
+    "minutes": "Notulen",
+    "agendaTitle": "Agenda",
+    "addAgendaItemTitle": "Agendapunt toevoegen",
+    "agendaItemTitle": "Titel agendapunt",
+    "position": "Positie",
+    "emptyAgenda": "Deze vergadering heeft nog geen agendapunten.",
+    "addMotionTitle": "Motie toevoegen",
+    "motionText": "Tekst van de motie",
+    "motionsTitle": "Moties",
+    "recordVoteTitle": "Stemuitkomst vastleggen",
+    "outcome": "Uitkomst",
+    "votesFor": "Stemmen voor",
+    "votesAgainst": "Stemmen tegen",
+    "abstentions": "Onthoudingen",
+    "recordVote": "Uitkomst vastleggen",
+    "notPublished": "Nog niet gepubliceerd",
+    "votesSummary": "{votesFor, number} voor · {votesAgainst, number} tegen · {abstentions, number} onthoudingen",
+    "failed": "De actie kon niet worden voltooid. Probeer het opnieuw.",
+    "conflict": "Dit record is door iemand anders gewijzigd. De pagina is vernieuwd.",
+    "types": {
+      "ordinary": "Gewone vergadering",
+      "extraordinary": "Buitengewone vergadering",
+      "council": "Raadsvergadering"
+    },
+    "statuses": {
+      "draft": "Concept",
+      "scheduled": "Gepland",
+      "published": "Gepubliceerd",
+      "completed": "Afgerond",
+      "archived": "Gearchiveerd"
+    },
+    "motionStatuses": {
+      "draft": "Concept",
+      "submitted": "Ingediend",
+      "approved": "Aangenomen",
+      "rejected": "Verworpen",
+      "withdrawn": "Ingetrokken"
+    },
+    "voteOutcomes": {
+      "approved": "Aangenomen",
+      "rejected": "Verworpen",
+      "abstained": "Onthouding"
+    },
+    "agendaItemStatuses": {
+      "pending": "In afwachting",
+      "discussed": "Besproken",
+      "decided": "Besloten",
+      "withdrawn": "Ingetrokken"
     }
   }
 }

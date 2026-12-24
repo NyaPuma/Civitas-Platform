@@ -96,7 +96,10 @@
     "alerts": "Riasztások",
     "roads": "Utak",
     "suggest": "Hiba bejelentése",
-    "services": "Szolgáltatások"
+    "services": "Szolgáltatások",
+    "participation": "Részvétel",
+    "assemblies": "Közgyűlések",
+    "assembliesManage": "Közgyűlések kezelése"
   },
   "home": {
     "unknownMunicipalityHint": "Ez a cím nincs önkormányzathoz társítva. Ellenőrizze az URL-t, vagy forduljon az önkormányzati adminisztrátorhoz.",
@@ -726,6 +729,188 @@
         "title": "Pénzügyek, adók és helyi gazdaság",
         "summary": "Helyi adók és díjak, közbeszerzés, vállalkozástámogatás és helyi kereskedelem."
       }
+    }
+  },
+  "participation": {
+    "title": "Részvételi költségvetés",
+    "body": "Közzétett költségvetési ciklusok, nyitva a lakossági javaslatok és szavazatok előtt.",
+    "empty": "Jelenleg nincs közzétett részvételi költségvetési ciklus.",
+    "submissionWindow": "Javaslatok",
+    "votingWindow": "Szavazás",
+    "budget": "Költségvetés",
+    "statuses": {
+      "draft": "Piszkozat",
+      "submission": "Javaslatok nyitva",
+      "review": "Értékelés alatt",
+      "voting": "Szavazás nyitva",
+      "closed": "Szavazás lezárva",
+      "published": "Eredmények közzétéve"
+    },
+    "proposalCategories": {
+      "mobility": "Mobilitás",
+      "environment": "Környezet",
+      "education": "Oktatás",
+      "culture": "Kultúra",
+      "social": "Szociális terület",
+      "urbanism": "Várostervezés",
+      "health": "Egészségügy",
+      "other": "Egyéb"
+    },
+    "proposalStatuses": {
+      "submitted": "Beküldve",
+      "under_review": "Vizsgálat alatt",
+      "needs_info": "Hiányzó információ",
+      "approved": "Jóváhagyva",
+      "rejected": "Elutasítva",
+      "published": "Közzétéve"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Megvalósítható",
+      "conditional": "Feltételekkel megvalósítható",
+      "infeasible": "Nem megvalósítható"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Jogosult",
+      "ineligible": "Nem jogosult"
+    },
+    "assessmentDecisions": {
+      "approve": "Javasoljon jóváhagyást",
+      "reject": "Javasoljon elutasítást",
+      "request_info": "Kérjen további információt"
+    },
+    "voting": {
+      "title": "Szavazás",
+      "disabled": "Az önkormányzat még nem kapcsolta be az ellenőrzött állampolgári szavazást, ezért ebben a ciklusban még nem lehet szavazatot leadni.",
+      "notOpen": "A szavazás ebben a ciklusban nem nyitott.",
+      "approvalHint": "Legfeljebb {limit, number} javaslatot válasszon ki. Minden jóváhagyás egy szavazatnak számít.",
+      "limitReached": "Elérte a {limit, number} javaslat maximumát.",
+      "submit": "Szavazat leadása",
+      "submitting": "Küldés…",
+      "chooseAtLeastOne": "Válasszon ki legalább egy javaslatot.",
+      "receipt": "Őrizze meg ezt a bizonylatot. Csak egyszer jelenik meg: {receipt}",
+      "duplicate": "Ebben a ciklusban már leadtak szavazatot ehhez a választóhoz.",
+      "sessionExpired": "A szavazási munkamenet lejárt. Kezdje újra.",
+      "rateLimited": "Túl sok kísérlet. Próbálja újra egy perc múlva.",
+      "failed": "A szavazatot nem sikerült leadni. Próbálja újra."
+    }
+  },
+  "proposals": {
+    "title": "Lakossági javaslatok",
+    "body": "A lakosok ötletei ehhez a költségvetési ciklushoz. A javaslatok csak az önkormányzati vizsgálat után válnak nyilvánossá.",
+    "formTitle": "Javaslat beküldése",
+    "descriptionLabel": "Leírás",
+    "submit": "Javaslat beküldése",
+    "submitting": "Beküldés…",
+    "confirmationTitle": "Javaslat beérkezett",
+    "confirmation": "Az önkormányzat a közzététel előtt megvizsgálja. Őrizze meg ezt a hivatkozást: {reference}",
+    "rateLimited": "Túl sok beküldés. Próbálja újra egy perc múlva.",
+    "failed": "A javaslatot nem sikerült beküldeni. Próbálja újra.",
+    "publishedTitle": "Közzétett javaslatok",
+    "empty": "Ehhez a ciklushoz még nem tettek közzé javaslatot.",
+    "backToCycle": "Vissza a költségvetési ciklushoz",
+    "mapLink": "Megtekintés a térképen",
+    "submittedAt": "Beküldve",
+    "estimatedCost": "Becsült költség"
+  },
+  "review": {
+    "title": "Javaslatértékelő testület",
+    "body": "Értékelje a polgári javaslatokat, szerkessze nyilvános szövegüket, és vezesse végig őket a szakmai értékelésen.",
+    "empty": "Még nem nyújtottak be javaslatot.",
+    "noPermission": "Nincs jogosultsága javaslatok értékeléséhez.",
+    "revised": "Az önkormányzat által átdolgozva",
+    "revisedNotice": "Az önkormányzat átdolgozta ezt a szöveget. A polgár eredeti beküldése továbbra is nyilvántartva marad.",
+    "assessTitle": "Szakmai értékelés",
+    "feasibility": "Megvalósíthatóság",
+    "eligibility": "Jogosultság",
+    "decision": "Döntés",
+    "recordAssessment": "Értékelés rögzítése",
+    "failed": "A műveletet nem sikerült végrehajtani.",
+    "documentId": "Dokumentumazonosító",
+    "linkDocument": "Dokumentum hozzárendelése",
+    "reason": "Indok",
+    "conflict": "A javaslat közben megváltozott. Töltse újra az oldalt.",
+    "reviseTitle": "Nyilvános szöveg átdolgozása",
+    "saveRevision": "Módosítás mentése",
+    "history": "Értékelési előzmények",
+    "revisionHistory": "Módosítási előzmények",
+    "costInEuros": "Összeg euróban"
+  },
+  "results": {
+    "title": "Költségvetési eredmények",
+    "body": "Számítsa ki az elosztást a leadott szavazatokból, és tegye közzé az eredményeket.",
+    "empty": "Még nem jött létre költségvetési ciklus.",
+    "noPermission": "Nincs jogosultsága a költségvetési eredmények kezelésére.",
+    "compute": "Eredmények kiszámítása",
+    "published": "Az eredmények közzétételre kerültek.",
+    "selected": "Finanszírozott",
+    "notSelected": "Nem finanszírozott",
+    "noCost": "Nincs költségbecslés",
+    "votes": "Szavazatok",
+    "ballots": "Leadott szavazatok",
+    "totalAllocated": "Kiosztott összeg",
+    "noSnapshot": "Ehhez a ciklushoz még nem számítottak eredményeket.",
+    "conflict": "Ez a ciklus közben megváltozott. Töltse újra az oldalt.",
+    "failed": "A művelet nem fejezhető be."
+  },
+  "assemblies": {
+    "title": "Önkormányzati közgyűlések",
+    "body": "Közzétett ülések, napirendek és rögzített eredmények.",
+    "empty": "Jelenleg nincs közzétett ülés.",
+    "manageTitle": "Ülések kezelése",
+    "manageBody": "Hozzon létre üléseket, és rögzítse hivatalos eredményeiket. Csak a közzétett ülések láthatók a polgárok számára.",
+    "noPermission": "Nincs jogosultsága ülések kezelésére.",
+    "createMeetingTitle": "Új ülés",
+    "createMeeting": "Ülés létrehozása",
+    "description": "Leírás",
+    "minutesDocumentId": "A jegyzőkönyv dokumentumazonosítója (nem kötelező)",
+    "minutes": "Jegyzőkönyv",
+    "agendaTitle": "Napirend",
+    "addAgendaItemTitle": "Napirendi pont hozzáadása",
+    "agendaItemTitle": "Napirendi pont címe",
+    "position": "Sorszám",
+    "emptyAgenda": "Ennek az ülésnek még nincs napirendi pontja.",
+    "addMotionTitle": "Indítvány hozzáadása",
+    "motionText": "Indítvány szövege",
+    "motionsTitle": "Indítványok",
+    "recordVoteTitle": "Szavazás eredményének rögzítése",
+    "outcome": "Eredmény",
+    "votesFor": "Szavazat mellette",
+    "votesAgainst": "Szavazat ellene",
+    "abstentions": "Tartózkodások",
+    "recordVote": "Eredmény rögzítése",
+    "notPublished": "Még nincs közzétéve",
+    "votesSummary": "{votesFor, number} mellette · {votesAgainst, number} ellene · {abstentions, number} tartózkodás",
+    "failed": "A művelet nem fejeződött be. Próbálja újra.",
+    "conflict": "Ezt a bejegyzést más módosította. Az oldal frissült.",
+    "types": {
+      "ordinary": "Rendes ülés",
+      "extraordinary": "Rendkívüli ülés",
+      "council": "Tanácsülés"
+    },
+    "statuses": {
+      "draft": "Piszkozat",
+      "scheduled": "Ütemezve",
+      "published": "Közzétéve",
+      "completed": "Befejezve",
+      "archived": "Archiválva"
+    },
+    "motionStatuses": {
+      "draft": "Piszkozat",
+      "submitted": "Bennyújtva",
+      "approved": "Elfogadva",
+      "rejected": "Elutasítva",
+      "withdrawn": "Visszavonva"
+    },
+    "voteOutcomes": {
+      "approved": "Elfogadva",
+      "rejected": "Elutasítva",
+      "abstained": "Tartózkodás"
+    },
+    "agendaItemStatuses": {
+      "pending": "Függőben",
+      "discussed": "Megtárgyalva",
+      "decided": "Elbírálva",
+      "withdrawn": "Visszavonva"
     }
   }
 }

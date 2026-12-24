@@ -1,6 +1,14 @@
 export const ROLES = ["tenant_admin", "operator", "viewer"] as const;
 export type Role = (typeof ROLES)[number];
 
+export const PARTICIPATION_PERMISSIONS = [
+  "participation:read",
+  "participation:manage",
+  "participation:review",
+  "participation:publish",
+  "assembly:manage",
+] as const;
+
 export const PERMISSIONS = [
   "incidents:read",
   "incidents:write",
@@ -20,6 +28,7 @@ export const PERMISSIONS = [
   "territorial:read",
   "territorial:write",
   "admin:manage",
+  ...PARTICIPATION_PERMISSIONS,
 ] as const;
 export type Permission = (typeof PERMISSIONS)[number];
 
@@ -43,6 +52,7 @@ const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
     "territorial:read",
     "territorial:write",
     "admin:manage",
+    ...PARTICIPATION_PERMISSIONS,
   ],
   operator: [
     "incidents:read",
@@ -62,8 +72,10 @@ const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
     "risks:write",
     "territorial:read",
     "territorial:write",
+    "participation:read",
+    "participation:review",
   ],
-  viewer: ["incidents:read", "layers:read", "resources:read", "content:read", "documents:read", "support-points:read", "risks:read", "territorial:read"],
+  viewer: ["incidents:read", "layers:read", "resources:read", "content:read", "documents:read", "support-points:read", "risks:read", "territorial:read", "participation:read"],
 };
 
 export function permissionsForRole(role: Role): readonly Permission[] {

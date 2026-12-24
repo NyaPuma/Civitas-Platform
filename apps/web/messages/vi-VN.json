@@ -96,7 +96,10 @@
     "alerts": "Cảnh báo",
     "roads": "Đường bộ",
     "suggest": "Báo cáo sự cố",
-    "services": "Dịch vụ"
+    "services": "Dịch vụ",
+    "participation": "Tham gia",
+    "assemblies": "Các phiên họp",
+    "assembliesManage": "Quản lý phiên họp"
   },
   "home": {
     "unknownMunicipalityHint": "Địa chỉ này không được liên kết với một đô thị. Hãy kiểm tra URL hoặc liên hệ quản trị viên đô thị của bạn.",
@@ -726,6 +729,188 @@
         "title": "Tài chính, thuế và kinh tế địa phương",
         "summary": "Thuế và phí địa phương, mua sắm công, hỗ trợ doanh nghiệp và thương mại địa phương."
       }
+    }
+  },
+  "participation": {
+    "title": "Ngân sách tham gia",
+    "body": "Các chu kỳ ngân sách đã công bố, mở cho đề xuất và bình chọn của người dân.",
+    "empty": "Hiện chưa có chu kỳ ngân sách tham gia nào được công bố.",
+    "submissionWindow": "Đề xuất",
+    "votingWindow": "Bình chọn",
+    "budget": "Ngân sách",
+    "statuses": {
+      "draft": "Bản nháp",
+      "submission": "Đang mở đề xuất",
+      "review": "Đang xem xét",
+      "voting": "Đang mở bình chọn",
+      "closed": "Đã đóng bình chọn",
+      "published": "Đã công bố kết quả"
+    },
+    "proposalCategories": {
+      "mobility": "Di chuyển",
+      "environment": "Môi trường",
+      "education": "Giáo dục",
+      "culture": "Văn hóa",
+      "social": "Công tác xã hội",
+      "urbanism": "Quy hoạch đô thị",
+      "health": "Y tế",
+      "other": "Khác"
+    },
+    "proposalStatuses": {
+      "submitted": "Đã gửi",
+      "under_review": "Đang xem xét",
+      "needs_info": "Thiếu thông tin",
+      "approved": "Đã chấp thuận",
+      "rejected": "Bị từ chối",
+      "published": "Đã công bố"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Khả thi",
+      "conditional": "Khả thi có điều kiện",
+      "infeasible": "Không khả thi"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Hợp lệ",
+      "ineligible": "Không hợp lệ"
+    },
+    "assessmentDecisions": {
+      "approve": "Đề nghị phê duyệt",
+      "reject": "Đề nghị từ chối",
+      "request_info": "Yêu cầu thêm thông tin"
+    },
+    "voting": {
+      "title": "Bỏ phiếu",
+      "disabled": "Chính quyền địa phương chưa bật bỏ phiếu công dân đã xác minh, vì vậy chưa thể bỏ phiếu trong chu kỳ này.",
+      "notOpen": "Chưa mở bỏ phiếu cho chu kỳ này.",
+      "approvalHint": "Chọn tối đa {limit, number} đề xuất. Mỗi lần chấp thuận tính là một phiếu.",
+      "limitReached": "Bạn đã chọn tối đa {limit, number} đề xuất.",
+      "submit": "Bỏ phiếu",
+      "submitting": "Đang gửi…",
+      "chooseAtLeastOne": "Chọn ít nhất một đề xuất.",
+      "receipt": "Hãy giữ biên nhận này. Nó chỉ hiển thị một lần: {receipt}",
+      "duplicate": "Đã có phiếu cho cử tri này trong chu kỳ này.",
+      "sessionExpired": "Phiên bỏ phiếu đã hết hạn. Bắt đầu lại.",
+      "rateLimited": "Quá nhiều lần thử. Thử lại sau một phút.",
+      "failed": "Không thể bỏ phiếu. Thử lại."
+    }
+  },
+  "proposals": {
+    "title": "Đề xuất của người dân",
+    "body": "Ý tưởng do người dân gửi cho chu kỳ ngân sách này. Đề xuất chỉ được công khai sau khi thành phố xem xét.",
+    "formTitle": "Gửi đề xuất",
+    "descriptionLabel": "Mô tả",
+    "submit": "Gửi đề xuất",
+    "submitting": "Đang gửi…",
+    "confirmationTitle": "Đã nhận đề xuất",
+    "confirmation": "Thành phố sẽ xem xét trước khi công bố. Hãy giữ mã tham chiếu này: {reference}",
+    "rateLimited": "Gửi quá nhiều. Thử lại sau một phút.",
+    "failed": "Không thể gửi đề xuất. Hãy thử lại.",
+    "publishedTitle": "Đề xuất đã công bố",
+    "empty": "Chưa có đề xuất nào được công bố cho chu kỳ này.",
+    "backToCycle": "Quay lại chu kỳ ngân sách",
+    "mapLink": "Xem trên bản đồ",
+    "submittedAt": "Đã gửi",
+    "estimatedCost": "Chi phí ước tính"
+  },
+  "review": {
+    "title": "Hội đồng đánh giá đề xuất",
+    "body": "Đánh giá đề xuất của người dân, chỉnh sửa nội dung công khai và đưa qua quy trình thẩm định kỹ thuật.",
+    "empty": "Chưa có đề xuất nào được gửi.",
+    "noPermission": "Bạn không có quyền đánh giá đề xuất.",
+    "revised": "Được chính quyền địa phương chỉnh sửa",
+    "revisedNotice": "Chính quyền địa phương đã chỉnh sửa nội dung này. Hồ sơ gốc của người dân vẫn được lưu giữ.",
+    "assessTitle": "Thẩm định kỹ thuật",
+    "feasibility": "Tính khả thi",
+    "eligibility": "Tính hợp lệ",
+    "decision": "Quyết định",
+    "recordAssessment": "Ghi nhận đánh giá",
+    "failed": "Không thể hoàn tất thao tác.",
+    "documentId": "Mã tài liệu",
+    "linkDocument": "Liên kết tài liệu",
+    "reason": "Lý do",
+    "conflict": "Đề xuất đã thay đổi trong lúc đó. Tải lại trang.",
+    "reviseTitle": "Chỉnh sửa nội dung công khai",
+    "saveRevision": "Lưu chỉnh sửa",
+    "history": "Lịch sử đánh giá",
+    "revisionHistory": "Lịch sử chỉnh sửa",
+    "costInEuros": "Số tiền bằng euro"
+  },
+  "results": {
+    "title": "Kết quả ngân sách",
+    "body": "Tính phân bổ từ các phiếu đã bỏ và công bố kết quả.",
+    "empty": "Chưa tạo chu kỳ ngân sách nào.",
+    "noPermission": "Bạn không có quyền quản lý kết quả ngân sách.",
+    "compute": "Tính kết quả",
+    "published": "Kết quả đã được công bố.",
+    "selected": "Đã tài trợ",
+    "notSelected": "Chưa tài trợ",
+    "noCost": "Không có ước tính chi phí",
+    "votes": "Phiếu bầu",
+    "ballots": "Các phiếu đã bỏ",
+    "totalAllocated": "Số tiền phân bổ",
+    "noSnapshot": "Chưa tính kết quả cho chu kỳ này.",
+    "conflict": "Chu kỳ này đã thay đổi trong lúc chờ. Tải lại trang.",
+    "failed": "Không thể hoàn thành thao tác."
+  },
+  "assemblies": {
+    "title": "Các phiên họp hội đồng",
+    "body": "Các phiên họp đã công bố, chương trình nghị sự và kết quả đã ghi lại.",
+    "empty": "Hiện không có phiên họp nào được công bố.",
+    "manageTitle": "Quản lý phiên họp",
+    "manageBody": "Tạo phiên họp và ghi lại kết quả chính thức. Công dân chỉ thấy các phiên họp đã công bố.",
+    "noPermission": "Bạn không có quyền quản lý các phiên họp.",
+    "createMeetingTitle": "Phiên họp mới",
+    "createMeeting": "Tạo phiên họp",
+    "description": "Mô tả",
+    "minutesDocumentId": "Mã tài liệu biên bản (tùy chọn)",
+    "minutes": "Biên bản",
+    "agendaTitle": "Chương trình nghị sự",
+    "addAgendaItemTitle": "Thêm mục chương trình nghị sự",
+    "agendaItemTitle": "Tiêu đề mục",
+    "position": "Vị trí",
+    "emptyAgenda": "Phiên họp này chưa có mục chương trình nghị sự.",
+    "addMotionTitle": "Thêm kiến nghị",
+    "motionText": "Nội dung kiến nghị",
+    "motionsTitle": "Kiến nghị",
+    "recordVoteTitle": "Ghi lại kết quả bỏ phiếu",
+    "outcome": "Kết quả",
+    "votesFor": "Phiếu thuận",
+    "votesAgainst": "Phiếu chống",
+    "abstentions": "Phiếu trắng",
+    "recordVote": "Ghi lại kết quả",
+    "notPublished": "Chưa công bố",
+    "votesSummary": "{votesFor, number} thuận · {votesAgainst, number} chống · {abstentions, number} trắng",
+    "failed": "Không thể hoàn tất thao tác. Hãy thử lại.",
+    "conflict": "Hồ sơ này đã bị người khác sửa. Trang đã được làm mới.",
+    "types": {
+      "ordinary": "Phiên họp thường kỳ",
+      "extraordinary": "Phiên họp bất thường",
+      "council": "Phiên họp hội đồng"
+    },
+    "statuses": {
+      "draft": "Bản nháp",
+      "scheduled": "Đã lên lịch",
+      "published": "Đã công bố",
+      "completed": "Đã kết thúc",
+      "archived": "Đã lưu trữ"
+    },
+    "motionStatuses": {
+      "draft": "Bản nháp",
+      "submitted": "Đã trình",
+      "approved": "Đã thông qua",
+      "rejected": "Đã bác bỏ",
+      "withdrawn": "Đã rút"
+    },
+    "voteOutcomes": {
+      "approved": "Thông qua",
+      "rejected": "Bác bỏ",
+      "abstained": "Trắng"
+    },
+    "agendaItemStatuses": {
+      "pending": "Đang chờ",
+      "discussed": "Đã thảo luận",
+      "decided": "Đã quyết định",
+      "withdrawn": "Đã rút"
     }
   }
 }

@@ -96,7 +96,10 @@
     "alerts": "Hälytykset",
     "roads": "Tiet",
     "suggest": "Ilmoita ongelmasta",
-    "services": "Palvelut"
+    "services": "Palvelut",
+    "participation": "Osallistuminen",
+    "assemblies": "Kokoukset",
+    "assembliesManage": "Hallitse kokouksia"
   },
   "home": {
     "unknownMunicipalityHint": "Tämä osoite ei ole liitetty kuntaan. Tarkista URL-osoite tai ota yhteyttä kunnan ylläpitäjään.",
@@ -726,6 +729,188 @@
         "title": "Talous, verot ja paikallistalous",
         "summary": "Paikalliset verot ja maksut, hankinnat, yritystuki ja paikallinen kauppa."
       }
+    }
+  },
+  "participation": {
+    "title": "Osallistuva budjetointi",
+    "body": "Julkaistuja budjettikierroksia, avoinna kansalaisten ehdotuksille ja äänille.",
+    "empty": "Osallistuvan budjetoinnin kierrosta ei ole tällä hetkellä julkaistu.",
+    "submissionWindow": "Ehdotukset",
+    "votingWindow": "Äänestys",
+    "budget": "Budjetti",
+    "statuses": {
+      "draft": "Luonnos",
+      "submission": "Ehdotukset avoinna",
+      "review": "Arvioitavana",
+      "voting": "Äänestys avoinna",
+      "closed": "Äänestys päättynyt",
+      "published": "Tulokset julkaistu"
+    },
+    "proposalCategories": {
+      "mobility": "Liikkuvuus",
+      "environment": "Ympäristö",
+      "education": "Koulutus",
+      "culture": "Kulttuuri",
+      "social": "Sosiaalitoimi",
+      "urbanism": "Kaupunkisuunnittelu",
+      "health": "Terveys",
+      "other": "Muu"
+    },
+    "proposalStatuses": {
+      "submitted": "Lähetetty",
+      "under_review": "Käsittelyssä",
+      "needs_info": "Tietoja puuttuu",
+      "approved": "Hyväksytty",
+      "rejected": "Hylätty",
+      "published": "Julkaistu"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Toteutettavissa",
+      "conditional": "Toteutettavissa ehdoin",
+      "infeasible": "Ei toteutettavissa"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Kelpoinen",
+      "ineligible": "Ei kelpoinen"
+    },
+    "assessmentDecisions": {
+      "approve": "Suosittele hyväksymistä",
+      "reject": "Suosittele hylkäämistä",
+      "request_info": "Pyydä lisätietoja"
+    },
+    "voting": {
+      "title": "Äänestys",
+      "disabled": "Kunta ei ole vielä ottanut käyttöön vahvistettua kansalaisäänestystä, joten tässä kierroksessa ei voi vielä äänestää.",
+      "notOpen": "Äänestys ei ole avoinna tässä kierroksessa.",
+      "approvalHint": "Valitse enintään {limit, number} ehdotusta. Jokainen hyväksyntä on yksi ääni.",
+      "limitReached": "Olet valinnut enimmäismäärän {limit, number} ehdotusta.",
+      "submit": "Anna ääni",
+      "submitting": "Lähetetään…",
+      "chooseAtLeastOne": "Valitse vähintään yksi ehdotus.",
+      "receipt": "Säilytä tämä kuitti. Se näytetään vain kerran: {receipt}",
+      "duplicate": "Tälle äänestäjälle on jo annettu ääni tässä kierroksessa.",
+      "sessionExpired": "Äänestysistunto on vanhentunut. Aloita uudelleen.",
+      "rateLimited": "Liian monta yritystä. Yritä uudelleen minuutin kuluttua.",
+      "failed": "Ääntä ei voitu antaa. Yritä uudelleen."
+    }
+  },
+  "proposals": {
+    "title": "Kansalaisehdotukset",
+    "body": "Kansalaisten ideoita tähän budjettikierrokseen. Ehdotukset tulevat julkisiksi vasta kunnan käsittelyn jälkeen.",
+    "formTitle": "Lähetä ehdotus",
+    "descriptionLabel": "Kuvaus",
+    "submit": "Lähetä ehdotus",
+    "submitting": "Lähetetään…",
+    "confirmationTitle": "Ehdotus vastaanotettu",
+    "confirmation": "Kunta käsittelee sen ennen julkaisua. Säilytä tämä viite: {reference}",
+    "rateLimited": "Liian monta lähetystä. Yritä uudelleen minuutin kuluttua.",
+    "failed": "Ehdotusta ei voitu lähettää. Yritä uudelleen.",
+    "publishedTitle": "Julkaistut ehdotukset",
+    "empty": "Tälle kierrokselle ei ole vielä julkaistu yhtään ehdotusta.",
+    "backToCycle": "Takaisin budjettikierrokseen",
+    "mapLink": "Näytä kartalla",
+    "submittedAt": "Lähetetty",
+    "estimatedCost": "Arvioidut kustannukset"
+  },
+  "review": {
+    "title": "Ehdotusten arviointilautakunta",
+    "body": "Arvioi kansalaisten ehdotuksia, tarkista niiden julkinen teksti ja vie ne teknisen arvioinnin läpi.",
+    "empty": "Yhtään ehdotusta ei ole vielä jätetty.",
+    "noPermission": "Sinulla ei ole oikeutta arvioida ehdotuksia.",
+    "revised": "Kunnan tarkistama",
+    "revisedNotice": "Kunta on tarkistanut tämän tekstin. Kansalaisen alkuperäinen ehdotus säilyy kirjattuna.",
+    "assessTitle": "Tekninen arviointi",
+    "feasibility": "Toteutettavuus",
+    "eligibility": "Kelpoisuus",
+    "decision": "Päätös",
+    "recordAssessment": "Tallenna arviointi",
+    "failed": "Toimintoa ei voitu suorittaa loppuun.",
+    "documentId": "Asiakirjan tunniste",
+    "linkDocument": "Liitä asiakirja",
+    "reason": "Perustelu",
+    "conflict": "Ehdotus on muuttunut sillä välin. Lataa sivu uudelleen.",
+    "reviseTitle": "Tarkista julkinen teksti",
+    "saveRevision": "Tallenna tarkistus",
+    "history": "Arviointihistoria",
+    "revisionHistory": "Tarkistushistoria",
+    "costInEuros": "Määrä euroina"
+  },
+  "results": {
+    "title": "Talousarvion tulokset",
+    "body": "Laske jako annetuista äänistä ja julkaise tulokset.",
+    "empty": "Talousarviokautta ei ole vielä luotu.",
+    "noPermission": "Sinulla ei ole lupaa hallita talousarvion tuloksia.",
+    "compute": "Laske tulokset",
+    "published": "Tulokset julkaistu.",
+    "selected": "Rahoitettu",
+    "notSelected": "Ei rahoitettu",
+    "noCost": "Ei kustannusarviota",
+    "votes": "Äänet",
+    "ballots": "Annetut äänet",
+    "totalAllocated": "Jaettu määrä",
+    "noSnapshot": "Tämän kauden tuloksia ei ole vielä laskettu.",
+    "conflict": "Tämä kausi muuttui sillä välin. Lataa sivu uudelleen.",
+    "failed": "Toimintoa ei voitu suorittaa loppuun."
+  },
+  "assemblies": {
+    "title": "Kunnalliskokoukset",
+    "body": "Julkaistut kokoukset, esityslistat ja rekisteröidyt tulokset.",
+    "empty": "Yhtäkään kokousta ei ole tällä hetkellä julkaistu.",
+    "manageTitle": "Kokousten hallinta",
+    "manageBody": "Luo kokouksia ja rekisteröi niiden viralliset tulokset. Vain julkaistut kokoukset näkyvät kansalaisille.",
+    "noPermission": "Sinulla ei ole lupaa hallita kokouksia.",
+    "createMeetingTitle": "Uusi kokous",
+    "createMeeting": "Luo kokous",
+    "description": "Kuvaus",
+    "minutesDocumentId": "Pöytäkirjan asiakirjatunniste (valinnainen)",
+    "minutes": "Pöytäkirja",
+    "agendaTitle": "Esityslista",
+    "addAgendaItemTitle": "Lisää esityslistakohta",
+    "agendaItemTitle": "Esityslistakohdan otsikko",
+    "position": "Sija",
+    "emptyAgenda": "Tässä kokouksessa ei ole vielä esityslistakohtia.",
+    "addMotionTitle": "Lisää aloite",
+    "motionText": "Aloitteen teksti",
+    "motionsTitle": "Aloitteet",
+    "recordVoteTitle": "Kirjaa äänestystulos",
+    "outcome": "Tulos",
+    "votesFor": "Äänet puolesta",
+    "votesAgainst": "Äänet vastaan",
+    "abstentions": "Tyhjät äänet",
+    "recordVote": "Kirjaa tulos",
+    "notPublished": "Ei vielä julkaistu",
+    "votesSummary": "{votesFor, number} puolesta · {votesAgainst, number} vastaan · {abstentions, number} tyhjiä",
+    "failed": "Toimintoa ei voitu suorittaa loppuun. Yritä uudelleen.",
+    "conflict": "Tätä tietuetta muutti joku muu. Sivu on päivitetty.",
+    "types": {
+      "ordinary": "Varsinainen kokous",
+      "extraordinary": "Ylimääräinen kokous",
+      "council": "Valtuuston kokous"
+    },
+    "statuses": {
+      "draft": "Luonnos",
+      "scheduled": "Aikataulutettu",
+      "published": "Julkaistu",
+      "completed": "Päättynyt",
+      "archived": "Arkistoitu"
+    },
+    "motionStatuses": {
+      "draft": "Luonnos",
+      "submitted": "Toimitettu",
+      "approved": "Hyväksytty",
+      "rejected": "Hylätty",
+      "withdrawn": "Peruutettu"
+    },
+    "voteOutcomes": {
+      "approved": "Hyväksytty",
+      "rejected": "Hylätty",
+      "abstained": "Tyhjä"
+    },
+    "agendaItemStatuses": {
+      "pending": "Odottaa",
+      "discussed": "Keskusteltu",
+      "decided": "Päätetty",
+      "withdrawn": "Peruutettu"
     }
   }
 }

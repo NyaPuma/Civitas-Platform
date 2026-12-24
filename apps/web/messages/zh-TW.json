@@ -96,7 +96,10 @@
     "alerts": "警報",
     "roads": "道路",
     "suggest": "回報問題",
-    "services": "服務"
+    "services": "服務",
+    "participation": "參與",
+    "assemblies": "會議",
+    "assembliesManage": "管理會議"
   },
   "home": {
     "unknownMunicipalityHint": "此網址未連結至任何市鎮。請檢查 URL 或聯絡您的市政管理員。",
@@ -726,6 +729,188 @@
         "title": "財政、稅收與地方經濟",
         "summary": "地方稅費、公共採購、企業支持和本地商業。"
       }
+    }
+  },
+  "participation": {
+    "title": "參與式預算",
+    "body": "已發布的預算週期，開放市民提案與投票。",
+    "empty": "目前沒有已發布的參與式預算週期。",
+    "submissionWindow": "提案",
+    "votingWindow": "投票",
+    "budget": "預算",
+    "statuses": {
+      "draft": "草稿",
+      "submission": "提案開放中",
+      "review": "審查中",
+      "voting": "投票開放中",
+      "closed": "投票已結束",
+      "published": "結果已公布"
+    },
+    "proposalCategories": {
+      "mobility": "交通移動",
+      "environment": "環境",
+      "education": "教育",
+      "culture": "文化",
+      "social": "社會服務",
+      "urbanism": "都市規劃",
+      "health": "醫療衛生",
+      "other": "其他"
+    },
+    "proposalStatuses": {
+      "submitted": "已提交",
+      "under_review": "審核中",
+      "needs_info": "需要補充資訊",
+      "approved": "已核准",
+      "rejected": "已駁回",
+      "published": "已發布"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "可行",
+      "conditional": "有條件可行",
+      "infeasible": "不可行"
+    },
+    "assessmentEligibilities": {
+      "eligible": "符合資格",
+      "ineligible": "不符合資格"
+    },
+    "assessmentDecisions": {
+      "approve": "建議核准",
+      "reject": "建議駁回",
+      "request_info": "要求補充資訊"
+    },
+    "voting": {
+      "title": "投票",
+      "disabled": "市政府尚未啟用經驗證的市民投票，因此本輪尚無法投票。",
+      "notOpen": "本輪投票尚未開始。",
+      "approvalHint": "最多可選擇 {limit, number} 項提案。每項贊成計為一票。",
+      "limitReached": "您已選擇上限 {limit, number} 項提案。",
+      "submit": "送出選票",
+      "submitting": "正在送出…",
+      "chooseAtLeastOne": "請至少選擇一項提案。",
+      "receipt": "請保存此收據。它只會顯示一次：{receipt}",
+      "duplicate": "該選民在本輪已投過票。",
+      "sessionExpired": "投票工作階段已過期。請重新開始。",
+      "rateLimited": "嘗試次數過多。請一分鐘後再試。",
+      "failed": "選票未能送出。請重試。"
+    }
+  },
+  "proposals": {
+    "title": "市民提案",
+    "body": "市民為本預算週期提交的想法。提案只有經市政府審核後才會公開。",
+    "formTitle": "提交提案",
+    "descriptionLabel": "說明",
+    "submit": "提交提案",
+    "submitting": "提交中…",
+    "confirmationTitle": "已收到提案",
+    "confirmation": "市政府將在發布前審核。請保留此編號：{reference}",
+    "rateLimited": "提交過於頻繁。請於一分鐘後重試。",
+    "failed": "無法提交提案。請重試。",
+    "publishedTitle": "已發布的提案",
+    "empty": "本週期尚無已發布的提案。",
+    "backToCycle": "返回預算週期",
+    "mapLink": "在地圖上查看",
+    "submittedAt": "已提交",
+    "estimatedCost": "預計費用"
+  },
+  "review": {
+    "title": "提案審查委員會",
+    "body": "評估市民提案，修訂其公開文本，並推動其通過技術審查。",
+    "empty": "尚未提交任何提案。",
+    "noPermission": "您沒有審查提案的權限。",
+    "revised": "經市政府修訂",
+    "revisedNotice": "市政府已修訂此文本。市民的原始提交仍留檔。",
+    "assessTitle": "技術評估",
+    "feasibility": "可行性",
+    "eligibility": "資格",
+    "decision": "決定",
+    "recordAssessment": "記錄評估",
+    "failed": "無法完成該操作。",
+    "documentId": "文件識別碼",
+    "linkDocument": "關聯文件",
+    "reason": "理由",
+    "conflict": "該提案在此期間已變更。請重新載入頁面。",
+    "reviseTitle": "修訂公開文本",
+    "saveRevision": "儲存修訂",
+    "history": "評估歷史",
+    "revisionHistory": "修訂歷史",
+    "costInEuros": "金額（歐元）"
+  },
+  "results": {
+    "title": "預算結果",
+    "body": "根據已投選票計算分配並公佈結果。",
+    "empty": "尚未建立預算週期。",
+    "noPermission": "您沒有管理預算結果的權限。",
+    "compute": "計算結果",
+    "published": "結果已公佈。",
+    "selected": "已資助",
+    "notSelected": "未資助",
+    "noCost": "無成本估算",
+    "votes": "選票",
+    "ballots": "已投選票",
+    "totalAllocated": "已分配金額",
+    "noSnapshot": "此週期尚未計算結果。",
+    "conflict": "此週期已發生變化。請重新載入頁面。",
+    "failed": "操作無法完成。"
+  },
+  "assemblies": {
+    "title": "議會會議",
+    "body": "已公布的會議、議程和記錄結果。",
+    "empty": "目前沒有已公布的會議。",
+    "manageTitle": "會議管理",
+    "manageBody": "建立會議並記錄其正式結果。僅已公布的會議對市民可見。",
+    "noPermission": "您沒有管理會議的權限。",
+    "createMeetingTitle": "新會議",
+    "createMeeting": "建立會議",
+    "description": "說明",
+    "minutesDocumentId": "會議紀錄文件編號（選填）",
+    "minutes": "會議紀錄",
+    "agendaTitle": "議程",
+    "addAgendaItemTitle": "新增議程項目",
+    "agendaItemTitle": "項目標題",
+    "position": "位置",
+    "emptyAgenda": "此會議尚無議程項目。",
+    "addMotionTitle": "新增動議",
+    "motionText": "動議文字",
+    "motionsTitle": "動議",
+    "recordVoteTitle": "記錄投票結果",
+    "outcome": "結果",
+    "votesFor": "贊成票",
+    "votesAgainst": "反對票",
+    "abstentions": "棄權票",
+    "recordVote": "記錄結果",
+    "notPublished": "尚未公布",
+    "votesSummary": "贊成 {votesFor, number} · 反對 {votesAgainst, number} · 棄權 {abstentions, number}",
+    "failed": "操作無法完成。請再試一次。",
+    "conflict": "此紀錄已被其他人變更。頁面已重新整理。",
+    "types": {
+      "ordinary": "常規會議",
+      "extraordinary": "臨時會議",
+      "council": "理事會會議"
+    },
+    "statuses": {
+      "draft": "草稿",
+      "scheduled": "已排程",
+      "published": "已公布",
+      "completed": "已完成",
+      "archived": "已封存"
+    },
+    "motionStatuses": {
+      "draft": "草稿",
+      "submitted": "已提交",
+      "approved": "已通過",
+      "rejected": "已否決",
+      "withdrawn": "已撤回"
+    },
+    "voteOutcomes": {
+      "approved": "已通過",
+      "rejected": "已否決",
+      "abstained": "棄權"
+    },
+    "agendaItemStatuses": {
+      "pending": "待處理",
+      "discussed": "已討論",
+      "decided": "已決定",
+      "withdrawn": "已撤回"
     }
   }
 }

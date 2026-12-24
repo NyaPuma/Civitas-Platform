@@ -96,7 +96,10 @@
     "alerts": "Alertes",
     "roads": "Carreteres",
     "suggest": "Notifica un problema",
-    "services": "Serveis"
+    "services": "Serveis",
+    "participation": "Participació",
+    "assemblies": "Assemblees",
+    "assembliesManage": "Gestió d'assemblees"
   },
   "home": {
     "unknownMunicipalityHint": "Aquesta adreça no està vinculada a cap municipi. Comprova l'URL o contacta amb l'administrador municipal.",
@@ -726,6 +729,188 @@
         "title": "Finances, taxes i economia local",
         "summary": "Impostos i taxes locals, contractació pública, suport a empreses i comerç local."
       }
+    }
+  },
+  "participation": {
+    "title": "Pressupostos participatius",
+    "body": "Cicles pressupostaris publicats, oberts a propostes i vots de la ciutadania.",
+    "empty": "Ara mateix no hi ha cap cicle de pressupostos participatius publicat.",
+    "submissionWindow": "Propostes",
+    "votingWindow": "Votació",
+    "budget": "Pressupost",
+    "statuses": {
+      "draft": "Esborrany",
+      "submission": "Propostes obertes",
+      "review": "En avaluació",
+      "voting": "Votació oberta",
+      "closed": "Votació tancada",
+      "published": "Resultats publicats"
+    },
+    "proposalCategories": {
+      "mobility": "Mobilitat",
+      "environment": "Medi ambient",
+      "education": "Educació",
+      "culture": "Cultura",
+      "social": "Acció social",
+      "urbanism": "Urbanisme",
+      "health": "Salut",
+      "other": "Altres"
+    },
+    "proposalStatuses": {
+      "submitted": "Enviada",
+      "under_review": "En revisió",
+      "needs_info": "Informació pendent",
+      "approved": "Aprovada",
+      "rejected": "Rebutjada",
+      "published": "Publicada"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Viable",
+      "conditional": "Viable amb condicions",
+      "infeasible": "No viable"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Elegible",
+      "ineligible": "No elegible"
+    },
+    "assessmentDecisions": {
+      "approve": "Recomanar aprovació",
+      "reject": "Recomanar rebuig",
+      "request_info": "Demanar més informació"
+    },
+    "voting": {
+      "title": "Votació",
+      "disabled": "El municipi encara no ha activat la votació ciutadana verificada, així que en aquest cicle encara no es pot emetre cap vot.",
+      "notOpen": "La votació no està oberta per a aquest cicle.",
+      "approvalHint": "Seleccioneu fins a {limit, number} propostes. Cada aprovació compta com un vot.",
+      "limitReached": "Heu seleccionat el màxim de {limit, number} propostes.",
+      "submit": "Emetre el vot",
+      "submitting": "S'està enviant…",
+      "chooseAtLeastOne": "Seleccioneu almenys una proposta.",
+      "receipt": "Conserveu aquest comprovant. Només es mostra una vegada: {receipt}",
+      "duplicate": "Ja s'ha emès un vot per a aquest elector en aquest cicle.",
+      "sessionExpired": "La sessió de votació ha caducat. Torneu a començar.",
+      "rateLimited": "Massa intents. Torneu-ho a provar d'aquí a un minut.",
+      "failed": "No s'ha pogut emetre el vot. Torneu-ho a provar."
+    }
+  },
+  "proposals": {
+    "title": "Propostes ciutadanes",
+    "body": "Idees presentades per la ciutadania per a aquest cicle pressupostari. Les propostes només es fan públiques després de la revisió municipal.",
+    "formTitle": "Presenta una proposta",
+    "descriptionLabel": "Descripció",
+    "submit": "Envia la proposta",
+    "submitting": "S'està enviant…",
+    "confirmationTitle": "Proposta rebuda",
+    "confirmation": "L'ajuntament la revisa abans de publicar-la. Guarda aquesta referència: {reference}",
+    "rateLimited": "Massa enviaments. Torna-ho a provar d'aquí a un minut.",
+    "failed": "No s'ha pogut enviar la proposta. Torna-ho a provar.",
+    "publishedTitle": "Propostes publicades",
+    "empty": "Encara no s'ha publicat cap proposta per a aquest cicle.",
+    "backToCycle": "Torna al cicle pressupostari",
+    "mapLink": "Veure al mapa",
+    "submittedAt": "Enviada",
+    "estimatedCost": "Cost estimat"
+  },
+  "review": {
+    "title": "Tauler d'avaluació de propostes",
+    "body": "Avalueu les propostes ciutadanes, reviseu-ne el text públic i conduïu-les per l'avaluació tècnica.",
+    "empty": "Encara no s'ha presentat cap proposta.",
+    "noPermission": "No teniu permís per avaluar propostes.",
+    "revised": "Revisada pel comú",
+    "revisedNotice": "El comú ha revisat aquest text. La presentació original de la ciutadania resta registrada.",
+    "assessTitle": "Avaluació tècnica",
+    "feasibility": "Viabilitat",
+    "eligibility": "Elegibilitat",
+    "decision": "Decisió",
+    "recordAssessment": "Registrar avaluació",
+    "failed": "No s'ha pogut completar l'acció.",
+    "documentId": "Identificador del document",
+    "linkDocument": "Vincular document",
+    "reason": "Motiu",
+    "conflict": "Aquesta proposta ha canviat mentrestant. Recarregueu la pàgina.",
+    "reviseTitle": "Revisar text públic",
+    "saveRevision": "Desar revisió",
+    "history": "Historial d'avaluacions",
+    "revisionHistory": "Historial de revisions",
+    "costInEuros": "Import en euros"
+  },
+  "results": {
+    "title": "Resultats del pressupost",
+    "body": "Calculeu l'assignació a partir dels vots emesos i publiqueu els resultats.",
+    "empty": "Encara no s'ha creat cap cicle pressupostari.",
+    "noPermission": "No teniu permís per gestionar els resultats del pressupost.",
+    "compute": "Calcular resultats",
+    "published": "Resultats publicats.",
+    "selected": "Finançada",
+    "notSelected": "No finançada",
+    "noCost": "Sense estimació de cost",
+    "votes": "Vots",
+    "ballots": "Vots emesos",
+    "totalAllocated": "Import assignat",
+    "noSnapshot": "Encara no s'han calculat resultats per a aquest cicle.",
+    "conflict": "Aquest cicle ha canviat mentrestant. Torneu a carregar la pàgina.",
+    "failed": "L'acció no s'ha pogut completar."
+  },
+  "assemblies": {
+    "title": "Assemblees municipals",
+    "body": "Reunions de l'assemblea publicades, ordres del dia i resultats registrats.",
+    "empty": "En aquest moment no hi ha cap reunió de l'assemblea publicada.",
+    "manageTitle": "Gestió de l'assemblea",
+    "manageBody": "Creeu reunions i registreu-ne els resultats oficials. Només les reunions publicades són visibles per a la ciutadania.",
+    "noPermission": "No teniu permís per gestionar les reunions de l'assemblea.",
+    "createMeetingTitle": "Nova reunió",
+    "createMeeting": "Crea una reunió",
+    "description": "Descripció",
+    "minutesDocumentId": "Identificador del document de l'acta (opcional)",
+    "minutes": "Acta",
+    "agendaTitle": "Ordre del dia",
+    "addAgendaItemTitle": "Afegeix un punt a l'ordre del dia",
+    "agendaItemTitle": "Títol del punt",
+    "position": "Posició",
+    "emptyAgenda": "Aquesta reunió encara no té punts a l'ordre del dia.",
+    "addMotionTitle": "Afegeix una moció",
+    "motionText": "Text de la moció",
+    "motionsTitle": "Mocions",
+    "recordVoteTitle": "Registra el resultat de la votació",
+    "outcome": "Resultat",
+    "votesFor": "Vots a favor",
+    "votesAgainst": "Vots en contra",
+    "abstentions": "Abstencions",
+    "recordVote": "Registra el resultat",
+    "notPublished": "Encara no publicat",
+    "votesSummary": "{votesFor, number} a favor · {votesAgainst, number} en contra · {abstentions, number} abstencions",
+    "failed": "L'acció no s'ha pogut completar. Torneu-ho a provar.",
+    "conflict": "Aquest registre l'ha modificat una altra persona. La pàgina s'ha actualitzat.",
+    "types": {
+      "ordinary": "Sessió ordinària",
+      "extraordinary": "Sessió extraordinària",
+      "council": "Reunió del consell"
+    },
+    "statuses": {
+      "draft": "Esborrany",
+      "scheduled": "Programada",
+      "published": "Publicada",
+      "completed": "Conclosa",
+      "archived": "Arxivada"
+    },
+    "motionStatuses": {
+      "draft": "Esborrany",
+      "submitted": "Presentada",
+      "approved": "Aprovada",
+      "rejected": "Rebutjada",
+      "withdrawn": "Retirada"
+    },
+    "voteOutcomes": {
+      "approved": "Aprovat",
+      "rejected": "Rebutjat",
+      "abstained": "Abstenció"
+    },
+    "agendaItemStatuses": {
+      "pending": "Pendent",
+      "discussed": "Debatut",
+      "decided": "Decidit",
+      "withdrawn": "Retirat"
     }
   }
 }

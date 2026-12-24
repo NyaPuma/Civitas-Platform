@@ -10,7 +10,7 @@ web
 
 - Municipal staff in a tenant backoffice: tenant administrators, operators and
   viewers who manage incidents, resources, risks, layers, documents, notices,
-  support points and teams.
+  support points, teams, participatory budget cycles and assembly records.
 - Platform administrators who provision and administer municipalities.
 - Members of the public who read municipal notices, documents and public
   information for one municipality.
@@ -41,7 +41,12 @@ refetch, never the source of truth. Public pages are read anonymously.
 
 - Next.js App Router web app acting as a thin BFF over independently
   deployable services (identity, operations, geospatial, content, documents,
-  realtime, worker).
+  participation, realtime, worker).
+- Participation surfaces: public budget cycles and moderated citizen
+  proposals (`/participation`), staff evaluation and results boards, and
+  public/managed assembly records (`/assemblies`). Public digital voting
+  is disabled until a verified citizen identity provider exists; assembly
+  voting records are official aggregates, not digital votes.
 - PostgreSQL/PostGIS, Redis, NATS JetStream and S3-compatible object storage.
 - Multi-tenant with Row-Level Security; no default tenant and no
   client-chosen tenant.
@@ -77,7 +82,9 @@ refetch, never the source of truth. Public pages are read anonymously.
   workspace `AGENTS.md` describe the system and its constraints.
 - `apps/web/e2e/a11y.spec.ts` and `apps/web/e2e/visual.spec.ts` are the
   accessibility and visual regression evidence; the rest of `apps/web/e2e/`
-  covers the portal/workspace split, branding, locales and territorial flows.
+  covers the portal/workspace split, branding, locales, territorial flows
+  and participation/assembly (`participation.spec.ts`,
+  `participation-staff.spec.ts`, `assemblies.spec.ts`).
 - Seed tenants Riverton and Northport exercise two municipalities.
 - Integration and Playwright tests exercise tenant isolation, permissions,
   realtime reconciliation and document access.

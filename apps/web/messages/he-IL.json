@@ -96,7 +96,10 @@
     "alerts": "התראות",
     "roads": "כבישים",
     "suggest": "דיווח על בעיה",
-    "services": "שירותים"
+    "services": "שירותים",
+    "participation": "השתתפות",
+    "assemblies": "ישיבות",
+    "assembliesManage": "נהל ישיבות"
   },
   "home": {
     "unknownMunicipalityHint": "הכתובת הזו אינה משויכת לרשות מקומית. בדקו את הכתובת או פנו למנהל הרשות המקומית.",
@@ -726,6 +729,188 @@
         "title": "כספים, מיסים וכלכלה מקומית",
         "summary": "מיסים ואגרות מקומיות, רכש ציבורי, תמיכה בעסקים ומסחר מקומי."
       }
+    }
+  },
+  "participation": {
+    "title": "תקציב משתף",
+    "body": "מחזורי תקציב מפורסמים, פתוחים להצעות ולהצבעות של התושבים.",
+    "empty": "כרגע אין מחזור של תקציב משתף מפורסם.",
+    "submissionWindow": "הצעות",
+    "votingWindow": "הצבעה",
+    "budget": "תקציב",
+    "statuses": {
+      "draft": "טיוטה",
+      "submission": "ההצעות פתוחות",
+      "review": "בבדיקה",
+      "voting": "ההצבעה פתוחה",
+      "closed": "ההצבעה נסגרה",
+      "published": "התוצאות פורסמו"
+    },
+    "proposalCategories": {
+      "mobility": "ניידות",
+      "environment": "סביבה",
+      "education": "חינוך",
+      "culture": "תרבות",
+      "social": "רווחה",
+      "urbanism": "תכנון ערים",
+      "health": "בריאות",
+      "other": "אחר"
+    },
+    "proposalStatuses": {
+      "submitted": "הוגש",
+      "under_review": "בבדיקה",
+      "needs_info": "חסר מידע",
+      "approved": "אושר",
+      "rejected": "נדחה",
+      "published": "פורסם"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "בר-ביצוע",
+      "conditional": "בר-ביצוע בתנאים",
+      "infeasible": "לא בר-ביצוע"
+    },
+    "assessmentEligibilities": {
+      "eligible": "זכאי",
+      "ineligible": "לא זכאי"
+    },
+    "assessmentDecisions": {
+      "approve": "המלצה על אישור",
+      "reject": "המלצה על דחייה",
+      "request_info": "בקשת מידע נוסף"
+    },
+    "voting": {
+      "title": "הצבעה",
+      "disabled": "הרשות המקומית טרם הפעילה הצבעת אזרחים מאומתת, ולכן עדיין לא ניתן להצביע במחזור הזה.",
+      "notOpen": "ההצבעה אינה פתוחה למחזור הזה.",
+      "approvalHint": "בחרו עד {limit, number} הצעות. כל אישור נחשב לקול אחד.",
+      "limitReached": "בחרתם במקסימום של {limit, number} הצעות.",
+      "submit": "שליחת הצבעה",
+      "submitting": "שולח…",
+      "chooseAtLeastOne": "בחרו לפחות הצעה אחת.",
+      "receipt": "שמרו את הקבלה הזו. היא מוצגת פעם אחת בלבד: {receipt}",
+      "duplicate": "כבר נשלחה הצבעה עבור הבוחר הזה במחזור הזה.",
+      "sessionExpired": "פג תוקף מושב ההצבעה. התחילו מחדש.",
+      "rateLimited": "יותר מדי ניסיונות. נסו שוב בעוד דקה.",
+      "failed": "לא ניתן היה לשלוח את ההצבעה. נסו שוב."
+    }
+  },
+  "proposals": {
+    "title": "הצעות תושבים",
+    "body": "רעיונות שהתושבים הגישו למחזור התקציב הזה. ההצעות נהפכות לפומביות רק לאחר בדיקה עירונית.",
+    "formTitle": "הגשת הצעה",
+    "descriptionLabel": "תיאור",
+    "submit": "הגשת הצעה",
+    "submitting": "שולח…",
+    "confirmationTitle": "ההצעה התקבלה",
+    "confirmation": "העירייה תבדוק אותה לפני הפרסום. שמרו את המזהה הזה: {reference}",
+    "rateLimited": "יותר מדי הגשות. נסו שוב בעוד דקה.",
+    "failed": "לא ניתן היה להגיש את ההצעה. נסו שוב.",
+    "publishedTitle": "הצעות שפורסמו",
+    "empty": "עדיין לא פורסמה הצעה למחזור הזה.",
+    "backToCycle": "חזרה למחזור התקציב",
+    "mapLink": "הצגה במפה",
+    "submittedAt": "הוגש",
+    "estimatedCost": "עלות משוערת"
+  },
+  "review": {
+    "title": "ועדת בדיקת הצעות",
+    "body": "העריכו הצעות אזרחים, עדכנו את הטקסט הפומבי שלהן והובילו אותן בבדיקה הטכנית.",
+    "empty": "עוד לא הוגשה הצעה.",
+    "noPermission": "אין לכם הרשאה לבדוק הצעות.",
+    "revised": "עודכן על ידי העירייה",
+    "revisedNotice": "העירייה עדכנה את הטקסט הזה. ההגשה המקורית של האזרח נשמרת בתיעוד.",
+    "assessTitle": "הערכה טכנית",
+    "feasibility": "היתכנות",
+    "eligibility": "זכאות",
+    "decision": "החלטה",
+    "recordAssessment": "רישום הערכה",
+    "failed": "לא ניתן היה להשלים את הפעולה.",
+    "documentId": "מזהה מסמך",
+    "linkDocument": "קישור מסמך",
+    "reason": "נימוק",
+    "conflict": "ההצעה השתנתה בינתיים. רעננו את העמוד.",
+    "reviseTitle": "עדכון הטקסט הפומבי",
+    "saveRevision": "שמירת עדכון",
+    "history": "היסטוריית הערכות",
+    "revisionHistory": "היסטוריית עדכונים",
+    "costInEuros": "סכום ביורו"
+  },
+  "results": {
+    "title": "תוצאות התקציב",
+    "body": "חשבו את ההקצאה מהקולות שהוטלו ופרסמו את התוצאות.",
+    "empty": "טרם נוצר מחזור תקציב.",
+    "noPermission": "אין לכם הרשאה לנהל את תוצאות התקציב.",
+    "compute": "חשבו תוצאות",
+    "published": "התוצאות פורסמו.",
+    "selected": "מומן",
+    "notSelected": "לא מומן",
+    "noCost": "אין הערכת עלות",
+    "votes": "קולות",
+    "ballots": "קולות שהוטלו",
+    "totalAllocated": "סכום שהוקצה",
+    "noSnapshot": "טרם חושבו תוצאות למחזור זה.",
+    "conflict": "מחזור זה השתנה בינתיים. טענו את הדף מחדש.",
+    "failed": "לא ניתן היה להשלים את הפעולה."
+  },
+  "assemblies": {
+    "title": "ישיבות המועצה",
+    "body": "ישיבות שפורסמו, סדרי יום ותוצאות שתועדו.",
+    "empty": "כרגע לא פורסמה שום ישיבה.",
+    "manageTitle": "ניהול ישיבות",
+    "manageBody": "צרו ישיבות ותעדו את התוצאות הרשמיות שלהן. אזרחים רואים רק ישיבות שפורסמו.",
+    "noPermission": "אין לך הרשאה לנהל ישיבות.",
+    "createMeetingTitle": "ישיבה חדשה",
+    "createMeeting": "צור ישיבה",
+    "description": "תיאור",
+    "minutesDocumentId": "מזהה מסמך הפרוטוקול (אופציונלי)",
+    "minutes": "פרוטוקול",
+    "agendaTitle": "סדר יום",
+    "addAgendaItemTitle": "הוסף פריט לסדר יום",
+    "agendaItemTitle": "כותרת הפריט",
+    "position": "מיקום",
+    "emptyAgenda": "לישיבה זו עדיין אין פריטים בסדר היום.",
+    "addMotionTitle": "הוסף הצעה",
+    "motionText": "טקסט ההצעה",
+    "motionsTitle": "הצעות",
+    "recordVoteTitle": "תעד את תוצאת ההצבעה",
+    "outcome": "תוצאה",
+    "votesFor": "קולות בעד",
+    "votesAgainst": "קולות נגד",
+    "abstentions": "נמנעים",
+    "recordVote": "תעד תוצאה",
+    "notPublished": "עדיין לא פורסם",
+    "votesSummary": "{votesFor, number} בעד · {votesAgainst, number} נגד · {abstentions, number} נמנעים",
+    "failed": "לא ניתן היה להשלים את הפעולה. נסה שוב.",
+    "conflict": "רשומה זו שונתה על ידי מישהו אחר. הדף רוענן.",
+    "types": {
+      "ordinary": "ישיבה רגילה",
+      "extraordinary": "ישיבה שלא מן המניין",
+      "council": "ישיבת מועצה"
+    },
+    "statuses": {
+      "draft": "טיוטה",
+      "scheduled": "מתוזמן",
+      "published": "פורסם",
+      "completed": "הושלם",
+      "archived": "בארכיון"
+    },
+    "motionStatuses": {
+      "draft": "טיוטה",
+      "submitted": "הוגש",
+      "approved": "אושר",
+      "rejected": "נדחה",
+      "withdrawn": "נמשך"
+    },
+    "voteOutcomes": {
+      "approved": "אושר",
+      "rejected": "נדחה",
+      "abstained": "נמנע"
+    },
+    "agendaItemStatuses": {
+      "pending": "ממתין",
+      "discussed": "נדון",
+      "decided": "הוחלט",
+      "withdrawn": "נמשך"
     }
   }
 }

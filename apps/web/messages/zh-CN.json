@@ -96,7 +96,10 @@
     "alerts": "警报",
     "roads": "道路",
     "suggest": "报告问题",
-    "services": "服务"
+    "services": "服务",
+    "participation": "参与",
+    "assemblies": "会议",
+    "assembliesManage": "管理会议"
   },
   "home": {
     "unknownMunicipalityHint": "此地址未关联到任何市镇。请检查 URL 或联系您的市政管理员。",
@@ -726,6 +729,188 @@
         "title": "财政、税收与地方经济",
         "summary": "地方税费、公共采购、企业支持和本地商业。"
       }
+    }
+  },
+  "participation": {
+    "title": "参与式预算",
+    "body": "已发布的预算周期，向市民的建议和投票开放。",
+    "empty": "目前没有已发布的参与式预算周期。",
+    "submissionWindow": "建议",
+    "votingWindow": "投票",
+    "budget": "预算",
+    "statuses": {
+      "draft": "草稿",
+      "submission": "建议开放中",
+      "review": "审核中",
+      "voting": "投票开放中",
+      "closed": "投票已结束",
+      "published": "结果已公布"
+    },
+    "proposalCategories": {
+      "mobility": "交通出行",
+      "environment": "环境",
+      "education": "教育",
+      "culture": "文化",
+      "social": "社会服务",
+      "urbanism": "城市规划",
+      "health": "医疗健康",
+      "other": "其他"
+    },
+    "proposalStatuses": {
+      "submitted": "已提交",
+      "under_review": "审核中",
+      "needs_info": "需要补充信息",
+      "approved": "已批准",
+      "rejected": "已驳回",
+      "published": "已发布"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "可行",
+      "conditional": "有条件可行",
+      "infeasible": "不可行"
+    },
+    "assessmentEligibilities": {
+      "eligible": "符合资格",
+      "ineligible": "不符合资格"
+    },
+    "assessmentDecisions": {
+      "approve": "建议批准",
+      "reject": "建议驳回",
+      "request_info": "要求补充信息"
+    },
+    "voting": {
+      "title": "投票",
+      "disabled": "市政府尚未启用经核实的市民投票，因此本轮还不能投票。",
+      "notOpen": "本轮投票尚未开始。",
+      "approvalHint": "最多可选择 {limit, number} 项提案。每项赞成计为一票。",
+      "limitReached": "您已选择上限 {limit, number} 项提案。",
+      "submit": "提交选票",
+      "submitting": "正在提交…",
+      "chooseAtLeastOne": "请至少选择一项提案。",
+      "receipt": "请保存此回执。它只显示一次：{receipt}",
+      "duplicate": "该选民在本轮已投过票。",
+      "sessionExpired": "投票会话已过期。请重新开始。",
+      "rateLimited": "尝试次数过多。请一分钟后再试。",
+      "failed": "选票未能提交。请重试。"
+    }
+  },
+  "proposals": {
+    "title": "市民提案",
+    "body": "市民为本预算周期提交的想法。提案只有经市政府审核后才会公开。",
+    "formTitle": "提交提案",
+    "descriptionLabel": "说明",
+    "submit": "提交提案",
+    "submitting": "提交中…",
+    "confirmationTitle": "已收到提案",
+    "confirmation": "市政府将在发布前审核。请保留此编号：{reference}",
+    "rateLimited": "提交过于频繁。请在一分钟后重试。",
+    "failed": "无法提交提案。请重试。",
+    "publishedTitle": "已发布的提案",
+    "empty": "本周期尚无已发布的提案。",
+    "backToCycle": "返回预算周期",
+    "mapLink": "在地图上查看",
+    "submittedAt": "已提交",
+    "estimatedCost": "预计费用"
+  },
+  "review": {
+    "title": "提案评审委员会",
+    "body": "评估市民提案，修订其公开文本，并推动其通过技术审查。",
+    "empty": "尚未提交任何提案。",
+    "noPermission": "您没有评审提案的权限。",
+    "revised": "经市政府修订",
+    "revisedNotice": "市政府已修订此文本。市民的原始提交仍留档。",
+    "assessTitle": "技术评估",
+    "feasibility": "可行性",
+    "eligibility": "资格",
+    "decision": "决定",
+    "recordAssessment": "记录评估",
+    "failed": "无法完成该操作。",
+    "documentId": "文档标识符",
+    "linkDocument": "关联文档",
+    "reason": "理由",
+    "conflict": "该提案在此期间已变更。请重新加载页面。",
+    "reviseTitle": "修订公开文本",
+    "saveRevision": "保存修订",
+    "history": "评估历史",
+    "revisionHistory": "修订历史",
+    "costInEuros": "金额（欧元）"
+  },
+  "results": {
+    "title": "预算结果",
+    "body": "根据已投选票计算分配并公布结果。",
+    "empty": "尚未创建预算周期。",
+    "noPermission": "您没有管理预算结果的权限。",
+    "compute": "计算结果",
+    "published": "结果已公布。",
+    "selected": "已资助",
+    "notSelected": "未资助",
+    "noCost": "无成本估算",
+    "votes": "选票",
+    "ballots": "已投选票",
+    "totalAllocated": "已分配金额",
+    "noSnapshot": "此周期尚未计算结果。",
+    "conflict": "此周期已发生变化。请重新加载页面。",
+    "failed": "操作无法完成。"
+  },
+  "assemblies": {
+    "title": "议会会议",
+    "body": "已公布的会议、议程和记录结果。",
+    "empty": "目前没有已公布的会议。",
+    "manageTitle": "会议管理",
+    "manageBody": "创建会议并记录其正式结果。仅已公布的会议对市民可见。",
+    "noPermission": "您没有管理会议的权限。",
+    "createMeetingTitle": "新会议",
+    "createMeeting": "创建会议",
+    "description": "说明",
+    "minutesDocumentId": "会议纪要文档编号（可选）",
+    "minutes": "会议纪要",
+    "agendaTitle": "议程",
+    "addAgendaItemTitle": "添加议程项目",
+    "agendaItemTitle": "项目标题",
+    "position": "位置",
+    "emptyAgenda": "该会议尚无议程项目。",
+    "addMotionTitle": "添加动议",
+    "motionText": "动议文本",
+    "motionsTitle": "动议",
+    "recordVoteTitle": "记录投票结果",
+    "outcome": "结果",
+    "votesFor": "赞成票",
+    "votesAgainst": "反对票",
+    "abstentions": "弃权票",
+    "recordVote": "记录结果",
+    "notPublished": "尚未公布",
+    "votesSummary": "赞成 {votesFor, number} · 反对 {votesAgainst, number} · 弃权 {abstentions, number}",
+    "failed": "操作无法完成。请重试。",
+    "conflict": "此记录已被其他人更改。页面已刷新。",
+    "types": {
+      "ordinary": "例会",
+      "extraordinary": "临时会议",
+      "council": "理事会会议"
+    },
+    "statuses": {
+      "draft": "草稿",
+      "scheduled": "已安排",
+      "published": "已公布",
+      "completed": "已完成",
+      "archived": "已归档"
+    },
+    "motionStatuses": {
+      "draft": "草稿",
+      "submitted": "已提交",
+      "approved": "已通过",
+      "rejected": "已否决",
+      "withdrawn": "已撤回"
+    },
+    "voteOutcomes": {
+      "approved": "已通过",
+      "rejected": "已否决",
+      "abstained": "弃权"
+    },
+    "agendaItemStatuses": {
+      "pending": "待处理",
+      "discussed": "已讨论",
+      "decided": "已决定",
+      "withdrawn": "已撤回"
     }
   }
 }

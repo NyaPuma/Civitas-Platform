@@ -1,4 +1,12 @@
 import type {
+  AssemblyAgendaItemStatus,
+  AssemblyMeetingStatus,
+  AssemblyMeetingType,
+  AssemblyMotionStatus,
+  AssessmentDecision,
+  AssessmentEligibility,
+  AssessmentFeasibility,
+  BudgetCycleStatus,
   DocumentCategory,
   EventCategory,
   EventStatus,
@@ -15,6 +23,8 @@ import type {
   NoticeStatus,
   NoticeVisibility,
   PlatformTenant,
+  ProposalCategory,
+  ProposalStatus,
   ReportCategory,
   ResourceKind,
   ResourceStatus,
@@ -25,6 +35,7 @@ import type {
   SupportPointKind,
   TerritorialAnalysisStatus,
   TerritorialAssessmentStatus,
+  VoteOutcome,
 } from "@civitas/contracts";
 
 /**
@@ -179,6 +190,97 @@ export const eventStatusLabels = {
   archived: "events.statuses.archived",
 } as const satisfies Record<EventStatus, string>;
 
+/** Lifecycle of a participatory budget cycle. */
+export const cycleStatusLabels = {
+  draft: "participation.statuses.draft",
+  submission: "participation.statuses.submission",
+  review: "participation.statuses.review",
+  voting: "participation.statuses.voting",
+  closed: "participation.statuses.closed",
+  published: "participation.statuses.published",
+} as const satisfies Record<BudgetCycleStatus, string>;
+
+/** Subject area of a citizen proposal. */
+export const proposalCategoryLabels = {
+  mobility: "participation.proposalCategories.mobility",
+  environment: "participation.proposalCategories.environment",
+  education: "participation.proposalCategories.education",
+  culture: "participation.proposalCategories.culture",
+  social: "participation.proposalCategories.social",
+  urbanism: "participation.proposalCategories.urbanism",
+  health: "participation.proposalCategories.health",
+  other: "participation.proposalCategories.other",
+} as const satisfies Record<ProposalCategory, string>;
+
+/** Triage state of a citizen proposal; only `published` is public. */
+export const proposalStatusLabels = {
+  submitted: "participation.proposalStatuses.submitted",
+  under_review: "participation.proposalStatuses.under_review",
+  needs_info: "participation.proposalStatuses.needs_info",
+  approved: "participation.proposalStatuses.approved",
+  rejected: "participation.proposalStatuses.rejected",
+  published: "participation.proposalStatuses.published",
+} as const satisfies Record<ProposalStatus, string>;
+
+/** Technical verdict recorded by an assessor. */
+export const assessmentFeasibilityLabels = {
+  feasible: "participation.assessmentFeasibilities.feasible",
+  conditional: "participation.assessmentFeasibilities.conditional",
+  infeasible: "participation.assessmentFeasibilities.infeasible",
+} as const satisfies Record<AssessmentFeasibility, string>;
+
+export const assessmentEligibilityLabels = {
+  eligible: "participation.assessmentEligibilities.eligible",
+  ineligible: "participation.assessmentEligibilities.ineligible",
+} as const satisfies Record<AssessmentEligibility, string>;
+
+/** The assessor's recommendation, not the official status. */
+export const assessmentDecisionLabels = {
+  approve: "participation.assessmentDecisions.approve",
+  reject: "participation.assessmentDecisions.reject",
+  request_info: "participation.assessmentDecisions.request_info",
+} as const satisfies Record<AssessmentDecision, string>;
+
+/** Kind of municipal assembly meeting. */
+export const meetingTypeLabels = {
+  ordinary: "assemblies.types.ordinary",
+  extraordinary: "assemblies.types.extraordinary",
+  council: "assemblies.types.council",
+} as const satisfies Record<AssemblyMeetingType, string>;
+
+/** Lifecycle of an assembly meeting; only the last three are public. */
+export const meetingStatusLabels = {
+  draft: "assemblies.statuses.draft",
+  scheduled: "assemblies.statuses.scheduled",
+  published: "assemblies.statuses.published",
+  completed: "assemblies.statuses.completed",
+  archived: "assemblies.statuses.archived",
+} as const satisfies Record<AssemblyMeetingStatus, string>;
+
+/** Lifecycle of a motion inside an agenda item. */
+export const motionStatusLabels = {
+  draft: "assemblies.motionStatuses.draft",
+  submitted: "assemblies.motionStatuses.submitted",
+  approved: "assemblies.motionStatuses.approved",
+  rejected: "assemblies.motionStatuses.rejected",
+  withdrawn: "assemblies.motionStatuses.withdrawn",
+} as const satisfies Record<AssemblyMotionStatus, string>;
+
+/** Official aggregate outcome recorded for a motion's vote. */
+export const voteOutcomeLabels = {
+  approved: "assemblies.voteOutcomes.approved",
+  rejected: "assemblies.voteOutcomes.rejected",
+  abstained: "assemblies.voteOutcomes.abstained",
+} as const satisfies Record<VoteOutcome, string>;
+
+/** Progress of one agenda item inside its meeting. */
+export const agendaItemStatusLabels = {
+  pending: "assemblies.agendaItemStatuses.pending",
+  discussed: "assemblies.agendaItemStatuses.discussed",
+  decided: "assemblies.agendaItemStatuses.decided",
+  withdrawn: "assemblies.agendaItemStatuses.withdrawn",
+} as const satisfies Record<AssemblyAgendaItemStatus, string>;
+
 /** Review state of a completed assessment. */
 export const territorialAssessmentStatusLabels = {
   completed: "territorial.assessmentStatuses.completed",
@@ -243,6 +345,17 @@ export const domainLabels = {
   noticeStatus: noticeStatusLabels,
   eventCategory: eventCategoryLabels,
   eventStatus: eventStatusLabels,
+  cycleStatus: cycleStatusLabels,
+  proposalCategory: proposalCategoryLabels,
+  proposalStatus: proposalStatusLabels,
+  assessmentFeasibility: assessmentFeasibilityLabels,
+  assessmentEligibility: assessmentEligibilityLabels,
+  assessmentDecision: assessmentDecisionLabels,
+  meetingType: meetingTypeLabels,
+  meetingStatus: meetingStatusLabels,
+  motionStatus: motionStatusLabels,
+  voteOutcome: voteOutcomeLabels,
+  agendaItemStatus: agendaItemStatusLabels,
   territorialAssessmentStatus: territorialAssessmentStatusLabels,
   territorialAnalysisStatus: territorialAnalysisStatusLabels,
   layerCategory: layerCategoryLabels,

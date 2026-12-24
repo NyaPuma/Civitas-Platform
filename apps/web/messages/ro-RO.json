@@ -96,7 +96,10 @@
     "alerts": "Alerte",
     "roads": "Drumuri",
     "suggest": "Raportează o problemă",
-    "services": "Servicii"
+    "services": "Servicii",
+    "participation": "Participare",
+    "assemblies": "Adunări",
+    "assembliesManage": "Administrează adunările"
   },
   "home": {
     "unknownMunicipalityHint": "Această adresă nu este asociată unui municipiu. Verificați URL-ul sau contactați administratorul municipiului.",
@@ -726,6 +729,188 @@
         "title": "Finanțe, taxe și economia locală",
         "summary": "Taxe și impozite locale, achiziții publice, sprijin pentru afaceri și comerț local."
       }
+    }
+  },
+  "participation": {
+    "title": "Buget participativ",
+    "body": "Cicluri bugetare publicate, deschise propunerilor și voturilor cetățenilor.",
+    "empty": "Momentan nu este publicat niciun ciclu al bugetului participativ.",
+    "submissionWindow": "Propuneri",
+    "votingWindow": "Votare",
+    "budget": "Buget",
+    "statuses": {
+      "draft": "Ciornă",
+      "submission": "Propunerile sunt deschise",
+      "review": "În evaluare",
+      "voting": "Votarea este deschisă",
+      "closed": "Votarea s-a închis",
+      "published": "Rezultatele au fost publicate"
+    },
+    "proposalCategories": {
+      "mobility": "Mobilitate",
+      "environment": "Mediu",
+      "education": "Educație",
+      "culture": "Cultură",
+      "social": "Acțiune socială",
+      "urbanism": "Urbanism",
+      "health": "Sănătate",
+      "other": "Altele"
+    },
+    "proposalStatuses": {
+      "submitted": "Trimisă",
+      "under_review": "În evaluare",
+      "needs_info": "Informații lipsă",
+      "approved": "Aprobată",
+      "rejected": "Respinsă",
+      "published": "Publicată"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Fezabil",
+      "conditional": "Fezabil cu condiții",
+      "infeasible": "Nefezabil"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Eligibil",
+      "ineligible": "Neeligibil"
+    },
+    "assessmentDecisions": {
+      "approve": "Recomandă aprobarea",
+      "reject": "Recomandă respingerea",
+      "request_info": "Solicită mai multe informații"
+    },
+    "voting": {
+      "title": "Votare",
+      "disabled": "Primăria nu a activat încă votul cetățenesc verificat, așa că în acest ciclu nu se poate încă vota.",
+      "notOpen": "Votarea nu este deschisă pentru acest ciclu.",
+      "approvalHint": "Selectați până la {limit, number} propuneri. Fiecare aprobare contează ca un vot.",
+      "limitReached": "Ați selectat maximul de {limit, number} propuneri.",
+      "submit": "Trimite votul",
+      "submitting": "Se trimite…",
+      "chooseAtLeastOne": "Selectați cel puțin o propunere.",
+      "receipt": "Păstrați această dovadă. Este afișată o singură dată: {receipt}",
+      "duplicate": "S-a trimis deja un vot pentru acest alegător în acest ciclu.",
+      "sessionExpired": "Sesiunea de votare a expirat. Începeți din nou.",
+      "rateLimited": "Prea multe încercări. Încercați din nou într-un minut.",
+      "failed": "Votul nu a putut fi trimis. Încercați din nou."
+    }
+  },
+  "proposals": {
+    "title": "Propuneri cetățenești",
+    "body": "Idei trimise de cetățeni pentru acest ciclu bugetar. Propunerile devin publice doar după evaluarea municipală.",
+    "formTitle": "Trimite o propunere",
+    "descriptionLabel": "Descriere",
+    "submit": "Trimite propunerea",
+    "submitting": "Se trimite…",
+    "confirmationTitle": "Propunere primită",
+    "confirmation": "Primăria o evaluează înainte de publicare. Păstrați această referință: {reference}",
+    "rateLimited": "Prea multe trimiteri. Încercați din nou într-un minut.",
+    "failed": "Propunerea nu a putut fi trimisă. Încercați din nou.",
+    "publishedTitle": "Propuneri publicate",
+    "empty": "Încă nu a fost publicată nicio propunere pentru acest ciclu.",
+    "backToCycle": "Înapoi la ciclul bugetar",
+    "mapLink": "Vezi pe hartă",
+    "submittedAt": "Trimisă",
+    "estimatedCost": "Cost estimat"
+  },
+  "review": {
+    "title": "Comisia de evaluare a propunerilor",
+    "body": "Evaluați propunerile cetățenilor, revizuiți textul lor public și conduceți-le prin evaluarea tehnică.",
+    "empty": "Nicio propunere nu a fost încă depusă.",
+    "noPermission": "Nu aveți permisiunea de a evalua propuneri.",
+    "revised": "Revizuită de primărie",
+    "revisedNotice": "Primăria a revizuit acest text. Depunerea originală a cetățeanului rămâne înregistrată.",
+    "assessTitle": "Evaluare tehnică",
+    "feasibility": "Fezabilitate",
+    "eligibility": "Eligibilitate",
+    "decision": "Decizie",
+    "recordAssessment": "Înregistrează evaluarea",
+    "failed": "Acțiunea nu a putut fi finalizată.",
+    "documentId": "Identificatorul documentului",
+    "linkDocument": "Asociază documentul",
+    "reason": "Motivul",
+    "conflict": "Această propunere s-a modificat între timp. Reîncărcați pagina.",
+    "reviseTitle": "Revizuiește textul public",
+    "saveRevision": "Salvează revizia",
+    "history": "Istoricul evaluărilor",
+    "revisionHistory": "Istoricul reviziilor",
+    "costInEuros": "Suma în euro"
+  },
+  "results": {
+    "title": "Rezultatele bugetului",
+    "body": "Calculați alocarea din voturile exprimate și publicați rezultatele.",
+    "empty": "Niciun ciclu bugetar nu a fost creat încă.",
+    "noPermission": "Nu aveți permisiunea de a gestiona rezultatele bugetului.",
+    "compute": "Calculați rezultatele",
+    "published": "Rezultatele au fost publicate.",
+    "selected": "Finanțată",
+    "notSelected": "Nefinanțată",
+    "noCost": "Fără estimarea costurilor",
+    "votes": "Voturi",
+    "ballots": "Voturi exprimate",
+    "totalAllocated": "Sumă alocată",
+    "noSnapshot": "Nu au fost încă calculate rezultate pentru acest ciclu.",
+    "conflict": "Acest ciclu s-a schimbat între timp. Reîncărcați pagina.",
+    "failed": "Acțiunea nu a putut fi finalizată."
+  },
+  "assemblies": {
+    "title": "Adunări municipale",
+    "body": "Ședințe ale adunării publicate, ordini de zi și rezultate înregistrate.",
+    "empty": "Momentan nu este publicată nicio ședință a adunării.",
+    "manageTitle": "Administrarea adunărilor",
+    "manageBody": "Creați ședințe și înregistrați rezultatele lor oficiale. Numai ședințele publicate sunt vizibile pentru cetățeni.",
+    "noPermission": "Nu aveți permisiunea de a administra ședințele adunării.",
+    "createMeetingTitle": "Ședință nouă",
+    "createMeeting": "Creează ședința",
+    "description": "Descriere",
+    "minutesDocumentId": "Identificatorul documentului procesului-verbal (opțional)",
+    "minutes": "Proces-verbal",
+    "agendaTitle": "Ordinea de zi",
+    "addAgendaItemTitle": "Adaugă punct la ordinea de zi",
+    "agendaItemTitle": "Titlul punctului",
+    "position": "Poziție",
+    "emptyAgenda": "Această ședință nu are încă puncte la ordinea de zi.",
+    "addMotionTitle": "Adaugă moțiune",
+    "motionText": "Textul moțiunii",
+    "motionsTitle": "Moțiuni",
+    "recordVoteTitle": "Înregistrează rezultatul votului",
+    "outcome": "Rezultat",
+    "votesFor": "Voturi pentru",
+    "votesAgainst": "Voturi împotrivă",
+    "abstentions": "Abțineri",
+    "recordVote": "Înregistrează rezultatul",
+    "notPublished": "Încă nepublicat",
+    "votesSummary": "{votesFor, number} pentru · {votesAgainst, number} împotrivă · {abstentions, number} abțineri",
+    "failed": "Acțiunea nu a putut fi finalizată. Încercați din nou.",
+    "conflict": "Această înregistrare a fost modificată de altcineva. Pagina a fost reîmprospătată.",
+    "types": {
+      "ordinary": "Ședință ordinară",
+      "extraordinary": "Ședință extraordinară",
+      "council": "Ședință a consiliului"
+    },
+    "statuses": {
+      "draft": "Ciornă",
+      "scheduled": "Programată",
+      "published": "Publicată",
+      "completed": "Finalizată",
+      "archived": "Arhivată"
+    },
+    "motionStatuses": {
+      "draft": "Ciornă",
+      "submitted": "Depusă",
+      "approved": "Aprobată",
+      "rejected": "Respinsă",
+      "withdrawn": "Retrasă"
+    },
+    "voteOutcomes": {
+      "approved": "Aprobat",
+      "rejected": "Respins",
+      "abstained": "Abținere"
+    },
+    "agendaItemStatuses": {
+      "pending": "În așteptare",
+      "discussed": "Discutat",
+      "decided": "Decis",
+      "withdrawn": "Retras"
     }
   }
 }

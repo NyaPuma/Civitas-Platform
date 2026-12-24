@@ -96,7 +96,10 @@
     "alerts": "Uyarılar",
     "roads": "Yollar",
     "suggest": "Sorun bildir",
-    "services": "Hizmetler"
+    "services": "Hizmetler",
+    "participation": "Katılım",
+    "assemblies": "Meclisler",
+    "assembliesManage": "Meclisleri yönet"
   },
   "home": {
     "unknownMunicipalityHint": "Bu adres bir belediyeye bağlı değil. URL adresini kontrol edin veya belediye yöneticinizle iletişime geçin.",
@@ -726,6 +729,188 @@
         "title": "Finans, vergiler ve yerel ekonomi",
         "summary": "Yerel vergiler ve harçlar, kamu alımları, işletme desteği ve yerel ticaret."
       }
+    }
+  },
+  "participation": {
+    "title": "Katılımcı bütçe",
+    "body": "Vatandaşların öneri ve oylarına açık, yayımlanmış bütçe dönemleri.",
+    "empty": "Şu anda yayımlanmış bir katılımcı bütçe dönemi yok.",
+    "submissionWindow": "Öneriler",
+    "votingWindow": "Oylama",
+    "budget": "Bütçe",
+    "statuses": {
+      "draft": "Taslak",
+      "submission": "Öneriler açık",
+      "review": "İnceleniyor",
+      "voting": "Oylama açık",
+      "closed": "Oylama kapandı",
+      "published": "Sonuçlar yayımlandı"
+    },
+    "proposalCategories": {
+      "mobility": "Hareketlilik",
+      "environment": "Çevre",
+      "education": "Eğitim",
+      "culture": "Kültür",
+      "social": "Sosyal hizmet",
+      "urbanism": "Şehircilik",
+      "health": "Sağlık",
+      "other": "Diğer"
+    },
+    "proposalStatuses": {
+      "submitted": "Gönderildi",
+      "under_review": "İnceleniyor",
+      "needs_info": "Bilgi gerekli",
+      "approved": "Onaylandı",
+      "rejected": "Reddedildi",
+      "published": "Yayınlandı"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Uygulanabilir",
+      "conditional": "Koşullu uygulanabilir",
+      "infeasible": "Uygulanamaz"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Uygun",
+      "ineligible": "Uygun değil"
+    },
+    "assessmentDecisions": {
+      "approve": "Onayı öner",
+      "reject": "Reddi öner",
+      "request_info": "Daha fazla bilgi iste"
+    },
+    "voting": {
+      "title": "Oylama",
+      "disabled": "Belediye doğrulanmış vatandaş oylamasını henüz etkinleştirmedi, bu nedenle bu dönemde henüz oy verilemez.",
+      "notOpen": "Bu dönem için oylama açık değil.",
+      "approvalHint": "En fazla {limit, number} öneri seçin. Her onay bir oy sayılır.",
+      "limitReached": "En fazla {limit, number} öneri seçtiniz.",
+      "submit": "Oy ver",
+      "submitting": "Gönderiliyor…",
+      "chooseAtLeastOne": "En az bir öneri seçin.",
+      "receipt": "Bu makbuzu saklayın. Yalnızca bir kez gösterilir: {receipt}",
+      "duplicate": "Bu seçmen için bu dönemde zaten oy verildi.",
+      "sessionExpired": "Oylama oturumu sona erdi. Yeniden başlayın.",
+      "rateLimited": "Çok fazla deneme. Bir dakika sonra tekrar deneyin.",
+      "failed": "Oy verilemedi. Tekrar deneyin."
+    }
+  },
+  "proposals": {
+    "title": "Vatandaş önerileri",
+    "body": "Vatandaşların bu bütçe dönemi için ilettiği fikirler. Öneriler ancak belediye incelemesinden sonra herkese açılır.",
+    "formTitle": "Öneri gönder",
+    "descriptionLabel": "Açıklama",
+    "submit": "Öneri gönder",
+    "submitting": "Gönderiliyor…",
+    "confirmationTitle": "Öneri alındı",
+    "confirmation": "Belediye yayınlamadan önce inceler. Bu referansı saklayın: {reference}",
+    "rateLimited": "Çok fazla gönderim. Bir dakika sonra tekrar deneyin.",
+    "failed": "Öneri gönderilemedi. Tekrar deneyin.",
+    "publishedTitle": "Yayınlanan öneriler",
+    "empty": "Bu dönem için henüz hiçbir öneri yayınlanmadı.",
+    "backToCycle": "Bütçe dönemine dön",
+    "mapLink": "Haritada gör",
+    "submittedAt": "Gönderildi",
+    "estimatedCost": "Tahmini maliyet"
+  },
+  "review": {
+    "title": "Öneri değerlendirme kurulu",
+    "body": "Vatandaş önerilerini değerlendirin, kamuya açık metinlerini gözden geçirin ve teknik değerlendirmeden geçirin.",
+    "empty": "Henüz hiçbir öneri sunulmadı.",
+    "noPermission": "Önerileri değerlendirme yetkiniz yok.",
+    "revised": "Belediye tarafından gözden geçirildi",
+    "revisedNotice": "Belediye bu metni gözden geçirdi. Vatandaşın özgün başvurusu kayıtlı kalır.",
+    "assessTitle": "Teknik değerlendirme",
+    "feasibility": "Uygulanabilirlik",
+    "eligibility": "Uygunluk",
+    "decision": "Karar",
+    "recordAssessment": "Değerlendirmeyi kaydet",
+    "failed": "İşlem tamamlanamadı.",
+    "documentId": "Belge kimliği",
+    "linkDocument": "Belge bağla",
+    "reason": "Gerekçe",
+    "conflict": "Bu öneri bu arada değişti. Sayfayı yenileyin.",
+    "reviseTitle": "Kamuya açık metni gözden geçir",
+    "saveRevision": "Revizyonu kaydet",
+    "history": "Değerlendirme geçmişi",
+    "revisionHistory": "Revizyon geçmişi",
+    "costInEuros": "Euro cinsinden tutar"
+  },
+  "results": {
+    "title": "Bütçe sonuçları",
+    "body": "Oy verilen oy pusulalarından tahsisi hesaplayın ve sonuçları yayımlayın.",
+    "empty": "Henüz bir bütçe döngüsü oluşturulmadı.",
+    "noPermission": "Bütçe sonuçlarını yönetme izniniz yok.",
+    "compute": "Sonuçları hesapla",
+    "published": "Sonuçlar yayımlandı.",
+    "selected": "Finanse edildi",
+    "notSelected": "Finanse edilmedi",
+    "noCost": "Maliyet tahmini yok",
+    "votes": "Oylar",
+    "ballots": "Verilen oylar",
+    "totalAllocated": "Tahsis edilen tutar",
+    "noSnapshot": "Bu döngü için henüz sonuç hesaplanmadı.",
+    "conflict": "Bu döngü bu arada değişti. Sayfayı yeniden yükleyin.",
+    "failed": "İşlem tamamlanamadı."
+  },
+  "assemblies": {
+    "title": "Belediye meclisleri",
+    "body": "Yayımlanmış toplantılar, gündemler ve kaydedilmiş sonuçlar.",
+    "empty": "Şu anda yayımlanmış bir toplantı yok.",
+    "manageTitle": "Meclis yönetimi",
+    "manageBody": "Toplantılar oluşturun ve resmi sonuçlarını kaydedin. Vatandaşlar yalnızca yayımlanmış toplantıları görür.",
+    "noPermission": "Toplantıları yönetme izniniz yok.",
+    "createMeetingTitle": "Yeni toplantı",
+    "createMeeting": "Toplantı oluştur",
+    "description": "Açıklama",
+    "minutesDocumentId": "Tutanak belge kimliği (isteğe bağlı)",
+    "minutes": "Tutanak",
+    "agendaTitle": "Gündem",
+    "addAgendaItemTitle": "Gündem maddesi ekle",
+    "agendaItemTitle": "Gündem maddesi başlığı",
+    "position": "Konum",
+    "emptyAgenda": "Bu toplantının henüz gündem maddesi yok.",
+    "addMotionTitle": "Önerge ekle",
+    "motionText": "Önerge metni",
+    "motionsTitle": "Önergeler",
+    "recordVoteTitle": "Oylama sonucunu kaydet",
+    "outcome": "Sonuç",
+    "votesFor": "Lehte oylar",
+    "votesAgainst": "Aleyhte oylar",
+    "abstentions": "Çekimserler",
+    "recordVote": "Sonucu kaydet",
+    "notPublished": "Henüz yayımlanmadı",
+    "votesSummary": "{votesFor, number} lehte · {votesAgainst, number} aleyhte · {abstentions, number} çekimser",
+    "failed": "İşlem tamamlanamadı. Tekrar deneyin.",
+    "conflict": "Bu kayıt başka biri tarafından değiştirildi. Sayfa yenilendi.",
+    "types": {
+      "ordinary": "Olağan toplantı",
+      "extraordinary": "Olağanüstü toplantı",
+      "council": "Meclis toplantısı"
+    },
+    "statuses": {
+      "draft": "Taslak",
+      "scheduled": "Planlandı",
+      "published": "Yayımlandı",
+      "completed": "Tamamlandı",
+      "archived": "Arşivlendi"
+    },
+    "motionStatuses": {
+      "draft": "Taslak",
+      "submitted": "Sunuldu",
+      "approved": "Kabul edildi",
+      "rejected": "Reddedildi",
+      "withdrawn": "Geri çekildi"
+    },
+    "voteOutcomes": {
+      "approved": "Kabul edildi",
+      "rejected": "Reddedildi",
+      "abstained": "Çekimser"
+    },
+    "agendaItemStatuses": {
+      "pending": "Bekliyor",
+      "discussed": "Görüşüldü",
+      "decided": "Karar verildi",
+      "withdrawn": "Geri çekildi"
     }
   }
 }

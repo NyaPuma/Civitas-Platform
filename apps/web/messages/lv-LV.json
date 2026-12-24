@@ -96,7 +96,10 @@
     "alerts": "Brīdinājumi",
     "roads": "Ceļi",
     "suggest": "Ziņot par problēmu",
-    "services": "Pakalpojumi"
+    "services": "Pakalpojumi",
+    "participation": "Līdzdalība",
+    "assemblies": "Sēdes",
+    "assembliesManage": "Pārvaldīt sēdes"
   },
   "home": {
     "unknownMunicipalityHint": "Šī adrese nav saistīta ar nevienu pašvaldību. Pārbaudiet URL vai sazinieties ar pašvaldības administratoru.",
@@ -726,6 +729,188 @@
         "title": "Finanses, nodokļi un vietējā ekonomika",
         "summary": "Vietējie nodokļi un nodevas, iepirkumi, uzņēmējdarbības atbalsts un vietējā tirdzniecība."
       }
+    }
+  },
+  "participation": {
+    "title": "Līdzdalības budžets",
+    "body": "Publicēti budžeta cikli, atvērti iedzīvotāju priekšlikumiem un balsīm.",
+    "empty": "Šobrīd neviens līdzdalības budžeta cikls nav publicēts.",
+    "submissionWindow": "Priekšlikumi",
+    "votingWindow": "Balsošana",
+    "budget": "Budžets",
+    "statuses": {
+      "draft": "Melnraksts",
+      "submission": "Priekšlikumi atvērti",
+      "review": "Tiek izskatīts",
+      "voting": "Balsošana atvērta",
+      "closed": "Balsošana slēgta",
+      "published": "Rezultāti publicēti"
+    },
+    "proposalCategories": {
+      "mobility": "Mobilitāte",
+      "environment": "Vide",
+      "education": "Izglītība",
+      "culture": "Kultūra",
+      "social": "Sociālā joma",
+      "urbanism": "Pilsētplānošana",
+      "health": "Veselība",
+      "other": "Cits"
+    },
+    "proposalStatuses": {
+      "submitted": "Iesniegts",
+      "under_review": "Tiek izskatīts",
+      "needs_info": "Trūkst informācijas",
+      "approved": "Apstiprināts",
+      "rejected": "Noraidīts",
+      "published": "Publicēts"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Īstenojams",
+      "conditional": "Īstenojams ar nosacījumiem",
+      "infeasible": "Neīstenojams"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Atbilstīgs",
+      "ineligible": "Neatbilstīgs"
+    },
+    "assessmentDecisions": {
+      "approve": "Ieteikt apstiprināšanu",
+      "reject": "Ieteikt noraidīšanu",
+      "request_info": "Pieprasīt papildu informāciju"
+    },
+    "voting": {
+      "title": "Balsošana",
+      "disabled": "Pašvaldība vēl nav iespējojusi pārbaudītu pilsoņu balsošanu, tāpēc šajā ciklā vēl nevar nodot balsi.",
+      "notOpen": "Balsošana šajā ciklā nav atvērta.",
+      "approvalHint": "Atlasiet līdz {limit, number} priekšlikumiem. Katrs apstiprinājums skaitās viena balss.",
+      "limitReached": "Jūs atlasījāt maksimumu - {limit, number} priekšlikumus.",
+      "submit": "Nodot balsi",
+      "submitting": "Sūta…",
+      "chooseAtLeastOne": "Atlasiet vismaz vienu priekšlikumu.",
+      "receipt": "Saglabājiet šo kvīti. Tā tiek parādīta tikai vienu reizi: {receipt}",
+      "duplicate": "Šim vēlētājam šajā ciklā balss jau ir nodota.",
+      "sessionExpired": "Balsošanas sesija beidzās. Sāciet no jauna.",
+      "rateLimited": "Pārāk daudz mēģinājumu. Mēģiniet vēlreiz pēc minūtes.",
+      "failed": "Balsi neizdevās nodot. Mēģiniet vēlreiz."
+    }
+  },
+  "proposals": {
+    "title": "Iedzīvotāju priekšlikumi",
+    "body": "Iedzīvotāju idejas šim budžeta ciklam. Priekšlikumi kļūst publiski tikai pēc pašvaldības izskatīšanas.",
+    "formTitle": "Iesniegt priekšlikumu",
+    "descriptionLabel": "Apraksts",
+    "submit": "Iesniegt priekšlikumu",
+    "submitting": "Notiek iesniegšana…",
+    "confirmationTitle": "Priekšlikums saņemts",
+    "confirmation": "Pašvaldība to izskatīs pirms publicēšanas. Saglabājiet šo atsauci: {reference}",
+    "rateLimited": "Pārāk daudz iesniegumu. Mēģiniet vēlreiz pēc minūtes.",
+    "failed": "Priekšlikumu nevarēja iesniegt. Mēģiniet vēlreiz.",
+    "publishedTitle": "Publicētie priekšlikumi",
+    "empty": "Šim ciklam vēl nav publicēts neviens priekšlikums.",
+    "backToCycle": "Atgriezties pie budžeta cikla",
+    "mapLink": "Skatīt kartē",
+    "submittedAt": "Iesniegts",
+    "estimatedCost": "Paredzamās izmaksas"
+  },
+  "review": {
+    "title": "Priekšlikumu izvērtēšanas komisija",
+    "body": "Izvērtējiet iedzīvotāju priekšlikumus, pārskatiet to publisko tekstu un virziet tos caur tehnisko izvērtēšanu.",
+    "empty": "Vēl neviens priekšlikums nav iesniegts.",
+    "noPermission": "Jums nav tiesību izvērtēt priekšlikumus.",
+    "revised": "Pārskatījusi pašvaldība",
+    "revisedNotice": "Pašvaldība ir pārskatījusi šo tekstu. Iedzīvotāja sākotnējais iesniegums paliek reģistrēts.",
+    "assessTitle": "Tehniskais izvērtējums",
+    "feasibility": "Īstenojamība",
+    "eligibility": "Atbilstība",
+    "decision": "Lēmums",
+    "recordAssessment": "Reģistrēt vērtējumu",
+    "failed": "Darbību neizdevās pabeigt.",
+    "documentId": "Dokumenta identifikators",
+    "linkDocument": "Piesaistīt dokumentu",
+    "reason": "Pamatojums",
+    "conflict": "Priekšlikums starplaikā ir mainījies. Pārlādējiet lapu.",
+    "reviseTitle": "Pārskatīt publisko tekstu",
+    "saveRevision": "Saglabāt labojumu",
+    "history": "Vērtējumu vēsture",
+    "revisionHistory": "Labojumu vēsture",
+    "costInEuros": "Summa eiro"
+  },
+  "results": {
+    "title": "Budžeta rezultāti",
+    "body": "Aprēķiniet sadalījumu no dotajām balsīm un publicējiet rezultātus.",
+    "empty": "Budžeta cikls vēl nav izveidots.",
+    "noPermission": "Jums nav atļaujas pārvaldīt budžeta rezultātus.",
+    "compute": "Aprēķināt rezultātus",
+    "published": "Rezultāti publicēti.",
+    "selected": "Finansēts",
+    "notSelected": "Nefinansēts",
+    "noCost": "Nav izmaksu aplēses",
+    "votes": "Balsis",
+    "ballots": "Dotās balsis",
+    "totalAllocated": "Piešķirtā summa",
+    "noSnapshot": "Šim ciklam rezultāti vēl nav aprēķināti.",
+    "conflict": "Šis cikls tikmēr ir mainījies. Pārlādējiet lapu.",
+    "failed": "Darbību nevarēja pabeigt."
+  },
+  "assemblies": {
+    "title": "Pašvaldību sēdes",
+    "body": "Publicētas sēdes, darba kārtības un reģistrētie rezultāti.",
+    "empty": "Šobrīd nav publicēta neviena sēde.",
+    "manageTitle": "Sēžu pārvaldība",
+    "manageBody": "Izveidojiet sēdes un reģistrējiet to oficiālos rezultātus. Iedzīvotāji redz tikai publicētās sēdes.",
+    "noPermission": "Jums nav atļaujas pārvaldīt sēdes.",
+    "createMeetingTitle": "Jauna sēde",
+    "createMeeting": "Izveidot sēdi",
+    "description": "Apraksts",
+    "minutesDocumentId": "Protokola dokumenta identifikators (pēc izvēles)",
+    "minutes": "Protokols",
+    "agendaTitle": "Darba kārtība",
+    "addAgendaItemTitle": "Pievienot darba kārtības punktu",
+    "agendaItemTitle": "Punkta nosaukums",
+    "position": "Pozīcija",
+    "emptyAgenda": "Šai sēdei vēl nav darba kārtības punktu.",
+    "addMotionTitle": "Pievienot priekšlikumu",
+    "motionText": "Priekšlikuma teksts",
+    "motionsTitle": "Priekšlikumi",
+    "recordVoteTitle": "Reģistrēt balsojuma rezultātu",
+    "outcome": "Rezultāts",
+    "votesFor": "Balsis par",
+    "votesAgainst": "Balsis pret",
+    "abstentions": "Atturējušies",
+    "recordVote": "Reģistrēt rezultātu",
+    "notPublished": "Vēl nav publicēts",
+    "votesSummary": "{votesFor, number} par · {votesAgainst, number} pret · {abstentions, number} atturējās",
+    "failed": "Darbību nevarēja pabeigt. Mēģiniet vēlreiz.",
+    "conflict": "Šo ierakstu mainīja cita persona. Lapa ir atsvaidzināta.",
+    "types": {
+      "ordinary": "Kārtējā sēde",
+      "extraordinary": "Ārkārtas sēde",
+      "council": "Padomes sēde"
+    },
+    "statuses": {
+      "draft": "Melnraksts",
+      "scheduled": "Ieplānota",
+      "published": "Publicēta",
+      "completed": "Pabeigta",
+      "archived": "Arhivēta"
+    },
+    "motionStatuses": {
+      "draft": "Melnraksts",
+      "submitted": "Iesniegts",
+      "approved": "Apstiprināts",
+      "rejected": "Noraidīts",
+      "withdrawn": "Atsaukts"
+    },
+    "voteOutcomes": {
+      "approved": "Apstiprināts",
+      "rejected": "Noraidīts",
+      "abstained": "Atturējās"
+    },
+    "agendaItemStatuses": {
+      "pending": "Gaida",
+      "discussed": "Apspriests",
+      "decided": "Lemts",
+      "withdrawn": "Atsaukts"
     }
   }
 }

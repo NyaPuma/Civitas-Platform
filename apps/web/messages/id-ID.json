@@ -96,7 +96,10 @@
     "alerts": "Peringatan",
     "roads": "Jalan",
     "suggest": "Laporkan masalah",
-    "services": "Layanan"
+    "services": "Layanan",
+    "participation": "Partisipasi",
+    "assemblies": "Sidang",
+    "assembliesManage": "Kelola sidang"
   },
   "home": {
     "unknownMunicipalityHint": "Alamat ini tidak tertaut ke kota mana pun. Periksa URL atau hubungi administrator kota Anda.",
@@ -726,6 +729,188 @@
         "title": "Keuangan, pajak, dan ekonomi lokal",
         "summary": "Pajak dan retribusi daerah, pengadaan, dukungan usaha, dan perdagangan lokal."
       }
+    }
+  },
+  "participation": {
+    "title": "Anggaran partisipatif",
+    "body": "Siklus anggaran terbitan, terbuka untuk usulan dan suara warga.",
+    "empty": "Saat ini belum ada siklus anggaran partisipatif yang diterbitkan.",
+    "submissionWindow": "Usulan",
+    "votingWindow": "Pemungutan suara",
+    "budget": "Anggaran",
+    "statuses": {
+      "draft": "Draf",
+      "submission": "Usulan dibuka",
+      "review": "Sedang ditinjau",
+      "voting": "Pemungutan suara dibuka",
+      "closed": "Pemungutan suara ditutup",
+      "published": "Hasil diterbitkan"
+    },
+    "proposalCategories": {
+      "mobility": "Mobilitas",
+      "environment": "Lingkungan",
+      "education": "Pendidikan",
+      "culture": "Budaya",
+      "social": "Sosial",
+      "urbanism": "Tata kota",
+      "health": "Kesehatan",
+      "other": "Lainnya"
+    },
+    "proposalStatuses": {
+      "submitted": "Dikirim",
+      "under_review": "Sedang ditinjau",
+      "needs_info": "Informasi kurang",
+      "approved": "Disetujui",
+      "rejected": "Ditolak",
+      "published": "Diterbitkan"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Layak",
+      "conditional": "Layak dengan syarat",
+      "infeasible": "Tidak layak"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Memenuhi syarat",
+      "ineligible": "Tidak memenuhi syarat"
+    },
+    "assessmentDecisions": {
+      "approve": "Rekomendasikan persetujuan",
+      "reject": "Rekomendasikan penolakan",
+      "request_info": "Minta informasi lebih lanjut"
+    },
+    "voting": {
+      "title": "Pemungutan suara",
+      "disabled": "Pemerintah kota belum mengaktifkan pemungutan suara warga yang terverifikasi, jadi surat suara belum dapat diberikan dalam siklus ini.",
+      "notOpen": "Pemungutan suara belum dibuka untuk siklus ini.",
+      "approvalHint": "Pilih hingga {limit, number} usulan. Setiap persetujuan dihitung sebagai satu suara.",
+      "limitReached": "Anda telah memilih maksimum {limit, number} usulan.",
+      "submit": "Kirim surat suara",
+      "submitting": "Mengirim…",
+      "chooseAtLeastOne": "Pilih setidaknya satu usulan.",
+      "receipt": "Simpan tanda terima ini. Hanya ditampilkan sekali: {receipt}",
+      "duplicate": "Surat suara untuk pemilih ini sudah dikirim dalam siklus ini.",
+      "sessionExpired": "Sesi pemungutan suara berakhir. Mulai lagi.",
+      "rateLimited": "Terlalu banyak percobaan. Coba lagi dalam satu menit.",
+      "failed": "Surat suara gagal dikirim. Coba lagi."
+    }
+  },
+  "proposals": {
+    "title": "Usulan warga",
+    "body": "Ide yang dikirim warga untuk siklus anggaran ini. Usulan baru dipublikasikan setelah ditinjau pemerintah kota.",
+    "formTitle": "Kirim usulan",
+    "descriptionLabel": "Deskripsi",
+    "submit": "Kirim usulan",
+    "submitting": "Mengirim…",
+    "confirmationTitle": "Usulan diterima",
+    "confirmation": "Pemerintah kota akan meninjaunya sebelum diterbitkan. Simpan referensi ini: {reference}",
+    "rateLimited": "Terlalu banyak pengiriman. Coba lagi dalam satu menit.",
+    "failed": "Usulan tidak dapat dikirim. Coba lagi.",
+    "publishedTitle": "Usulan yang diterbitkan",
+    "empty": "Belum ada usulan yang diterbitkan untuk siklus ini.",
+    "backToCycle": "Kembali ke siklus anggaran",
+    "mapLink": "Lihat di peta",
+    "submittedAt": "Dikirim",
+    "estimatedCost": "Perkiraan biaya"
+  },
+  "review": {
+    "title": "Dewan penilaian usulan",
+    "body": "Nilai usulan warga, tinjau teks publiknya, dan jalankan melalui penilaian teknis.",
+    "empty": "Belum ada usulan yang diajukan.",
+    "noPermission": "Anda tidak memiliki izin untuk menilai usulan.",
+    "revised": "Direvisi oleh pemerintah kota",
+    "revisedNotice": "Pemerintah kota merevisi teks ini. Pengajuan asli warga tetap tercatat.",
+    "assessTitle": "Penilaian teknis",
+    "feasibility": "Kelayakan",
+    "eligibility": "Kesesuaian",
+    "decision": "Keputusan",
+    "recordAssessment": "Catat penilaian",
+    "failed": "Tindakan tidak dapat diselesaikan.",
+    "documentId": "Pengenal dokumen",
+    "linkDocument": "Tautkan dokumen",
+    "reason": "Alasan",
+    "conflict": "Usulan ini berubah sejak saat itu. Muat ulang halaman.",
+    "reviseTitle": "Revisi teks publik",
+    "saveRevision": "Simpan revisi",
+    "history": "Riwayat penilaian",
+    "revisionHistory": "Riwayat revisi",
+    "costInEuros": "Jumlah dalam euro"
+  },
+  "results": {
+    "title": "Hasil anggaran",
+    "body": "Hitung alokasi dari suara yang diberikan dan terbitkan hasilnya.",
+    "empty": "Belum ada siklus anggaran yang dibuat.",
+    "noPermission": "Anda tidak memiliki izin untuk mengelola hasil anggaran.",
+    "compute": "Hitung hasil",
+    "published": "Hasil diterbitkan.",
+    "selected": "Didanai",
+    "notSelected": "Tidak didanai",
+    "noCost": "Tidak ada estimasi biaya",
+    "votes": "Suara",
+    "ballots": "Suara yang diberikan",
+    "totalAllocated": "Jumlah yang dialokasikan",
+    "noSnapshot": "Belum ada hasil yang dihitung untuk siklus ini.",
+    "conflict": "Siklus ini telah berubah. Muat ulang halaman.",
+    "failed": "Tindakan tidak dapat diselesaikan."
+  },
+  "assemblies": {
+    "title": "Sidang majelis",
+    "body": "Sidang yang diterbitkan, agenda, dan hasil yang tercatat.",
+    "empty": "Saat ini belum ada sidang yang diterbitkan.",
+    "manageTitle": "Pengelolaan sidang",
+    "manageBody": "Buat sidang dan catat hasil resminya. Warga hanya melihat sidang yang diterbitkan.",
+    "noPermission": "Anda tidak memiliki izin untuk mengelola sidang.",
+    "createMeetingTitle": "Sidang baru",
+    "createMeeting": "Buat sidang",
+    "description": "Deskripsi",
+    "minutesDocumentId": "ID dokumen risalah (opsional)",
+    "minutes": "Risalah",
+    "agendaTitle": "Agenda",
+    "addAgendaItemTitle": "Tambah agenda",
+    "agendaItemTitle": "Judul agenda",
+    "position": "Posisi",
+    "emptyAgenda": "Sidang ini belum memiliki agenda.",
+    "addMotionTitle": "Tambah mosi",
+    "motionText": "Teks mosi",
+    "motionsTitle": "Mosi",
+    "recordVoteTitle": "Catat hasil pemungutan suara",
+    "outcome": "Hasil",
+    "votesFor": "Suara mendukung",
+    "votesAgainst": "Suara menolak",
+    "abstentions": "Abstain",
+    "recordVote": "Catat hasil",
+    "notPublished": "Belum diterbitkan",
+    "votesSummary": "{votesFor, number} mendukung · {votesAgainst, number} menolak · {abstentions, number} abstain",
+    "failed": "Tindakan tidak dapat diselesaikan. Coba lagi.",
+    "conflict": "Catatan ini diubah oleh orang lain. Halaman telah diperbarui.",
+    "types": {
+      "ordinary": "Sidang biasa",
+      "extraordinary": "Sidang luar biasa",
+      "council": "Sidang dewan"
+    },
+    "statuses": {
+      "draft": "Draf",
+      "scheduled": "Terjadwal",
+      "published": "Diterbitkan",
+      "completed": "Selesai",
+      "archived": "Diarsipkan"
+    },
+    "motionStatuses": {
+      "draft": "Draf",
+      "submitted": "Diajukan",
+      "approved": "Disetujui",
+      "rejected": "Ditolak",
+      "withdrawn": "Ditarik"
+    },
+    "voteOutcomes": {
+      "approved": "Disetujui",
+      "rejected": "Ditolak",
+      "abstained": "Abstain"
+    },
+    "agendaItemStatuses": {
+      "pending": "Menunggu",
+      "discussed": "Dibahas",
+      "decided": "Diputuskan",
+      "withdrawn": "Ditarik"
     }
   }
 }

@@ -96,7 +96,10 @@
     "alerts": "Alerts",
     "roads": "Roads",
     "suggest": "Report a problem",
-    "services": "Services"
+    "services": "Services",
+    "participation": "Participation",
+    "assemblies": "Assemblies",
+    "assembliesManage": "Manage assemblies"
   },
   "home": {
     "unknownMunicipalityHint": "This address is not linked to a municipality. Check the URL or contact your municipal administrator.",
@@ -726,6 +729,188 @@
         "title": "Finance, Taxes & Local Economy",
         "summary": "Local taxes and fees, procurement, business support and local commerce."
       }
+    }
+  },
+  "participation": {
+    "title": "Participatory budgeting",
+    "body": "Published budget cycles open to citizen proposals and votes.",
+    "empty": "No participatory budget cycle is published right now.",
+    "submissionWindow": "Proposals",
+    "votingWindow": "Voting",
+    "budget": "Budget",
+    "statuses": {
+      "draft": "Draft",
+      "submission": "Proposals open",
+      "review": "Under review",
+      "voting": "Voting open",
+      "closed": "Voting closed",
+      "published": "Results published"
+    },
+    "proposalCategories": {
+      "mobility": "Mobility",
+      "environment": "Environment",
+      "education": "Education",
+      "culture": "Culture",
+      "social": "Social action",
+      "urbanism": "Urban planning",
+      "health": "Health",
+      "other": "Other"
+    },
+    "proposalStatuses": {
+      "submitted": "Submitted",
+      "under_review": "Under review",
+      "needs_info": "Information needed",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "published": "Published"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Feasible",
+      "conditional": "Feasible with conditions",
+      "infeasible": "Not feasible"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Eligible",
+      "ineligible": "Not eligible"
+    },
+    "assessmentDecisions": {
+      "approve": "Recommend approval",
+      "reject": "Recommend rejection",
+      "request_info": "Request more information"
+    },
+    "voting": {
+      "title": "Voting",
+      "disabled": "The municipality has not enabled verified citizen voting, so no ballot can be cast in this cycle yet.",
+      "notOpen": "Voting is not open for this cycle.",
+      "approvalHint": "Select up to {limit, number} proposals. Each approval counts as one vote.",
+      "limitReached": "You have selected the maximum of {limit, number} proposals.",
+      "submit": "Cast ballot",
+      "submitting": "Casting…",
+      "chooseAtLeastOne": "Select at least one proposal.",
+      "receipt": "Keep this receipt. It is shown only once: {receipt}",
+      "duplicate": "A ballot has already been cast for this voter in this cycle.",
+      "sessionExpired": "The voting session expired. Start again.",
+      "rateLimited": "Too many attempts. Try again in a minute.",
+      "failed": "The ballot could not be cast. Try again."
+    }
+  },
+  "proposals": {
+    "title": "Citizen proposals",
+    "body": "Ideas submitted by citizens for this budget cycle. Proposals become public only after municipal review.",
+    "formTitle": "Submit a proposal",
+    "descriptionLabel": "Description",
+    "submit": "Submit proposal",
+    "submitting": "Submitting…",
+    "confirmationTitle": "Proposal received",
+    "confirmation": "The municipality reviews it before publication. Keep this reference: {reference}",
+    "rateLimited": "Too many submissions. Try again in a minute.",
+    "failed": "The proposal could not be submitted. Try again.",
+    "publishedTitle": "Published proposals",
+    "empty": "No proposal has been published for this cycle yet.",
+    "backToCycle": "Back to the budget cycle",
+    "mapLink": "View on map",
+    "submittedAt": "Submitted",
+    "estimatedCost": "Estimated cost"
+  },
+  "review": {
+    "title": "Proposal review board",
+    "body": "Assess citizen proposals, revise their public text and move them through technical review.",
+    "empty": "No proposal has been submitted yet.",
+    "noPermission": "You do not have permission to review proposals.",
+    "revised": "Revised by the municipality",
+    "revisedNotice": "The municipality revised this text. The citizen's original submission remains on record.",
+    "assessTitle": "Technical assessment",
+    "feasibility": "Feasibility",
+    "eligibility": "Eligibility",
+    "decision": "Decision",
+    "recordAssessment": "Record assessment",
+    "failed": "The action could not be completed.",
+    "documentId": "Document identifier",
+    "linkDocument": "Link document",
+    "reason": "Reason",
+    "conflict": "This proposal changed in the meantime. Reload the page.",
+    "reviseTitle": "Revise public text",
+    "saveRevision": "Save revision",
+    "history": "Assessment history",
+    "revisionHistory": "Revision history",
+    "costInEuros": "Amount in euros"
+  },
+  "results": {
+    "title": "Budget results",
+    "body": "Compute the allocation from the cast ballots and publish the results.",
+    "empty": "No budget cycle has been created yet.",
+    "noPermission": "You do not have permission to manage budget results.",
+    "compute": "Compute results",
+    "published": "Results published.",
+    "selected": "Funded",
+    "notSelected": "Not funded",
+    "noCost": "No cost estimate",
+    "votes": "Votes",
+    "ballots": "Ballots cast",
+    "totalAllocated": "Allocated",
+    "noSnapshot": "No results have been computed for this cycle yet.",
+    "conflict": "This cycle changed in the meantime. Reload the page.",
+    "failed": "The action could not be completed."
+  },
+  "assemblies": {
+    "title": "Municipal assemblies",
+    "body": "Published assembly meetings, agendas and recorded outcomes.",
+    "empty": "No assembly meeting is published right now.",
+    "manageTitle": "Assembly management",
+    "manageBody": "Create meetings and record their official outcomes. Only published meetings are visible to citizens.",
+    "noPermission": "You do not have permission to manage assembly meetings.",
+    "createMeetingTitle": "New meeting",
+    "createMeeting": "Create meeting",
+    "description": "Description",
+    "minutesDocumentId": "Minutes document id (optional)",
+    "minutes": "Minutes",
+    "agendaTitle": "Agenda",
+    "addAgendaItemTitle": "Add agenda item",
+    "agendaItemTitle": "Agenda item title",
+    "position": "Position",
+    "emptyAgenda": "This meeting has no agenda items yet.",
+    "addMotionTitle": "Add motion",
+    "motionText": "Motion text",
+    "motionsTitle": "Motions",
+    "recordVoteTitle": "Record voting outcome",
+    "outcome": "Outcome",
+    "votesFor": "Votes in favour",
+    "votesAgainst": "Votes against",
+    "abstentions": "Abstentions",
+    "recordVote": "Record outcome",
+    "notPublished": "Not published yet",
+    "votesSummary": "{votesFor, number} in favour · {votesAgainst, number} against · {abstentions, number} abstentions",
+    "failed": "The action could not be completed. Try again.",
+    "conflict": "This record was changed by someone else. The page has been refreshed.",
+    "types": {
+      "ordinary": "Ordinary session",
+      "extraordinary": "Extraordinary session",
+      "council": "Council meeting"
+    },
+    "statuses": {
+      "draft": "Draft",
+      "scheduled": "Scheduled",
+      "published": "Published",
+      "completed": "Completed",
+      "archived": "Archived"
+    },
+    "motionStatuses": {
+      "draft": "Draft",
+      "submitted": "Submitted",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "withdrawn": "Withdrawn"
+    },
+    "voteOutcomes": {
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "abstained": "Abstained"
+    },
+    "agendaItemStatuses": {
+      "pending": "Pending",
+      "discussed": "Discussed",
+      "decided": "Decided",
+      "withdrawn": "Withdrawn"
     }
   }
 }

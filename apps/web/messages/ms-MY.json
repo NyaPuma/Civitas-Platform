@@ -96,7 +96,10 @@
     "alerts": "Amaran",
     "roads": "Jalan",
     "suggest": "Laporkan masalah",
-    "services": "Perkhidmatan"
+    "services": "Perkhidmatan",
+    "participation": "Penyertaan",
+    "assemblies": "Persidangan",
+    "assembliesManage": "Urus persidangan"
   },
   "home": {
     "unknownMunicipalityHint": "Alamat ini tidak dikaitkan dengan mana-mana perbandaran. Semak URL atau hubungi pentadbir perbandaran anda.",
@@ -726,6 +729,188 @@
         "title": "Kewangan, cukai dan ekonomi tempatan",
         "summary": "Cukai dan fi tempatan, perolehan, sokongan perniagaan dan perdagangan tempatan."
       }
+    }
+  },
+  "participation": {
+    "title": "Bajet penyertaan",
+    "body": "Kitaran bajet yang diterbitkan, terbuka kepada cadangan dan undian warga.",
+    "empty": "Tiada kitaran bajet penyertaan diterbitkan sekarang.",
+    "submissionWindow": "Cadangan",
+    "votingWindow": "Pengundian",
+    "budget": "Bajet",
+    "statuses": {
+      "draft": "Draf",
+      "submission": "Cadangan dibuka",
+      "review": "Dalam semakan",
+      "voting": "Pengundian dibuka",
+      "closed": "Pengundian ditutup",
+      "published": "Keputusan diterbitkan"
+    },
+    "proposalCategories": {
+      "mobility": "Mobiliti",
+      "environment": "Alam sekitar",
+      "education": "Pendidikan",
+      "culture": "Budaya",
+      "social": "Kerja sosial",
+      "urbanism": "Perancangan bandar",
+      "health": "Kesihatan",
+      "other": "Lain-lain"
+    },
+    "proposalStatuses": {
+      "submitted": "Dihantar",
+      "under_review": "Dalam semakan",
+      "needs_info": "Maklumat diperlukan",
+      "approved": "Diluluskan",
+      "rejected": "Ditolak",
+      "published": "Diterbitkan"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Boleh dilaksanakan",
+      "conditional": "Boleh dilaksanakan dengan syarat",
+      "infeasible": "Tidak boleh dilaksanakan"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Layak",
+      "ineligible": "Tidak layak"
+    },
+    "assessmentDecisions": {
+      "approve": "Syorkan kelulusan",
+      "reject": "Syorkan penolakan",
+      "request_info": "Minta maklumat lanjut"
+    },
+    "voting": {
+      "title": "Pengundian",
+      "disabled": "Pihak berkuasa tempatan belum mengaktifkan pengundian warganegara yang disahkan, jadi undi belum boleh dikemukakan dalam kitaran ini.",
+      "notOpen": "Pengundian tidak dibuka untuk kitaran ini.",
+      "approvalHint": "Pilih sehingga {limit, number} cadangan. Setiap kelulusan dikira sebagai satu undi.",
+      "limitReached": "Anda telah memilih maksimum {limit, number} cadangan.",
+      "submit": "Kemukakan undi",
+      "submitting": "Menghantar…",
+      "chooseAtLeastOne": "Pilih sekurang-kurangnya satu cadangan.",
+      "receipt": "Simpan resit ini. Ia dipaparkan sekali sahaja: {receipt}",
+      "duplicate": "Undi telah dikemukakan untuk pengundi ini dalam kitaran ini.",
+      "sessionExpired": "Sesi pengundian tamat. Mulakan semula.",
+      "rateLimited": "Terlalu banyak percubaan. Cuba lagi dalam satu minit.",
+      "failed": "Undi tidak dapat dikemukakan. Cuba lagi."
+    }
+  },
+  "proposals": {
+    "title": "Cadangan rakyat",
+    "body": "Idea yang dihantar oleh rakyat untuk kitaran belanjawan ini. Cadangan hanya menjadi awam selepas semakan pihak berkuasa tempatan.",
+    "formTitle": "Hantar cadangan",
+    "descriptionLabel": "Penerangan",
+    "submit": "Hantar cadangan",
+    "submitting": "Menghantar…",
+    "confirmationTitle": "Cadangan diterima",
+    "confirmation": "Pihak berkuasa tempatan akan menyemaknya sebelum diterbitkan. Simpan rujukan ini: {reference}",
+    "rateLimited": "Terlalu banyak penghantaran. Cuba lagi dalam satu minit.",
+    "failed": "Cadangan tidak dapat dihantar. Cuba lagi.",
+    "publishedTitle": "Cadangan yang diterbitkan",
+    "empty": "Belum ada cadangan diterbitkan untuk kitaran ini.",
+    "backToCycle": "Kembali ke kitaran belanjawan",
+    "mapLink": "Lihat pada peta",
+    "submittedAt": "Dihantar",
+    "estimatedCost": "Anggaran kos"
+  },
+  "review": {
+    "title": "Lembaga penilaian cadangan",
+    "body": "Nilai cadangan rakyat, semak semula teks awamnya dan bawa melalui penilaian teknikal.",
+    "empty": "Belum ada cadangan yang dikemukakan.",
+    "noPermission": "Anda tiada kebenaran untuk menilai cadangan.",
+    "revised": "Disemak semula oleh pihak berkuasa tempatan",
+    "revisedNotice": "Pihak berkuasa tempatan telah menyemak semula teks ini. Penyerahan asal rakyat kekal direkodkan.",
+    "assessTitle": "Penilaian teknikal",
+    "feasibility": "Kemungkinan dilaksanakan",
+    "eligibility": "Kelayakan",
+    "decision": "Keputusan",
+    "recordAssessment": "Rekod penilaian",
+    "failed": "Tindakan tidak dapat diselesaikan.",
+    "documentId": "Pengecam dokumen",
+    "linkDocument": "Pautkan dokumen",
+    "reason": "Sebab",
+    "conflict": "Cadangan ini berubah sejak itu. Muat semula halaman.",
+    "reviseTitle": "Semak semula teks awam",
+    "saveRevision": "Simpan semakan",
+    "history": "Sejarah penilaian",
+    "revisionHistory": "Sejarah semakan",
+    "costInEuros": "Jumlah dalam euro"
+  },
+  "results": {
+    "title": "Hasil belanjawan",
+    "body": "Kirakan peruntukan daripada undi yang diberikan dan terbitkan hasilnya.",
+    "empty": "Belum ada kitaran belanjawan yang dicipta.",
+    "noPermission": "Anda tidak mempunyai kebenaran untuk menguruskan hasil belanjawan.",
+    "compute": "Kirakan hasil",
+    "published": "Hasil diterbitkan.",
+    "selected": "Dibiayai",
+    "notSelected": "Tidak dibiayai",
+    "noCost": "Tiada anggaran kos",
+    "votes": "Undi",
+    "ballots": "Undi yang diberikan",
+    "totalAllocated": "Jumlah yang diperuntukkan",
+    "noSnapshot": "Belum ada hasil yang dikira untuk kitaran ini.",
+    "conflict": "Kitaran ini telah berubah. Muat semula halaman.",
+    "failed": "Tindakan tidak dapat diselesaikan."
+  },
+  "assemblies": {
+    "title": "Persidangan majlis",
+    "body": "Persidangan yang diterbitkan, agenda dan keputusan yang direkodkan.",
+    "empty": "Tiada persidangan diterbitkan pada masa ini.",
+    "manageTitle": "Pengurusan persidangan",
+    "manageBody": "Cipta persidangan dan rekod keputusan rasminya. Warga hanya melihat persidangan yang diterbitkan.",
+    "noPermission": "Anda tidak mempunyai kebenaran untuk mengurus persidangan.",
+    "createMeetingTitle": "Persidangan baharu",
+    "createMeeting": "Cipta persidangan",
+    "description": "Penerangan",
+    "minutesDocumentId": "ID dokumen minit (pilihan)",
+    "minutes": "Minit",
+    "agendaTitle": "Agenda",
+    "addAgendaItemTitle": "Tambah agenda",
+    "agendaItemTitle": "Tajuk agenda",
+    "position": "Kedudukan",
+    "emptyAgenda": "Persidangan ini belum mempunyai agenda.",
+    "addMotionTitle": "Tambah usul",
+    "motionText": "Teks usul",
+    "motionsTitle": "Usul",
+    "recordVoteTitle": "Rekod keputusan pengundian",
+    "outcome": "Keputusan",
+    "votesFor": "Undi menyokong",
+    "votesAgainst": "Undi menentang",
+    "abstentions": "Berkecuali",
+    "recordVote": "Rekod keputusan",
+    "notPublished": "Belum diterbitkan",
+    "votesSummary": "{votesFor, number} menyokong · {votesAgainst, number} menentang · {abstentions, number} berkecuali",
+    "failed": "Tindakan tidak dapat diselesaikan. Sila cuba lagi.",
+    "conflict": "Rekod ini telah diubah oleh orang lain. Halaman telah dimuat semula.",
+    "types": {
+      "ordinary": "Persidangan biasa",
+      "extraordinary": "Persidangan khas",
+      "council": "Persidangan majlis"
+    },
+    "statuses": {
+      "draft": "Draf",
+      "scheduled": "Dijadualkan",
+      "published": "Diterbitkan",
+      "completed": "Selesai",
+      "archived": "Diarkibkan"
+    },
+    "motionStatuses": {
+      "draft": "Draf",
+      "submitted": "Dikemukakan",
+      "approved": "Diluluskan",
+      "rejected": "Ditolak",
+      "withdrawn": "Ditarik balik"
+    },
+    "voteOutcomes": {
+      "approved": "Diluluskan",
+      "rejected": "Ditolak",
+      "abstained": "Berkecuali"
+    },
+    "agendaItemStatuses": {
+      "pending": "Menunggu",
+      "discussed": "Dibincangkan",
+      "decided": "Diputuskan",
+      "withdrawn": "Ditarik balik"
     }
   }
 }

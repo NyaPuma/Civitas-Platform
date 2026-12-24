@@ -96,7 +96,10 @@
     "alerts": "경보",
     "roads": "도로",
     "suggest": "문제 신고",
-    "services": "서비스"
+    "services": "서비스",
+    "participation": "참여",
+    "assemblies": "회의",
+    "assembliesManage": "회의 관리"
   },
   "home": {
     "unknownMunicipalityHint": "이 주소는 어떤 지방자치단체와도 연결되어 있지 않습니다. URL을 확인하거나 지자체 관리자에게 문의하세요.",
@@ -726,6 +729,188 @@
         "title": "재정, 세금, 지역 경제",
         "summary": "지방세와 수수료, 공공 조달, 기업 지원 및 지역 상권."
       }
+    }
+  },
+  "participation": {
+    "title": "주민참여예산",
+    "body": "시민의 제안과 투표에 열린, 공개된 예산 주기.",
+    "empty": "현재 공개된 주민참여예산 주기가 없습니다.",
+    "submissionWindow": "제안",
+    "votingWindow": "투표",
+    "budget": "예산",
+    "statuses": {
+      "draft": "초안",
+      "submission": "제안 접수 중",
+      "review": "검토 중",
+      "voting": "투표 진행 중",
+      "closed": "투표 마감",
+      "published": "결과 공개됨"
+    },
+    "proposalCategories": {
+      "mobility": "이동성",
+      "environment": "환경",
+      "education": "교육",
+      "culture": "문화",
+      "social": "사회복지",
+      "urbanism": "도시계획",
+      "health": "보건",
+      "other": "기타"
+    },
+    "proposalStatuses": {
+      "submitted": "제출됨",
+      "under_review": "검토 중",
+      "needs_info": "정보 필요",
+      "approved": "승인됨",
+      "rejected": "반려됨",
+      "published": "공개됨"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "실현 가능",
+      "conditional": "조건부 실현 가능",
+      "infeasible": "실현 불가"
+    },
+    "assessmentEligibilities": {
+      "eligible": "자격 있음",
+      "ineligible": "자격 없음"
+    },
+    "assessmentDecisions": {
+      "approve": "승인 권고",
+      "reject": "반려 권고",
+      "request_info": "추가 정보 요청"
+    },
+    "voting": {
+      "title": "투표",
+      "disabled": "지방자치단체가 아직 본인 확인된 시민 투표를 활성화하지 않아 이 주기에서는 아직 투표할 수 없습니다.",
+      "notOpen": "이 주기의 투표가 열리지 않았습니다.",
+      "approvalHint": "최대 {limit, number}개의 제안을 선택할 수 있습니다. 승인 하나가 한 표로 계산됩니다.",
+      "limitReached": "{limit, number}개의 제안을 최대로 선택했습니다.",
+      "submit": "투표하기",
+      "submitting": "전송 중…",
+      "chooseAtLeastOne": "제안을 하나 이상 선택하세요.",
+      "receipt": "이 영수증을 보관하세요. 한 번만 표시됩니다: {receipt}",
+      "duplicate": "이 유권자는 이 주기에서 이미 투표했습니다.",
+      "sessionExpired": "투표 세션이 만료되었습니다. 다시 시작하세요.",
+      "rateLimited": "시도가 너무 많습니다. 1분 후 다시 시도하세요.",
+      "failed": "투표할 수 없습니다. 다시 시도하세요."
+    }
+  },
+  "proposals": {
+    "title": "시민 제안",
+    "body": "이 예산 주기를 위해 시민이 제출한 아이디어입니다. 제안은 시의 검토 후에만 공개됩니다.",
+    "formTitle": "제안 제출",
+    "descriptionLabel": "설명",
+    "submit": "제안 제출",
+    "submitting": "제출 중…",
+    "confirmationTitle": "제안이 접수되었습니다",
+    "confirmation": "시가 공개 전에 검토합니다. 이 참조 번호를 보관하세요: {reference}",
+    "rateLimited": "제출이 너무 많습니다. 1분 후 다시 시도하세요.",
+    "failed": "제안을 제출하지 못했습니다. 다시 시도하세요.",
+    "publishedTitle": "공개된 제안",
+    "empty": "이 주기에는 아직 공개된 제안이 없습니다.",
+    "backToCycle": "예산 주기로 돌아가기",
+    "mapLink": "지도에서 보기",
+    "submittedAt": "제출됨",
+    "estimatedCost": "예상 비용"
+  },
+  "review": {
+    "title": "제안 심사 위원회",
+    "body": "시민 제안을 평가하고 공개 문안을 수정하며 기술 심사를 진행합니다.",
+    "empty": "아직 제출된 제안이 없습니다.",
+    "noPermission": "제안을 심사할 권한이 없습니다.",
+    "revised": "지방자치단체가 수정함",
+    "revisedNotice": "지방자치단체가 이 문안을 수정했습니다. 시민의 원본 제출은 기록에 남습니다.",
+    "assessTitle": "기술 평가",
+    "feasibility": "실현 가능성",
+    "eligibility": "자격 요건",
+    "decision": "결정",
+    "recordAssessment": "평가 기록",
+    "failed": "작업을 완료할 수 없습니다.",
+    "documentId": "문서 식별자",
+    "linkDocument": "문서 연결",
+    "reason": "사유",
+    "conflict": "이 제안은 그 사이 변경되었습니다. 페이지를 새로 고치세요.",
+    "reviseTitle": "공개 문안 수정",
+    "saveRevision": "수정 저장",
+    "history": "평가 이력",
+    "revisionHistory": "수정 이력",
+    "costInEuros": "금액(유로)"
+  },
+  "results": {
+    "title": "예산 결과",
+    "body": "투표된 표로 배분을 계산하고 결과를 게시하세요.",
+    "empty": "아직 예산 주기가 생성되지 않았습니다.",
+    "noPermission": "예산 결과를 관리할 권한이 없습니다.",
+    "compute": "결과 계산",
+    "published": "결과가 게시되었습니다.",
+    "selected": "자금 지원됨",
+    "notSelected": "자금 지원되지 않음",
+    "noCost": "비용 추정 없음",
+    "votes": "표",
+    "ballots": "투표된 표",
+    "totalAllocated": "배분된 금액",
+    "noSnapshot": "이 주기에 대한 결과가 아직 계산되지 않았습니다.",
+    "conflict": "이 주기가 그 사이에 변경되었습니다. 페이지를 새로고침하세요.",
+    "failed": "작업을 완료할 수 없었습니다."
+  },
+  "assemblies": {
+    "title": "의회 회의",
+    "body": "게시된 회의, 의사일정, 기록된 결과입니다.",
+    "empty": "현재 게시된 회의가 없습니다.",
+    "manageTitle": "회의 관리",
+    "manageBody": "회의를 만들고 공식 결과를 기록하세요. 시민에게는 게시된 회의만 보입니다.",
+    "noPermission": "회의를 관리할 권한이 없습니다.",
+    "createMeetingTitle": "새 회의",
+    "createMeeting": "회의 만들기",
+    "description": "설명",
+    "minutesDocumentId": "회의록 문서 ID(선택)",
+    "minutes": "회의록",
+    "agendaTitle": "의사일정",
+    "addAgendaItemTitle": "의사일정 항목 추가",
+    "agendaItemTitle": "항목 제목",
+    "position": "위치",
+    "emptyAgenda": "이 회의에는 아직 의사일정 항목이 없습니다.",
+    "addMotionTitle": "동의안 추가",
+    "motionText": "동의안 내용",
+    "motionsTitle": "동의안",
+    "recordVoteTitle": "투표 결과 기록",
+    "outcome": "결과",
+    "votesFor": "찬성표",
+    "votesAgainst": "반대표",
+    "abstentions": "기권표",
+    "recordVote": "결과 기록",
+    "notPublished": "아직 게시되지 않음",
+    "votesSummary": "찬성 {votesFor, number} · 반대 {votesAgainst, number} · 기권 {abstentions, number}",
+    "failed": "작업을 완료할 수 없습니다. 다시 시도하세요.",
+    "conflict": "다른 사용자가 이 레코드를 변경했습니다. 페이지가 새로고침되었습니다.",
+    "types": {
+      "ordinary": "정기 회의",
+      "extraordinary": "임시 회의",
+      "council": "의회 회의"
+    },
+    "statuses": {
+      "draft": "초안",
+      "scheduled": "예정됨",
+      "published": "게시됨",
+      "completed": "완료됨",
+      "archived": "보관됨"
+    },
+    "motionStatuses": {
+      "draft": "초안",
+      "submitted": "제출됨",
+      "approved": "승인됨",
+      "rejected": "거부됨",
+      "withdrawn": "철회됨"
+    },
+    "voteOutcomes": {
+      "approved": "승인됨",
+      "rejected": "거부됨",
+      "abstained": "기권됨"
+    },
+    "agendaItemStatuses": {
+      "pending": "대기 중",
+      "discussed": "논의됨",
+      "decided": "결정됨",
+      "withdrawn": "철회됨"
     }
   }
 }

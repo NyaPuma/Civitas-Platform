@@ -96,7 +96,10 @@
     "alerts": "Upozornění",
     "roads": "Silnice",
     "suggest": "Nahlásit problém",
-    "services": "Služby"
+    "services": "Služby",
+    "participation": "Participace",
+    "assemblies": "Zasedání",
+    "assembliesManage": "Spravovat zasedání"
   },
   "home": {
     "unknownMunicipalityHint": "Tato adresa není propojena s žádnou obcí. Zkontrolujte URL nebo kontaktujte správce obce.",
@@ -726,6 +729,188 @@
         "title": "Finance, daně a místní ekonomika",
         "summary": "Místní daně a poplatky, veřejné zakázky, podpora podnikání a místní obchod."
       }
+    }
+  },
+  "participation": {
+    "title": "Participativní rozpočet",
+    "body": "Zveřejněné rozpočtové cykly otevřené návrhům a hlasům občanů.",
+    "empty": "Momentálně není zveřejněn žádný cyklus participativního rozpočtu.",
+    "submissionWindow": "Návrhy",
+    "votingWindow": "Hlasování",
+    "budget": "Rozpočet",
+    "statuses": {
+      "draft": "Koncept",
+      "submission": "Návrhy otevřeny",
+      "review": "V posouzení",
+      "voting": "Hlasování otevřeno",
+      "closed": "Hlasování uzavřeno",
+      "published": "Výsledky zveřejněny"
+    },
+    "proposalCategories": {
+      "mobility": "Mobilita",
+      "environment": "Životní prostředí",
+      "education": "Vzdělávání",
+      "culture": "Kultura",
+      "social": "Sociální oblast",
+      "urbanism": "Urbanismus",
+      "health": "Zdraví",
+      "other": "Ostatní"
+    },
+    "proposalStatuses": {
+      "submitted": "Odesláno",
+      "under_review": "V posouzení",
+      "needs_info": "Chybí informace",
+      "approved": "Schváleno",
+      "rejected": "Zamítnuto",
+      "published": "Zveřejněno"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Proveditelné",
+      "conditional": "Proveditelné s podmínkami",
+      "infeasible": "Neproveditelné"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Způsobilé",
+      "ineligible": "Nezpůsobilé"
+    },
+    "assessmentDecisions": {
+      "approve": "Doporučit schválení",
+      "reject": "Doporučit zamítnutí",
+      "request_info": "Požádat o více informací"
+    },
+    "voting": {
+      "title": "Hlasování",
+      "disabled": "Radnice zatím nezapnula ověřené hlasování občanů, proto v tomto cyklu zatím nelze hlasovat.",
+      "notOpen": "Hlasování v tomto cyklu není otevřené.",
+      "approvalHint": "Vyberte až {limit, number} návrhů. Každé schválení se počítá jako jeden hlas.",
+      "limitReached": "Vybrali jste maximum {limit, number} návrhů.",
+      "submit": "Odevzdat hlas",
+      "submitting": "Odesílá se…",
+      "chooseAtLeastOne": "Vyberte alespoň jeden návrh.",
+      "receipt": "Uschovejte si tento doklad. Zobrazí se jen jednou: {receipt}",
+      "duplicate": "Za tohoto voliče již byl v tomto cyklu odevzdán hlas.",
+      "sessionExpired": "Hlasovací relace vypršela. Začněte znovu.",
+      "rateLimited": "Příliš mnoho pokusů. Zkuste to znovu za minutu.",
+      "failed": "Hlas se nepodařilo odevzdat. Zkuste to znovu."
+    }
+  },
+  "proposals": {
+    "title": "Občanské návrhy",
+    "body": "Nápady občanů pro tento rozpočtový cyklus. Návrhy se zveřejňují až po posouzení městem.",
+    "formTitle": "Odeslat návrh",
+    "descriptionLabel": "Popis",
+    "submit": "Odeslat návrh",
+    "submitting": "Odesílá se…",
+    "confirmationTitle": "Návrh přijat",
+    "confirmation": "Město jej posoudí před zveřejněním. Uschovejte si tento odkaz: {reference}",
+    "rateLimited": "Příliš mnoho odeslání. Zkuste to za minutu znovu.",
+    "failed": "Návrh se nepodařilo odeslat. Zkuste to znovu.",
+    "publishedTitle": "Zveřejněné návrhy",
+    "empty": "Pro tento cyklus zatím nebyl zveřejněn žádný návrh.",
+    "backToCycle": "Zpět na rozpočtový cyklus",
+    "mapLink": "Zobrazit na mapě",
+    "submittedAt": "Odesláno",
+    "estimatedCost": "Odhadované náklady"
+  },
+  "review": {
+    "title": "Hodnotící komise pro návrhy",
+    "body": "Hodnoťte občanské návrhy, upravujte jejich veřejný text a provádějte je technickým posouzením.",
+    "empty": "Zatím nebyl podán žádný návrh.",
+    "noPermission": "Nemáte oprávnění hodnotit návrhy.",
+    "revised": "Upraveno radnicí",
+    "revisedNotice": "Radnice upravila tento text. Původní podání občana zůstává v evidenci.",
+    "assessTitle": "Technické posouzení",
+    "feasibility": "Proveditelnost",
+    "eligibility": "Způsobilost",
+    "decision": "Rozhodnutí",
+    "recordAssessment": "Zaznamenat posouzení",
+    "failed": "Akci se nepodařilo dokončit.",
+    "documentId": "Identifikátor dokumentu",
+    "linkDocument": "Připojit dokument",
+    "reason": "Odůvodnění",
+    "conflict": "Návrh se mezitím změnil. Načtěte stránku znovu.",
+    "reviseTitle": "Upravit veřejný text",
+    "saveRevision": "Uložit revizi",
+    "history": "Historie posouzení",
+    "revisionHistory": "Historie revizí",
+    "costInEuros": "Částka v eurech"
+  },
+  "results": {
+    "title": "Výsledky rozpočtu",
+    "body": "Vypočítejte rozdělení z odevzdaných hlasů a publikujte výsledky.",
+    "empty": "Zatím nebyl vytvořen žádný rozpočtový cyklus.",
+    "noPermission": "Nemáte oprávnění spravovat výsledky rozpočtu.",
+    "compute": "Vypočítat výsledky",
+    "published": "Výsledky byly publikovány.",
+    "selected": "Financováno",
+    "notSelected": "Nefinancováno",
+    "noCost": "Žádný odhad nákladů",
+    "votes": "Hlasy",
+    "ballots": "Odevzdané hlasy",
+    "totalAllocated": "Přidělená částka",
+    "noSnapshot": "Pro tento cyklus zatím nebyly vypočítány žádné výsledky.",
+    "conflict": "Tento cyklus se mezitím změnil. Znovu načtěte stránku.",
+    "failed": "Akci se nepodařilo dokončit."
+  },
+  "assemblies": {
+    "title": "Zastupitelstva",
+    "body": "Zveřejněná zasedání, programy a zaznamenané výsledky.",
+    "empty": "Momentálně není zveřejněno žádné zasedání.",
+    "manageTitle": "Správa zasedání",
+    "manageBody": "Vytvářejte zasedání a zaznamenávejte jejich oficiální výsledky. Občanům jsou viditelná pouze zveřejněná zasedání.",
+    "noPermission": "Nemáte oprávnění spravovat zasedání.",
+    "createMeetingTitle": "Nové zasedání",
+    "createMeeting": "Vytvořit zasedání",
+    "description": "Popis",
+    "minutesDocumentId": "Identifikátor dokumentu zápisu (nepovinné)",
+    "minutes": "Zápis",
+    "agendaTitle": "Program",
+    "addAgendaItemTitle": "Přidat bod programu",
+    "agendaItemTitle": "Název bodu programu",
+    "position": "Pořadí",
+    "emptyAgenda": "Toto zasedání zatím nemá žádné body programu.",
+    "addMotionTitle": "Přidat návrh",
+    "motionText": "Text návrhu",
+    "motionsTitle": "Návrhy",
+    "recordVoteTitle": "Zaznamenat výsledek hlasování",
+    "outcome": "Výsledek",
+    "votesFor": "Hlasy pro",
+    "votesAgainst": "Hlasy proti",
+    "abstentions": "Zdržení se",
+    "recordVote": "Zaznamenat výsledek",
+    "notPublished": "Zatím nezveřejněno",
+    "votesSummary": "{votesFor, number} pro · {votesAgainst, number} proti · {abstentions, number} se zdrželo",
+    "failed": "Akci se nepodařilo dokončit. Zkuste to znovu.",
+    "conflict": "Tento záznam změnil někdo jiný. Stránka byla aktualizována.",
+    "types": {
+      "ordinary": "Řádné zasedání",
+      "extraordinary": "Mimořádné zasedání",
+      "council": "Zasedání rady"
+    },
+    "statuses": {
+      "draft": "Koncept",
+      "scheduled": "Naplánováno",
+      "published": "Zveřejněno",
+      "completed": "Dokončeno",
+      "archived": "Archivováno"
+    },
+    "motionStatuses": {
+      "draft": "Koncept",
+      "submitted": "Předložen",
+      "approved": "Schválen",
+      "rejected": "Zamítnut",
+      "withdrawn": "Staženo"
+    },
+    "voteOutcomes": {
+      "approved": "Schváleno",
+      "rejected": "Zamítnuto",
+      "abstained": "Zdržení"
+    },
+    "agendaItemStatuses": {
+      "pending": "Čekající",
+      "discussed": "Projednáno",
+      "decided": "Rozhodnuto",
+      "withdrawn": "Staženo"
     }
   }
 }

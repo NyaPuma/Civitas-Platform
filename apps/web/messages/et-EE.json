@@ -96,7 +96,10 @@
     "alerts": "Häired",
     "roads": "Teed",
     "suggest": "Teata probleemist",
-    "services": "Teenused"
+    "services": "Teenused",
+    "participation": "Osalemine",
+    "assemblies": "Istungid",
+    "assembliesManage": "Halda istungeid"
   },
   "home": {
     "unknownMunicipalityHint": "See aadress ei ole ühegi omavalitsusega seotud. Kontrollige URL-i või võtke ühendust omavalitsuse administraatoriga.",
@@ -726,6 +729,188 @@
         "title": "Finantsid, maksud ja kohalik majandus",
         "summary": "Kohalikud maksud ja tasud, hankimine, ettevõtluse toetamine ja kohalik kaubandus."
       }
+    }
+  },
+  "participation": {
+    "title": "Kaasav eelarve",
+    "body": "Avaldatud eelarvefaasid, avatud kodanike ettepanekutele ja häältele.",
+    "empty": "Hetkel ei ole ühtegi kaasava eelarve faasi avaldatud.",
+    "submissionWindow": "Ettepanekud",
+    "votingWindow": "Hääletamine",
+    "budget": "Eelarve",
+    "statuses": {
+      "draft": "Mustand",
+      "submission": "Ettepanekud avatud",
+      "review": "Hindamisel",
+      "voting": "Hääletamine avatud",
+      "closed": "Hääletamine lõpetatud",
+      "published": "Tulemused avaldatud"
+    },
+    "proposalCategories": {
+      "mobility": "Liikuvus",
+      "environment": "Keskkond",
+      "education": "Haridus",
+      "culture": "Kultuur",
+      "social": "Sotsiaaltöö",
+      "urbanism": "Linnaplaneerimine",
+      "health": "Tervis",
+      "other": "Muu"
+    },
+    "proposalStatuses": {
+      "submitted": "Esitatud",
+      "under_review": "Ülevaatamisel",
+      "needs_info": "Puudub teave",
+      "approved": "Kinnitatud",
+      "rejected": "Tagasi lükatud",
+      "published": "Avaldatud"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Teostatav",
+      "conditional": "Tingimuslikult teostatav",
+      "infeasible": "Mitteteostatav"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Kõlblik",
+      "ineligible": "Mittekõlblik"
+    },
+    "assessmentDecisions": {
+      "approve": "Soovita heakskiitmist",
+      "reject": "Soovita tagasilükkamist",
+      "request_info": "Küsi lisateavet"
+    },
+    "voting": {
+      "title": "Hääletamine",
+      "disabled": "Omavalitsus ei ole veel lubanud kinnitatud kodanike hääletamist, seega selles tsüklis ei saa veel häält anda.",
+      "notOpen": "Hääletamine ei ole selles tsüklis avatud.",
+      "approvalHint": "Valige kuni {limit, number} ettepanekut. Iga heakskiit loetakse üheks hääleks.",
+      "limitReached": "Valisite maksimumi {limit, number} ettepanekut.",
+      "submit": "Anna hääl",
+      "submitting": "Saadan…",
+      "chooseAtLeastOne": "Valige vähemalt üks ettepanek.",
+      "receipt": "Hoidke see kviitung alles. Seda näidatakse ainult korra: {receipt}",
+      "duplicate": "Sellele valijale on selles tsüklis juba hääl antud.",
+      "sessionExpired": "Hääletamisseanss aegus. Alustage uuesti.",
+      "rateLimited": "Liiga palju katseid. Proovige minuti pärast uuesti.",
+      "failed": "Häält ei õnnestunud anda. Proovige uuesti."
+    }
+  },
+  "proposals": {
+    "title": "Kodanike ettepanekud",
+    "body": "Kodanike ideed selle eelarveaasta jaoks. Ettepanekud muutuvad avalikuks alles pärast omavalitsuse ülevaatamist.",
+    "formTitle": "Esita ettepanek",
+    "descriptionLabel": "Kirjeldus",
+    "submit": "Esita ettepanek",
+    "submitting": "Saadetakse…",
+    "confirmationTitle": "Ettepanek vastu võetud",
+    "confirmation": "Omavalitsus vaatab selle enne avaldamist üle. Hoidke see viide alles: {reference}",
+    "rateLimited": "Liiga palju esitamisi. Proovige minuti pärast uuesti.",
+    "failed": "Ettepanekut ei saanud esitada. Proovige uuesti.",
+    "publishedTitle": "Avaldatud ettepanekud",
+    "empty": "Selle tsükli kohta pole veel ühtegi ettepanekut avaldatud.",
+    "backToCycle": "Tagasi eelarveaasta juurde",
+    "mapLink": "Vaata kaardil",
+    "submittedAt": "Esitatud",
+    "estimatedCost": "Hinnanguline maksumus"
+  },
+  "review": {
+    "title": "Ettepanekute hindamiskomisjon",
+    "body": "Hinnake kodanike ettepanekuid, toimetage nende avalikku teksti ja viige need läbi tehnilise hindamise.",
+    "empty": "Ühtegi ettepanekut pole veel esitatud.",
+    "noPermission": "Teil pole õigust ettepanekuid hinnata.",
+    "revised": "Omavalitsuse poolt muudetud",
+    "revisedNotice": "Omavalitsus muutis seda teksti. Kodaniku algne esitus jääb registrisse.",
+    "assessTitle": "Tehniline hindamine",
+    "feasibility": "Teostatavus",
+    "eligibility": "Kõlblikkus",
+    "decision": "Otsus",
+    "recordAssessment": "Registreeri hinnang",
+    "failed": "Toimingut ei õnnestunud lõpule viia.",
+    "documentId": "Dokumendi identifikaator",
+    "linkDocument": "Seo dokument",
+    "reason": "Põhjendus",
+    "conflict": "Ettepanek on vahepeal muutunud. Laadige leht uuesti.",
+    "reviseTitle": "Toimeta avalikku teksti",
+    "saveRevision": "Salvesta muudatus",
+    "history": "Hinnangute ajalugu",
+    "revisionHistory": "Muudatuste ajalugu",
+    "costInEuros": "Summa eurodes"
+  },
+  "results": {
+    "title": "Eelarve tulemused",
+    "body": "Arvutage jaotus antud häälte põhjal ja avaldage tulemused.",
+    "empty": "Eelarvetsüklit pole veel loodud.",
+    "noPermission": "Teil pole eelarve tulemuste haldamise õigust.",
+    "compute": "Arvuta tulemused",
+    "published": "Tulemused avaldati.",
+    "selected": "Rahastatud",
+    "notSelected": "Ei ole rahastatud",
+    "noCost": "Kulu hinnang puudub",
+    "votes": "Hääled",
+    "ballots": "Antud hääled",
+    "totalAllocated": "Eraldatud summa",
+    "noSnapshot": "Selle tsükli tulemusi ei ole veel arvutatud.",
+    "conflict": "See tsükkel muutus vahepeal. Laadige leht uuesti.",
+    "failed": "Toimingut ei õnnestunud lõpetada."
+  },
+  "assemblies": {
+    "title": "Vallavolikogu istungid",
+    "body": "Avaldatud istungid, päevakorrad ja registreeritud tulemused.",
+    "empty": "Praegu ei ole ühtegi avaldatud istungit.",
+    "manageTitle": "Istungite haldamine",
+    "manageBody": "Looge istungeid ja registreerige nende ametlikud tulemused. Kodanikud näevad ainult avaldatud istungeid.",
+    "noPermission": "Teil ei ole luba istungeid hallata.",
+    "createMeetingTitle": "Uus istung",
+    "createMeeting": "Loo istung",
+    "description": "Kirjeldus",
+    "minutesDocumentId": "Protokolli dokumendi identifikaator (valikuline)",
+    "minutes": "Protokoll",
+    "agendaTitle": "Päevakord",
+    "addAgendaItemTitle": "Lisa päevakorrapunkt",
+    "agendaItemTitle": "Päevakorrapunkti pealkiri",
+    "position": "Asukoht",
+    "emptyAgenda": "Sellel istungil pole veel päevakorrapunkte.",
+    "addMotionTitle": "Lisa ettepanek",
+    "motionText": "Ettepaneku tekst",
+    "motionsTitle": "Ettepanekud",
+    "recordVoteTitle": "Registreeri hääletustulemus",
+    "outcome": "Tulemus",
+    "votesFor": "Hääled poolt",
+    "votesAgainst": "Hääled vastu",
+    "abstentions": "Erapooletud hääled",
+    "recordVote": "Registreeri tulemus",
+    "notPublished": "Veel avaldamata",
+    "votesSummary": "{votesFor, number} poolt · {votesAgainst, number} vastu · {abstentions, number} erapooletud",
+    "failed": "Toimingut ei õnnestunud lõpetada. Proovige uuesti.",
+    "conflict": "Seda kirjet muutis keegi teine. Lehte värskendati.",
+    "types": {
+      "ordinary": "Korraline istung",
+      "extraordinary": "Erakorraline istung",
+      "council": "Nõukogu istung"
+    },
+    "statuses": {
+      "draft": "Mustand",
+      "scheduled": "Kavas",
+      "published": "Avaldatud",
+      "completed": "Lõppenud",
+      "archived": "Arhiveeritud"
+    },
+    "motionStatuses": {
+      "draft": "Mustand",
+      "submitted": "Esitatud",
+      "approved": "Heaks kiidetud",
+      "rejected": "Tagasi lükatud",
+      "withdrawn": "Tagasi võetud"
+    },
+    "voteOutcomes": {
+      "approved": "Heaks kiidetud",
+      "rejected": "Tagasi lükatud",
+      "abstained": "Erapooletu"
+    },
+    "agendaItemStatuses": {
+      "pending": "Ootel",
+      "discussed": "Arutatud",
+      "decided": "Otsustatud",
+      "withdrawn": "Tagasi võetud"
     }
   }
 }

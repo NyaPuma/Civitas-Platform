@@ -96,7 +96,10 @@
     "alerts": "Warnungen",
     "roads": "Stroossen",
     "suggest": "E Problem mellen",
-    "services": "Servicer"
+    "services": "Servicer",
+    "participation": "Beteiligung",
+    "assemblies": "Versammlungen",
+    "assembliesManage": "Versammlungen verwalten"
   },
   "home": {
     "unknownMunicipalityHint": "Dës Adress ass net mat enger Gemeng verbonnen. Iwwerpréift d'URL oder kontaktéiert Ären kommunale Administrateur.",
@@ -726,6 +729,188 @@
         "title": "Finanzen, Steieren a lokal Economie",
         "summary": "Lokal Steieren a Gebühren, ëffentlech Beschafung, Betribsënnerstëtzung a lokalen Handel."
       }
+    }
+  },
+  "participation": {
+    "title": "Partizipativen Budget",
+    "body": "Veröffentlicht Budgetszyklusen, op fir Biergervirschléi an Ofstëmmungen.",
+    "empty": "Et ass de Moment kee Zyklus vum partizipativen Budget veröffentlicht.",
+    "submissionWindow": "Virschléi",
+    "votingWindow": "Ofstëmmung",
+    "budget": "Budget",
+    "statuses": {
+      "draft": "Entworf",
+      "submission": "Virschléi op",
+      "review": "An der Bewäertung",
+      "voting": "Ofstëmmung op",
+      "closed": "Ofstëmmung zou",
+      "published": "Resultater veröffentlicht"
+    },
+    "proposalCategories": {
+      "mobility": "Mobilitéit",
+      "environment": "Ëmwelt",
+      "education": "Bildung",
+      "culture": "Kultur",
+      "social": "Sozial Aarbecht",
+      "urbanism": "Urbanismus",
+      "health": "Gesondheet",
+      "other": "Aneres"
+    },
+    "proposalStatuses": {
+      "submitted": "Agereecht",
+      "under_review": "An Iwwerpréiwung",
+      "needs_info": "Informatioune feelen",
+      "approved": "Genehmegt",
+      "rejected": "Ofgeleent",
+      "published": "Verëffentlecht"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Méiglech",
+      "conditional": "Méiglech mat Konditiounen",
+      "infeasible": "Net méiglech"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Berechtegt",
+      "ineligible": "Net berechtegt"
+    },
+    "assessmentDecisions": {
+      "approve": "Approbatioun empfelen",
+      "reject": "Aflaach empfelen",
+      "request_info": "Méi Informatioune froen"
+    },
+    "voting": {
+      "title": "Ofstëmmung",
+      "disabled": "D'Gemeng huet d'verifizéiert Biergerofstëmmung nach net ageschalt, dofir kann an dësem Zyklus nach keng Stëmm ofgëtt.",
+      "notOpen": "D'Ofstëmmung ass fir dësen Zyklus net op.",
+      "approvalHint": "Wielt bis zu {limit, number} Virschléi. All Zoustëmmung zielt als eng Stëmm.",
+      "limitReached": "Dir hutt d'Maximum vun {limit, number} Virschléi gewielt.",
+      "submit": "Stëmm ofginn",
+      "submitting": "Gëtt geschéckt…",
+      "chooseAtLeastOne": "Wielt op d'mannst ee Virschlag.",
+      "receipt": "Behält dës Quittung. Si gëtt nëmmen eng Kéier ugewisen: {receipt}",
+      "duplicate": "Fir dëse Wieler gouf an dësem Zyklus schonn eng Stëmm ofginn.",
+      "sessionExpired": "D'Ofstëmmungssitzung ass ofgelaf. Fänkt nach eng Kéier un.",
+      "rateLimited": "Ze vill Versich. Probéiert an enger Minutt nach eng Kéier.",
+      "failed": "D'Stëmm konnt net ofginn ginn. Probéiert nach eng Kéier."
+    }
+  },
+  "proposals": {
+    "title": "Biergerproposen",
+    "body": "Iddien vun de Bierger fir dëse Budgetszyklus. Propose ginn eréischt no der kommunaler Iwwerpréiwung ëffentlech.",
+    "formTitle": "Eng Propos ofginn",
+    "descriptionLabel": "Beschreiwung",
+    "submit": "Propos ofginn",
+    "submitting": "Gëtt geschéckt…",
+    "confirmationTitle": "Propos kritt",
+    "confirmation": "D'Gemeng iwwerpréift se virun der Verëffentlechung. Halt dës Referenz op: {reference}",
+    "rateLimited": "Ze vill Ofginn. Probéiert an enger Minutt nach emol.",
+    "failed": "D'Propos konnt net geschéckt ginn. Probéiert nach emol.",
+    "publishedTitle": "Verëffentlecht Proposen",
+    "empty": "Fir dësen Zyklus ass nach keng Propos verëffentlecht ginn.",
+    "backToCycle": "Zréck zum Budgetszyklus",
+    "mapLink": "Op der Kaart kucken",
+    "submittedAt": "Agereecht",
+    "estimatedCost": "Geschätzte Käschten"
+  },
+  "review": {
+    "title": "Prüfkommissioun fir Proposen",
+    "body": "Bewäert Biergerproposen, iwwerschafft hiren ëffentlechen Text a féiert se duerch d'technesch Bewäertung.",
+    "empty": "Et gouf nach kee Propos agecinn.",
+    "noPermission": "Dir hutt keng Berechtegung, Proposen ze bewäerten.",
+    "revised": "Vun der Gemeng iwwerschafft",
+    "revisedNotice": "D'Gemeng huet dësen Text iwwerschafft. D'originär Agab vum Bierger bleift agedroen.",
+    "assessTitle": "Technesch Bewäertung",
+    "feasibility": "Méiglechkeet",
+    "eligibility": "Berechtegung",
+    "decision": "Entscheedung",
+    "recordAssessment": "Bewäertung festhalen",
+    "failed": "D'Aktioun konnt net ofgeschloss ginn.",
+    "documentId": "Dokumentidentifiant",
+    "linkDocument": "Dokument verknëppen",
+    "reason": "Begrënnung",
+    "conflict": "Dëse Propos gouf tëschentdeem geännert. Lued d'Säit nei.",
+    "reviseTitle": "Ëffentlechen Text iwwerschaffen",
+    "saveRevision": "Iwwerschaffung späicheren",
+    "history": "Bewäertungsverlauf",
+    "revisionHistory": "Iwwerschaffungsverlauf",
+    "costInEuros": "Betrag an Euro"
+  },
+  "results": {
+    "title": "Budgetresultater",
+    "body": "Berechent d'Zoudeelung aus de ginnene Stimmen a publizéiert d'Resultater.",
+    "empty": "Et gouf nach kee Budgetzyklus erstallt.",
+    "noPermission": "Dir hutt keng Erlaabnes fir Budgetresultater ze verwalten.",
+    "compute": "Resultater berechnen",
+    "published": "Resultater publizéiert.",
+    "selected": "Finanzéiert",
+    "notSelected": "Net finanzéiert",
+    "noCost": "Keng Käschteschätzung",
+    "votes": "Stëmmen",
+    "ballots": "Ginnene Stëmmen",
+    "totalAllocated": "Zougedeelte Betrag",
+    "noSnapshot": "Fir dësen Zyklus goufe nach keng Resultater berechent.",
+    "conflict": "Dëse Zyklus huet sech middestzäit geännert. Luet d'Säit nei.",
+    "failed": "D'Aktioun konnt net ofgeschloss ginn."
+  },
+  "assemblies": {
+    "title": "Gemengesversammlungen",
+    "body": "Verëffentlecht Sëtzungen, Tagesuerdnungen a festgehalen Resultater.",
+    "empty": "Am Moment ass keng Sëtzung verëffentlecht.",
+    "manageTitle": "Sëtzungen verwalten",
+    "manageBody": "Erstellt Sëtzungen a haelt hir offiziell Resultater fest. Bierger gesinn nëmme verëffentlecht Sëtzunge.",
+    "noPermission": "Dir hutt keng Erlaabnis, Sëtzungen ze verwalten.",
+    "createMeetingTitle": "Nei Sëtzung",
+    "createMeeting": "Sëtzung erstellen",
+    "description": "Beschreiwung",
+    "minutesDocumentId": "Dokument-ID vum Protokoll (optional)",
+    "minutes": "Protokoll",
+    "agendaTitle": "Tagesuerdnung",
+    "addAgendaItemTitle": "Tagesuerdnungspunkt derbäisetzen",
+    "agendaItemTitle": "Titel vum Punkt",
+    "position": "Positioun",
+    "emptyAgenda": "Dës Sëtzung huet nach keng Tagesuerdnungspunkten.",
+    "addMotionTitle": "Antrag derbäisetzen",
+    "motionText": "Text vum Antrag",
+    "motionsTitle": "Uetréger",
+    "recordVoteTitle": "Ofstëmmungsresultat festhalen",
+    "outcome": "Resultat",
+    "votesFor": "Stëmme dofir",
+    "votesAgainst": "Stëmme dogéint",
+    "abstentions": "Enthalungen",
+    "recordVote": "Resultat festhalen",
+    "notPublished": "Nach net verëffentlecht",
+    "votesSummary": "{votesFor, number} dofir · {votesAgainst, number} dogéint · {abstentions, number} Enthalungen",
+    "failed": "D'Aktioun konnt net ofgeschloss ginn. Probéiert et nach eng Kéier.",
+    "conflict": "Dëse Record gouf vun engem anere geännert. D'Säit gouf aktualiséiert.",
+    "types": {
+      "ordinary": "Ordinal Sëtzung",
+      "extraordinary": "Ausseruerdentlech Sëtzung",
+      "council": "Conseilsëtzung"
+    },
+    "statuses": {
+      "draft": "Entworf",
+      "scheduled": "Geplangt",
+      "published": "Verëffentlecht",
+      "completed": "Fäerdeg",
+      "archived": "Archivéiert"
+    },
+    "motionStatuses": {
+      "draft": "Entworf",
+      "submitted": "Ageereecht",
+      "approved": "Ugeholl",
+      "rejected": "Ofgewisen",
+      "withdrawn": "Zréckgeholl"
+    },
+    "voteOutcomes": {
+      "approved": "Ugeholl",
+      "rejected": "Ofgewisen",
+      "abstained": "Enthalen"
+    },
+    "agendaItemStatuses": {
+      "pending": "Ausstehend",
+      "discussed": "Diskutéiert",
+      "decided": "Beschloss",
+      "withdrawn": "Zréckgeholl"
     }
   }
 }

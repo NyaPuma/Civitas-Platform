@@ -115,6 +115,15 @@ describe("realtime topic mapping", () => {
     ).toBeNull();
   });
 
+  it("maps participation events to the participation topic, never admin", () => {
+    expect(realtimeTopicFor("participation.proposal.approved")).toBe("participation");
+    expect(realtimeTopicFor("participation.cycle.published")).toBe("participation");
+    expect(realtimeTopicFor("participation.voting.opened")).toBe("participation");
+    expect(realtimeTopicFor("participation.results.published")).toBe("participation");
+    expect(realtimeTopicFor("participation.meeting.published")).toBe("participation");
+    expect(realtimeTopicFor("participation.resolution.recorded")).toBe("participation");
+  });
+
   it("maps territorial assessment events to the territorial topic", () => {
     expect(
       realtimeTopicFor("geospatial.territorial-assessment.created"),

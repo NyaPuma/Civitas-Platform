@@ -96,7 +96,10 @@
     "alerts": "Advarsler",
     "roads": "Veje",
     "suggest": "Rapporter et problem",
-    "services": "Tjenester"
+    "services": "Tjenester",
+    "participation": "Deltagelse",
+    "assemblies": "Forsamlinger",
+    "assembliesManage": "Administrér forsamlinger"
   },
   "home": {
     "unknownMunicipalityHint": "Denne adresse er ikke knyttet til en kommune. Kontrollér webadressen, eller kontakt din kommunale administrator.",
@@ -726,6 +729,188 @@
         "title": "Økonomi, skatter og lokal erhverv",
         "summary": "Lokale skatter og gebyrer, indkøb, erhvervsstøtte og lokal handel."
       }
+    }
+  },
+  "participation": {
+    "title": "Borgerbudget",
+    "body": "Offentliggjorte budgetrunder, åbne for borgernes forslag og stemmer.",
+    "empty": "Der er ingen offentliggjorte runder af borgerbudgettet lige nu.",
+    "submissionWindow": "Forslag",
+    "votingWindow": "Afstemning",
+    "budget": "Budget",
+    "statuses": {
+      "draft": "Kladde",
+      "submission": "Forslag åbne",
+      "review": "Under vurdering",
+      "voting": "Afstemning åben",
+      "closed": "Afstemning lukket",
+      "published": "Resultater offentliggjort"
+    },
+    "proposalCategories": {
+      "mobility": "Mobilitet",
+      "environment": "Miljø",
+      "education": "Uddannelse",
+      "culture": "Kultur",
+      "social": "Socialt arbejde",
+      "urbanism": "Byplanlægning",
+      "health": "Sundhed",
+      "other": "Andet"
+    },
+    "proposalStatuses": {
+      "submitted": "Indsendt",
+      "under_review": "Under behandling",
+      "needs_info": "Oplysninger mangler",
+      "approved": "Godkendt",
+      "rejected": "Afvist",
+      "published": "Offentliggjort"
+    },
+    "assessmentFeasibilities": {
+      "feasible": "Gennemførligt",
+      "conditional": "Gennemførligt med betingelser",
+      "infeasible": "Ikke gennemførligt"
+    },
+    "assessmentEligibilities": {
+      "eligible": "Berettiget",
+      "ineligible": "Ikke berettiget"
+    },
+    "assessmentDecisions": {
+      "approve": "Anbefal godkendelse",
+      "reject": "Anbefal afvisning",
+      "request_info": "Anmod om flere oplysninger"
+    },
+    "voting": {
+      "title": "Afstemning",
+      "disabled": "Kommunen har ikke aktiveret verificeret borgerafstemning endnu, så der kan ikke afgives stemme i denne runde.",
+      "notOpen": "Afstemningen er ikke åben for denne runde.",
+      "approvalHint": "Vælg op til {limit, number} forslag. Hver godkendelse tæller som én stemme.",
+      "limitReached": "Du har valgt maksimum {limit, number} forslag.",
+      "submit": "Afgiv stemme",
+      "submitting": "Sender…",
+      "chooseAtLeastOne": "Vælg mindst ét forslag.",
+      "receipt": "Gem denne kvittering. Den vises kun én gang: {receipt}",
+      "duplicate": "Der er allerede afgivet en stemme for denne vælger i denne runde.",
+      "sessionExpired": "Afstemningssessionen er udløbet. Start igen.",
+      "rateLimited": "For mange forsøg. Prøv igen om et minut.",
+      "failed": "Stemmen kunne ikke afgives. Prøv igen."
+    }
+  },
+  "proposals": {
+    "title": "Borgerforslag",
+    "body": "Idéer indsendt af borgere til denne budgetrunde. Forslag bliver først offentlige efter kommunal behandling.",
+    "formTitle": "Indsend et forslag",
+    "descriptionLabel": "Beskrivelse",
+    "submit": "Indsend forslag",
+    "submitting": "Sender…",
+    "confirmationTitle": "Forslag modtaget",
+    "confirmation": "Kommunen behandler det før offentliggørelse. Gem denne reference: {reference}",
+    "rateLimited": "For mange indsendelser. Prøv igen om et minut.",
+    "failed": "Forslaget kunne ikke indsendes. Prøv igen.",
+    "publishedTitle": "Offentliggjorte forslag",
+    "empty": "Der er endnu ikke offentliggjort noget forslag for denne runde.",
+    "backToCycle": "Tilbage til budgetrunden",
+    "mapLink": "Se på kortet",
+    "submittedAt": "Indsendt",
+    "estimatedCost": "Anslået pris"
+  },
+  "review": {
+    "title": "Vurderingsudvalg for forslag",
+    "body": "Vurder borgerforslag, revider deres offentlige tekst og før dem gennem den tekniske vurdering.",
+    "empty": "Der er endnu ikke indsendt noget forslag.",
+    "noPermission": "Du har ikke tilladelse til at vurdere forslag.",
+    "revised": "Revideret af kommunen",
+    "revisedNotice": "Kommunen har revideret denne tekst. Borgerens oprindelige indsendelse forbliver registreret.",
+    "assessTitle": "Teknisk vurdering",
+    "feasibility": "Gennemførlighed",
+    "eligibility": "Berettigelse",
+    "decision": "Beslutning",
+    "recordAssessment": "Registrér vurdering",
+    "failed": "Handlingen kunne ikke gennemføres.",
+    "documentId": "Dokument-id",
+    "linkDocument": "Knyt dokument",
+    "reason": "Begrundelse",
+    "conflict": "Dette forslag er ændret i mellemtiden. Genindlæs siden.",
+    "reviseTitle": "Revider offentlig tekst",
+    "saveRevision": "Gem revision",
+    "history": "Vurderingshistorik",
+    "revisionHistory": "Revisionshistorik",
+    "costInEuros": "Beløb i euro"
+  },
+  "results": {
+    "title": "Budgetresultater",
+    "body": "Beregn fordelingen ud fra de afgivne stemmer og offentliggør resultaterne.",
+    "empty": "Der er endnu ikke oprettet nogen budgetcyklus.",
+    "noPermission": "Du har ikke tilladelse til at administrere budgetresultater.",
+    "compute": "Beregn resultater",
+    "published": "Resultaterne er offentliggjort.",
+    "selected": "Finansieret",
+    "notSelected": "Ikke finansieret",
+    "noCost": "Intet omkostningsestimat",
+    "votes": "Stemmer",
+    "ballots": "Afgivne stemmer",
+    "totalAllocated": "Tildelt beløb",
+    "noSnapshot": "Der er endnu ikke beregnet resultater for denne cyklus.",
+    "conflict": "Denne cyklus er ændret i mellemtiden. Genindlæs siden.",
+    "failed": "Handlingen kunne ikke gennemføres."
+  },
+  "assemblies": {
+    "title": "Kommunale forsamlinger",
+    "body": "Offentliggjorte forsamlingssessioner, dagsordener og registrerede resultater.",
+    "empty": "Der er i øjeblikket ingen offentliggjort forsamlingssession.",
+    "manageTitle": "Administration af forsamlinger",
+    "manageBody": "Opret sessioner, og registrér deres officielle resultater. Kun offentliggjorte sessioner er synlige for borgerne.",
+    "noPermission": "Du har ikke tilladelse til at administrere forsamlingssessioner.",
+    "createMeetingTitle": "Ny session",
+    "createMeeting": "Opret session",
+    "description": "Beskrivelse",
+    "minutesDocumentId": "Dokument-id for referatet (valgfrit)",
+    "minutes": "Referat",
+    "agendaTitle": "Dagsorden",
+    "addAgendaItemTitle": "Tilføj dagsordenpunkt",
+    "agendaItemTitle": "Titel på dagsordenpunkt",
+    "position": "Position",
+    "emptyAgenda": "Denne session har endnu ingen dagsordenpunkter.",
+    "addMotionTitle": "Tilføj forslag",
+    "motionText": "Forslagets tekst",
+    "motionsTitle": "Forslag",
+    "recordVoteTitle": "Registrér afstemningsresultatet",
+    "outcome": "Resultat",
+    "votesFor": "Stemmer for",
+    "votesAgainst": "Stemmer imod",
+    "abstentions": "Undladelser",
+    "recordVote": "Registrér resultat",
+    "notPublished": "Endnu ikke offentliggjort",
+    "votesSummary": "{votesFor, number} for · {votesAgainst, number} imod · {abstentions, number} undladelser",
+    "failed": "Handlingen kunne ikke gennemføres. Prøv igen.",
+    "conflict": "Denne post blev ændret af en anden person. Siden er blevet opdateret.",
+    "types": {
+      "ordinary": "Ordinær session",
+      "extraordinary": "Ekstraordinær session",
+      "council": "Rådsmøde"
+    },
+    "statuses": {
+      "draft": "Kladde",
+      "scheduled": "Planlagt",
+      "published": "Offentliggjort",
+      "completed": "Afsluttet",
+      "archived": "Arkiveret"
+    },
+    "motionStatuses": {
+      "draft": "Kladde",
+      "submitted": "Indsendt",
+      "approved": "Godkendt",
+      "rejected": "Afvist",
+      "withdrawn": "Tilbagetrukket"
+    },
+    "voteOutcomes": {
+      "approved": "Godkendt",
+      "rejected": "Afvist",
+      "abstained": "Undladt"
+    },
+    "agendaItemStatuses": {
+      "pending": "Afventer",
+      "discussed": "Drøftet",
+      "decided": "Afgjort",
+      "withdrawn": "Tilbagetrukket"
     }
   }
 }

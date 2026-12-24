@@ -16,3 +16,5 @@ export * from "./audit.ts";
 export * from "./risks.ts";
 export * from "./geo.ts";
 export * from "./territorial.ts";
+export * from "./participation.ts";
+export * from "./assembly.ts";

@@ -36,6 +36,7 @@ export interface WorkerAppOptions {
   geospatialRelayDatabaseUrl?: string;
   geospatialSchedulerDatabaseUrl?: string;
   documentsRelayDatabaseUrl?: string;
+  participationRelayDatabaseUrl?: string;
   redisUrl?: string;
   natsUrl?: string;
   logLevel?: string;
@@ -78,6 +79,13 @@ export async function buildWorkerApp(
     connectionString:
       options.documentsRelayDatabaseUrl ?? config.documentsRelayDatabaseUrl,
     applicationName: "civitas-worker-documents-relay",
+    max: 3,
+  });
+  const participationRelayPool = createPool({
+    connectionString:
+      options.participationRelayDatabaseUrl ??
+      config.participationRelayDatabaseUrl,
+    applicationName: "civitas-worker-participation-relay",
     max: 3,
   });
   const schedulerPool = createPool({
@@ -173,6 +181,12 @@ export async function buildWorkerApp(
     logger: app.log,
     intervalMs: config.relayIntervalMs,
   });
+  const participationRelay = startOutboxRelay({
+    relayPool: participationRelayPool,
+    publish: (event) => publishEvent(js, event),
+    logger: app.log,
+    intervalMs: config.relayIntervalMs,
+  });
   const auditLoop = startAuditConsumerLoop({
     js,
     consumer: auditConsumer,
@@ -210,6 +224,7 @@ export async function buildWorkerApp(
     await auditRelay.stop();
     await geospatialRelay.stop();
     await documentsRelay.stop();
+    await participationRelay.stop();
     await auditLoop.stop();
     await importLoop.stop();
     await territorialLoop.stop();
@@ -221,6 +236,7 @@ export async function buildWorkerApp(
     await geospatialPool.end();
     await geospatialRelayPool.end();
     await documentsRelayPool.end();
+    await participationRelayPool.end();
     await schedulerPool.end();
   });
 
