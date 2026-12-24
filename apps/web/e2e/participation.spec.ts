@@ -149,4 +149,65 @@ test("a citizen submits a proposal in Portuguese and it stays private", async ({
   expect(publicList.status()).toBe(200);
   expect(await publicList.text()).not.toContain(title);
   await expect(page.getByText(title)).toHaveCount(0);
+
+  // The staff board knows the proposal, but its id has no public detail yet.
+  const reference = (await receipt.innerText()).match(/PB-\d{4}-\d+/)?.[0];
+  expect(reference).toBeTruthy();
+  const staffList = await request.get(`${SERVICE}/participation/proposals`, {
+    headers: { authorization: `Bearer ${token}` },
+  });
+  expect(staffList.status()).toBe(200);
+  const submitted = (
+    (await staffList.json()) as {
+      items: Array<{ id: string; reference: string }>;
+    }
+  ).items.find((item) => item.reference === reference);
+  expect(submitted, reference).toBeTruthy();
+  const publicDetail = await request.get(
+    `${SERVICE}/public/proposals/${submitted!.id}`,
+    { headers: { host: "riverton.localhost" } },
+  );
+  expect(publicDetail.status()).toBe(404);
+  const detailPage = await page.goto(`${HOST}/proposals/${submitted!.id}`);
+  expect(detailPage?.status()).toBe(404);
+});
+
+test("the public pages render right-to-left without overflow at 390 px", async ({
+  page,
+  request,
+}) => {
+  await login(page, "admin@riverton.test", "riverton.localhost");
+  const token = (await page.context().cookies()).find(
+    (cookie) => cookie.name === "civitas_access",
+  )?.value;
+  expect(token).toBeTruthy();
+  const cycle = await createCycle(request, token!, `OP RTL ${Date.now()}`);
+  const transition = await request.post(
+    `${SERVICE}/participation/cycles/${cycle.id}/transition`,
+    {
+      headers: { authorization: `Bearer ${token}` },
+      data: { action: "publish", expectedVersion: cycle.version },
+    },
+  );
+  expect(transition.status()).toBe(200);
+
+  // Arabic (UAE) is a right-to-left locale: the document must say so.
+  await page.context().clearCookies();
+  await page.context().addCookies([
+    { name: "civitas_locale", value: "ar-AE", url: HOST },
+  ]);
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const path of [
+    "/participation",
+    `/participation/${cycle.id}`,
+    "/assemblies",
+  ]) {
+    await page.goto(`${HOST}${path}`);
+    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    await expect(page.locator("html")).toHaveAttribute("lang", "ar-AE");
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
+    expect(overflow, path).toBeLessThanOrEqual(1);
+  }
 });

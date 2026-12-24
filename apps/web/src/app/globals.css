@@ -834,10 +834,19 @@ a:hover {
   height: 260px;
 }
 
-/* Honeypot: unreachable for people, still a plausible field for bots. */
+/* Honeypot: unreachable for people, still a plausible field for bots. It is
+   clipped in place instead of pushed off-screen: a negative offset extends the
+   scrollable area in right-to-left layouts. */
 .honeypot {
-  left: -10000px;
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
   position: absolute;
+  white-space: nowrap;
+  width: 1px;
 }
 
 .map-placeholder {

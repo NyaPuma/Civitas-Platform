@@ -71,6 +71,8 @@ test("staff publishes a meeting with its outcome; citizens see only that", async
   await expect(
     page.getByRole("heading", { name: meetingTitle }),
   ).toBeVisible();
+  const meetingId = new URL(page.url()).pathname.split("/")[2];
+  expect(meetingId).toBeTruthy();
 
   // --- Agenda item and motion from the UI. ---
   const itemRegion = page.getByRole("region", { name: "Agenda" });
@@ -110,6 +112,23 @@ test("staff publishes a meeting with its outcome; citizens see only that", async
   await expect(
     motionSection.getByText("7 in favour · 2 against · 1 abstentions"),
   ).toBeVisible();
+
+  // A recorded but unpublished outcome is staff-only: the public detail has
+  // no voting record at all yet.
+  const unpublished = await request.get(
+    `${SERVICE}/public/assemblies/${meetingId}`,
+    { headers: { host: "riverton.localhost" } },
+  );
+  expect(unpublished.status()).toBe(200);
+  const unpublishedBody = (await unpublished.json()) as {
+    agendaItems: Array<{ motions: Array<{ votingRecords: unknown[] }> }>;
+  };
+  expect(
+    unpublishedBody.agendaItems.flatMap((item) =>
+      item.motions.flatMap((motion) => motion.votingRecords),
+    ),
+  ).toHaveLength(0);
+
   await motionSection
     .getByRole("button", { name: "Publish", exact: true })
     .click();
@@ -152,6 +171,32 @@ test("staff publishes a meeting with its outcome; citizens see only that", async
   ).toBeVisible();
   await expect(page.getByText(draftTitle)).toHaveCount(0);
 
+  // The published record is aggregate only: totals and a publication date,
+  // never a voter identity or hash.
+  const publicDetail = await request.get(
+    `${SERVICE}/public/assemblies/${meetingId}`,
+    { headers: { host: "riverton.localhost" } },
+  );
+  expect(publicDetail.status()).toBe(200);
+  const publicBody = (await publicDetail.json()) as {
+    agendaItems: Array<{
+      motions: Array<{ votingRecords: Array<Record<string, unknown>> }>;
+    }>;
+  };
+  const records = publicBody.agendaItems.flatMap((item) =>
+    item.motions.flatMap((motion) => motion.votingRecords),
+  );
+  expect(records).toHaveLength(1);
+  expect(Object.keys(records[0]!).sort()).toEqual([
+    "abstentions",
+    "id",
+    "motionId",
+    "outcome",
+    "publishedAt",
+    "votesAgainst",
+    "votesFor",
+  ]);
+
   const draftPage = await page.goto(`${HOST}/assemblies/${draftId}`);
   expect(draftPage?.status()).toBe(404);
 
@@ -167,4 +212,15 @@ test("staff publishes a meeting with its outcome; citizens see only that", async
   ]);
   await page.goto(`${HOST}/assemblies`);
   expect(await overflow(page)).toBeLessThanOrEqual(1);
+
+  // Right-to-left (ar-AE) keeps the public assembly pages readable too.
+  await page.context().clearCookies();
+  await page.context().addCookies([
+    { name: "civitas_locale", value: "ar-AE", url: HOST },
+  ]);
+  for (const path of ["/assemblies", `/assemblies/${meetingId}`]) {
+    await page.goto(`${HOST}${path}`);
+    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    expect(await overflow(page), path).toBeLessThanOrEqual(1);
+  }
 });
