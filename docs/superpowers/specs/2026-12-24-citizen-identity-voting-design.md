@@ -86,6 +86,14 @@ stays exactly as fail-closed as today (503 / `votingEnabled: false`).
   Alternatives rejected: any-verified-citizen (municipality cannot
   restrict the roll) and IdP-attribute rules (depends on claims each IdP
   exposes under consent).
+- Roll identifier (owner-confirmed): **NIF** is the primary documented
+  and tested path (the CMD example configuration sets
+  `PARTICIPATION_VOTER_ELIGIBILITY_CLAIM=nif` with the IdP's attribute
+  scopes). The claim remains configurable (`sub`/e-mail supported), but
+  acceptance tests pin the NIF normalization/hashing path.
+- Roll loading (owner-confirmed): **API-only this phase.** Staff import
+  via the authenticated API (integrator script). A staff upload UI with
+  per-row reporting is a follow-up, deliberately out of scope here.
 
 ## Design
 
@@ -237,7 +245,8 @@ hardcoded in code.
   startup error, retention predicate.
 - Integration: a stub IdP in the test harness (local JWKS + token
   endpoint + authorize redirect) drives the full
-  login → callback → nonce → ballot path; ineligible citizen denied;
+  login → callback → nonce → ballot path (NIF claim as the primary
+  configuration); ineligible citizen denied;
   tampered/expired state denied; import stores hashes only (raw values
   absent from DB); cross-tenant import 404; retention deletes only due
   receipts; ballots/registry survive retention.
