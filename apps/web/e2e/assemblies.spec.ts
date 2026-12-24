@@ -104,13 +104,15 @@ test("staff publishes a meeting with its outcome; citizens see only that", async
   const voteForm = motionSection.getByRole("form", {
     name: "Record voting outcome",
   });
-  await voteForm.getByLabel("Votes in favour").fill("7");
+  // The label/summary spelling follows the resolved locale (en-GB "favour"
+  // vs en-US "favor"); accept both so the spec is locale-independent.
+  await voteForm.getByLabel(/Votes in favou?r/).fill("7");
   await voteForm.getByLabel("Votes against").fill("2");
   await voteForm.getByLabel("Abstentions").fill("1");
   await voteForm.getByRole("button", { name: "Record outcome" }).click();
 
   await expect(
-    motionSection.getByText("7 in favour · 2 against · 1 abstentions"),
+    motionSection.getByText(/7 in favou?r · 2 against · 1 abstentions/),
   ).toBeVisible();
 
   // A recorded but unpublished outcome is staff-only: the public detail has
@@ -167,7 +169,7 @@ test("staff publishes a meeting with its outcome; citizens see only that", async
   await expect(page.getByText(itemTitle)).toBeVisible();
   await expect(page.getByText(motionText)).toBeVisible();
   await expect(
-    page.getByText("7 in favour · 2 against · 1 abstentions"),
+    page.getByText(/7 in favou?r · 2 against · 1 abstentions/),
   ).toBeVisible();
   await expect(page.getByText(draftTitle)).toHaveCount(0);
 
