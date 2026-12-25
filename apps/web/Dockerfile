@@ -1,10 +1,10 @@
-FROM node:25-alpine AS build
+FROM node:26-alpine AS build
 WORKDIR /repo
 COPY . .
 RUN npm ci
 RUN npm run build -w @civitas/web
 
-FROM node:25-alpine
+FROM node:26-alpine
 ENV NODE_ENV=production
 ENV PORT=3000
 ENV HOSTNAME=0.0.0.0
