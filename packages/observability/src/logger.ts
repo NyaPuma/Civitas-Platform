@@ -40,11 +40,11 @@ export function redactSensitiveQueryParams(url: string): string {
 }
 
 interface SerializedRequestInput {
-  url?: unknown;
-  method?: unknown;
-  httpVersion?: unknown;
-  hostname?: unknown;
-  headers?: unknown;
+  url?: string;
+  method?: string;
+  httpVersion?: string;
+  hostname?: string;
+  headers?: Record<string, string | string[] | undefined>;
 }
 
 /**
