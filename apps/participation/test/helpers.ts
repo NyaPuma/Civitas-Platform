@@ -32,7 +32,7 @@ export async function resetParticipationTestDatabase(): Promise<void> {
   await client.connect();
   try {
     await client.query(
-      "TRUNCATE TABLE outbox, ballot_receipts, ballots, voter_registry, result_snapshots, assembly_voting_records, assembly_motion_versions, assembly_motions, assembly_agenda_items, assembly_meetings, proposal_revisions, proposal_documents, proposal_assessments, proposals, proposal_counters, budget_cycles",
+      "TRUNCATE TABLE outbox, ballot_receipts, ballots, voter_registry, voter_eligibility, result_snapshots, assembly_voting_records, assembly_motion_versions, assembly_motions, assembly_agenda_items, assembly_meetings, proposal_revisions, proposal_documents, proposal_assessments, proposals, proposal_counters, budget_cycles",
     );
   } finally {
     await client.end();

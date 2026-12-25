@@ -524,6 +524,40 @@ export const castBallotResponseSchema = z.object({
 });
 export type CastBallotResponse = z.infer<typeof castBallotResponseSchema>;
 
+/**
+ * Staff roll loading. Identifiers cross the boundary only in this request:
+ * the service normalizes and HMAC-hashes them server-side, so neither the
+ * response nor any stored row ever carries a raw identifier.
+ */
+export const importEligibilityRequestSchema = z.object({
+  identifiers: z.array(z.string().min(1).max(200)).min(1).max(5000),
+});
+export type ImportEligibilityRequest = z.infer<
+  typeof importEligibilityRequestSchema
+>;
+
+export const importEligibilityResponseSchema = z.object({
+  batchId: z.string().uuid(),
+  inserted: z.number().int().nonnegative(),
+  duplicates: z.number().int().nonnegative(),
+});
+export type ImportEligibilityResponse = z.infer<
+  typeof importEligibilityResponseSchema
+>;
+
+/** Counts per import batch only; hashes and identifiers never cross back. */
+export const eligibilitySummarySchema = z.object({
+  total: z.number().int().nonnegative(),
+  batches: z.array(
+    z.object({
+      batchId: z.string().uuid(),
+      count: z.number().int().nonnegative(),
+      createdAt: z.string(),
+    }),
+  ),
+});
+export type EligibilitySummary = z.infer<typeof eligibilitySummarySchema>;
+
 export const resultTallyEntrySchema = z.object({
   proposalId: z.string().uuid(),
   votes: z.number().int().nonnegative(),

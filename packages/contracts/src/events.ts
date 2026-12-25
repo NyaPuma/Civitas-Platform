@@ -24,6 +24,7 @@ export const EVENT_TYPES = [
   "participation.proposal.rejected",
   "participation.voting.opened",
   "participation.voting.closed",
+  "participation.eligibility.imported",
   "participation.results.published",
   "participation.meeting.published",
   "participation.resolution.recorded",
