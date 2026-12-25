@@ -1,12 +1,12 @@
 # Shared build for the Node services (identity, operations, realtime, worker).
-FROM node:25-alpine AS build
+FROM node:26-alpine AS build
 ARG APP
 WORKDIR /repo
 COPY . .
 RUN npm ci
 RUN npm run build -w @civitas/${APP}
 
-FROM node:25-alpine
+FROM node:26-alpine
 ARG APP
 ENV APP=${APP}
 ENV NODE_ENV=production
