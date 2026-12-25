@@ -483,12 +483,15 @@ export type ListPublicProposalsResponse = z.infer<
 /**
  * Server-derived voting availability. The browser never reads environment
  * configuration: `votingEnabled` is true only when a voter identity provider
- * is configured and the cycle is in its voting phase.
+ * is configured and the cycle is in its voting phase. `identityMode` says
+ * which provider that is (`none` when no provider is configured), so the UI
+ * can render the right sign-in affordance without reading configuration.
  */
 export const votingStateSchema = z.object({
   cycleId: z.string().uuid(),
   status: z.enum(PUBLIC_BUDGET_CYCLE_STATUSES),
   votingEnabled: z.boolean(),
+  identityMode: z.enum(["oidc", "fixture", "none"]),
   ballotLimit: z.number().int().min(1).max(MAX_BALLOT_LIMIT),
   votingOpensAt: z.string(),
   votingClosesAt: z.string(),

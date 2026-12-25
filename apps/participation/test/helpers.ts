@@ -68,6 +68,14 @@ export async function createParticipationTestApp(
       eligibilityClaim?: string;
       hashPepper?: string;
     };
+    /** Citizen identity budgets; unset fields keep the app defaults. */
+    voterRateLimits?: {
+      loginPerMinute?: number;
+      loginGlobalPerMinute?: number;
+      assertionPerMinute?: number;
+      assertionGlobalPerMinute?: number;
+      callbackPerMinute?: number;
+    };
   } = {},
 ): Promise<ParticipationTestApp> {
   const keys = await createTestKeys();
@@ -102,6 +110,9 @@ export async function createParticipationTestApp(
     },
     ...(options.resolveTenant ? { resolveTenant: options.resolveTenant } : {}),
     ...(options.resolveMinutes ? { resolveMinutes: options.resolveMinutes } : {}),
+    ...(options.voterRateLimits
+      ? { voterRateLimits: options.voterRateLimits }
+      : {}),
     logLevel: "silent",
   });
   return { built, keys, alpha, beta };

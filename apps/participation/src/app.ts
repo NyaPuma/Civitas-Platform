@@ -23,7 +23,18 @@ import {
   type MinutesResolver,
 } from "./routes/public-assembly.ts";
 import { createVoterIdentityProvider } from "./voter-identity.ts";
-import { createNonceStore } from "./voting.ts";
+import {
+  createVoterLoginStateStore,
+  type VoterLoginConfig,
+} from "./voter-login.ts";
+import {
+  createNonceStore,
+  VOTER_ASSERTION_GLOBAL_RATE_LIMIT_PER_MINUTE,
+  VOTER_ASSERTION_RATE_LIMIT_PER_MINUTE,
+  VOTER_CALLBACK_RATE_LIMIT_PER_MINUTE,
+  VOTER_LOGIN_GLOBAL_RATE_LIMIT_PER_MINUTE,
+  VOTER_LOGIN_RATE_LIMIT_PER_MINUTE,
+} from "./voting.ts";
 
 export interface ParticipationAppOptions {
   config: ParticipationConfig;
@@ -31,6 +42,14 @@ export interface ParticipationAppOptions {
   resolveTenant?: TenantResolver;
   resolveMinutes?: MinutesResolver;
   logLevel?: string;
+  /** Citizen identity budgets; defaults are the constants in `voting.ts`. */
+  voterRateLimits?: {
+    loginPerMinute?: number;
+    loginGlobalPerMinute?: number;
+    assertionPerMinute?: number;
+    assertionGlobalPerMinute?: number;
+    callbackPerMinute?: number;
+  };
 }
 
 export interface ParticipationApp {
@@ -131,6 +150,18 @@ export async function buildParticipationApp(
       hashPepper: config.voterHashPepper,
     },
   });
+  const voterLoginConfig: VoterLoginConfig | null =
+    voterProvider?.mode === "oidc"
+      ? {
+          authUrl: config.voterAuthUrl,
+          tokenUrl: config.voterTokenUrl,
+          clientId: config.voterClientId,
+          clientSecret: config.voterClientSecret,
+          redirectUri: config.voterRedirectUri,
+          scopes: config.voterScopes,
+        }
+      : null;
+  const voterLimits = options.voterRateLimits ?? {};
   registerVotingRoutes(app, {
     pool,
     verifyToken,
@@ -138,6 +169,43 @@ export async function buildParticipationApp(
     trustProxy: config.trustProxy,
     provider: voterProvider,
     nonceStore: createNonceStore(redis),
+    loginStateStore: createVoterLoginStateStore(redis),
+    loginConfig: voterLoginConfig,
+    eligibilityClaim: config.voterEligibilityClaim,
+    hashPepper: config.voterHashPepper,
+    voterLoginQuota: createQuotaBackend({
+      redis,
+      limitPerMinute:
+        voterLimits.loginPerMinute ?? VOTER_LOGIN_RATE_LIMIT_PER_MINUTE,
+      scope: "participation-voter-login",
+    }),
+    voterLoginGlobalQuota: createQuotaBackend({
+      redis,
+      limitPerMinute:
+        voterLimits.loginGlobalPerMinute ??
+        VOTER_LOGIN_GLOBAL_RATE_LIMIT_PER_MINUTE,
+      scope: "participation-voter-login-global",
+    }),
+    voterAssertionQuota: createQuotaBackend({
+      redis,
+      limitPerMinute:
+        voterLimits.assertionPerMinute ??
+        VOTER_ASSERTION_RATE_LIMIT_PER_MINUTE,
+      scope: "participation-voter-assertion",
+    }),
+    voterAssertionGlobalQuota: createQuotaBackend({
+      redis,
+      limitPerMinute:
+        voterLimits.assertionGlobalPerMinute ??
+        VOTER_ASSERTION_GLOBAL_RATE_LIMIT_PER_MINUTE,
+      scope: "participation-voter-assertion-global",
+    }),
+    voterCallbackQuota: createQuotaBackend({
+      redis,
+      limitPerMinute:
+        voterLimits.callbackPerMinute ?? VOTER_CALLBACK_RATE_LIMIT_PER_MINUTE,
+      scope: "participation-voter-callback",
+    }),
   });
   registerEligibilityRoutes(app, {
     pool,
