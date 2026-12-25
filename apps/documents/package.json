@@ -13,9 +13,9 @@
     "test:integration": "vitest run test/integration"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "3.1193.0",
-    "@aws-sdk/lib-storage": "3.1193.0",
-    "@aws-sdk/s3-request-presigner": "3.1193.0",
+    "@aws-sdk/client-s3": "3.1196.0",
+    "@aws-sdk/lib-storage": "3.1196.0",
+    "@aws-sdk/s3-request-presigner": "3.1196.0",
     "@civitas/contracts": "0.1.0",
     "@civitas/db": "0.1.0",
     "@civitas/observability": "0.1.0",
