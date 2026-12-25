@@ -16,10 +16,20 @@ export interface ParticipationConfig {
   redisUrl: string;
   /** Development-only voter identity; refused at startup in production. */
   allowFixtureIdentity: boolean;
-  /** Citizen OIDC assertion verification; all three are needed to enable it. */
+  /** Citizen OIDC; every voter setting is required together to enable it. */
   voterIssuer: string;
   voterAudience: string;
   voterJwksUrl: string;
+  voterAuthUrl: string;
+  voterTokenUrl: string;
+  voterClientId: string;
+  voterClientSecret: string;
+  voterRedirectUri: string;
+  voterScopes: string;
+  /** Claim carrying the eligibility identifier in the id_token. */
+  voterEligibilityClaim: string;
+  /** HMAC pepper for eligibility identifiers; required in OIDC mode. */
+  voterHashPepper: string;
 }
 
 export function loadParticipationConfig(): ParticipationConfig {
@@ -47,5 +57,16 @@ export function loadParticipationConfig(): ParticipationConfig {
     voterIssuer: env("PARTICIPATION_VOTER_ISSUER", ""),
     voterAudience: env("PARTICIPATION_VOTER_AUDIENCE", ""),
     voterJwksUrl: env("PARTICIPATION_VOTER_JWKS_URL", ""),
+    voterAuthUrl: env("PARTICIPATION_VOTER_AUTH_URL", ""),
+    voterTokenUrl: env("PARTICIPATION_VOTER_TOKEN_URL", ""),
+    voterClientId: env("PARTICIPATION_VOTER_CLIENT_ID", ""),
+    voterClientSecret: env("PARTICIPATION_VOTER_CLIENT_SECRET", ""),
+    voterRedirectUri: env("PARTICIPATION_VOTER_REDIRECT_URI", ""),
+    voterScopes: env("PARTICIPATION_VOTER_SCOPES", "openid"),
+    voterEligibilityClaim: env(
+      "PARTICIPATION_VOTER_ELIGIBILITY_CLAIM",
+      "sub",
+    ),
+    voterHashPepper: env("PARTICIPATION_VOTER_HASH_PEPPER", ""),
   };
 }

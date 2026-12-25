@@ -54,6 +54,20 @@ export async function createParticipationTestApp(
     resolveTenant?: TenantResolver;
     resolveMinutes?: MinutesResolver;
     allowFixtureIdentity?: boolean;
+    /** Voter OIDC passthrough; unset fields stay disabled (empty). */
+    voterOidc?: {
+      issuer?: string;
+      audience?: string;
+      jwksUrl?: string;
+      authUrl?: string;
+      tokenUrl?: string;
+      clientId?: string;
+      clientSecret?: string;
+      redirectUri?: string;
+      scopes?: string;
+      eligibilityClaim?: string;
+      hashPepper?: string;
+    };
   } = {},
 ): Promise<ParticipationTestApp> {
   const keys = await createTestKeys();
@@ -74,9 +88,17 @@ export async function createParticipationTestApp(
         options.publicProposalGlobalRateLimitPerMinute ?? 120,
       redisUrl: process.env.REDIS_URL ?? "redis://127.0.0.1:6379",
       allowFixtureIdentity: options.allowFixtureIdentity ?? false,
-      voterIssuer: "",
-      voterAudience: "",
-      voterJwksUrl: "",
+      voterIssuer: options.voterOidc?.issuer ?? "",
+      voterAudience: options.voterOidc?.audience ?? "",
+      voterJwksUrl: options.voterOidc?.jwksUrl ?? "",
+      voterAuthUrl: options.voterOidc?.authUrl ?? "",
+      voterTokenUrl: options.voterOidc?.tokenUrl ?? "",
+      voterClientId: options.voterOidc?.clientId ?? "",
+      voterClientSecret: options.voterOidc?.clientSecret ?? "",
+      voterRedirectUri: options.voterOidc?.redirectUri ?? "",
+      voterScopes: options.voterOidc?.scopes ?? "openid",
+      voterEligibilityClaim: options.voterOidc?.eligibilityClaim ?? "sub",
+      voterHashPepper: options.voterOidc?.hashPepper ?? "",
     },
     ...(options.resolveTenant ? { resolveTenant: options.resolveTenant } : {}),
     ...(options.resolveMinutes ? { resolveMinutes: options.resolveMinutes } : {}),

@@ -94,9 +94,13 @@ export function createNonceStore(redis: RedisClient | null): NonceStore {
   };
 }
 
-/** The registry stores only a pseudonymous hash of the provider subject. */
-export function subjectHash(subject: string): string {
-  return createHash("sha256").update(subject).digest("hex");
+/**
+ * The registry stores only a pseudonymous hash of the eligibility key.
+ * shortcut: still unsalted SHA-256; the peppered HMAC replaces it when the
+ * eligibility registry is threaded through nonce issuance (Task 3).
+ */
+export function subjectHash(eligibilityKey: string): string {
+  return createHash("sha256").update(eligibilityKey).digest("hex");
 }
 
 function systemScope(tenantId: string) {
@@ -175,13 +179,19 @@ export async function issueVoterNonce(
   );
 
   const identity = await provider.verify(input.assertion, cycle.id);
-  if (!identity.eligible) {
+  // shortcut: until the eligibility registry check lands (Task 3), fixture
+  // subjects keep the ineligible-prefix rule and OIDC subjects are accepted.
+  const eligible =
+    provider.mode === "fixture"
+      ? !identity.eligibilityKey.startsWith("ineligible")
+      : true;
+  if (!eligible) {
     throw new ForbiddenError("Voter is not eligible for this cycle");
   }
   return nonceStore.issue({
     tenantId,
     cycleId: cycle.id,
-    subjectHash: subjectHash(identity.subject),
+    subjectHash: subjectHash(identity.eligibilityKey),
   });
 }
 

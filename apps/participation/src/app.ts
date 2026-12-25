@@ -120,6 +120,14 @@ export async function buildParticipationApp(
       issuer: config.voterIssuer,
       audience: config.voterAudience,
       jwksUrl: config.voterJwksUrl,
+      authUrl: config.voterAuthUrl,
+      tokenUrl: config.voterTokenUrl,
+      clientId: config.voterClientId,
+      clientSecret: config.voterClientSecret,
+      redirectUri: config.voterRedirectUri,
+      scopes: config.voterScopes,
+      eligibilityClaim: config.voterEligibilityClaim,
+      hashPepper: config.voterHashPepper,
     },
   });
   registerVotingRoutes(app, {
