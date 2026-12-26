@@ -4,6 +4,13 @@ import { NotFoundError } from "@civitas/service-kit";
 import { requestHost, type TenantResolver } from "@civitas/tenancy";
 import { listPublicSupportPoints } from "../support-points.ts";
 import { listPublicRisks } from "../risks.ts";
+import {
+  getPublicBusinessListing,
+  listPublicBusinessListings,
+  type PublicListingFilters,
+} from "../business-listings.ts";
+import { BUSINESS_CATEGORIES } from "@civitas/contracts";
+import { z } from "zod";
 
 export interface PublicRouteDeps {
   pool: Pool;
@@ -54,5 +61,35 @@ export function registerPublicRoutes(
       .code(200)
       .header("cache-control", "public, max-age=30")
       .send({ tenantName: tenant.name ?? tenant.slug ?? "", items });
+  });
+
+  const publicListingQuerySchema = z.object({
+    q: z.string().trim().max(200).optional(),
+    category: z.enum(BUSINESS_CATEGORIES).optional(),
+    parish: z.string().trim().max(100).optional(),
+  });
+
+  app.get("/public/business-listings", async (request, reply) => {
+    const tenant = await resolveActiveTenant(request);
+    const filters = publicListingQuerySchema.parse(request.query) as PublicListingFilters;
+    const items = await listPublicBusinessListings(
+      deps.pool,
+      tenant.tenantId,
+      filters,
+    );
+    return reply
+      .code(200)
+      .header("cache-control", "public, max-age=30")
+      .send({ tenantName: tenant.name ?? tenant.slug ?? "", items });
+  });
+
+  app.get("/public/business-listings/:id", async (request, reply) => {
+    const tenant = await resolveActiveTenant(request);
+    const { id } = z.object({ id: z.string().uuid() }).parse(request.params);
+    const item = await getPublicBusinessListing(deps.pool, tenant.tenantId, id);
+    return reply
+      .code(200)
+      .header("cache-control", "public, max-age=30")
+      .send(item);
   });
 }
