@@ -278,6 +278,78 @@ describe.skipIf(!integrationEnabled)("voter login flow", () => {
     expect(await countRows("voter_eligibility")).toBe(1);
   });
 
+  it("rejects a second ballot for the same NIF under a different subject", async () => {
+    const cycleId = await createCycle();
+    const proposal = await seedProposal(cycleId);
+    await importRoll(cycleId, [ELIGIBLE_NIF]);
+
+    async function loginAndCast(subject: string) {
+      const { callback } = await completeLogin(cycleId, {
+        subject,
+        claims: { nif: "123 456 789" },
+      });
+      const location = new URL(callback.headers.location as string);
+      const nonce = new URLSearchParams(location.hash.slice(1)).get(
+        "voterNonce",
+      );
+      expect(nonce, `login for ${subject}`).toBeTruthy();
+      return cast(nonce!, proposal, cycleId);
+    }
+
+    expect((await loginAndCast("citizen-subject-1")).statusCode).toBe(201);
+
+    // A second IdP subject carrying the same NIF is still eligible (the
+    // roll keys on the NIF), so a nonce is issued — but the registry keys
+    // on the eligibility hash, so the second cast is a duplicate.
+    const second = await loginAndCast("citizen-subject-2");
+    expect(second.statusCode).toBe(409);
+    expect(second.json()).toMatchObject({
+      error: { code: "ballot_duplicate" },
+    });
+    expect(await countRows("ballots")).toBe(1);
+    expect(await registryHashes()).toEqual([
+      hashEligibilityKey("nif", ELIGIBLE_NIF, PEPPER),
+    ]);
+  });
+
+  it("does not reset duplicate prevention when the roll is imported again after a ballot", async () => {
+    const cycleId = await createCycle();
+    const proposal = await seedProposal(cycleId);
+    await importRoll(cycleId, [ELIGIBLE_NIF]);
+
+    const first = await completeLogin(cycleId, {
+      subject: "citizen-subject-1",
+      claims: { nif: "123456789" },
+    });
+    const firstLocation = new URL(first.callback.headers.location as string);
+    const firstNonce = new URLSearchParams(
+      firstLocation.hash.slice(1),
+    ).get("voterNonce");
+    expect((await cast(firstNonce!, proposal, cycleId)).statusCode).toBe(201);
+
+    // Re-importing the same roll is a no-op for prevention: the registry
+    // row from the first ballot still blocks the second cast.
+    await importRoll(cycleId, [ELIGIBLE_NIF]);
+    const second = await completeLogin(cycleId, {
+      subject: "citizen-subject-3",
+      claims: { nif: "123456789" },
+    });
+    const secondLocation = new URL(
+      second.callback.headers.location as string,
+    );
+    const secondNonce = new URLSearchParams(
+      secondLocation.hash.slice(1),
+    ).get("voterNonce");
+    expect(secondNonce).toBeTruthy();
+    const duplicate = await cast(secondNonce!, proposal, cycleId);
+    expect(duplicate.statusCode).toBe(409);
+    expect(duplicate.json()).toMatchObject({
+      error: { code: "ballot_duplicate" },
+    });
+    expect(await countRows("ballots")).toBe(1);
+    expect(await countRows("voter_eligibility")).toBe(1);
+  });
+
   it("denies a citizen whose identifier is not on the roll and issues no nonce", async () => {
     const cycleId = await createCycle();
     const proposal = await seedProposal(cycleId);
