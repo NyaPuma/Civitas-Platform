@@ -38,9 +38,9 @@ pothole create one incident with a visible count — not fifty incidents.
   per-IP/tenant rate limiting; unknown and malformed codes answer the
   same generic 404.
 - Deduplication must never silently swallow a distinct incident: it only
-  merges same-category, non-resolved, nearby, recent reports, and staff
-  still see the count and can split if wrong (splitting UI is out of
-  scope; the merge is visible and reversible in process terms).
+  merges same-category, non-resolved, nearby, recent **public-origin**
+  incidents, increments a visible counter, and discards the merged free
+  text (staff handle any wrong merge manually v1).
 
 ## Current state
 
@@ -84,6 +84,13 @@ pothole create one incident with a visible count — not fifty incidents.
   format; lookup normalizes case and strips separators).
 - `PublicReportResponse` gains `trackingCode: string` and
   `merged: boolean` (additive; `reference` kept for compatibility).
+- Forward-only: pre-existing incidents keep `tracking_code = null` and
+  `sla_due_at = null` (they never issued a citizen-facing code, and the
+  pre-production backlog gets no retroactive SLA clock). No backfill.
+- Honeypot submissions keep the success-shaped fiction: the response
+  carries a fresh, format-valid fake code with `merged: false`, consumes
+  no quota and writes nothing — the fake code simply 404s at `/track`,
+  indistinguishable from a real unknown code.
 
 ### Tracking endpoint and projection
 
@@ -95,8 +102,12 @@ pothole create one incident with a visible count — not fifty incidents.
 - Response `PublicIncidentTracking`: `{ category, status, submittedAt,
   acceptedAt | null, resolvedAt | null, alsoSeenCount, slaDueAt | null,
   timeline: { status, at }[] }`. Timestamps derive from
-  `incident_history` (`created` → submitted; first `status_changed` to
-  `active` → accepted; to `resolved` → resolved). No geometry, title,
+  `incident_history` as the **first** occurrence of each target status
+  (`created` → submitted; first `status_changed` to `active` →
+  accepted; first to `resolved` → resolved, even after reopens). The
+  timeline lists only the canonical steps that occurred, in order —
+  a `reported → resolved` jump omits the accepted step rather than
+  showing it undated. No geometry, title,
   description, location text, or actor ids — ever.
 - Unknown/malformed code → generic 404, identical shape.
 
@@ -113,19 +124,21 @@ pothole create one incident with a visible count — not fifty incidents.
 ### Deduplication
 
 - At report insert, before creating a row: find the nearest same-tenant,
-  same-category, non-`resolved` incident within 100 m
+  same-category, non-`resolved` incident **with a tracking code**
+  (public-origin only — staff-created incidents have no citizen category
+  and are never merge targets v1) within 100 m
   (`ST_DWithin` on the geometry) created in the last 30 days.
-  Constants named in code; no env in v1.
+  Constants named in code; no env in v1. The lookup-then-insert runs in
+  one transaction but is best-effort: two simultaneous nearby reports
+  may both miss and create separate incidents with separate valid codes
+  (accepted v1; staff close the duplicate).
 - On match: increment `also_seen_count` (new column, default 0, check
   ≥ 0) on the existing incident without bumping its optimistic
-  `version`, emit `operations.incident.updated` with
+  `version`; the merged submission's free text is discarded (the count
+  is the evidence). Emit `operations.incident.updated` with
   `changedFields: ["alsoSeen"]` through the existing envelope helper,
   and return the existing incident's `trackingCode` with
   `merged: true`. No new incident, no `created` event.
-- Staff-created incidents have `also_seen_count = 0` and no tracking
-  code; a citizen report merging into a staff-created incident returns
-  `merged: true` with a freshly generated code attached to that
-  incident (so the citizen still gets something to track).
 
 ### Web surfaces
 
@@ -168,10 +181,13 @@ pothole create one incident with a visible count — not fifty incidents.
 - Integration: report returns code; track happy path per status stage
   (reported → active → resolved) with sanitized projection (assert no
   description/geometry/actor fields); unknown code 404; rate limit 429;
-  dedupe merges nearby same-category (count++, same code, one incident,
-  one updated event, no created event) and does not merge far/different
-  category/resolved/too-old reports; SLA due set on public reports,
-  null on staff-created; cross-tenant code lookup 404.
+  dedupe merges nearby same-category public-origin reports (count++,
+  same code, one incident, one updated event, no created event) and
+  does not merge far/different category/resolved/too-old reports or
+  staff-created incidents; honeypot returns a format-valid fake code
+  with no writes and no count change; SLA due set on public reports,
+  null on staff-created; cross-tenant code lookup 404; pre-existing
+  null-code incidents stay untrackable.
 - E2E: `/suggest` → code shown → `/track` timeline renders; duplicate
   submission shows merged state; staff board shows count + SLA badge.
 
