@@ -13,6 +13,10 @@ import type {
   ListEditorialArticlesResponse,
   ListPublicEditorialArticlesResponse,
   PublicEditorialArticle,
+  JobPosting,
+  ListJobPostingsResponse,
+  ListPublicJobPostingsResponse,
+  PublicJobPosting,
 } from "@civitas/contracts";
 import { contentUrl, documentsUrl } from "./env.ts";
 
@@ -191,6 +195,60 @@ export async function fetchPublicEditorialArticle(
     );
     if (!response.ok) return null;
     return (await response.json()) as PublicEditorialArticle;
+  } catch {
+    return null;
+  }
+}
+
+// ─── Job postings ────────────────────────────────────────────────────────────
+
+export async function fetchJobPostings(
+  accessToken: string,
+): Promise<JobPosting[]> {
+  try {
+    const response = await fetch(`${contentUrl()}/jobs`, {
+      headers: { authorization: `Bearer ${accessToken}` },
+      cache: "no-store",
+      signal: AbortSignal.timeout(2_000),
+    });
+    if (!response.ok) return [];
+    return ((await response.json()) as ListJobPostingsResponse).items;
+  } catch {
+    return [];
+  }
+}
+
+export async function fetchPublicJobPostings(): Promise<ListPublicJobPostingsResponse> {
+  const requestHeaders = await headers();
+  const host =
+    requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "";
+  try {
+    const response = await fetch(`${contentUrl()}/public/jobs`, {
+      headers: { "x-forwarded-host": host },
+      cache: "no-store",
+      signal: AbortSignal.timeout(2_000),
+    });
+    if (!response.ok) return { tenantName: "", items: [] };
+    return (await response.json()) as ListPublicJobPostingsResponse;
+  } catch {
+    return { tenantName: "", items: [] };
+  }
+}
+
+export async function fetchPublicJobPosting(
+  id: string,
+): Promise<PublicJobPosting | null> {
+  const requestHeaders = await headers();
+  const host =
+    requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "";
+  try {
+    const response = await fetch(`${contentUrl()}/public/jobs/${id}`, {
+      headers: { "x-forwarded-host": host },
+      cache: "no-store",
+      signal: AbortSignal.timeout(2_000),
+    });
+    if (!response.ok) return null;
+    return (await response.json()) as PublicJobPosting;
   } catch {
     return null;
   }

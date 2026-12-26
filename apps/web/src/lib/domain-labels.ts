@@ -11,6 +11,8 @@ import type {
   EventCategory,
   EventStatus,
   EditorialStatus,
+  JobEmploymentType,
+  JobStatus,
   GeometryType,
   ImportJobStatus,
   IncidentHistoryEntry,
@@ -198,6 +200,20 @@ export const editorialStatusLabels = {
   archived: "editorial.statuses.archived",
 } as const satisfies Record<EditorialStatus, string>;
 
+export const jobStatusLabels = {
+  draft: "jobs.statuses.draft",
+  published: "jobs.statuses.published",
+  closed: "jobs.statuses.closed",
+} as const satisfies Record<JobStatus, string>;
+
+export const jobEmploymentTypeLabels = {
+  full_time: "jobs.employmentTypes.fullTime",
+  part_time: "jobs.employmentTypes.partTime",
+  contract: "jobs.employmentTypes.contract",
+  internship: "jobs.employmentTypes.internship",
+  temporary: "jobs.employmentTypes.temporary",
+} as const satisfies Record<JobEmploymentType, string>;
+
 /** Lifecycle of a participatory budget cycle. */
 export const cycleStatusLabels = {
   draft: "participation.statuses.draft",
@@ -354,6 +370,8 @@ export const domainLabels = {
   eventCategory: eventCategoryLabels,
   eventStatus: eventStatusLabels,
   editorialStatus: editorialStatusLabels,
+  jobStatus: jobStatusLabels,
+  jobEmploymentType: jobEmploymentTypeLabels,
   cycleStatus: cycleStatusLabels,
   proposalCategory: proposalCategoryLabels,
   proposalStatus: proposalStatusLabels,

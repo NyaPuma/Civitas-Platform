@@ -45,7 +45,12 @@
     "internalNotes": "Notas internas (nunca públicas)",
     "startsAt": "Início",
     "endsAt": "Fim",
-    "placeLabel": "Local"
+    "placeLabel": "Local",
+    "department": "Departamento",
+    "description": "Descrição",
+    "requirements": "Requisitos",
+    "employmentType": "Tipo de contrato",
+    "applicationDeadline": "Prazo de candidatura"
   },
   "actions": {
     "saving": "A guardar…",
@@ -103,7 +108,9 @@
     "assemblies": "Assembleias",
     "assembliesManage": "Gerir assembleias",
     "editorial": "Editorial",
-    "news": "Notícias"
+    "news": "Notícias",
+    "jobs": "Empregos",
+    "careers": "Carreiras"
   },
   "home": {
     "unknownMunicipalityHint": "Este endereço não está associado a um município. Verifique o URL ou contacte o administrador municipal.",
@@ -963,5 +970,44 @@
     "emptyBody": "Não há artigos publicados para este município de momento.",
     "readMore": "Ler mais",
     "backToList": "Voltar às notícias"
+  },
+  "jobs": {
+    "title": "Ofertas de emprego",
+    "signInToManage": "Inicie sessão para gerir ofertas de emprego.",
+    "boardTitle": "Ofertas de emprego",
+    "boardBody": "Os rascunhos são privados. Apenas as vagas publicadas com prazo de candidatura futuro aparecem na página pública de carreiras.",
+    "meta": "{date} UTC · v{version}",
+    "deadline": "Candidatar até {date} UTC",
+    "createFailed": "Não foi possível criar a oferta de emprego",
+    "updateFailed": "Não foi possível atualizar a oferta de emprego",
+    "actionFailed": "Não foi possível completar a ação",
+    "createDraft": "Criar rascunho",
+    "emptyBoard": "Ainda não existem ofertas de emprego neste município.",
+    "closePosition": "Encerrar vaga",
+    "statuses": {
+      "draft": "Rascunho",
+      "published": "Publicado",
+      "closed": "Encerrado"
+    },
+    "employmentTypes": {
+      "fullTime": "Tempo inteiro",
+      "partTime": "Meio tempo",
+      "contract": "Contrato",
+      "internship": "Estágio",
+      "temporary": "Temporário"
+    }
+  },
+  "careers": {
+    "title": "Carreiras",
+    "body": "Oportunidades de emprego publicadas por este município.",
+    "emptyTitle": "Sem vagas abertas",
+    "emptyBody": "Não há vagas abertas para este município de momento.",
+    "viewDetails": "Ver detalhes",
+    "backToList": "Voltar às carreiras",
+    "location": "Local: {location}",
+    "deadline": "Candidatar até {date} UTC",
+    "deadlineLabel": "Prazo de candidatura",
+    "descriptionHeading": "Sobre a função",
+    "requirementsHeading": "Requisitos"
   }
 }

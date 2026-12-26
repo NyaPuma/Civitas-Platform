@@ -45,7 +45,12 @@
     "internalNotes": "내부 메모 (절대 공개되지 않음)",
     "startsAt": "시작",
     "endsAt": "종료",
-    "placeLabel": "장소"
+    "placeLabel": "장소",
+    "department": "Department",
+    "description": "Description",
+    "requirements": "Requirements",
+    "employmentType": "Employment type",
+    "applicationDeadline": "Application deadline"
   },
   "actions": {
     "saving": "저장 중…",
@@ -103,7 +108,9 @@
     "assemblies": "회의",
     "assembliesManage": "회의 관리",
     "editorial": "Editorial",
-    "news": "News"
+    "news": "News",
+    "jobs": "Jobs",
+    "careers": "Careers"
   },
   "home": {
     "unknownMunicipalityHint": "이 주소는 어떤 지방자치단체와도 연결되어 있지 않습니다. URL을 확인하거나 지자체 관리자에게 문의하세요.",
@@ -963,5 +970,44 @@
     "emptyBody": "There are no published articles for this municipality right now.",
     "readMore": "Read more",
     "backToList": "Back to news"
+  },
+  "jobs": {
+    "title": "Job postings",
+    "signInToManage": "Sign in to manage job postings.",
+    "boardTitle": "Job postings",
+    "boardBody": "Drafts are private. Only published positions with a future application deadline appear on the public careers page.",
+    "meta": "{date} UTC · v{version}",
+    "deadline": "Apply by {date} UTC",
+    "createFailed": "Could not create the job posting",
+    "updateFailed": "Could not update the job posting",
+    "actionFailed": "Could not complete the action",
+    "createDraft": "Create draft",
+    "emptyBoard": "No job postings yet for this municipality.",
+    "closePosition": "Close position",
+    "statuses": {
+      "draft": "Draft",
+      "published": "Published",
+      "closed": "Closed"
+    },
+    "employmentTypes": {
+      "fullTime": "Full time",
+      "partTime": "Part time",
+      "contract": "Contract",
+      "internship": "Internship",
+      "temporary": "Temporary"
+    }
+  },
+  "careers": {
+    "title": "Careers",
+    "body": "Employment opportunities published by this municipality.",
+    "emptyTitle": "No open positions",
+    "emptyBody": "There are no open positions for this municipality right now.",
+    "viewDetails": "View details",
+    "backToList": "Back to careers",
+    "location": "Location: {location}",
+    "deadline": "Apply by {date} UTC",
+    "deadlineLabel": "Application deadline",
+    "descriptionHeading": "About the role",
+    "requirementsHeading": "Requirements"
   }
 }

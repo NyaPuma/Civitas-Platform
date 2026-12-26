@@ -45,7 +45,12 @@
     "internalNotes": "הערות פנימיות (לעולם לא פומביות)",
     "startsAt": "התחלה",
     "endsAt": "סיום",
-    "placeLabel": "מקום"
+    "placeLabel": "מקום",
+    "department": "Department",
+    "description": "Description",
+    "requirements": "Requirements",
+    "employmentType": "Employment type",
+    "applicationDeadline": "Application deadline"
   },
   "actions": {
     "saving": "שומר…",
@@ -103,7 +108,9 @@
     "assemblies": "ישיבות",
     "assembliesManage": "נהל ישיבות",
     "editorial": "Editorial",
-    "news": "News"
+    "news": "News",
+    "jobs": "Jobs",
+    "careers": "Careers"
   },
   "home": {
     "unknownMunicipalityHint": "הכתובת הזו אינה משויכת לרשות מקומית. בדקו את הכתובת או פנו למנהל הרשות המקומית.",
@@ -963,5 +970,44 @@
     "emptyBody": "There are no published articles for this municipality right now.",
     "readMore": "Read more",
     "backToList": "Back to news"
+  },
+  "jobs": {
+    "title": "Job postings",
+    "signInToManage": "Sign in to manage job postings.",
+    "boardTitle": "Job postings",
+    "boardBody": "Drafts are private. Only published positions with a future application deadline appear on the public careers page.",
+    "meta": "{date} UTC · v{version}",
+    "deadline": "Apply by {date} UTC",
+    "createFailed": "Could not create the job posting",
+    "updateFailed": "Could not update the job posting",
+    "actionFailed": "Could not complete the action",
+    "createDraft": "Create draft",
+    "emptyBoard": "No job postings yet for this municipality.",
+    "closePosition": "Close position",
+    "statuses": {
+      "draft": "Draft",
+      "published": "Published",
+      "closed": "Closed"
+    },
+    "employmentTypes": {
+      "fullTime": "Full time",
+      "partTime": "Part time",
+      "contract": "Contract",
+      "internship": "Internship",
+      "temporary": "Temporary"
+    }
+  },
+  "careers": {
+    "title": "Careers",
+    "body": "Employment opportunities published by this municipality.",
+    "emptyTitle": "No open positions",
+    "emptyBody": "There are no open positions for this municipality right now.",
+    "viewDetails": "View details",
+    "backToList": "Back to careers",
+    "location": "Location: {location}",
+    "deadline": "Apply by {date} UTC",
+    "deadlineLabel": "Application deadline",
+    "descriptionHeading": "About the role",
+    "requirementsHeading": "Requirements"
   }
 }
