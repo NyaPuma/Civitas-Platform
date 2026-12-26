@@ -13,6 +13,8 @@ export interface OperationsConfig {
   publicReportGlobalRateLimitPerMinute: number;
   /** Acceptance target for a new public report, in hours. */
   publicReportSlaHours: number;
+  /** Anonymous tracking lookups allowed per tenant+IP and per tenant. */
+  publicTrackRateLimitPerMinute: number;
   redisUrl: string;
 }
 
@@ -33,6 +35,10 @@ export function loadOperationsConfig(): OperationsConfig {
       120,
     ),
     publicReportSlaHours: envInt("PUBLIC_REPORT_SLA_HOURS", 72),
+    publicTrackRateLimitPerMinute: envInt(
+      "PUBLIC_TRACK_RATE_LIMIT_PER_MINUTE",
+      30,
+    ),
     redisUrl: env("REDIS_URL", "redis://127.0.0.1:6379"),
   };
 }

@@ -10,6 +10,7 @@ import type {
   ListIncidentsQuery,
   ListIncidentsResponse,
   PublicIncidentPin,
+  PublicIncidentTracking,
   PublicReportRequest,
   PublicReportResponse,
   UpdateIncidentRequest,
@@ -47,6 +48,15 @@ export function generateTrackingCode(): string {
 /** Trim, uppercase and strip separators (hyphens, whitespace, underscores). */
 export function normalizeTrackingCode(input: string): string {
   return input.trim().toUpperCase().replace(/[\s_-]+/g, "");
+}
+
+const NORMALIZED_TRACKING_CODE_PATTERN = /^[0-9A-HJKMNP-TV-Z]{16}$/;
+
+/** Convert a normalized citizen input back to the stored grouped format. */
+function canonicalTrackingCode(input: string): string | null {
+  const normalized = normalizeTrackingCode(input);
+  if (!NORMALIZED_TRACKING_CODE_PATTERN.test(normalized)) return null;
+  return normalized.match(/.{4}/g)!.join("-");
 }
 
 interface IncidentRow {
@@ -492,6 +502,83 @@ export async function createPublicReport(
         [tenantId, event.eventType, event],
       );
       return { reference: incident.id, trackingCode, merged: false };
+    },
+  );
+}
+
+/**
+ * Return only the possession-proof tracking projection. The incident row and
+ * its history stay inside the tenant transaction; no geometry, free text or
+ * actor identity is included in the returned value.
+ */
+export async function getPublicTracking(
+  pool: Pool,
+  tenantId: string,
+  code: string,
+): Promise<PublicIncidentTracking> {
+  const canonicalCode = canonicalTrackingCode(code);
+  if (!canonicalCode) throw new NotFoundError("Incident not found");
+
+  return withTenantTransaction(
+    pool,
+    { tenantId, actorId: SYSTEM_ACTOR_ID },
+    async (client) => {
+      const result = await client.query<IncidentRow>(
+        `SELECT ${COLUMNS}
+         FROM incidents
+         WHERE tenant_id = $1
+           AND tracking_code = $2
+           AND source = 'public_report'`,
+        [tenantId, canonicalCode],
+      );
+      const row = result.rows[0];
+      if (!row || !row.report_category) {
+        throw new NotFoundError("Incident not found");
+      }
+      const incident = mapIncident(row);
+      const historyResult = await client.query<{
+        action: IncidentHistoryEntry["action"];
+        to_status: IncidentHistoryEntry["toStatus"];
+        occurred_at: Date;
+      }>(
+        `SELECT action, to_status, occurred_at
+         FROM incident_history
+         WHERE tenant_id = $1 AND incident_id = $2
+         ORDER BY occurred_at ASC, id ASC`,
+        [tenantId, incident.id],
+      );
+      const created = historyResult.rows.find(
+        (entry) => entry.action === "created",
+      );
+      if (!created) throw new NotFoundError("Incident not found");
+      const accepted = historyResult.rows.find(
+        (entry) =>
+          entry.action === "status_changed" && entry.to_status === "active",
+      );
+      const resolved = historyResult.rows.find(
+        (entry) =>
+          entry.action === "status_changed" && entry.to_status === "resolved",
+      );
+      const submittedAt = created.occurred_at.toISOString();
+      const acceptedAt = accepted?.occurred_at.toISOString() ?? null;
+      const resolvedAt = resolved?.occurred_at.toISOString() ?? null;
+      const timeline: PublicIncidentTracking["timeline"] = [
+        { status: "submitted", at: submittedAt },
+        ...(acceptedAt ? [{ status: "accepted" as const, at: acceptedAt }] : []),
+        ...(resolvedAt
+          ? [{ status: "resolved" as const, at: resolvedAt }]
+          : []),
+      ];
+      return {
+        category: row.report_category,
+        status: incident.status,
+        submittedAt,
+        acceptedAt,
+        resolvedAt,
+        alsoSeenCount: incident.alsoSeenCount,
+        slaDueAt: incident.slaDueAt,
+        timeline,
+      };
     },
   );
 }

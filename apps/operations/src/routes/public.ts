@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { FastifyInstance, FastifyRequest } from "fastify";
+import { z } from "zod";
 import type { Pool } from "@civitas/db";
 import {
   NotFoundError,
@@ -12,6 +13,7 @@ import { requestHost, type HostTenant, type TenantResolver } from "@civitas/tena
 import {
   createPublicReport,
   generateTrackingCode,
+  getPublicTracking,
   listPublicIncidentPins,
 } from "../incidents.ts";
 
@@ -26,7 +28,15 @@ export interface PublicRouteDeps {
   publicReportGlobalQuota: QuotaBackend;
   /** Acceptance target for a new public report, in hours. */
   publicReportSlaHours: number;
+  /** Anonymous tracking lookups per tenant+IP. */
+  publicTrackQuota: QuotaBackend;
+  /** Anonymous tracking lookups per tenant across all IPs. */
+  publicTrackGlobalQuota: QuotaBackend;
 }
+
+const trackingQuerySchema = z.object({
+  code: z.string().trim().min(1).max(100),
+});
 
 /**
  * Rate-limit identity for an anonymous request. With trustProxy the web server
@@ -86,6 +96,36 @@ export function registerPublicRoutes(
       .code(200)
       .header("cache-control", "public, max-age=30")
       .send({ items });
+  });
+
+  app.get("/public/incidents/track", async (request, reply) => {
+    const tenant = await requireTenant(request, deps);
+    const parsed = trackingQuerySchema.safeParse(request.query);
+    if (!parsed.success) throw new NotFoundError("Incident not found");
+
+    let decision: QuotaResult;
+    try {
+      decision = await deps.publicTrackQuota.consume(
+        `${tenant.tenantId}:${clientAddress(request, deps.trustProxy)}`,
+      );
+      if (decision.allowed) {
+        decision = await deps.publicTrackGlobalQuota.consume(tenant.tenantId);
+      }
+    } catch {
+      request.log.warn("public tracking rate limit unavailable; allowing request");
+      decision = { allowed: true, retryAfterSeconds: 0 };
+    }
+    if (!decision.allowed) throw new RateLimitError(decision.retryAfterSeconds);
+
+    const tracking = await getPublicTracking(
+      deps.pool,
+      tenant.tenantId,
+      parsed.data.code,
+    );
+    return reply
+      .code(200)
+      .header("cache-control", "private, no-store")
+      .send(tracking);
   });
 
   app.post("/public/reports", async (request, reply) => {
