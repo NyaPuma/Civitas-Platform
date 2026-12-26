@@ -1,6 +1,6 @@
 # Roadmap Extensivo da Plataforma Municipal Civitas
 
-Versão: 1.0 · Data: 2026-12-21  
+Versão: 1.1 · Data: 2026-12-26 (verificação de estados contra o código + investigação de capacidades governamentais)  
 Âmbito: Produto, UX/UI, Operações Municipais, Território, Dados Abertos, Interoperabilidade, Segurança, Infraestrutura e Mobile.
 
 > **Nota de rigor operacional:** as funcionalidades marcadas como **Disponível** correspondem a capacidades já implementadas no repositório Civitas. Todas as restantes estão marcadas como **Parcial** ou **Planeado** e não devem exibir dados fictícios como informação oficial.
@@ -58,12 +58,12 @@ Transformar a Civitas numa **plataforma municipal multi-inquilino completa**, ca
 
 | Capacidade | Estado | Prioridade | Horizonte | Descrição |
 |---|---|---|---|---|
-| Reporte de anomalias na via pública (311) | 📋 Planeado | P0 | H2 | Iluminação, buracos, resíduos, árvores, água, sinalização, ruído, vandalismo |
-| Geolocalização e fotos no reporte | 📋 Planeado | P0 | H2 | Pin no mapa, GPS, múltiplas fotos com remoção de metadados EXIF |
+| Reporte de anomalias na via pública (311) | 🟡 Parcial | P0 | H2 | Submissão anónima com pin no mapa (`/suggest`, incidents) existe; faltam código de acompanhamento público, SLA e deduplicação |
+| Geolocalização e fotos no reporte | 🟡 Parcial | P0 | H2 | Pin/GPS existe; fotos com remoção de metadados EXIF planeadas (sem anexos hoje) |
 | Deduplicação espacial de reportes | 📋 Planeado | P1 | H2 | Agrupar automaticamente alertas semelhantes próximos e somar "também vi" |
 | Acompanhamento público por código e mapa | 📋 Planeado | P1 | H2 | Timeline pública anonimizada: submetido → em triagem → encaminhado → resolvido |
 | Balcão Único Digital (Requerimentos) | 📋 Planeado | P0 | H2 | Formulários dinâmicos versionados, rascunhos, anexos e comprovativo PDF |
-| Autenticação de cidadão (Chave Móvel Digital / OIDC) | 📋 Planeado | P0 | H2 | Separação estrita entre contas de cidadão e contas de funcionários |
+| Autenticação de cidadão (Chave Móvel Digital / OIDC) | 🟡 Parcial | P0 | H2 | Provedor OIDC genérico activável (ex.: Autenticação.gov/CMD) já usado para votação verificada; contas/sessões de cidadão planeadas, separadas das de funcionários |
 | Agendamento de atendimento presencial e vídeo | 📋 Planeado | P1 | H2 | Marcações por balcão, fila virtual, check-in por QR e lembretes SMS/email |
 | Pagamentos municipais (MB / MB Way / Ref. / Cartão) | 📋 Planeado | P1 | H3 | Taxas de licenciamento, mercados, cemitérios, desporto e água |
 | Gestão de Reclamações, Sugestões e Elogios | 📋 Planeado | P1 | H2 | SLA legal, encaminhamento por unidade orgânica e métricas de resposta |
@@ -83,7 +83,7 @@ Transformar a Civitas numa **plataforma municipal multi-inquilino completa**, ca
 | Gestão de meios e afetação a ocorrências | ✅ Disponível | P0 | H1 | Estado disponível/alocado/fora de serviço e histórico de despacho |
 | Catálogo de pontos de apoio (abrigos, saúde, etc.) | ✅ Disponível | P0 | H1 | Listagem pública agrupada e gestão interna com coordenadas |
 | Catálogo de riscos municipais | ✅ Disponível | P0 | H1 | Riscos públicos e gestão interna com níveis e mitigação |
-| Filtros, pesquisa, ordenação e vista Kanban/Tabela | 🟡 Parcial | P0 | H1 | Incluído no novo front-end `apps/portal` com paginação server-side no roadmap |
+| Filtros, pesquisa, ordenação e vista Kanban/Tabela | 🟡 Parcial | P0 | H1 | Workspace em `apps/web`; paginação server-side por concluir |
 | Diário de operações (log cronológico estruturado) | 📋 Planeado | P0 | H2 | Notas, decisões, anexos, menções a utilizadores e exportação PDF para pós-ação |
 | Planos de Emergência (PMEPC, incêndio, cheias) | 📋 Planeado | P0 | H2 | Ativação por níveis (alerta, contingência, emergência) e checklists por cargo |
 | Sala de Crise / Centro de Operações Municipal (COM) | 📋 Planeado | P1 | H2 | Modo wallboard de alto contraste, turnos, organograma de comando e briefing |
@@ -106,7 +106,7 @@ Transformar a Civitas numa **plataforma municipal multi-inquilino completa**, ca
 |---|---|---|---|---|
 | Camadas geoespaciais tenant-scoped e vector tiles MVT | ✅ Disponível | P0 | H1 | PostGIS + endpoint de viewport e tiles vetoriais |
 | Avaliações territoriais assíncronas com desenho de polígono | ✅ Disponível | P0 | H1 | Pipeline durável com worker justo por inquilino e deteção de sobreposições |
-| Mapa público interativo (sem exigir login) | 🟡 Parcial | P0 | H1 | Nova rota pública `/mapa` em `apps/portal` com pontos de apoio e riscos |
+| Mapa público interativo (sem exigir login) | ✅ Disponível | P0 | H1 | Rota pública `/map` em `apps/web` (portal ao vivo) com pontos de apoio, riscos e mapa de ocorrências públicas |
 | UI de importação de GeoJSON / Shapefile / GeoPackage | 📋 Planeado | P0 | H1 | Assistente de validação, CRS/ETRS89 (PT-TM06), pré-visualização e progresso |
 | Mapa de base configurável + ortofotomapas DGT | 📋 Planeado | P0 | H1 | Suporte para OSM/PMTiles offline, WMS/WMTS e alternância claro/satélite/topográfico |
 | Consulta de PDM / Plantas de Ordenamento e Condicionantes | 📋 Planeado | P0 | H2 | Emissão automática de planta de localização e extratos regulamentares em PDF |
@@ -162,7 +162,7 @@ Transformar a Civitas numa **plataforma municipal multi-inquilino completa**, ca
 | Registo de auditoria interno | ✅ Disponível | P0 | H1 | Eventos persistidos e consultáveis por administradores |
 | Portal da Transparência Municipal | 📋 Planeado | P0 | H2 | Orçamento, execução, dívida, contratos públicos, subsídios e RH agregados |
 | Atas, Ordens do Dia e Deliberações (CM / AM) | ✅ Disponível | P0 | H2 | Reuniões, ordem do dia, moções com histórico de versões e registo oficial agregado de votação (sem chamada nominal por membro; vídeo continua planeado) |
-| Orçamento Participativo | ✅ Disponível | P1 | H3 | Ciclos, submissão anónima de propostas, validação técnica, alocação orçamental determinística e resultados publicados; **votação digital pública desativada** até existir provedor de identidade de cidadão verificado (sem provedor em produção, nenhuma votação legal é conduzida pelo produto) |
+| Orçamento Participativo | ✅ Disponível | P1 | H3 | Ciclos, submissão anónima de propostas, validação técnica, alocação orçamental determinística e resultados publicados; votação activável com provedor OIDC de cidadão configurado pelo operador (+ registo de elegibilidade por NIF) — sem provedor configurado permanece desactivada e nenhuma votação legal é conduzida pelo produto |
 | Consultas Públicas e Debates | 📋 Planeado | P1 | H3 | Comentários associados a documentos/mapas (ex.: revisão do PDM) com moderação |
 | Portal de Dados Abertos (DCAT-AP / CKAN) | 📋 Planeado | P1 | H3 | Conjuntos de dados em CSV/JSON/GeoJSON, licença aberta, API e metadados |
 | Indicadores de Desempenho (KPIs / ODS ONU) | 📋 Planeado | P2 | H3 | Metas anuais, evolução trimestral e alinhamento com ODS / Plano Municipal |
@@ -224,7 +224,7 @@ Transformar a Civitas numa **plataforma municipal multi-inquilino completa**, ca
 | Provisionamento self-service / onboarding assistido | 📋 Planeado | P1 | H3 | Wizard de criação de município, domínios TLS, DNS e importação inicial |
 | Domínios personalizados (custom domains) por câmara | 📋 Planeado | P1 | H2 | Gestão automatizada de certificados e verificação de DNS |
 | Escala intermunicipal (CIM / federação de municípios) | 📋 Planeado | P2 | H4 | Partilha controlada e consentida de meios/camadas entre municípios vizinhos em emergência |
-| Conectores nacionais/europeus | 📋 Planeado | P1 | H3–H4 | Autenticação.gov (CMD), iAP/AMA, Portal BASE, IPMA, DGT, ICNF, ANEPC, SNIG/INSPIRE, ERP municipais |
+| Conectores nacionais/europeus | 📋 Planeado | P1 | H3–H4 | Autenticação.gov (CMD), iAP/AMA (once-only), Notificações do Estado, GAP (SMS), PPAP (pagamentos), Portal BASE, IPMA, DGT, ICNF, ANEPC, SNIG/INSPIRE, ERP municipais |
 | Webhooks de saída assinados (HMAC) e API pública OAuth2 | 📋 Planeado | P1 | H3 | Integração com fornecedores externos e parceiros cívicos |
 | Notificações fiáveis (Email, SMS, Push, WhatsApp) | 📋 Planeado | P0 | H2 | Templates por idioma, throttling, bounce handling e registo de entrega |
 | Retenção, backups testados e recuperação de desastre (DR) | 📋 Planeado | P0 | H1 | Testes trimestrais de restauro por serviço, RPO/RTO definidos |
@@ -235,15 +235,40 @@ Transformar a Civitas numa **plataforma municipal multi-inquilino completa**, ca
 
 ---
 
+## Capacidades governamentais adoptáveis (investigação 2026-12-26)
+
+Fontes oficiais consultadas: ARTE — Agência para a Reforma Tecnológica do Estado (arte.gov.pt: identidade digital, interoperabilidade iAP) e portal nacional de dados abertos dados.gov.pt. Síntese do que uma instituição pública pode adoptar/reutilizar, com o estado actual na Civitas:
+
+| Capacidade | Fonte / padrão | Estado na Civitas | Fase proposta |
+|---|---|---|---|
+| Interoperabilidade iAP «once-only» (troca segura de dados entre entidades) | ARTE/iAP | 📋 Planeado (Domínio 10) | Fase 5 |
+| Notificações do Estado (comunicações oficiais com rastreabilidade e validade legal) | ARTE | 📋 Planeado | Fase 5 |
+| Gateway de Mensagens SMS (GAP) centralizado e auditável | ARTE | 📋 Planeado (notificações próprias por construir) | Fase 5 |
+| Gateway de Pagamentos (PPAP) para taxas e serviços | ARTE | 📋 Planeado (Domínio 2) | Fase 5 |
+| Aceleradores de Processos (componentes reutilizáveis de serviços digitais) | ARTE | 🟡 Parcial (módulos próprios por serviço) | Fase 5 |
+| Interoperabilidade transfronteiriça UE (cidadãos/empresas de outros Estados-Membros) | ARTE / normas europeias | 📋 Planeado | Fase 5 |
+| Identificação/autenticação oficial (Cartão de Cidadão, CMD, MFA) | ARTE / Autenticação.gov | 🟡 Parcial (OIDC genérico para votação; MFA de staff planeado) | Fase 2/5 |
+| Assinatura digital qualificada e certificação eletrónica | ARTE | 📋 Planeado (Domínio 9) | Fase 3 |
+| gov.pt / app gov.pt e Loja de Cidadão Virtual (integração no ecossistema nacional) | ARTE | 📋 Planeado | Fase 6 |
+| Sistema de design público Mosaico (avaliação de compatibilidade com o Civic Record) | ARTE (mosaico.gov.pt) | 📋 Avaliação | Fase 6 |
+| Dados abertos DCAT-AP com colheita para dados.gov.pt e data.europa.eu (incl. conjuntos de alto valor) | dados.gov.pt (udata) / Diretiva (UE) 2019/1024 | 📋 Planeado (Domínio 7) | Fase 6 |
+| IA responsável na AP (IA.gov): registo e governação de sistemas de IA municipais | ARTE (ia.gov.pt) | 📋 Planeado (Domínio 10) | Fase 6 |
+| Cibersegurança articulada com o CNCS e resposta a incidentes | ARTE/CNCS | 🟡 Parcial (auditoria interna; sem processo NIS2 documentado) | Fase 6 |
+| Declaração de acessibilidade e mecanismo de feedback (utilizadores com deficiência) | Prática ARTE (declaração pública) / requisitos UE de acessibilidade web | 📋 Planeado | Fase 6 |
+
+Notas de rigor: endpoints, scopes e credenciais de IdPs/gateways nacionais são sempre confirmados nos metadados oficiais do serviço à data da integração — nunca fixados no código. Nenhuma capacidade acima implica dados fictícios: sem ligação real configurada, a Civitas mostra o estado honesto (indisponível/planeado).
+
+---
+
 ## Sequenciamento Recomendado (Próximas Entregas Concretas)
 
 ### Fase 1 — Consolidação & Novo Front-End (Imediato · H1)
-1. Adotar `apps/portal` como novo front-end de referência (ou migrar os seus componentes e sistema de design para substituir `apps/web` após aprovação e atualização dos snapshots visuais).
+1. Decisão registada: `apps/web` é o front-end de referência (a experiência `apps/portal` foi arquivada fora do repositório e não será recommitada); consolidar componentes e sistema de design em `apps/web`.
 2. Corrigir falhas silenciosas nos clientes BFF (distinguir **erro/indisponível** de **lista vazia** em todo o stack).
 3. Implementar ciclo de refresh/backoff limitado em `useRealtime` e multiplexar tópicos num único WebSocket por sessão.
 4. Corrigir bidi RTL (`<bdi dir="ltr">`) em telefones, emails, URLs, códigos e coordenadas; adicionar fuso horário configurável por município (`Europe/Lisbon` por omissão em PT).
 5. Adicionar mapa base configurável e UI de importação GeoJSON/CSV no serviço geoespacial.
-6. Publicar testes E2E Playwright e axe-core para `apps/portal` com stack completo ativo.
+6. Publicar testes E2E Playwright e axe-core para `apps/web` com stack completo ativo.
 
 ### Fase 2 — Balcão Cívico & Sala de Operações (H2)
 1. **Reportes 311 + Balcão Único** (submissão pública, fotos, pin no mapa, tracking por código, SLA e triagem).
@@ -265,6 +290,19 @@ Transformar a Civitas numa **plataforma municipal multi-inquilino completa**, ca
 3. **Interoperabilidade nacional/europeia** (CMD, BASE, IPMA, DGT, ICNF, SNIG/INSPIRE, CAP, Open311, GTFS).
 4. **Federação Intermunicipal (CIM)** com partilha controlada de recursos e layers em emergências regionais.
 5. **IA Assistiva Auditável** (RAG sobre regulamentos/atas, triagem sugerida e resumos com revisão humana obrigatória).
+
+### Fase 5 — Interoperabilidade Nacional & Confiança Digital (H3–H4)
+1. **iAP «once-only»** e **Notificações do Estado**: consumir dados já conhecidos por outras entidades em vez de pedir de novo ao cidadão; comunicações oficiais rastreáveis.
+2. **GAP (SMS)** e **PPAP (pagamentos)** como gateways configuráveis: alertas multicanal e pagamentos municipais sem construir infraestrutura própria de SMS/pagamentos.
+3. **Assinatura digital qualificada** e **identidade transfronteiriça UE**: documentos assinados com valor legal e acesso por cidadãos europeus.
+4. **MFA/passkeys obrigatórios** para administradores de plataforma e proteção civil (Domínio 10).
+
+### Fase 6 — Dados Abertos, Acessibilidade & Governação (H4–H5)
+1. **Portal de Dados Abertos DCAT-AP** com colheita automática para dados.gov.pt/data.europa.eu (incl. conjuntos de alto valor geoespaciais) e metadados de qualidade.
+2. **Declaração de acessibilidade** pública com mecanismo de feedback e monitorização contínua WCAG.
+3. **Prontidão NIS2/CNCS**: inventário de sistemas, registo e notificação de incidentes, exercícios de restauro testados.
+4. **Governação de IA** à imagem da IA.gov: registo municipal de sistemas de IA, avaliação de risco e revisão humana obrigatória.
+5. **Integrações gov.pt/app gov.pt** e avaliação de compatibilidade com o sistema de design Mosaico.
 
 ---
 
