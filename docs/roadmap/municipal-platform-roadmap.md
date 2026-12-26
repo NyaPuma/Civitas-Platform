@@ -58,10 +58,10 @@ Transformar a Civitas numa **plataforma municipal multi-inquilino completa**, ca
 
 | Capacidade | Estado | Prioridade | Horizonte | Descrição |
 |---|---|---|---|---|
-| Reporte de anomalias na via pública (311) | 🟡 Parcial | P0 | H2 | Submissão anónima com pin no mapa (`/suggest`, incidents) existe; faltam código de acompanhamento público, SLA e deduplicação |
+| Reporte de anomalias na via pública (311) | ✅ Disponível | P0 | H2 | Submissão anónima com pin (`/suggest`), código de acompanhamento, SLA configurável, deduplicação e timeline pública; fotos ficam no item seguinte |
 | Geolocalização e fotos no reporte | 🟡 Parcial | P0 | H2 | Pin/GPS existe; fotos com remoção de metadados EXIF planeadas (sem anexos hoje) |
-| Deduplicação espacial de reportes | 📋 Planeado | P1 | H2 | Agrupar automaticamente alertas semelhantes próximos e somar "também vi" |
-| Acompanhamento público por código e mapa | 📋 Planeado | P1 | H2 | Timeline pública anonimizada: submetido → em triagem → encaminhado → resolvido |
+| Deduplicação espacial de reportes | ✅ Disponível | P1 | H2 | Agrupa reportes públicos da mesma categoria a ≤100 m e ≤30 dias, soma o contador e mantém o código partilhado; deduplicação best-effort |
+| Acompanhamento público por código e mapa | 🟡 Parcial | P1 | H2 | Código e timeline anonimizada (submetido → aceite → resolvido) e mapa público após aceite existem; triagem/encaminhamento e notificações continuam planeados |
 | Balcão Único Digital (Requerimentos) | 📋 Planeado | P0 | H2 | Formulários dinâmicos versionados, rascunhos, anexos e comprovativo PDF |
 | Autenticação de cidadão (Chave Móvel Digital / OIDC) | 🟡 Parcial | P0 | H2 | Provedor OIDC genérico activável (ex.: Autenticação.gov/CMD) já usado para votação verificada; contas/sessões de cidadão planeadas, separadas das de funcionários |
 | Agendamento de atendimento presencial e vídeo | 📋 Planeado | P1 | H2 | Marcações por balcão, fila virtual, check-in por QR e lembretes SMS/email |

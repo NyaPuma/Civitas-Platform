@@ -202,24 +202,28 @@ agenda are covered at every level:
 | Layer | File | What it proves |
 |---|---|---|
 | Web unit | `apps/web/src/lib/public-pins.test.ts` | Severity-to-pulse mapping (critical/high only), resolved and out-of-range pins dropped, the flattened projection shape, static event pins |
-| Contracts unit | `packages/contracts/test/incidents.test.ts` | Geometry bounds, `road_closure`, source and report category, public pin and report schemas |
+| Contracts unit | `packages/contracts/test/incidents.test.ts` | Geometry bounds, `road_closure`, source and report category, public pin, report and sanitized tracking schemas |
+| Web unit | `apps/web/src/lib/incident-tracking.test.ts`, `apps/web/src/components/public-tracking.test.tsx` | SLA overdue boundaries, query-code parsing, anonymized timeline rendering and also-reported/SLA presentation |
 | Contracts unit | `packages/contracts/test/realtime.test.ts` | `public-map` is a known topic and its notification carries no payload |
 | Operations integration | `apps/operations/test/integration/incidents.test.ts` | Geometry persisted and returned, staff pins public, a report hidden until accepted and gone after resolve, cross-tenant absence, unknown host 404, stale version 409 |
-| Operations integration | `apps/operations/test/integration/public-reports.test.ts` | Anonymous report creates a moderated incident, unknown host 404, a burst is 429 before insert, a rotated forwarded address still hits the tenant cap, a honeypot writes nothing |
+| Operations integration | `apps/operations/test/integration/public-reports.test.ts` | Anonymous report creates a moderated incident with a tracking code and SLA, nearby duplicates merge without a version/history bump, distant/different-category/resolved/old/staff/foreign reports do not merge, unknown host 404, bursts are 429 before insert, and a honeypot writes nothing |
+| Operations integration | `apps/operations/test/integration/tracking.test.ts` | Public tracking covers every lifecycle stage, direct reported-to-resolved timelines, code normalization, also-reported counts, sanitized projections, generic cross-tenant/malformed 404s and rate limiting |
 | Content integration | `apps/content/test/integration/events.test.ts` | Event CRUD with `content:write`, public list of published upcoming events by host, drafts and expired events absent, cross-tenant isolation |
 | Realtime integration | `apps/realtime/test/integration/gateway.test.ts` | Anonymous host-scoped connection limited to `public-map`, separate quota, tenant-scoped hints, authenticated behaviour unchanged |
 | Worker | `apps/worker/test/unit/topics.test.ts`, `apps/worker/test/integration/projection.test.ts` | Located incident hints forwarded to `public-map`, unlocated ones not |
 | Browser | `apps/web/e2e/live-map.spec.ts` | A staff pin pulses on the anonymous portal without reload and disappears on resolve, the workspace shows the same layer, reduced motion stops the ring, no overflow at 390 px, a secretariat links to its service page |
 | Browser | `apps/web/e2e/services.spec.ts` | `/alerts` and `/roads` show only the public located projection: no title, description or place text leaks, and roads lists closures only |
-| Browser | `apps/web/e2e/suggest.spec.ts` | A citizen reports in `pt-PT` by clicking the map; the staff API shows canonical stored values; the pending pin stays out of the projection; an unknown host fails closed |
+| Browser | `apps/web/e2e/suggest.spec.ts` | A citizen reports in `pt-PT`, receives a tracking code and follows the public timeline through staff acceptance; a nearby duplicate merges with a shared code and count; staff sees SLA/count fields; unknown codes and hosts fail closed |
 | Browser | `apps/web/e2e/events.spec.ts` | Creating and publishing an event shows it in the agenda and as a static pin |
 
-Three environment values bound anonymous traffic:
+Five environment values bound anonymous traffic and report handling:
 `PUBLIC_REPORT_RATE_LIMIT_PER_MINUTE` (default 10, per tenant+IP),
 `PUBLIC_REPORT_GLOBAL_RATE_LIMIT_PER_MINUTE` (default 120, per tenant across
-all IPs, so a rotated forwarded address cannot bypass the limiter) and
-`REALTIME_ANON_MAX_CONNECTIONS_PER_TENANT` (default 200). The live-map browser specs need the full stack and seed data,
-like the other signed-in suites.
+all IPs), `PUBLIC_REPORT_SLA_HOURS` (default 72), and
+`PUBLIC_TRACK_RATE_LIMIT_PER_MINUTE` (default 30, applied per tenant+IP and
+per tenant across IPs). `REALTIME_ANON_MAX_CONNECTIONS_PER_TENANT` (default
+200) bounds anonymous realtime connections. The live-map browser specs need
+the full stack and seed data, like the other signed-in suites.
 
 ## Participation and assembly coverage
 
