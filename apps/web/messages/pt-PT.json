@@ -50,7 +50,9 @@
     "description": "Descrição",
     "requirements": "Requisitos",
     "employmentType": "Tipo de contrato",
-    "applicationDeadline": "Prazo de candidatura"
+    "applicationDeadline": "Prazo de candidatura",
+    "parish": "Freguesia",
+    "phone": "Telefone"
   },
   "actions": {
     "saving": "A guardar…",
@@ -110,7 +112,9 @@
     "editorial": "Editorial",
     "news": "Notícias",
     "jobs": "Empregos",
-    "careers": "Carreiras"
+    "careers": "Carreiras",
+    "directory": "Diretório",
+    "suppliers": "Fornecedores"
   },
   "home": {
     "unknownMunicipalityHint": "Este endereço não está associado a um município. Verifique o URL ou contacte o administrador municipal.",
@@ -1009,5 +1013,50 @@
     "deadlineLabel": "Prazo de candidatura",
     "descriptionHeading": "Sobre a função",
     "requirementsHeading": "Requisitos"
+  },
+  "directory": {
+    "title": "Diretório de negócios",
+    "signInToManage": "Inicie sessão para gerir o diretório de negócios.",
+    "boardTitle": "Diretório de negócios",
+    "boardBody": "Os rascunhos são privados. Apenas os anúncios publicados aparecem na página pública de fornecedores.",
+    "createFailed": "Não foi possível criar o anúncio",
+    "updateFailed": "Não foi possível atualizar o anúncio",
+    "actionFailed": "Não foi possível completar a ação",
+    "createDraft": "Criar rascunho",
+    "emptyBoard": "Ainda não existem anúncios neste município.",
+    "searchLabel": "Pesquisar",
+    "searchPlaceholder": "Pesquisar por nome ou descrição…",
+    "searchButton": "Pesquisar",
+    "clearFilters": "Limpar filtros",
+    "allCategories": "Todas as categorias",
+    "allParishes": "Todas as freguesias",
+    "noResults": "Nenhum anúncio corresponde à sua pesquisa.",
+    "visitWebsite": "Visitar sítio web",
+    "viewDetails": "Ver detalhes",
+    "categories": {
+      "restaurant": "Restauração",
+      "cafe": "Café",
+      "retail": "Comércio",
+      "repair": "Reparação e manutenção",
+      "construction": "Construção",
+      "professional": "Serviços profissionais",
+      "health": "Saúde",
+      "education": "Educação",
+      "transport": "Transporte",
+      "other": "Outro"
+    },
+    "statuses": {
+      "draft": "Rascunho",
+      "published": "Publicado",
+      "archived": "Arquivado"
+    }
+  },
+  "suppliers": {
+    "title": "Fornecedores e serviços locais",
+    "body": "Encontre e contacte empresas e fornecedores de serviços neste município.",
+    "emptyTitle": "Nenhum anúncio encontrado",
+    "emptyBody": "Nenhum negócio corresponde aos seus critérios de pesquisa.",
+    "backToList": "Voltar ao diretório",
+    "aboutHeading": "Sobre"
   }
 }

@@ -50,7 +50,9 @@
     "description": "Description",
     "requirements": "Requirements",
     "employmentType": "Employment type",
-    "applicationDeadline": "Application deadline"
+    "applicationDeadline": "Application deadline",
+    "parish": "Parish",
+    "phone": "Phone"
   },
   "actions": {
     "saving": "저장 중…",
@@ -110,7 +112,9 @@
     "editorial": "Editorial",
     "news": "News",
     "jobs": "Jobs",
-    "careers": "Careers"
+    "careers": "Careers",
+    "directory": "Directory",
+    "suppliers": "Suppliers"
   },
   "home": {
     "unknownMunicipalityHint": "이 주소는 어떤 지방자치단체와도 연결되어 있지 않습니다. URL을 확인하거나 지자체 관리자에게 문의하세요.",
@@ -1009,5 +1013,50 @@
     "deadlineLabel": "Application deadline",
     "descriptionHeading": "About the role",
     "requirementsHeading": "Requirements"
+  },
+  "directory": {
+    "title": "Business directory",
+    "signInToManage": "Sign in to manage the business directory.",
+    "boardTitle": "Business directory",
+    "boardBody": "Drafts are private. Only published listings appear on the public suppliers page.",
+    "createFailed": "Could not create the listing",
+    "updateFailed": "Could not update the listing",
+    "actionFailed": "Could not complete the action",
+    "createDraft": "Create draft",
+    "emptyBoard": "No business listings yet for this municipality.",
+    "searchLabel": "Search",
+    "searchPlaceholder": "Search by name or description…",
+    "searchButton": "Search",
+    "clearFilters": "Clear filters",
+    "allCategories": "All categories",
+    "allParishes": "All parishes",
+    "noResults": "No listings match your search.",
+    "visitWebsite": "Visit website",
+    "viewDetails": "View details",
+    "categories": {
+      "restaurant": "Restaurant",
+      "cafe": "Cafe",
+      "retail": "Retail",
+      "repair": "Repair & maintenance",
+      "construction": "Construction",
+      "professional": "Professional services",
+      "health": "Health",
+      "education": "Education",
+      "transport": "Transport",
+      "other": "Other"
+    },
+    "statuses": {
+      "draft": "Draft",
+      "published": "Published",
+      "archived": "Archived"
+    }
+  },
+  "suppliers": {
+    "title": "Local suppliers & services",
+    "body": "Find and contact local businesses and service providers in this municipality.",
+    "emptyTitle": "No listings found",
+    "emptyBody": "No businesses match your search criteria.",
+    "backToList": "Back to directory",
+    "aboutHeading": "About"
   }
 }

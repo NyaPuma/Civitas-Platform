@@ -13,6 +13,8 @@ import type {
   EditorialStatus,
   JobEmploymentType,
   JobStatus,
+  BusinessCategory,
+  BusinessStatus,
   GeometryType,
   ImportJobStatus,
   IncidentHistoryEntry,
@@ -214,6 +216,25 @@ export const jobEmploymentTypeLabels = {
   temporary: "jobs.employmentTypes.temporary",
 } as const satisfies Record<JobEmploymentType, string>;
 
+export const businessCategoryLabels = {
+  restaurant: "directory.categories.restaurant",
+  cafe: "directory.categories.cafe",
+  retail: "directory.categories.retail",
+  repair: "directory.categories.repair",
+  construction: "directory.categories.construction",
+  professional: "directory.categories.professional",
+  health: "directory.categories.health",
+  education: "directory.categories.education",
+  transport: "directory.categories.transport",
+  other: "directory.categories.other",
+} as const satisfies Record<BusinessCategory, string>;
+
+export const businessStatusLabels = {
+  draft: "directory.statuses.draft",
+  published: "directory.statuses.published",
+  archived: "directory.statuses.archived",
+} as const satisfies Record<BusinessStatus, string>;
+
 /** Lifecycle of a participatory budget cycle. */
 export const cycleStatusLabels = {
   draft: "participation.statuses.draft",
@@ -372,6 +393,8 @@ export const domainLabels = {
   editorialStatus: editorialStatusLabels,
   jobStatus: jobStatusLabels,
   jobEmploymentType: jobEmploymentTypeLabels,
+  businessCategory: businessCategoryLabels,
+  businessStatus: businessStatusLabels,
   cycleStatus: cycleStatusLabels,
   proposalCategory: proposalCategoryLabels,
   proposalStatus: proposalStatusLabels,
