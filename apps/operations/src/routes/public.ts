@@ -9,7 +9,11 @@ import {
 } from "@civitas/service-kit";
 import { publicReportRequestSchema } from "@civitas/contracts";
 import { requestHost, type HostTenant, type TenantResolver } from "@civitas/tenancy";
-import { createPublicReport, listPublicIncidentPins } from "../incidents.ts";
+import {
+  createPublicReport,
+  generateTrackingCode,
+  listPublicIncidentPins,
+} from "../incidents.ts";
 
 export interface PublicRouteDeps {
   pool: Pool;
@@ -87,10 +91,16 @@ export function registerPublicRoutes(
     const input = publicReportRequestSchema.parse(request.body);
 
     // Honeypot: a filled invisible field means a bot. Reply exactly like a
-    // real submission (a fresh reference) but write nothing, so the bot
-    // cannot tell the difference.
+    // real submission (a fresh reference and format-valid fake tracking
+    // code) but write nothing, so the bot cannot tell the difference.
     if (input.honeypot) {
-      return reply.code(201).send({ reference: randomUUID() });
+      return reply
+        .code(201)
+        .send({
+          reference: randomUUID(),
+          trackingCode: generateTrackingCode(),
+          merged: false,
+        });
     }
 
     let decision: QuotaResult;

@@ -1,3 +1,4 @@
+import { randomBytes } from "node:crypto";
 import type { Pool } from "@civitas/db";
 import { SYSTEM_ACTOR_ID, withTenantTransaction } from "@civitas/db";
 import type {
@@ -25,6 +26,29 @@ export interface RequestContext extends TenantContext {
   correlationId: string;
 }
 
+/**
+ * Tracking code format (pinned): 4 groups of 4 Crockford base32 symbols
+ * (the alphabet excludes I, L, O and U), hyphen-separated. Each symbol is
+ * the low 5 bits of a fresh `crypto.randomBytes` byte, so the 16 symbols
+ * carry 80 bits of entropy; lookup normalization is case-insensitive and
+ * separator-insensitive (see `normalizeTrackingCode`).
+ */
+const TRACKING_CODE_ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+
+export function generateTrackingCode(): string {
+  const symbols = Array.from(randomBytes(16), (byte) =>
+    TRACKING_CODE_ALPHABET.charAt(byte & 31),
+  ).join("");
+  return [0, 1, 2, 3]
+    .map((group) => symbols.slice(group * 4, group * 4 + 4))
+    .join("-");
+}
+
+/** Trim, uppercase and strip separators (hyphens, whitespace, underscores). */
+export function normalizeTrackingCode(input: string): string {
+  return input.trim().toUpperCase().replace(/[\s_-]+/g, "");
+}
+
 interface IncidentRow {
   id: string;
   title: string;
@@ -37,6 +61,9 @@ interface IncidentRow {
   geometry_lat: number | null;
   source: Incident["source"];
   report_category: Incident["reportCategory"];
+  tracking_code: string | null;
+  also_seen_count: number;
+  sla_due_at: Date | null;
   version: number;
   occurred_at: Date;
   created_at: Date;
@@ -58,6 +85,9 @@ function mapIncident(row: IncidentRow): Incident {
         : null,
     source: row.source,
     reportCategory: row.report_category,
+    trackingCode: row.tracking_code ?? null,
+    alsoSeenCount: row.also_seen_count ?? 0,
+    slaDueAt: row.sla_due_at?.toISOString() ?? null,
     version: row.version,
     occurredAt: row.occurred_at.toISOString(),
     createdAt: row.created_at.toISOString(),
@@ -67,7 +97,8 @@ function mapIncident(row: IncidentRow): Incident {
 
 const COLUMNS = `id, title, description, type, severity, status, location,
                  ST_X(geometry) AS geometry_lon, ST_Y(geometry) AS geometry_lat,
-                 source, report_category,
+                 source, report_category, tracking_code, also_seen_count,
+                 sla_due_at,
                  version, occurred_at, created_at, updated_at`;
 
 export async function listIncidents(
@@ -353,13 +384,14 @@ export async function createPublicReport(
     pool,
     { tenantId, actorId: SYSTEM_ACTOR_ID },
     async (client) => {
+      const trackingCode = generateTrackingCode();
       const result = await client.query<IncidentRow>(
         `INSERT INTO incidents
            (tenant_id, title, description, type, severity, geometry,
-            source, report_category, created_by)
+            source, report_category, created_by, tracking_code)
          VALUES ($1, $2, $3, 'other', 'low',
                  ST_SetSRID(ST_MakePoint($4::float8, $5::float8), 4326),
-                 'public_report', $6, $7)
+                 'public_report', $6, $7, $8)
          RETURNING ${COLUMNS}`,
         [
           tenantId,
@@ -369,6 +401,7 @@ export async function createPublicReport(
           input.geometry.lat,
           input.category,
           SYSTEM_ACTOR_ID,
+          trackingCode,
         ],
       );
       const row = result.rows[0];
@@ -394,7 +427,7 @@ export async function createPublicReport(
         "INSERT INTO outbox (tenant_id, event_type, payload) VALUES ($1, $2, $3)",
         [tenantId, event.eventType, event],
       );
-      return { reference: incident.id };
+      return { reference: incident.id, trackingCode, merged: false };
     },
   );
 }
