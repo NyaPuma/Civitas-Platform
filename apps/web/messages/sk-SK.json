@@ -791,7 +791,11 @@
       "duplicate": "Za tohto voliča už bol v tomto cykle odovzdaný hlas.",
       "sessionExpired": "Hlasovacia relácia vypršala. Začnite znova.",
       "rateLimited": "Príliš mnoho pokusov. Skúste to znova o minútu.",
-      "failed": "Hlas sa nepodarilo odovzdať. Skúste to znova."
+      "failed": "Hlas sa nepodarilo odovzdať. Skúste to znova.",
+      "signInToVote": "Prihláste sa na hlasovanie",
+      "notEligible": "V tomto cykle nie ste oprávnení hlasovať.",
+      "signInFailed": "Prihlásenie sa nepodarilo dokončiť. Skúste to znova.",
+      "signInAgain": "Vaša prihlasovacia relácia vypršala. Prihláste sa znova na hlasovanie."
     }
   },
   "proposals": {

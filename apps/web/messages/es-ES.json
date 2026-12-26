@@ -791,7 +791,11 @@
       "duplicate": "Ya se ha emitido un voto para este votante en este ciclo.",
       "sessionExpired": "La sesión de votación ha caducado. Vuelva a empezar.",
       "rateLimited": "Demasiados intentos. Inténtelo de nuevo en un minuto.",
-      "failed": "No se pudo emitir el voto. Inténtelo de nuevo."
+      "failed": "No se pudo emitir el voto. Inténtelo de nuevo.",
+      "signInToVote": "Inicia sesión para votar",
+      "notEligible": "No tienes derecho a votar en este ciclo.",
+      "signInFailed": "No se pudo completar el inicio de sesión. Inténtalo de nuevo.",
+      "signInAgain": "Tu sesión ha caducado. Inicia sesión de nuevo para votar."
     }
   },
   "proposals": {

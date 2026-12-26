@@ -32,7 +32,7 @@ export async function resetParticipationTestDatabase(): Promise<void> {
   await client.connect();
   try {
     await client.query(
-      "TRUNCATE TABLE outbox, ballot_receipts, ballots, voter_registry, result_snapshots, assembly_voting_records, assembly_motion_versions, assembly_motions, assembly_agenda_items, assembly_meetings, proposal_revisions, proposal_documents, proposal_assessments, proposals, proposal_counters, budget_cycles",
+      "TRUNCATE TABLE outbox, ballot_receipts, ballots, voter_registry, voter_eligibility, result_snapshots, assembly_voting_records, assembly_motion_versions, assembly_motions, assembly_agenda_items, assembly_meetings, proposal_revisions, proposal_documents, proposal_assessments, proposals, proposal_counters, budget_cycles",
     );
   } finally {
     await client.end();
@@ -54,6 +54,28 @@ export async function createParticipationTestApp(
     resolveTenant?: TenantResolver;
     resolveMinutes?: MinutesResolver;
     allowFixtureIdentity?: boolean;
+    /** Voter OIDC passthrough; unset fields stay disabled (empty). */
+    voterOidc?: {
+      issuer?: string;
+      audience?: string;
+      jwksUrl?: string;
+      authUrl?: string;
+      tokenUrl?: string;
+      clientId?: string;
+      clientSecret?: string;
+      redirectUri?: string;
+      scopes?: string;
+      eligibilityClaim?: string;
+      hashPepper?: string;
+    };
+    /** Citizen identity budgets; unset fields keep the app defaults. */
+    voterRateLimits?: {
+      loginPerMinute?: number;
+      loginGlobalPerMinute?: number;
+      assertionPerMinute?: number;
+      assertionGlobalPerMinute?: number;
+      callbackPerMinute?: number;
+    };
   } = {},
 ): Promise<ParticipationTestApp> {
   const keys = await createTestKeys();
@@ -74,12 +96,23 @@ export async function createParticipationTestApp(
         options.publicProposalGlobalRateLimitPerMinute ?? 120,
       redisUrl: process.env.REDIS_URL ?? "redis://127.0.0.1:6379",
       allowFixtureIdentity: options.allowFixtureIdentity ?? false,
-      voterIssuer: "",
-      voterAudience: "",
-      voterJwksUrl: "",
+      voterIssuer: options.voterOidc?.issuer ?? "",
+      voterAudience: options.voterOidc?.audience ?? "",
+      voterJwksUrl: options.voterOidc?.jwksUrl ?? "",
+      voterAuthUrl: options.voterOidc?.authUrl ?? "",
+      voterTokenUrl: options.voterOidc?.tokenUrl ?? "",
+      voterClientId: options.voterOidc?.clientId ?? "",
+      voterClientSecret: options.voterOidc?.clientSecret ?? "",
+      voterRedirectUri: options.voterOidc?.redirectUri ?? "",
+      voterScopes: options.voterOidc?.scopes ?? "openid",
+      voterEligibilityClaim: options.voterOidc?.eligibilityClaim ?? "sub",
+      voterHashPepper: options.voterOidc?.hashPepper ?? "",
     },
     ...(options.resolveTenant ? { resolveTenant: options.resolveTenant } : {}),
     ...(options.resolveMinutes ? { resolveMinutes: options.resolveMinutes } : {}),
+    ...(options.voterRateLimits
+      ? { voterRateLimits: options.voterRateLimits }
+      : {}),
     logLevel: "silent",
   });
   return { built, keys, alpha, beta };

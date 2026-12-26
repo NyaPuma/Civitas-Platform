@@ -791,7 +791,11 @@
       "duplicate": "Já foi registrado um voto deste eleitor neste ciclo.",
       "sessionExpired": "A sessão de votação expirou. Comece de novo.",
       "rateLimited": "Muitas tentativas. Tente novamente em um minuto.",
-      "failed": "Não foi possível registrar o voto. Tente novamente."
+      "failed": "Não foi possível registrar o voto. Tente novamente.",
+      "signInToVote": "Entrar para votar",
+      "notEligible": "Você não tem elegibilidade para votar neste ciclo.",
+      "signInFailed": "Não foi possível concluir o login. Tente novamente.",
+      "signInAgain": "Sua sessão de login expirou. Entre novamente para votar."
     }
   },
   "proposals": {

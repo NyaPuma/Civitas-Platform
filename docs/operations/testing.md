@@ -226,9 +226,10 @@ like the other signed-in suites.
 Architecture and limitations are documented in
 [participation.md](../architecture/participation.md) and
 [permissions-participation.md](../architecture/permissions-participation.md).
-Public digital voting is disabled (no verified citizen identity provider);
-the ballot path is exercised only with the development fixture provider in
-tests, which production refuses at startup.
+Public digital voting is disabled until an operator configures a real
+citizen identity provider; in tests the ballot path is exercised with the
+development fixture provider (which production refuses at startup) and with
+a local stub IdP driving the real OIDC login flow.
 
 Focused commands:
 
@@ -242,9 +243,13 @@ npm run e2e -w @civitas/web -- e2e/participation.spec.ts e2e/participation-staff
 | Layer | File | What it proves |
 |---|---|---|
 | Contracts unit | `packages/contracts/test/participation.test.ts` | Cycle/proposal state machines, window and budget validation, the greedy allocation order and budget ceiling, role matrix (tenant admin all five permissions; operator read+review; viewer read) |
-| Participation unit | `apps/participation/test/unit/voter-identity.test.ts` | Fixture provider is refused in production; unconfigured OIDC provider fails closed |
+| Participation unit | `apps/participation/test/unit/voter-identity.test.ts` | Fixture provider is refused in production; unconfigured OIDC provider fails closed; partial OIDC config is a startup error naming the missing keys; eligibility claim extraction, NIF normalization and HMAC hashing |
+| Participation unit | `apps/participation/test/unit/voter-login.test.ts` | Authorize URL shape (state, nonce, PKCE S256), single-use login-state consumption, token-exchange request shape, `returnTo` host validation |
 | Participation integration | `apps/participation/test/integration/cycles.test.ts`, `proposals.test.ts`, `assessments.test.ts` | Cycle lifecycle and window rejection, anonymous submission only in `submission`, published-only public projection, evaluation board append-only rows, cross-tenant 404s |
+| Participation integration | `apps/participation/test/integration/eligibility.test.ts` | Import stores only HMACs (raw identifiers absent from the database and the response), normalization dedupes, re-import is all duplicates, `participation:manage` required, foreign cycle 404, counts-only summary, exactly one counts-only `participation.eligibility.imported` outbox event |
+| Participation integration | `apps/participation/test/integration/voter-login.test.ts` | Full stub-IdP flow (login → callback → nonce → ballot), NIF not in the registry denied, tampered/expired/replayed state and foreign `returnTo` refused, missing claim denied, rate-limit boundary 429, same NIF under two IdP subjects casts once (second ballot 409) |
 | Participation integration | `apps/participation/test/integration/voting.test.ts`, `results.test.ts` | Nonce single use, duplicate prevention via `voter_registry`, identity-separated ballots, allocation never exceeds budget, published snapshot recompute fails closed |
+| Worker integration | `apps/worker/test/integration/participation-retention.test.ts` | Retention sweep deletes only receipts older than the window across tenants, ballots and `voter_registry` survive, second run deletes 0 |
 | Participation integration | `apps/participation/test/integration/assemblies.test.ts`, `public-assemblies.test.ts`, `outbox.test.ts` | Meetings/agenda/motions/aggregate voting records, public projection without internal ids, outbox envelope shape |
 | Browser | `apps/web/e2e/participation.spec.ts` | Citizen sees only the published cycle/proposals; drafts never leak |
 | Browser | `apps/web/e2e/participation-staff.spec.ts`, `apps/web/e2e/assemblies.spec.ts` | Review/results and assembly management boards against the running stack |
@@ -252,7 +257,27 @@ npm run e2e -w @civitas/web -- e2e/participation.spec.ts e2e/participation-staff
 - Participation integration tests use `TEST_PARTICIPATION_DATABASE_URL` and
   `TEST_PARTICIPATION_MIGRATION_URL` (the `civitas_participation_test`
   database) and are skipped when they are unset (`describe.skipIf`), like
-  the identity suite.
+  the identity suite. The worker retention test reuses the same two
+  variables (read in `apps/worker/test/helpers.ts`, gated on
+  `participationIntegrationEnabled`) and migrates the participation
+  migrations against that test database; the worker itself needs
+  `PARTICIPATION_DATABASE_URL` plus `PARTICIPATION_RECEIPTS_RETENTION_DAYS`
+  (default 90) and `PARTICIPATION_RETENTION_INTERVAL_MS` (default daily)
+  at runtime.
+- **Stub-IdP harness** (`apps/participation/test/stub-idp.ts`):
+  `startStubIdp()` runs a local RS256 IdP (JWKS at `/jwks`, authorize at
+  `/authorize`, token at `/token`) with single-use codes and PKCE
+  verification at exchange time. Tests choose the identity with
+  `setIdentity({ subject, claims })`, validate the service's login
+  redirect with `authorizeUrl` (state, nonce and PKCE S256 required),
+  and follow it to the callback; `signIdToken` mints tokens directly for
+  assertion-endpoint tests. The primary configuration under test is the
+  `nif` eligibility claim.
+- The voter-login integration flow runs against that stub IdP plus the
+  participation test database and Redis: login 302 → callback 302 with
+  `#voterNonce` → ballot cast, exactly one ballot and registry row
+  holding the eligibility HMAC. The fixture journey in `voting.test.ts`
+  and the browser specs remains the regression path for fixture mode.
 - On an existing volume those databases must exist first: the init script
   only runs on an empty volume, so provision them once as the PostgreSQL
   superuser (see *Participation databases on an existing volume* above).
@@ -262,8 +287,11 @@ npm run e2e -w @civitas/web -- e2e/participation.spec.ts e2e/participation-staff
   (`CREATE DATABASE civitas_participation_fresh OWNER civitas_migrator`),
   grant the same `civitas_app`/`civitas_relay` privileges as the snippet
   above, run `apps/participation` migrations against it with
-  `PARTICIPATION_MIGRATION_URL` pointed at the new database, then verify
-  the tables and RLS policies exist. Existing volumes are unaffected;
+  `PARTICIPATION_MIGRATION_URL` pointed at the new database (migrations
+  001–008), then verify the tables and RLS policies exist — including
+  `voter_eligibility` and the
+  `participation_retention_tenant_ids` function — and drop the throwaway
+  database afterwards. Existing volumes are unaffected;
   `npm run db:migrate` stays idempotent against them.
 - The browser specs need the full stack with seed data. The full E2E suite
   runs against one tenant, so start the stack with the raised test quota

@@ -791,7 +791,11 @@
       "duplicate": "Det er allerede avgitt en stemme for denne velgeren i denne runden.",
       "sessionExpired": "Avstemningsøkten er utløpt. Start på nytt.",
       "rateLimited": "For mange forsøk. Prøv igjen om et minutt.",
-      "failed": "Stemmen kunne ikke avgis. Prøv igjen."
+      "failed": "Stemmen kunne ikke avgis. Prøv igjen.",
+      "signInToVote": "Logg inn for å stemme",
+      "notEligible": "Du er ikke stemmeberettiget i denne syklusen.",
+      "signInFailed": "Innloggingen ble ikke fullført. Prøv igjen.",
+      "signInAgain": "Innloggingsøkten er utløpt. Logg inn igjen for å stemme."
     }
   },
   "proposals": {

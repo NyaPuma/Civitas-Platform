@@ -159,6 +159,7 @@ services:
       GEOSPATIAL_RELAY_DATABASE_URL: postgres://civitas_relay:${CIVITAS_DB_PASSWORD:-civitas_dev_only}@postgres:5432/civitas_geospatial
       DOCUMENTS_RELAY_DATABASE_URL: postgres://civitas_relay:${CIVITAS_DB_PASSWORD:-civitas_dev_only}@postgres:5432/civitas_documents
       PARTICIPATION_RELAY_DATABASE_URL: postgres://civitas_relay:${CIVITAS_DB_PASSWORD:-civitas_dev_only}@postgres:5432/civitas_participation
+      PARTICIPATION_DATABASE_URL: postgres://civitas_app:${CIVITAS_DB_PASSWORD:-civitas_dev_only}@postgres:5432/civitas_participation
       REDIS_URL: redis://redis:6379
       NATS_URL: nats://nats:4222
     volumes:

@@ -791,7 +791,11 @@
       "duplicate": "Tälle äänestäjälle on jo annettu ääni tässä kierroksessa.",
       "sessionExpired": "Äänestysistunto on vanhentunut. Aloita uudelleen.",
       "rateLimited": "Liian monta yritystä. Yritä uudelleen minuutin kuluttua.",
-      "failed": "Ääntä ei voitu antaa. Yritä uudelleen."
+      "failed": "Ääntä ei voitu antaa. Yritä uudelleen.",
+      "signInToVote": "Kirjaudu sisään äänestäaksesi",
+      "notEligible": "Et ole oikeutettu äänestämään tässä jaksossa.",
+      "signInFailed": "Kirjautumista ei voitu suorittaa loppuun. Yritä uudelleen.",
+      "signInAgain": "Kirjautumisistuntosi on vanhentunut. Kirjaudu uudelleen äänestäaksesi."
     }
   },
   "proposals": {

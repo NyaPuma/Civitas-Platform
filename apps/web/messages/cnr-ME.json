@@ -791,7 +791,11 @@
       "duplicate": "Za ovog birača već je poslat glas u ovom ciklusu.",
       "sessionExpired": "Sesija glasanja je istekla. Počnite ponovo.",
       "rateLimited": "Previše pokušaja. Pokušajte ponovo za minut.",
-      "failed": "Glas nije mogao biti poslat. Pokušajte ponovo."
+      "failed": "Glas nije mogao biti poslat. Pokušajte ponovo.",
+      "signInToVote": "Prijavite se za glasanje",
+      "notEligible": "Nemate pravo glasanja u ovom ciklusu.",
+      "signInFailed": "Prijava nije mogla biti završena. Pokušajte ponovo.",
+      "signInAgain": "Sesija prijave je istekla. Prijavite se ponovo za glasanje."
     }
   },
   "proposals": {

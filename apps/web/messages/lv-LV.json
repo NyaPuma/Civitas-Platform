@@ -791,7 +791,11 @@
       "duplicate": "Šim vēlētājam šajā ciklā balss jau ir nodota.",
       "sessionExpired": "Balsošanas sesija beidzās. Sāciet no jauna.",
       "rateLimited": "Pārāk daudz mēģinājumu. Mēģiniet vēlreiz pēc minūtes.",
-      "failed": "Balsi neizdevās nodot. Mēģiniet vēlreiz."
+      "failed": "Balsi neizdevās nodot. Mēģiniet vēlreiz.",
+      "signInToVote": "Pierakstieties, lai balsotu",
+      "notEligible": "Jums nav tiesību balsot šajā ciklā.",
+      "signInFailed": "Pieteikšanās netika pabeigta. Mēģiniet vēlreiz.",
+      "signInAgain": "Jūsu pieteikšanās sesija beidzās. Pierakstieties vēlreiz, lai balsotu."
     }
   },
   "proposals": {

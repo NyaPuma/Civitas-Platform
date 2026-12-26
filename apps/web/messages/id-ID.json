@@ -791,7 +791,11 @@
       "duplicate": "Surat suara untuk pemilih ini sudah dikirim dalam siklus ini.",
       "sessionExpired": "Sesi pemungutan suara berakhir. Mulai lagi.",
       "rateLimited": "Terlalu banyak percobaan. Coba lagi dalam satu menit.",
-      "failed": "Surat suara gagal dikirim. Coba lagi."
+      "failed": "Surat suara gagal dikirim. Coba lagi.",
+      "signInToVote": "Masuk untuk memilih",
+      "notEligible": "Anda tidak berhak memilih dalam siklus ini.",
+      "signInFailed": "Masuk tidak dapat diselesaikan. Coba lagi.",
+      "signInAgain": "Sesi masuk Anda berakhir. Masuk lagi untuk memilih."
     }
   },
   "proposals": {

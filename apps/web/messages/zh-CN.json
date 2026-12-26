@@ -791,7 +791,11 @@
       "duplicate": "该选民在本轮已投过票。",
       "sessionExpired": "投票会话已过期。请重新开始。",
       "rateLimited": "尝试次数过多。请一分钟后再试。",
-      "failed": "选票未能提交。请重试。"
+      "failed": "选票未能提交。请重试。",
+      "signInToVote": "登录后投票",
+      "notEligible": "您无权在此周期投票。",
+      "signInFailed": "登录无法完成。请重试。",
+      "signInAgain": "登录会话已过期。请重新登录后投票。"
     }
   },
   "proposals": {

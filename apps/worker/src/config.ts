@@ -9,6 +9,9 @@ export interface WorkerConfig {
   geospatialSchedulerDatabaseUrl: string;
   documentsRelayDatabaseUrl: string;
   participationRelayDatabaseUrl: string;
+  participationDatabaseUrl: string;
+  participationReceiptsRetentionDays: number;
+  participationRetentionIntervalMs: number;
   redisUrl: string;
   natsUrl: string;
   trustProxy: boolean;
@@ -29,6 +32,15 @@ export function loadWorkerConfig(): WorkerConfig {
     documentsRelayDatabaseUrl: requireEnv("DOCUMENTS_RELAY_DATABASE_URL"),
     participationRelayDatabaseUrl: requireEnv(
       "PARTICIPATION_RELAY_DATABASE_URL",
+    ),
+    participationDatabaseUrl: requireEnv("PARTICIPATION_DATABASE_URL"),
+    participationReceiptsRetentionDays: envInt(
+      "PARTICIPATION_RECEIPTS_RETENTION_DAYS",
+      90,
+    ),
+    participationRetentionIntervalMs: envInt(
+      "PARTICIPATION_RETENTION_INTERVAL_MS",
+      86_400_000,
     ),
     redisUrl: requireEnv("REDIS_URL"),
     natsUrl: requireEnv("NATS_URL"),

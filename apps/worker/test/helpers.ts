@@ -8,8 +8,14 @@ export const auditUrl = process.env.TEST_AUDIT_DATABASE_URL;
 export const auditMigrationUrl = process.env.TEST_AUDIT_MIGRATION_URL;
 export const relayUrl = process.env.TEST_RELAY_DATABASE_URL;
 export const operationsMigrationUrl = process.env.TEST_OPERATIONS_MIGRATION_URL;
+export const participationUrl = process.env.TEST_PARTICIPATION_DATABASE_URL;
+export const participationMigrationUrl =
+  process.env.TEST_PARTICIPATION_MIGRATION_URL;
 export const integrationEnabled = Boolean(
   auditUrl && auditMigrationUrl && relayUrl && operationsMigrationUrl,
+);
+export const participationIntegrationEnabled = Boolean(
+  participationUrl && participationMigrationUrl,
 );
 
 export async function migrateWorkerTestDatabases(): Promise<void> {
@@ -24,6 +30,30 @@ export async function migrateWorkerTestDatabases(): Promise<void> {
       "../../operations/migrations",
     ),
   });
+}
+
+export async function migrateParticipationTestDatabase(): Promise<void> {
+  await runMigrations({
+    connectionString: participationMigrationUrl!,
+    migrationsDir: path.resolve(
+      import.meta.dirname,
+      "../../participation/migrations",
+    ),
+  });
+}
+
+export async function resetParticipationTestDatabase(): Promise<void> {
+  const client = new pg.Client({
+    connectionString: participationMigrationUrl,
+  });
+  await client.connect();
+  try {
+    await client.query(
+      "TRUNCATE TABLE outbox, ballot_receipts, ballots, voter_registry, voter_eligibility, result_snapshots, assembly_voting_records, assembly_motion_versions, assembly_motions, assembly_agenda_items, assembly_meetings, proposal_revisions, proposal_documents, proposal_assessments, proposals, proposal_counters, budget_cycles",
+    );
+  } finally {
+    await client.end();
+  }
 }
 
 export async function resetWorkerTestDatabases(): Promise<void> {

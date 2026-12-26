@@ -10,8 +10,8 @@ route checks it server-side with `requirePrincipal(..., permission)`.
 
 | Permission | Grants |
 |---|---|
-| `participation:read` | Read cycles, proposals, assessments, results and assembly records in staff projections; subscribe to the `participation` realtime topic |
-| `participation:manage` | Create/edit cycles; edit proposal content and link documents; compute result snapshots |
+| `participation:read` | Read cycles, proposals, assessments, results and assembly records in staff projections; read eligibility-roll counts (never identifiers); subscribe to the `participation` realtime topic |
+| `participation:manage` | Create/edit cycles; edit proposal content and link documents; compute result snapshots; import per-cycle eligibility rolls |
 | `participation:review` | Technical evaluation board: append assessments and triage proposals (`under_review`, `needs_info`, `approved`, `rejected`) |
 | `participation:publish` | Cross the public boundary: publish cycles, publish proposals/results, recompute published tallies; publish cycle transitions |
 | `assembly:manage` | All assembly writes: meetings, agenda items, motions/amendments, aggregate voting records and their publication |
@@ -42,6 +42,7 @@ The permission check runs before any id from the URL or body is trusted.
 - `GET /participation/cycles`, `GET /participation/cycles/:id`
 - `GET /participation/proposals`, `GET /participation/proposals/:id`
 - `GET /participation/cycles/:id/results`
+- `GET /participation/cycles/:id/eligibility` (counts per batch only — never identifiers or hashes)
 - `GET /assemblies`, `GET /assemblies/:id`,
   `GET /assemblies/:id/agenda-items/:itemId/motions/:motionId/versions`
 - Realtime topic `participation` (`TOPIC_PERMISSIONS` in
@@ -56,6 +57,7 @@ The permission check runs before any id from the URL or body is trusted.
 - `PATCH /participation/proposals/:id` (content edit; published proposals
   are immutable), `POST /participation/proposals/:id/documents`
 - `POST /participation/cycles/:id/results` (compute snapshot)
+- `POST /participation/cycles/:id/eligibility/imports` (load a roll batch; raw identifiers are hashed server-side and never stored — see [participation.md](participation.md))
 
 ### `participation:review`
 
@@ -94,10 +96,11 @@ are denied at the route (403), not merely hidden a link.
   `/public/proposals`, `/public/assemblies`, results) are
   unauthenticated and host-resolved; they expose only published
   projections. No permission is involved and no tenant id is accepted.
-- **Ballot routes** (`/voter/assertion`, `/cycles/:id/ballots`) are gated
-  by the voter identity provider, not by staff permissions — and are
-  disabled (503) until a verified provider is configured. See
-  [participation.md](participation.md).
+- **Ballot and login routes** (`/public/voter/login`, `/voter/callback`,
+  `/voter/assertion`, `/cycles/:id/ballots`) are gated by the configured
+  voter identity provider and the per-cycle eligibility registry, not by
+  staff permissions — and are disabled (503) until a provider is fully
+  configured. See [participation.md](participation.md).
 
 ## Web surfaces
 

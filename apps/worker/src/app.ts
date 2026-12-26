@@ -27,6 +27,7 @@ import {
   territorialSchedulerConfig,
 } from "./territorial-analysis.ts";
 import { auditQuerySchema, listAuditEvents } from "./audit-read.ts";
+import { startParticipationRetentionLoop } from "./participation-retention.ts";
 
 export interface WorkerAppOptions {
   config: WorkerConfig;
@@ -37,6 +38,7 @@ export interface WorkerAppOptions {
   geospatialSchedulerDatabaseUrl?: string;
   documentsRelayDatabaseUrl?: string;
   participationRelayDatabaseUrl?: string;
+  participationDatabaseUrl?: string;
   redisUrl?: string;
   natsUrl?: string;
   logLevel?: string;
@@ -86,6 +88,12 @@ export async function buildWorkerApp(
       options.participationRelayDatabaseUrl ??
       config.participationRelayDatabaseUrl,
     applicationName: "civitas-worker-participation-relay",
+    max: 3,
+  });
+  const participationPool = createPool({
+    connectionString:
+      options.participationDatabaseUrl ?? config.participationDatabaseUrl,
+    applicationName: "civitas-worker-participation-retention",
     max: 3,
   });
   const schedulerPool = createPool({
@@ -187,6 +195,12 @@ export async function buildWorkerApp(
     logger: app.log,
     intervalMs: config.relayIntervalMs,
   });
+  const participationRetentionLoop = startParticipationRetentionLoop({
+    pool: participationPool,
+    retentionDays: config.participationReceiptsRetentionDays,
+    intervalMs: config.participationRetentionIntervalMs,
+    logger: app.log,
+  });
   const auditLoop = startAuditConsumerLoop({
     js,
     consumer: auditConsumer,
@@ -225,6 +239,7 @@ export async function buildWorkerApp(
     await geospatialRelay.stop();
     await documentsRelay.stop();
     await participationRelay.stop();
+    await participationRetentionLoop.stop();
     await auditLoop.stop();
     await importLoop.stop();
     await territorialLoop.stop();
@@ -237,6 +252,7 @@ export async function buildWorkerApp(
     await geospatialRelayPool.end();
     await documentsRelayPool.end();
     await participationRelayPool.end();
+    await participationPool.end();
     await schedulerPool.end();
   });
 

@@ -791,7 +791,11 @@
       "duplicate": "Už šį rinkėją šiame cikle balsas jau atiduotas.",
       "sessionExpired": "Balsavimo sesija baigėsi. Pradėkite iš naujo.",
       "rateLimited": "Per daug bandymų. Bandykite dar kartą po minutės.",
-      "failed": "Balso atiduoti nepavyko. Bandykite dar kartą."
+      "failed": "Balso atiduoti nepavyko. Bandykite dar kartą.",
+      "signInToVote": "Prisijunkite, kad balsuotumėte",
+      "notEligible": "Jūs neturite teisės balsuoti šiame cikle.",
+      "signInFailed": "Prisijungimo nepavyko užbaigti. Bandykite dar kartą.",
+      "signInAgain": "Jūsų prisijungimo sesija baigėsi. Prisijunkite dar kartą, kad balsuotumėte."
     }
   },
   "proposals": {

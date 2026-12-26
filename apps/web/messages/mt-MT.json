@@ -791,7 +791,11 @@
       "duplicate": "Diġà ntefa' vot għal dan il-votant f'dan iċ-ċiklu.",
       "sessionExpired": "Is-sessjoni tal-votazzjoni skadiet. Ibda mill-ġdid.",
       "rateLimited": "Wisq tentattivi. Erġa' pprova wara minuta.",
-      "failed": "Il-vot ma setax jintefa'. Erġa' pprova."
+      "failed": "Il-vot ma setax jintefa'. Erġa' pprova.",
+      "signInToVote": "Idħol biex tivvota",
+      "notEligible": "M'għandekx id-dritt li tivvota f'dan iċ-ċiklu.",
+      "signInFailed": "Id-dħul ma setax jitlesta. Ipprova mill-ġdid.",
+      "signInAgain": "Is-sessjoni tad-dħul tiegħek skadiet. Idħol mill-ġdid biex tivvota."
     }
   },
   "proposals": {

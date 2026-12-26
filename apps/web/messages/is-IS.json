@@ -791,7 +791,11 @@
       "duplicate": "Atkvæði hefur þegar verið greitt fyrir þennan kjósanda í þessari lotu.",
       "sessionExpired": "Kosningarlotan rann út. Byrjaðu aftur.",
       "rateLimited": "Of margar tilraunir. Reyndu aftur eftir mínútu.",
-      "failed": "Ekki tókst að greiða atkvæði. Reyndu aftur."
+      "failed": "Ekki tókst að greiða atkvæði. Reyndu aftur.",
+      "signInToVote": "Skráðu þig inn til að kjósa",
+      "notEligible": "Þú hefur ekki kosningarétt í þessu tímabili.",
+      "signInFailed": "Innskráningu lauk ekki. Reyndu aftur.",
+      "signInAgain": "Innskráningarlotan þín rann út. Skráðu þig inn aftur til að kjósa."
     }
   },
   "proposals": {

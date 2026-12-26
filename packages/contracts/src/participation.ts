@@ -483,12 +483,15 @@ export type ListPublicProposalsResponse = z.infer<
 /**
  * Server-derived voting availability. The browser never reads environment
  * configuration: `votingEnabled` is true only when a voter identity provider
- * is configured and the cycle is in its voting phase.
+ * is configured and the cycle is in its voting phase. `identityMode` says
+ * which provider that is (`none` when no provider is configured), so the UI
+ * can render the right sign-in affordance without reading configuration.
  */
 export const votingStateSchema = z.object({
   cycleId: z.string().uuid(),
   status: z.enum(PUBLIC_BUDGET_CYCLE_STATUSES),
   votingEnabled: z.boolean(),
+  identityMode: z.enum(["oidc", "fixture", "none"]),
   ballotLimit: z.number().int().min(1).max(MAX_BALLOT_LIMIT),
   votingOpensAt: z.string(),
   votingClosesAt: z.string(),
@@ -523,6 +526,40 @@ export const castBallotResponseSchema = z.object({
   castAt: z.string(),
 });
 export type CastBallotResponse = z.infer<typeof castBallotResponseSchema>;
+
+/**
+ * Staff roll loading. Identifiers cross the boundary only in this request:
+ * the service normalizes and HMAC-hashes them server-side, so neither the
+ * response nor any stored row ever carries a raw identifier.
+ */
+export const importEligibilityRequestSchema = z.object({
+  identifiers: z.array(z.string().min(1).max(200)).min(1).max(5000),
+});
+export type ImportEligibilityRequest = z.infer<
+  typeof importEligibilityRequestSchema
+>;
+
+export const importEligibilityResponseSchema = z.object({
+  batchId: z.string().uuid(),
+  inserted: z.number().int().nonnegative(),
+  duplicates: z.number().int().nonnegative(),
+});
+export type ImportEligibilityResponse = z.infer<
+  typeof importEligibilityResponseSchema
+>;
+
+/** Counts per import batch only; hashes and identifiers never cross back. */
+export const eligibilitySummarySchema = z.object({
+  total: z.number().int().nonnegative(),
+  batches: z.array(
+    z.object({
+      batchId: z.string().uuid(),
+      count: z.number().int().nonnegative(),
+      createdAt: z.string(),
+    }),
+  ),
+});
+export type EligibilitySummary = z.infer<typeof eligibilitySummarySchema>;
 
 export const resultTallyEntrySchema = z.object({
   proposalId: z.string().uuid(),

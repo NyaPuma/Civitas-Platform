@@ -791,7 +791,11 @@
       "duplicate": "S-a trimis deja un vot pentru acest alegător în acest ciclu.",
       "sessionExpired": "Sesiunea de votare a expirat. Începeți din nou.",
       "rateLimited": "Prea multe încercări. Încercați din nou într-un minut.",
-      "failed": "Votul nu a putut fi trimis. Încercați din nou."
+      "failed": "Votul nu a putut fi trimis. Încercați din nou.",
+      "signInToVote": "Conectați-vă pentru a vota",
+      "notEligible": "Nu sunteți eligibil să votați în acest ciclu.",
+      "signInFailed": "Conectarea nu a putut fi finalizată. Încercați din nou.",
+      "signInAgain": "Sesiunea de conectare a expirat. Conectați-vă din nou pentru a vota."
     }
   },
   "proposals": {

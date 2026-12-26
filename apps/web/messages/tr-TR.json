@@ -791,7 +791,11 @@
       "duplicate": "Bu seçmen için bu dönemde zaten oy verildi.",
       "sessionExpired": "Oylama oturumu sona erdi. Yeniden başlayın.",
       "rateLimited": "Çok fazla deneme. Bir dakika sonra tekrar deneyin.",
-      "failed": "Oy verilemedi. Tekrar deneyin."
+      "failed": "Oy verilemedi. Tekrar deneyin.",
+      "signInToVote": "Oy vermek için giriş yapın",
+      "notEligible": "Bu döngüde oy kullanma hakkınız yok.",
+      "signInFailed": "Giriş tamamlanamadı. Tekrar deneyin.",
+      "signInAgain": "Giriş oturumunuz sona erdi. Oy vermek için tekrar giriş yapın."
     }
   },
   "proposals": {

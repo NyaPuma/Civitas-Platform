@@ -791,7 +791,11 @@
       "duplicate": "Đã có phiếu cho cử tri này trong chu kỳ này.",
       "sessionExpired": "Phiên bỏ phiếu đã hết hạn. Bắt đầu lại.",
       "rateLimited": "Quá nhiều lần thử. Thử lại sau một phút.",
-      "failed": "Không thể bỏ phiếu. Thử lại."
+      "failed": "Không thể bỏ phiếu. Thử lại.",
+      "signInToVote": "Đăng nhập để bỏ phiếu",
+      "notEligible": "Bạn không đủ điều kiện bỏ phiếu trong chu kỳ này.",
+      "signInFailed": "Đăng nhập không hoàn tất được. Hãy thử lại.",
+      "signInAgain": "Phiên đăng nhập đã hết hạn. Đăng nhập lại để bỏ phiếu."
     }
   },
   "proposals": {

@@ -20,14 +20,28 @@ import {
   NotFoundError,
 } from "@civitas/service-kit";
 import {
+  hashEligibilityKey,
   VotingUnavailableError,
   type VoterIdentityProvider,
 } from "./voter-identity.ts";
+import { isEligible, type EligibilityHashingConfig } from "./eligibility.ts";
 import { computeSnapshotPayload } from "./results.ts";
 
 /** A verified assertion is a short-lived, single-use proof. */
 export const NONCE_TTL_SECONDS = 300;
 const NONCE_KEY_PREFIX = "participation:nonce:";
+
+/**
+ * Citizen identity-endpoint budgets (per tenant+IP per minute, plus a
+ * per-tenant ceiling across IPs where the tenant is known before acting).
+ * The callback is per-IP only: its tenant comes from the consumed login
+ * state, which must not be spent just to learn who is being limited.
+ */
+export const VOTER_LOGIN_RATE_LIMIT_PER_MINUTE = 30;
+export const VOTER_LOGIN_GLOBAL_RATE_LIMIT_PER_MINUTE = 300;
+export const VOTER_ASSERTION_RATE_LIMIT_PER_MINUTE = 120;
+export const VOTER_ASSERTION_GLOBAL_RATE_LIMIT_PER_MINUTE = 600;
+export const VOTER_CALLBACK_RATE_LIMIT_PER_MINUTE = 60;
 
 /** 409: the nonce was already used, expired or belongs to another cycle. */
 export class NonceInvalidError extends AppError {
@@ -94,9 +108,13 @@ export function createNonceStore(redis: RedisClient | null): NonceStore {
   };
 }
 
-/** The registry stores only a pseudonymous hash of the provider subject. */
-export function subjectHash(subject: string): string {
-  return createHash("sha256").update(subject).digest("hex");
+/**
+ * Legacy fixture-only subject hash (dev ids, no pepper configured). OIDC
+ * mode never uses this: its registry and duplicate-prevention key is the
+ * peppered HMAC of the eligibility key.
+ */
+export function subjectHash(eligibilityKey: string): string {
+  return createHash("sha256").update(eligibilityKey).digest("hex");
 }
 
 function systemScope(tenantId: string) {
@@ -113,14 +131,15 @@ interface VotingCycleRow {
 
 /**
  * Server-derived voting availability for the cycle page. `votingEnabled` is
- * exactly "a provider is configured and the cycle is in voting", so the
- * browser never has to read environment configuration.
+ * exactly "a provider is configured and the cycle is in voting", and
+ * `identityMode` names that provider, so the browser never has to read
+ * environment configuration.
  */
 export async function getVotingState(
   pool: Pool,
   tenantId: string,
   cycleId: string,
-  providerConfigured: boolean,
+  identityMode: VotingState["identityMode"],
 ): Promise<VotingState> {
   return withTenantTransaction(pool, systemScope(tenantId), async (client) => {
     const result = await client.query<VotingCycleRow>(
@@ -134,7 +153,8 @@ export async function getVotingState(
     return {
       cycleId: row.id,
       status: row.status,
-      votingEnabled: providerConfigured && row.status === "voting",
+      votingEnabled: identityMode !== "none" && row.status === "voting",
+      identityMode,
       ballotLimit: row.ballot_limit,
       votingOpensAt: row.voting_opens_at.toISOString(),
       votingClosesAt: row.voting_closes_at.toISOString(),
@@ -143,9 +163,93 @@ export async function getVotingState(
 }
 
 /**
+ * Login gate: the cycle must exist for the tenant and be in voting. Unknown
+ * and foreign cycles answer 404, a known non-voting cycle 409 — the same
+ * generic refusals the ballot paths already use.
+ */
+export async function requireOpenVotingCycle(
+  pool: Pool,
+  tenantId: string,
+  cycleId: string,
+): Promise<void> {
+  await withTenantTransaction(pool, systemScope(tenantId), async (client) => {
+    const result = await client.query<{ status: PublicBudgetCycle["status"] }>(
+      `SELECT status FROM budget_cycles WHERE id = $1 AND tenant_id = $2`,
+      [cycleId, tenantId],
+    );
+    const row = result.rows[0];
+    if (!row) throw new NotFoundError("Budget cycle not found");
+    if (row.status !== "voting") {
+      throw new ConflictError("Voting is not open for this cycle");
+    }
+  });
+}
+
+/** A provider-verified citizen: identity proof only, no eligibility yet. */
+export interface VerifiedVoterIdentity {
+  subject: string;
+  eligibilityKey: string;
+}
+
+/**
+ * The one eligibility-checked nonce issuance every citizen path funnels
+ * through (OIDC callback and assertion endpoint alike). Fixture mode (dev
+ * only) keeps the `ineligible`-prefix rule and skips the registry; OIDC
+ * mode hashes the eligibility key and requires its row in the per-cycle
+ * registry — an empty registry therefore fails closed. The nonce payload's
+ * `subjectHash` is that same eligibility HMAC in OIDC mode, so duplicate
+ * prevention keys on the roll identifier, not the IdP subject.
+ */
+export async function issueNonceForVerifiedIdentity(
+  pool: Pool,
+  nonceStore: NonceStore,
+  tenantId: string,
+  cycleId: string,
+  identity: VerifiedVoterIdentity,
+  mode: "oidc" | "fixture",
+  hashing: EligibilityHashingConfig,
+): Promise<VoterAssertionResponse> {
+  const claim = hashing.claim?.trim() || "sub";
+  const pepper = hashing.pepper?.trim() ?? "";
+  let subjectHashValue: string;
+  if (mode === "fixture") {
+    if (identity.eligibilityKey.startsWith("ineligible")) {
+      throw new ForbiddenError("Voter is not eligible for this cycle");
+    }
+    // One hashing path when a pepper exists: the fixture eligibility key is
+    // the subject, i.e. its implicit claim is `sub` (never the configured
+    // OIDC claim, whose normalization would mangle fixture subjects).
+    subjectHashValue = pepper
+      ? hashEligibilityKey("sub", identity.eligibilityKey, pepper)
+      : subjectHash(identity.eligibilityKey);
+  } else {
+    if (!pepper) throw new VotingUnavailableError();
+    subjectHashValue = hashEligibilityKey(
+      claim,
+      identity.eligibilityKey,
+      pepper,
+    );
+    const eligible = await withTenantTransaction(
+      pool,
+      systemScope(tenantId),
+      async (client) => isEligible(client, tenantId, cycleId, subjectHashValue),
+    );
+    if (!eligible) {
+      throw new ForbiddenError("Voter is not eligible for this cycle");
+    }
+  }
+  return nonceStore.issue({
+    tenantId,
+    cycleId,
+    subjectHash: subjectHashValue,
+  });
+}
+
+/**
  * Verifies the citizen assertion and returns a nonce bound to the host
  * tenant, the open voting cycle and the subject hash. The provider decides
- * who the voter is; this service decides whether a cycle is open.
+ * who the voter is; this service decides whether a cycle is open and
+ * whether the verified identity is on its roll.
  */
 export async function issueVoterNonce(
   pool: Pool,
@@ -153,6 +257,7 @@ export async function issueVoterNonce(
   nonceStore: NonceStore,
   tenantId: string,
   input: VoterAssertionRequest,
+  hashing: EligibilityHashingConfig,
 ): Promise<VoterAssertionResponse> {
   const cycle = await withTenantTransaction(
     pool,
@@ -175,14 +280,15 @@ export async function issueVoterNonce(
   );
 
   const identity = await provider.verify(input.assertion, cycle.id);
-  if (!identity.eligible) {
-    throw new ForbiddenError("Voter is not eligible for this cycle");
-  }
-  return nonceStore.issue({
+  return issueNonceForVerifiedIdentity(
+    pool,
+    nonceStore,
     tenantId,
-    cycleId: cycle.id,
-    subjectHash: subjectHash(identity.subject),
-  });
+    cycle.id,
+    identity,
+    provider.mode,
+    hashing,
+  );
 }
 
 /**

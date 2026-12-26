@@ -791,7 +791,11 @@
       "duplicate": "Ebben a ciklusban már leadtak szavazatot ehhez a választóhoz.",
       "sessionExpired": "A szavazási munkamenet lejárt. Kezdje újra.",
       "rateLimited": "Túl sok kísérlet. Próbálja újra egy perc múlva.",
-      "failed": "A szavazatot nem sikerült leadni. Próbálja újra."
+      "failed": "A szavazatot nem sikerült leadni. Próbálja újra.",
+      "signInToVote": "Jelentkezzen be a szavazáshoz",
+      "notEligible": "Ebben a ciklusban nem jogosult szavazni.",
+      "signInFailed": "A bejelentkezés nem fejeződött be. Próbálja újra.",
+      "signInAgain": "A bejelentkezési munkamenete lejárt. Jelentkezzen be újra a szavazáshoz."
     }
   },
   "proposals": {
