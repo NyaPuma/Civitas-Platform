@@ -756,7 +756,8 @@ a:hover {
   flex-wrap: wrap;
   font-variant-numeric: tabular-nums;
   gap: 0.6rem;
-  white-space: nowrap;
+  /* Localized SLA and timestamp text must wrap on narrow screens. */
+  white-space: normal;
 }
 
 .severity {
