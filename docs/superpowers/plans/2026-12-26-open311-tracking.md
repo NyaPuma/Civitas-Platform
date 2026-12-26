@@ -51,11 +51,11 @@
 - Produces: `trackingCode: z.string().nullable()`, `alsoSeenCount: z.number().int().min(0)`, `slaDueAt: z.string().nullable()` on `incidentSchema`; `publicReportResponseSchema` gains `trackingCode: z.string()`, `merged: z.boolean()`; new `publicIncidentTrackingSchema {category, status, submittedAt, acceptedAt nullable, resolvedAt nullable, alsoSeenCount, slaDueAt nullable, timeline: [{status, at}]}` and `publicIncidentTrackingResponseSchema` wrapper if the API wraps (follow the pins response pattern); `generateTrackingCode(): string` (≥64-bit entropy, grouped readable format — e.g. 3 groups of 4 base32 chars from `crypto.randomBytes`); `normalizeTrackingCode(input: string): string` (trim, uppercase, strip separators).
 - Row mapping (`mapIncident`) surfaces the three new fields; staff-created incidents map null/0/null.
 
-- [ ] **Step 1: Failing tests** — contracts: incident schema parses new fields and rejects negative count; report response requires code+merged; tracking schema shape. Unit: generated codes match the pinned format/entropy source, normalization equates case/separator variants, two generations differ.
-- [ ] **Step 2: Run to verify failure.**
-- [ ] **Step 3: Implement** migration + schemas + helpers + mapping. No behaviour change in `createPublicReport` yet (code/SLA land in Task 2; keep existing public-reports suite green by generating the code field as nullable until then — or land response fields in Task 2; either way the suite passes at this commit).
-- [ ] **Step 4: Run** contracts + operations suites; typecheck; lint.
-- [ ] **Step 5: Commit.**
+- [x] **Step 1: Failing tests** — contracts: incident schema parses new fields and rejects negative count; report response requires code+merged; tracking schema shape. Unit: generated codes match the pinned format/entropy source, normalization equates case/separator variants, two generations differ.
+- [x] **Step 2: Run to verify failure.**
+- [x] **Step 3: Implement** migration + schemas + helpers + mapping. No behaviour change in `createPublicReport` yet (code/SLA land in Task 2; keep existing public-reports suite green by generating the code field as nullable until then — or land response fields in Task 2; either way the suite passes at this commit).
+- [x] **Step 4: Run** contracts + operations suites; typecheck; lint.
+- [x] **Step 5: Commit.**
 
 ### Task 2: Report path — code, SLA clock, deduplication, honeypot fiction
 
@@ -68,11 +68,11 @@
 - Produces: `createPublicReport(pool, tenantId, input, correlationId, options: { slaHours: number })` (exact signature builder's choice, threaded from config `PUBLIC_REPORT_SLA_HOURS` default 72); behaviour: (a) honeypot → existing fake-success path now returning a fresh format-valid fake code, `merged: false`, no writes/quota; (b) dedupe lookup first (nearest same-tenant incident with `tracking_code IS NOT NULL`, same `report_category`, `status <> 'resolved'`, `ST_DWithin(geometry, point, 100)`, `created_at >= now() - 30 days`, `ORDER BY geometry <-> point LIMIT 1`): on hit, `UPDATE also_seen_count = also_seen_count + 1, updated_at = now()` (no version bump), history row NOT added, `operations.incident.updated` event via existing envelope with `changedFields: ["alsoSeen"]`, return `{reference: existing.id, trackingCode: existing.tracking_code, merged: true}`; free text discarded. (c) no hit → insert as today plus `tracking_code = generateTrackingCode()`, `sla_due_at = now() + slaHours`, return `merged: false`.
 - Best-effort concurrency: lookup+insert in the existing single transaction; no advisory lock (documented v1 acceptance).
 
-- [ ] **Step 1: Failing integration tests** — report returns code+`merged:false` and row has code/SLA ≈ created+72h; second nearby same-category report within 100 m → `merged:true`, same code, one incident, `also_seen_count=1`, exactly one `incident.created` event and one `incident.updated` event in outbox; far (>100 m), different-category, resolved-match, and >30d-old cases each create a new incident; nearby staff-created incident (null code/category) never absorbs (new incident created); honeypot → 200-shaped fake code, zero incidents, zero count change; rate limits unchanged.
-- [ ] **Step 2: Run to verify failure.**
-- [ ] **Step 3: Implement.**
-- [ ] **Step 4: Run** public-reports + incidents + quota suites; typecheck; lint.
-- [ ] **Step 5: Commit.**
+- [x] **Step 1: Failing integration tests** — report returns code+`merged:false` and row has code/SLA ≈ created+72h; second nearby same-category report within 100 m → `merged:true`, same code, one incident, `also_seen_count=1`, exactly one `incident.created` event and one `incident.updated` event in outbox; far (>100 m), different-category, resolved-match, and >30d-old cases each create a new incident; nearby staff-created incident (null code/category) never absorbs (new incident created); honeypot → 200-shaped fake code, zero incidents, zero count change; rate limits unchanged.
+- [x] **Step 2: Run to verify failure.**
+- [x] **Step 3: Implement.**
+- [x] **Step 4: Run** public-reports + incidents + quota suites; typecheck; lint.
+- [x] **Step 5: Commit.**
 
 ### Task 3: Tracking endpoint and sanitized timeline projection
 
@@ -85,11 +85,11 @@
 - Produces: `getPublicTracking` returning the Task 1 tracking schema: `submittedAt` = first `created` row; `acceptedAt` = first `status_changed` to `active`; `resolvedAt` = first to `resolved`; `timeline` = canonical ordered steps that occurred (submitted from `created`, then accepted/resolved from first occurrences; reopens add nothing); 404 `NotFoundError` for unknown/malformed/foreign codes identically. Route is host-resolved like `/public/reports`, rate-limited per tenant+IP (and tenant-global if the pattern applies) before any DB read, query validated by zod (`code` trimmed, bounded length).
 - Projection asserts in tests: response JSON contains none of description/title/geometry/actorUserId/location keys anywhere (deep scan).
 
-- [ ] **Step 1: Failing integration tests** — track at each stage (reported: 1-step timeline, slaDueAt set; after staff accept: accepted step + timestamp; after resolve: resolved step); direct reported→resolved yields 2-step timeline; unknown code 404; staff-created incident id-as-code 404; other tenant's code 404; over-limit → 429; response deep-scan finds no forbidden keys.
-- [ ] **Step 2: Run to verify failure.**
-- [ ] **Step 3: Implement.**
-- [ ] **Step 4: Run** tracking + public-reports + incidents suites; typecheck; lint.
-- [ ] **Step 5: Commit.**
+- [x] **Step 1: Failing integration tests** — track at each stage (reported: 1-step timeline, slaDueAt set; after staff accept: accepted step + timestamp; after resolve: resolved step); direct reported→resolved yields 2-step timeline; unknown code 404; staff-created incident id-as-code 404; other tenant's code 404; over-limit → 429; response deep-scan finds no forbidden keys.
+- [x] **Step 2: Run to verify failure.**
+- [x] **Step 3: Implement.**
+- [x] **Step 4: Run** tracking + public-reports + incidents suites; typecheck; lint.
+- [x] **Step 5: Commit.**
 
 ### Task 4: Web — suggest success code, /track page, staff SLA/count surfacing
 
@@ -103,11 +103,11 @@
 - Produces: suggest success state showing the code prominently (copyable, `dir="ltr"`), merged-explanation copy when `merged`, link to `/track?code=…`; `/track` page: code form + `?code=` prefill, renders category label, status stepper (submitted/accepted/resolved with dates, missing steps omitted), also-reported count, SLA due date while `reported`; generic not-found state for 404. Staff list/detail: tracking code (when present), `alsoSeenCount` (`+N` also reported), SLA due date + overdue badge when `status==='reported' && slaDueAt < now` (client-computed).
 - New catalog keys under the existing incidents/suggest namespaces (builder follows neighbouring naming); en-GB + hand-written pt-PT + 51 machine, parity green.
 
-- [ ] **Step 1: Failing tests** — web unit: track-page code parsing/prefill helper if extracted; parity fails until catalogs complete. (Component behaviour pinned by Task 5 E2E.)
-- [ ] **Step 2: Run to verify failure.**
-- [ ] **Step 3: Implement** pages/staff surfacing + catalogs.
-- [ ] **Step 4: Run** web unit + parity, typecheck, lint, web production build.
-- [ ] **Step 5: Commit.**
+- [x] **Step 1: Failing tests** — web unit: track-page code parsing/prefill helper if extracted; parity fails until catalogs complete. (Component behaviour pinned by Task 5 E2E.)
+- [x] **Step 2: Run to verify failure.**
+- [x] **Step 3: Implement** pages/staff surfacing + catalogs.
+- [x] **Step 4: Run** web unit + parity, typecheck, lint, web production build.
+- [x] **Step 5: Commit.**
 
 ### Task 5: E2E coverage for the 311 loop
 
@@ -118,11 +118,11 @@
 **Interfaces:**
 - Pins: full journey submit → code displayed → `/track` shows submitted state → staff accepts (existing staff flow helpers) → `/track` shows accepted; duplicate nearby submission → merged message + same code on `/track` with count 2; unknown code → not-found state; staff board shows SLA date/overdue badge for an aged reported incident (seeded via API with backdated `sla_due_at` through direct DB/API means the spec already uses, or created-clock manipulation available to the harness).
 
-- [ ] **Step 1: Write the failing E2E flows** (keep existing suggest tests untouched).
-- [ ] **Step 2: Run to verify failure** (stack per phase rules: infra up, services with raised quota env).
-- [ ] **Step 3: Fix only real defects exposed;** otherwise no production changes.
-- [ ] **Step 4: Run** suggest spec + participation spec regression; report actuals.
-- [ ] **Step 5: Commit.**
+- [x] **Step 1: Write the failing E2E flows** (keep existing suggest tests untouched).
+- [x] **Step 2: Run to verify failure** (stack per phase rules: infra up, services with raised quota env).
+- [x] **Step 3: Fix only real defects exposed;** otherwise no production changes.
+- [x] **Step 4: Run** suggest spec + participation spec regression; report actuals.
+- [x] **Step 5: Commit.**
 
 ### Task 6: Documentation and final gates
 
@@ -132,9 +132,9 @@
 
 **Interfaces:** Docs state the contract honestly: codes are possession proofs (anyone with the code sees status), dedupe is best-effort with manual staff handling, merged text is discarded, SLA is a single deployment-wide acceptance target with no breach notifications yet, pre-existing reports have no code.
 
-- [ ] **Step 1: Update docs** (commit separately from fixes).
-- [ ] **Step 2: Run every gate**: `npm ci`, `npm run typecheck`, `npm run lint`, `npm test`, `NODE_ENV=production npm run build`, focused Playwright (`suggest`, `participation`, `participation-staff`, `assemblies`) + full web E2E if environment allows, terminology checker from workspace root, fresh-database migration run for operations (006 included) + existing-volume `npm run db:migrate` idempotence.
-- [ ] **Step 3: Fix regressions** at root cause; inspect final diff vs `feat/roadmap-expansion` for unrelated files/secrets/artifacts.
-- [ ] **Step 4: Commit and report** (do not merge; do not open PR — controller does final review, push and PR).
+- [x] **Step 1: Update docs** (commit separately from fixes).
+- [x] **Step 2: Run every gate**: `npm ci`, `npm run typecheck`, `npm run lint`, `npm test`, `NODE_ENV=production npm run build`, focused Playwright (`suggest`, `participation`, `participation-staff`, `assemblies`) + full web E2E if environment allows, terminology checker from workspace root, fresh-database migration run for operations (006 included) + existing-volume `npm run db:migrate` idempotence.
+- [x] **Step 3: Fix regressions** at root cause; inspect final diff vs `feat/roadmap-expansion` for unrelated files/secrets/artifacts.
+- [x] **Step 4: Commit and report** (do not merge; do not open PR — controller does final review, push and PR).
 
 ---
