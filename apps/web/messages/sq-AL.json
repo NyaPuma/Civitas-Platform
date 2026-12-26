@@ -791,7 +791,11 @@
       "duplicate": "Për këtë votues tashmë është dhënë një votë në këtë cikël.",
       "sessionExpired": "Sesioni i votimit skadoi. Filloni përsëri.",
       "rateLimited": "Shumë përpjekje. Provoni përsëri pas një minute.",
-      "failed": "Vota nuk mund të jepej. Provoni përsëri."
+      "failed": "Vota nuk mund të jepej. Provoni përsëri.",
+      "signInToVote": "Hyni për të votuar",
+      "notEligible": "Nuk keni të drejtë vote në këtë cikël.",
+      "signInFailed": "Identifikimi nuk mund të përfundonte. Provoni përsëri.",
+      "signInAgain": "Sesioni juaj i identifikimit skadoi. Hyni përsëri për të votuar."
     }
   },
   "proposals": {

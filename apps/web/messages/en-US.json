@@ -791,7 +791,11 @@
       "duplicate": "A ballot has already been cast for this voter in this cycle.",
       "sessionExpired": "The voting session expired. Start again.",
       "rateLimited": "Too many attempts. Try again in a minute.",
-      "failed": "The ballot could not be cast. Try again."
+      "failed": "The ballot could not be cast. Try again.",
+      "signInToVote": "Sign in to vote",
+      "notEligible": "You are not eligible to vote in this cycle.",
+      "signInFailed": "Sign-in could not be completed. Try again.",
+      "signInAgain": "Your sign-in session expired. Sign in again to vote."
     }
   },
   "proposals": {

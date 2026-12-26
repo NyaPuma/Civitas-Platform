@@ -791,7 +791,11 @@
       "duplicate": "Der er allerede afgivet en stemme for denne vælger i denne runde.",
       "sessionExpired": "Afstemningssessionen er udløbet. Start igen.",
       "rateLimited": "For mange forsøg. Prøv igen om et minut.",
-      "failed": "Stemmen kunne ikke afgives. Prøv igen."
+      "failed": "Stemmen kunne ikke afgives. Prøv igen.",
+      "signInToVote": "Log ind for at stemme",
+      "notEligible": "Du er ikke berettiget til at stemme i denne cyklus.",
+      "signInFailed": "Login blev ikke gennemført. Prøv igen.",
+      "signInAgain": "Din loginsession er udløbet. Log ind igen for at stemme."
     }
   },
   "proposals": {

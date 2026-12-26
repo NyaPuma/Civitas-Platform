@@ -224,11 +224,23 @@ describe("resolveReturnTo", () => {
     });
   });
 
-  it("refuses foreign hosts, userinfo tricks, explicit ports and junk", () => {
+  it("accepts an explicit port on the tenant host (dev web origin)", () => {
+    expect(
+      resolveReturnTo(
+        "http://alpha.test:3000/participation/" + cycleId,
+        "alpha.test",
+      ),
+    ).toEqual({
+      returnTo: "http://alpha.test:3000/participation/" + cycleId,
+      returnOrigin: "http://alpha.test:3000",
+    });
+  });
+
+  it("refuses foreign hosts, userinfo tricks and junk, port or not", () => {
     for (const candidate of [
       "https://evil.test/participation/" + cycleId,
+      "https://evil.test:3000/participation/" + cycleId,
       `https://alpha.test@evil.test/participation/${cycleId}`,
-      "https://alpha.test:8443/participation/" + cycleId,
       "javascript:alert(1)",
       "not a url",
       "//evil.test/path",

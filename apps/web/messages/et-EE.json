@@ -791,7 +791,11 @@
       "duplicate": "Sellele valijale on selles tsüklis juba hääl antud.",
       "sessionExpired": "Hääletamisseanss aegus. Alustage uuesti.",
       "rateLimited": "Liiga palju katseid. Proovige minuti pärast uuesti.",
-      "failed": "Häält ei õnnestunud anda. Proovige uuesti."
+      "failed": "Häält ei õnnestunud anda. Proovige uuesti.",
+      "signInToVote": "Logige sisse hääletamiseks",
+      "notEligible": "Teil ei ole õigust selles tsüklis hääletada.",
+      "signInFailed": "Sisselogimine ei õnnestunud. Proovige uuesti.",
+      "signInAgain": "Teie sisselogimisseanss aegus. Logige hääletamiseks uuesti sisse."
     }
   },
   "proposals": {

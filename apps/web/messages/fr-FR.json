@@ -791,7 +791,11 @@
       "duplicate": "Un bulletin a déjà été déposé pour cet électeur dans ce cycle.",
       "sessionExpired": "La session de vote a expiré. Recommencez.",
       "rateLimited": "Trop de tentatives. Réessayez dans une minute.",
-      "failed": "Le bulletin n'a pas pu être déposé. Réessayez."
+      "failed": "Le bulletin n'a pas pu être déposé. Réessayez.",
+      "signInToVote": "Se connecter pour voter",
+      "notEligible": "Vous n'êtes pas éligible pour voter dans ce cycle.",
+      "signInFailed": "La connexion n'a pas pu être terminée. Réessayez.",
+      "signInAgain": "Votre session de connexion a expiré. Reconnectez-vous pour voter."
     }
   },
   "proposals": {

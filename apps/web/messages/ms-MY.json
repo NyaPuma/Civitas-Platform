@@ -791,7 +791,11 @@
       "duplicate": "Undi telah dikemukakan untuk pengundi ini dalam kitaran ini.",
       "sessionExpired": "Sesi pengundian tamat. Mulakan semula.",
       "rateLimited": "Terlalu banyak percubaan. Cuba lagi dalam satu minit.",
-      "failed": "Undi tidak dapat dikemukakan. Cuba lagi."
+      "failed": "Undi tidak dapat dikemukakan. Cuba lagi.",
+      "signInToVote": "Log masuk untuk mengundi",
+      "notEligible": "Anda tidak layak mengundi dalam kitaran ini.",
+      "signInFailed": "Log masuk tidak dapat diselesaikan. Cuba lagi.",
+      "signInAgain": "Sesi log masuk anda telah tamat. Log masuk semula untuk mengundi."
     }
   },
   "proposals": {

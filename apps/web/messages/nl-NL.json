@@ -791,7 +791,11 @@
       "duplicate": "Voor deze kiezer is in deze ronde al een stem uitgebracht.",
       "sessionExpired": "De stemsessie is verlopen. Begin opnieuw.",
       "rateLimited": "Te veel pogingen. Probeer het over een minuut opnieuw.",
-      "failed": "De stem kon niet worden uitgebracht. Probeer het opnieuw."
+      "failed": "De stem kon niet worden uitgebracht. Probeer het opnieuw.",
+      "signInToVote": "Log in om te stemmen",
+      "notEligible": "U bent niet stemgerechtigd in deze cyclus.",
+      "signInFailed": "Inloggen is niet voltooid. Probeer het opnieuw.",
+      "signInAgain": "Uw inlogsessie is verlopen. Log opnieuw in om te stemmen."
     }
   },
   "proposals": {

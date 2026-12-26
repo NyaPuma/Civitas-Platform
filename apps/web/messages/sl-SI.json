@@ -791,7 +791,11 @@
       "duplicate": "Za tega volivca je bil v tem ciklu že oddan glas.",
       "sessionExpired": "Seja glasovanja je potekla. Začnite znova.",
       "rateLimited": "Preveč poskusov. Poskusite znova čez minuto.",
-      "failed": "Glasa ni bilo mogoče oddati. Poskusite znova."
+      "failed": "Glasa ni bilo mogoče oddati. Poskusite znova.",
+      "signInToVote": "Prijavite se za glasovanje",
+      "notEligible": "V tem ciklu niste upravičeni do glasovanja.",
+      "signInFailed": "Prijava se ni mogla dokončati. Poskusite znova.",
+      "signInAgain": "Vaša prijavna seja je potekla. Prijavite se znova za glasovanje."
     }
   },
   "proposals": {

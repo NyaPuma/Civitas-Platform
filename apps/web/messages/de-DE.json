@@ -791,7 +791,11 @@
       "duplicate": "Für diesen Wähler wurde in diesem Zyklus bereits eine Stimme abgegeben.",
       "sessionExpired": "Die Abstimmungssitzung ist abgelaufen. Beginnen Sie erneut.",
       "rateLimited": "Zu viele Versuche. Versuchen Sie es in einer Minute erneut.",
-      "failed": "Die Stimme konnte nicht abgegeben werden. Versuchen Sie es erneut."
+      "failed": "Die Stimme konnte nicht abgegeben werden. Versuchen Sie es erneut.",
+      "signInToVote": "Melden Sie sich an, um abzustimmen",
+      "notEligible": "Sie sind in diesem Zyklus nicht zur Abstimmung berechtigt.",
+      "signInFailed": "Die Anmeldung konnte nicht abgeschlossen werden. Versuchen Sie es erneut.",
+      "signInAgain": "Ihre Anmeldesitzung ist abgelaufen. Melden Sie sich erneut an, um abzustimmen."
     }
   },
   "proposals": {

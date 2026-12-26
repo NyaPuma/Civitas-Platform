@@ -791,7 +791,11 @@
       "duplicate": "È già stato espresso un voto per questo elettore in questo ciclo.",
       "sessionExpired": "La sessione di voto è scaduta. Ricomincia.",
       "rateLimited": "Troppi tentativi. Riprova tra un minuto.",
-      "failed": "Non è stato possibile esprimere il voto. Riprova."
+      "failed": "Non è stato possibile esprimere il voto. Riprova.",
+      "signInToVote": "Accedi per votare",
+      "notEligible": "Non hai diritto di voto in questo ciclo.",
+      "signInFailed": "Accesso non completato. Riprova.",
+      "signInAgain": "La sessione di accesso è scaduta. Accedi di nuovo per votare."
     }
   },
   "proposals": {

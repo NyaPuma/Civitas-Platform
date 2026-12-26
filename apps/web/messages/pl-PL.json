@@ -791,7 +791,11 @@
       "duplicate": "W tej edycji oddano już głos za tego wyborcę.",
       "sessionExpired": "Sesja głosowania wygasła. Zacznij ponownie.",
       "rateLimited": "Zbyt wiele prób. Spróbuj ponownie za minutę.",
-      "failed": "Nie udało się oddać głosu. Spróbuj ponownie."
+      "failed": "Nie udało się oddać głosu. Spróbuj ponownie.",
+      "signInToVote": "Zaloguj się, aby głosować",
+      "notEligible": "Nie jesteś uprawniony do głosowania w tym cyklu.",
+      "signInFailed": "Logowanie nie zostało ukończone. Spróbuj ponownie.",
+      "signInAgain": "Twoja sesja logowania wygasła. Zaloguj się ponownie, aby głosować."
     }
   },
   "proposals": {

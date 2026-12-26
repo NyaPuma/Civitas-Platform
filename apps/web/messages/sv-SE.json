@@ -791,7 +791,11 @@
       "duplicate": "En röst har redan lagts för denna väljare i denna omgång.",
       "sessionExpired": "Röstningssessionen har gått ut. Börja om.",
       "rateLimited": "För många försök. Försök igen om en minut.",
-      "failed": "Rösten kunde inte läggas. Försök igen."
+      "failed": "Rösten kunde inte läggas. Försök igen.",
+      "signInToVote": "Logga in för att rösta",
+      "notEligible": "Du är inte röstberättigad i den här cykeln.",
+      "signInFailed": "Inloggningen kunde inte slutföras. Försök igen.",
+      "signInAgain": "Din inloggningssession har gått ut. Logga in igen för att rösta."
     }
   },
   "proposals": {

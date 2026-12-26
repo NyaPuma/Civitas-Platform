@@ -186,11 +186,11 @@ export async function exchangeAuthorizationCode(
 
 /**
  * Validates the post-login destination against the resolved tenant host.
- * Only an http(s) URL on exactly that host — no userinfo, no explicit port —
- * is accepted, so the callback can never become an open redirect. Any
- * fragment is dropped: the callback appends its own. Shortcut: the tenant
- * host carries no scheme or port, so matching is by hostname; revisit if
- * tenant origins ever gain configured scheme/port values.
+ * Only an http(s) URL on exactly that hostname — no userinfo — is accepted,
+ * so the callback can never become an open redirect. The port is ignored:
+ * tenant hosts carry none, while the dev web origin has an explicit one, so
+ * matching is by protocol+hostname and foreign hosts stay refused. Any
+ * fragment is dropped: the callback appends its own.
  */
 export function resolveReturnTo(
   returnTo: string | undefined,
@@ -208,7 +208,6 @@ export function resolveReturnTo(
   }
   if (url.protocol !== "http:" && url.protocol !== "https:") return null;
   if (url.username || url.password) return null;
-  if (url.port) return null;
   if (url.hostname !== tenantHost) return null;
   url.hash = "";
   return { returnTo: url.toString(), returnOrigin: url.origin };

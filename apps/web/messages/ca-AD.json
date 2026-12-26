@@ -791,7 +791,11 @@
       "duplicate": "Ja s'ha emès un vot per a aquest elector en aquest cicle.",
       "sessionExpired": "La sessió de votació ha caducat. Torneu a començar.",
       "rateLimited": "Massa intents. Torneu-ho a provar d'aquí a un minut.",
-      "failed": "No s'ha pogut emetre el vot. Torneu-ho a provar."
+      "failed": "No s'ha pogut emetre el vot. Torneu-ho a provar.",
+      "signInToVote": "Inicia la sessió per votar",
+      "notEligible": "No teniu dret a votar en aquest cicle.",
+      "signInFailed": "No s'ha pogut completar l'inici de sessió. Torneu-ho a provar.",
+      "signInAgain": "La sessió ha caducat. Inicia la sessió de nou per votar."
     }
   },
   "proposals": {

@@ -791,7 +791,11 @@
       "duplicate": "Bu seçici üçün bu dövrdə artıq səs verilib.",
       "sessionExpired": "Səsvermə sessiyası bitdi. Yenidən başlayın.",
       "rateLimited": "Çox cəhd. Bir dəqiqə sonra yenidən cəhd edin.",
-      "failed": "Səs vermək mümkün olmadı. Yenidən cəhd edin."
+      "failed": "Səs vermək mümkün olmadı. Yenidən cəhd edin.",
+      "signInToVote": "Səs vermək üçün daxil olun",
+      "notEligible": "Bu dövrdə səs vermək hüququnuz yoxdur.",
+      "signInFailed": "Giriş tamamlanmadı. Yenidən cəhd edin.",
+      "signInAgain": "Giriş sessiyanız bitdi. Səs vermək üçün yenidən daxil olun."
     }
   },
   "proposals": {

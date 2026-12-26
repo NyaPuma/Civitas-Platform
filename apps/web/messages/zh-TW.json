@@ -791,7 +791,11 @@
       "duplicate": "該選民在本輪已投過票。",
       "sessionExpired": "投票工作階段已過期。請重新開始。",
       "rateLimited": "嘗試次數過多。請一分鐘後再試。",
-      "failed": "選票未能送出。請重試。"
+      "failed": "選票未能送出。請重試。",
+      "signInToVote": "登入後投票",
+      "notEligible": "您無權在此週期投票。",
+      "signInFailed": "無法完成登入。請重新嘗試。",
+      "signInAgain": "登入工作階段已過期。請重新登入後投票。"
     }
   },
   "proposals": {

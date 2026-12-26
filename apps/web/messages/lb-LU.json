@@ -791,7 +791,11 @@
       "duplicate": "Fir dëse Wieler gouf an dësem Zyklus schonn eng Stëmm ofginn.",
       "sessionExpired": "D'Ofstëmmungssitzung ass ofgelaf. Fänkt nach eng Kéier un.",
       "rateLimited": "Ze vill Versich. Probéiert an enger Minutt nach eng Kéier.",
-      "failed": "D'Stëmm konnt net ofginn ginn. Probéiert nach eng Kéier."
+      "failed": "D'Stëmm konnt net ofginn ginn. Probéiert nach eng Kéier.",
+      "signInToVote": "Mellt Iech un, fir ofzestëmmen",
+      "notEligible": "Dir sidd net elegibel fir an dësem Zyklus ofzestëmmen.",
+      "signInFailed": "D'Umelden konnt net ofgeschloss ginn. Probéiert nach eng Kéier.",
+      "signInAgain": "Är Umelde-Sëtzung ass ofgelaf. Mellt Iech fir d'Ofstëmmung erëm un."
     }
   },
   "proposals": {
