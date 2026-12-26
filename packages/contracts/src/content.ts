@@ -156,3 +156,130 @@ export const listPublicEventsResponseSchema = z.object({
 export type ListPublicEventsResponse = z.infer<
   typeof listPublicEventsResponseSchema
 >;
+
+// ─── Editorial articles ──────────────────────────────────────────────────────
+
+export const EDITORIAL_STATUSES = [
+  "draft",
+  "in_review",
+  "approved",
+  "archived",
+] as const;
+export type EditorialStatus = (typeof EDITORIAL_STATUSES)[number];
+
+export const EDITORIAL_REVISION_ACTIONS = [
+  "created",
+  "updated",
+  "submitted",
+  "approved",
+  "requested_changes",
+  "archived",
+] as const;
+export type EditorialRevisionAction =
+  (typeof EDITORIAL_REVISION_ACTIONS)[number];
+
+export const createEditorialArticleRequestSchema = z.object({
+  title: z.string().trim().min(3).max(200),
+  body: z.string().trim().min(3).max(20_000),
+});
+export type CreateEditorialArticleRequest = z.infer<
+  typeof createEditorialArticleRequestSchema
+>;
+
+export const updateEditorialArticleRequestSchema = z.object({
+  title: z.string().trim().min(3).max(200).optional(),
+  body: z.string().trim().min(3).max(20_000).optional(),
+  expectedVersion: z.number().int().positive(),
+});
+export type UpdateEditorialArticleRequest = z.infer<
+  typeof updateEditorialArticleRequestSchema
+>;
+
+export const submitEditorialArticleRequestSchema = z.object({
+  expectedVersion: z.number().int().positive(),
+});
+export type SubmitEditorialArticleRequest = z.infer<
+  typeof submitEditorialArticleRequestSchema
+>;
+
+export const approveEditorialArticleRequestSchema = z.object({
+  expectedVersion: z.number().int().positive(),
+  publishAt: z.string().datetime(),
+});
+export type ApproveEditorialArticleRequest = z.infer<
+  typeof approveEditorialArticleRequestSchema
+>;
+
+export const requestChangesEditorialArticleRequestSchema = z.object({
+  expectedVersion: z.number().int().positive(),
+  note: z.string().trim().min(1).max(2000),
+});
+export type RequestChangesEditorialArticleRequest = z.infer<
+  typeof requestChangesEditorialArticleRequestSchema
+>;
+
+export const archiveEditorialArticleRequestSchema = z.object({
+  expectedVersion: z.number().int().positive(),
+});
+export type ArchiveEditorialArticleRequest = z.infer<
+  typeof archiveEditorialArticleRequestSchema
+>;
+
+export const editorialArticleSchema = z.object({
+  id: z.string().uuid(),
+  title: z.string(),
+  body: z.string(),
+  status: z.enum(EDITORIAL_STATUSES),
+  publishAt: z.string().nullable(),
+  version: z.number().int().positive(),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+});
+export type EditorialArticle = z.infer<typeof editorialArticleSchema>;
+
+export const listEditorialArticlesResponseSchema = z.object({
+  items: z.array(editorialArticleSchema),
+});
+export type ListEditorialArticlesResponse = z.infer<
+  typeof listEditorialArticlesResponseSchema
+>;
+
+export const editorialArticleRevisionSchema = z.object({
+  id: z.string().uuid(),
+  articleId: z.string().uuid(),
+  version: z.number().int().positive(),
+  action: z.enum(EDITORIAL_REVISION_ACTIONS),
+  actorId: z.string().uuid(),
+  note: z.string().nullable(),
+  changedFields: z.array(z.string()),
+  createdAt: z.string(),
+});
+export type EditorialArticleRevision = z.infer<
+  typeof editorialArticleRevisionSchema
+>;
+
+export const listEditorialArticleRevisionsResponseSchema = z.object({
+  items: z.array(editorialArticleRevisionSchema),
+});
+export type ListEditorialArticleRevisionsResponse = z.infer<
+  typeof listEditorialArticleRevisionsResponseSchema
+>;
+
+/** Public projection: only id, title, body, publishAt. No internal metadata. */
+export const publicEditorialArticleSchema = z.object({
+  id: z.string().uuid(),
+  title: z.string(),
+  body: z.string(),
+  publishAt: z.string(),
+});
+export type PublicEditorialArticle = z.infer<
+  typeof publicEditorialArticleSchema
+>;
+
+export const listPublicEditorialArticlesResponseSchema = z.object({
+  tenantName: z.string(),
+  items: z.array(publicEditorialArticleSchema),
+});
+export type ListPublicEditorialArticlesResponse = z.infer<
+  typeof listPublicEditorialArticlesResponseSchema
+>;

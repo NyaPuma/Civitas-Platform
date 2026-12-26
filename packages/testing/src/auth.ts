@@ -48,6 +48,7 @@ export async function tenantToken(
       "resources:write",
       "content:read",
       "content:write",
+      "content:review",
       "documents:read",
       "documents:write",
       "support-points:read",
