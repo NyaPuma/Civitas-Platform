@@ -124,6 +124,118 @@ test("a citizen reports a problem by clicking the map and staff keep canonical v
   }
 });
 
+async function submitMapReport(
+  page: Page,
+  text: string,
+): Promise<{ reference: string; trackingCode: string; merged: boolean }> {
+  const map = page.locator(".suggest-map");
+  await expect(map).toHaveAttribute("data-map-ready", "true");
+  await map.click({ position: { x: 220, y: 120 } });
+  await page.locator('select[name="category"]').selectOption("pothole");
+  await page.locator('textarea[name="text"]').fill(text);
+  const submitted = page.waitForResponse(
+    (response) =>
+      new URL(response.url()).pathname === "/api/public/reports" &&
+      response.request().method() === "POST",
+  );
+  await page.locator('form button[type="submit"]').click();
+  expect((await submitted).status()).toBe(201);
+  const receipt = page.locator("[data-report-reference]");
+  await expect(receipt).toBeVisible();
+  return {
+    reference: (await receipt.getAttribute("data-report-reference"))!,
+    trackingCode: (await receipt.getAttribute("data-tracking-code"))!,
+    merged: (await receipt.getAttribute("data-merged")) === "true",
+  };
+}
+
+test("a citizen can track a report and a nearby duplicate joins it", async ({
+  page,
+  browser,
+}) => {
+  await page.goto(`${HOST}/suggest`);
+  await switchLocale(page, "en-GB");
+  const first = await submitMapReport(page, `Tracking E2E ${Date.now()}`);
+  expect(first.merged).toBe(false);
+  expect(first.trackingCode).toMatch(
+    /^[0-9A-HJKMNP-TV-Z]{4}(?:-[0-9A-HJKMNP-TV-Z]{4}){3}$/,
+  );
+
+  await page.getByRole("link", { name: "Track this report" }).click();
+  await expect(page).toHaveURL(/\/track\?code=/);
+  await expect(page.locator(".timeline")).toContainText("Submitted");
+
+  const staffContext = await browser.newContext();
+  const staff = await staffContext.newPage();
+  try {
+    await login(staff, ADMIN);
+    const accepted = await staff.evaluate(async (id) => {
+      const listResponse = await fetch("/api/incidents", { cache: "no-store" });
+      const list = (await listResponse.json()) as {
+        items: Array<{ id: string; version: number }>;
+      };
+      const incident = list.items.find((item) => item.id === id);
+      if (!incident) return { status: 0 };
+      const response = await fetch(`/api/incidents/${id}`, {
+        method: "PATCH",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          status: "active",
+          expectedVersion: incident.version,
+        }),
+      });
+      return { status: response.status };
+    }, first.reference);
+    expect(accepted.status).toBe(200);
+
+    await page.reload();
+    await expect(page.locator(".timeline")).toContainText("Accepted");
+
+    await page.goto(`${HOST}/suggest`);
+    const duplicate = await submitMapReport(page, "Duplicate tracking E2E");
+    expect(duplicate.merged).toBe(true);
+    expect(duplicate.reference).toBe(first.reference);
+    expect(duplicate.trackingCode).toBe(first.trackingCode);
+    await page.getByRole("link", { name: "Track this report" }).click();
+    await expect(page.locator(".civic-record-detail")).toContainText(
+      "+1 also reported",
+    );
+
+    await staff.goto(`${HOST}/workspace`);
+    const staffIncident = staff
+      .locator(".incident")
+      .filter({ hasText: first.trackingCode });
+    await expect(staffIncident).toContainText("+1 also reported");
+    await expect(staffIncident).toContainText("Response target:");
+  } finally {
+    // Resolve only the isolated report created by this test.
+    await staff.evaluate(async (id) => {
+      const listResponse = await fetch("/api/incidents", { cache: "no-store" });
+      const list = (await listResponse.json()) as {
+        items: Array<{ id: string; version: number }>;
+      };
+      const incident = list.items.find((item) => item.id === id);
+      if (!incident) return;
+      await fetch(`/api/incidents/${id}`, {
+        method: "PATCH",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          status: "resolved",
+          expectedVersion: incident.version,
+        }),
+      });
+    }, first.reference);
+    await staffContext.close();
+  }
+});
+
+test("an unknown tracking code has a generic not-found state", async ({
+  page,
+}) => {
+  await page.goto(`${HOST}/track?code=0000-0000-0000-0000`);
+  await expect(page.getByText("Report not found", { exact: true })).toBeVisible();
+});
+
 test("an unknown host fails closed on /suggest", async ({ page }) => {
   await page.goto("http://unknown.localhost:3000/suggest");
   await expect(
