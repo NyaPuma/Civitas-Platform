@@ -2,19 +2,29 @@
 
 The participation service (`apps/participation`, port 4008) is the bounded
 context for participatory budgeting and municipal assembly records. It owns
-budget cycles, citizen proposals and their technical evaluation, the
-(inhibited) ballot infrastructure, result allocation, and assembly
-meetings, agenda items, motions and aggregate voting records. Staff pages
-are served by `apps/web` through BFF proxies; the service is the authority.
+budget cycles, citizen proposals and their technical evaluation, the ballot
+infrastructure, result allocation, and assembly meetings, agenda items,
+motions and aggregate voting records. Staff pages are served by `apps/web`
+through BFF proxies; the service is the authority.
 
 ## Limitations — read first
 
-- **Public digital voting is DISABLED.** No verified citizen identity
-  provider exists in the platform, so every ballot endpoint fails closed
-  (503 `voting_unavailable`, `votingEnabled: false`). No legal digital
-  voting is claimed or conducted by this product. The ballot tables,
-  nonce store and allocation code exist and are tested, but only behind a
-  provider that is not configured in production.
+- **Public digital voting is DISABLED until an operator configures a real
+  citizen identity provider.** With no configuration every ballot endpoint
+  fails closed (503 `voting_unavailable`, `votingEnabled: false`,
+  `identityMode: "none"`). Configuring a generic OIDC provider (see
+  [Voter identity boundary](#voter-identity-boundary)) enables the
+  sign-in-first voting journey end-to-end. **Enabling a provider does not
+  certify the legal validity of any vote**: legal responsibility for the
+  vote remains with the operator and their jurisdiction, and the product
+  makes no such claim.
+- **The eligibility claim must arrive in the `id_token` (v1).** The login
+  flow makes no userinfo call in this phase; a provider that only exposes
+  the configured claim through userinfo cannot be used until a userinfo
+  step exists.
+- **Roll loading is API-only in this phase.** Staff load the per-cycle
+  eligibility roll through the authenticated import API (an integrator
+  script); there is no staff upload UI this phase.
 - **The fixture identity provider must never run in production.**
   `PARTICIPATION_ALLOW_FIXTURE_IDENTITY=true` is a startup error when
   `NODE_ENV=production`; it exists only so development and tests can
@@ -23,10 +33,10 @@ are served by `apps/web` through BFF proxies; the service is the authority.
   `assembly_voting_records` row is the aggregate outcome staff record
   after a meeting (approved/rejected/abstained with totals). There is no
   per-member roll-call table and the product never conducts a vote.
-- **Ballot receipts have no deletion job yet.** Policy: `ballot_receipts`
-  rows are deleted after 90 days. Nothing runs that deletion today; the
-  table is retention-only until a job exists, so treat the 90-day window
-  as documented policy, not an enforced guarantee.
+- **Ballot receipts are deleted by a worker job.** The worker's retention
+  sweep deletes `ballot_receipts` rows older than the configured window
+  (default 90 days); ballots and the voter registry are retained (see
+  [Retention](#retention)).
 - **51 of the 53 web catalogs are machine translations** awaiting native
   review (see [testing.md](../operations/testing.md)); `en-GB` is the
   source and `pt-PT` is hand-written.
@@ -62,6 +72,8 @@ Migrations (`apps/participation/migrations/`):
 | `004_assessments.sql` | `proposal_assessments`, `proposal_revisions`, `proposal_documents` (append-only triggers) |
 | `005_voting.sql` | `voter_registry`, `ballots`, `ballot_receipts`, `result_snapshots`, `budget_cycles.ballot_limit` |
 | `006_assembly.sql` | `assembly_meetings`, `assembly_agenda_items`, `assembly_motions`, `assembly_motion_versions`, `assembly_voting_records` |
+| `007_voter_eligibility.sql` | `voter_eligibility` (per-cycle eligibility registry; HMACs only) |
+| `008_receipt_retention.sql` | `participation_retention_tenant_ids(integer)` (tenant enumeration for the receipt retention sweep) |
 
 - Every tenant table has `ENABLE ROW LEVEL SECURITY` + `FORCE ROW LEVEL
   SECURITY` and one isolation policy keyed on
@@ -131,44 +143,227 @@ staff-projection only. Staff edits append the superseded text to
 `proposal_revisions` in the same transaction, so the citizen's original
 is always recoverable. Document links store only the document id.
 
-## Voter identity boundary (voting is disabled)
+## Voter identity boundary
 
-`VoterIdentityProvider.verify(assertion, cycleId)` returns the subject
-and eligibility; the service decides whether the subject may vote in the
-cycle. Two implementations exist:
+`VoterIdentityProvider.verify(assertion, cycleId, expectedNonce?)` proves
+who the citizen is and extracts the eligibility key; the service — never
+the provider — decides whether that key may vote in the cycle. Two
+implementations exist:
 
-- `OidcVoterIdentityProvider`: verifies a signed citizen assertion
-  against configured issuer, audience and JWKS
-  (`PARTICIPATION_VOTER_ISSUER`, `PARTICIPATION_VOTER_AUDIENCE`,
-  `PARTICIPATION_VOTER_JWKS_URL`). All three are required; with none
-  configured the factory returns `null` and every ballot endpoint answers
-  503. **No production deployment configures a real provider today.**
+- `OidcVoterIdentityProvider`: verifies a signed `id_token` against the
+  configured issuer, audience and JWKS, rejects a token whose `nonce`
+  claim differs from the login state's nonce (when one is supplied), and
+  extracts the configured eligibility claim
+  (`PARTICIPATION_VOTER_ELIGIBILITY_CLAIM`, default `sub`). The claim
+  must be a non-empty string in the `id_token` after normalization, else
+  the assertion is unauthorized. There is no userinfo call in v1.
 - `FixtureVoterIdentityProvider` (`fixture:<subject>`): development and
-  tests only. Enabling it in production is a startup error.
+  tests only; a subject beginning with `ineligible` exercises the
+  rejection path. Enabling it in production is a startup error.
 
-Protocol when a provider exists:
+One configured issuer per deployment; there are no citizen accounts,
+profiles or sessions — authentication exists only to obtain a single-use
+voting nonce (TTL 300 s).
 
-1. `POST /voter/assertion` verifies the assertion, checks eligibility
-   for an open voting cycle of the host tenant, stores a single-use
-   nonce in Redis (TTL 300 s, keyed to tenant, cycle and subject hash)
-   and returns `{ nonce, expiresAt }` with `cache-control: no-store`.
-2. `POST /cycles/:id/ballots` consumes the nonce atomically (`GETDEL`,
-   so concurrent redemption cannot both succeed), requires the cycle to
-   be in `voting`, unique choices within `ballot_limit` (default 5,
-   max 20), every choice a published proposal of that cycle.
-3. **Identity separation**: `voter_registry` holds one row per
-   `(cycle_id, subject_hash)` — the unique primary key is the duplicate
-   prevention, enforced by the database under concurrency. `ballots`
-   holds only the choices; nothing links a ballot to a registry row or a
-   voter. The voter receives a receipt hash once; `ballot_receipts`
-   stores the hash and cycle only, never the choices.
-4. `GET /cycles/:id/voting` reports the server-derived `votingEnabled`
-   (provider configured **and** cycle in `voting`); the browser never
-   reads environment configuration.
+### Login flow sequence
 
-Retention: ballots and the voter registry are retained for the cycle's
-history (duplicate prevention and audit). Receipts expire after 90 days
-**by policy**; no deletion job exists yet (see Limitations).
+The browser journey is **sign-in first, select after**: the ballot form
+stays disabled until a nonce is present, and selections are not preserved
+across the IdP redirect.
+
+1. **Web voting section → BFF.** When `GET /cycles/:id/voting` reports
+   `identityMode: "oidc"` and voting is open, the citizen clicks sign-in;
+   the web BFF (`GET /api/voter/login?cycleId=<uuid>` on the tenant host)
+   302-redirects to the participation service's
+   `GET /public/voter/login`, preserving the tenant host.
+2. **Login initiation.** `GET /public/voter/login?cycleId&returnTo`
+   resolves the tenant fail-closed from the verified host, requires the
+   cycle to exist for that tenant and be in `voting`, and accepts
+   `returnTo` only when its protocol+hostname matches the resolved
+   tenant host (open-redirect protection; any fragment is dropped). It
+   stores a single-use login state record in Redis
+   (`participation:voter-login:{state}`, TTL 300 s, consumed atomically
+   with `GETDEL`): `{ tenantId, cycleId, returnOrigin, returnTo,
+   codeVerifier, nonce }`. It then 302-redirects to the IdP authorize URL
+   (`response_type=code`, `client_id`, `redirect_uri`, `scope`, `state`,
+   `nonce`, PKCE S256 `code_challenge`).
+3. **IdP authentication.** The citizen authenticates at the configured
+   IdP, which redirects to the single configured callback
+   (`PARTICIPATION_VOTER_REDIRECT_URI`).
+4. **Callback.** `GET /voter/callback?code&state` first enforces the
+   per-IP callback quota (an over-limit arrival keeps its state
+   unspent), then consumes the state record atomically — tenant, cycle
+   and destination come only from that record, never from query
+   parameters or the callback host. Unknown, expired or replayed state
+   ends in the generic error redirect (`/#voting=error`) before the
+   record is known.
+5. **Code exchange and verification.** The service exchanges the code
+   server-side at the configured token endpoint (form POST, Basic client
+   authentication, PKCE `code_verifier`) and verifies the returned
+   `id_token` with the OIDC provider (issuer/audience/JWKS, `nonce` claim
+   must match the state nonce). The browser never holds the code beyond
+   the callback query, the `id_token`, or any client secret.
+6. **Eligibility registry check.** The service normalizes and
+   HMAC-hashes the eligibility key (see
+   [Eligibility registry](#eligibility-registry)) and checks
+   `voter_eligibility` for `(tenant_id, cycle_id, key_hash)`. No row →
+   not eligible (fail closed on an empty registry).
+7. **Nonce issuance and return.** On success the service issues the
+   existing single-use voting nonce (Redis, TTL 300 s, bound to tenant,
+   cycle and the eligibility-key HMAC in `subjectHash`) and 302-redirects
+   to the stored `returnTo` with `#voterNonce=…` in the fragment — never
+   sent to a server, so never in access logs; the web page reads it and
+   clears it from the URL with `history.replaceState`. Ineligible →
+   `#voting=denied`; any other failure → `#voting=error`. No error ever
+   echoes IdP responses, codes or tokens, and nothing
+   citizen-identifying is logged.
+8. **Ballot.** `POST /cycles/:id/ballots` consumes the nonce atomically
+   (`GETDEL`, so concurrent redemption cannot both succeed) before the
+   transaction, requires the cycle to be in `voting`, unique choices
+   within `ballot_limit` (default 5, max 20), and every choice a
+   published proposal of that cycle.
+
+`POST /voter/assertion` stays for the fixture path and direct
+non-browser clients; both paths funnel into the same
+eligibility-checked nonce issuance. In fixture mode the registry is
+skipped and the `ineligible`-prefix rule applies; the fixture can never
+exist in production.
+
+Citizen identity endpoint budgets (per tenant+IP per minute, plus a
+per-tenant ceiling across IPs where the tenant is known before acting;
+the callback is per-IP only): login 30 / tenant 300, assertion 120 /
+tenant 600, callback 60. Unlike anonymous proposals these endpoints fail
+closed when the limiter is unavailable (503) — a citizen proof is never
+minted on an uncounted request — and over-limit answers 429 before any
+state or database write.
+
+**Identity separation**: `voter_registry` holds one row per
+`(cycle_id, subject_hash)`, where `subject_hash` is the peppered HMAC of
+the eligibility key (column names unchanged) — the unique primary key is
+the duplicate prevention, enforced by the database under concurrency, so
+one roll entry casts at most one ballot even across two IdP subjects
+with the same eligibility identifier. `ballots` holds only the choices;
+nothing links a ballot to a registry row or a voter. The voter receives
+a receipt hash once; `ballot_receipts` stores the hash and cycle only,
+never the choices. No voter-flow realtime events exist: private citizen
+actions are not broadcast, even as hints.
+
+`GET /cycles/:id/voting` reports the server-derived `votingEnabled`
+(provider configured **and** cycle in `voting`) and `identityMode`
+(`"oidc" | "fixture" | "none"`); the browser never reads environment
+configuration.
+
+### Eligibility registry
+
+- Table `voter_eligibility (id, tenant_id, cycle_id, key_hash, batch_id,
+  created_at)` with `UNIQUE (tenant_id, cycle_id, key_hash)`, a composite
+  FK `(cycle_id, tenant_id)` → `budget_cycles`, and RLS ENABLE+FORCE with
+  the standard tenant policy (migration 007).
+- **Import API** (API-only this phase; no staff UI):
+  `POST /participation/cycles/:id/eligibility/imports`
+  (`participation:manage`) accepts `{ identifiers: string[] }` (1–5,000
+  identifiers, each 1–200 characters). Identifiers are normalized and
+  HMAC-hashed server-side before anything is persisted — raw identifiers
+  exist only in the request body and are never stored or logged — and
+  inserted with `ON CONFLICT DO NOTHING`. The response is
+  `{ batchId, inserted, duplicates }` (201). Any existing cycle state is
+  importable (draft through voting); unknown and foreign cycles answer
+  the same 404. A missing pepper fails closed (503).
+- **Summary**: `GET /participation/cycles/:id/eligibility`
+  (`participation:read`) returns counts per cycle/batch only — never
+  identifiers or hashes.
+- Each import emits one transactional outbox/audit event
+  `participation.eligibility.imported` carrying tenant, cycle, batch id
+  and counts only.
+
+### Hashing and pepper rules
+
+- The stored key is the hex HMAC-SHA256 of `` `${claim}:${normalized}` ``
+  under `PARTICIPATION_VOTER_HASH_PEPPER`, where normalization is:
+  `nif` → digits only, `email` → trim + lowercase, otherwise trim.
+  `PARTICIPATION_VOTER_ELIGIBILITY_CLAIM` is configurable (default
+  `sub`), but the documented and tested primary path is `nif`.
+- The pepper is a **static per-deployment secret**. Rotating it
+  invalidates every imported eligibility hash and every
+  duplicate-prevention row, and raw identifiers cannot be re-derived
+  from the hashes: **rotation means re-importing the roll, is only safe
+  between cycles (pre-launch), and must never happen mid-cycle.**
+  Switching fixture→OIDC mid-cycle in a live environment is likewise
+  forbidden operationally.
+- **Partial configuration is a startup error, never a silent
+  fallback.** If any voter OIDC setting (issuer, audience, JWKS URL,
+  auth URL, token URL, client id, client secret, redirect URI, pepper)
+  is set, the factory refuses to start and names every missing
+  environment key. Only a completely unset configuration leaves voting
+  disabled (provider `null`, 503, `votingEnabled: false`).
+
+### Retention
+
+Ballots and the voter registry are retained for the cycle's history
+(duplicate prevention and audit). `ballot_receipts` rows older than
+`PARTICIPATION_RECEIPTS_RETENTION_DAYS` (default 90) are deleted by the
+worker's retention sweep (see [Retention job](#retention-job) below).
+
+### Configuration
+
+| Variable | Required | Default | Meaning |
+|---|---|---|---|
+| `PARTICIPATION_ALLOW_FIXTURE_IDENTITY` | No | `false` | Development fixture provider; a startup error in production |
+| `PARTICIPATION_VOTER_ISSUER` | OIDC mode | — | IdP issuer identifier checked on the `id_token` |
+| `PARTICIPATION_VOTER_AUDIENCE` | OIDC mode | — | Expected `aud` claim (the client id at a typical IdP) |
+| `PARTICIPATION_VOTER_JWKS_URL` | OIDC mode | — | JWKS endpoint for `id_token` verification |
+| `PARTICIPATION_VOTER_AUTH_URL` | OIDC mode | — | Authorization endpoint for the login redirect |
+| `PARTICIPATION_VOTER_TOKEN_URL` | OIDC mode | — | Token endpoint for the server-side code exchange |
+| `PARTICIPATION_VOTER_CLIENT_ID` | OIDC mode | — | Public client identifier registered at the IdP |
+| `PARTICIPATION_VOTER_CLIENT_SECRET` | OIDC mode | — | Client secret; used only server-side in the code exchange |
+| `PARTICIPATION_VOTER_REDIRECT_URI` | OIDC mode | — | Single platform callback: `<participation URL>/voter/callback` |
+| `PARTICIPATION_VOTER_SCOPES` | No | `openid` | Requested scopes; the eligibility claim must arrive in the `id_token` (v1, no userinfo) |
+| `PARTICIPATION_VOTER_ELIGIBILITY_CLAIM` | No | `sub` | Claim carrying the eligibility identifier; documented CMD example: `nif` |
+| `PARTICIPATION_VOTER_HASH_PEPPER` | OIDC mode | — | Static HMAC pepper for eligibility identifiers (see pepper rules) |
+| `PARTICIPATION_DATABASE_URL` (worker) | Worker | — | Participation pool for the retention sweep (`civitas_app`) |
+| `PARTICIPATION_RECEIPTS_RETENTION_DAYS` (worker) | No | `90` | Receipt retention window |
+| `PARTICIPATION_RETENTION_INTERVAL_MS` (worker) | No | `86400000` | Retention sweep interval (daily) |
+
+#### Example: Chave Móvel Digital (autenticacao.gov.pt)
+
+The expected first production deployment is Chave Móvel Digital via
+autenticacao.gov.pt, configured generically — no endpoint is hardcoded in
+code. **Example only: take the issuer, JWKS, authorization and token
+endpoints and the scopes from the IdP's published metadata at deploy
+time, register the redirect URI below at the IdP, and verify the
+configuration before production.** Nothing below is asserted as the
+IdP's production value.
+
+```bash
+# EXAMPLE — verify every value against the IdP's published metadata.
+PARTICIPATION_VOTER_ISSUER=https://www.autenticacao.gov.pt
+PARTICIPATION_VOTER_JWKS_URL=https://www.autenticacao.gov.pt/example/jwks
+PARTICIPATION_VOTER_AUTH_URL=https://www.autenticacao.gov.pt/example/authorize
+PARTICIPATION_VOTER_TOKEN_URL=https://www.autenticacao.gov.pt/example/token
+PARTICIPATION_VOTER_AUDIENCE=<client-id-as-issued-by-the-idp>
+PARTICIPATION_VOTER_CLIENT_ID=<client-id-as-issued-by-the-idp>
+PARTICIPATION_VOTER_CLIENT_SECRET=<secret-as-issued-by-the-idp>
+PARTICIPATION_VOTER_REDIRECT_URI=https://<participation-host>/voter/callback
+# openid plus the attribute scope the IdP publishes for the NIF attribute:
+PARTICIPATION_VOTER_SCOPES=openid <idp-published-nif-attribute-scope>
+PARTICIPATION_VOTER_ELIGIBILITY_CLAIM=nif
+PARTICIPATION_VOTER_HASH_PEPPER=<long-random-static-secret>
+```
+
+### Retention job
+
+The worker (`apps/worker`) runs the receipt retention sweep on
+`PARTICIPATION_RETENTION_INTERVAL_MS` (default daily), starting at
+worker startup and stopping on shutdown; a failed run is logged and
+retried on the next tick. Tenant enumeration goes through the narrow
+`participation_retention_tenant_ids(retention_days)` function (migration
+008, `SECURITY DEFINER`, granted to `civitas_app` only), which returns
+tenant ids with due receipts and nothing else — the application never
+bypasses RLS. Each tenant's deletion then runs inside that tenant's own
+`withTenantTransaction` as `civitas_app`:
+`DELETE FROM ballot_receipts WHERE created_at < now() - retention_days`.
+Ballots and `voter_registry` are never touched, and the sweep is
+idempotent (a second run deletes 0).
 
 ## Allocation and results
 
@@ -225,6 +420,7 @@ never projected to citizens).
 | `participation.proposal.submitted` | anonymous proposal received (staff hint; no citizen text) |
 | `participation.proposal.approved` / `.rejected` | moderation decision |
 | `participation.voting.opened` / `.closed` | voting window transitions |
+| `participation.eligibility.imported` | eligibility roll batch imported (tenant/cycle/batch/counts only; no identifiers) |
 | `participation.results.published` | results snapshot published |
 | `participation.meeting.published` | assembly meeting published |
 | `participation.resolution.recorded` | aggregate voting record recorded |
