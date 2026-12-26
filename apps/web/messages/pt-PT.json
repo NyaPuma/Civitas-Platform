@@ -62,7 +62,9 @@
     "activate": "Ativar",
     "deactivate": "Desativar",
     "suspend": "Suspender",
-    "reactivate": "Reativar"
+    "reactivate": "Reativar",
+    "edit": "Editar",
+    "cancel": "Cancelar"
   },
   "realtime": {
     "connected": "Atualizações em tempo real ligadas",
@@ -99,7 +101,9 @@
     "services": "Serviços",
     "participation": "Participação",
     "assemblies": "Assembleias",
-    "assembliesManage": "Gerir assembleias"
+    "assembliesManage": "Gerir assembleias",
+    "editorial": "Editorial",
+    "news": "Notícias"
   },
   "home": {
     "unknownMunicipalityHint": "Este endereço não está associado a um município. Verifique o URL ou contacte o administrador municipal.",
@@ -928,5 +932,36 @@
       "decided": "Decidido",
       "withdrawn": "Retirado"
     }
+  },
+  "editorial": {
+    "title": "Editorial",
+    "signInToManage": "Inicie sessão para gerir artigos editoriais.",
+    "boardTitle": "Artigos editoriais",
+    "boardBody": "Os rascunhos e artigos em revisão são privados. Apenas artigos aprovados cuja data de publicação já passou aparecem na página pública de notícias.",
+    "meta": "{date} UTC · v{version}",
+    "publishAt": "Publicar em {date} UTC",
+    "createFailed": "Não foi possível criar o artigo",
+    "updateFailed": "Não foi possível atualizar o artigo",
+    "actionFailed": "Não foi possível completar a ação",
+    "createDraft": "Criar rascunho",
+    "emptyBoard": "Ainda não existem artigos editoriais neste município.",
+    "submitForReview": "Submeter para revisão",
+    "approve": "Aprovar",
+    "requestChanges": "Pedir alterações",
+    "sendChanges": "Enviar pedido de alterações",
+    "statuses": {
+      "draft": "Rascunho",
+      "inReview": "Em revisão",
+      "approved": "Aprovado",
+      "archived": "Arquivado"
+    }
+  },
+  "news": {
+    "title": "Notícias municipais",
+    "body": "Notícias e comunicados oficiais publicados por este município.",
+    "emptyTitle": "Sem notícias publicadas",
+    "emptyBody": "Não há artigos publicados para este município de momento.",
+    "readMore": "Ler mais",
+    "backToList": "Voltar às notícias"
   }
 }

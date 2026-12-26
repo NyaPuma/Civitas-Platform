@@ -9,6 +9,10 @@ import type {
   ListNoticesResponse,
   ListPublicNoticesResponse,
   Notice,
+  EditorialArticle,
+  ListEditorialArticlesResponse,
+  ListPublicEditorialArticlesResponse,
+  PublicEditorialArticle,
 } from "@civitas/contracts";
 import { contentUrl, documentsUrl } from "./env.ts";
 
@@ -114,5 +118,80 @@ export async function fetchPublicDocuments(): Promise<ListPublicDocumentsRespons
     return (await response.json()) as ListPublicDocumentsResponse;
   } catch {
     return { tenantName: "", items: [] };
+  }
+}
+
+// ─── Editorial articles ──────────────────────────────────────────────────────
+
+export async function fetchEditorialArticles(
+  accessToken: string,
+): Promise<EditorialArticle[]> {
+  try {
+    const response = await fetch(`${contentUrl()}/editorial/articles`, {
+      headers: { authorization: `Bearer ${accessToken}` },
+      cache: "no-store",
+      signal: AbortSignal.timeout(2_000),
+    });
+    if (!response.ok) return [];
+    return ((await response.json()) as ListEditorialArticlesResponse).items;
+  } catch {
+    return [];
+  }
+}
+
+export async function fetchEditorialArticle(
+  accessToken: string,
+  id: string,
+): Promise<EditorialArticle | null> {
+  try {
+    const response = await fetch(`${contentUrl()}/editorial/articles/${id}`, {
+      headers: { authorization: `Bearer ${accessToken}` },
+      cache: "no-store",
+      signal: AbortSignal.timeout(2_000),
+    });
+    if (!response.ok) return null;
+    return (await response.json()) as EditorialArticle;
+  } catch {
+    return null;
+  }
+}
+
+/** Public read path: only approved, due editorial articles. */
+export async function fetchPublicEditorialArticles(): Promise<ListPublicEditorialArticlesResponse> {
+  const requestHeaders = await headers();
+  const host =
+    requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "";
+  try {
+    const response = await fetch(`${contentUrl()}/public/editorial/articles`, {
+      headers: { "x-forwarded-host": host },
+      cache: "no-store",
+      signal: AbortSignal.timeout(2_000),
+    });
+    if (!response.ok) return { tenantName: "", items: [] };
+    return (await response.json()) as ListPublicEditorialArticlesResponse;
+  } catch {
+    return { tenantName: "", items: [] };
+  }
+}
+
+export async function fetchPublicEditorialArticle(
+  id: string,
+): Promise<PublicEditorialArticle | null> {
+  const requestHeaders = await headers();
+  const host =
+    requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "";
+  try {
+    const response = await fetch(
+      `${contentUrl()}/public/editorial/articles/${id}`,
+      {
+        headers: { "x-forwarded-host": host },
+        cache: "no-store",
+        signal: AbortSignal.timeout(2_000),
+      },
+    );
+    if (!response.ok) return null;
+    return (await response.json()) as PublicEditorialArticle;
+  } catch {
+    return null;
   }
 }

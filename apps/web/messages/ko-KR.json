@@ -62,7 +62,9 @@
     "activate": "활성화",
     "deactivate": "비활성화",
     "suspend": "일시 중지",
-    "reactivate": "다시 활성화"
+    "reactivate": "다시 활성화",
+    "edit": "Edit",
+    "cancel": "Cancel"
   },
   "realtime": {
     "connected": "실시간 업데이트 연결됨",
@@ -99,7 +101,9 @@
     "services": "서비스",
     "participation": "참여",
     "assemblies": "회의",
-    "assembliesManage": "회의 관리"
+    "assembliesManage": "회의 관리",
+    "editorial": "Editorial",
+    "news": "News"
   },
   "home": {
     "unknownMunicipalityHint": "이 주소는 어떤 지방자치단체와도 연결되어 있지 않습니다. URL을 확인하거나 지자체 관리자에게 문의하세요.",
@@ -928,5 +932,36 @@
       "decided": "결정됨",
       "withdrawn": "철회됨"
     }
+  },
+  "editorial": {
+    "title": "Editorial",
+    "signInToManage": "Sign in to manage editorial articles.",
+    "boardTitle": "Editorial articles",
+    "boardBody": "Drafts and in-review articles are private. Only approved articles whose publish date has passed appear on the public news page.",
+    "meta": "{date} UTC · v{version}",
+    "publishAt": "Publish at {date} UTC",
+    "createFailed": "Could not create the article",
+    "updateFailed": "Could not update the article",
+    "actionFailed": "Could not complete the action",
+    "createDraft": "Create draft",
+    "emptyBoard": "No editorial articles yet for this municipality.",
+    "submitForReview": "Submit for review",
+    "approve": "Approve",
+    "requestChanges": "Request changes",
+    "sendChanges": "Send change request",
+    "statuses": {
+      "draft": "Draft",
+      "inReview": "In review",
+      "approved": "Approved",
+      "archived": "Archived"
+    }
+  },
+  "news": {
+    "title": "Municipal news",
+    "body": "Official news and comunicados published by this municipality.",
+    "emptyTitle": "No news published",
+    "emptyBody": "There are no published articles for this municipality right now.",
+    "readMore": "Read more",
+    "backToList": "Back to news"
   }
 }

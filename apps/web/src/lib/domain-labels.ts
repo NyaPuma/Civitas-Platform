@@ -10,6 +10,7 @@ import type {
   DocumentCategory,
   EventCategory,
   EventStatus,
+  EditorialStatus,
   GeometryType,
   ImportJobStatus,
   IncidentHistoryEntry,
@@ -190,6 +191,13 @@ export const eventStatusLabels = {
   archived: "events.statuses.archived",
 } as const satisfies Record<EventStatus, string>;
 
+export const editorialStatusLabels = {
+  draft: "editorial.statuses.draft",
+  in_review: "editorial.statuses.inReview",
+  approved: "editorial.statuses.approved",
+  archived: "editorial.statuses.archived",
+} as const satisfies Record<EditorialStatus, string>;
+
 /** Lifecycle of a participatory budget cycle. */
 export const cycleStatusLabels = {
   draft: "participation.statuses.draft",
@@ -345,6 +353,7 @@ export const domainLabels = {
   noticeStatus: noticeStatusLabels,
   eventCategory: eventCategoryLabels,
   eventStatus: eventStatusLabels,
+  editorialStatus: editorialStatusLabels,
   cycleStatus: cycleStatusLabels,
   proposalCategory: proposalCategoryLabels,
   proposalStatus: proposalStatusLabels,

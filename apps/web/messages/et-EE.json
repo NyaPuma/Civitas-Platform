@@ -62,7 +62,9 @@
     "activate": "Aktiveeri",
     "deactivate": "Deaktiveeri",
     "suspend": "Peata",
-    "reactivate": "Aktiveeri uuesti"
+    "reactivate": "Aktiveeri uuesti",
+    "edit": "Edit",
+    "cancel": "Cancel"
   },
   "realtime": {
     "connected": "Reaalajas uuendused ühendatud",
@@ -99,7 +101,9 @@
     "services": "Teenused",
     "participation": "Osalemine",
     "assemblies": "Istungid",
-    "assembliesManage": "Halda istungeid"
+    "assembliesManage": "Halda istungeid",
+    "editorial": "Editorial",
+    "news": "News"
   },
   "home": {
     "unknownMunicipalityHint": "See aadress ei ole ühegi omavalitsusega seotud. Kontrollige URL-i või võtke ühendust omavalitsuse administraatoriga.",
@@ -928,5 +932,36 @@
       "decided": "Otsustatud",
       "withdrawn": "Tagasi võetud"
     }
+  },
+  "editorial": {
+    "title": "Editorial",
+    "signInToManage": "Sign in to manage editorial articles.",
+    "boardTitle": "Editorial articles",
+    "boardBody": "Drafts and in-review articles are private. Only approved articles whose publish date has passed appear on the public news page.",
+    "meta": "{date} UTC · v{version}",
+    "publishAt": "Publish at {date} UTC",
+    "createFailed": "Could not create the article",
+    "updateFailed": "Could not update the article",
+    "actionFailed": "Could not complete the action",
+    "createDraft": "Create draft",
+    "emptyBoard": "No editorial articles yet for this municipality.",
+    "submitForReview": "Submit for review",
+    "approve": "Approve",
+    "requestChanges": "Request changes",
+    "sendChanges": "Send change request",
+    "statuses": {
+      "draft": "Draft",
+      "inReview": "In review",
+      "approved": "Approved",
+      "archived": "Archived"
+    }
+  },
+  "news": {
+    "title": "Municipal news",
+    "body": "Official news and comunicados published by this municipality.",
+    "emptyTitle": "No news published",
+    "emptyBody": "There are no published articles for this municipality right now.",
+    "readMore": "Read more",
+    "backToList": "Back to news"
   }
 }
