@@ -24,6 +24,8 @@ export interface PublicRouteDeps {
   /** Per-tenant ceiling across every IP, so rotated forwarded addresses
    * cannot bypass the limiter entirely. */
   publicReportGlobalQuota: QuotaBackend;
+  /** Acceptance target for a new public report, in hours. */
+  publicReportSlaHours: number;
 }
 
 /**
@@ -128,6 +130,7 @@ export function registerPublicRoutes(
       tenant.tenantId,
       input,
       request.id,
+      { slaHours: deps.publicReportSlaHours },
     );
     return reply.code(201).send(report);
   });

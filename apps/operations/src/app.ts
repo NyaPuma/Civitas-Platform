@@ -76,6 +76,7 @@ export async function buildOperationsApp(
     trustProxy: config.trustProxy,
     publicReportQuota,
     publicReportGlobalQuota,
+    publicReportSlaHours: config.publicReportSlaHours,
   });
   return { app, pool, verifyToken };
 }

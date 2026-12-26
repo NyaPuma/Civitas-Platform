@@ -17,6 +17,9 @@ const VALID_PAYLOAD = {
   geometry: { lon: -8.8, lat: 39.5 },
 };
 
+const TRACKING_CODE_PATTERN =
+  /^[0-9A-HJKMNP-TV-Z]{4}(?:-[0-9A-HJKMNP-TV-Z]{4}){3}$/;
+
 describe.skipIf(!integrationEnabled)("operations public reports", () => {
   let test: OperationsTestApp;
   let alpha: TenantFixture;
@@ -89,9 +92,15 @@ describe.skipIf(!integrationEnabled)("operations public reports", () => {
             report_category: string | null;
             created_by: string;
             geometry_lon: number | null;
+            tracking_code: string | null;
+            also_seen_count: number;
+            sla_due_at: Date | null;
+            created_at: Date;
+            version: number;
           }>(
             `SELECT title, description, type, severity, status, source,
-                    report_category, created_by, ST_X(geometry) AS geometry_lon
+                    report_category, created_by, ST_X(geometry) AS geometry_lon,
+                    tracking_code, also_seen_count, sla_due_at, created_at, version
              FROM incidents ORDER BY created_at ASC`,
           )
         ).rows,
@@ -173,6 +182,204 @@ describe.skipIf(!integrationEnabled)("operations public reports", () => {
     );
   });
 
+  it("returns a tracking code and starts the default 72-hour SLA", async () => {
+    const response = await postReport("alpha.test", "203.0.113.21");
+    expect(response.statusCode).toBe(201);
+    const body = response.json() as {
+      reference: string;
+      trackingCode: string;
+      merged: boolean;
+    };
+    expect(body.trackingCode).toMatch(TRACKING_CODE_PATTERN);
+    expect(body.merged).toBe(false);
+
+    const rows = await rowsFor(alpha);
+    expect(rows).toHaveLength(1);
+    const row = rows[0]!;
+    expect(row.tracking_code).toBe(body.trackingCode);
+    expect(row.also_seen_count).toBe(0);
+    expect(row.sla_due_at).toBeInstanceOf(Date);
+    const expectedSla = row.created_at.getTime() + 72 * 60 * 60 * 1000;
+    expect(
+      Math.abs(row.sla_due_at!.getTime() - expectedSla),
+    ).toBeLessThan(5000);
+  });
+
+  it("merges a nearby duplicate and emits only an also-seen update", async () => {
+    const firstResponse = await postReport("alpha.test", "203.0.113.31");
+    const secondResponse = await postReport("alpha.test", "203.0.113.32", {
+      ...VALID_PAYLOAD,
+      text: "A second report with different free text",
+      geometry: { lon: -8.8001, lat: 39.5001 },
+    });
+    expect(firstResponse.statusCode).toBe(201);
+    expect(secondResponse.statusCode).toBe(201);
+    const first = firstResponse.json() as {
+      reference: string;
+      trackingCode: string;
+      merged: boolean;
+    };
+    const second = secondResponse.json() as {
+      reference: string;
+      trackingCode: string;
+      merged: boolean;
+    };
+    expect(second).toMatchObject({
+      reference: first.reference,
+      trackingCode: first.trackingCode,
+      merged: true,
+    });
+
+    const rows = await rowsFor(alpha);
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toMatchObject({
+      description: VALID_PAYLOAD.text,
+      also_seen_count: 1,
+      version: 1,
+    });
+
+    const audit = await withTenantTransaction(
+      test.built.pool,
+      { tenantId: alpha.tenantId, actorId: alpha.userId },
+      async (client) => {
+        const history = await client.query("SELECT id FROM incident_history");
+        const events = await client.query<{
+          event_type: string;
+          payload: {
+            eventType: string;
+            data: { changedFields?: string[] };
+          };
+        }>("SELECT event_type, payload FROM outbox");
+        return { historyCount: history.rowCount, events: events.rows };
+      },
+    );
+    expect(audit.historyCount).toBe(1);
+    expect(
+      audit.events.filter(
+        (event) => event.event_type === "operations.incident.created",
+      ),
+    ).toHaveLength(1);
+    const updates = audit.events.filter(
+      (event) => event.event_type === "operations.incident.updated",
+    );
+    expect(updates).toHaveLength(1);
+    expect(updates[0]?.payload.data.changedFields).toEqual(["alsoSeen"]);
+  });
+
+  it("does not merge distant or different-category reports", async () => {
+    const responses = [
+      await postReport("alpha.test", "203.0.113.41"),
+      await postReport("alpha.test", "203.0.113.42", {
+        ...VALID_PAYLOAD,
+        geometry: { lon: -8.803, lat: 39.5 },
+      }),
+      await postReport("alpha.test", "203.0.113.43", {
+        ...VALID_PAYLOAD,
+        category: "lighting",
+      }),
+    ];
+    expect(responses.map((response) => response.statusCode)).toEqual([
+      201, 201, 201,
+    ]);
+    const bodies = responses.map(
+      (response) =>
+        response.json() as { reference: string; merged: boolean },
+    );
+    expect(bodies.every((body) => body.merged === false)).toBe(true);
+    expect(new Set(bodies.map((body) => body.reference)).size).toBe(3);
+    expect(await rowsFor(alpha)).toHaveLength(3);
+  });
+
+  it("does not merge into a resolved report", async () => {
+    const firstResponse = await postReport("alpha.test", "203.0.113.51");
+    const first = firstResponse.json() as { reference: string };
+    const resolved = await test.built.app.inject({
+      method: "PATCH",
+      url: `/incidents/${first.reference}`,
+      headers: { authorization: `Bearer ${alphaToken}` },
+      payload: { status: "resolved", expectedVersion: 1 },
+    });
+    expect(resolved.statusCode).toBe(200);
+
+    const secondResponse = await postReport("alpha.test", "203.0.113.52", {
+      ...VALID_PAYLOAD,
+      geometry: { lon: -8.8001, lat: 39.5001 },
+    });
+    expect(secondResponse.statusCode).toBe(201);
+    const second = secondResponse.json() as {
+      reference: string;
+      merged: boolean;
+    };
+    expect(second.merged).toBe(false);
+    expect(second.reference).not.toBe(first.reference);
+    expect(await rowsFor(alpha)).toHaveLength(2);
+  });
+
+  it("does not merge into a report older than 30 days", async () => {
+    const firstResponse = await postReport("alpha.test", "203.0.113.61");
+    const first = firstResponse.json() as { reference: string };
+    await withTenantTransaction(
+      test.built.pool,
+      { tenantId: alpha.tenantId, actorId: alpha.userId },
+      async (client) => {
+        await client.query(
+          "UPDATE incidents SET created_at = now() - interval '31 days' WHERE id = $1",
+          [first.reference],
+        );
+      },
+    );
+
+    const secondResponse = await postReport("alpha.test", "203.0.113.62", {
+      ...VALID_PAYLOAD,
+      geometry: { lon: -8.8001, lat: 39.5001 },
+    });
+    expect(secondResponse.statusCode).toBe(201);
+    expect(secondResponse.json()).toMatchObject({ merged: false });
+    expect(await rowsFor(alpha)).toHaveLength(2);
+  });
+
+  it("never absorbs a report into a staff-created incident", async () => {
+    const staffResponse = await test.built.app.inject({
+      method: "POST",
+      url: "/incidents",
+      headers: { authorization: `Bearer ${alphaToken}` },
+      payload: {
+        title: "Staff pothole",
+        type: "other",
+        severity: "low",
+        geometry: VALID_PAYLOAD.geometry,
+      },
+    });
+    expect(staffResponse.statusCode).toBe(201);
+
+    const publicResponse = await postReport(
+      "alpha.test",
+      "203.0.113.71",
+      VALID_PAYLOAD,
+    );
+    expect(publicResponse.statusCode).toBe(201);
+    expect(publicResponse.json()).toMatchObject({ merged: false });
+    expect(await rowsFor(alpha)).toHaveLength(2);
+  });
+
+  it("does not deduplicate across tenants", async () => {
+    const betaResponse = await postReport(
+      "beta.test",
+      "203.0.113.81",
+      VALID_PAYLOAD,
+    );
+    const alphaResponse = await postReport(
+      "alpha.test",
+      "203.0.113.82",
+      VALID_PAYLOAD,
+    );
+    expect(betaResponse.statusCode).toBe(201);
+    expect(alphaResponse.statusCode).toBe(201);
+    expect(alphaResponse.json()).toMatchObject({ merged: false });
+    expect(await rowsFor(alpha)).toHaveLength(1);
+    expect(await rowsFor(beta)).toHaveLength(1);
+  });
+
   it("fails closed with 404 on an unknown host and writes nothing", async () => {
     const response = await postReport("unknown.test", "203.0.113.12");
     expect(response.statusCode).toBe(404);
@@ -184,7 +391,12 @@ describe.skipIf(!integrationEnabled)("operations public reports", () => {
     const ip = "203.0.113.13";
     const statuses: number[] = [];
     for (let attempt = 0; attempt < 8; attempt += 1) {
-      const response = await postReport("alpha.test", ip);
+      // Keep each accepted report spatially distinct so deduplication does
+      // not turn this rate-limit test into a merge test.
+      const response = await postReport("alpha.test", ip, {
+        ...VALID_PAYLOAD,
+        geometry: { lon: -8.8 + attempt * 0.01, lat: 39.5 },
+      });
       statuses.push(response.statusCode);
     }
     expect(statuses).toContain(429);
@@ -194,7 +406,10 @@ describe.skipIf(!integrationEnabled)("operations public reports", () => {
     expect(await rowsFor(alpha)).toHaveLength(created.length);
 
     // A different IP has its own bucket and is not blocked by the burst.
-    const otherIp = await postReport("alpha.test", "203.0.113.14");
+    const otherIp = await postReport("alpha.test", "203.0.113.14", {
+      ...VALID_PAYLOAD,
+      geometry: { lon: -8.7, lat: 39.5 },
+    });
     expect(otherIp.statusCode).toBe(201);
   });
 
@@ -207,7 +422,10 @@ describe.skipIf(!integrationEnabled)("operations public reports", () => {
       const response = await postReport(
         "alpha.test",
         `203.0.113.${100 + attempt}`,
-        VALID_PAYLOAD,
+        {
+          ...VALID_PAYLOAD,
+          geometry: { lon: -8.8 + attempt * 0.01, lat: 39.5 },
+        },
         `198.51.100.1, 203.0.113.${100 + attempt}`,
       );
       statuses.push(response.statusCode);
@@ -232,8 +450,14 @@ describe.skipIf(!integrationEnabled)("operations public reports", () => {
       honeypot: "https://spam.example.invalid",
     });
     expect(response.statusCode).toBe(201);
-    const body = response.json() as { reference: string };
+    const body = response.json() as {
+      reference: string;
+      trackingCode: string;
+      merged: boolean;
+    };
     expect(body.reference).toMatch(/^[0-9a-f-]{36}$/i);
+    expect(body.trackingCode).toMatch(TRACKING_CODE_PATTERN);
+    expect(body.merged).toBe(false);
     expect(await rowsFor(alpha)).toHaveLength(0);
   });
 

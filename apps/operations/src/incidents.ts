@@ -379,19 +379,82 @@ export async function createPublicReport(
   tenantId: string,
   input: PublicReportRequest,
   correlationId: string,
+  options: { slaHours?: number } = {},
 ): Promise<PublicReportResponse> {
   return withTenantTransaction(
     pool,
     { tenantId, actorId: SYSTEM_ACTOR_ID },
     async (client) => {
+      // Only public-origin, recent, nearby reports with an existing citizen
+      // code can absorb a duplicate. Geography makes the 100 unit threshold
+      // metres rather than degrees on the WGS84 geometry column.
+      const duplicate = await client.query<IncidentRow>(
+        `SELECT ${COLUMNS}
+         FROM incidents
+         WHERE tenant_id = $1
+           AND source = 'public_report'
+           AND tracking_code IS NOT NULL
+           AND report_category = $2
+           AND status <> 'resolved'
+           AND created_at >= now() - interval '30 days'
+           AND ST_DWithin(
+             geometry::geography,
+             ST_SetSRID(ST_MakePoint($3::float8, $4::float8), 4326)::geography,
+             100
+           )
+         ORDER BY geometry::geography <->
+           ST_SetSRID(ST_MakePoint($3::float8, $4::float8), 4326)::geography
+         LIMIT 1`,
+        [tenantId, input.category, input.geometry.lon, input.geometry.lat],
+      );
+      const duplicateRow = duplicate.rows[0];
+      if (duplicateRow) {
+        // The merged free text is deliberately discarded. Keep the aggregate
+        // version unchanged: this is a counter update, not a staff edit.
+        const updated = await client.query<IncidentRow>(
+          `UPDATE incidents
+           SET also_seen_count = also_seen_count + 1, updated_at = now()
+           WHERE id = $1 AND tenant_id = $2
+           RETURNING ${COLUMNS}`,
+          [duplicateRow.id, tenantId],
+        );
+        const updatedRow = updated.rows[0];
+        if (!updatedRow) {
+          throw new Error("Duplicate incident update returned no row");
+        }
+        const incident = mapIncident(updatedRow);
+        if (!incident.trackingCode) {
+          throw new Error("Duplicate incident has no tracking code");
+        }
+        const event = buildIncidentEvent({
+          eventType: "operations.incident.updated",
+          tenantId,
+          actorId: SYSTEM_ACTOR_ID,
+          incident,
+          correlationId,
+          changedFields: ["alsoSeen"],
+        });
+        await client.query(
+          "INSERT INTO outbox (tenant_id, event_type, payload) VALUES ($1, $2, $3)",
+          [tenantId, event.eventType, event],
+        );
+        return {
+          reference: incident.id,
+          trackingCode: incident.trackingCode,
+          merged: true,
+        };
+      }
+
       const trackingCode = generateTrackingCode();
+      const slaHours = options.slaHours ?? 72;
       const result = await client.query<IncidentRow>(
         `INSERT INTO incidents
            (tenant_id, title, description, type, severity, geometry,
-            source, report_category, created_by, tracking_code)
+            source, report_category, created_by, tracking_code, sla_due_at)
          VALUES ($1, $2, $3, 'other', 'low',
                  ST_SetSRID(ST_MakePoint($4::float8, $5::float8), 4326),
-                 'public_report', $6, $7, $8)
+                 'public_report', $6, $7, $8,
+                 now() + ($9::float8 * interval '1 hour'))
          RETURNING ${COLUMNS}`,
         [
           tenantId,
@@ -402,6 +465,7 @@ export async function createPublicReport(
           input.category,
           SYSTEM_ACTOR_ID,
           trackingCode,
+          slaHours,
         ],
       );
       const row = result.rows[0];

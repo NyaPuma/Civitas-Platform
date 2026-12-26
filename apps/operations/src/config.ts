@@ -11,6 +11,8 @@ export interface OperationsConfig {
   publicReportRateLimitPerMinute: number;
   /** Anonymous citizen reports allowed per tenant per minute across all IPs. */
   publicReportGlobalRateLimitPerMinute: number;
+  /** Acceptance target for a new public report, in hours. */
+  publicReportSlaHours: number;
   redisUrl: string;
 }
 
@@ -30,6 +32,7 @@ export function loadOperationsConfig(): OperationsConfig {
       "PUBLIC_REPORT_GLOBAL_RATE_LIMIT_PER_MINUTE",
       120,
     ),
+    publicReportSlaHours: envInt("PUBLIC_REPORT_SLA_HOURS", 72),
     redisUrl: env("REDIS_URL", "redis://127.0.0.1:6379"),
   };
 }
