@@ -1,0 +1,370 @@
+"use client";
+
+import { useCallback, useState, type FormEvent } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import type {
+  JobPosting,
+  ListJobPostingsResponse,
+  LocaleCode,
+} from "@civitas/contracts";
+import { JOB_EMPLOYMENT_TYPES } from "@civitas/contracts";
+import { domainLabel } from "@/lib/domain-labels";
+import { formatDateTime } from "@/lib/format";
+
+export interface JobBoardProps {
+  initialJobs: JobPosting[];
+  canWrite: boolean;
+}
+
+function toLocalDateTimeInput(iso: string): string {
+  const d = new Date(iso);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+export function JobBoard({ initialJobs, canWrite }: JobBoardProps) {
+  const t = useTranslations();
+  const locale = useLocale() as LocaleCode;
+  const [jobs, setJobs] = useState<JobPosting[]>(initialJobs);
+  const [error, setError] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
+
+  const refresh = useCallback(async () => {
+    const response = await fetch("/api/jobs", { cache: "no-store" });
+    if (!response.ok) return;
+    const body = (await response.json()) as ListJobPostingsResponse;
+    setJobs(body.items);
+  }, []);
+
+  async function createJob(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setPending(true);
+    setError(null);
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    try {
+      const response = await fetch("/api/jobs", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          title: data.get("title"),
+          department: data.get("department"),
+          description: data.get("description"),
+          requirements: data.get("requirements") || undefined,
+          location: data.get("location") || undefined,
+          employmentType: data.get("employmentType"),
+          applicationDeadline: new Date(
+            String(data.get("applicationDeadline")),
+          ).toISOString(),
+        }),
+      });
+      if (!response.ok) {
+        const payload = (await response.json().catch(() => null)) as {
+          error?: { message?: string };
+        } | null;
+        setError(payload?.error?.message ?? t("jobs.createFailed"));
+        return;
+      }
+      form.reset();
+      await refresh();
+    } catch {
+      setError(t("errors.networkTryAgain"));
+    } finally {
+      setPending(false);
+    }
+  }
+
+  async function updateJob(
+    event: FormEvent<HTMLFormElement>,
+    job: JobPosting,
+  ) {
+    event.preventDefault();
+    setPending(true);
+    setError(null);
+    const data = new FormData(event.currentTarget);
+    try {
+      const response = await fetch(`/api/jobs/${job.id}`, {
+        method: "PATCH",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          title: data.get("title"),
+          department: data.get("department"),
+          description: data.get("description"),
+          requirements: data.get("requirements") || undefined,
+          location: data.get("location") || undefined,
+          employmentType: data.get("employmentType"),
+          applicationDeadline: new Date(
+            String(data.get("applicationDeadline")),
+          ).toISOString(),
+          expectedVersion: job.version,
+        }),
+      });
+      if (!response.ok) {
+        const payload = (await response.json().catch(() => null)) as {
+          error?: { message?: string };
+        } | null;
+        setError(payload?.error?.message ?? t("jobs.updateFailed"));
+        return;
+      }
+      setEditingId(null);
+      await refresh();
+    } catch {
+      setError(t("errors.networkTryAgain"));
+    } finally {
+      setPending(false);
+    }
+  }
+
+  async function action(
+    job: JobPosting,
+    actionName: "publish" | "close",
+  ) {
+    setError(null);
+    const response = await fetch(`/api/jobs/${job.id}/${actionName}`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ expectedVersion: job.version }),
+    });
+    if (!response.ok) {
+      const payload = (await response.json().catch(() => null)) as {
+        error?: { message?: string };
+      } | null;
+      setError(payload?.error?.message ?? t("jobs.actionFailed"));
+    }
+    await refresh();
+  }
+
+  return (
+    <div className="stack">
+      {canWrite ? (
+        <form className="form" onSubmit={createJob}>
+          <div className="row-form">
+            <label className="field grow">
+              <span>{t("fields.title")}</span>
+              <input name="title" required minLength={3} maxLength={200} />
+            </label>
+            <label className="field">
+              <span>{t("fields.department")}</span>
+              <input name="department" required minLength={2} maxLength={200} />
+            </label>
+          </div>
+          <label className="field">
+            <span>{t("fields.description")}</span>
+            <textarea name="description" required minLength={3} maxLength={20000} rows={4} />
+          </label>
+          <label className="field">
+            <span>{t("fields.requirements")}</span>
+            <textarea name="requirements" maxLength={10000} rows={3} />
+          </label>
+          <div className="row-form">
+            <label className="field">
+              <span>{t("fields.location")}</span>
+              <input name="location" maxLength={200} />
+            </label>
+            <label className="field">
+              <span>{t("fields.employmentType")}</span>
+              <select name="employmentType" defaultValue="full_time">
+                {JOB_EMPLOYMENT_TYPES.map((type) => (
+                  <option key={type} value={type}>
+                    {domainLabel(t, "jobEmploymentType", type)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="field">
+              <span>{t("fields.applicationDeadline")}</span>
+              <input
+                name="applicationDeadline"
+                type="datetime-local"
+                required
+                defaultValue={toLocalDateTimeInput(
+                  new Date(Date.now() + 30 * 86_400_000).toISOString(),
+                )}
+              />
+            </label>
+          </div>
+          <button className="button" type="submit" disabled={pending}>
+            {pending ? t("actions.saving") : t("jobs.createDraft")}
+          </button>
+        </form>
+      ) : null}
+
+      {error ? (
+        <p className="alert" role="alert">
+          {error}
+        </p>
+      ) : null}
+
+      {jobs.length === 0 ? (
+        <p className="muted">{t("jobs.emptyBoard")}</p>
+      ) : (
+        <ul className="notice-list">
+          {jobs.map((job) => (
+            <li key={job.id} className="notice">
+              {editingId === job.id ? (
+                <form
+                  className="form"
+                  onSubmit={(e) => void updateJob(e, job)}
+                >
+                  <label className="field">
+                    <span>{t("fields.title")}</span>
+                    <input
+                      name="title"
+                      required
+                      minLength={3}
+                      maxLength={200}
+                      defaultValue={job.title}
+                    />
+                  </label>
+                  <label className="field">
+                    <span>{t("fields.department")}</span>
+                    <input
+                      name="department"
+                      required
+                      minLength={2}
+                      maxLength={200}
+                      defaultValue={job.department}
+                    />
+                  </label>
+                  <label className="field">
+                    <span>{t("fields.description")}</span>
+                    <textarea
+                      name="description"
+                      required
+                      minLength={3}
+                      maxLength={20000}
+                      rows={4}
+                      defaultValue={job.description}
+                    />
+                  </label>
+                  <label className="field">
+                    <span>{t("fields.requirements")}</span>
+                    <textarea
+                      name="requirements"
+                      maxLength={10000}
+                      rows={3}
+                      defaultValue={job.requirements ?? ""}
+                    />
+                  </label>
+                  <div className="row-form">
+                    <label className="field">
+                      <span>{t("fields.location")}</span>
+                      <input
+                        name="location"
+                        maxLength={200}
+                        defaultValue={job.location ?? ""}
+                      />
+                    </label>
+                    <label className="field">
+                      <span>{t("fields.employmentType")}</span>
+                      <select
+                        name="employmentType"
+                        defaultValue={job.employmentType}
+                      >
+                        {JOB_EMPLOYMENT_TYPES.map((type) => (
+                          <option key={type} value={type}>
+                            {domainLabel(t, "jobEmploymentType", type)}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <label className="field">
+                      <span>{t("fields.applicationDeadline")}</span>
+                      <input
+                        name="applicationDeadline"
+                        type="datetime-local"
+                        required
+                        defaultValue={toLocalDateTimeInput(
+                          job.applicationDeadline,
+                        )}
+                      />
+                    </label>
+                  </div>
+                  <div className="masthead-actions">
+                    <button className="button" type="submit" disabled={pending}>
+                      {t("actions.saving")}
+                    </button>
+                    <button
+                      className="button ghost"
+                      type="button"
+                      onClick={() => setEditingId(null)}
+                    >
+                      {t("actions.cancel")}
+                    </button>
+                  </div>
+                </form>
+              ) : (
+                <>
+                  <div className="incident-main">
+                    <strong>{job.title}</strong>
+                    <span className="badge">{job.department}</span>
+                    <span className="badge">
+                      {domainLabel(t, "jobStatus", job.status)}
+                    </span>
+                    <span className="badge">
+                      {domainLabel(t, "jobEmploymentType", job.employmentType)}
+                    </span>
+                  </div>
+                  <p>{job.description}</p>
+                  <div className="incident-meta">
+                    <span className="muted">
+                      {t("jobs.deadline", {
+                        date: formatDateTime(
+                          locale,
+                          new Date(job.applicationDeadline),
+                          "UTC",
+                        ),
+                      })}
+                    </span>
+                    <span className="muted">
+                      {t("jobs.meta", {
+                        date: formatDateTime(
+                          locale,
+                          new Date(job.createdAt),
+                          "UTC",
+                        ),
+                        version: job.version,
+                      })}
+                    </span>
+                  </div>
+                  {canWrite ? (
+                    <div className="masthead-actions">
+                      {job.status === "draft" ? (
+                        <>
+                          <button
+                            className="button ghost"
+                            type="button"
+                            onClick={() => setEditingId(job.id)}
+                          >
+                            {t("actions.edit")}
+                          </button>
+                          <button
+                            className="button"
+                            type="button"
+                            onClick={() => void action(job, "publish")}
+                          >
+                            {t("actions.publish")}
+                          </button>
+                        </>
+                      ) : null}
+                      {job.status === "published" ? (
+                        <button
+                          className="button ghost"
+                          type="button"
+                          onClick={() => void action(job, "close")}
+                        >
+                          {t("jobs.closePosition")}
+                        </button>
+                      ) : null}
+                    </div>
+                  ) : null}
+                </>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}

@@ -53,6 +53,16 @@ export async function buildOperationsApp(
     limitPerMinute: config.publicReportGlobalRateLimitPerMinute,
     scope: "operations-public-report-global",
   });
+  const publicTrackQuota = createQuotaBackend({
+    redis,
+    limitPerMinute: config.publicTrackRateLimitPerMinute,
+    scope: "operations-public-track",
+  });
+  const publicTrackGlobalQuota = createQuotaBackend({
+    redis,
+    limitPerMinute: config.publicTrackRateLimitPerMinute,
+    scope: "operations-public-track-global",
+  });
   const { app } = await createServiceApp({
     service: "operations",
     trustProxy: config.trustProxy,
@@ -76,6 +86,9 @@ export async function buildOperationsApp(
     trustProxy: config.trustProxy,
     publicReportQuota,
     publicReportGlobalQuota,
+    publicReportSlaHours: config.publicReportSlaHours,
+    publicTrackQuota,
+    publicTrackGlobalQuota,
   });
   return { app, pool, verifyToken };
 }

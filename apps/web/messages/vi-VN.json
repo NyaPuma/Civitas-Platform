@@ -45,7 +45,14 @@
     "internalNotes": "Ghi chú nội bộ (không bao giờ công khai)",
     "startsAt": "Bắt đầu",
     "endsAt": "Kết thúc",
-    "placeLabel": "Địa điểm"
+    "placeLabel": "Địa điểm",
+    "department": "Department",
+    "description": "Description",
+    "requirements": "Requirements",
+    "employmentType": "Employment type",
+    "applicationDeadline": "Application deadline",
+    "parish": "Parish",
+    "phone": "Phone"
   },
   "actions": {
     "saving": "Đang lưu…",
@@ -62,7 +69,9 @@
     "activate": "Kích hoạt",
     "deactivate": "Vô hiệu hóa",
     "suspend": "Tạm ngưng",
-    "reactivate": "Kích hoạt lại"
+    "reactivate": "Kích hoạt lại",
+    "edit": "Edit",
+    "cancel": "Cancel"
   },
   "realtime": {
     "connected": "Đã kết nối cập nhật trực tiếp",
@@ -99,7 +108,13 @@
     "services": "Dịch vụ",
     "participation": "Tham gia",
     "assemblies": "Các phiên họp",
-    "assembliesManage": "Quản lý phiên họp"
+    "assembliesManage": "Quản lý phiên họp",
+    "editorial": "Editorial",
+    "news": "News",
+    "jobs": "Jobs",
+    "careers": "Careers",
+    "directory": "Directory",
+    "suppliers": "Suppliers"
   },
   "home": {
     "unknownMunicipalityHint": "Địa chỉ này không được liên kết với một đô thị. Hãy kiểm tra URL hoặc liên hệ quản trị viên đô thị của bạn.",
@@ -187,7 +202,17 @@
       "other": "Khác"
     },
     "pointMapLabel": "Bản đồ để chọn vị trí sự cố",
-    "clearPoint": "Xóa điểm"
+    "clearPoint": "Xóa điểm",
+    "trackingCode": "Mã theo dõi",
+    "alsoReported": "+{count} cũng đã báo cáo",
+    "slaDue": "Mục tiêu phản hồi: {date} UTC",
+    "overdue": "Mục tiêu phản hồi đã qua",
+    "trackingNotFound": "Không tìm thấy báo cáo",
+    "trackingSteps": {
+      "submitted": "Đã gửi",
+      "accepted": "Đã chấp nhận",
+      "resolved": "Đã giải quyết"
+    }
   },
   "resources": {
     "title": "Tài nguyên",
@@ -648,7 +673,9 @@
     "moderationLabel": "Kiểm duyệt",
     "moderationNote": "Nhân viên xem xét trước khi công bố",
     "privacyLabel": "Dữ liệu cá nhân",
-    "privacyNote": "Không thu thập"
+    "privacyNote": "Không thu thập",
+    "trackLink": "Theo dõi báo cáo này",
+    "mergedBody": "Báo cáo của bạn đã được thêm vào một báo cáo hiện có. Tham chiếu: {reference}."
   },
   "services": {
     "title": "Dịch vụ đô thị",
@@ -916,5 +943,120 @@
       "decided": "Đã quyết định",
       "withdrawn": "Đã rút"
     }
+  },
+  "editorial": {
+    "title": "Editorial",
+    "signInToManage": "Sign in to manage editorial articles.",
+    "boardTitle": "Editorial articles",
+    "boardBody": "Drafts and in-review articles are private. Only approved articles whose publish date has passed appear on the public news page.",
+    "meta": "{date} UTC · v{version}",
+    "publishAt": "Publish at {date} UTC",
+    "createFailed": "Could not create the article",
+    "updateFailed": "Could not update the article",
+    "actionFailed": "Could not complete the action",
+    "createDraft": "Create draft",
+    "emptyBoard": "No editorial articles yet for this municipality.",
+    "submitForReview": "Submit for review",
+    "approve": "Approve",
+    "requestChanges": "Request changes",
+    "sendChanges": "Send change request",
+    "statuses": {
+      "draft": "Draft",
+      "inReview": "In review",
+      "approved": "Approved",
+      "archived": "Archived"
+    }
+  },
+  "news": {
+    "title": "Municipal news",
+    "body": "Official news and comunicados published by this municipality.",
+    "emptyTitle": "No news published",
+    "emptyBody": "There are no published articles for this municipality right now.",
+    "readMore": "Read more",
+    "backToList": "Back to news"
+  },
+  "jobs": {
+    "title": "Job postings",
+    "signInToManage": "Sign in to manage job postings.",
+    "boardTitle": "Job postings",
+    "boardBody": "Drafts are private. Only published positions with a future application deadline appear on the public careers page.",
+    "meta": "{date} UTC · v{version}",
+    "deadline": "Apply by {date} UTC",
+    "createFailed": "Could not create the job posting",
+    "updateFailed": "Could not update the job posting",
+    "actionFailed": "Could not complete the action",
+    "createDraft": "Create draft",
+    "emptyBoard": "No job postings yet for this municipality.",
+    "closePosition": "Close position",
+    "statuses": {
+      "draft": "Draft",
+      "published": "Published",
+      "closed": "Closed"
+    },
+    "employmentTypes": {
+      "fullTime": "Full time",
+      "partTime": "Part time",
+      "contract": "Contract",
+      "internship": "Internship",
+      "temporary": "Temporary"
+    }
+  },
+  "careers": {
+    "title": "Careers",
+    "body": "Employment opportunities published by this municipality.",
+    "emptyTitle": "No open positions",
+    "emptyBody": "There are no open positions for this municipality right now.",
+    "viewDetails": "View details",
+    "backToList": "Back to careers",
+    "location": "Location: {location}",
+    "deadline": "Apply by {date} UTC",
+    "deadlineLabel": "Application deadline",
+    "descriptionHeading": "About the role",
+    "requirementsHeading": "Requirements"
+  },
+  "directory": {
+    "title": "Business directory",
+    "signInToManage": "Sign in to manage the business directory.",
+    "boardTitle": "Business directory",
+    "boardBody": "Drafts are private. Only published listings appear on the public suppliers page.",
+    "createFailed": "Could not create the listing",
+    "updateFailed": "Could not update the listing",
+    "actionFailed": "Could not complete the action",
+    "createDraft": "Create draft",
+    "emptyBoard": "No business listings yet for this municipality.",
+    "searchLabel": "Search",
+    "searchPlaceholder": "Search by name or description…",
+    "searchButton": "Search",
+    "clearFilters": "Clear filters",
+    "allCategories": "All categories",
+    "allParishes": "All parishes",
+    "noResults": "No listings match your search.",
+    "visitWebsite": "Visit website",
+    "viewDetails": "View details",
+    "categories": {
+      "restaurant": "Restaurant",
+      "cafe": "Cafe",
+      "retail": "Retail",
+      "repair": "Repair & maintenance",
+      "construction": "Construction",
+      "professional": "Professional services",
+      "health": "Health",
+      "education": "Education",
+      "transport": "Transport",
+      "other": "Other"
+    },
+    "statuses": {
+      "draft": "Draft",
+      "published": "Published",
+      "archived": "Archived"
+    }
+  },
+  "suppliers": {
+    "title": "Local suppliers & services",
+    "body": "Find and contact local businesses and service providers in this municipality.",
+    "emptyTitle": "No listings found",
+    "emptyBody": "No businesses match your search criteria.",
+    "backToList": "Back to directory",
+    "aboutHeading": "About"
   }
 }

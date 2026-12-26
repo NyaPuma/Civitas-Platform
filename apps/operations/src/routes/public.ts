@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { FastifyInstance, FastifyRequest } from "fastify";
+import { z } from "zod";
 import type { Pool } from "@civitas/db";
 import {
   NotFoundError,
@@ -9,7 +10,12 @@ import {
 } from "@civitas/service-kit";
 import { publicReportRequestSchema } from "@civitas/contracts";
 import { requestHost, type HostTenant, type TenantResolver } from "@civitas/tenancy";
-import { createPublicReport, listPublicIncidentPins } from "../incidents.ts";
+import {
+  createPublicReport,
+  generateTrackingCode,
+  getPublicTracking,
+  listPublicIncidentPins,
+} from "../incidents.ts";
 
 export interface PublicRouteDeps {
   pool: Pool;
@@ -20,7 +26,17 @@ export interface PublicRouteDeps {
   /** Per-tenant ceiling across every IP, so rotated forwarded addresses
    * cannot bypass the limiter entirely. */
   publicReportGlobalQuota: QuotaBackend;
+  /** Acceptance target for a new public report, in hours. */
+  publicReportSlaHours: number;
+  /** Anonymous tracking lookups per tenant+IP. */
+  publicTrackQuota: QuotaBackend;
+  /** Anonymous tracking lookups per tenant across all IPs. */
+  publicTrackGlobalQuota: QuotaBackend;
 }
+
+const trackingQuerySchema = z.object({
+  code: z.string().trim().min(1).max(100),
+});
 
 /**
  * Rate-limit identity for an anonymous request. With trustProxy the web server
@@ -82,15 +98,51 @@ export function registerPublicRoutes(
       .send({ items });
   });
 
+  app.get("/public/incidents/track", async (request, reply) => {
+    const tenant = await requireTenant(request, deps);
+    const parsed = trackingQuerySchema.safeParse(request.query);
+    if (!parsed.success) throw new NotFoundError("Incident not found");
+
+    let decision: QuotaResult;
+    try {
+      decision = await deps.publicTrackQuota.consume(
+        `${tenant.tenantId}:${clientAddress(request, deps.trustProxy)}`,
+      );
+      if (decision.allowed) {
+        decision = await deps.publicTrackGlobalQuota.consume(tenant.tenantId);
+      }
+    } catch {
+      request.log.warn("public tracking rate limit unavailable; allowing request");
+      decision = { allowed: true, retryAfterSeconds: 0 };
+    }
+    if (!decision.allowed) throw new RateLimitError(decision.retryAfterSeconds);
+
+    const tracking = await getPublicTracking(
+      deps.pool,
+      tenant.tenantId,
+      parsed.data.code,
+    );
+    return reply
+      .code(200)
+      .header("cache-control", "private, no-store")
+      .send(tracking);
+  });
+
   app.post("/public/reports", async (request, reply) => {
     const tenant = await requireTenant(request, deps);
     const input = publicReportRequestSchema.parse(request.body);
 
     // Honeypot: a filled invisible field means a bot. Reply exactly like a
-    // real submission (a fresh reference) but write nothing, so the bot
-    // cannot tell the difference.
+    // real submission (a fresh reference and format-valid fake tracking
+    // code) but write nothing, so the bot cannot tell the difference.
     if (input.honeypot) {
-      return reply.code(201).send({ reference: randomUUID() });
+      return reply
+        .code(201)
+        .send({
+          reference: randomUUID(),
+          trackingCode: generateTrackingCode(),
+          merged: false,
+        });
     }
 
     let decision: QuotaResult;
@@ -118,6 +170,7 @@ export function registerPublicRoutes(
       tenant.tenantId,
       input,
       request.id,
+      { slaHours: deps.publicReportSlaHours },
     );
     return reply.code(201).send(report);
   });

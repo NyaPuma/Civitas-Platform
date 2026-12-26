@@ -10,6 +10,11 @@ import type {
   Risk,
   SupportPoint,
   TerritorialAssessmentSummary,
+  BusinessListing,
+  ListBusinessListingsResponse,
+  ListPublicBusinessListingsResponse,
+  PublicBusinessListing,
+  BusinessCategory,
 } from "@civitas/contracts";
 import { geospatialUrl } from "./env.ts";
 
@@ -108,5 +113,78 @@ export async function fetchRisks(accessToken: string): Promise<Risk[]> {
     return ((await response.json()) as ListRisksResponse).items;
   } catch {
     return [];
+  }
+}
+
+// ─── Business directory ──────────────────────────────────────────────────────
+
+export async function fetchBusinessListings(
+  accessToken: string,
+): Promise<BusinessListing[]> {
+  try {
+    const response = await fetch(`${geospatialUrl()}/business-listings`, {
+      headers: { authorization: `Bearer ${accessToken}` },
+      cache: "no-store",
+      signal: AbortSignal.timeout(2_000),
+    });
+    if (!response.ok) return [];
+    return ((await response.json()) as ListBusinessListingsResponse).items;
+  } catch {
+    return [];
+  }
+}
+
+export interface PublicListingQuery {
+  q?: string;
+  category?: BusinessCategory;
+  parish?: string;
+}
+
+export async function fetchPublicBusinessListings(
+  query: PublicListingQuery = {},
+): Promise<ListPublicBusinessListingsResponse> {
+  const requestHeaders = await headers();
+  const host =
+    requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "";
+  const params = new URLSearchParams();
+  if (query.q) params.set("q", query.q);
+  if (query.category) params.set("category", query.category);
+  if (query.parish) params.set("parish", query.parish);
+  const qs = params.toString();
+  try {
+    const response = await fetch(
+      `${geospatialUrl()}/public/business-listings${qs ? `?${qs}` : ""}`,
+      {
+        headers: { "x-forwarded-host": host },
+        cache: "no-store",
+        signal: AbortSignal.timeout(2_000),
+      },
+    );
+    if (!response.ok) return { tenantName: "", items: [] };
+    return (await response.json()) as ListPublicBusinessListingsResponse;
+  } catch {
+    return { tenantName: "", items: [] };
+  }
+}
+
+export async function fetchPublicBusinessListing(
+  id: string,
+): Promise<PublicBusinessListing | null> {
+  const requestHeaders = await headers();
+  const host =
+    requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "";
+  try {
+    const response = await fetch(
+      `${geospatialUrl()}/public/business-listings/${id}`,
+      {
+        headers: { "x-forwarded-host": host },
+        cache: "no-store",
+        signal: AbortSignal.timeout(2_000),
+      },
+    );
+    if (!response.ok) return null;
+    return (await response.json()) as PublicBusinessListing;
+  } catch {
+    return null;
   }
 }

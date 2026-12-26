@@ -544,6 +544,20 @@ a:hover {
   white-space: nowrap;
 }
 
+.status-overdue {
+  background: var(--danger-bg);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.tracking-code {
+  display: inline-block;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  overflow-wrap: anywhere;
+}
+
 .button {
   align-items: center;
   background: var(--accent);
@@ -742,7 +756,8 @@ a:hover {
   flex-wrap: wrap;
   font-variant-numeric: tabular-nums;
   gap: 0.6rem;
-  white-space: nowrap;
+  /* Localized SLA and timestamp text must wrap on narrow screens. */
+  white-space: normal;
 }
 
 .severity {

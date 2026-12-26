@@ -1,4 +1,5 @@
 import type { FastifyInstance, FastifyRequest } from "fastify";
+import { z } from "zod";
 import type { Pool } from "@civitas/db";
 import {
   NotFoundError,
@@ -6,6 +7,14 @@ import {
 import { requestHost, type TenantResolver } from "@civitas/tenancy";
 import { listPublicNotices } from "../notices.ts";
 import { listPublicEvents } from "../events.ts";
+import {
+  getPublicEditorialArticle,
+  listPublicEditorialArticles,
+} from "../editorial.ts";
+import {
+  getPublicJobPosting,
+  listPublicJobPostings,
+} from "../jobs.ts";
 
 export interface PublicRouteDeps {
   pool: Pool;
@@ -56,5 +65,43 @@ export function registerPublicRoutes(
       .code(200)
       .header("cache-control", "public, max-age=30")
       .send({ tenantName: tenant.name ?? tenant.slug ?? "", items });
+  });
+
+  app.get("/public/editorial/articles", async (request, reply) => {
+    const tenant = await resolveHostTenant(request);
+    const items = await listPublicEditorialArticles(deps.pool, tenant.tenantId);
+    return reply
+      .code(200)
+      .header("cache-control", "public, max-age=30")
+      .send({ tenantName: tenant.name ?? tenant.slug ?? "", items });
+  });
+
+  app.get("/public/editorial/articles/:id", async (request, reply) => {
+    const tenant = await resolveHostTenant(request);
+    const { id } = z.object({ id: z.string().uuid() }).parse(request.params);
+    const item = await getPublicEditorialArticle(deps.pool, tenant.tenantId, id);
+    return reply
+      .code(200)
+      .header("cache-control", "public, max-age=30")
+      .send(item);
+  });
+
+  app.get("/public/jobs", async (request, reply) => {
+    const tenant = await resolveHostTenant(request);
+    const items = await listPublicJobPostings(deps.pool, tenant.tenantId);
+    return reply
+      .code(200)
+      .header("cache-control", "public, max-age=30")
+      .send({ tenantName: tenant.name ?? tenant.slug ?? "", items });
+  });
+
+  app.get("/public/jobs/:id", async (request, reply) => {
+    const tenant = await resolveHostTenant(request);
+    const { id } = z.object({ id: z.string().uuid() }).parse(request.params);
+    const item = await getPublicJobPosting(deps.pool, tenant.tenantId, id);
+    return reply
+      .code(200)
+      .header("cache-control", "public, max-age=30")
+      .send(item);
   });
 }

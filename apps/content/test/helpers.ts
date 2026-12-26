@@ -29,7 +29,9 @@ export async function resetContentTestDatabase(): Promise<void> {
   const client = new pg.Client({ connectionString: migrationUrl });
   await client.connect();
   try {
-    await client.query("TRUNCATE TABLE notices, events");
+    await client.query(
+      "TRUNCATE TABLE notices, events, editorial_articles, editorial_article_revisions, job_postings CASCADE",
+    );
   } finally {
     await client.end();
   }
@@ -75,7 +77,11 @@ export async function createContentTestApp(
 export async function tokenFor(
   keys: TestKeys,
   tenant: TenantFixture,
-  permissions: string[] = ["content:read", "content:write"],
+  permissions: string[] = [
+    "content:read",
+    "content:write",
+    "content:review",
+  ],
   role: "tenant_admin" | "operator" | "viewer" = "tenant_admin",
 ): Promise<string> {
   return tenantToken(keys, {

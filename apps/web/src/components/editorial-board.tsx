@@ -1,0 +1,325 @@
+"use client";
+
+import { useCallback, useState, type FormEvent } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import type {
+  EditorialArticle,
+  ListEditorialArticlesResponse,
+  LocaleCode,
+} from "@civitas/contracts";
+import { domainLabel } from "@/lib/domain-labels";
+import { formatDateTime } from "@/lib/format";
+
+export interface EditorialBoardProps {
+  initialArticles: EditorialArticle[];
+  canWrite: boolean;
+  canReview: boolean;
+}
+
+export function EditorialBoard({
+  initialArticles,
+  canWrite,
+  canReview,
+}: EditorialBoardProps) {
+  const t = useTranslations();
+  const locale = useLocale() as LocaleCode;
+  const [articles, setArticles] = useState<EditorialArticle[]>(initialArticles);
+  const [error, setError] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [reviewNoteId, setReviewNoteId] = useState<string | null>(null);
+
+  const refresh = useCallback(async () => {
+    const response = await fetch("/api/editorial/articles", { cache: "no-store" });
+    if (!response.ok) return;
+    const body = (await response.json()) as ListEditorialArticlesResponse;
+    setArticles(body.items);
+  }, []);
+
+  async function createArticle(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setPending(true);
+    setError(null);
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    try {
+      const response = await fetch("/api/editorial/articles", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          title: data.get("title"),
+          body: data.get("body"),
+        }),
+      });
+      if (!response.ok) {
+        const payload = (await response.json().catch(() => null)) as {
+          error?: { message?: string };
+        } | null;
+        setError(payload?.error?.message ?? t("editorial.createFailed"));
+        return;
+      }
+      form.reset();
+      await refresh();
+    } catch {
+      setError(t("errors.networkTryAgain"));
+    } finally {
+      setPending(false);
+    }
+  }
+
+  async function updateArticle(
+    event: FormEvent<HTMLFormElement>,
+    article: EditorialArticle,
+  ) {
+    event.preventDefault();
+    setPending(true);
+    setError(null);
+    const data = new FormData(event.currentTarget);
+    try {
+      const response = await fetch(`/api/editorial/articles/${article.id}`, {
+        method: "PATCH",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          title: data.get("title"),
+          body: data.get("body"),
+          expectedVersion: article.version,
+        }),
+      });
+      if (!response.ok) {
+        const payload = (await response.json().catch(() => null)) as {
+          error?: { message?: string };
+        } | null;
+        setError(payload?.error?.message ?? t("editorial.updateFailed"));
+        return;
+      }
+      setEditingId(null);
+      await refresh();
+    } catch {
+      setError(t("errors.networkTryAgain"));
+    } finally {
+      setPending(false);
+    }
+  }
+
+  async function action(
+    article: EditorialArticle,
+    actionName: "submit" | "approve" | "request-changes" | "archive",
+    extra?: Record<string, unknown>,
+  ) {
+    setError(null);
+    const response = await fetch(
+      `/api/editorial/articles/${article.id}/${actionName}`,
+      {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          expectedVersion: article.version,
+          ...extra,
+        }),
+      },
+    );
+    if (!response.ok) {
+      const payload = (await response.json().catch(() => null)) as {
+        error?: { message?: string };
+      } | null;
+      setError(payload?.error?.message ?? t("editorial.actionFailed"));
+    }
+    setReviewNoteId(null);
+    await refresh();
+  }
+
+  function approveWithPublishAt(article: EditorialArticle) {
+    // Default to now; user can adjust via the publishAt field if needed
+    const publishAt = new Date().toISOString();
+    void action(article, "approve", { publishAt });
+  }
+
+  return (
+    <div className="stack">
+      {canWrite ? (
+        <form className="form" onSubmit={createArticle}>
+          <div className="row-form">
+            <label className="field grow">
+              <span>{t("fields.title")}</span>
+              <input name="title" required minLength={3} maxLength={200} />
+            </label>
+          </div>
+          <label className="field">
+            <span>{t("fields.body")}</span>
+            <textarea name="body" required minLength={3} maxLength={20000} rows={4} />
+          </label>
+          <button className="button" type="submit" disabled={pending}>
+            {pending ? t("actions.saving") : t("editorial.createDraft")}
+          </button>
+        </form>
+      ) : null}
+
+      {error ? (
+        <p className="alert" role="alert">
+          {error}
+        </p>
+      ) : null}
+
+      {articles.length === 0 ? (
+        <p className="muted">{t("editorial.emptyBoard")}</p>
+      ) : (
+        <ul className="notice-list">
+          {articles.map((article) => (
+            <li key={article.id} className="notice">
+              {editingId === article.id ? (
+                <form
+                  className="form"
+                  onSubmit={(e) => void updateArticle(e, article)}
+                >
+                  <label className="field">
+                    <span>{t("fields.title")}</span>
+                    <input
+                      name="title"
+                      required
+                      minLength={3}
+                      maxLength={200}
+                      defaultValue={article.title}
+                    />
+                  </label>
+                  <label className="field">
+                    <span>{t("fields.body")}</span>
+                    <textarea
+                      name="body"
+                      required
+                      minLength={3}
+                      maxLength={20000}
+                      rows={4}
+                      defaultValue={article.body}
+                    />
+                  </label>
+                  <div className="masthead-actions">
+                    <button className="button" type="submit" disabled={pending}>
+                      {t("actions.saving")}
+                    </button>
+                    <button
+                      className="button ghost"
+                      type="button"
+                      onClick={() => setEditingId(null)}
+                    >
+                      {t("actions.cancel")}
+                    </button>
+                  </div>
+                </form>
+              ) : (
+                <>
+                  <div className="incident-main">
+                    <strong>{article.title}</strong>
+                    <span className="badge">
+                      {domainLabel(t, "editorialStatus", article.status)}
+                    </span>
+                  </div>
+                  <p>{article.body}</p>
+                  <div className="incident-meta">
+                    <span className="muted">
+                      {t("editorial.meta", {
+                        date: formatDateTime(
+                          locale,
+                          new Date(article.createdAt),
+                          "UTC",
+                        ),
+                        version: article.version,
+                      })}
+                    </span>
+                    {article.publishAt ? (
+                      <span className="muted">
+                        {t("editorial.publishAt", {
+                          date: formatDateTime(
+                            locale,
+                            new Date(article.publishAt),
+                            "UTC",
+                          ),
+                        })}
+                      </span>
+                    ) : null}
+                  </div>
+                  <div className="masthead-actions">
+                    {canWrite && article.status === "draft" ? (
+                      <>
+                        <button
+                          className="button ghost"
+                          type="button"
+                          onClick={() => setEditingId(article.id)}
+                        >
+                          {t("actions.edit")}
+                        </button>
+                        <button
+                          className="button"
+                          type="button"
+                          onClick={() => void action(article, "submit")}
+                        >
+                          {t("editorial.submitForReview")}
+                        </button>
+                      </>
+                    ) : null}
+                    {canReview && article.status === "in_review" ? (
+                      <>
+                        <button
+                          className="button"
+                          type="button"
+                          onClick={() => approveWithPublishAt(article)}
+                        >
+                          {t("editorial.approve")}
+                        </button>
+                        <button
+                          className="button ghost"
+                          type="button"
+                          onClick={() =>
+                            setReviewNoteId(
+                              reviewNoteId === article.id ? null : article.id,
+                            )
+                          }
+                        >
+                          {t("editorial.requestChanges")}
+                        </button>
+                      </>
+                    ) : null}
+                    {canReview && article.status === "approved" ? (
+                      <button
+                        className="button ghost"
+                        type="button"
+                        onClick={() => void action(article, "archive")}
+                      >
+                        {t("actions.archive")}
+                      </button>
+                    ) : null}
+                  </div>
+                  {reviewNoteId === article.id ? (
+                    <form
+                      className="form"
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        const data = new FormData(e.currentTarget);
+                        void action(article, "request-changes", {
+                          note: data.get("note"),
+                        });
+                      }}
+                    >
+                      <label className="field">
+                        <span>{t("fields.internalNotes")}</span>
+                        <textarea
+                          name="note"
+                          required
+                          minLength={1}
+                          maxLength={2000}
+                          rows={2}
+                        />
+                      </label>
+                      <button className="button" type="submit">
+                        {t("editorial.sendChanges")}
+                      </button>
+                    </form>
+                  ) : null}
+                </>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}

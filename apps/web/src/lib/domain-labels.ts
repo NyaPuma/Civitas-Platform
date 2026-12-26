@@ -10,6 +10,11 @@ import type {
   DocumentCategory,
   EventCategory,
   EventStatus,
+  EditorialStatus,
+  JobEmploymentType,
+  JobStatus,
+  BusinessCategory,
+  BusinessStatus,
   GeometryType,
   ImportJobStatus,
   IncidentHistoryEntry,
@@ -190,6 +195,46 @@ export const eventStatusLabels = {
   archived: "events.statuses.archived",
 } as const satisfies Record<EventStatus, string>;
 
+export const editorialStatusLabels = {
+  draft: "editorial.statuses.draft",
+  in_review: "editorial.statuses.inReview",
+  approved: "editorial.statuses.approved",
+  archived: "editorial.statuses.archived",
+} as const satisfies Record<EditorialStatus, string>;
+
+export const jobStatusLabels = {
+  draft: "jobs.statuses.draft",
+  published: "jobs.statuses.published",
+  closed: "jobs.statuses.closed",
+} as const satisfies Record<JobStatus, string>;
+
+export const jobEmploymentTypeLabels = {
+  full_time: "jobs.employmentTypes.fullTime",
+  part_time: "jobs.employmentTypes.partTime",
+  contract: "jobs.employmentTypes.contract",
+  internship: "jobs.employmentTypes.internship",
+  temporary: "jobs.employmentTypes.temporary",
+} as const satisfies Record<JobEmploymentType, string>;
+
+export const businessCategoryLabels = {
+  restaurant: "directory.categories.restaurant",
+  cafe: "directory.categories.cafe",
+  retail: "directory.categories.retail",
+  repair: "directory.categories.repair",
+  construction: "directory.categories.construction",
+  professional: "directory.categories.professional",
+  health: "directory.categories.health",
+  education: "directory.categories.education",
+  transport: "directory.categories.transport",
+  other: "directory.categories.other",
+} as const satisfies Record<BusinessCategory, string>;
+
+export const businessStatusLabels = {
+  draft: "directory.statuses.draft",
+  published: "directory.statuses.published",
+  archived: "directory.statuses.archived",
+} as const satisfies Record<BusinessStatus, string>;
+
 /** Lifecycle of a participatory budget cycle. */
 export const cycleStatusLabels = {
   draft: "participation.statuses.draft",
@@ -345,6 +390,11 @@ export const domainLabels = {
   noticeStatus: noticeStatusLabels,
   eventCategory: eventCategoryLabels,
   eventStatus: eventStatusLabels,
+  editorialStatus: editorialStatusLabels,
+  jobStatus: jobStatusLabels,
+  jobEmploymentType: jobEmploymentTypeLabels,
+  businessCategory: businessCategoryLabels,
+  businessStatus: businessStatusLabels,
   cycleStatus: cycleStatusLabels,
   proposalCategory: proposalCategoryLabels,
   proposalStatus: proposalStatusLabels,

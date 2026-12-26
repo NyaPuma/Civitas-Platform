@@ -1,3 +1,4 @@
+import { randomBytes } from "node:crypto";
 import type { Pool } from "@civitas/db";
 import { SYSTEM_ACTOR_ID, withTenantTransaction } from "@civitas/db";
 import type {
@@ -9,6 +10,7 @@ import type {
   ListIncidentsQuery,
   ListIncidentsResponse,
   PublicIncidentPin,
+  PublicIncidentTracking,
   PublicReportRequest,
   PublicReportResponse,
   UpdateIncidentRequest,
@@ -25,6 +27,38 @@ export interface RequestContext extends TenantContext {
   correlationId: string;
 }
 
+/**
+ * Tracking code format (pinned): 4 groups of 4 Crockford base32 symbols
+ * (the alphabet excludes I, L, O and U), hyphen-separated. Each symbol is
+ * the low 5 bits of a fresh `crypto.randomBytes` byte, so the 16 symbols
+ * carry 80 bits of entropy; lookup normalization is case-insensitive and
+ * separator-insensitive (see `normalizeTrackingCode`).
+ */
+const TRACKING_CODE_ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+
+export function generateTrackingCode(): string {
+  const symbols = Array.from(randomBytes(16), (byte) =>
+    TRACKING_CODE_ALPHABET.charAt(byte & 31),
+  ).join("");
+  return [0, 1, 2, 3]
+    .map((group) => symbols.slice(group * 4, group * 4 + 4))
+    .join("-");
+}
+
+/** Trim, uppercase and strip separators (hyphens, whitespace, underscores). */
+export function normalizeTrackingCode(input: string): string {
+  return input.trim().toUpperCase().replace(/[\s_-]+/g, "");
+}
+
+const NORMALIZED_TRACKING_CODE_PATTERN = /^[0-9A-HJKMNP-TV-Z]{16}$/;
+
+/** Convert a normalized citizen input back to the stored grouped format. */
+function canonicalTrackingCode(input: string): string | null {
+  const normalized = normalizeTrackingCode(input);
+  if (!NORMALIZED_TRACKING_CODE_PATTERN.test(normalized)) return null;
+  return normalized.match(/.{4}/g)!.join("-");
+}
+
 interface IncidentRow {
   id: string;
   title: string;
@@ -37,6 +71,9 @@ interface IncidentRow {
   geometry_lat: number | null;
   source: Incident["source"];
   report_category: Incident["reportCategory"];
+  tracking_code: string | null;
+  also_seen_count: number;
+  sla_due_at: Date | null;
   version: number;
   occurred_at: Date;
   created_at: Date;
@@ -58,6 +95,9 @@ function mapIncident(row: IncidentRow): Incident {
         : null,
     source: row.source,
     reportCategory: row.report_category,
+    trackingCode: row.tracking_code ?? null,
+    alsoSeenCount: row.also_seen_count ?? 0,
+    slaDueAt: row.sla_due_at?.toISOString() ?? null,
     version: row.version,
     occurredAt: row.occurred_at.toISOString(),
     createdAt: row.created_at.toISOString(),
@@ -67,7 +107,8 @@ function mapIncident(row: IncidentRow): Incident {
 
 const COLUMNS = `id, title, description, type, severity, status, location,
                  ST_X(geometry) AS geometry_lon, ST_Y(geometry) AS geometry_lat,
-                 source, report_category,
+                 source, report_category, tracking_code, also_seen_count,
+                 sla_due_at,
                  version, occurred_at, created_at, updated_at`;
 
 export async function listIncidents(
@@ -348,18 +389,82 @@ export async function createPublicReport(
   tenantId: string,
   input: PublicReportRequest,
   correlationId: string,
+  options: { slaHours?: number } = {},
 ): Promise<PublicReportResponse> {
   return withTenantTransaction(
     pool,
     { tenantId, actorId: SYSTEM_ACTOR_ID },
     async (client) => {
+      // Only public-origin, recent, nearby reports with an existing citizen
+      // code can absorb a duplicate. Geography makes the 100 unit threshold
+      // metres rather than degrees on the WGS84 geometry column.
+      const duplicate = await client.query<IncidentRow>(
+        `SELECT ${COLUMNS}
+         FROM incidents
+         WHERE tenant_id = $1
+           AND source = 'public_report'
+           AND tracking_code IS NOT NULL
+           AND report_category = $2
+           AND status <> 'resolved'
+           AND created_at >= now() - interval '30 days'
+           AND ST_DWithin(
+             geometry::geography,
+             ST_SetSRID(ST_MakePoint($3::float8, $4::float8), 4326)::geography,
+             100
+           )
+         ORDER BY geometry::geography <->
+           ST_SetSRID(ST_MakePoint($3::float8, $4::float8), 4326)::geography
+         LIMIT 1`,
+        [tenantId, input.category, input.geometry.lon, input.geometry.lat],
+      );
+      const duplicateRow = duplicate.rows[0];
+      if (duplicateRow) {
+        // The merged free text is deliberately discarded. Keep the aggregate
+        // version unchanged: this is a counter update, not a staff edit.
+        const updated = await client.query<IncidentRow>(
+          `UPDATE incidents
+           SET also_seen_count = also_seen_count + 1, updated_at = now()
+           WHERE id = $1 AND tenant_id = $2
+           RETURNING ${COLUMNS}`,
+          [duplicateRow.id, tenantId],
+        );
+        const updatedRow = updated.rows[0];
+        if (!updatedRow) {
+          throw new Error("Duplicate incident update returned no row");
+        }
+        const incident = mapIncident(updatedRow);
+        if (!incident.trackingCode) {
+          throw new Error("Duplicate incident has no tracking code");
+        }
+        const event = buildIncidentEvent({
+          eventType: "operations.incident.updated",
+          tenantId,
+          actorId: SYSTEM_ACTOR_ID,
+          incident,
+          correlationId,
+          changedFields: ["alsoSeen"],
+        });
+        await client.query(
+          "INSERT INTO outbox (tenant_id, event_type, payload) VALUES ($1, $2, $3)",
+          [tenantId, event.eventType, event],
+        );
+        return {
+          reference: incident.id,
+          trackingCode: incident.trackingCode,
+          merged: true,
+        };
+      }
+
+      const trackingCode = generateTrackingCode();
+      const slaHours = options.slaHours ?? 72;
       const result = await client.query<IncidentRow>(
         `INSERT INTO incidents
            (tenant_id, title, description, type, severity, geometry,
-            source, report_category, created_by)
+            source, report_category, created_by, tracking_code, sla_due_at)
          VALUES ($1, $2, $3, 'other', 'low',
                  ST_SetSRID(ST_MakePoint($4::float8, $5::float8), 4326),
-                 'public_report', $6, $7)
+                 'public_report', $6, $7, $8,
+                 now() + ($9::float8 * interval '1 hour'))
          RETURNING ${COLUMNS}`,
         [
           tenantId,
@@ -369,6 +474,8 @@ export async function createPublicReport(
           input.geometry.lat,
           input.category,
           SYSTEM_ACTOR_ID,
+          trackingCode,
+          slaHours,
         ],
       );
       const row = result.rows[0];
@@ -394,7 +501,84 @@ export async function createPublicReport(
         "INSERT INTO outbox (tenant_id, event_type, payload) VALUES ($1, $2, $3)",
         [tenantId, event.eventType, event],
       );
-      return { reference: incident.id };
+      return { reference: incident.id, trackingCode, merged: false };
+    },
+  );
+}
+
+/**
+ * Return only the possession-proof tracking projection. The incident row and
+ * its history stay inside the tenant transaction; no geometry, free text or
+ * actor identity is included in the returned value.
+ */
+export async function getPublicTracking(
+  pool: Pool,
+  tenantId: string,
+  code: string,
+): Promise<PublicIncidentTracking> {
+  const canonicalCode = canonicalTrackingCode(code);
+  if (!canonicalCode) throw new NotFoundError("Incident not found");
+
+  return withTenantTransaction(
+    pool,
+    { tenantId, actorId: SYSTEM_ACTOR_ID },
+    async (client) => {
+      const result = await client.query<IncidentRow>(
+        `SELECT ${COLUMNS}
+         FROM incidents
+         WHERE tenant_id = $1
+           AND tracking_code = $2
+           AND source = 'public_report'`,
+        [tenantId, canonicalCode],
+      );
+      const row = result.rows[0];
+      if (!row || !row.report_category) {
+        throw new NotFoundError("Incident not found");
+      }
+      const incident = mapIncident(row);
+      const historyResult = await client.query<{
+        action: IncidentHistoryEntry["action"];
+        to_status: IncidentHistoryEntry["toStatus"];
+        occurred_at: Date;
+      }>(
+        `SELECT action, to_status, occurred_at
+         FROM incident_history
+         WHERE tenant_id = $1 AND incident_id = $2
+         ORDER BY occurred_at ASC, id ASC`,
+        [tenantId, incident.id],
+      );
+      const created = historyResult.rows.find(
+        (entry) => entry.action === "created",
+      );
+      if (!created) throw new NotFoundError("Incident not found");
+      const accepted = historyResult.rows.find(
+        (entry) =>
+          entry.action === "status_changed" && entry.to_status === "active",
+      );
+      const resolved = historyResult.rows.find(
+        (entry) =>
+          entry.action === "status_changed" && entry.to_status === "resolved",
+      );
+      const submittedAt = created.occurred_at.toISOString();
+      const acceptedAt = accepted?.occurred_at.toISOString() ?? null;
+      const resolvedAt = resolved?.occurred_at.toISOString() ?? null;
+      const timeline: PublicIncidentTracking["timeline"] = [
+        { status: "submitted", at: submittedAt },
+        ...(acceptedAt ? [{ status: "accepted" as const, at: acceptedAt }] : []),
+        ...(resolvedAt
+          ? [{ status: "resolved" as const, at: resolvedAt }]
+          : []),
+      ];
+      return {
+        category: row.report_category,
+        status: incident.status,
+        submittedAt,
+        acceptedAt,
+        resolvedAt,
+        alsoSeenCount: incident.alsoSeenCount,
+        slaDueAt: incident.slaDueAt,
+        timeline,
+      };
     },
   );
 }

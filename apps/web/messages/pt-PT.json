@@ -45,7 +45,14 @@
     "internalNotes": "Notas internas (nunca públicas)",
     "startsAt": "Início",
     "endsAt": "Fim",
-    "placeLabel": "Local"
+    "placeLabel": "Local",
+    "department": "Departamento",
+    "description": "Descrição",
+    "requirements": "Requisitos",
+    "employmentType": "Tipo de contrato",
+    "applicationDeadline": "Prazo de candidatura",
+    "parish": "Freguesia",
+    "phone": "Telefone"
   },
   "actions": {
     "saving": "A guardar…",
@@ -62,7 +69,9 @@
     "activate": "Ativar",
     "deactivate": "Desativar",
     "suspend": "Suspender",
-    "reactivate": "Reativar"
+    "reactivate": "Reativar",
+    "edit": "Editar",
+    "cancel": "Cancelar"
   },
   "realtime": {
     "connected": "Atualizações em tempo real ligadas",
@@ -99,7 +108,13 @@
     "services": "Serviços",
     "participation": "Participação",
     "assemblies": "Assembleias",
-    "assembliesManage": "Gerir assembleias"
+    "assembliesManage": "Gerir assembleias",
+    "editorial": "Editorial",
+    "news": "Notícias",
+    "jobs": "Empregos",
+    "careers": "Carreiras",
+    "directory": "Diretório",
+    "suppliers": "Fornecedores"
   },
   "home": {
     "unknownMunicipalityHint": "Este endereço não está associado a um município. Verifique o URL ou contacte o administrador municipal.",
@@ -187,7 +202,17 @@
       "other": "Outro"
     },
     "pointMapLabel": "Mapa para escolher a localização do incidente",
-    "clearPoint": "Limpar ponto"
+    "clearPoint": "Limpar ponto",
+    "trackingCode": "Código de acompanhamento",
+    "alsoReported": "+{count} também reportado(s)",
+    "slaDue": "Prazo de resposta: {date} UTC",
+    "overdue": "Prazo de resposta excedido",
+    "trackingNotFound": "Comunicação não encontrada",
+    "trackingSteps": {
+      "submitted": "Submetida",
+      "accepted": "Aceite",
+      "resolved": "Resolvida"
+    }
   },
   "resources": {
     "title": "Recursos",
@@ -648,7 +673,9 @@
     "moderationLabel": "Moderação",
     "moderationNote": "Análise dos serviços antes da publicação",
     "privacyLabel": "Dados pessoais",
-    "privacyNote": "Nenhum recolhido"
+    "privacyNote": "Nenhum recolhido",
+    "trackLink": "Acompanhar esta comunicação",
+    "mergedBody": "A sua comunicação foi adicionada a uma comunicação existente. Referência: {reference}."
   },
   "services": {
     "title": "Serviços municipais",
@@ -916,5 +943,120 @@
       "decided": "Decidido",
       "withdrawn": "Retirado"
     }
+  },
+  "editorial": {
+    "title": "Editorial",
+    "signInToManage": "Inicie sessão para gerir artigos editoriais.",
+    "boardTitle": "Artigos editoriais",
+    "boardBody": "Os rascunhos e artigos em revisão são privados. Apenas artigos aprovados cuja data de publicação já passou aparecem na página pública de notícias.",
+    "meta": "{date} UTC · v{version}",
+    "publishAt": "Publicar em {date} UTC",
+    "createFailed": "Não foi possível criar o artigo",
+    "updateFailed": "Não foi possível atualizar o artigo",
+    "actionFailed": "Não foi possível completar a ação",
+    "createDraft": "Criar rascunho",
+    "emptyBoard": "Ainda não existem artigos editoriais neste município.",
+    "submitForReview": "Submeter para revisão",
+    "approve": "Aprovar",
+    "requestChanges": "Pedir alterações",
+    "sendChanges": "Enviar pedido de alterações",
+    "statuses": {
+      "draft": "Rascunho",
+      "inReview": "Em revisão",
+      "approved": "Aprovado",
+      "archived": "Arquivado"
+    }
+  },
+  "news": {
+    "title": "Notícias municipais",
+    "body": "Notícias e comunicados oficiais publicados por este município.",
+    "emptyTitle": "Sem notícias publicadas",
+    "emptyBody": "Não há artigos publicados para este município de momento.",
+    "readMore": "Ler mais",
+    "backToList": "Voltar às notícias"
+  },
+  "jobs": {
+    "title": "Ofertas de emprego",
+    "signInToManage": "Inicie sessão para gerir ofertas de emprego.",
+    "boardTitle": "Ofertas de emprego",
+    "boardBody": "Os rascunhos são privados. Apenas as vagas publicadas com prazo de candidatura futuro aparecem na página pública de carreiras.",
+    "meta": "{date} UTC · v{version}",
+    "deadline": "Candidatar até {date} UTC",
+    "createFailed": "Não foi possível criar a oferta de emprego",
+    "updateFailed": "Não foi possível atualizar a oferta de emprego",
+    "actionFailed": "Não foi possível completar a ação",
+    "createDraft": "Criar rascunho",
+    "emptyBoard": "Ainda não existem ofertas de emprego neste município.",
+    "closePosition": "Encerrar vaga",
+    "statuses": {
+      "draft": "Rascunho",
+      "published": "Publicado",
+      "closed": "Encerrado"
+    },
+    "employmentTypes": {
+      "fullTime": "Tempo inteiro",
+      "partTime": "Meio tempo",
+      "contract": "Contrato",
+      "internship": "Estágio",
+      "temporary": "Temporário"
+    }
+  },
+  "careers": {
+    "title": "Carreiras",
+    "body": "Oportunidades de emprego publicadas por este município.",
+    "emptyTitle": "Sem vagas abertas",
+    "emptyBody": "Não há vagas abertas para este município de momento.",
+    "viewDetails": "Ver detalhes",
+    "backToList": "Voltar às carreiras",
+    "location": "Local: {location}",
+    "deadline": "Candidatar até {date} UTC",
+    "deadlineLabel": "Prazo de candidatura",
+    "descriptionHeading": "Sobre a função",
+    "requirementsHeading": "Requisitos"
+  },
+  "directory": {
+    "title": "Diretório de negócios",
+    "signInToManage": "Inicie sessão para gerir o diretório de negócios.",
+    "boardTitle": "Diretório de negócios",
+    "boardBody": "Os rascunhos são privados. Apenas os anúncios publicados aparecem na página pública de fornecedores.",
+    "createFailed": "Não foi possível criar o anúncio",
+    "updateFailed": "Não foi possível atualizar o anúncio",
+    "actionFailed": "Não foi possível completar a ação",
+    "createDraft": "Criar rascunho",
+    "emptyBoard": "Ainda não existem anúncios neste município.",
+    "searchLabel": "Pesquisar",
+    "searchPlaceholder": "Pesquisar por nome ou descrição…",
+    "searchButton": "Pesquisar",
+    "clearFilters": "Limpar filtros",
+    "allCategories": "Todas as categorias",
+    "allParishes": "Todas as freguesias",
+    "noResults": "Nenhum anúncio corresponde à sua pesquisa.",
+    "visitWebsite": "Visitar sítio web",
+    "viewDetails": "Ver detalhes",
+    "categories": {
+      "restaurant": "Restauração",
+      "cafe": "Café",
+      "retail": "Comércio",
+      "repair": "Reparação e manutenção",
+      "construction": "Construção",
+      "professional": "Serviços profissionais",
+      "health": "Saúde",
+      "education": "Educação",
+      "transport": "Transporte",
+      "other": "Outro"
+    },
+    "statuses": {
+      "draft": "Rascunho",
+      "published": "Publicado",
+      "archived": "Arquivado"
+    }
+  },
+  "suppliers": {
+    "title": "Fornecedores e serviços locais",
+    "body": "Encontre e contacte empresas e fornecedores de serviços neste município.",
+    "emptyTitle": "Nenhum anúncio encontrado",
+    "emptyBody": "Nenhum negócio corresponde aos seus critérios de pesquisa.",
+    "backToList": "Voltar ao diretório",
+    "aboutHeading": "Sobre"
   }
 }

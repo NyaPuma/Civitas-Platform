@@ -45,7 +45,14 @@
     "internalNotes": "內部備註（絕不對外公開）",
     "startsAt": "開始",
     "endsAt": "結束",
-    "placeLabel": "地點"
+    "placeLabel": "地點",
+    "department": "Department",
+    "description": "Description",
+    "requirements": "Requirements",
+    "employmentType": "Employment type",
+    "applicationDeadline": "Application deadline",
+    "parish": "Parish",
+    "phone": "Phone"
   },
   "actions": {
     "saving": "儲存中…",
@@ -62,7 +69,9 @@
     "activate": "啟用",
     "deactivate": "停用",
     "suspend": "暫停",
-    "reactivate": "重新啟用"
+    "reactivate": "重新啟用",
+    "edit": "Edit",
+    "cancel": "Cancel"
   },
   "realtime": {
     "connected": "即時更新已連線",
@@ -99,7 +108,13 @@
     "services": "服務",
     "participation": "參與",
     "assemblies": "會議",
-    "assembliesManage": "管理會議"
+    "assembliesManage": "管理會議",
+    "editorial": "Editorial",
+    "news": "News",
+    "jobs": "Jobs",
+    "careers": "Careers",
+    "directory": "Directory",
+    "suppliers": "Suppliers"
   },
   "home": {
     "unknownMunicipalityHint": "此網址未連結至任何市鎮。請檢查 URL 或聯絡您的市政管理員。",
@@ -187,7 +202,17 @@
       "other": "其他"
     },
     "pointMapLabel": "用於選擇事件位置的地圖",
-    "clearPoint": "清除點位"
+    "clearPoint": "清除點位",
+    "trackingCode": "追蹤代碼",
+    "alsoReported": "+{count}件也已回報",
+    "slaDue": "回應目標: {date} UTC",
+    "overdue": "回應目標已過期",
+    "trackingNotFound": "找不到回報",
+    "trackingSteps": {
+      "submitted": "已提交",
+      "accepted": "已接受",
+      "resolved": "已解決"
+    }
   },
   "resources": {
     "title": "資源",
@@ -648,7 +673,9 @@
     "moderationLabel": "審核",
     "moderationNote": "發布前由人員審核",
     "privacyLabel": "個人資料",
-    "privacyNote": "不收集"
+    "privacyNote": "不收集",
+    "trackLink": "追蹤此回報",
+    "mergedBody": "您的回報已新增至現有回報。參考: {reference}。"
   },
   "services": {
     "title": "市政服務",
@@ -916,5 +943,120 @@
       "decided": "已決定",
       "withdrawn": "已撤回"
     }
+  },
+  "editorial": {
+    "title": "Editorial",
+    "signInToManage": "Sign in to manage editorial articles.",
+    "boardTitle": "Editorial articles",
+    "boardBody": "Drafts and in-review articles are private. Only approved articles whose publish date has passed appear on the public news page.",
+    "meta": "{date} UTC · v{version}",
+    "publishAt": "Publish at {date} UTC",
+    "createFailed": "Could not create the article",
+    "updateFailed": "Could not update the article",
+    "actionFailed": "Could not complete the action",
+    "createDraft": "Create draft",
+    "emptyBoard": "No editorial articles yet for this municipality.",
+    "submitForReview": "Submit for review",
+    "approve": "Approve",
+    "requestChanges": "Request changes",
+    "sendChanges": "Send change request",
+    "statuses": {
+      "draft": "Draft",
+      "inReview": "In review",
+      "approved": "Approved",
+      "archived": "Archived"
+    }
+  },
+  "news": {
+    "title": "Municipal news",
+    "body": "Official news and comunicados published by this municipality.",
+    "emptyTitle": "No news published",
+    "emptyBody": "There are no published articles for this municipality right now.",
+    "readMore": "Read more",
+    "backToList": "Back to news"
+  },
+  "jobs": {
+    "title": "Job postings",
+    "signInToManage": "Sign in to manage job postings.",
+    "boardTitle": "Job postings",
+    "boardBody": "Drafts are private. Only published positions with a future application deadline appear on the public careers page.",
+    "meta": "{date} UTC · v{version}",
+    "deadline": "Apply by {date} UTC",
+    "createFailed": "Could not create the job posting",
+    "updateFailed": "Could not update the job posting",
+    "actionFailed": "Could not complete the action",
+    "createDraft": "Create draft",
+    "emptyBoard": "No job postings yet for this municipality.",
+    "closePosition": "Close position",
+    "statuses": {
+      "draft": "Draft",
+      "published": "Published",
+      "closed": "Closed"
+    },
+    "employmentTypes": {
+      "fullTime": "Full time",
+      "partTime": "Part time",
+      "contract": "Contract",
+      "internship": "Internship",
+      "temporary": "Temporary"
+    }
+  },
+  "careers": {
+    "title": "Careers",
+    "body": "Employment opportunities published by this municipality.",
+    "emptyTitle": "No open positions",
+    "emptyBody": "There are no open positions for this municipality right now.",
+    "viewDetails": "View details",
+    "backToList": "Back to careers",
+    "location": "Location: {location}",
+    "deadline": "Apply by {date} UTC",
+    "deadlineLabel": "Application deadline",
+    "descriptionHeading": "About the role",
+    "requirementsHeading": "Requirements"
+  },
+  "directory": {
+    "title": "Business directory",
+    "signInToManage": "Sign in to manage the business directory.",
+    "boardTitle": "Business directory",
+    "boardBody": "Drafts are private. Only published listings appear on the public suppliers page.",
+    "createFailed": "Could not create the listing",
+    "updateFailed": "Could not update the listing",
+    "actionFailed": "Could not complete the action",
+    "createDraft": "Create draft",
+    "emptyBoard": "No business listings yet for this municipality.",
+    "searchLabel": "Search",
+    "searchPlaceholder": "Search by name or description…",
+    "searchButton": "Search",
+    "clearFilters": "Clear filters",
+    "allCategories": "All categories",
+    "allParishes": "All parishes",
+    "noResults": "No listings match your search.",
+    "visitWebsite": "Visit website",
+    "viewDetails": "View details",
+    "categories": {
+      "restaurant": "Restaurant",
+      "cafe": "Cafe",
+      "retail": "Retail",
+      "repair": "Repair & maintenance",
+      "construction": "Construction",
+      "professional": "Professional services",
+      "health": "Health",
+      "education": "Education",
+      "transport": "Transport",
+      "other": "Other"
+    },
+    "statuses": {
+      "draft": "Draft",
+      "published": "Published",
+      "archived": "Archived"
+    }
+  },
+  "suppliers": {
+    "title": "Local suppliers & services",
+    "body": "Find and contact local businesses and service providers in this municipality.",
+    "emptyTitle": "No listings found",
+    "emptyBody": "No businesses match your search criteria.",
+    "backToList": "Back to directory",
+    "aboutHeading": "About"
   }
 }

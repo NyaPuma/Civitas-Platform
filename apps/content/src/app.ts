@@ -11,6 +11,8 @@ import { createHostResolver, type TenantResolver } from "@civitas/tenancy";
 import type { ContentConfig } from "./config.ts";
 import { registerNoticeRoutes } from "./routes/notices.ts";
 import { registerEventRoutes } from "./routes/events.ts";
+import { registerEditorialRoutes } from "./routes/editorial.ts";
+import { registerJobRoutes } from "./routes/jobs.ts";
 import { registerPublicRoutes } from "./routes/public.ts";
 
 export interface ContentAppOptions {
@@ -77,6 +79,8 @@ export async function buildContentApp(
 
   registerNoticeRoutes(app, { pool, verifyToken });
   registerEventRoutes(app, { pool, verifyToken });
+  registerEditorialRoutes(app, { pool, verifyToken });
+  registerJobRoutes(app, { pool, verifyToken });
   registerPublicRoutes(app, {
     pool,
     resolveTenant: options.resolveTenant ?? createHostResolver(config.identityUrl),

@@ -45,7 +45,14 @@
     "internalNotes": "Interne bilješke (nikad javne)",
     "startsAt": "Početak",
     "endsAt": "Kraj",
-    "placeLabel": "Mjesto"
+    "placeLabel": "Mjesto",
+    "department": "Department",
+    "description": "Description",
+    "requirements": "Requirements",
+    "employmentType": "Employment type",
+    "applicationDeadline": "Application deadline",
+    "parish": "Parish",
+    "phone": "Phone"
   },
   "actions": {
     "saving": "Spremanje…",
@@ -62,7 +69,9 @@
     "activate": "Aktiviraj",
     "deactivate": "Deaktiviraj",
     "suspend": "Suspendiraj",
-    "reactivate": "Ponovno aktiviraj"
+    "reactivate": "Ponovno aktiviraj",
+    "edit": "Edit",
+    "cancel": "Cancel"
   },
   "realtime": {
     "connected": "Veza s ažuriranjima uživo uspostavljena",
@@ -99,7 +108,13 @@
     "services": "Usluge",
     "participation": "Sudjelovanje",
     "assemblies": "Sjednice",
-    "assembliesManage": "Upravljaj sjednicama"
+    "assembliesManage": "Upravljaj sjednicama",
+    "editorial": "Editorial",
+    "news": "News",
+    "jobs": "Jobs",
+    "careers": "Careers",
+    "directory": "Directory",
+    "suppliers": "Suppliers"
   },
   "home": {
     "unknownMunicipalityHint": "Ova adresa nije povezana s općinom. Provjerite URL ili kontaktirajte općinskog administratora.",
@@ -187,7 +202,17 @@
       "other": "Ostalo"
     },
     "pointMapLabel": "Karta za odabir lokacije incidenta",
-    "clearPoint": "Očisti točku"
+    "clearPoint": "Očisti točku",
+    "trackingCode": "Kod za praćenje",
+    "alsoReported": "+{count} također prijavljeno",
+    "slaDue": "Ciljani rok za odgovor: {date} UTC",
+    "overdue": "Ciljani rok za odgovor je istekao",
+    "trackingNotFound": "Prijava nije pronađena",
+    "trackingSteps": {
+      "submitted": "Poslano",
+      "accepted": "Prihvaćeno",
+      "resolved": "Riješeno"
+    }
   },
   "resources": {
     "title": "Resursi",
@@ -648,7 +673,9 @@
     "moderationLabel": "Moderacija",
     "moderationNote": "Pregled osoblja prije objave",
     "privacyLabel": "Osobni podaci",
-    "privacyNote": "Ništa nije prikupljeno"
+    "privacyNote": "Ništa nije prikupljeno",
+    "trackLink": "Pratite ovu prijavu",
+    "mergedBody": "Vaša prijava je dodana postojećoj prijavi. Referenca: {reference}."
   },
   "services": {
     "title": "Općinske usluge",
@@ -916,5 +943,120 @@
       "decided": "Odlučeno",
       "withdrawn": "Povucen"
     }
+  },
+  "editorial": {
+    "title": "Editorial",
+    "signInToManage": "Sign in to manage editorial articles.",
+    "boardTitle": "Editorial articles",
+    "boardBody": "Drafts and in-review articles are private. Only approved articles whose publish date has passed appear on the public news page.",
+    "meta": "{date} UTC · v{version}",
+    "publishAt": "Publish at {date} UTC",
+    "createFailed": "Could not create the article",
+    "updateFailed": "Could not update the article",
+    "actionFailed": "Could not complete the action",
+    "createDraft": "Create draft",
+    "emptyBoard": "No editorial articles yet for this municipality.",
+    "submitForReview": "Submit for review",
+    "approve": "Approve",
+    "requestChanges": "Request changes",
+    "sendChanges": "Send change request",
+    "statuses": {
+      "draft": "Draft",
+      "inReview": "In review",
+      "approved": "Approved",
+      "archived": "Archived"
+    }
+  },
+  "news": {
+    "title": "Municipal news",
+    "body": "Official news and comunicados published by this municipality.",
+    "emptyTitle": "No news published",
+    "emptyBody": "There are no published articles for this municipality right now.",
+    "readMore": "Read more",
+    "backToList": "Back to news"
+  },
+  "jobs": {
+    "title": "Job postings",
+    "signInToManage": "Sign in to manage job postings.",
+    "boardTitle": "Job postings",
+    "boardBody": "Drafts are private. Only published positions with a future application deadline appear on the public careers page.",
+    "meta": "{date} UTC · v{version}",
+    "deadline": "Apply by {date} UTC",
+    "createFailed": "Could not create the job posting",
+    "updateFailed": "Could not update the job posting",
+    "actionFailed": "Could not complete the action",
+    "createDraft": "Create draft",
+    "emptyBoard": "No job postings yet for this municipality.",
+    "closePosition": "Close position",
+    "statuses": {
+      "draft": "Draft",
+      "published": "Published",
+      "closed": "Closed"
+    },
+    "employmentTypes": {
+      "fullTime": "Full time",
+      "partTime": "Part time",
+      "contract": "Contract",
+      "internship": "Internship",
+      "temporary": "Temporary"
+    }
+  },
+  "careers": {
+    "title": "Careers",
+    "body": "Employment opportunities published by this municipality.",
+    "emptyTitle": "No open positions",
+    "emptyBody": "There are no open positions for this municipality right now.",
+    "viewDetails": "View details",
+    "backToList": "Back to careers",
+    "location": "Location: {location}",
+    "deadline": "Apply by {date} UTC",
+    "deadlineLabel": "Application deadline",
+    "descriptionHeading": "About the role",
+    "requirementsHeading": "Requirements"
+  },
+  "directory": {
+    "title": "Business directory",
+    "signInToManage": "Sign in to manage the business directory.",
+    "boardTitle": "Business directory",
+    "boardBody": "Drafts are private. Only published listings appear on the public suppliers page.",
+    "createFailed": "Could not create the listing",
+    "updateFailed": "Could not update the listing",
+    "actionFailed": "Could not complete the action",
+    "createDraft": "Create draft",
+    "emptyBoard": "No business listings yet for this municipality.",
+    "searchLabel": "Search",
+    "searchPlaceholder": "Search by name or description…",
+    "searchButton": "Search",
+    "clearFilters": "Clear filters",
+    "allCategories": "All categories",
+    "allParishes": "All parishes",
+    "noResults": "No listings match your search.",
+    "visitWebsite": "Visit website",
+    "viewDetails": "View details",
+    "categories": {
+      "restaurant": "Restaurant",
+      "cafe": "Cafe",
+      "retail": "Retail",
+      "repair": "Repair & maintenance",
+      "construction": "Construction",
+      "professional": "Professional services",
+      "health": "Health",
+      "education": "Education",
+      "transport": "Transport",
+      "other": "Other"
+    },
+    "statuses": {
+      "draft": "Draft",
+      "published": "Published",
+      "archived": "Archived"
+    }
+  },
+  "suppliers": {
+    "title": "Local suppliers & services",
+    "body": "Find and contact local businesses and service providers in this municipality.",
+    "emptyTitle": "No listings found",
+    "emptyBody": "No businesses match your search criteria.",
+    "backToList": "Back to directory",
+    "aboutHeading": "About"
   }
 }

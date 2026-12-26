@@ -13,6 +13,7 @@ import { createHostResolver, type TenantResolver } from "@civitas/tenancy";
 import { registerLayerRoutes } from "./routes/layers.ts";
 import { registerPublicRoutes } from "./routes/public.ts";
 import { registerSupportPointRoutes } from "./routes/support-points.ts";
+import { registerBusinessListingRoutes } from "./routes/business-listings.ts";
 import { registerRiskRoutes } from "./routes/risks.ts";
 import { registerImportRoutes } from "./routes/imports.ts";
 import { registerTerritorialRoutes } from "./routes/territorial.ts";
@@ -100,6 +101,7 @@ export async function buildGeospatialApp(
   });
   registerLayerRoutes(app, { pool, verifyToken, tileCache, bulkhead });
   registerSupportPointRoutes(app, { pool, verifyToken });
+  registerBusinessListingRoutes(app, { pool, verifyToken });
   registerRiskRoutes(app, { pool, verifyToken });
   registerTerritorialRoutes(app, { pool, verifyToken });
   registerPublicRoutes(app, {

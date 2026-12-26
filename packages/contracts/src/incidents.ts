@@ -98,8 +98,51 @@ export type PublicReportRequest = z.infer<typeof publicReportRequestSchema>;
 
 export const publicReportResponseSchema = z.object({
   reference: z.string().uuid(),
+  trackingCode: z.string(),
+  merged: z.boolean(),
 });
 export type PublicReportResponse = z.infer<typeof publicReportResponseSchema>;
+
+/**
+ * One step of the public tracking timeline. Steps are named for citizens
+ * (submitted, accepted, resolved), not with the internal incident
+ * statuses, and only steps that occurred are listed.
+ */
+export const publicIncidentTrackingTimelineStepSchema = z.object({
+  status: z.enum(["submitted", "accepted", "resolved"]),
+  at: z.string(),
+});
+export type PublicIncidentTrackingTimelineStep = z.infer<
+  typeof publicIncidentTrackingTimelineStepSchema
+>;
+
+/**
+ * Sanitized public tracking projection for whoever holds the report's
+ * tracking code: category, status, timestamps, also-reported count and
+ * SLA date only - never geometry, free text, or actor ids. Unknown and
+ * malformed codes answer the same generic 404 at the route.
+ */
+export const publicIncidentTrackingSchema = z.object({
+  category: z.enum(REPORT_CATEGORIES),
+  status: z.enum(INCIDENT_STATUSES),
+  submittedAt: z.string(),
+  acceptedAt: z.string().nullable(),
+  resolvedAt: z.string().nullable(),
+  alsoSeenCount: z.number().int().min(0),
+  slaDueAt: z.string().nullable(),
+  timeline: z.array(publicIncidentTrackingTimelineStepSchema),
+});
+export type PublicIncidentTracking = z.infer<
+  typeof publicIncidentTrackingSchema
+>;
+
+/** Single-object response: the tracking projection is returned unwrapped,
+ * like a single incident, not in an `items` list like the public pins. */
+export const publicIncidentTrackingResponseSchema =
+  publicIncidentTrackingSchema;
+export type PublicIncidentTrackingResponse = z.infer<
+  typeof publicIncidentTrackingResponseSchema
+>;
 
 export const publicIncidentPinsResponseSchema = z.object({
   items: z.array(publicIncidentPinSchema),
@@ -120,6 +163,10 @@ export const incidentSchema = z.object({
   source: z.enum(INCIDENT_SOURCES),
   // Canonical citizen-report category (e.g. "pothole"); null for staff incidents.
   reportCategory: z.enum(REPORT_CATEGORIES).nullable(),
+  // Citizen-facing tracking code; null for staff-created incidents.
+  trackingCode: z.string().nullable(),
+  alsoSeenCount: z.number().int().min(0),
+  slaDueAt: z.string().nullable(),
   version: z.number().int().positive(),
   occurredAt: z.string(),
   createdAt: z.string(),
