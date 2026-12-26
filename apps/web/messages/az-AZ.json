@@ -187,7 +187,17 @@
       "other": "Digər"
     },
     "pointMapLabel": "Hadisə yerini seçmək üçün xəritə",
-    "clearPoint": "Nöqtəni təmizlə"
+    "clearPoint": "Nöqtəni təmizlə",
+    "trackingCode": "İzləmə kodu",
+    "alsoReported": "+{count} digər hesabat da bildirildi",
+    "slaDue": "Cavab hədəfi: {date} UTC",
+    "overdue": "Cavab hədəfi keçdi",
+    "trackingNotFound": "Hesabat tapılmadı",
+    "trackingSteps": {
+      "submitted": "Göndərilib",
+      "accepted": "Qabul edilib",
+      "resolved": "Həll edilib"
+    }
   },
   "resources": {
     "title": "Resurslar",
@@ -648,7 +658,9 @@
     "moderationLabel": "Moderasiya",
     "moderationNote": "Dərc etməzdən əvvəl əməkdaşlar yoxlayır",
     "privacyLabel": "Şəxsi məlumatlar",
-    "privacyNote": "Heç bir məlumat toplanmır"
+    "privacyNote": "Heç bir məlumat toplanmır",
+    "trackLink": "Bu hesabatı izlə",
+    "mergedBody": "Hesabatınız mövcud hesabata əlavə edildi. İstinad: {reference}."
   },
   "services": {
     "title": "Bələdiyyə xidmətləri",

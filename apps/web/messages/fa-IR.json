@@ -187,7 +187,17 @@
       "other": "سایر"
     },
     "pointMapLabel": "نقشه برای انتخاب محل حادثه",
-    "clearPoint": "پاک کردن نقطه"
+    "clearPoint": "پاک کردن نقطه",
+    "trackingCode": "کد پیگیری",
+    "alsoReported": "+{count} گزارش دیگر نیز ثبت شد",
+    "slaDue": "هدف زمانی پاسخ: {date} UTC",
+    "overdue": "هدف زمانی پاسخ گذشت",
+    "trackingNotFound": "گزارش یافت نشد",
+    "trackingSteps": {
+      "submitted": "ارسال‌شده",
+      "accepted": "پذیرفته‌شده",
+      "resolved": "حل‌شده"
+    }
   },
   "resources": {
     "title": "منابع",
@@ -648,7 +658,9 @@
     "moderationLabel": "نظارت",
     "moderationNote": "بررسی کارکنان پیش از انتشار",
     "privacyLabel": "اطلاعات شخصی",
-    "privacyNote": "هیچ داده‌ای جمع‌آوری نمی‌شود"
+    "privacyNote": "هیچ داده‌ای جمع‌آوری نمی‌شود",
+    "trackLink": "پیگیری این گزارش",
+    "mergedBody": "گزارش شما به یک گزارش موجود اضافه شد. مرجع: {reference}."
   },
   "services": {
     "title": "خدمات شهرداری",

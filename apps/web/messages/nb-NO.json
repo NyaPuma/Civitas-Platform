@@ -187,7 +187,17 @@
       "other": "Annet"
     },
     "pointMapLabel": "Kart for å velge hendelsens plassering",
-    "clearPoint": "Fjern punkt"
+    "clearPoint": "Fjern punkt",
+    "trackingCode": "Sporingskode",
+    "alsoReported": "+{count} også meldt",
+    "slaDue": "Mål for svartid: {date} UTC",
+    "overdue": "Målet for svartid er overskredet",
+    "trackingNotFound": "Rapporten ble ikke funnet",
+    "trackingSteps": {
+      "submitted": "Sendt inn",
+      "accepted": "Akseptert",
+      "resolved": "Løst"
+    }
   },
   "resources": {
     "title": "Ressurser",
@@ -648,7 +658,9 @@
     "moderationLabel": "Moderering",
     "moderationNote": "Ansattes gjennomgang før publisering",
     "privacyLabel": "Personopplysninger",
-    "privacyNote": "Ingen opplysninger samles inn"
+    "privacyNote": "Ingen opplysninger samles inn",
+    "trackLink": "Følg denne rapporten",
+    "mergedBody": "Rapporten din ble lagt til en eksisterende rapport. Referanse: {reference}."
   },
   "services": {
     "title": "Kommunale tjenester",

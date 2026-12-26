@@ -187,7 +187,17 @@
       "other": "Іншае"
     },
     "pointMapLabel": "Карта для выбару месца інцыдэнту",
-    "clearPoint": "Ачысціць пункт"
+    "clearPoint": "Ачысціць пункт",
+    "trackingCode": "Код адсочвання",
+    "alsoReported": "+{count} таксама паведамлена",
+    "slaDue": "Цэлавы тэрмін адказу: {date} UTC",
+    "overdue": "Цэлавы тэрмін адказу мінуў",
+    "trackingNotFound": "Паведамленне не знойдзена",
+    "trackingSteps": {
+      "submitted": "Адпраўлена",
+      "accepted": "Прынята",
+      "resolved": "Вырашана"
+    }
   },
   "resources": {
     "title": "Рэсурсы",
@@ -648,7 +658,9 @@
     "moderationLabel": "Мадэрацыя",
     "moderationNote": "Праверка супрацоўнікамі перад публікацыяй",
     "privacyLabel": "Асабістыя даныя",
-    "privacyNote": "Нічога не збіраецца"
+    "privacyNote": "Нічога не збіраецца",
+    "trackLink": "Адсочыць гэтае паведамленне",
+    "mergedBody": "Ваша паведамленне было дададзена да існуючага паведамлення. Рэферэнцыя: {reference}."
   },
   "services": {
     "title": "Муніцыпальныя паслугі",

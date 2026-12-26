@@ -187,7 +187,17 @@
       "other": "Other"
     },
     "pointMapLabel": "Map for choosing the incident location",
-    "clearPoint": "Clear point"
+    "clearPoint": "Clear point",
+    "trackingCode": "Tracking code",
+    "alsoReported": "+{count} also reported",
+    "slaDue": "Response target: {date} UTC",
+    "overdue": "Response target passed",
+    "trackingNotFound": "Report not found",
+    "trackingSteps": {
+      "submitted": "Submitted",
+      "accepted": "Accepted",
+      "resolved": "Resolved"
+    }
   },
   "resources": {
     "title": "Resources",
@@ -648,7 +658,9 @@
     "moderationLabel": "Moderation",
     "moderationNote": "Staff review before publication",
     "privacyLabel": "Personal data",
-    "privacyNote": "None collected"
+    "privacyNote": "None collected",
+    "trackLink": "Track this report",
+    "mergedBody": "Your report was added to an existing report. Reference: {reference}."
   },
   "services": {
     "title": "Municipal services",

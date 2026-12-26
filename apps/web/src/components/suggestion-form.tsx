@@ -1,10 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import {
   REPORT_CATEGORIES,
   publicReportResponseSchema,
+  type PublicReportResponse,
   type ReportCategory,
 } from "@civitas/contracts";
 import { domainLabel } from "@/lib/domain-labels";
@@ -27,7 +29,7 @@ export function SuggestionForm({ basemap }: SuggestionFormProps) {
   const [text, setText] = useState("");
   const [honeypot, setHoneypot] = useState("");
   const [pending, setPending] = useState(false);
-  const [reference, setReference] = useState<string | null>(null);
+  const [receipt, setReceipt] = useState<PublicReportResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -61,7 +63,7 @@ export function SuggestionForm({ basemap }: SuggestionFormProps) {
         setError(t("suggest.failed"));
         return;
       }
-      setReference(parsed.data.reference);
+      setReceipt(parsed.data);
       setCategory("");
       setText("");
       setPoint(null);
@@ -132,14 +134,32 @@ export function SuggestionForm({ basemap }: SuggestionFormProps) {
         </p>
       ) : null}
 
-      {reference ? (
+      {receipt ? (
         <div
           className="card report-receipt"
           role="status"
-          data-report-reference={reference}
+          data-report-reference={receipt.reference}
+          data-tracking-code={receipt.trackingCode}
+          data-merged={receipt.merged}
         >
           <h2>{t("suggest.successTitle")}</h2>
-          <p>{t("suggest.successBody", { reference })}</p>
+          <p>
+            {receipt.merged
+              ? t("suggest.mergedBody", { reference: receipt.reference })
+              : t("suggest.successBody", { reference: receipt.reference })}
+          </p>
+          <p>
+            <span className="muted">{t("incidents.trackingCode")}</span>{" "}
+            <code className="tracking-code" dir="ltr">
+              {receipt.trackingCode}
+            </code>
+          </p>
+          <Link
+            className="button ghost"
+            href={`/track?code=${encodeURIComponent(receipt.trackingCode)}`}
+          >
+            {t("suggest.trackLink")}
+          </Link>
         </div>
       ) : null}
 

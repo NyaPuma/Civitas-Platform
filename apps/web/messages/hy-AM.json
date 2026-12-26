@@ -187,7 +187,17 @@
       "other": "Այլ"
     },
     "pointMapLabel": "Քարտեզ՝ միջադեպի վայրը ընտրելու համար",
-    "clearPoint": "Մաքրել կետը"
+    "clearPoint": "Մաքրել կետը",
+    "trackingCode": "Հետևման կոդ",
+    "alsoReported": "+{count} նաև հաղորդված",
+    "slaDue": "Պատասխանի թիրախային ժամկետ՝ {date} UTC",
+    "overdue": "Պատասխանի թիրախային ժամկետն անցել է",
+    "trackingNotFound": "Հաղորդումը չի գտնվել",
+    "trackingSteps": {
+      "submitted": "Ուղարկված",
+      "accepted": "Ընդունված",
+      "resolved": "Լուծված"
+    }
   },
   "resources": {
     "title": "Ռեսուրսներ",
@@ -648,7 +658,9 @@
     "moderationLabel": "Մոդերացիա",
     "moderationNote": "Աշխատակիցների ստուգում հրապարակումից առաջ",
     "privacyLabel": "Անձնական տվյալներ",
-    "privacyNote": "Ոչ մի տվյալ չի հավաքվում"
+    "privacyNote": "Ոչ մի տվյալ չի հավաքվում",
+    "trackLink": "Հետևել այս հաղորդմանը",
+    "mergedBody": "Ձեր հաղորդումը ավելացվել է գոյություն ունեցող հաղորդմանը։ Հղում՝ {reference}."
   },
   "services": {
     "title": "Համայնքային ծառայություններ",

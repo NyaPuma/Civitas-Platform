@@ -187,7 +187,17 @@
       "other": "Iné"
     },
     "pointMapLabel": "Mapa na výber miesta incidentu",
-    "clearPoint": "Vymazať bod"
+    "clearPoint": "Vymazať bod",
+    "trackingCode": "Kód na sledovanie",
+    "alsoReported": "+{count} tiež nahlásené",
+    "slaDue": "Cieľový termín odpovede: {date} UTC",
+    "overdue": "Cieľový termín odpovede uplynul",
+    "trackingNotFound": "Hlásenie sa nenašlo",
+    "trackingSteps": {
+      "submitted": "Odoslané",
+      "accepted": "Prijaté",
+      "resolved": "Vyriešený"
+    }
   },
   "resources": {
     "title": "Zdroje",
@@ -648,7 +658,9 @@
     "moderationLabel": "Moderovanie",
     "moderationNote": "Kontrola zamestnancami pred zverejnením",
     "privacyLabel": "Osobné údaje",
-    "privacyNote": "Žiadne sa nezhromažďujú"
+    "privacyNote": "Žiadne sa nezhromažďujú",
+    "trackLink": "Sledovať toto hlásenie",
+    "mergedBody": "Vaše hlásenie bolo pridané k existujúcemu hláseniu. Referencia: {reference}."
   },
   "services": {
     "title": "Mestské služby",

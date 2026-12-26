@@ -187,7 +187,17 @@
       "other": "أخرى"
     },
     "pointMapLabel": "خريطة لاختيار موقع الحادث",
-    "clearPoint": "مسح النقطة"
+    "clearPoint": "مسح النقطة",
+    "trackingCode": "رمز التتبع",
+    "alsoReported": "+{count} بلاغات أخرى أيضًا",
+    "slaDue": "المهلة المستهدفة للرد: {date} UTC",
+    "overdue": "انقضت المهلة المستهدفة للرد",
+    "trackingNotFound": "البلاغ غير موجود",
+    "trackingSteps": {
+      "submitted": "مقدَّم",
+      "accepted": "مقبول",
+      "resolved": "محلول"
+    }
   },
   "resources": {
     "title": "الموارد",
@@ -648,7 +658,9 @@
     "moderationLabel": "الإشراف",
     "moderationNote": "يراجع الموظفون قبل النشر",
     "privacyLabel": "البيانات الشخصية",
-    "privacyNote": "لم تُجمع أي بيانات"
+    "privacyNote": "لم تُجمع أي بيانات",
+    "trackLink": "تتبع هذا البلاغ",
+    "mergedBody": "تمت إضافة بلاغك إلى بلاغ موجود. المرجع: {reference}."
   },
   "services": {
     "title": "الخدمات البلدية",

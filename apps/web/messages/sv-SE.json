@@ -187,7 +187,17 @@
       "other": "Övrigt"
     },
     "pointMapLabel": "Karta för att välja händelsens plats",
-    "clearPoint": "Rensa punkt"
+    "clearPoint": "Rensa punkt",
+    "trackingCode": "Spårningskod",
+    "alsoReported": "+{count} också rapporterat",
+    "slaDue": "Mål för svarstid: {date} UTC",
+    "overdue": "Målet för svarstid har passerats",
+    "trackingNotFound": "Rapporten hittades inte",
+    "trackingSteps": {
+      "submitted": "Inskickat",
+      "accepted": "Accepterat",
+      "resolved": "Löst"
+    }
   },
   "resources": {
     "title": "Resurser",
@@ -648,7 +658,9 @@
     "moderationLabel": "Moderering",
     "moderationNote": "Granskning av personal före publicering",
     "privacyLabel": "Personuppgifter",
-    "privacyNote": "Inga samlas in"
+    "privacyNote": "Inga samlas in",
+    "trackLink": "Följ denna rapport",
+    "mergedBody": "Din rapport har lagts till en befintlig rapport. Referens: {reference}."
   },
   "services": {
     "title": "Kommunala tjänster",

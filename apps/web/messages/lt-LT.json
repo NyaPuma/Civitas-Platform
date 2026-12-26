@@ -187,7 +187,17 @@
       "other": "Kita"
     },
     "pointMapLabel": "Žemėlapis incidento vietai pasirinkti",
-    "clearPoint": "Išvalyti tašką"
+    "clearPoint": "Išvalyti tašką",
+    "trackingCode": "Stebėjimo kodas",
+    "alsoReported": "+{count} taip pat pranešta",
+    "slaDue": "Atsakymo tikslinis terminas: {date} UTC",
+    "overdue": "Atsakymo tikslinis terminas praėjo",
+    "trackingNotFound": "Pranešimas nerastas",
+    "trackingSteps": {
+      "submitted": "Pateikta",
+      "accepted": "Priimta",
+      "resolved": "Išspręstas"
+    }
   },
   "resources": {
     "title": "Ištekliai",
@@ -648,7 +658,9 @@
     "moderationLabel": "Moderavimas",
     "moderationNote": "Darbuotojų peržiūra prieš paskelbimą",
     "privacyLabel": "Asmens duomenys",
-    "privacyNote": "Nerenkama jokių duomenų"
+    "privacyNote": "Nerenkama jokių duomenų",
+    "trackLink": "Stebėkite šį pranešimą",
+    "mergedBody": "Jūsų pranešimas buvo pridėtas prie esamo pranešimo. Nuoroda: {reference}."
   },
   "services": {
     "title": "Savivaldybės paslaugos",

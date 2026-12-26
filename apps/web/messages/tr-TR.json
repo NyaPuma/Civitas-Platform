@@ -187,7 +187,17 @@
       "other": "Diğer"
     },
     "pointMapLabel": "Olay yerini seçmek için harita",
-    "clearPoint": "Noktayı temizle"
+    "clearPoint": "Noktayı temizle",
+    "trackingCode": "Takip kodu",
+    "alsoReported": "+{count} ayrıca bildirildi",
+    "slaDue": "Yanıt hedefi: {date} UTC",
+    "overdue": "Yanıt hedefi geçti",
+    "trackingNotFound": "Bildirim bulunamadı",
+    "trackingSteps": {
+      "submitted": "Gönderildi",
+      "accepted": "Kabul edildi",
+      "resolved": "Çözüldü"
+    }
   },
   "resources": {
     "title": "Kaynaklar",
@@ -648,7 +658,9 @@
     "moderationLabel": "Moderasyon",
     "moderationNote": "Yayımlanmadan önce personel incelemesi",
     "privacyLabel": "Kişisel veriler",
-    "privacyNote": "Hiçbiri toplanmıyor"
+    "privacyNote": "Hiçbiri toplanmıyor",
+    "trackLink": "Bu bildirimi takip et",
+    "mergedBody": "Bildiriminiz mevcut bir bildirime eklendi. Referans: {reference}."
   },
   "services": {
     "title": "Belediye hizmetleri",

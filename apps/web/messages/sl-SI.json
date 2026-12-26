@@ -187,7 +187,17 @@
       "other": "Drugo"
     },
     "pointMapLabel": "Zemljevid za izbiro lokacije incidenta",
-    "clearPoint": "Počisti točko"
+    "clearPoint": "Počisti točko",
+    "trackingCode": "Koda za sledenje",
+    "alsoReported": "+{count} prav tako prijavljeno",
+    "slaDue": "Ciljni rok za odgovor: {date} UTC",
+    "overdue": "Ciljni rok za odgovor je potekel",
+    "trackingNotFound": "Prijava ni bila najdena",
+    "trackingSteps": {
+      "submitted": "Poslano",
+      "accepted": "Sprejeto",
+      "resolved": "Rešen"
+    }
   },
   "resources": {
     "title": "Viri",
@@ -648,7 +658,9 @@
     "moderationLabel": "Moderiranje",
     "moderationNote": "Pregled uslužbencev pred objavo",
     "privacyLabel": "Osebni podatki",
-    "privacyNote": "Brez zbiranja"
+    "privacyNote": "Brez zbiranja",
+    "trackLink": "Sledite to prijavo",
+    "mergedBody": "Vaša prijava je bila dodana obstoječi prijavi. Sklic: {reference}."
   },
   "services": {
     "title": "Občinske storitve",

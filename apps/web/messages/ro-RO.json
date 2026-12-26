@@ -187,7 +187,17 @@
       "other": "Altele"
     },
     "pointMapLabel": "Hartă pentru alegerea locației incidentului",
-    "clearPoint": "Șterge punctul"
+    "clearPoint": "Șterge punctul",
+    "trackingCode": "Cod de urmărire",
+    "alsoReported": "+{count} de asemenea raportat",
+    "slaDue": "Termen țintă pentru răspuns: {date} UTC",
+    "overdue": "Termenul țintă pentru răspuns a trecut",
+    "trackingNotFound": "Raportul nu a fost găsit",
+    "trackingSteps": {
+      "submitted": "Trimisă",
+      "accepted": "Acceptată",
+      "resolved": "Rezolvat"
+    }
   },
   "resources": {
     "title": "Resurse",
@@ -648,7 +658,9 @@
     "moderationLabel": "Moderare",
     "moderationNote": "Verificare de personal înainte de publicare",
     "privacyLabel": "Date cu caracter personal",
-    "privacyNote": "Niciuna colectată"
+    "privacyNote": "Niciuna colectată",
+    "trackLink": "Urmăriți acest raport",
+    "mergedBody": "Raportul dvs. a fost adăugat la un raport existent. Referință: {reference}."
   },
   "services": {
     "title": "Servicii municipale",

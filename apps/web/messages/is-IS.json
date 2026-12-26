@@ -187,7 +187,17 @@
       "other": "Annað"
     },
     "pointMapLabel": "Kort til að velja staðsetningu atviks",
-    "clearPoint": "Hreinsa punkt"
+    "clearPoint": "Hreinsa punkt",
+    "trackingCode": "Eftirfylgnikóði",
+    "alsoReported": "+{count} einnig tilkynnt",
+    "slaDue": "Markmið um svartíma: {date} UTC",
+    "overdue": "Markmið um svartíma er liðið",
+    "trackingNotFound": "Tilkynning fannst ekki",
+    "trackingSteps": {
+      "submitted": "Sent inn",
+      "accepted": "Samþykkt",
+      "resolved": "Leyst"
+    }
   },
   "resources": {
     "title": "Auðlindir",
@@ -648,7 +658,9 @@
     "moderationLabel": "Yfirferð",
     "moderationNote": "Yfirferð starfsfólks fyrir birtingu",
     "privacyLabel": "Persónuupplýsingar",
-    "privacyNote": "Engum gögnum safnað"
+    "privacyNote": "Engum gögnum safnað",
+    "trackLink": "Fylgstu þessari tilkynningu",
+    "mergedBody": "Tilkynning þín var bætt við fyrirliggjandi tilkynningu. Tilvísun: {reference}."
   },
   "services": {
     "title": "Sveitarfélagsþjónusta",

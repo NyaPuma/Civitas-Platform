@@ -187,7 +187,17 @@
       "other": "Cits"
     },
     "pointMapLabel": "Karte incidenta vietas izvēlei",
-    "clearPoint": "Notīrīt punktu"
+    "clearPoint": "Notīrīt punktu",
+    "trackingCode": "Izsekošanas kods",
+    "alsoReported": "+{count} arī ziņots",
+    "slaDue": "Atbildes mērķa termiņš: {date} UTC",
+    "overdue": "Atbildes mērķa termiņš ir pagājis",
+    "trackingNotFound": "Ziņojums nav atrasts",
+    "trackingSteps": {
+      "submitted": "Iesniegts",
+      "accepted": "Pieņemts",
+      "resolved": "Atrisināts"
+    }
   },
   "resources": {
     "title": "Resursi",
@@ -648,7 +658,9 @@
     "moderationLabel": "Moderācija",
     "moderationNote": "Darbinieku pārbaude pirms publicēšanas",
     "privacyLabel": "Personas dati",
-    "privacyNote": "Netiek vākti nekādi dati"
+    "privacyNote": "Netiek vākti nekādi dati",
+    "trackLink": "Izsekot šim ziņojumam",
+    "mergedBody": "Jūsu ziņojums tika pievienots esošam ziņojumam. Atsauce: {reference}."
   },
   "services": {
     "title": "Pašvaldības pakalpojumi",

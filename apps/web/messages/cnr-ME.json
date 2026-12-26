@@ -187,7 +187,17 @@
       "other": "Drugo"
     },
     "pointMapLabel": "Mapa za odabir lokacije incidenta",
-    "clearPoint": "Očisti tačku"
+    "clearPoint": "Očisti tačku",
+    "trackingCode": "Kod za praćenje",
+    "alsoReported": "+{count} takođe prijavljeno",
+    "slaDue": "Ciljani rok za odgovor: {date} UTC",
+    "overdue": "Ciljani rok za odgovor je istekao",
+    "trackingNotFound": "Prijava nije pronađena",
+    "trackingSteps": {
+      "submitted": "Podnijeto",
+      "accepted": "Prihvaćeno",
+      "resolved": "Riješen"
+    }
   },
   "resources": {
     "title": "Resursi",
@@ -648,7 +658,9 @@
     "moderationLabel": "Moderacija",
     "moderationNote": "Pregled osoblja prije objave",
     "privacyLabel": "Lični podaci",
-    "privacyNote": "Ne prikupljaju se"
+    "privacyNote": "Ne prikupljaju se",
+    "trackLink": "Pratite ovu prijavu",
+    "mergedBody": "Vaša prijava je dodata postojećoj prijavi. Referenca: {reference}."
   },
   "services": {
     "title": "Opštinske usluge",

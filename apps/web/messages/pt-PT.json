@@ -187,7 +187,17 @@
       "other": "Outro"
     },
     "pointMapLabel": "Mapa para escolher a localização do incidente",
-    "clearPoint": "Limpar ponto"
+    "clearPoint": "Limpar ponto",
+    "trackingCode": "Código de acompanhamento",
+    "alsoReported": "+{count} também reportado(s)",
+    "slaDue": "Prazo de resposta: {date} UTC",
+    "overdue": "Prazo de resposta excedido",
+    "trackingNotFound": "Comunicação não encontrada",
+    "trackingSteps": {
+      "submitted": "Submetida",
+      "accepted": "Aceite",
+      "resolved": "Resolvida"
+    }
   },
   "resources": {
     "title": "Recursos",
@@ -648,7 +658,9 @@
     "moderationLabel": "Moderação",
     "moderationNote": "Análise dos serviços antes da publicação",
     "privacyLabel": "Dados pessoais",
-    "privacyNote": "Nenhum recolhido"
+    "privacyNote": "Nenhum recolhido",
+    "trackLink": "Acompanhar esta comunicação",
+    "mergedBody": "A sua comunicação foi adicionada a uma comunicação existente. Referência: {reference}."
   },
   "services": {
     "title": "Serviços municipais",

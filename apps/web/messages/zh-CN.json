@@ -187,7 +187,17 @@
       "other": "其他"
     },
     "pointMapLabel": "用于选择事件位置的地图",
-    "clearPoint": "清除点位"
+    "clearPoint": "清除点位",
+    "trackingCode": "跟踪代码",
+    "alsoReported": "+{count}也已报告",
+    "slaDue": "响应目标: {date} UTC",
+    "overdue": "响应目标已过期",
+    "trackingNotFound": "未找到报告",
+    "trackingSteps": {
+      "submitted": "已提交",
+      "accepted": "已接受",
+      "resolved": "已解决"
+    }
   },
   "resources": {
     "title": "资源",
@@ -648,7 +658,9 @@
     "moderationLabel": "审核",
     "moderationNote": "发布前由工作人员审核",
     "privacyLabel": "个人数据",
-    "privacyNote": "不收集"
+    "privacyNote": "不收集",
+    "trackLink": "跟踪此报告",
+    "mergedBody": "您的报告已添加到现有报告。参考: {reference}."
   },
   "services": {
     "title": "市政服务",

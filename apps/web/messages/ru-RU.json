@@ -187,7 +187,17 @@
       "other": "Другое"
     },
     "pointMapLabel": "Карта для выбора места инцидента",
-    "clearPoint": "Очистить точку"
+    "clearPoint": "Очистить точку",
+    "trackingCode": "Код отслеживания",
+    "alsoReported": "+{count} также сообщено",
+    "slaDue": "Целевой срок ответа: {date} UTC",
+    "overdue": "Целевой срок ответа истёк",
+    "trackingNotFound": "Сообщение не найдено",
+    "trackingSteps": {
+      "submitted": "Отправлено",
+      "accepted": "Принято",
+      "resolved": "Решён"
+    }
   },
   "resources": {
     "title": "Ресурсы",
@@ -648,7 +658,9 @@
     "moderationLabel": "Модерация",
     "moderationNote": "Проверка сотрудниками перед публикацией",
     "privacyLabel": "Персональные данные",
-    "privacyNote": "Не собираются"
+    "privacyNote": "Не собираются",
+    "trackLink": "Отслеживать это сообщение",
+    "mergedBody": "Ваше сообщение было добавлено к существующему сообщению. Ссылка: {reference}."
   },
   "services": {
     "title": "Муниципальные услуги",

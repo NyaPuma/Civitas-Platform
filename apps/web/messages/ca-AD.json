@@ -187,7 +187,17 @@
       "other": "Altres"
     },
     "pointMapLabel": "Mapa per triar la ubicació de l'incident",
-    "clearPoint": "Esborra el punt"
+    "clearPoint": "Esborra el punt",
+    "trackingCode": "Codi de seguiment",
+    "alsoReported": "+{count} també notificat(s)",
+    "slaDue": "Termini de resposta previst: {date} UTC",
+    "overdue": "El termini de resposta previst ha passat",
+    "trackingNotFound": "Informe no trobat",
+    "trackingSteps": {
+      "submitted": "Enviada",
+      "accepted": "Acceptat",
+      "resolved": "Resolt"
+    }
   },
   "resources": {
     "title": "Recursos",
@@ -648,7 +658,9 @@
     "moderationLabel": "Moderació",
     "moderationNote": "Revisió del personal abans de la publicació",
     "privacyLabel": "Dades personals",
-    "privacyNote": "No se'n recullen"
+    "privacyNote": "No se'n recullen",
+    "trackLink": "Seguiu aquest informe",
+    "mergedBody": "El vostre informe s'ha afegit a un informe existent. Referència: {reference}."
   },
   "services": {
     "title": "Serveis municipals",

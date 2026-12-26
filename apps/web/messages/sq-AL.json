@@ -187,7 +187,17 @@
       "other": "Tjetër"
     },
     "pointMapLabel": "Hartë për zgjedhjen e vendndodhjes së incidentit",
-    "clearPoint": "Pastro pikën"
+    "clearPoint": "Pastro pikën",
+    "trackingCode": "Kod gjurmimi",
+    "alsoReported": "+{count} gjithashtu i raportuar",
+    "slaDue": "Objektivi i përgjigjes: {date} UTC",
+    "overdue": "Objektivi i përgjigjes ka kaluar",
+    "trackingNotFound": "Raporti nuk u gjet",
+    "trackingSteps": {
+      "submitted": "Dorëzuar",
+      "accepted": "Pranuar",
+      "resolved": "Zgjidhur"
+    }
   },
   "resources": {
     "title": "Burimet",
@@ -648,7 +658,9 @@
     "moderationLabel": "Moderim",
     "moderationNote": "Shqyrtim nga stafi përpara publikimit",
     "privacyLabel": "Të dhëna personale",
-    "privacyNote": "Nuk mblidhen"
+    "privacyNote": "Nuk mblidhen",
+    "trackLink": "Ndiqni këtë raport",
+    "mergedBody": "Raporti juaj u shtua në një raport ekzistues. Referencë: {reference}."
   },
   "services": {
     "title": "Shërbimet komunale",

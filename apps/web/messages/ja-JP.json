@@ -187,7 +187,17 @@
       "other": "その他"
     },
     "pointMapLabel": "インシデントの場所を選ぶ地図",
-    "clearPoint": "地点をクリア"
+    "clearPoint": "地点をクリア",
+    "trackingCode": "追跡コード",
+    "alsoReported": "+{count}件も報告済み",
+    "slaDue": "回答目標: {date} UTC",
+    "overdue": "回答目標期限を過ぎました",
+    "trackingNotFound": "報告が見つかりません",
+    "trackingSteps": {
+      "submitted": "提出済み",
+      "accepted": "受理済み",
+      "resolved": "解決済み"
+    }
   },
   "resources": {
     "title": "リソース",
@@ -648,7 +658,9 @@
     "moderationLabel": "モデレーション",
     "moderationNote": "公開前に職員が確認",
     "privacyLabel": "個人情報",
-    "privacyNote": "収集していません"
+    "privacyNote": "収集していません",
+    "trackLink": "この報告を追跡する",
+    "mergedBody": "あなたの報告は既存の報告に追加されました。参照: {reference}。"
   },
   "services": {
     "title": "市のサービス",

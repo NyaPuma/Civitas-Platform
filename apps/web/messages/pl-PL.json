@@ -187,7 +187,17 @@
       "other": "Inne"
     },
     "pointMapLabel": "Mapa do wyboru lokalizacji incydentu",
-    "clearPoint": "Wyczyść punkt"
+    "clearPoint": "Wyczyść punkt",
+    "trackingCode": "Kod śledzenia",
+    "alsoReported": "+{count} również zgłoszone",
+    "slaDue": "Docelowy termin odpowiedzi: {date} UTC",
+    "overdue": "Docelowy termin odpowiedzi minął",
+    "trackingNotFound": "Nie znaleziono zgłoszenia",
+    "trackingSteps": {
+      "submitted": "Zgłoszona",
+      "accepted": "Przyjęta",
+      "resolved": "Rozwiązany"
+    }
   },
   "resources": {
     "title": "Zasoby",
@@ -648,7 +658,9 @@
     "moderationLabel": "Moderacja",
     "moderationNote": "Weryfikacja przez pracowników przed publikacją",
     "privacyLabel": "Dane osobowe",
-    "privacyNote": "Nie są zbierane"
+    "privacyNote": "Nie są zbierane",
+    "trackLink": "Śledź to zgłoszenie",
+    "mergedBody": "Twoje zgłoszenie zostało dodane do istniejącego zgłoszenia. Odniesienie: {reference}."
   },
   "services": {
     "title": "Usługi miejskie",

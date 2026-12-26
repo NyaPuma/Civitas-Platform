@@ -187,7 +187,17 @@
       "other": "אחר"
     },
     "pointMapLabel": "מפה לבחירת מיקום האירוע",
-    "clearPoint": "ניקוי הנקודה"
+    "clearPoint": "ניקוי הנקודה",
+    "trackingCode": "קוד מעקב",
+    "alsoReported": "+{count} דווחו גם כן",
+    "slaDue": "יעד תגובה: {date} UTC",
+    "overdue": "יעד התגובה חלף",
+    "trackingNotFound": "הדיווח לא נמצא",
+    "trackingSteps": {
+      "submitted": "הוגש",
+      "accepted": "נתקבל",
+      "resolved": "נפתר"
+    }
   },
   "resources": {
     "title": "משאבים",
@@ -648,7 +658,9 @@
     "moderationLabel": "מודרציה",
     "moderationNote": "בדיקת צוות לפני פרסום",
     "privacyLabel": "מידע אישי",
-    "privacyNote": "לא נאסף"
+    "privacyNote": "לא נאסף",
+    "trackLink": "מעקב אחר דיווח זה",
+    "mergedBody": "הדיווח שלך נוסף לדיווח קיים. הפניה: {reference}."
   },
   "services": {
     "title": "שירותים עירוניים",

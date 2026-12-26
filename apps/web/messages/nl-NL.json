@@ -187,7 +187,17 @@
       "other": "Overig"
     },
     "pointMapLabel": "Kaart om de locatie van het incident te kiezen",
-    "clearPoint": "Punt wissen"
+    "clearPoint": "Punt wissen",
+    "trackingCode": "Volgcode",
+    "alsoReported": "+{count} ook gemeld",
+    "slaDue": "Reactiedoel: {date} UTC",
+    "overdue": "Reactiedoel overschreden",
+    "trackingNotFound": "Melding niet gevonden",
+    "trackingSteps": {
+      "submitted": "Ingediend",
+      "accepted": "Geaccepteerd",
+      "resolved": "Opgelost"
+    }
   },
   "resources": {
     "title": "Middelen",
@@ -648,7 +658,9 @@
     "moderationLabel": "Moderatie",
     "moderationNote": "Beoordeling door personeel voor publicatie",
     "privacyLabel": "Persoonsgegevens",
-    "privacyNote": "Niets verzameld"
+    "privacyNote": "Niets verzameld",
+    "trackLink": "Volg deze melding",
+    "mergedBody": "Uw melding is toegevoegd aan een bestaande melding. Referentie: {reference}."
   },
   "services": {
     "title": "Gemeentelijke diensten",

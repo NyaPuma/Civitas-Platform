@@ -187,7 +187,17 @@
       "other": "Jiné"
     },
     "pointMapLabel": "Mapa pro výběr místa incidentu",
-    "clearPoint": "Vymazat bod"
+    "clearPoint": "Vymazat bod",
+    "trackingCode": "Kód pro sledování",
+    "alsoReported": "+{count} také nahlášeno",
+    "slaDue": "Cílový termín pro odpověď: {date} UTC",
+    "overdue": "Cílový termín pro odpověď uplynul",
+    "trackingNotFound": "Hlášení nebylo nalezeno",
+    "trackingSteps": {
+      "submitted": "Odesláno",
+      "accepted": "Přijato",
+      "resolved": "Vyřešeno"
+    }
   },
   "resources": {
     "title": "Prostředky",
@@ -648,7 +658,9 @@
     "moderationLabel": "Moderace",
     "moderationNote": "Kontrola zaměstnanci před zveřejněním",
     "privacyLabel": "Osobní údaje",
-    "privacyNote": "Nejsou shromažďovány"
+    "privacyNote": "Nejsou shromažďovány",
+    "trackLink": "Sledovat toto hlášení",
+    "mergedBody": "Vaše hlášení bylo přidáno k existujícímu hlášení. Reference: {reference}."
   },
   "services": {
     "title": "Městské služby",

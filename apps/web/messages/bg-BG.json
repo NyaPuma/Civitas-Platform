@@ -187,7 +187,17 @@
       "other": "Друго"
     },
     "pointMapLabel": "Карта за избор на мястото на инцидента",
-    "clearPoint": "Изчисти точката"
+    "clearPoint": "Изчисти точката",
+    "trackingCode": "Код за проследяване",
+    "alsoReported": "+{count} също докладвани",
+    "slaDue": "Целев срок за отговор: {date} UTC",
+    "overdue": "Целевият срок за отговор изтече",
+    "trackingNotFound": "Сигналът не е намерен",
+    "trackingSteps": {
+      "submitted": "Подадено",
+      "accepted": "Прието",
+      "resolved": "Решен"
+    }
   },
   "resources": {
     "title": "Ресурси",
@@ -648,7 +658,9 @@
     "moderationLabel": "Модерация",
     "moderationNote": "Преглед от служители преди публикуване",
     "privacyLabel": "Лични данни",
-    "privacyNote": "Не се събират"
+    "privacyNote": "Не се събират",
+    "trackLink": "Проследете този сигнал",
+    "mergedBody": "Вашият сигнал беше добавен към съществуващ сигнал. Референция: {reference}."
   },
   "services": {
     "title": "Общински услуги",

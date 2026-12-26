@@ -187,7 +187,17 @@
       "other": "기타"
     },
     "pointMapLabel": "사건 위치를 선택하는 지도",
-    "clearPoint": "지점 지우기"
+    "clearPoint": "지점 지우기",
+    "trackingCode": "추적 코드",
+    "alsoReported": "+{count}건도 신고됨",
+    "slaDue": "응답 목표: {date} UTC",
+    "overdue": "응답 목표 기간이 지났습니다",
+    "trackingNotFound": "신고를 찾을 수 없습니다",
+    "trackingSteps": {
+      "submitted": "제출됨",
+      "accepted": "수락됨",
+      "resolved": "해결됨"
+    }
   },
   "resources": {
     "title": "자원",
@@ -648,7 +658,9 @@
     "moderationLabel": "검수",
     "moderationNote": "게시 전 직원 검토",
     "privacyLabel": "개인정보",
-    "privacyNote": "수집하지 않음"
+    "privacyNote": "수집하지 않음",
+    "trackLink": "이 신고 추적",
+    "mergedBody": "귀하의 신고가 기존 신고에 추가되었습니다. 참조: {reference}."
   },
   "services": {
     "title": "시정 서비스",

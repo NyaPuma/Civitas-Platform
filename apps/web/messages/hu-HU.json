@@ -187,7 +187,17 @@
       "other": "Egyéb"
     },
     "pointMapLabel": "Térkép az esemény helyszínének kiválasztásához",
-    "clearPoint": "Pont törlése"
+    "clearPoint": "Pont törlése",
+    "trackingCode": "Követési kód",
+    "alsoReported": "+{count} szintén bejelentve",
+    "slaDue": "Válasz célidőpontja: {date} UTC",
+    "overdue": "A válasz célidőpontja lejárt",
+    "trackingNotFound": "A bejelentés nem található",
+    "trackingSteps": {
+      "submitted": "Beküldve",
+      "accepted": "Elfogadva",
+      "resolved": "Megoldva"
+    }
   },
   "resources": {
     "title": "Erőforrások",
@@ -648,7 +658,9 @@
     "moderationLabel": "Moderáció",
     "moderationNote": "Munkatársi ellenőrzés közzététel előtt",
     "privacyLabel": "Személyes adatok",
-    "privacyNote": "Nem gyűjtünk semmilyen adatot"
+    "privacyNote": "Nem gyűjtünk semmilyen adatot",
+    "trackLink": "Kövesse ezt a bejelentést",
+    "mergedBody": "Az Ön bejelentése hozzáadva egy meglévő bejelentéshez. Hivatkozás: {reference}."
   },
   "services": {
     "title": "Önkormányzati szolgáltatások",

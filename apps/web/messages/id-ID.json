@@ -187,7 +187,17 @@
       "other": "Lainnya"
     },
     "pointMapLabel": "Peta untuk memilih lokasi insiden",
-    "clearPoint": "Hapus titik"
+    "clearPoint": "Hapus titik",
+    "trackingCode": "Kode pelacakan",
+    "alsoReported": "+{count} juga dilaporkan",
+    "slaDue": "Target respons: {date} UTC",
+    "overdue": "Target respons telah lewat",
+    "trackingNotFound": "Laporan tidak ditemukan",
+    "trackingSteps": {
+      "submitted": "Dikirim",
+      "accepted": "Diterima",
+      "resolved": "Terselesaikan"
+    }
   },
   "resources": {
     "title": "Sumber daya",
@@ -648,7 +658,9 @@
     "moderationLabel": "Moderasi",
     "moderationNote": "Peninjauan petugas sebelum publikasi",
     "privacyLabel": "Data pribadi",
-    "privacyNote": "Tidak ada yang dikumpulkan"
+    "privacyNote": "Tidak ada yang dikumpulkan",
+    "trackLink": "Lacak laporan ini",
+    "mergedBody": "Laporan Anda telah ditambahkan ke laporan yang sudah ada. Referensi: {reference}."
   },
   "services": {
     "title": "Layanan kota",

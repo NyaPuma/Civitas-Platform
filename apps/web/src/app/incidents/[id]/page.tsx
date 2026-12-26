@@ -4,6 +4,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import type { LocaleCode } from "@civitas/contracts";
 import { IncidentStatusControls } from "@/components/incident-status-controls";
 import { IncidentAssignments } from "@/components/incident-assignments";
+import { IncidentTrackingMeta } from "@/components/incident-tracking-meta";
 import { CivicMarginRail } from "@/components/civic/civic-margin-rail";
 import { CivicRecordDetail } from "@/components/civic/civic-record-detail";
 import { CivicStatusStamp } from "@/components/civic/civic-status-stamp";
@@ -85,6 +86,11 @@ export default async function IncidentPage({
                 </span>
               ) : null}
               <span>{domainLabel(t, "incidentSource", incident.source)}</span>
+              <IncidentTrackingMeta
+                incident={incident}
+                locale={locale}
+                t={t}
+              />
               {incident.location ? <span>{incident.location}</span> : null}
               <span>
                 {t("incidents.reported", {

@@ -187,7 +187,17 @@
       "other": "Muu"
     },
     "pointMapLabel": "Kartta tapahtuman sijainnin valitsemiseen",
-    "clearPoint": "Tyhjennä piste"
+    "clearPoint": "Tyhjennä piste",
+    "trackingCode": "Seurantakoodi",
+    "alsoReported": "+{count} myös raportoitu",
+    "slaDue": "Vastauksen tavoiteaika: {date} UTC",
+    "overdue": "Vastauksen tavoiteaika on umpeutunut",
+    "trackingNotFound": "Ilmoitusta ei löydy",
+    "trackingSteps": {
+      "submitted": "Lähetetty",
+      "accepted": "Hyväksytty",
+      "resolved": "Ratkaistu"
+    }
   },
   "resources": {
     "title": "Resurssit",
@@ -648,7 +658,9 @@
     "moderationLabel": "Moderointi",
     "moderationNote": "Henkilöstön tarkistus ennen julkaisua",
     "privacyLabel": "Henkilötiedot",
-    "privacyNote": "Ei kerätä"
+    "privacyNote": "Ei kerätä",
+    "trackLink": "Seuraa tätä ilmoitusta",
+    "mergedBody": "Ilmoituksesi lisättiin olemassa olevaan ilmoitukseen. Viite: {reference}."
   },
   "services": {
     "title": "Kunnalliset palvelut",

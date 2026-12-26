@@ -187,7 +187,17 @@
       "other": "Khác"
     },
     "pointMapLabel": "Bản đồ để chọn vị trí sự cố",
-    "clearPoint": "Xóa điểm"
+    "clearPoint": "Xóa điểm",
+    "trackingCode": "Mã theo dõi",
+    "alsoReported": "+{count} cũng đã báo cáo",
+    "slaDue": "Mục tiêu phản hồi: {date} UTC",
+    "overdue": "Mục tiêu phản hồi đã qua",
+    "trackingNotFound": "Không tìm thấy báo cáo",
+    "trackingSteps": {
+      "submitted": "Đã gửi",
+      "accepted": "Đã chấp nhận",
+      "resolved": "Đã giải quyết"
+    }
   },
   "resources": {
     "title": "Tài nguyên",
@@ -648,7 +658,9 @@
     "moderationLabel": "Kiểm duyệt",
     "moderationNote": "Nhân viên xem xét trước khi công bố",
     "privacyLabel": "Dữ liệu cá nhân",
-    "privacyNote": "Không thu thập"
+    "privacyNote": "Không thu thập",
+    "trackLink": "Theo dõi báo cáo này",
+    "mergedBody": "Báo cáo của bạn đã được thêm vào một báo cáo hiện có. Tham chiếu: {reference}."
   },
   "services": {
     "title": "Dịch vụ đô thị",

@@ -187,7 +187,17 @@
       "other": "სხვა"
     },
     "pointMapLabel": "რუკა ინციდენტის ადგილის ასარჩევად",
-    "clearPoint": "წერტილის გასუფთავება"
+    "clearPoint": "წერტილის გასუფთავება",
+    "trackingCode": "თვალყურის დევნის კოდი",
+    "alsoReported": "+{count} ასევე დაფიქსირდა",
+    "slaDue": "პასუხის სამიზნე ვადა: {date} UTC",
+    "overdue": "პასუხის სამიზნე ვადა გავიდა",
+    "trackingNotFound": "ანგარიში ვერ მოიძებნა",
+    "trackingSteps": {
+      "submitted": "გაგზავნილია",
+      "accepted": "მიღებულია",
+      "resolved": "მოგვარებული"
+    }
   },
   "resources": {
     "title": "რესურსები",
@@ -648,7 +658,9 @@
     "moderationLabel": "მოდერაცია",
     "moderationNote": "თანამშრომლების განხილვა გამოქვეყნებამდე",
     "privacyLabel": "პირადი მონაცემები",
-    "privacyNote": "არაფერი არ შეგროვდა"
+    "privacyNote": "არაფერი არ შეგროვდა",
+    "trackLink": "ამ ანგარიშის თვალყურის დევნება",
+    "mergedBody": "თქვენი ანგარიში დაემატა არსებულ ანგარიშს. რეფერენსი: {reference}."
   },
   "services": {
     "title": "მუნიციპალური სერვისები",

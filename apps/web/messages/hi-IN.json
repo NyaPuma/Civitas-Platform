@@ -187,7 +187,17 @@
       "other": "अन्य"
     },
     "pointMapLabel": "घटना का स्थान चुनने के लिए मानचित्र",
-    "clearPoint": "बिंदु हटाएँ"
+    "clearPoint": "बिंदु हटाएँ",
+    "trackingCode": "ट्रैकिंग कोड",
+    "alsoReported": "+{count} भी रिपोर्ट किया गया",
+    "slaDue": "उत्तर का लक्ष्य: {date} UTC",
+    "overdue": "उत्तर का लक्ष्य समय बीत गया",
+    "trackingNotFound": "रिपोर्ट नहीं मिली",
+    "trackingSteps": {
+      "submitted": "प्रस्तुत",
+      "accepted": "स्वीकृत",
+      "resolved": "हल किया गया"
+    }
   },
   "resources": {
     "title": "संसाधन",
@@ -648,7 +658,9 @@
     "moderationLabel": "मॉडरेशन",
     "moderationNote": "प्रकाशन से पहले कर्मचारियों की समीक्षा",
     "privacyLabel": "व्यक्तिगत डेटा",
-    "privacyNote": "कोई डेटा एकत्र नहीं किया गया"
+    "privacyNote": "कोई डेटा एकत्र नहीं किया गया",
+    "trackLink": "इस रिपोर्ट को ट्रैक करें",
+    "mergedBody": "आपकी रिपोर्ट किसी मौजूदा रिपोर्ट में जोड़ी गई है. संदर्भ: {reference}."
   },
   "services": {
     "title": "नगरपालिका सेवाएँ",

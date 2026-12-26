@@ -187,7 +187,17 @@
       "other": "Oħra"
     },
     "pointMapLabel": "Mappa biex tagħżel il-post tal-inċident",
-    "clearPoint": "Neħħi l-punt"
+    "clearPoint": "Neħħi l-punt",
+    "trackingCode": "Kodiċi ta' segwitu",
+    "alsoReported": "+{count} ukoll irrappurtat",
+    "slaDue": "Mira ta' tweġiba: {date} UTC",
+    "overdue": "Il-mira ta' tweġiba għaddiet",
+    "trackingNotFound": "Rapport ma nstabx",
+    "trackingSteps": {
+      "submitted": "Sottomessa",
+      "accepted": "Accettata",
+      "resolved": "Solvut"
+    }
   },
   "resources": {
     "title": "Riżorsi",
@@ -648,7 +658,9 @@
     "moderationLabel": "Moderazzjoni",
     "moderationNote": "Reviżjoni tal-persunal qabel il-pubblikazzjoni",
     "privacyLabel": "Data personali",
-    "privacyNote": "Ma nġabret l-ebda data"
+    "privacyNote": "Ma nġabret l-ebda data",
+    "trackLink": "Segwi din-rapport",
+    "mergedBody": "Ir-rapport tiegħek ġie miżjud ma' rapport eżistenti. Referenza: {reference}."
   },
   "services": {
     "title": "Servizzi muniċipali",

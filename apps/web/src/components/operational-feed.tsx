@@ -14,6 +14,7 @@ import { domainLabel } from "@/lib/domain-labels";
 import type { BasemapConfig } from "@/lib/env.ts";
 import { formatDateTime } from "@/lib/format";
 import { useRealtime } from "@/lib/use-realtime";
+import { IncidentTrackingMeta } from "./incident-tracking-meta";
 import { PointPicker, type MapPoint } from "./point-picker";
 
 const TYPES: IncidentType[] = [
@@ -189,6 +190,11 @@ export function OperationalFeed({
                     {domainLabel(t, "incidentSource", incident.source)}
                   </span>
                 ) : null}
+                <IncidentTrackingMeta
+                  incident={incident}
+                  locale={locale}
+                  t={t}
+                />
                 <span className={`badge status-${incident.status}`}>
                   {domainLabel(t, "incidentStatus", incident.status)}
                 </span>

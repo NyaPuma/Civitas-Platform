@@ -187,7 +187,17 @@
       "other": "Muu"
     },
     "pointMapLabel": "Kaart juhtumi asukoha valimiseks",
-    "clearPoint": "Tühjenda punkt"
+    "clearPoint": "Tühjenda punkt",
+    "trackingCode": "Jälgimiskood",
+    "alsoReported": "+{count} ka samuti teatatud",
+    "slaDue": "Vastuse sihtähtaeg: {date} UTC",
+    "overdue": "Vastuse sihtähtaeg on möödas",
+    "trackingNotFound": "Aruannet ei leitud",
+    "trackingSteps": {
+      "submitted": "Esitatud",
+      "accepted": "Vastu võetud",
+      "resolved": "Lahendatud"
+    }
   },
   "resources": {
     "title": "Ressursid",
@@ -648,7 +658,9 @@
     "moderationLabel": "Modereerimine",
     "moderationNote": "Töötajate ülevaatus enne avaldamist",
     "privacyLabel": "Isikuandmed",
-    "privacyNote": "Ei koguta"
+    "privacyNote": "Ei koguta",
+    "trackLink": "Jälgi seda aruannet",
+    "mergedBody": "Teie aruanne lisati olemasolevale aruandele. Viide: {reference}."
   },
   "services": {
     "title": "Omavalitsuse teenused",

@@ -187,7 +187,17 @@
       "other": "Andet"
     },
     "pointMapLabel": "Kort til at vælge hændelsens placering",
-    "clearPoint": "Ryd punkt"
+    "clearPoint": "Ryd punkt",
+    "trackingCode": "Sporingskode",
+    "alsoReported": "+{count} også indberettet",
+    "slaDue": "Mål for svartid: {date} UTC",
+    "overdue": "Målet for svartid er overskredet",
+    "trackingNotFound": "Rapporten blev ikke fundet",
+    "trackingSteps": {
+      "submitted": "Indsendt",
+      "accepted": "Accepteret",
+      "resolved": "Løst"
+    }
   },
   "resources": {
     "title": "Ressourcer",
@@ -648,7 +658,9 @@
     "moderationLabel": "Moderering",
     "moderationNote": "Medarbejdergennemgang før offentliggørelse",
     "privacyLabel": "Personoplysninger",
-    "privacyNote": "Indsamles ikke"
+    "privacyNote": "Indsamles ikke",
+    "trackLink": "Følg denne rapport",
+    "mergedBody": "Din rapport blev tilføjet en eksisterende rapport. Reference: {reference}."
   },
   "services": {
     "title": "Kommunale tjenester",

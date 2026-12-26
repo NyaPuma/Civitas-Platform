@@ -187,7 +187,17 @@
       "other": "Aneres"
     },
     "pointMapLabel": "Kaart fir d'Plaz vum Tëschefall auszewielen",
-    "clearPoint": "Punkt läschen"
+    "clearPoint": "Punkt läschen",
+    "trackingCode": "Verfolleggcode",
+    "alsoReported": "+{count} och gemellt",
+    "slaDue": "Zil fir d'Äntwert: {date} UTC",
+    "overdue": "Zil fir d'Äntwert iwwerschratt",
+    "trackingNotFound": "Melding net fonnt",
+    "trackingSteps": {
+      "submitted": "Agereecht",
+      "accepted": "Akzeptéiert",
+      "resolved": "Geléist"
+    }
   },
   "resources": {
     "title": "Ressourcen",
@@ -648,7 +658,9 @@
     "moderationLabel": "Moderatioun",
     "moderationNote": "Iwwerpréiwung vum Personal virun der Publikatioun",
     "privacyLabel": "Perséinlech Donnéeën",
-    "privacyNote": "Keng Donnéeën erfaasst"
+    "privacyNote": "Keng Donnéeën erfaasst",
+    "trackLink": "Dësen Bericht verfollegen",
+    "mergedBody": "Äre Méldung gouf zu enger existenter Méldung bäigesat. Referenz: {reference}."
   },
   "services": {
     "title": "Gemenge-Servicer",

@@ -187,7 +187,17 @@
       "other": "Sonstiges"
     },
     "pointMapLabel": "Karte zur Auswahl des Vorfallorts",
-    "clearPoint": "Punkt entfernen"
+    "clearPoint": "Punkt entfernen",
+    "trackingCode": "Verfolgungscode",
+    "alsoReported": "+{count} ebenfalls gemeldet",
+    "slaDue": "Antwortziel: {date} UTC",
+    "overdue": "Antwortziel überschritten",
+    "trackingNotFound": "Bericht nicht gefunden",
+    "trackingSteps": {
+      "submitted": "Eingereicht",
+      "accepted": "Akzeptiert",
+      "resolved": "Behoben"
+    }
   },
   "resources": {
     "title": "Ressourcen",
@@ -648,7 +658,9 @@
     "moderationLabel": "Inhaltsprüfung",
     "moderationNote": "Prüfung durch Mitarbeitende vor der Veröffentlichung",
     "privacyLabel": "Personenbezogene Daten",
-    "privacyNote": "Es werden keine erhoben"
+    "privacyNote": "Es werden keine erhoben",
+    "trackLink": "Diesen Bericht verfolgen",
+    "mergedBody": "Ihr Bericht wurde zu einem bestehenden Bericht hinzugefügt. Referenz: {reference}."
   },
   "services": {
     "title": "Kommunale Leistungen",

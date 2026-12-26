@@ -187,7 +187,17 @@
       "other": "อื่น ๆ"
     },
     "pointMapLabel": "แผนที่สำหรับเลือกตำแหน่งของเหตุการณ์",
-    "clearPoint": "ล้างจุด"
+    "clearPoint": "ล้างจุด",
+    "trackingCode": "รหัสการติดตาม",
+    "alsoReported": "+{count} รายงานด้วยเช่นกัน",
+    "slaDue": "เป้าหมายการตอบกลับ: {date} UTC",
+    "overdue": "เป้าหมายการตอบกลับผ่านไปแล้ว",
+    "trackingNotFound": "ไม่พบรายงาน",
+    "trackingSteps": {
+      "submitted": "ส่งแล้ว",
+      "accepted": "ยอมรับแล้ว",
+      "resolved": "แก้ไขแล้ว"
+    }
   },
   "resources": {
     "title": "ทรัพยากร",
@@ -648,7 +658,9 @@
     "moderationLabel": "การกลั่นกรอง",
     "moderationNote": "เจ้าหน้าที่ตรวจสอบก่อนเผยแพร่",
     "privacyLabel": "ข้อมูลส่วนบุคคล",
-    "privacyNote": "ไม่มีการเก็บข้อมูล"
+    "privacyNote": "ไม่มีการเก็บข้อมูล",
+    "trackLink": "ติดตามรายงานนี้",
+    "mergedBody": "รายงานของคุณถูกเพิ่มในรายงานที่มีอยู่แล้ว อ้างอิง: {reference}."
   },
   "services": {
     "title": "บริการเทศบาล",

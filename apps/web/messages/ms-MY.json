@@ -187,7 +187,17 @@
       "other": "Lain-lain"
     },
     "pointMapLabel": "Peta untuk memilih lokasi insiden",
-    "clearPoint": "Kosongkan titik"
+    "clearPoint": "Kosongkan titik",
+    "trackingCode": "Kod penjejakan",
+    "alsoReported": "+{count} juga dilaporkan",
+    "slaDue": "Sasaran respons: {date} UTC",
+    "overdue": "Sasaran respons telah berlalu",
+    "trackingNotFound": "Laporan tidak ditemui",
+    "trackingSteps": {
+      "submitted": "Dihantar",
+      "accepted": "Diterima",
+      "resolved": "Selesai"
+    }
   },
   "resources": {
     "title": "Sumber",
@@ -648,7 +658,9 @@
     "moderationLabel": "Moderasi",
     "moderationNote": "Semakan kakitangan sebelum penerbitan",
     "privacyLabel": "Data peribadi",
-    "privacyNote": "Tiada yang dikumpul"
+    "privacyNote": "Tiada yang dikumpul",
+    "trackLink": "Jejaki laporan ini",
+    "mergedBody": "Laporan anda telah ditambahkan ke laporan sedia ada. Rujukan: {reference}."
   },
   "services": {
     "title": "Perkhidmatan perbandaran",
