@@ -64,3 +64,30 @@ test("draft articles are hidden from the public news page", async ({ page }) => 
   await page.goto("http://riverton.localhost:3000/news");
   await expect(page.getByText(title)).not.toBeVisible();
 });
+
+test("editorial board loads with pagination controls", async ({ page }) => {
+  await login(page, "admin@riverton.test", "riverton.localhost");
+
+  await page.goto("http://riverton.localhost:3000/editorial");
+  await expect(
+    page.getByRole("heading", { name: "Editorial articles" }),
+  ).toBeVisible();
+
+  // Create a few articles to ensure the board renders
+  const timestamp = Date.now();
+  for (let i = 0; i < 3; i++) {
+    await page.getByLabel(/title/i).fill(`Pagination test ${timestamp}-${i}`);
+    await page.getByLabel(/body/i).fill(`Body ${i}`);
+    await page.getByRole("button", { name: /create draft/i }).click();
+  }
+
+  // The articles should be visible
+  await expect(
+    page.getByText(`Pagination test ${timestamp}-0`),
+  ).toBeVisible();
+
+  // The load more button should not be visible (not enough items for pagination)
+  await expect(
+    page.getByRole("button", { name: /load more/i }),
+  ).not.toBeVisible();
+});
