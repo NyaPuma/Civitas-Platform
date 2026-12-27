@@ -190,4 +190,60 @@ describe.skipIf(!integrationEnabled)("support points", () => {
     });
     expect(response.statusCode).toBe(404);
   });
+
+  it("paginates list results with limit and offset", async () => {
+    // Create 3 support points
+    await createPoint(alphaToken, {
+      name: "Point 1",
+      kind: "shelter",
+      lon: -8.6,
+      lat: 41.2,
+    });
+    await createPoint(alphaToken, {
+      name: "Point 2",
+      kind: "meeting_point",
+      lon: -8.7,
+      lat: 41.3,
+    });
+    await createPoint(alphaToken, {
+      name: "Point 3",
+      kind: "health_facility",
+      lon: -8.8,
+      lat: 41.4,
+    });
+
+    // First page: limit=2, offset=0
+    const page1 = await test.built.app.inject({
+      method: "GET",
+      url: "/support-points?limit=2&offset=0",
+      headers: auth(alphaToken),
+    });
+    expect(page1.statusCode).toBe(200);
+    const body1 = page1.json() as {
+      items: unknown[];
+      pagination: { total: number; limit: number; offset: number; hasMore: boolean };
+    };
+    expect(body1.items).toHaveLength(2);
+    expect(body1.pagination.total).toBe(3);
+    expect(body1.pagination.limit).toBe(2);
+    expect(body1.pagination.offset).toBe(0);
+    expect(body1.pagination.hasMore).toBe(true);
+
+    // Second page: limit=2, offset=2
+    const page2 = await test.built.app.inject({
+      method: "GET",
+      url: "/support-points?limit=2&offset=2",
+      headers: auth(alphaToken),
+    });
+    expect(page2.statusCode).toBe(200);
+    const body2 = page2.json() as {
+      items: unknown[];
+      pagination: { total: number; limit: number; offset: number; hasMore: boolean };
+    };
+    expect(body2.items).toHaveLength(1);
+    expect(body2.pagination.total).toBe(3);
+    expect(body2.pagination.limit).toBe(2);
+    expect(body2.pagination.offset).toBe(2);
+    expect(body2.pagination.hasMore).toBe(false);
+  });
 });
