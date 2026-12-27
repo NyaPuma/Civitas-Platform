@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { paginationSchema } from "./content.ts";
 
 export const BUSINESS_CATEGORIES = [
   "restaurant",
@@ -86,6 +87,7 @@ export type BusinessListing = z.infer<typeof businessListingSchema>;
 
 export const listBusinessListingsResponseSchema = z.object({
   items: z.array(businessListingSchema),
+  pagination: paginationSchema.optional(),
 });
 export type ListBusinessListingsResponse = z.infer<
   typeof listBusinessListingsResponseSchema
@@ -110,6 +112,7 @@ export type PublicBusinessListing = z.infer<typeof publicBusinessListingSchema>;
 export const listPublicBusinessListingsResponseSchema = z.object({
   tenantName: z.string(),
   items: z.array(publicBusinessListingSchema),
+  pagination: paginationSchema.optional(),
 });
 export type ListPublicBusinessListingsResponse = z.infer<
   typeof listPublicBusinessListingsResponseSchema
