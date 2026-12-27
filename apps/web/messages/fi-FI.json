@@ -71,7 +71,9 @@
     "suspend": "Keskeytä",
     "reactivate": "Aktivoi uudelleen",
     "edit": "Edit",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "loadMore": "Load more",
+    "loading": "Loading…"
   },
   "realtime": {
     "connected": "Reaaliaikaiset päivitykset yhdistetty",

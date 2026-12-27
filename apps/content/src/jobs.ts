@@ -1,5 +1,11 @@
 import type { Pool } from "@civitas/db";
-import { SYSTEM_ACTOR_ID, withTenantTransaction } from "@civitas/db";
+import {
+  SYSTEM_ACTOR_ID,
+  withTenantTransaction,
+  paginatedQuery,
+  type PaginatedResult,
+  type ListParams,
+} from "@civitas/db";
 import type {
   CloseJobPostingRequest,
   CreateJobPostingRequest,
@@ -58,17 +64,21 @@ function tenantScope(context: TenantContext) {
 export async function listJobPostings(
   pool: Pool,
   context: TenantContext,
-): Promise<JobPosting[]> {
-  return withTenantTransaction(pool, tenantScope(context), async (client) => {
-    const result = await client.query<JobPostingRow>(
-      `SELECT ${COLUMNS} FROM job_postings
-       WHERE tenant_id = $1
-       ORDER BY created_at DESC, id DESC
-       LIMIT 200`,
-      [context.tenantId],
-    );
-    return result.rows.map(mapJob);
-  });
+  params: ListParams = { limit: 50, offset: 0 },
+): Promise<PaginatedResult<JobPosting>> {
+  return withTenantTransaction(pool, tenantScope(context), (client) =>
+    paginatedQuery(client, {
+      countSql: `SELECT COUNT(*)::text AS count FROM job_postings
+                 WHERE tenant_id = $1`,
+      countParams: [context.tenantId],
+      dataSql: `SELECT ${COLUMNS} FROM job_postings
+                WHERE tenant_id = $1
+                ORDER BY created_at DESC, id DESC`,
+      dataParams: [context.tenantId],
+      params,
+      mapRow: mapJob,
+    }),
+  );
 }
 
 export async function getJobPosting(
@@ -264,42 +274,50 @@ export async function closeJobPosting(
 export async function listPublicJobPostings(
   pool: Pool,
   tenantId: string,
-): Promise<PublicJobPosting[]> {
+  params: ListParams = { limit: 50, offset: 0 },
+): Promise<PaginatedResult<PublicJobPosting>> {
   return withTenantTransaction(
     pool,
     { tenantId, actorId: SYSTEM_ACTOR_ID },
-    async (client) => {
-      const result = await client.query<{
-        id: string;
-        title: string;
-        department: string;
-        description: string;
-        requirements: string | null;
-        location: string | null;
-        employment_type: JobEmploymentType;
-        application_deadline: Date;
-      }>(
-        `SELECT id, title, department, description, requirements, location,
-                employment_type, application_deadline
-         FROM job_postings
-         WHERE tenant_id = $1
-           AND status = 'published'
-           AND application_deadline > now()
-         ORDER BY publish_at DESC, id
-         LIMIT 100`,
-        [tenantId],
-      );
-      return result.rows.map((row) => ({
-        id: row.id,
-        title: row.title,
-        department: row.department,
-        description: row.description,
-        requirements: row.requirements,
-        location: row.location,
-        employmentType: row.employment_type,
-        applicationDeadline: row.application_deadline.toISOString(),
-      }));
-    },
+    (client) =>
+      paginatedQuery<
+        {
+          id: string;
+          title: string;
+          department: string;
+          description: string;
+          requirements: string | null;
+          location: string | null;
+          employment_type: JobEmploymentType;
+          application_deadline: Date;
+        },
+        PublicJobPosting
+      >(client, {
+        countSql: `SELECT COUNT(*)::text AS count FROM job_postings
+                   WHERE tenant_id = $1
+                     AND status = 'published'
+                     AND application_deadline > now()`,
+        countParams: [tenantId],
+        dataSql: `SELECT id, title, department, description, requirements, location,
+                         employment_type, application_deadline
+                  FROM job_postings
+                  WHERE tenant_id = $1
+                    AND status = 'published'
+                    AND application_deadline > now()
+                  ORDER BY publish_at DESC, id`,
+        dataParams: [tenantId],
+        params,
+        mapRow: (row) => ({
+          id: row.id,
+          title: row.title,
+          department: row.department,
+          description: row.description,
+          requirements: row.requirements,
+          location: row.location,
+          employmentType: row.employment_type,
+          applicationDeadline: row.application_deadline.toISOString(),
+        }),
+      }),
   );
 }
 

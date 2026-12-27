@@ -5,6 +5,7 @@ import { requirePrincipal, type TokenVerifier } from "@civitas/service-kit";
 import {
   archiveBusinessListingRequestSchema,
   createBusinessListingRequestSchema,
+  listParamsSchema,
   publishBusinessListingRequestSchema,
   updateBusinessListingRequestSchema,
 } from "@civitas/contracts";
@@ -34,10 +35,11 @@ export function registerBusinessListingRoutes(
       deps.verifyToken,
       "support-points:read",
     );
+    const params = listParamsSchema.parse(request.query);
     return reply
       .code(200)
       .header("cache-control", "no-store")
-      .send({ items: await listBusinessListings(deps.pool, context) });
+      .send(await listBusinessListings(deps.pool, context, params));
   });
 
   app.post("/business-listings", async (request, reply) => {

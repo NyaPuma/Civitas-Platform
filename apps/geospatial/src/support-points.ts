@@ -1,5 +1,11 @@
 import type { Pool } from "@civitas/db";
-import { SYSTEM_ACTOR_ID, withTenantTransaction } from "@civitas/db";
+import {
+  SYSTEM_ACTOR_ID,
+  withTenantTransaction,
+  paginatedQuery,
+  type PaginatedResult,
+  type ListParams,
+} from "@civitas/db";
 import type {
   CreateSupportPointRequest,
   PublicSupportPoint,
@@ -57,17 +63,21 @@ function tenantScope(context: TenantContext) {
 export async function listSupportPoints(
   pool: Pool,
   context: TenantContext,
-): Promise<SupportPoint[]> {
-  return withTenantTransaction(pool, tenantScope(context), async (client) => {
-    const result = await client.query<SupportPointRow>(
-      `SELECT ${COLUMNS} FROM support_points
-       WHERE tenant_id = $1
-       ORDER BY name ASC, id ASC
-       LIMIT 500`,
-      [context.tenantId],
-    );
-    return result.rows.map(mapSupportPoint);
-  });
+  params: ListParams = { limit: 50, offset: 0 },
+): Promise<PaginatedResult<SupportPoint>> {
+  return withTenantTransaction(pool, tenantScope(context), (client) =>
+    paginatedQuery(client, {
+      countSql: `SELECT COUNT(*)::text AS count FROM support_points
+                 WHERE tenant_id = $1`,
+      countParams: [context.tenantId],
+      dataSql: `SELECT ${COLUMNS} FROM support_points
+                WHERE tenant_id = $1
+                ORDER BY name ASC, id ASC`,
+      dataParams: [context.tenantId],
+      params,
+      mapRow: mapSupportPoint,
+    }),
+  );
 }
 
 export async function createSupportPoint(
@@ -172,29 +182,34 @@ export async function updateSupportPoint(
 export async function listPublicSupportPoints(
   pool: Pool,
   tenantId: string,
-): Promise<PublicSupportPoint[]> {
+  params: ListParams = { limit: 50, offset: 0 },
+): Promise<PaginatedResult<PublicSupportPoint>> {
   return withTenantTransaction(
     pool,
     { tenantId, actorId: SYSTEM_ACTOR_ID },
-    async (client) => {
-      const result = await client.query<{
-        id: string;
-        name: string;
-        kind: PublicSupportPoint["kind"];
-        address: string | null;
-        capacity: number | null;
-        lon: number;
-        lat: number;
-      }>(
-        `SELECT id, name, kind, address, capacity,
-                ST_X(geometry) AS lon, ST_Y(geometry) AS lat
-         FROM support_points
-         WHERE tenant_id = $1 AND active = true
-         ORDER BY kind ASC, name ASC, id ASC
-         LIMIT 500`,
-        [tenantId],
-      );
-      return result.rows;
-    },
+    (client) =>
+      paginatedQuery<
+        {
+          id: string;
+          name: string;
+          kind: PublicSupportPoint["kind"];
+          address: string | null;
+          capacity: number | null;
+          lon: number;
+          lat: number;
+        },
+        PublicSupportPoint
+      >(client, {
+        countSql: `SELECT COUNT(*)::text AS count FROM support_points
+                   WHERE tenant_id = $1 AND active = true`,
+        countParams: [tenantId],
+        dataSql: `SELECT id, name, kind, address, capacity,
+                         ST_X(geometry) AS lon, ST_Y(geometry) AS lat
+                  FROM support_points
+                  WHERE tenant_id = $1 AND active = true
+                  ORDER BY kind ASC, name ASC, id ASC`,
+        dataParams: [tenantId],
+        params,
+      }),
   );
 }

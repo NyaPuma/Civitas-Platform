@@ -55,7 +55,8 @@ export default async function ManageSupportPointsPage() {
       </main>
     );
   }
-  const points = await fetchSupportPoints(token);
+  const pointsResult = await fetchSupportPoints(token);
+  const points = pointsResult.items;
   const lastUpdate = points.map((point) => point.updatedAt).sort().at(-1);
   return (
     <>
@@ -74,6 +75,7 @@ export default async function ManageSupportPointsPage() {
           />
           <SupportPointBoard
             initialPoints={points}
+            initialPagination={pointsResult.pagination}
             canWrite={session.permissions.includes("support-points:write")}
           />
         </section>

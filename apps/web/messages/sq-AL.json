@@ -71,7 +71,9 @@
     "suspend": "Pezullo",
     "reactivate": "Riaktivizo",
     "edit": "Edit",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "loadMore": "Load more",
+    "loading": "Loading…"
   },
   "realtime": {
     "connected": "Përditësimet në kohë reale u lidhën",

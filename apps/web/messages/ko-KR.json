@@ -71,7 +71,9 @@
     "suspend": "일시 중지",
     "reactivate": "다시 활성화",
     "edit": "Edit",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "loadMore": "Load more",
+    "loading": "Loading…"
   },
   "realtime": {
     "connected": "실시간 업데이트 연결됨",

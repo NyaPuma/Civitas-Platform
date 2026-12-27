@@ -4,6 +4,7 @@ import type { Pool } from "@civitas/db";
 import {
   NotFoundError,
 } from "@civitas/service-kit";
+import { listParamsSchema } from "@civitas/contracts";
 import { requestHost, type TenantResolver } from "@civitas/tenancy";
 import { listPublicNotices } from "../notices.ts";
 import { listPublicEvents } from "../events.ts";
@@ -51,29 +52,36 @@ export function registerPublicRoutes(
 
   app.get("/public/notices", async (request, reply) => {
     const tenant = await resolveHostTenant(request);
-    const items = await listPublicNotices(deps.pool, tenant.tenantId);
+    const params = listParamsSchema.parse(request.query);
+    const result = await listPublicNotices(deps.pool, tenant.tenantId, params);
     return reply
       .code(200)
       .header("cache-control", "public, max-age=30")
-      .send({ tenantName: tenant.name ?? tenant.slug ?? "", items });
+      .send({ tenantName: tenant.name ?? tenant.slug ?? "", ...result });
   });
 
   app.get("/public/events", async (request, reply) => {
     const tenant = await resolveHostTenant(request);
-    const items = await listPublicEvents(deps.pool, tenant.tenantId);
+    const params = listParamsSchema.parse(request.query);
+    const result = await listPublicEvents(deps.pool, tenant.tenantId, params);
     return reply
       .code(200)
       .header("cache-control", "public, max-age=30")
-      .send({ tenantName: tenant.name ?? tenant.slug ?? "", items });
+      .send({ tenantName: tenant.name ?? tenant.slug ?? "", ...result });
   });
 
   app.get("/public/editorial/articles", async (request, reply) => {
     const tenant = await resolveHostTenant(request);
-    const items = await listPublicEditorialArticles(deps.pool, tenant.tenantId);
+    const params = listParamsSchema.parse(request.query);
+    const result = await listPublicEditorialArticles(
+      deps.pool,
+      tenant.tenantId,
+      params,
+    );
     return reply
       .code(200)
       .header("cache-control", "public, max-age=30")
-      .send({ tenantName: tenant.name ?? tenant.slug ?? "", items });
+      .send({ tenantName: tenant.name ?? tenant.slug ?? "", ...result });
   });
 
   app.get("/public/editorial/articles/:id", async (request, reply) => {
@@ -88,11 +96,16 @@ export function registerPublicRoutes(
 
   app.get("/public/jobs", async (request, reply) => {
     const tenant = await resolveHostTenant(request);
-    const items = await listPublicJobPostings(deps.pool, tenant.tenantId);
+    const params = listParamsSchema.parse(request.query);
+    const result = await listPublicJobPostings(
+      deps.pool,
+      tenant.tenantId,
+      params,
+    );
     return reply
       .code(200)
       .header("cache-control", "public, max-age=30")
-      .send({ tenantName: tenant.name ?? tenant.slug ?? "", items });
+      .send({ tenantName: tenant.name ?? tenant.slug ?? "", ...result });
   });
 
   app.get("/public/jobs/:id", async (request, reply) => {

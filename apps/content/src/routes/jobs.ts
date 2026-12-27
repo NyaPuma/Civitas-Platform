@@ -5,6 +5,7 @@ import { requirePrincipal, type TokenVerifier } from "@civitas/service-kit";
 import {
   closeJobPostingRequestSchema,
   createJobPostingRequestSchema,
+  listParamsSchema,
   publishJobPostingRequestSchema,
   updateJobPostingRequestSchema,
 } from "@civitas/contracts";
@@ -34,10 +35,11 @@ export function registerJobRoutes(
       deps.verifyToken,
       "content:read",
     );
+    const params = listParamsSchema.parse(request.query);
     return reply
       .code(200)
       .header("cache-control", "no-store")
-      .send({ items: await listJobPostings(deps.pool, context) });
+      .send(await listJobPostings(deps.pool, context, params));
   });
 
   app.post("/jobs", async (request, reply) => {

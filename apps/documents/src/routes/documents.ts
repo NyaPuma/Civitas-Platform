@@ -14,6 +14,7 @@ import {
   DOCUMENT_CATEGORIES,
   documentUploadMetadataSchema,
   isAllowedDocumentContentType,
+  listParamsSchema,
   updateDocumentRequestSchema,
 } from "@civitas/contracts";
 import {
@@ -154,9 +155,10 @@ export function registerDocumentRoutes(
       deps.verifyToken,
       "documents:read",
     );
+    const params = listParamsSchema.parse(request.query);
     return reply
       .code(200)
-      .send({ items: await listDocuments(deps.pool, context) });
+      .send(await listDocuments(deps.pool, context, params));
   });
 
   app.get("/documents/:id/download-url", async (request, reply) => {

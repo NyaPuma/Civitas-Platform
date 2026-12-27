@@ -1,14 +1,11 @@
 import { headers } from "next/headers";
 import type {
-  Document,
-  EventItem,
   ListDocumentsResponse,
   ListEventsResponse,
   ListPublicDocumentsResponse,
   ListPublicEventsResponse,
   ListNoticesResponse,
   ListPublicNoticesResponse,
-  Notice,
   EditorialArticle,
   ListEditorialArticlesResponse,
   ListPublicEditorialArticlesResponse,
@@ -41,17 +38,25 @@ export async function fetchPublicNotices(): Promise<ListPublicNoticesResponse> {
   }
 }
 
-export async function fetchNotices(accessToken: string): Promise<Notice[]> {
+export async function fetchNotices(
+  accessToken: string,
+  params?: { limit?: number; offset?: number },
+): Promise<ListNoticesResponse> {
+  const qs = params
+    ? `?limit=${params.limit ?? 50}&offset=${params.offset ?? 0}`
+    : "";
   try {
-    const response = await fetch(`${contentUrl()}/notices`, {
+    const response = await fetch(`${contentUrl()}/notices${qs}`, {
       headers: { authorization: `Bearer ${accessToken}` },
       cache: "no-store",
-      signal: AbortSignal.timeout(2_000),
+      signal: AbortSignal.timeout(5_000),
     });
-    if (!response.ok) return [];
-    return ((await response.json()) as ListNoticesResponse).items;
+    if (!response.ok) {
+      return { items: [], pagination: { total: 0, limit: 50, offset: 0, hasMore: false } };
+    }
+    return (await response.json()) as ListNoticesResponse;
   } catch {
-    return [];
+    return { items: [], pagination: { total: 0, limit: 50, offset: 0, hasMore: false } };
   }
 }
 
@@ -77,33 +82,47 @@ export async function fetchPublicEvents(): Promise<ListPublicEventsResponse> {
   }
 }
 
-export async function fetchEvents(accessToken: string): Promise<EventItem[]> {
+export async function fetchEvents(
+  accessToken: string,
+  params?: { limit?: number; offset?: number },
+): Promise<ListEventsResponse> {
+  const qs = params
+    ? `?limit=${params.limit ?? 50}&offset=${params.offset ?? 0}`
+    : "";
   try {
-    const response = await fetch(`${contentUrl()}/events`, {
+    const response = await fetch(`${contentUrl()}/events${qs}`, {
       headers: { authorization: `Bearer ${accessToken}` },
       cache: "no-store",
-      signal: AbortSignal.timeout(2_000),
+      signal: AbortSignal.timeout(5_000),
     });
-    if (!response.ok) return [];
-    return ((await response.json()) as ListEventsResponse).items;
+    if (!response.ok) {
+      return { items: [], pagination: { total: 0, limit: 50, offset: 0, hasMore: false } };
+    }
+    return (await response.json()) as ListEventsResponse;
   } catch {
-    return [];
+    return { items: [], pagination: { total: 0, limit: 50, offset: 0, hasMore: false } };
   }
 }
 
 export async function fetchDocuments(
   accessToken: string,
-): Promise<Document[]> {
+  params?: { limit?: number; offset?: number },
+): Promise<ListDocumentsResponse> {
+  const qs = params
+    ? `?limit=${params.limit ?? 50}&offset=${params.offset ?? 0}`
+    : "";
   try {
-    const response = await fetch(`${documentsUrl()}/documents`, {
+    const response = await fetch(`${documentsUrl()}/documents${qs}`, {
       headers: { authorization: `Bearer ${accessToken}` },
       cache: "no-store",
-      signal: AbortSignal.timeout(2_000),
+      signal: AbortSignal.timeout(5_000),
     });
-    if (!response.ok) return [];
-    return ((await response.json()) as ListDocumentsResponse).items;
+    if (!response.ok) {
+      return { items: [], pagination: { total: 0, limit: 50, offset: 0, hasMore: false } };
+    }
+    return (await response.json()) as ListDocumentsResponse;
   } catch {
-    return [];
+    return { items: [], pagination: { total: 0, limit: 50, offset: 0, hasMore: false } };
   }
 }
 
@@ -129,17 +148,23 @@ export async function fetchPublicDocuments(): Promise<ListPublicDocumentsRespons
 
 export async function fetchEditorialArticles(
   accessToken: string,
-): Promise<EditorialArticle[]> {
+  params?: { limit?: number; offset?: number },
+): Promise<ListEditorialArticlesResponse> {
+  const qs = params
+    ? `?limit=${params.limit ?? 50}&offset=${params.offset ?? 0}`
+    : "";
   try {
-    const response = await fetch(`${contentUrl()}/editorial/articles`, {
+    const response = await fetch(`${contentUrl()}/editorial/articles${qs}`, {
       headers: { authorization: `Bearer ${accessToken}` },
       cache: "no-store",
-      signal: AbortSignal.timeout(2_000),
+      signal: AbortSignal.timeout(5_000),
     });
-    if (!response.ok) return [];
-    return ((await response.json()) as ListEditorialArticlesResponse).items;
+    if (!response.ok) {
+      return { items: [], pagination: { total: 0, limit: 50, offset: 0, hasMore: false } };
+    }
+    return (await response.json()) as ListEditorialArticlesResponse;
   } catch {
-    return [];
+    return { items: [], pagination: { total: 0, limit: 50, offset: 0, hasMore: false } };
   }
 }
 
@@ -204,17 +229,23 @@ export async function fetchPublicEditorialArticle(
 
 export async function fetchJobPostings(
   accessToken: string,
-): Promise<JobPosting[]> {
+  params?: { limit?: number; offset?: number },
+): Promise<ListJobPostingsResponse> {
+  const qs = params
+    ? `?limit=${params.limit ?? 50}&offset=${params.offset ?? 0}`
+    : "";
   try {
-    const response = await fetch(`${contentUrl()}/jobs`, {
+    const response = await fetch(`${contentUrl()}/jobs${qs}`, {
       headers: { authorization: `Bearer ${accessToken}` },
       cache: "no-store",
-      signal: AbortSignal.timeout(2_000),
+      signal: AbortSignal.timeout(5_000),
     });
-    if (!response.ok) return [];
-    return ((await response.json()) as ListJobPostingsResponse).items;
+    if (!response.ok) {
+      return { items: [], pagination: { total: 0, limit: 50, offset: 0, hasMore: false } };
+    }
+    return (await response.json()) as ListJobPostingsResponse;
   } catch {
-    return [];
+    return { items: [], pagination: { total: 0, limit: 50, offset: 0, hasMore: false } };
   }
 }
 

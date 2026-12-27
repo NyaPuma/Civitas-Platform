@@ -71,7 +71,9 @@
     "suspend": "Suspender",
     "reactivate": "Reativar",
     "edit": "Edit",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "loadMore": "Load more",
+    "loading": "Loading…"
   },
   "realtime": {
     "connected": "Atualizações ao vivo conectadas",

@@ -2,6 +2,7 @@ import type { FastifyInstance } from "fastify";
 import type { Pool } from "@civitas/db";
 import { NotFoundError } from "@civitas/service-kit";
 import { requestHost, type TenantResolver } from "@civitas/tenancy";
+import { listParamsSchema } from "@civitas/contracts";
 import { listPublicDocuments } from "../documents.ts";
 import { presignDownload, type Storage } from "../storage.ts";
 
@@ -37,12 +38,17 @@ export function registerPublicRoutes(
     if (!tenant || tenant.status !== "active") {
       throw new NotFoundError("Unknown tenant");
     }
-    const documents = await listPublicDocuments(deps.pool, tenant.tenantId);
+    const params = listParamsSchema.parse(request.query);
+    const result = await listPublicDocuments(
+      deps.pool,
+      tenant.tenantId,
+      params,
+    );
     const expiresAt = new Date(
       Date.now() + deps.signedUrlTtlSeconds * 1000,
     ).toISOString();
     const items = await Promise.all(
-      documents.map(async (document) => ({
+      result.items.map(async (document) => ({
         id: document.id,
         title: document.title,
         category: document.category,
@@ -59,6 +65,10 @@ export function registerPublicRoutes(
     return reply
       .code(200)
       .header("cache-control", "no-store")
-      .send({ tenantName: tenant.name ?? tenant.slug ?? "", items });
+      .send({
+        tenantName: tenant.name ?? tenant.slug ?? "",
+        items,
+        pagination: result.pagination,
+      });
   });
 }

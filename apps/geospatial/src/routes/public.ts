@@ -9,7 +9,7 @@ import {
   listPublicBusinessListings,
   type PublicListingFilters,
 } from "../business-listings.ts";
-import { BUSINESS_CATEGORIES } from "@civitas/contracts";
+import { BUSINESS_CATEGORIES, listParamsSchema } from "@civitas/contracts";
 import { z } from "zod";
 
 export interface PublicRouteDeps {
@@ -47,40 +47,55 @@ export function registerPublicRoutes(
 
   app.get("/public/support-points", async (request, reply) => {
     const tenant = await resolveActiveTenant(request);
-    const items = await listPublicSupportPoints(deps.pool, tenant.tenantId);
+    const params = listParamsSchema.parse(request.query);
+    const result = await listPublicSupportPoints(
+      deps.pool,
+      tenant.tenantId,
+      params,
+    );
     return reply
       .code(200)
       .header("cache-control", "public, max-age=30")
-      .send({ tenantName: tenant.name ?? tenant.slug ?? "", items });
+      .send({ tenantName: tenant.name ?? tenant.slug ?? "", ...result });
   });
 
   app.get("/public/risks", async (request, reply) => {
     const tenant = await resolveActiveTenant(request);
-    const items = await listPublicRisks(deps.pool, tenant.tenantId);
+    const params = listParamsSchema.parse(request.query);
+    const result = await listPublicRisks(deps.pool, tenant.tenantId, params);
     return reply
       .code(200)
       .header("cache-control", "public, max-age=30")
-      .send({ tenantName: tenant.name ?? tenant.slug ?? "", items });
+      .send({ tenantName: tenant.name ?? tenant.slug ?? "", ...result });
   });
 
   const publicListingQuerySchema = z.object({
     q: z.string().trim().max(200).optional(),
     category: z.enum(BUSINESS_CATEGORIES).optional(),
     parish: z.string().trim().max(100).optional(),
+    limit: z.coerce.number().int().min(1).max(200).default(50),
+    offset: z.coerce.number().int().nonnegative().default(0),
   });
 
   app.get("/public/business-listings", async (request, reply) => {
     const tenant = await resolveActiveTenant(request);
-    const filters = publicListingQuerySchema.parse(request.query) as PublicListingFilters;
-    const items = await listPublicBusinessListings(
+    const query = publicListingQuerySchema.parse(request.query);
+    const filters: PublicListingFilters = {
+      q: query.q,
+      category: query.category,
+      parish: query.parish,
+    };
+    const params = { limit: query.limit, offset: query.offset };
+    const result = await listPublicBusinessListings(
       deps.pool,
       tenant.tenantId,
       filters,
+      params,
     );
     return reply
       .code(200)
       .header("cache-control", "public, max-age=30")
-      .send({ tenantName: tenant.name ?? tenant.slug ?? "", items });
+      .send({ tenantName: tenant.name ?? tenant.slug ?? "", ...result });
   });
 
   app.get("/public/business-listings/:id", async (request, reply) => {

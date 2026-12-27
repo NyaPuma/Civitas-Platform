@@ -1,5 +1,11 @@
 import type { Pool } from "@civitas/db";
-import { SYSTEM_ACTOR_ID, withTenantTransaction } from "@civitas/db";
+import {
+  SYSTEM_ACTOR_ID,
+  withTenantTransaction,
+  paginatedQuery,
+  type PaginatedResult,
+  type ListParams,
+} from "@civitas/db";
 import type {
   CreateRiskRequest,
   PublicRisk,
@@ -60,17 +66,21 @@ function tenantScope(context: TenantContext) {
 export async function listRisks(
   pool: Pool,
   context: TenantContext,
-): Promise<Risk[]> {
-  return withTenantTransaction(pool, tenantScope(context), async (client) => {
-    const result = await client.query<RiskRow>(
-      `SELECT ${COLUMNS} FROM risks
-       WHERE tenant_id = $1
-       ORDER BY name ASC, id ASC
-       LIMIT 500`,
-      [context.tenantId],
-    );
-    return result.rows.map(mapRisk);
-  });
+  params: ListParams = { limit: 50, offset: 0 },
+): Promise<PaginatedResult<Risk>> {
+  return withTenantTransaction(pool, tenantScope(context), (client) =>
+    paginatedQuery(client, {
+      countSql: `SELECT COUNT(*)::text AS count FROM risks
+                 WHERE tenant_id = $1`,
+      countParams: [context.tenantId],
+      dataSql: `SELECT ${COLUMNS} FROM risks
+                WHERE tenant_id = $1
+                ORDER BY name ASC, id ASC`,
+      dataParams: [context.tenantId],
+      params,
+      mapRow: mapRisk,
+    }),
+  );
 }
 
 export async function createRisk(
@@ -150,40 +160,46 @@ export async function updateRisk(
 export async function listPublicRisks(
   pool: Pool,
   tenantId: string,
-): Promise<PublicRisk[]> {
+  params: ListParams = { limit: 50, offset: 0 },
+): Promise<PaginatedResult<PublicRisk>> {
   return withTenantTransaction(
     pool,
     { tenantId, actorId: SYSTEM_ACTOR_ID },
-    async (client) => {
-      const result = await client.query<{
-        id: string;
-        name: string;
-        category: PublicRisk["category"];
-        probability: number;
-        severity: number;
-        exposure: number;
-        mitigation: string | null;
-        geometry_type: string;
-        geometry: { type: string; coordinates: unknown[] };
-      }>(
-        `SELECT id, name, category, probability, severity, exposure,
-                mitigation, GeometryType(geometry) AS geometry_type,
-                ST_AsGeoJSON(geometry)::json AS geometry
-         FROM risks
-         WHERE tenant_id = $1 AND status = 'published'
-         ORDER BY name ASC, id ASC
-         LIMIT 200`,
-        [tenantId],
-      );
-      return result.rows.map((row) => ({
-        id: row.id,
-        name: row.name,
-        category: row.category,
-        riskLevel: riskLevelFor(row.probability, row.severity, row.exposure),
-        mitigation: row.mitigation,
-        geometryType: row.geometry_type,
-        geometry: row.geometry as PublicRisk["geometry"],
-      }));
-    },
+    (client) =>
+      paginatedQuery<
+        {
+          id: string;
+          name: string;
+          category: PublicRisk["category"];
+          probability: number;
+          severity: number;
+          exposure: number;
+          mitigation: string | null;
+          geometry_type: string;
+          geometry: { type: string; coordinates: unknown[] };
+        },
+        PublicRisk
+      >(client, {
+        countSql: `SELECT COUNT(*)::text AS count FROM risks
+                   WHERE tenant_id = $1 AND status = 'published'`,
+        countParams: [tenantId],
+        dataSql: `SELECT id, name, category, probability, severity, exposure,
+                         mitigation, GeometryType(geometry) AS geometry_type,
+                         ST_AsGeoJSON(geometry)::json AS geometry
+                  FROM risks
+                  WHERE tenant_id = $1 AND status = 'published'
+                  ORDER BY name ASC, id ASC`,
+        dataParams: [tenantId],
+        params,
+        mapRow: (row) => ({
+          id: row.id,
+          name: row.name,
+          category: row.category,
+          riskLevel: riskLevelFor(row.probability, row.severity, row.exposure),
+          mitigation: row.mitigation,
+          geometryType: row.geometry_type,
+          geometry: row.geometry as PublicRisk["geometry"],
+        }),
+      }),
   );
 }

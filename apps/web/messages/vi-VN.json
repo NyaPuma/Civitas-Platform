@@ -71,7 +71,9 @@
     "suspend": "Tạm ngưng",
     "reactivate": "Kích hoạt lại",
     "edit": "Edit",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "loadMore": "Load more",
+    "loading": "Loading…"
   },
   "realtime": {
     "connected": "Đã kết nối cập nhật trực tiếp",

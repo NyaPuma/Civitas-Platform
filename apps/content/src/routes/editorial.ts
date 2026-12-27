@@ -6,6 +6,7 @@ import {
   approveEditorialArticleRequestSchema,
   archiveEditorialArticleRequestSchema,
   createEditorialArticleRequestSchema,
+  listParamsSchema,
   requestChangesEditorialArticleRequestSchema,
   submitEditorialArticleRequestSchema,
   updateEditorialArticleRequestSchema,
@@ -39,10 +40,11 @@ export function registerEditorialRoutes(
       deps.verifyToken,
       "content:read",
     );
+    const params = listParamsSchema.parse(request.query);
     return reply
       .code(200)
       .header("cache-control", "no-store")
-      .send({ items: await listEditorialArticles(deps.pool, context) });
+      .send(await listEditorialArticles(deps.pool, context, params));
   });
 
   app.post("/editorial/articles", async (request, reply) => {

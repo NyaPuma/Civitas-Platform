@@ -42,7 +42,8 @@ export default async function DirectoryPage() {
       </main>
     );
   }
-  const listings = await fetchBusinessListings(token);
+  const result = await fetchBusinessListings(token);
+  const listings = result.items;
   const lastUpdate = listings.map((l) => l.updatedAt).sort().at(-1);
   return (
     <>
@@ -61,6 +62,7 @@ export default async function DirectoryPage() {
           />
           <BusinessBoard
             initialListings={listings}
+            initialPagination={result.pagination}
             canWrite={session.permissions.includes("support-points:write")}
           />
         </section>

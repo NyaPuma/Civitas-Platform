@@ -39,7 +39,14 @@ export default async function RisksPage() {
   const session = await getSession();
   const token = await getAccessToken();
   const canRead = session?.permissions.includes("risks:read") ?? false;
-  const risks = token && canRead ? await fetchRisks(token) : [];
+  const risksResult =
+    token && canRead
+      ? await fetchRisks(token)
+      : {
+          items: [],
+          pagination: { total: 0, limit: 50, offset: 0, hasMore: false },
+        };
+  const risks = risksResult.items;
 
   return (
     <main id="main-content" tabIndex={-1} className="shell">
@@ -91,6 +98,7 @@ export default async function RisksPage() {
           </div>
           <RiskBoard
             initialRisks={risks}
+            initialPagination={risksResult.pagination}
             canWrite={session.permissions.includes("risks:write")}
           />
         </section>

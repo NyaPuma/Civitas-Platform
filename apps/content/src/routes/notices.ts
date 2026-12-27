@@ -4,6 +4,7 @@ import type { Pool } from "@civitas/db";
 import { requirePrincipal, type TokenVerifier } from "@civitas/service-kit";
 import {
   createNoticeRequestSchema,
+  listParamsSchema,
   updateNoticeRequestSchema,
 } from "@civitas/contracts";
 import {
@@ -29,9 +30,11 @@ export function registerNoticeRoutes(
       deps.verifyToken,
       "content:read",
     );
+    const params = listParamsSchema.parse(request.query);
     return reply
       .code(200)
-      .send({ items: await listNotices(deps.pool, context) });
+      .header("cache-control", "no-store")
+      .send(await listNotices(deps.pool, context, params));
   });
 
   app.post("/notices", async (request, reply) => {

@@ -1,5 +1,11 @@
 import type { Pool } from "@civitas/db";
-import { SYSTEM_ACTOR_ID, withTenantTransaction } from "@civitas/db";
+import {
+  SYSTEM_ACTOR_ID,
+  withTenantTransaction,
+  paginatedQuery,
+  type PaginatedResult,
+  type ListParams,
+} from "@civitas/db";
 import type {
   CreateEventRequest,
   EventItem,
@@ -58,17 +64,21 @@ function tenantScope(context: TenantContext) {
 export async function listEvents(
   pool: Pool,
   context: TenantContext,
-): Promise<EventItem[]> {
-  return withTenantTransaction(pool, tenantScope(context), async (client) => {
-    const result = await client.query<EventRow>(
-      `SELECT ${COLUMNS} FROM events
-       WHERE tenant_id = $1
-       ORDER BY starts_at ASC, id ASC
-       LIMIT 200`,
-      [context.tenantId],
-    );
-    return result.rows.map(mapEvent);
-  });
+  params: ListParams = { limit: 50, offset: 0 },
+): Promise<PaginatedResult<EventItem>> {
+  return withTenantTransaction(pool, tenantScope(context), (client) =>
+    paginatedQuery(client, {
+      countSql: `SELECT COUNT(*)::text AS count FROM events
+                 WHERE tenant_id = $1`,
+      countParams: [context.tenantId],
+      dataSql: `SELECT ${COLUMNS} FROM events
+                WHERE tenant_id = $1
+                ORDER BY starts_at ASC, id ASC`,
+      dataParams: [context.tenantId],
+      params,
+      mapRow: mapEvent,
+    }),
+  );
 }
 
 export async function createEvent(
@@ -150,30 +160,35 @@ export async function updateEvent(
 export async function listPublicEvents(
   pool: Pool,
   tenantId: string,
-): Promise<PublicEvent[]> {
+  params: ListParams = { limit: 50, offset: 0 },
+): Promise<PaginatedResult<PublicEvent>> {
   return withTenantTransaction(
     pool,
     { tenantId, actorId: SYSTEM_ACTOR_ID },
-    async (client) => {
-      const result = await client.query<EventRow>(
-        `SELECT ${COLUMNS} FROM events
-         WHERE tenant_id = $1
-           AND status = 'published'
-           AND ends_at > now()
-         ORDER BY starts_at ASC, id ASC
-         LIMIT 100`,
-        [tenantId],
-      );
-      return result.rows.map((row) => ({
-        id: row.id,
-        title: row.title,
-        body: row.body,
-        category: row.category,
-        startsAt: row.starts_at.toISOString(),
-        endsAt: row.ends_at.toISOString(),
-        placeLabel: row.place_label,
-        geometry: geometry(row),
-      }));
-    },
+    (client) =>
+      paginatedQuery<EventRow, PublicEvent>(client, {
+        countSql: `SELECT COUNT(*)::text AS count FROM events
+                   WHERE tenant_id = $1
+                     AND status = 'published'
+                     AND ends_at > now()`,
+        countParams: [tenantId],
+        dataSql: `SELECT ${COLUMNS} FROM events
+                  WHERE tenant_id = $1
+                    AND status = 'published'
+                    AND ends_at > now()
+                  ORDER BY starts_at ASC, id ASC`,
+        dataParams: [tenantId],
+        params,
+        mapRow: (row) => ({
+          id: row.id,
+          title: row.title,
+          body: row.body,
+          category: row.category,
+          startsAt: row.starts_at.toISOString(),
+          endsAt: row.ends_at.toISOString(),
+          placeLabel: row.place_label,
+          geometry: geometry(row),
+        }),
+      }),
   );
 }

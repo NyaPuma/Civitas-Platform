@@ -71,7 +71,9 @@
     "suspend": "השהיה",
     "reactivate": "הפעלה מחדש",
     "edit": "Edit",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "loadMore": "Load more",
+    "loading": "Loading…"
   },
   "realtime": {
     "connected": "עדכונים בזמן אמת מחוברים",

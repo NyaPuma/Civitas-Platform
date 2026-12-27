@@ -38,7 +38,8 @@ export default async function MapPage() {
     );
   }
   const layers = await fetchLayers(token);
-  const supportPoints = await fetchSupportPoints(token);
+  const supportPointsResult = await fetchSupportPoints(token, { limit: 200 });
+  const supportPoints = supportPointsResult.items;
   return (
     <MapExplorer
       initialLayers={layers}
