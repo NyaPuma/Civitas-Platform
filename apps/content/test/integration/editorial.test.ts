@@ -364,4 +364,45 @@ describe.skipIf(!integrationEnabled)("editorial articles workflow", () => {
       "archived",
     ]);
   });
+
+  it("paginates list results with limit and offset", async () => {
+    // Create 3 articles
+    await createArticle({ title: "Article 1" });
+    await createArticle({ title: "Article 2" });
+    await createArticle({ title: "Article 3" });
+
+    // First page: limit=2, offset=0
+    const page1 = await test.built.app.inject({
+      method: "GET",
+      url: "/editorial/articles?limit=2&offset=0",
+      headers: auth(writerToken),
+    });
+    expect(page1.statusCode).toBe(200);
+    const body1 = page1.json() as {
+      items: unknown[];
+      pagination: { total: number; limit: number; offset: number; hasMore: boolean };
+    };
+    expect(body1.items).toHaveLength(2);
+    expect(body1.pagination.total).toBe(3);
+    expect(body1.pagination.limit).toBe(2);
+    expect(body1.pagination.offset).toBe(0);
+    expect(body1.pagination.hasMore).toBe(true);
+
+    // Second page: limit=2, offset=2
+    const page2 = await test.built.app.inject({
+      method: "GET",
+      url: "/editorial/articles?limit=2&offset=2",
+      headers: auth(writerToken),
+    });
+    expect(page2.statusCode).toBe(200);
+    const body2 = page2.json() as {
+      items: unknown[];
+      pagination: { total: number; limit: number; offset: number; hasMore: boolean };
+    };
+    expect(body2.items).toHaveLength(1);
+    expect(body2.pagination.total).toBe(3);
+    expect(body2.pagination.limit).toBe(2);
+    expect(body2.pagination.offset).toBe(2);
+    expect(body2.pagination.hasMore).toBe(false);
+  });
 });
