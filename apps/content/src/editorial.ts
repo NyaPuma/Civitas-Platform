@@ -1,5 +1,11 @@
 import type { Pool } from "@civitas/db";
-import { SYSTEM_ACTOR_ID, withTenantTransaction } from "@civitas/db";
+import {
+  SYSTEM_ACTOR_ID,
+  withTenantTransaction,
+  paginatedQuery,
+  type PaginatedResult,
+  type ListParams,
+} from "@civitas/db";
 import type {
   ApproveEditorialArticleRequest,
   ArchiveEditorialArticleRequest,
@@ -78,17 +84,21 @@ async function insertRevision(
 export async function listEditorialArticles(
   pool: Pool,
   context: TenantContext,
-): Promise<EditorialArticle[]> {
-  return withTenantTransaction(pool, tenantScope(context), async (client) => {
-    const result = await client.query<EditorialArticleRow>(
-      `SELECT ${COLUMNS} FROM editorial_articles
-       WHERE tenant_id = $1
-       ORDER BY created_at DESC, id DESC
-       LIMIT 200`,
-      [context.tenantId],
-    );
-    return result.rows.map(mapArticle);
-  });
+  params: ListParams = { limit: 50, offset: 0 },
+): Promise<PaginatedResult<EditorialArticle>> {
+  return withTenantTransaction(pool, tenantScope(context), (client) =>
+    paginatedQuery(client, {
+      countSql: `SELECT COUNT(*)::text AS count FROM editorial_articles
+                 WHERE tenant_id = $1`,
+      countParams: [context.tenantId],
+      dataSql: `SELECT ${COLUMNS} FROM editorial_articles
+                WHERE tenant_id = $1
+                ORDER BY created_at DESC, id DESC`,
+      dataParams: [context.tenantId],
+      params,
+      mapRow: mapArticle,
+    }),
+  );
 }
 
 export async function getEditorialArticle(
@@ -436,34 +446,43 @@ export async function listEditorialArticleRevisions(
 export async function listPublicEditorialArticles(
   pool: Pool,
   tenantId: string,
-): Promise<PublicEditorialArticle[]> {
+  params: ListParams = { limit: 50, offset: 0 },
+): Promise<PaginatedResult<PublicEditorialArticle>> {
   return withTenantTransaction(
     pool,
     { tenantId, actorId: SYSTEM_ACTOR_ID },
-    async (client) => {
-      const result = await client.query<{
-        id: string;
-        title: string;
-        body: string;
-        publish_at: Date;
-      }>(
-        `SELECT id, title, body, publish_at
-         FROM editorial_articles
-         WHERE tenant_id = $1
-           AND status = 'approved'
-           AND publish_at IS NOT NULL
-           AND publish_at <= now()
-         ORDER BY publish_at DESC, id
-         LIMIT 100`,
-        [tenantId],
-      );
-      return result.rows.map((row) => ({
-        id: row.id,
-        title: row.title,
-        body: row.body,
-        publishAt: row.publish_at.toISOString(),
-      }));
-    },
+    (client) =>
+      paginatedQuery<
+        {
+          id: string;
+          title: string;
+          body: string;
+          publish_at: Date;
+        },
+        PublicEditorialArticle
+      >(client, {
+        countSql: `SELECT COUNT(*)::text AS count FROM editorial_articles
+                   WHERE tenant_id = $1
+                     AND status = 'approved'
+                     AND publish_at IS NOT NULL
+                     AND publish_at <= now()`,
+        countParams: [tenantId],
+        dataSql: `SELECT id, title, body, publish_at
+                  FROM editorial_articles
+                  WHERE tenant_id = $1
+                    AND status = 'approved'
+                    AND publish_at IS NOT NULL
+                    AND publish_at <= now()
+                  ORDER BY publish_at DESC, id`,
+        dataParams: [tenantId],
+        params,
+        mapRow: (row) => ({
+          id: row.id,
+          title: row.title,
+          body: row.body,
+          publishAt: row.publish_at.toISOString(),
+        }),
+      }),
   );
 }
 
