@@ -1,5 +1,11 @@
 import type { Pool } from "@civitas/db";
-import { SYSTEM_ACTOR_ID, withTenantTransaction } from "@civitas/db";
+import {
+  SYSTEM_ACTOR_ID,
+  withTenantTransaction,
+  paginatedQuery,
+  type PaginatedResult,
+  type ListParams,
+} from "@civitas/db";
 import type {
   ArchiveBusinessListingRequest,
   BusinessCategory,
@@ -64,17 +70,21 @@ function tenantScope(context: TenantContext) {
 export async function listBusinessListings(
   pool: Pool,
   context: TenantContext,
-): Promise<BusinessListing[]> {
-  return withTenantTransaction(pool, tenantScope(context), async (client) => {
-    const result = await client.query<BusinessListingRow>(
-      `SELECT ${COLUMNS} FROM business_listings
-       WHERE tenant_id = $1
-       ORDER BY created_at DESC, id DESC
-       LIMIT 500`,
-      [context.tenantId],
-    );
-    return result.rows.map(mapListing);
-  });
+  params: ListParams = { limit: 50, offset: 0 },
+): Promise<PaginatedResult<BusinessListing>> {
+  return withTenantTransaction(pool, tenantScope(context), (client) =>
+    paginatedQuery(client, {
+      countSql: `SELECT COUNT(*)::text AS count FROM business_listings
+                 WHERE tenant_id = $1`,
+      countParams: [context.tenantId],
+      dataSql: `SELECT ${COLUMNS} FROM business_listings
+                WHERE tenant_id = $1
+                ORDER BY created_at DESC, id DESC`,
+      dataParams: [context.tenantId],
+      params,
+      mapRow: mapListing,
+    }),
+  );
 }
 
 export async function getBusinessListing(
@@ -288,11 +298,12 @@ export async function listPublicBusinessListings(
   pool: Pool,
   tenantId: string,
   filters: PublicListingFilters = {},
-): Promise<PublicBusinessListing[]> {
+  params: ListParams = { limit: 50, offset: 0 },
+): Promise<PaginatedResult<PublicBusinessListing>> {
   return withTenantTransaction(
     pool,
     { tenantId, actorId: SYSTEM_ACTOR_ID },
-    async (client) => {
+    (client) => {
       const conditions = [
         "tenant_id = $1",
         "status = 'published'",
@@ -314,40 +325,48 @@ export async function listPublicBusinessListings(
         conditions.push(`parish = $${values.length}`);
       }
 
-      const result = await client.query<{
-        id: string;
-        name: string;
-        category: BusinessCategory;
-        description: string;
-        address: string | null;
-        parish: string | null;
-        phone: string | null;
-        email: string | null;
-        website: string | null;
-        lon: number;
-        lat: number;
-      }>(
-        `SELECT id, name, category, description, address, parish, phone, email,
-                website, ST_X(geometry) AS lon, ST_Y(geometry) AS lat
-         FROM business_listings
-         WHERE ${conditions.join(" AND ")}
-         ORDER BY publish_at DESC, name ASC
-         LIMIT 200`,
-        values,
-      );
-      return result.rows.map((row) => ({
-        id: row.id,
-        name: row.name,
-        category: row.category,
-        description: row.description,
-        address: row.address,
-        parish: row.parish,
-        phone: row.phone,
-        email: row.email,
-        website: row.website,
-        lon: row.lon,
-        lat: row.lat,
-      }));
+      const whereClause = conditions.join(" AND ");
+
+      return paginatedQuery<
+        {
+          id: string;
+          name: string;
+          category: BusinessCategory;
+          description: string;
+          address: string | null;
+          parish: string | null;
+          phone: string | null;
+          email: string | null;
+          website: string | null;
+          lon: number;
+          lat: number;
+        },
+        PublicBusinessListing
+      >(client, {
+        countSql: `SELECT COUNT(*)::text AS count FROM business_listings
+                   WHERE ${whereClause}`,
+        countParams: values,
+        dataSql: `SELECT id, name, category, description, address, parish, phone, email,
+                         website, ST_X(geometry) AS lon, ST_Y(geometry) AS lat
+                  FROM business_listings
+                  WHERE ${whereClause}
+                  ORDER BY publish_at DESC, name ASC`,
+        dataParams: values,
+        params,
+        mapRow: (row) => ({
+          id: row.id,
+          name: row.name,
+          category: row.category,
+          description: row.description,
+          address: row.address,
+          parish: row.parish,
+          phone: row.phone,
+          email: row.email,
+          website: row.website,
+          lon: row.lon,
+          lat: row.lat,
+        }),
+      });
     },
   );
 }
