@@ -37,7 +37,10 @@ export function SuppliersDirectory({
       try {
         const response = await fetch(
           `/api/public/business-listings?${params.toString()}`,
-          { cache: "no-store" },
+          {
+            cache: "no-store",
+            signal: AbortSignal.timeout(5_000),
+          },
         );
         if (response.ok) {
           const body = (await response.json()) as ListPublicBusinessListingsResponse;

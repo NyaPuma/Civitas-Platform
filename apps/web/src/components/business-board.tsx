@@ -25,7 +25,10 @@ export function BusinessBoard({
   const [editingId, setEditingId] = useState<string | null>(null);
 
   const refresh = useCallback(async () => {
-    const response = await fetch("/api/business-listings", { cache: "no-store" });
+    const response = await fetch("/api/business-listings", {
+      cache: "no-store",
+      signal: AbortSignal.timeout(5_000),
+    });
     if (!response.ok) return;
     const body = (await response.json()) as ListBusinessListingsResponse;
     setListings(body.items);
@@ -53,6 +56,7 @@ export function BusinessBoard({
           lon: Number(data.get("lon")),
           lat: Number(data.get("lat")),
         }),
+        signal: AbortSignal.timeout(5_000),
       });
       if (!response.ok) {
         const payload = (await response.json().catch(() => null)) as {
@@ -95,6 +99,7 @@ export function BusinessBoard({
           lat: Number(data.get("lat")),
           expectedVersion: listing.version,
         }),
+        signal: AbortSignal.timeout(5_000),
       });
       if (!response.ok) {
         const payload = (await response.json().catch(() => null)) as {
@@ -123,6 +128,7 @@ export function BusinessBoard({
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ expectedVersion: listing.version }),
+        signal: AbortSignal.timeout(5_000),
       },
     );
     if (!response.ok) {
