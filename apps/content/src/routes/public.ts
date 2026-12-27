@@ -52,20 +52,22 @@ export function registerPublicRoutes(
 
   app.get("/public/notices", async (request, reply) => {
     const tenant = await resolveHostTenant(request);
-    const items = await listPublicNotices(deps.pool, tenant.tenantId);
+    const params = listParamsSchema.parse(request.query);
+    const result = await listPublicNotices(deps.pool, tenant.tenantId, params);
     return reply
       .code(200)
       .header("cache-control", "public, max-age=30")
-      .send({ tenantName: tenant.name ?? tenant.slug ?? "", items });
+      .send({ tenantName: tenant.name ?? tenant.slug ?? "", ...result });
   });
 
   app.get("/public/events", async (request, reply) => {
     const tenant = await resolveHostTenant(request);
-    const items = await listPublicEvents(deps.pool, tenant.tenantId);
+    const params = listParamsSchema.parse(request.query);
+    const result = await listPublicEvents(deps.pool, tenant.tenantId, params);
     return reply
       .code(200)
       .header("cache-control", "public, max-age=30")
-      .send({ tenantName: tenant.name ?? tenant.slug ?? "", items });
+      .send({ tenantName: tenant.name ?? tenant.slug ?? "", ...result });
   });
 
   app.get("/public/editorial/articles", async (request, reply) => {
