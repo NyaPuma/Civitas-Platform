@@ -7,8 +7,6 @@ import type {
   ListRisksResponse,
   ListSupportPointsResponse,
   ListTerritorialAssessmentsResponse,
-  Risk,
-  SupportPoint,
   TerritorialAssessmentSummary,
   BusinessListing,
   ListBusinessListingsResponse,
@@ -55,17 +53,23 @@ export async function fetchPublicSupportPoints(): Promise<ListPublicSupportPoint
 
 export async function fetchSupportPoints(
   accessToken: string,
-): Promise<SupportPoint[]> {
+  params?: { limit?: number; offset?: number },
+): Promise<ListSupportPointsResponse> {
+  const qs = params
+    ? `?limit=${params.limit ?? 50}&offset=${params.offset ?? 0}`
+    : "";
   try {
-    const response = await fetch(`${geospatialUrl()}/support-points`, {
+    const response = await fetch(`${geospatialUrl()}/support-points${qs}`, {
       headers: { authorization: `Bearer ${accessToken}` },
       cache: "no-store",
-      signal: AbortSignal.timeout(2_000),
+      signal: AbortSignal.timeout(5_000),
     });
-    if (!response.ok) return [];
-    return ((await response.json()) as ListSupportPointsResponse).items;
+    if (!response.ok) {
+      return { items: [], pagination: { total: 0, limit: 50, offset: 0, hasMore: false } };
+    }
+    return (await response.json()) as ListSupportPointsResponse;
   } catch {
-    return [];
+    return { items: [], pagination: { total: 0, limit: 50, offset: 0, hasMore: false } };
   }
 }
 
@@ -102,17 +106,25 @@ export async function fetchTerritorialAssessments(
   }
 }
 
-export async function fetchRisks(accessToken: string): Promise<Risk[]> {
+export async function fetchRisks(
+  accessToken: string,
+  params?: { limit?: number; offset?: number },
+): Promise<ListRisksResponse> {
+  const qs = params
+    ? `?limit=${params.limit ?? 50}&offset=${params.offset ?? 0}`
+    : "";
   try {
-    const response = await fetch(`${geospatialUrl()}/risks`, {
+    const response = await fetch(`${geospatialUrl()}/risks${qs}`, {
       headers: { authorization: `Bearer ${accessToken}` },
       cache: "no-store",
-      signal: AbortSignal.timeout(2_000),
+      signal: AbortSignal.timeout(5_000),
     });
-    if (!response.ok) return [];
-    return ((await response.json()) as ListRisksResponse).items;
+    if (!response.ok) {
+      return { items: [], pagination: { total: 0, limit: 50, offset: 0, hasMore: false } };
+    }
+    return (await response.json()) as ListRisksResponse;
   } catch {
-    return [];
+    return { items: [], pagination: { total: 0, limit: 50, offset: 0, hasMore: false } };
   }
 }
 

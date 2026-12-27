@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import type {
   ListSupportPointsResponse,
   LocaleCode,
+  Pagination,
   SupportPoint,
 } from "@civitas/contracts";
 import { formatNumber } from "@/lib/format";
@@ -22,25 +23,59 @@ const KINDS: SupportPoint["kind"][] = [
 
 export interface SupportPointBoardProps {
   initialPoints: SupportPoint[];
+  initialPagination?: Pagination;
   canWrite: boolean;
 }
 
 export function SupportPointBoard({
   initialPoints,
+  initialPagination,
   canWrite,
 }: SupportPointBoardProps) {
   const t = useTranslations();
   const locale = useLocale() as LocaleCode;
   const [points, setPoints] = useState<SupportPoint[]>(initialPoints);
+  const [pagination, setPagination] = useState<Pagination | null>(
+    initialPagination ?? null,
+  );
+  const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
 
   const refresh = useCallback(async () => {
-    const response = await fetch("/api/support-points", { cache: "no-store" });
+    const response = await fetch("/api/support-points", {
+      cache: "no-store",
+      signal: AbortSignal.timeout(5_000),
+    });
     if (!response.ok) return;
     const body = (await response.json()) as ListSupportPointsResponse;
     setPoints(body.items);
+    if (body.pagination) setPagination(body.pagination);
   }, []);
+
+  const loadMore = useCallback(async () => {
+    if (!pagination?.hasMore || loadingMore) return;
+    setLoadingMore(true);
+    setError(null);
+    const nextOffset = pagination.offset + pagination.limit;
+    try {
+      const response = await fetch(
+        `/api/support-points?limit=${pagination.limit}&offset=${nextOffset}`,
+        { cache: "no-store", signal: AbortSignal.timeout(5_000) },
+      );
+      if (!response.ok) {
+        setError(t("errors.networkTryAgain"));
+        return;
+      }
+      const body = (await response.json()) as ListSupportPointsResponse;
+      setPoints((prev) => [...prev, ...body.items]);
+      if (body.pagination) setPagination(body.pagination);
+    } catch {
+      setError(t("errors.networkTryAgain"));
+    } finally {
+      setLoadingMore(false);
+    }
+  }, [pagination, loadingMore, t]);
 
   async function createPoint(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -198,6 +233,19 @@ export function SupportPointBoard({
           ))}
         </ul>
       )}
+
+      {pagination?.hasMore ? (
+        <div className="masthead-actions">
+          <button
+            className="button ghost"
+            type="button"
+            onClick={() => void loadMore()}
+            disabled={loadingMore}
+          >
+            {loadingMore ? t("actions.loading") : t("actions.loadMore")}
+          </button>
+        </div>
+      ) : null}
     </div>
   );
 }
