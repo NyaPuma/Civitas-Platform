@@ -1,6 +1,5 @@
 import { headers } from "next/headers";
 import type {
-  Document,
   ListDocumentsResponse,
   ListEventsResponse,
   ListPublicDocumentsResponse,
@@ -107,17 +106,23 @@ export async function fetchEvents(
 
 export async function fetchDocuments(
   accessToken: string,
-): Promise<Document[]> {
+  params?: { limit?: number; offset?: number },
+): Promise<ListDocumentsResponse> {
+  const qs = params
+    ? `?limit=${params.limit ?? 50}&offset=${params.offset ?? 0}`
+    : "";
   try {
-    const response = await fetch(`${documentsUrl()}/documents`, {
+    const response = await fetch(`${documentsUrl()}/documents${qs}`, {
       headers: { authorization: `Bearer ${accessToken}` },
       cache: "no-store",
-      signal: AbortSignal.timeout(2_000),
+      signal: AbortSignal.timeout(5_000),
     });
-    if (!response.ok) return [];
-    return ((await response.json()) as ListDocumentsResponse).items;
+    if (!response.ok) {
+      return { items: [], pagination: { total: 0, limit: 50, offset: 0, hasMore: false } };
+    }
+    return (await response.json()) as ListDocumentsResponse;
   } catch {
-    return [];
+    return { items: [], pagination: { total: 0, limit: 50, offset: 0, hasMore: false } };
   }
 }
 

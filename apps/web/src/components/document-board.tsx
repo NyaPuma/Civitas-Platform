@@ -6,6 +6,7 @@ import type {
   Document,
   ListDocumentsResponse,
   LocaleCode,
+  Pagination,
 } from "@civitas/contracts";
 import { formatDateTime } from "@/lib/format";
 import { domainLabel } from "@/lib/domain-labels";
@@ -28,18 +29,24 @@ function formatBytes(bytes: number): string {
 
 export interface DocumentBoardProps {
   initialDocuments: Document[];
+  initialPagination?: Pagination;
   realtimePort: string | null;
   canWrite: boolean;
 }
 
 export function DocumentBoard({
   initialDocuments,
+  initialPagination,
   realtimePort,
   canWrite,
 }: DocumentBoardProps) {
   const t = useTranslations();
   const locale = useLocale() as LocaleCode;
   const [documents, setDocuments] = useState<Document[]>(initialDocuments);
+  const [pagination, setPagination] = useState<Pagination | null>(
+    initialPagination ?? null,
+  );
+  const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
 
@@ -50,11 +57,39 @@ export function DocumentBoard({
   });
 
   const refresh = useCallback(async () => {
-    const response = await fetch("/api/documents", { cache: "no-store" });
+    const response = await fetch("/api/documents", {
+      cache: "no-store",
+      signal: AbortSignal.timeout(5_000),
+    });
     if (!response.ok) return;
     const body = (await response.json()) as ListDocumentsResponse;
     setDocuments(body.items);
+    if (body.pagination) setPagination(body.pagination);
   }, []);
+
+  const loadMore = useCallback(async () => {
+    if (!pagination?.hasMore || loadingMore) return;
+    setLoadingMore(true);
+    setError(null);
+    const nextOffset = pagination.offset + pagination.limit;
+    try {
+      const response = await fetch(
+        `/api/documents?limit=${pagination.limit}&offset=${nextOffset}`,
+        { cache: "no-store", signal: AbortSignal.timeout(5_000) },
+      );
+      if (!response.ok) {
+        setError(t("errors.networkTryAgain"));
+        return;
+      }
+      const body = (await response.json()) as ListDocumentsResponse;
+      setDocuments((prev) => [...prev, ...body.items]);
+      if (body.pagination) setPagination(body.pagination);
+    } catch {
+      setError(t("errors.networkTryAgain"));
+    } finally {
+      setLoadingMore(false);
+    }
+  }, [pagination, loadingMore, t]);
 
   async function upload(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -211,6 +246,19 @@ export function DocumentBoard({
           ))}
         </ul>
       )}
+
+      {pagination?.hasMore ? (
+        <div className="masthead-actions">
+          <button
+            className="button ghost"
+            type="button"
+            onClick={() => void loadMore()}
+            disabled={loadingMore}
+          >
+            {loadingMore ? t("actions.loading") : t("actions.loadMore")}
+          </button>
+        </div>
+      ) : null}
     </div>
   );
 }
