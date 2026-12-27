@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { paginationSchema } from "./content.ts";
 
 export const SUPPORT_POINT_KINDS = [
   "shelter",
@@ -51,6 +52,7 @@ export type SupportPoint = z.infer<typeof supportPointSchema>;
 
 export const listSupportPointsResponseSchema = z.object({
   items: z.array(supportPointSchema),
+  pagination: paginationSchema.optional(),
 });
 export type ListSupportPointsResponse = z.infer<
   typeof listSupportPointsResponseSchema
@@ -71,6 +73,7 @@ export type PublicSupportPoint = z.infer<typeof publicSupportPointSchema>;
 export const listPublicSupportPointsResponseSchema = z.object({
   tenantName: z.string(),
   items: z.array(publicSupportPointSchema),
+  pagination: paginationSchema.optional(),
 });
 export type ListPublicSupportPointsResponse = z.infer<
   typeof listPublicSupportPointsResponseSchema

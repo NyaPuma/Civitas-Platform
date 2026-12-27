@@ -47,20 +47,26 @@ export function registerPublicRoutes(
 
   app.get("/public/support-points", async (request, reply) => {
     const tenant = await resolveActiveTenant(request);
-    const items = await listPublicSupportPoints(deps.pool, tenant.tenantId);
+    const params = listParamsSchema.parse(request.query);
+    const result = await listPublicSupportPoints(
+      deps.pool,
+      tenant.tenantId,
+      params,
+    );
     return reply
       .code(200)
       .header("cache-control", "public, max-age=30")
-      .send({ tenantName: tenant.name ?? tenant.slug ?? "", items });
+      .send({ tenantName: tenant.name ?? tenant.slug ?? "", ...result });
   });
 
   app.get("/public/risks", async (request, reply) => {
     const tenant = await resolveActiveTenant(request);
-    const items = await listPublicRisks(deps.pool, tenant.tenantId);
+    const params = listParamsSchema.parse(request.query);
+    const result = await listPublicRisks(deps.pool, tenant.tenantId, params);
     return reply
       .code(200)
       .header("cache-control", "public, max-age=30")
-      .send({ tenantName: tenant.name ?? tenant.slug ?? "", items });
+      .send({ tenantName: tenant.name ?? tenant.slug ?? "", ...result });
   });
 
   const publicListingQuerySchema = z.object({

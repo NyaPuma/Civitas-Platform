@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { geoJsonGeometrySchema } from "./geo.ts";
+import { paginationSchema } from "./content.ts";
 
 export const RISK_CATEGORIES = [
   "flood",
@@ -72,6 +73,7 @@ export type Risk = z.infer<typeof riskSchema>;
 
 export const listRisksResponseSchema = z.object({
   items: z.array(riskSchema),
+  pagination: paginationSchema.optional(),
 });
 export type ListRisksResponse = z.infer<typeof listRisksResponseSchema>;
 
@@ -93,6 +95,7 @@ export type PublicRisk = z.infer<typeof publicRiskSchema>;
 export const listPublicRisksResponseSchema = z.object({
   tenantName: z.string(),
   items: z.array(publicRiskSchema),
+  pagination: paginationSchema.optional(),
 });
 export type ListPublicRisksResponse = z.infer<
   typeof listPublicRisksResponseSchema
