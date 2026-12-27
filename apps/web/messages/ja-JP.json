@@ -71,7 +71,9 @@
     "suspend": "一時停止",
     "reactivate": "再開",
     "edit": "Edit",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "loadMore": "Load more",
+    "loading": "Loading…"
   },
   "realtime": {
     "connected": "リアルタイム更新に接続しました",

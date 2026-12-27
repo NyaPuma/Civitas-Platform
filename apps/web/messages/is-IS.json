@@ -71,7 +71,9 @@
     "suspend": "Stöðva",
     "reactivate": "Endurvirkja",
     "edit": "Edit",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "loadMore": "Load more",
+    "loading": "Loading…"
   },
   "realtime": {
     "connected": "Beinar uppfærslur tengdar",

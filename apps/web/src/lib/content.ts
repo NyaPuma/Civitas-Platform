@@ -129,17 +129,23 @@ export async function fetchPublicDocuments(): Promise<ListPublicDocumentsRespons
 
 export async function fetchEditorialArticles(
   accessToken: string,
-): Promise<EditorialArticle[]> {
+  params?: { limit?: number; offset?: number },
+): Promise<ListEditorialArticlesResponse> {
+  const qs = params
+    ? `?limit=${params.limit ?? 50}&offset=${params.offset ?? 0}`
+    : "";
   try {
-    const response = await fetch(`${contentUrl()}/editorial/articles`, {
+    const response = await fetch(`${contentUrl()}/editorial/articles${qs}`, {
       headers: { authorization: `Bearer ${accessToken}` },
       cache: "no-store",
-      signal: AbortSignal.timeout(2_000),
+      signal: AbortSignal.timeout(5_000),
     });
-    if (!response.ok) return [];
-    return ((await response.json()) as ListEditorialArticlesResponse).items;
+    if (!response.ok) {
+      return { items: [], pagination: { total: 0, limit: 50, offset: 0, hasMore: false } };
+    }
+    return (await response.json()) as ListEditorialArticlesResponse;
   } catch {
-    return [];
+    return { items: [], pagination: { total: 0, limit: 50, offset: 0, hasMore: false } };
   }
 }
 

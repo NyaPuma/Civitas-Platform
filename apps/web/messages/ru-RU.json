@@ -71,7 +71,9 @@
     "suspend": "Приостановить",
     "reactivate": "Возобновить",
     "edit": "Edit",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "loadMore": "Load more",
+    "loading": "Loading…"
   },
   "realtime": {
     "connected": "Обновления в реальном времени подключены",

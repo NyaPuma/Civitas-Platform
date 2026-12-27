@@ -71,7 +71,9 @@
     "suspend": "Sustabdyti",
     "reactivate": "Aktyvuoti iš naujo",
     "edit": "Edit",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "loadMore": "Load more",
+    "loading": "Loading…"
   },
   "realtime": {
     "connected": "Tiesioginiai atnaujinimai prijungti",
