@@ -71,7 +71,9 @@
     "suspend": "Gantung",
     "reactivate": "Aktifkan semula",
     "edit": "Edit",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "loadMore": "Load more",
+    "loading": "Loading…"
   },
   "realtime": {
     "connected": "Kemas kini langsung disambungkan",

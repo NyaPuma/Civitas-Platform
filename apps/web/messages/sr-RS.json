@@ -71,7 +71,9 @@
     "suspend": "Суспендуј",
     "reactivate": "Поново активирај",
     "edit": "Edit",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "loadMore": "Load more",
+    "loading": "Loading…"
   },
   "realtime": {
     "connected": "Ажурирања уживо су повезана",

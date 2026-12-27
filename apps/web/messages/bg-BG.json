@@ -71,7 +71,9 @@
     "suspend": "Спри",
     "reactivate": "Активирай отново",
     "edit": "Edit",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "loadMore": "Load more",
+    "loading": "Loading…"
   },
   "realtime": {
     "connected": "Живите актуализации са свързани",

@@ -71,7 +71,9 @@
     "suspend": "暂停",
     "reactivate": "重新启用",
     "edit": "Edit",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "loadMore": "Load more",
+    "loading": "Loading…"
   },
   "realtime": {
     "connected": "实时更新已连接",

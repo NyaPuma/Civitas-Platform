@@ -71,7 +71,9 @@
     "suspend": "Pozastavit",
     "reactivate": "Znovu aktivovat",
     "edit": "Edit",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "loadMore": "Load more",
+    "loading": "Loading…"
   },
   "realtime": {
     "connected": "Živé aktualizace připojeny",

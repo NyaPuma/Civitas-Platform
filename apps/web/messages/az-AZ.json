@@ -71,7 +71,9 @@
     "suspend": "Dayandır",
     "reactivate": "Yenidən aktivləşdir",
     "edit": "Edit",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "loadMore": "Load more",
+    "loading": "Loading…"
   },
   "realtime": {
     "connected": "Canlı yeniləmələr qoşuldu",

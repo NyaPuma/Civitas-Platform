@@ -71,7 +71,9 @@
     "suspend": "Apturēt",
     "reactivate": "Atkārtoti aktivizēt",
     "edit": "Edit",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "loadMore": "Load more",
+    "loading": "Loading…"
   },
   "realtime": {
     "connected": "Tiešraides atjauninājumi savienoti",

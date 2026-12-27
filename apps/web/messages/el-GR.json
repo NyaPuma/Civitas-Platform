@@ -71,7 +71,9 @@
     "suspend": "Αναστολή",
     "reactivate": "Επανενεργοποίηση",
     "edit": "Edit",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "loadMore": "Load more",
+    "loading": "Loading…"
   },
   "realtime": {
     "connected": "Οι ζωντανές ενημερώσεις συνδέθηκαν",

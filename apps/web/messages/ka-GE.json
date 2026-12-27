@@ -71,7 +71,9 @@
     "suspend": "შეჩერება",
     "reactivate": "ხელახლა გააქტიურება",
     "edit": "Edit",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "loadMore": "Load more",
+    "loading": "Loading…"
   },
   "realtime": {
     "connected": "ცოცხალი განახლებები დაკავშირებულია",

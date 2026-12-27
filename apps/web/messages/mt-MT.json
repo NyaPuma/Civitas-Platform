@@ -71,7 +71,9 @@
     "suspend": "Issospendi",
     "reactivate": "Erġa' attiva",
     "edit": "Edit",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "loadMore": "Load more",
+    "loading": "Loading…"
   },
   "realtime": {
     "connected": "Aġġornamenti ħajjin konnessi",

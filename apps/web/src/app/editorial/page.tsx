@@ -42,7 +42,8 @@ export default async function EditorialPage() {
       </main>
     );
   }
-  const articles = await fetchEditorialArticles(token);
+  const result = await fetchEditorialArticles(token);
+  const articles = result.items;
   const lastUpdate = articles.map((a) => a.updatedAt).sort().at(-1);
   return (
     <>
@@ -61,6 +62,7 @@ export default async function EditorialPage() {
           />
           <EditorialBoard
             initialArticles={articles}
+            initialPagination={result.pagination}
             canWrite={session.permissions.includes("content:write")}
             canReview={session.permissions.includes("content:review")}
           />
