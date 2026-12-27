@@ -4,6 +4,7 @@ import type { Pool } from "@civitas/db";
 import { requirePrincipal, type TokenVerifier } from "@civitas/service-kit";
 import {
   createEventRequestSchema,
+  listParamsSchema,
   updateEventRequestSchema,
 } from "@civitas/contracts";
 import { createEvent, listEvents, updateEvent } from "../events.ts";
@@ -25,9 +26,11 @@ export function registerEventRoutes(
       deps.verifyToken,
       "content:read",
     );
+    const params = listParamsSchema.parse(request.query);
     return reply
       .code(200)
-      .send({ items: await listEvents(deps.pool, context) });
+      .header("cache-control", "no-store")
+      .send(await listEvents(deps.pool, context, params));
   });
 
   app.post("/events", async (request, reply) => {

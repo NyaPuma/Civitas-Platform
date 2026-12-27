@@ -1,5 +1,11 @@
 import type { Pool } from "@civitas/db";
-import { SYSTEM_ACTOR_ID, withTenantTransaction } from "@civitas/db";
+import {
+  SYSTEM_ACTOR_ID,
+  withTenantTransaction,
+  paginatedQuery,
+  type PaginatedResult,
+  type ListParams,
+} from "@civitas/db";
 import type {
   CreateNoticeRequest,
   Notice,
@@ -51,17 +57,21 @@ function tenantScope(context: TenantContext) {
 export async function listNotices(
   pool: Pool,
   context: TenantContext,
-): Promise<Notice[]> {
-  return withTenantTransaction(pool, tenantScope(context), async (client) => {
-    const result = await client.query<NoticeRow>(
-      `SELECT ${COLUMNS} FROM notices
-       WHERE tenant_id = $1
-       ORDER BY created_at DESC, id DESC
-       LIMIT 200`,
-      [context.tenantId],
-    );
-    return result.rows.map(mapNotice);
-  });
+  params: ListParams = { limit: 50, offset: 0 },
+): Promise<PaginatedResult<Notice>> {
+  return withTenantTransaction(pool, tenantScope(context), (client) =>
+    paginatedQuery(client, {
+      countSql: `SELECT COUNT(*)::text AS count FROM notices
+                 WHERE tenant_id = $1`,
+      countParams: [context.tenantId],
+      dataSql: `SELECT ${COLUMNS} FROM notices
+                WHERE tenant_id = $1
+                ORDER BY created_at DESC, id DESC`,
+      dataParams: [context.tenantId],
+      params,
+      mapRow: mapNotice,
+    }),
+  );
 }
 
 export async function createNotice(
@@ -139,40 +149,50 @@ export async function updateNotice(
 export async function listPublicNotices(
   pool: Pool,
   tenantId: string,
-): Promise<PublicNotice[]> {
+  params: ListParams = { limit: 50, offset: 0 },
+): Promise<PaginatedResult<PublicNotice>> {
   return withTenantTransaction(
     pool,
     { tenantId, actorId: SYSTEM_ACTOR_ID },
-    async (client) => {
-      const result = await client.query<{
-        id: string;
-        title: string;
-        body: string;
-        severity: PublicNotice["severity"];
-        starts_at: Date;
-        ends_at: Date | null;
-        published_at: Date | null;
-      }>(
-        `SELECT id, title, body, severity, starts_at, ends_at, published_at
-         FROM notices
-         WHERE tenant_id = $1
-           AND status = 'published'
-           AND visibility = 'public'
-           AND starts_at <= now()
-           AND (ends_at IS NULL OR ends_at > now())
-         ORDER BY published_at DESC NULLS LAST, id
-         LIMIT 100`,
-        [tenantId],
-      );
-      return result.rows.map((row) => ({
-        id: row.id,
-        title: row.title,
-        body: row.body,
-        severity: row.severity,
-        startsAt: row.starts_at.toISOString(),
-        endsAt: row.ends_at ? row.ends_at.toISOString() : null,
-        publishedAt: row.published_at ? row.published_at.toISOString() : null,
-      }));
-    },
+    (client) =>
+      paginatedQuery<
+        {
+          id: string;
+          title: string;
+          body: string;
+          severity: PublicNotice["severity"];
+          starts_at: Date;
+          ends_at: Date | null;
+          published_at: Date | null;
+        },
+        PublicNotice
+      >(client, {
+        countSql: `SELECT COUNT(*)::text AS count FROM notices
+                   WHERE tenant_id = $1
+                     AND status = 'published'
+                     AND visibility = 'public'
+                     AND starts_at <= now()
+                     AND (ends_at IS NULL OR ends_at > now())`,
+        countParams: [tenantId],
+        dataSql: `SELECT id, title, body, severity, starts_at, ends_at, published_at
+                  FROM notices
+                  WHERE tenant_id = $1
+                    AND status = 'published'
+                    AND visibility = 'public'
+                    AND starts_at <= now()
+                    AND (ends_at IS NULL OR ends_at > now())
+                  ORDER BY published_at DESC NULLS LAST, id`,
+        dataParams: [tenantId],
+        params,
+        mapRow: (row) => ({
+          id: row.id,
+          title: row.title,
+          body: row.body,
+          severity: row.severity,
+          startsAt: row.starts_at.toISOString(),
+          endsAt: row.ends_at ? row.ends_at.toISOString() : null,
+          publishedAt: row.published_at ? row.published_at.toISOString() : null,
+        }),
+      }),
   );
 }
