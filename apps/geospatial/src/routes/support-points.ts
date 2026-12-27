@@ -4,6 +4,7 @@ import type { Pool } from "@civitas/db";
 import { requirePrincipal, type TokenVerifier } from "@civitas/service-kit";
 import {
   createSupportPointRequestSchema,
+  listParamsSchema,
   updateSupportPointRequestSchema,
 } from "@civitas/contracts";
 import {
@@ -29,9 +30,10 @@ export function registerSupportPointRoutes(
       deps.verifyToken,
       "support-points:read",
     );
+    const params = listParamsSchema.parse(request.query);
     return reply
       .code(200)
-      .send({ items: await listSupportPoints(deps.pool, context) });
+      .send(await listSupportPoints(deps.pool, context, params));
   });
 
   app.post("/support-points", async (request, reply) => {

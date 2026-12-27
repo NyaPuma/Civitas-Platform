@@ -4,6 +4,7 @@ import type { Pool } from "@civitas/db";
 import { requirePrincipal, type TokenVerifier } from "@civitas/service-kit";
 import {
   createRiskRequestSchema,
+  listParamsSchema,
   updateRiskRequestSchema,
 } from "@civitas/contracts";
 import { createRisk, listRisks, updateRisk } from "../risks.ts";
@@ -25,7 +26,10 @@ export function registerRiskRoutes(
       deps.verifyToken,
       "risks:read",
     );
-    return reply.code(200).send({ items: await listRisks(deps.pool, context) });
+    const params = listParamsSchema.parse(request.query);
+    return reply
+      .code(200)
+      .send(await listRisks(deps.pool, context, params));
   });
 
   app.post("/risks", async (request, reply) => {
