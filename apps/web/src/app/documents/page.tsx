@@ -43,7 +43,8 @@ export default async function DocumentsPage() {
       </main>
     );
   }
-  const documents = await fetchDocuments(token);
+  const documentsResult = await fetchDocuments(token);
+  const documents = documentsResult.items;
   // Documents have no updated timestamp; the newest upload is the last change.
   const lastUpdate = documents
     .map((document) => document.createdAt)
@@ -66,6 +67,7 @@ export default async function DocumentsPage() {
           />
           <DocumentBoard
             initialDocuments={documents}
+            initialPagination={documentsResult.pagination}
             realtimePort={realtimePort()}
             canWrite={session.permissions.includes("documents:write")}
           />

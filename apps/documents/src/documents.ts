@@ -1,5 +1,11 @@
 import type { Pool } from "@civitas/db";
-import { SYSTEM_ACTOR_ID, withTenantTransaction } from "@civitas/db";
+import {
+  SYSTEM_ACTOR_ID,
+  withTenantTransaction,
+  paginatedQuery,
+  type PaginatedResult,
+  type ListParams,
+} from "@civitas/db";
 import type {
   Document,
   DocumentCategory,
@@ -49,17 +55,21 @@ function tenantScope(context: TenantContext) {
 export async function listDocuments(
   pool: Pool,
   context: TenantContext,
-): Promise<Document[]> {
-  return withTenantTransaction(pool, tenantScope(context), async (client) => {
-    const result = await client.query<DocumentRow>(
-      `SELECT ${COLUMNS} FROM documents
-       WHERE tenant_id = $1
-       ORDER BY created_at DESC, id DESC
-       LIMIT 200`,
-      [context.tenantId],
-    );
-    return result.rows.map(mapDocument);
-  });
+  params: ListParams = { limit: 50, offset: 0 },
+): Promise<PaginatedResult<Document>> {
+  return withTenantTransaction(pool, tenantScope(context), (client) =>
+    paginatedQuery(client, {
+      countSql: `SELECT COUNT(*)::text AS count FROM documents
+                 WHERE tenant_id = $1`,
+      countParams: [context.tenantId],
+      dataSql: `SELECT ${COLUMNS} FROM documents
+                WHERE tenant_id = $1
+                ORDER BY created_at DESC, id DESC`,
+      dataParams: [context.tenantId],
+      params,
+      mapRow: mapDocument,
+    }),
+  );
 }
 
 export async function insertDocument(
@@ -205,34 +215,40 @@ export interface PublicDocumentMeta {
 export async function listPublicDocuments(
   pool: Pool,
   tenantId: string,
-): Promise<PublicDocumentMeta[]> {
+  params: ListParams = { limit: 50, offset: 0 },
+): Promise<PaginatedResult<PublicDocumentMeta>> {
   return withTenantTransaction(
     pool,
     { tenantId, actorId: SYSTEM_ACTOR_ID },
-    async (client) => {
-      const result = await client.query<{
-        id: string;
-        title: string;
-        category: Document["category"];
-        filename: string;
-        size_bytes: string;
-        object_key: string;
-      }>(
-        `SELECT id, title, category, filename, size_bytes, object_key
-         FROM documents
-         WHERE tenant_id = $1 AND public = true
-         ORDER BY created_at DESC, id DESC
-         LIMIT 100`,
-        [tenantId],
-      );
-      return result.rows.map((row) => ({
-        id: row.id,
-        title: row.title,
-        category: row.category,
-        filename: row.filename,
-        sizeBytes: Number(row.size_bytes),
-        objectKey: row.object_key,
-      }));
-    },
+    (client) =>
+      paginatedQuery<
+        {
+          id: string;
+          title: string;
+          category: Document["category"];
+          filename: string;
+          size_bytes: string;
+          object_key: string;
+        },
+        PublicDocumentMeta
+      >(client, {
+        countSql: `SELECT COUNT(*)::text AS count FROM documents
+                   WHERE tenant_id = $1 AND public = true`,
+        countParams: [tenantId],
+        dataSql: `SELECT id, title, category, filename, size_bytes, object_key
+                  FROM documents
+                  WHERE tenant_id = $1 AND public = true
+                  ORDER BY created_at DESC, id DESC`,
+        dataParams: [tenantId],
+        params,
+        mapRow: (row) => ({
+          id: row.id,
+          title: row.title,
+          category: row.category,
+          filename: row.filename,
+          sizeBytes: Number(row.size_bytes),
+          objectKey: row.object_key,
+        }),
+      }),
   );
 }

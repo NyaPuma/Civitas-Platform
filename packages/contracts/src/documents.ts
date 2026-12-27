@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { paginationSchema } from "./content.ts";
 
 export const DOCUMENT_CATEGORIES = [
   "notice",
@@ -42,6 +43,7 @@ export type Document = z.infer<typeof documentSchema>;
 
 export const listDocumentsResponseSchema = z.object({
   items: z.array(documentSchema),
+  pagination: paginationSchema.optional(),
 });
 export type ListDocumentsResponse = z.infer<typeof listDocumentsResponseSchema>;
 
@@ -66,6 +68,7 @@ export type PublicDocument = z.infer<typeof publicDocumentSchema>;
 export const listPublicDocumentsResponseSchema = z.object({
   tenantName: z.string(),
   items: z.array(publicDocumentSchema),
+  pagination: paginationSchema.optional(),
 });
 export type ListPublicDocumentsResponse = z.infer<
   typeof listPublicDocumentsResponseSchema
