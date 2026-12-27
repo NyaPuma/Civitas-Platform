@@ -1,5 +1,21 @@
 import { z } from "zod";
 
+// ─── Pagination ──────────────────────────────────────────────────────────────
+
+export const paginationSchema = z.object({
+  total: z.number().int().nonnegative(),
+  limit: z.number().int().positive().max(200),
+  offset: z.number().int().nonnegative(),
+  hasMore: z.boolean(),
+});
+export type Pagination = z.infer<typeof paginationSchema>;
+
+export const listParamsSchema = z.object({
+  limit: z.coerce.number().int().min(1).max(200).default(50),
+  offset: z.coerce.number().int().nonnegative().default(0),
+});
+export type ListParams = z.infer<typeof listParamsSchema>;
+
 export const NOTICE_SEVERITIES = ["info", "warning", "danger"] as const;
 export type NoticeSeverity = (typeof NOTICE_SEVERITIES)[number];
 
@@ -239,6 +255,7 @@ export type EditorialArticle = z.infer<typeof editorialArticleSchema>;
 
 export const listEditorialArticlesResponseSchema = z.object({
   items: z.array(editorialArticleSchema),
+  pagination: paginationSchema.optional(),
 });
 export type ListEditorialArticlesResponse = z.infer<
   typeof listEditorialArticlesResponseSchema
@@ -279,6 +296,7 @@ export type PublicEditorialArticle = z.infer<
 export const listPublicEditorialArticlesResponseSchema = z.object({
   tenantName: z.string(),
   items: z.array(publicEditorialArticleSchema),
+  pagination: paginationSchema.optional(),
 });
 export type ListPublicEditorialArticlesResponse = z.infer<
   typeof listPublicEditorialArticlesResponseSchema
@@ -358,6 +376,7 @@ export type JobPosting = z.infer<typeof jobPostingSchema>;
 
 export const listJobPostingsResponseSchema = z.object({
   items: z.array(jobPostingSchema),
+  pagination: paginationSchema.optional(),
 });
 export type ListJobPostingsResponse = z.infer<
   typeof listJobPostingsResponseSchema
@@ -379,6 +398,7 @@ export type PublicJobPosting = z.infer<typeof publicJobPostingSchema>;
 export const listPublicJobPostingsResponseSchema = z.object({
   tenantName: z.string(),
   items: z.array(publicJobPostingSchema),
+  pagination: paginationSchema.optional(),
 });
 export type ListPublicJobPostingsResponse = z.infer<
   typeof listPublicJobPostingsResponseSchema
