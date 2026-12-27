@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import type {
   ListPublicBusinessListingsResponse,
+  Pagination,
   PublicBusinessListing,
 } from "@civitas/contracts";
 import { BUSINESS_CATEGORIES } from "@civitas/contracts";
@@ -12,17 +13,23 @@ import { domainLabel } from "@/lib/domain-labels";
 
 export interface SuppliersDirectoryProps {
   initialListings: PublicBusinessListing[];
+  initialPagination?: Pagination;
 }
 
 export function SuppliersDirectory({
   initialListings,
+  initialPagination,
 }: SuppliersDirectoryProps) {
   const t = useTranslations();
   const [listings, setListings] = useState<PublicBusinessListing[]>(initialListings);
+  const [pagination, setPagination] = useState<Pagination | null>(
+    initialPagination ?? null,
+  );
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
   const [parish, setParish] = useState("");
   const [loading, setLoading] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
 
   // Get unique parishes from initial listings for the filter dropdown
   const parishes = [...new Set(listings.map((l) => l.parish).filter(Boolean))].sort() as string[];
@@ -34,6 +41,8 @@ export function SuppliersDirectory({
       if (q) params.set("q", q);
       if (cat) params.set("category", cat);
       if (par) params.set("parish", par);
+      params.set("limit", "50");
+      params.set("offset", "0");
       try {
         const response = await fetch(
           `/api/public/business-listings?${params.toString()}`,
@@ -42,6 +51,7 @@ export function SuppliersDirectory({
         if (response.ok) {
           const body = (await response.json()) as ListPublicBusinessListingsResponse;
           setListings(body.items);
+          if (body.pagination) setPagination(body.pagination);
         }
       } catch {
         // Keep current listings on error
@@ -51,6 +61,33 @@ export function SuppliersDirectory({
     },
     [],
   );
+
+  const loadMore = useCallback(async () => {
+    if (!pagination?.hasMore || loadingMore) return;
+    setLoadingMore(true);
+    const nextOffset = pagination.offset + pagination.limit;
+    const params = new URLSearchParams();
+    if (query) params.set("q", query);
+    if (category) params.set("category", category);
+    if (parish) params.set("parish", parish);
+    params.set("limit", String(pagination.limit));
+    params.set("offset", String(nextOffset));
+    try {
+      const response = await fetch(
+        `/api/public/business-listings?${params.toString()}`,
+        { cache: "no-store", signal: AbortSignal.timeout(5_000) },
+      );
+      if (response.ok) {
+        const body = (await response.json()) as ListPublicBusinessListingsResponse;
+        setListings((prev) => [...prev, ...body.items]);
+        if (body.pagination) setPagination(body.pagination);
+      }
+    } catch {
+      // Keep current listings on error
+    } finally {
+      setLoadingMore(false);
+    }
+  }, [pagination, loadingMore, query, category, parish]);
 
   function onSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -162,6 +199,19 @@ export function SuppliersDirectory({
           ))}
         </ul>
       )}
+
+      {pagination?.hasMore ? (
+        <div className="masthead-actions">
+          <button
+            className="button ghost"
+            type="button"
+            onClick={() => void loadMore()}
+            disabled={loadingMore}
+          >
+            {loadingMore ? t("actions.loading") : t("actions.loadMore")}
+          </button>
+        </div>
+      ) : null}
     </div>
   );
 }

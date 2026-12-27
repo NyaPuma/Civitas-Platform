@@ -42,7 +42,8 @@ export default async function JobsPage() {
       </main>
     );
   }
-  const jobs = await fetchJobPostings(token);
+  const result = await fetchJobPostings(token);
+  const jobs = result.items;
   const lastUpdate = jobs.map((j) => j.updatedAt).sort().at(-1);
   return (
     <>
@@ -61,6 +62,7 @@ export default async function JobsPage() {
           />
           <JobBoard
             initialJobs={jobs}
+            initialPagination={result.pagination}
             canWrite={session.permissions.includes("content:write")}
           />
         </section>
