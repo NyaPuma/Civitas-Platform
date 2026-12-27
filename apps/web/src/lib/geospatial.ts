@@ -120,17 +120,23 @@ export async function fetchRisks(accessToken: string): Promise<Risk[]> {
 
 export async function fetchBusinessListings(
   accessToken: string,
-): Promise<BusinessListing[]> {
+  params?: { limit?: number; offset?: number },
+): Promise<ListBusinessListingsResponse> {
+  const qs = params
+    ? `?limit=${params.limit ?? 50}&offset=${params.offset ?? 0}`
+    : "";
   try {
-    const response = await fetch(`${geospatialUrl()}/business-listings`, {
+    const response = await fetch(`${geospatialUrl()}/business-listings${qs}`, {
       headers: { authorization: `Bearer ${accessToken}` },
       cache: "no-store",
-      signal: AbortSignal.timeout(2_000),
+      signal: AbortSignal.timeout(5_000),
     });
-    if (!response.ok) return [];
-    return ((await response.json()) as ListBusinessListingsResponse).items;
+    if (!response.ok) {
+      return { items: [], pagination: { total: 0, limit: 50, offset: 0, hasMore: false } };
+    }
+    return (await response.json()) as ListBusinessListingsResponse;
   } catch {
-    return [];
+    return { items: [], pagination: { total: 0, limit: 50, offset: 0, hasMore: false } };
   }
 }
 

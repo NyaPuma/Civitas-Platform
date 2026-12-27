@@ -5,21 +5,28 @@ import { useTranslations } from "next-intl";
 import type {
   BusinessListing,
   ListBusinessListingsResponse,
+  Pagination,
 } from "@civitas/contracts";
 import { BUSINESS_CATEGORIES } from "@civitas/contracts";
 import { domainLabel } from "@/lib/domain-labels";
 
 export interface BusinessBoardProps {
   initialListings: BusinessListing[];
+  initialPagination?: Pagination;
   canWrite: boolean;
 }
 
 export function BusinessBoard({
   initialListings,
+  initialPagination,
   canWrite,
 }: BusinessBoardProps) {
   const t = useTranslations();
   const [listings, setListings] = useState<BusinessListing[]>(initialListings);
+  const [pagination, setPagination] = useState<Pagination | null>(
+    initialPagination ?? null,
+  );
+  const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -32,7 +39,32 @@ export function BusinessBoard({
     if (!response.ok) return;
     const body = (await response.json()) as ListBusinessListingsResponse;
     setListings(body.items);
+    if (body.pagination) setPagination(body.pagination);
   }, []);
+
+  const loadMore = useCallback(async () => {
+    if (!pagination?.hasMore || loadingMore) return;
+    setLoadingMore(true);
+    setError(null);
+    const nextOffset = pagination.offset + pagination.limit;
+    try {
+      const response = await fetch(
+        `/api/business-listings?limit=${pagination.limit}&offset=${nextOffset}`,
+        { cache: "no-store", signal: AbortSignal.timeout(5_000) },
+      );
+      if (!response.ok) {
+        setError(t("errors.networkTryAgain"));
+        return;
+      }
+      const body = (await response.json()) as ListBusinessListingsResponse;
+      setListings((prev) => [...prev, ...body.items]);
+      if (body.pagination) setPagination(body.pagination);
+    } catch {
+      setError(t("errors.networkTryAgain"));
+    } finally {
+      setLoadingMore(false);
+    }
+  }, [pagination, loadingMore, t]);
 
   async function createListing(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -326,6 +358,19 @@ export function BusinessBoard({
           ))}
         </ul>
       )}
+
+      {pagination?.hasMore ? (
+        <div className="masthead-actions">
+          <button
+            className="button ghost"
+            type="button"
+            onClick={() => void loadMore()}
+            disabled={loadingMore}
+          >
+            {loadingMore ? t("actions.loading") : t("actions.loadMore")}
+          </button>
+        </div>
+      ) : null}
     </div>
   );
 }

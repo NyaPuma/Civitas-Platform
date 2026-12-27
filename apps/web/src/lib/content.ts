@@ -210,17 +210,23 @@ export async function fetchPublicEditorialArticle(
 
 export async function fetchJobPostings(
   accessToken: string,
-): Promise<JobPosting[]> {
+  params?: { limit?: number; offset?: number },
+): Promise<ListJobPostingsResponse> {
+  const qs = params
+    ? `?limit=${params.limit ?? 50}&offset=${params.offset ?? 0}`
+    : "";
   try {
-    const response = await fetch(`${contentUrl()}/jobs`, {
+    const response = await fetch(`${contentUrl()}/jobs${qs}`, {
       headers: { authorization: `Bearer ${accessToken}` },
       cache: "no-store",
-      signal: AbortSignal.timeout(2_000),
+      signal: AbortSignal.timeout(5_000),
     });
-    if (!response.ok) return [];
-    return ((await response.json()) as ListJobPostingsResponse).items;
+    if (!response.ok) {
+      return { items: [], pagination: { total: 0, limit: 50, offset: 0, hasMore: false } };
+    }
+    return (await response.json()) as ListJobPostingsResponse;
   } catch {
-    return [];
+    return { items: [], pagination: { total: 0, limit: 50, offset: 0, hasMore: false } };
   }
 }
 
