@@ -67,6 +67,7 @@ export type Notice = z.infer<typeof noticeSchema>;
 
 export const listNoticesResponseSchema = z.object({
   items: z.array(noticeSchema),
+  pagination: paginationSchema.optional(),
 });
 export type ListNoticesResponse = z.infer<typeof listNoticesResponseSchema>;
 
@@ -85,6 +86,7 @@ export type PublicNotice = z.infer<typeof publicNoticeSchema>;
 export const listPublicNoticesResponseSchema = z.object({
   tenantName: z.string(),
   items: z.array(publicNoticeSchema),
+  pagination: paginationSchema.optional(),
 });
 export type ListPublicNoticesResponse = z.infer<
   typeof listPublicNoticesResponseSchema
@@ -149,6 +151,7 @@ export type EventItem = z.infer<typeof eventItemSchema>;
 
 export const listEventsResponseSchema = z.object({
   items: z.array(eventItemSchema),
+  pagination: paginationSchema.optional(),
 });
 export type ListEventsResponse = z.infer<typeof listEventsResponseSchema>;
 
@@ -168,6 +171,7 @@ export type PublicEvent = z.infer<typeof publicEventSchema>;
 export const listPublicEventsResponseSchema = z.object({
   tenantName: z.string(),
   items: z.array(publicEventSchema),
+  pagination: paginationSchema.optional(),
 });
 export type ListPublicEventsResponse = z.infer<
   typeof listPublicEventsResponseSchema

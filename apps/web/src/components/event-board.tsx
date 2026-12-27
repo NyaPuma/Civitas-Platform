@@ -8,6 +8,7 @@ import {
   type ListEventsResponse,
   type ListPublicEventsResponse,
   type LocaleCode,
+  type Pagination,
   type PublicEvent,
 } from "@civitas/contracts";
 import { domainLabel } from "@/lib/domain-labels";
@@ -15,6 +16,7 @@ import { formatDateTime } from "@/lib/format";
 
 export interface EventBoardProps {
   initialEvents: EventItem[];
+  initialPagination?: Pagination;
   initialPublicEvents: PublicEvent[];
   canWrite: boolean;
   signedIn: boolean;
@@ -22,6 +24,7 @@ export interface EventBoardProps {
 
 export function EventBoard({
   initialEvents,
+  initialPagination,
   initialPublicEvents,
   canWrite,
   signedIn,
@@ -29,6 +32,10 @@ export function EventBoard({
   const t = useTranslations();
   const locale = useLocale() as LocaleCode;
   const [events, setEvents] = useState<EventItem[]>(initialEvents);
+  const [pagination, setPagination] = useState<Pagination | null>(
+    initialPagination ?? null,
+  );
+  const [loadingMore, setLoadingMore] = useState(false);
   const [publicEvents, setPublicEvents] =
     useState<PublicEvent[]>(initialPublicEvents);
   const [error, setError] = useState<string | null>(null);
@@ -37,19 +44,50 @@ export function EventBoard({
   const refresh = useCallback(async () => {
     const [staff, agenda] = await Promise.all([
       signedIn
-        ? fetch("/api/events", { cache: "no-store" })
+        ? fetch("/api/events", {
+            cache: "no-store",
+            signal: AbortSignal.timeout(5_000),
+          })
         : Promise.resolve(null),
-      fetch("/api/public/events", { cache: "no-store" }),
+      fetch("/api/public/events", {
+        cache: "no-store",
+        signal: AbortSignal.timeout(5_000),
+      }),
     ]);
     if (staff?.ok) {
       const body = (await staff.json()) as ListEventsResponse;
       setEvents(body.items);
+      if (body.pagination) setPagination(body.pagination);
     }
     if (agenda?.ok) {
       const body = (await agenda.json()) as ListPublicEventsResponse;
       setPublicEvents(body.items);
     }
   }, [signedIn]);
+
+  const loadMore = useCallback(async () => {
+    if (!pagination?.hasMore || loadingMore) return;
+    setLoadingMore(true);
+    setError(null);
+    const nextOffset = pagination.offset + pagination.limit;
+    try {
+      const response = await fetch(
+        `/api/events?limit=${pagination.limit}&offset=${nextOffset}`,
+        { cache: "no-store", signal: AbortSignal.timeout(5_000) },
+      );
+      if (!response.ok) {
+        setError(t("errors.networkTryAgain"));
+        return;
+      }
+      const body = (await response.json()) as ListEventsResponse;
+      setEvents((prev) => [...prev, ...body.items]);
+      if (body.pagination) setPagination(body.pagination);
+    } catch {
+      setError(t("errors.networkTryAgain"));
+    } finally {
+      setLoadingMore(false);
+    }
+  }, [pagination, loadingMore, t]);
 
   async function createEvent(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -233,6 +271,19 @@ export function EventBoard({
             ))}
           </ul>
         )
+      ) : null}
+
+      {signedIn && pagination?.hasMore ? (
+        <div className="masthead-actions">
+          <button
+            className="button ghost"
+            type="button"
+            onClick={() => void loadMore()}
+            disabled={loadingMore}
+          >
+            {loadingMore ? t("actions.loading") : t("actions.loadMore")}
+          </button>
+        </div>
       ) : null}
 
       <section id="events-agenda" aria-labelledby="events-agenda-heading">

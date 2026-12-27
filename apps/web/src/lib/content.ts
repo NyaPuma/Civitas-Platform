@@ -1,14 +1,12 @@
 import { headers } from "next/headers";
 import type {
   Document,
-  EventItem,
   ListDocumentsResponse,
   ListEventsResponse,
   ListPublicDocumentsResponse,
   ListPublicEventsResponse,
   ListNoticesResponse,
   ListPublicNoticesResponse,
-  Notice,
   EditorialArticle,
   ListEditorialArticlesResponse,
   ListPublicEditorialArticlesResponse,
@@ -41,17 +39,25 @@ export async function fetchPublicNotices(): Promise<ListPublicNoticesResponse> {
   }
 }
 
-export async function fetchNotices(accessToken: string): Promise<Notice[]> {
+export async function fetchNotices(
+  accessToken: string,
+  params?: { limit?: number; offset?: number },
+): Promise<ListNoticesResponse> {
+  const qs = params
+    ? `?limit=${params.limit ?? 50}&offset=${params.offset ?? 0}`
+    : "";
   try {
-    const response = await fetch(`${contentUrl()}/notices`, {
+    const response = await fetch(`${contentUrl()}/notices${qs}`, {
       headers: { authorization: `Bearer ${accessToken}` },
       cache: "no-store",
-      signal: AbortSignal.timeout(2_000),
+      signal: AbortSignal.timeout(5_000),
     });
-    if (!response.ok) return [];
-    return ((await response.json()) as ListNoticesResponse).items;
+    if (!response.ok) {
+      return { items: [], pagination: { total: 0, limit: 50, offset: 0, hasMore: false } };
+    }
+    return (await response.json()) as ListNoticesResponse;
   } catch {
-    return [];
+    return { items: [], pagination: { total: 0, limit: 50, offset: 0, hasMore: false } };
   }
 }
 
@@ -77,17 +83,25 @@ export async function fetchPublicEvents(): Promise<ListPublicEventsResponse> {
   }
 }
 
-export async function fetchEvents(accessToken: string): Promise<EventItem[]> {
+export async function fetchEvents(
+  accessToken: string,
+  params?: { limit?: number; offset?: number },
+): Promise<ListEventsResponse> {
+  const qs = params
+    ? `?limit=${params.limit ?? 50}&offset=${params.offset ?? 0}`
+    : "";
   try {
-    const response = await fetch(`${contentUrl()}/events`, {
+    const response = await fetch(`${contentUrl()}/events${qs}`, {
       headers: { authorization: `Bearer ${accessToken}` },
       cache: "no-store",
-      signal: AbortSignal.timeout(2_000),
+      signal: AbortSignal.timeout(5_000),
     });
-    if (!response.ok) return [];
-    return ((await response.json()) as ListEventsResponse).items;
+    if (!response.ok) {
+      return { items: [], pagination: { total: 0, limit: 50, offset: 0, hasMore: false } };
+    }
+    return (await response.json()) as ListEventsResponse;
   } catch {
-    return [];
+    return { items: [], pagination: { total: 0, limit: 50, offset: 0, hasMore: false } };
   }
 }
 

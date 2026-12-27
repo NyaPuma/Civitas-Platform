@@ -23,10 +23,16 @@ export default async function EventsPage() {
   }
   const session = await getSession();
   const token = await getAccessToken();
-  const [publicEvents, staffEvents] = await Promise.all([
+  const [publicEvents, staffEventsResult] = await Promise.all([
     fetchPublicEvents(),
-    session && token ? fetchEvents(token) : Promise.resolve([]),
+    session && token
+      ? fetchEvents(token)
+      : Promise.resolve({
+          items: [],
+          pagination: { total: 0, limit: 50, offset: 0, hasMore: false },
+        }),
   ]);
+  const staffEvents = staffEventsResult.items;
   return (
     <main id="main-content" tabIndex={-1} className="shell">
       <header className="edition-head">
@@ -45,6 +51,7 @@ export default async function EventsPage() {
         />
         <EventBoard
           initialEvents={staffEvents}
+          initialPagination={staffEventsResult.pagination}
           initialPublicEvents={publicEvents.items}
           canWrite={Boolean(
             session?.permissions.includes("content:write"),

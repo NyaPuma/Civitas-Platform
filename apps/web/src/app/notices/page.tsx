@@ -42,7 +42,8 @@ export default async function NoticesPage() {
       </main>
     );
   }
-  const notices = await fetchNotices(token);
+  const noticesResult = await fetchNotices(token);
+  const notices = noticesResult.items;
   const lastUpdate = notices.map((notice) => notice.updatedAt).sort().at(-1);
   return (
     <>
@@ -61,6 +62,7 @@ export default async function NoticesPage() {
           />
           <NoticeBoard
             initialNotices={notices}
+            initialPagination={noticesResult.pagination}
             canWrite={session.permissions.includes("content:write")}
           />
         </section>
