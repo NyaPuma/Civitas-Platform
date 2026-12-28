@@ -1,5 +1,6 @@
 import type { FastifyInstance } from "fastify";
 import { createPool, type Pool } from "@civitas/db";
+import { createStorage, type Storage } from "@civitas/object-storage";
 import {
   connectRedis,
   createServiceApp,
@@ -20,6 +21,7 @@ import { hostname } from "node:os";
 import { startOutboxRelay } from "./outbox-relay.ts";
 import { projectEvent } from "./audit-consumer.ts";
 import { startImportConsumerLoop } from "./geospatial-import.ts";
+import { startOpenDataExportConsumerLoop } from "./open-data-export.ts";
 import {
   createTerritorialAnalysisMetrics,
   startTerritorialScheduler,
@@ -42,6 +44,7 @@ export interface WorkerAppOptions {
   redisUrl?: string;
   natsUrl?: string;
   logLevel?: string;
+  storage?: Storage | null;
 }
 
 export interface WorkerApp {
@@ -49,6 +52,7 @@ export interface WorkerApp {
   auditPool: Pool;
   relayPool: Pool;
   geospatialPool: Pool;
+  storage: Storage | null;
 }
 
 export async function buildWorkerApp(
@@ -103,14 +107,25 @@ export async function buildWorkerApp(
     applicationName: "civitas-worker-territorial-scheduler",
     max: 4,
   });
+  const storage =
+    options.storage !== undefined
+      ? options.storage
+      : config.storage
+        ? createStorage(config.storage)
+        : null;
   const verifyToken = await createTokenVerifier({
     publicKeyBase64: config.publicKeyBase64,
   });
   const redis = await connectRedis(options.redisUrl ?? config.redisUrl);
   if (!redis) throw new Error("Worker requires Redis for realtime fan-out");
   const nc = await connectNats(options.natsUrl ?? config.natsUrl);
-  const { js, auditConsumer, importConsumer, territorialConsumer } =
-    await ensureEventInfrastructure(nc);
+  const {
+    js,
+    auditConsumer,
+    importConsumer,
+    territorialConsumer,
+    exportConsumer,
+  } = await ensureEventInfrastructure(nc);
 
   const { app, metrics } = await createServiceApp({
     service: "worker",
@@ -211,6 +226,18 @@ export async function buildWorkerApp(
     consumer: importConsumer,
     deps: { geospatialPool, publishRealtime, logger: app.log },
   });
+  const exportLoop = startOpenDataExportConsumerLoop({
+    js,
+    consumer: exportConsumer,
+    deps: {
+      geospatialPool,
+      storage,
+      logger: app.log,
+      batchSize: config.openDataExportBatchSize,
+      maxFeatures: config.openDataExportMaxFeatures,
+      maxBytes: config.openDataExportMaxBytes,
+    },
+  });
   const territorialMetrics = createTerritorialAnalysisMetrics(metrics);
   const territorialScheduler = startTerritorialScheduler({
     schedulerPool,
@@ -242,6 +269,7 @@ export async function buildWorkerApp(
     await participationRetentionLoop.stop();
     await auditLoop.stop();
     await importLoop.stop();
+    await exportLoop.stop();
     await territorialLoop.stop();
     await territorialScheduler.stop();
     await nc.drain();
@@ -254,9 +282,11 @@ export async function buildWorkerApp(
     await participationRelayPool.end();
     await participationPool.end();
     await schedulerPool.end();
+    storage?.internal?.destroy?.();
+    storage?.signing?.destroy?.();
   });
 
-  return { app, auditPool, relayPool, geospatialPool };
+  return { app, auditPool, relayPool, geospatialPool, storage };
 }
 
 export { projectEvent };

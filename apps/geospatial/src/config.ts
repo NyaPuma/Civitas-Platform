@@ -1,6 +1,7 @@
 import path from "node:path";
 import { tmpdir } from "node:os";
 import { env, envBool, envInt, requireEnv } from "@civitas/service-kit";
+import type { StorageConfig } from "@civitas/object-storage";
 
 export interface GeospatialConfig {
   port: number;
@@ -25,6 +26,31 @@ export interface GeospatialConfig {
   tenantConcurrencyLimit: number;
   tenantQueueLimit: number;
   identityUrl: string;
+  /** Null when S3 is not configured; synchronous public reads still work. */
+  storage?: StorageConfig | null;
+  openDataExportMaxFeatures?: number;
+  openDataExportMaxBytes?: number;
+  openDataExportSignedUrlTtlSeconds?: number;
+}
+
+function optionalStorageConfig(): StorageConfig | null {
+  const names = [
+    "S3_ENDPOINT",
+    "S3_ACCESS_KEY_ID",
+    "S3_SECRET_ACCESS_KEY",
+    "S3_BUCKET",
+  ];
+  if (!names.some((name) => process.env[name])) return null;
+  const endpoint = requireEnv("S3_ENDPOINT");
+  return {
+    endpoint,
+    publicEndpoint: env("S3_PUBLIC_ENDPOINT", endpoint),
+    region: env("S3_REGION", "us-east-1"),
+    accessKeyId: requireEnv("S3_ACCESS_KEY_ID"),
+    secretAccessKey: requireEnv("S3_SECRET_ACCESS_KEY"),
+    bucket: requireEnv("S3_BUCKET"),
+    forcePathStyle: envBool("S3_FORCE_PATH_STYLE", true),
+  };
 }
 
 export function loadGeospatialConfig(): GeospatialConfig {
@@ -47,5 +73,15 @@ export function loadGeospatialConfig(): GeospatialConfig {
     tenantConcurrencyLimit: envInt("TENANT_CONCURRENCY_LIMIT", 2),
     tenantQueueLimit: envInt("TENANT_QUEUE_LIMIT", 20),
     identityUrl: env("IDENTITY_URL", "http://127.0.0.1:4001"),
+    storage: optionalStorageConfig(),
+    openDataExportMaxFeatures: envInt("OPEN_DATA_EXPORT_MAX_FEATURES", 100),
+    openDataExportMaxBytes: envInt(
+      "OPEN_DATA_EXPORT_MAX_BYTES",
+      1024 * 1024,
+    ),
+    openDataExportSignedUrlTtlSeconds: envInt(
+      "OPEN_DATA_EXPORT_SIGNED_URL_TTL_SECONDS",
+      300,
+    ),
   };
 }

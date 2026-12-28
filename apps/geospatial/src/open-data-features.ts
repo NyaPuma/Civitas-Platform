@@ -14,6 +14,7 @@ import {
   openDataPropertyAllowlistSchema,
   openDataPublicDatasetSchema,
   openDataTemporalCoverageSchema,
+  projectOpenDataPublicProperties,
   type OpenDataBbox,
   type OpenDataDistributionFormat,
   type OpenDataLicence,
@@ -276,7 +277,7 @@ export async function listCappedPublicOpenDataDatasets(
   );
 }
 
-async function selectPublicDatasetSource(
+export async function selectPublicDatasetSource(
   client: PoolClient,
   tenantId: string,
   slug: string,
@@ -354,7 +355,7 @@ export async function getPublicCatalogStamp(
 }
 
 /** Latest completed import of the source layer; historical imports never serve features. */
-async function latestCompletedImportId(
+export async function latestCompletedImportId(
   client: PoolClient,
   tenantId: string,
   layerId: string,
@@ -391,14 +392,7 @@ export function projectPublicProperties(
   properties: Record<string, unknown> | null | undefined,
   allowedProperties: readonly string[],
 ): Record<string, unknown> {
-  if (!properties) return {};
-  const projected: Record<string, unknown> = {};
-  for (const name of allowedProperties) {
-    if (Object.prototype.hasOwnProperty.call(properties, name)) {
-      projected[name] = properties[name];
-    }
-  }
-  return projected;
+  return projectOpenDataPublicProperties(properties, allowedProperties);
 }
 
 /**

@@ -6,7 +6,11 @@ import pg from "pg";
 import { runMigrations, withTenantTransaction } from "@civitas/db";
 import { createTestKeys, tenantToken, type TestKeys } from "@civitas/testing";
 import type { TenantResolver } from "@civitas/tenancy";
-import { buildGeospatialApp, type GeospatialApp } from "../src/app.ts";
+import {
+  buildGeospatialApp,
+  type GeospatialApp,
+  type GeospatialAppOptions,
+} from "../src/app.ts";
 import type { GeospatialConfig } from "../src/config.ts";
 
 export const databaseUrl = process.env.TEST_GEOSPATIAL_DATABASE_URL;
@@ -43,6 +47,8 @@ export interface GeospatialTestApp {
 export interface GeospatialTestAppOptions {
   resolveTenant?: TenantResolver;
   config?: Partial<GeospatialConfig>;
+  storage?: GeospatialAppOptions["storage"];
+  presignDownload?: GeospatialAppOptions["presignDownload"];
 }
 
 export async function createGeospatialTestApp(
@@ -83,6 +89,8 @@ export async function createGeospatialTestApp(
             }
           : null),
     logLevel: process.env.TEST_LOG_LEVEL ?? "silent",
+    storage: options.storage,
+    presignDownload: options.presignDownload,
   });
   return { built, keys, uploadDir, alpha };
 }

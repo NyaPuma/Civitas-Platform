@@ -1,5 +1,7 @@
 import type { FastifyInstance } from "fastify";
 import { createPool, type Pool } from "@civitas/db";
+import { createStorage, type Storage } from "@civitas/object-storage";
+import type { PublicOpenDataExportStatusOptions } from "./open-data-export.ts";
 import {
   connectRedis,
   createServiceApp,
@@ -29,6 +31,9 @@ export interface GeospatialAppOptions {
   redisUrl?: string | null;
   resolveTenant?: TenantResolver;
   logLevel?: string;
+  /** Null disables only asynchronous storage operations. */
+  storage?: Storage | null;
+  presignDownload?: PublicOpenDataExportStatusOptions["presignDownload"];
 }
 
 export interface GeospatialApp {
@@ -36,6 +41,7 @@ export interface GeospatialApp {
   pool: Pool;
   verifyToken: TokenVerifier;
   tileCache: TileCache;
+  storage: Storage | null;
 }
 
 export async function buildGeospatialApp(
@@ -49,6 +55,12 @@ export async function buildGeospatialApp(
   const verifyToken = await createTokenVerifier({
     publicKeyBase64: config.publicKeyBase64,
   });
+  const storage =
+    options.storage !== undefined
+      ? options.storage
+      : config.storage
+        ? createStorage(config.storage)
+        : null;
   const redis =
     options.redisUrl === null
       ? null
@@ -101,6 +113,10 @@ export async function buildGeospatialApp(
       async () => {
         if (redis?.isOpen) await redis.quit();
       },
+      async () => {
+        storage?.internal?.destroy?.();
+        storage?.signing?.destroy?.();
+      },
     ],
   });
 
@@ -127,6 +143,12 @@ export async function buildGeospatialApp(
     clientQuota: publicClientQuota,
     cache: openDataPublicCache,
     maxCatalogDatasets: config.publicCatalogueMaxDatasets,
+    storage,
+    presignDownload: options.presignDownload,
+    openDataExportMaxFeatures: config.openDataExportMaxFeatures,
+    openDataExportMaxBytes: config.openDataExportMaxBytes,
+    openDataExportSignedUrlTtlSeconds:
+      config.openDataExportSignedUrlTtlSeconds,
   });
   registerSupportPointRoutes(app, { pool, verifyToken });
   registerBusinessListingRoutes(app, { pool, verifyToken });
@@ -147,5 +169,5 @@ export async function buildGeospatialApp(
     },
   });
 
-  return { app, pool, verifyToken, tileCache };
+  return { app, pool, verifyToken, tileCache, storage };
 }

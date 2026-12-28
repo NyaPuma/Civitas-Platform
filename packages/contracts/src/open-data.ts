@@ -420,3 +420,93 @@ export const openDataExportJobSchema = z.object({
   completedAt: z.string().datetime().nullable(),
 });
 export type OpenDataExportJob = z.infer<typeof openDataExportJobSchema>;
+
+/**
+ * Generic, bounded failure summaries are safe to store and to project into a
+ * public status response. Database and storage error messages never belong in
+ * this projection.
+ */
+export const OPEN_DATA_EXPORT_FAILURE_SUMMARIES = {
+  generic: "Export failed",
+  storage: "Export storage is temporarily unavailable",
+  database: "Export database is temporarily unavailable",
+  delivery: "Export delivery limit exceeded",
+  processing: "Export processing failed",
+} as const;
+export const OPEN_DATA_EXPORT_FAILURE_SUMMARY_VALUES = [
+  OPEN_DATA_EXPORT_FAILURE_SUMMARIES.generic,
+  OPEN_DATA_EXPORT_FAILURE_SUMMARIES.storage,
+  OPEN_DATA_EXPORT_FAILURE_SUMMARIES.database,
+  OPEN_DATA_EXPORT_FAILURE_SUMMARIES.delivery,
+  OPEN_DATA_EXPORT_FAILURE_SUMMARIES.processing,
+] as const;
+export type OpenDataExportFailureSummary =
+  (typeof OPEN_DATA_EXPORT_FAILURE_SUMMARY_VALUES)[number];
+
+/** Object keys are derived from authoritative tenant and export identifiers. */
+export function openDataExportObjectKey(
+  tenantId: string,
+  exportId: string,
+): string {
+  return `${tenantId}/open-data/exports/${exportId}.geojson`;
+}
+
+/**
+ * Shared public feature-property projection. In particular, define properties
+ * explicitly so an allowlisted name such as `__proto__` cannot mutate a
+ * prototype while raw properties are being copied.
+ */
+export function projectOpenDataPublicProperties(
+  properties: Record<string, unknown> | null | undefined,
+  allowedProperties: readonly string[],
+): Record<string, unknown> {
+  if (!properties) return {};
+  const projected: Record<string, unknown> = {};
+  for (const name of allowedProperties) {
+    if (Object.prototype.hasOwnProperty.call(properties, name)) {
+      Object.defineProperty(projected, name, {
+        value: properties[name],
+        enumerable: true,
+        configurable: true,
+        writable: true,
+      });
+    }
+  }
+  return projected;
+}
+
+/**
+ * Public export status deliberately has a different shape from the internal
+ * job row. Tenant identifiers, dataset identifiers, storage keys and arbitrary
+ * database error text are not part of this contract.
+ */
+export const openDataPublicExportSchema = z.object({
+  id: z.string().uuid(),
+  status: openDataExportStateSchema,
+  format: openDataDistributionFormatSchema.default("geojson"),
+  featureCount: z.number().int().nonnegative().nullable(),
+  bytes: z.number().int().nonnegative().nullable(),
+  errorSummary: z
+    .enum(OPEN_DATA_EXPORT_FAILURE_SUMMARY_VALUES)
+    .nullable(),
+  downloadUrl: z.string().url().nullable(),
+  createdAt: z.string().datetime(),
+  startedAt: z.string().datetime().nullable(),
+  completedAt: z.string().datetime().nullable(),
+});
+export type OpenDataPublicExport = z.infer<
+  typeof openDataPublicExportSchema
+>;
+
+/** The queued start response adds only a host-scoped status link. */
+export const openDataPublicExportStatusResponseSchema =
+  openDataPublicExportSchema.extend({
+    statusUrl: z.string().url().optional(),
+  });
+export type OpenDataPublicExportStatusResponse = z.infer<
+  typeof openDataPublicExportStatusResponseSchema
+>;
+
+/** Resource-name aliases for callers that model the row as an export job. */
+export const openDataPublicExportJobSchema = openDataPublicExportSchema;
+export type OpenDataPublicExportJob = OpenDataPublicExport;

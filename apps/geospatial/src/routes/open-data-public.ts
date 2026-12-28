@@ -7,6 +7,7 @@ import type {
 import { ZodError, z } from "zod";
 import type { Pool } from "@civitas/db";
 import {
+  openDataPublicExportStatusResponseSchema,
   openDataPublicItemsQuerySchema,
   openDataPublicListQuerySchema,
   type OpenDataPublicDataset,
@@ -29,6 +30,16 @@ import {
   type OgcLink,
   type PublicDatasetSource,
 } from "../open-data-features.ts";
+import {
+  OPEN_DATA_EXPORT_MAX_BYTES,
+  OPEN_DATA_EXPORT_MAX_FEATURES,
+  OPEN_DATA_EXPORT_SIGNED_URL_TTL_SECONDS,
+  getPublicOpenDataExportStatus,
+  queuePublicOpenDataExport,
+  readBoundedPublicOpenDataExport,
+  toPublicOpenDataExport,
+  type PublicOpenDataExportStatusOptions,
+} from "../open-data-export.ts";
 import { buildDcatCatalog, buildDcatDataset } from "../open-data-dcat.ts";
 import {
   etagForBody,
@@ -80,6 +91,7 @@ const featureParamsSchema = z.object({
   collectionId: slugSchema,
   featureId: z.string().min(1).max(200),
 });
+const exportParamsSchema = z.object({ id: z.string().uuid() });
 
 export interface OpenDataPublicRouteDeps {
   pool: Pool;
@@ -98,6 +110,13 @@ export interface OpenDataPublicRouteDeps {
    * or silently truncated representation.
    */
   maxCatalogDatasets: number;
+  /** Optional object storage used only for completed status signatures. */
+  storage?: PublicOpenDataExportStatusOptions["storage"];
+  /** Injectable signer for focused tests; production uses presignDownload. */
+  presignDownload?: PublicOpenDataExportStatusOptions["presignDownload"];
+  openDataExportMaxFeatures?: number;
+  openDataExportMaxBytes?: number;
+  openDataExportSignedUrlTtlSeconds?: number;
 }
 
 export function buildOgcConformance(): { conformsTo: string[] } {
@@ -425,6 +444,85 @@ export function registerOpenDataPublicRoutes(
       ),
     );
   }
+
+  const noStoreHeaders = {
+    "cache-control": "no-store",
+    vary: "Host, X-Forwarded-Host",
+  } as const;
+
+  app.get(
+    "/public/open-data/datasets/:slug/download",
+    handle(async (request, reply) => {
+      const { tenant, host } = await resolveActiveTenant(request);
+      await enforcePublicQuota(request, tenant.tenantId);
+      const { slug } = slugParamsSchema.parse(request.params);
+      const result = await readBoundedPublicOpenDataExport(
+        deps.pool,
+        tenant.tenantId,
+        slug,
+        {
+          maxFeatures:
+            deps.openDataExportMaxFeatures ?? OPEN_DATA_EXPORT_MAX_FEATURES,
+          maxBytes: deps.openDataExportMaxBytes ?? OPEN_DATA_EXPORT_MAX_BYTES,
+        },
+      );
+      if (result.kind === "sync") {
+        const body = JSON.stringify(result.body);
+        return reply
+          .code(200)
+          .headers({
+            ...noStoreHeaders,
+            "content-disposition": `attachment; filename="${slug}.geojson"`,
+            "content-length": String(Buffer.byteLength(body, "utf8")),
+          })
+          .type(GEOJSON_TYPE)
+          .send(body);
+      }
+
+      const job = await queuePublicOpenDataExport(
+        deps.pool,
+        tenant.tenantId,
+        slug,
+      );
+      const statusUrl = `${publicBaseUrl(request, host)}/exports/${job.id}`;
+      const parsedResponse =
+        openDataPublicExportStatusResponseSchema.safeParse({
+          ...toPublicOpenDataExport(job),
+          statusUrl,
+        });
+      if (!parsedResponse.success) {
+        throw new PublicCatalogueUnavailableError();
+      }
+      const response = parsedResponse.data;
+      return reply
+        .code(202)
+        .headers({ ...noStoreHeaders, location: statusUrl })
+        .send(response);
+    }),
+  );
+
+  app.get(
+    "/public/open-data/exports/:id",
+    handle(async (request, reply) => {
+      const { tenant } = await resolveActiveTenant(request);
+      await enforcePublicQuota(request, tenant.tenantId);
+      const { id } = exportParamsSchema.parse(request.params);
+      const result = await getPublicOpenDataExportStatus(
+        deps.pool,
+        tenant.tenantId,
+        id,
+        {
+          storage: deps.storage ?? null,
+          signedUrlTtlSeconds:
+            deps.openDataExportSignedUrlTtlSeconds ??
+            OPEN_DATA_EXPORT_SIGNED_URL_TTL_SECONDS,
+          presignDownload: deps.presignDownload,
+        },
+      );
+      if (!result) throw new NotFoundError("Open data export not found");
+      return reply.code(200).headers(noStoreHeaders).send(result);
+    }),
+  );
 
   app.get(
     "/public/open-data/datasets",
