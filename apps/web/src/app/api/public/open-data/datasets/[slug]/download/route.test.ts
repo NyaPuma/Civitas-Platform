@@ -48,4 +48,34 @@ describe("bounded public GeoJSON download proxy", () => {
     expect(init.headers).toEqual({ "x-forwarded-host": "public.localhost" });
     expect(init.headers).not.toHaveProperty("authorization");
   });
+
+  it("keeps a queued export id and both status links on the web proxy", async () => {
+    const id = "11111111-1111-4111-8111-111111111111";
+    const upstreamStatus = `http://public.localhost/public/open-data/exports/${id}`;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () =>
+        new Response(
+          JSON.stringify({ id, status: "queued", statusUrl: upstreamStatus }),
+          {
+            status: 202,
+            headers: {
+              "content-type": "application/json",
+              location: upstreamStatus,
+            },
+          },
+        ),
+      ),
+    );
+    const response = await GET(
+      new Request("http://internal.localhost:3000/api/public/open-data/datasets/roads/download", {
+        headers: { "x-forwarded-host": "public.localhost:3000" },
+      }),
+      { params: Promise.resolve({ slug: "roads" }) },
+    );
+    const webStatus = `http://public.localhost:3000/api/public/open-data/exports/${id}`;
+    expect(response.status).toBe(202);
+    expect(response.headers.get("location")).toBe(webStatus);
+    expect(await response.json()).toMatchObject({ id, statusUrl: webStatus });
+  });
 });

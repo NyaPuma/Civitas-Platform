@@ -52,6 +52,30 @@ function rawHeaders(upstream: Response): HeadersInit {
   return headers;
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+/** Keep queued export links on the same web proxy as the download request. */
+function webPublicResourceUrl(value: string, request: Request): string {
+  try {
+    const requestUrl = new URL(request.url);
+    const forwardedHost =
+      request.headers.get("x-forwarded-host") ?? request.headers.get("host");
+    const base = forwardedHost
+      ? `${requestUrl.protocol}//${forwardedHost}`
+      : requestUrl;
+    const url = new URL(value, base);
+    if (!url.pathname.startsWith("/public/open-data/")) return value;
+    return new URL(
+      `/api${url.pathname}${url.search}${url.hash}`,
+      base,
+    ).toString();
+  } catch {
+    return value;
+  }
+}
+
 /**
  * Thin anonymous proxy. Callers supply a fixed public upstream path and an
  * optional response contract; no authorization header is accepted or sent.
@@ -86,17 +110,30 @@ export async function proxyPublicOpenData<T = never>(
       headers: { "cache-control": "private, no-store" },
     });
   }
-  const body = await upstream.text();
+  let body = await upstream.text();
   const contentType = upstream.headers.get("content-type") ?? "";
   if (contentType.toLowerCase().includes("json")) {
     try {
-      JSON.parse(body);
+      const parsed: unknown = JSON.parse(body);
+      if (
+        upstream.status === 202 &&
+        isRecord(parsed) &&
+        typeof parsed.statusUrl === "string"
+      ) {
+        parsed.statusUrl = webPublicResourceUrl(parsed.statusUrl, request);
+        body = JSON.stringify(parsed);
+      }
     } catch {
       return errorResponse(502, "upstream_invalid");
     }
   }
+  const headers = new Headers(rawHeaders(upstream));
+  const location = headers.get("location");
+  if (location) {
+    headers.set("location", webPublicResourceUrl(location, request));
+  }
   return new NextResponse(body, {
     status: upstream.status,
-    headers: rawHeaders(upstream),
+    headers,
   });
 }
