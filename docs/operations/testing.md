@@ -17,6 +17,7 @@ Vitest owns unit and component tests; Playwright owns the browser tests under
 | `npm run e2e -w @civitas/web -- e2e/live-map.spec.ts` | Live map, pulse and reduced motion, 390 px, services directory | Full stack, seed data and `SEED_ADMIN_PASSWORD` |
 | `npm run e2e -w @civitas/web -- e2e/a11y.spec.ts` | Axe scans and the workspace keyboard walk | Full stack, seed data and `SEED_ADMIN_PASSWORD` |
 | `npm run e2e -w @civitas/web -- e2e/visual.spec.ts` | Visual regression matrix | Full stack, seed data, `SEED_ADMIN_PASSWORD` and the Linux baselines |
+| `npm run e2e -w @civitas/web -- e2e/open-data.spec.ts` | Open data catalogue: staff lifecycle, tenant isolation fixtures (Alderbank/Brookhaven), public OGC/DCAT access, axe + visual | Full stack, migrations applied (geospatial `008`), seed data |
 
 Focused runs while working on branding:
 
