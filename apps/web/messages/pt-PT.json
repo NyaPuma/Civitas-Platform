@@ -1159,7 +1159,7 @@
     "refreshed": "Conjuntos de dados atualizados",
     "loadFailed": "Não foi possível carregar este conjunto de dados",
     "permissionDenied": "Não tem permissão para alterar conjuntos de dados.",
-    "invalidMetadata": "Verifique os metadados e os valores de cobertura do conjunto de dados.",
+    "invalidMetadata": "Verifique os metadados, os valores de cobertura e os filtros do catálogo de dados abertos.",
     "saved": "Conjunto de dados guardado",
     "saveFailed": "Não foi possível guardar o conjunto de dados",
     "previewReady": "Pré-visualização da equipa pronta",

@@ -20,6 +20,7 @@ vi.mock("next-intl", () => ({
         "openData.loading": "Loading datasets…",
         "openData.unavailableTitle": "Catalogue unavailable",
         "openData.unavailableBody": "The catalogue is temporarily unavailable.",
+        "openData.invalidMetadata": "Check the dataset metadata, coverage values and catalogue filters.",
         "openData.emptyTitle": "No datasets found",
         "openData.emptyBody": "No published datasets match these filters.",
         "openData.viewDataset": "View dataset",
@@ -162,6 +163,20 @@ describe("open data components", () => {
     expect(html).toContain("Catalogue unavailable");
     expect(html).toContain("temporarily unavailable");
     expect(html).not.toContain("No datasets found");
+  });
+
+  it("distinguishes an invalid query from an upstream outage", () => {
+    const html = renderToStaticMarkup(
+      <OpenDataCatalogue
+        initialResult={{ kind: "unavailable", status: 400 }}
+        initialQuery={{}}
+      />,
+    );
+    expect(html).toContain(
+      "Check the dataset metadata, coverage values and catalogue filters.",
+    );
+    expect(html).toContain("Clear filters");
+    expect(html).not.toContain("Catalogue unavailable");
   });
 
   it("renders full public detail and same-origin DCAT, OGC and download links", () => {

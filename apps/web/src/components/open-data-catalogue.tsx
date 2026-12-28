@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, type FormEvent, type MouseEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import type {
   LocaleCode,
@@ -111,14 +111,6 @@ export function OpenDataCatalogue({
     void load({ limit: query.limit, offset: 0 });
   }
 
-  function page(
-    event: MouseEvent<HTMLAnchorElement>,
-    offset: number,
-  ) {
-    event.preventDefault();
-    void load({ ...query, offset });
-  }
-
   const pagination = result.kind === "ok" ? result.data.pagination : undefined;
   const limit = pagination?.limit ?? query.limit ?? 50;
   const offset = pagination?.offset ?? query.offset ?? 0;
@@ -127,6 +119,8 @@ export function OpenDataCatalogue({
   const pageCount = Math.max(1, Math.ceil(total / limit));
   const pageHref = (nextOffset: number) =>
     `/open-data?${openDataListQueryString({ ...query, offset: nextOffset })}`;
+  const invalidQuery =
+    result.kind === "unavailable" && result.status === 400;
 
   return (
     <div className="stack" aria-busy={loading}>
@@ -190,7 +184,18 @@ export function OpenDataCatalogue({
         </p>
       ) : null}
 
-      {result.kind === "unavailable" || result.kind === "not_found" ? (
+      {invalidQuery ? (
+        <div className="alert" role="alert">
+          <p>{t("invalidMetadata")}</p>
+          <button
+            className="button ghost"
+            type="button"
+            onClick={clearFilters}
+          >
+            {t("clearFilters")}
+          </button>
+        </div>
+      ) : result.kind === "unavailable" || result.kind === "not_found" ? (
         <div className="alert" role="alert">
           <p>{t("unavailableTitle")}</p>
           <p>{t("unavailableBody")}</p>
@@ -218,7 +223,11 @@ export function OpenDataCatalogue({
                 return (
                   <CivicRecordRow
                     key={dataset.id}
-                    title={<Link href={links.detail}>{dataset.title}</Link>}
+                    title={
+                      <Link href={links.detail} prefetch={false}>
+                        {dataset.title}
+                      </Link>
+                    }
                     stamp={<span className="badge">{dataset.licence}</span>}
                     metadata={
                       <>
@@ -257,7 +266,11 @@ export function OpenDataCatalogue({
                     }
                     actions={
                       <>
-                        <Link className="button ghost" href={links.detail}>
+                        <Link
+                          className="button ghost"
+                          href={links.detail}
+                          prefetch={false}
+                        >
                           {t("viewDataset")}
                         </Link>
                         <a className="button ghost" href={links.download}>
@@ -284,7 +297,6 @@ export function OpenDataCatalogue({
                 <Link
                   className="button ghost"
                   href={pageHref(Math.max(0, offset - limit))}
-                  onClick={(event) => page(event, Math.max(0, offset - limit))}
                 >
                   {t("previous")}
                 </Link>
@@ -296,7 +308,6 @@ export function OpenDataCatalogue({
                 <Link
                   className="button ghost"
                   href={pageHref(offset + limit)}
-                  onClick={(event) => page(event, offset + limit)}
                 >
                   {t("next")}
                 </Link>

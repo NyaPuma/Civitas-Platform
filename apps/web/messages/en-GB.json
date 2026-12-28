@@ -1159,7 +1159,7 @@
     "refreshed": "Datasets refreshed",
     "loadFailed": "Could not load this dataset",
     "permissionDenied": "You do not have permission to change datasets.",
-    "invalidMetadata": "Check the dataset metadata and coverage values.",
+    "invalidMetadata": "Check the dataset metadata, coverage values and catalogue filters.",
     "saved": "Dataset saved",
     "saveFailed": "Could not save the dataset",
     "previewReady": "Staff preview ready",
