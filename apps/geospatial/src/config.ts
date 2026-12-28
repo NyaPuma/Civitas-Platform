@@ -64,10 +64,15 @@ export function loadGeospatialConfig(): GeospatialConfig {
     maxImportBytes: envInt("MAX_IMPORT_BYTES", 50 * 1024 * 1024),
     trustProxy: envBool("TRUST_PROXY", false),
     rateLimitPerMinute: envInt("RATE_LIMIT_HTTP_PER_MINUTE", 600),
-    publicRateLimitPerMinute: envInt("PUBLIC_RATE_LIMIT_PER_MINUTE", 120),
+    // The per-tenant public budget must cover ordinary catalogue browsing
+    // (SSR + search/pagination per visitor) across a whole municipality:
+    // 120/min exhausted under a handful of concurrent citizens and surfaced
+    // as catalogue "unavailable". 600/min matches the authenticated budget;
+    // the tighter per-client budget still stops single-source scraping.
+    publicRateLimitPerMinute: envInt("PUBLIC_RATE_LIMIT_PER_MINUTE", 600),
     publicClientRateLimitPerMinute: envInt(
       "PUBLIC_CLIENT_RATE_LIMIT_PER_MINUTE",
-      60,
+      120,
     ),
     publicCatalogueMaxDatasets: envInt("PUBLIC_CATALOGUE_MAX_DATASETS", 100),
     tenantConcurrencyLimit: envInt("TENANT_CONCURRENCY_LIMIT", 2),
