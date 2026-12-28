@@ -1,5 +1,9 @@
-import { randomUUID } from "node:crypto";
 import { z } from "zod";
+
+// Web Crypto is available in Node >= 19 and browsers; node:crypto here would
+// pull a server-only builtin into every client bundle that imports the
+// contracts barrel (e.g. the language switcher importing SUPPORTED_LOCALES).
+const randomUUID = (): string => globalThis.crypto.randomUUID();
 
 export const EVENT_TYPES = [
   "operations.incident.created",
