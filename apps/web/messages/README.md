@@ -6,7 +6,7 @@ One `<locale>.json` file per supported locale, named with the locale codes from 
 - `pt-PT.json` is the hand-written Portuguese (Portugal) translation.
 - The remaining 51 locales are machine-translated and have not been reviewed by native speakers yet:
   `ar-AE az-AZ be-BY bg-BG bs-BA ca-AD cnr-ME cs-CZ da-DK de-DE el-GR en-US es-ES et-EE fa-IR fi-FI fr-FR he-IL hi-IN hr-HR hu-HU hy-AM id-ID is-IS it-IT ja-JP ka-GE ko-KR lb-LU lt-LT lv-LV mk-MK ms-MY mt-MT nb-NO nl-NL pl-PL pt-BR ro-RO ru-RU sk-SK sl-SI sq-AL sr-RS sv-SE th-TH tr-TR uk-UA vi-VN zh-CN zh-TW`.
-  Treat them as drafts until a native review is recorded here.
+  The `openData` namespace in these 51 catalogs is a machine-generated draft, not a professionally reviewed translation. Treat all of these translations as drafts until a native review is recorded here.
 
 ## Rules
 
