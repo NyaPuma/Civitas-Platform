@@ -8,7 +8,6 @@ import type {
   ListSupportPointsResponse,
   ListTerritorialAssessmentsResponse,
   TerritorialAssessmentSummary,
-  BusinessListing,
   ListBusinessListingsResponse,
   ListPublicBusinessListingsResponse,
   PublicBusinessListing,

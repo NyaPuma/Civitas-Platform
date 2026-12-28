@@ -10,7 +10,6 @@ import type {
   ListEditorialArticlesResponse,
   ListPublicEditorialArticlesResponse,
   PublicEditorialArticle,
-  JobPosting,
   ListJobPostingsResponse,
   ListPublicJobPostingsResponse,
   PublicJobPosting,
