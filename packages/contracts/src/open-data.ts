@@ -43,6 +43,13 @@ export const OPEN_DATA_DEFAULT_LIST_LIMIT = 50;
 export const OPEN_DATA_MAX_LIST_LIMIT = 100;
 export const OPEN_DATA_MAX_PROPERTY_NAME_LENGTH = 100;
 export const OPEN_DATA_MAX_PROPERTY_ALLOWLIST_SIZE = 100;
+export const OPEN_DATA_MAX_METADATA_ITEMS = 50;
+export const OPEN_DATA_MAX_METADATA_ITEM_LENGTH = 100;
+export const OPEN_DATA_MAX_DISTRIBUTION_FORMATS = 10;
+export const OPEN_DATA_MAX_PUBLISHER_LENGTH = 200;
+export const OPEN_DATA_MAX_CONTACT_LENGTH = 320;
+export const OPEN_DATA_MAX_PROVENANCE_ENTRIES = 20;
+export const OPEN_DATA_MAX_PROVENANCE_VALUE_LENGTH = 2000;
 
 export const openDataPublicationStateSchema = z.enum(
   OPEN_DATA_PUBLICATION_STATES,
@@ -71,6 +78,107 @@ export type OpenDataPropertyAllowlist = z.infer<
   typeof openDataPropertyAllowlistSchema
 >;
 
+/** `[minLon, minLat, maxLon, maxLat]` in WGS84. */
+export const openDataBboxSchema = z
+  .tuple([
+    z.number().finite().min(-180).max(180),
+    z.number().finite().min(-90).max(90),
+    z.number().finite().min(-180).max(180),
+    z.number().finite().min(-90).max(90),
+  ])
+  .refine(([minLon, , maxLon]) => minLon <= maxLon, {
+    message: "minLon must be <= maxLon",
+  })
+  .refine(([, minLat, , maxLat]) => minLat <= maxLat, {
+    message: "minLat must be <= maxLat",
+  });
+export type OpenDataBbox = z.infer<typeof openDataBboxSchema>;
+
+export const openDataTemporalCoverageSchema = z
+  .object({
+    start: z.string().datetime().nullable(),
+    end: z.string().datetime().nullable(),
+  })
+  .refine(
+    ({ start, end }) =>
+      start === null || end === null || Date.parse(start) <= Date.parse(end),
+    { message: "temporal coverage start must be <= end", path: ["end"] },
+  );
+export type OpenDataTemporalCoverage = z.infer<
+  typeof openDataTemporalCoverageSchema
+>;
+
+const openDataMetadataItemSchema = z
+  .string()
+  .trim()
+  .min(1)
+  .max(OPEN_DATA_MAX_METADATA_ITEM_LENGTH);
+const openDataMetadataItemsAreUnique = (items: string[]): boolean =>
+  new Set(items).size === items.length;
+
+export const openDataKeywordsSchema = z
+  .array(openDataMetadataItemSchema)
+  .max(OPEN_DATA_MAX_METADATA_ITEMS)
+  .refine(openDataMetadataItemsAreUnique, {
+    message: "keywords must be unique",
+  });
+export type OpenDataKeywords = z.infer<typeof openDataKeywordsSchema>;
+
+export const openDataCategoriesSchema = z
+  .array(openDataMetadataItemSchema)
+  .max(OPEN_DATA_MAX_METADATA_ITEMS)
+  .refine(openDataMetadataItemsAreUnique, {
+    message: "categories must be unique",
+  });
+export type OpenDataCategories = z.infer<typeof openDataCategoriesSchema>;
+
+export const openDataPublisherSchema = z
+  .string()
+  .trim()
+  .min(1)
+  .max(OPEN_DATA_MAX_PUBLISHER_LENGTH);
+export type OpenDataPublisher = z.infer<typeof openDataPublisherSchema>;
+
+export const openDataContactSchema = z
+  .string()
+  .trim()
+  .min(1)
+  .max(OPEN_DATA_MAX_CONTACT_LENGTH);
+export type OpenDataContact = z.infer<typeof openDataContactSchema>;
+
+export const openDataProvenanceSchema = z.union([
+  z.string().trim().min(1).max(OPEN_DATA_MAX_PROVENANCE_VALUE_LENGTH),
+  z
+    .record(
+      z.string(),
+      z.string().trim().min(1).max(OPEN_DATA_MAX_PROVENANCE_VALUE_LENGTH),
+    )
+    .refine(
+      (value) => {
+        const entries = Object.entries(value);
+        return (
+          entries.length > 0 &&
+          entries.length <= OPEN_DATA_MAX_PROVENANCE_ENTRIES &&
+          entries.every(([key]) => key.length > 0 && key.length <= 100)
+        );
+      },
+      { message: "provenance must contain between 1 and 20 bounded entries" },
+    ),
+]);
+export type OpenDataProvenance = z.infer<typeof openDataProvenanceSchema>;
+
+export const openDataDistributionFormatsSchema = z
+  .array(openDataDistributionFormatSchema)
+  .min(1)
+  .max(OPEN_DATA_MAX_DISTRIBUTION_FORMATS)
+  .refine(
+    (formats) => new Set(formats).size === formats.length,
+    { message: "formats must be unique" },
+  );
+export type OpenDataDistributionFormats = z.infer<
+  typeof openDataDistributionFormatsSchema
+>;
+
 export const openDataDatasetInputSchema = z.object({
   slug: z
     .string()
@@ -82,17 +190,54 @@ export const openDataDatasetInputSchema = z.object({
   description: z.string().trim().max(5000).nullish(),
   /** The existing layer is owned by the same tenant as the dataset. */
   layerId: z.string().uuid(),
+  keywords: openDataKeywordsSchema.default([]),
+  categories: openDataCategoriesSchema.default([]),
+  publisher: openDataPublisherSchema.nullable().default(null),
+  contact: openDataContactSchema.nullable().default(null),
+  spatialCoverage: openDataBboxSchema.nullable().default(null),
+  temporalCoverage: openDataTemporalCoverageSchema.nullable().default(null),
   licence: openDataLicenceSchema,
   updateFrequency: openDataUpdateFrequencySchema,
-  format: openDataDistributionFormatSchema.default("geojson"),
+  formats: openDataDistributionFormatsSchema.default(["geojson"]),
+  /** @deprecated Use formats; retained for existing staff clients. */
+  format: openDataDistributionFormatSchema.optional(),
+  publicationDate: z.string().datetime().nullable().default(null),
+  modificationDate: z.string().datetime().nullable().default(null),
+  provenance: openDataProvenanceSchema.nullable().default(null),
   allowedProperties: openDataPropertyAllowlistSchema,
 });
-export type OpenDataDatasetInput = z.infer<typeof openDataDatasetInputSchema>;
+export type OpenDataDatasetInput = z.input<typeof openDataDatasetInputSchema>;
+
+/** Update fields deliberately omit defaults so a partial PATCH cannot reset metadata. */
+export const openDataDatasetUpdateSchema = z.object({
+  slug: openDataDatasetInputSchema.shape.slug.optional(),
+  title: openDataDatasetInputSchema.shape.title.optional(),
+  description: openDataDatasetInputSchema.shape.description.optional(),
+  layerId: openDataDatasetInputSchema.shape.layerId.optional(),
+  keywords: openDataKeywordsSchema.optional(),
+  categories: openDataCategoriesSchema.optional(),
+  publisher: openDataPublisherSchema.nullable().optional(),
+  contact: openDataContactSchema.nullable().optional(),
+  spatialCoverage: openDataBboxSchema.nullable().optional(),
+  temporalCoverage: openDataTemporalCoverageSchema.nullable().optional(),
+  licence: openDataLicenceSchema.optional(),
+  updateFrequency: openDataUpdateFrequencySchema.optional(),
+  formats: openDataDistributionFormatsSchema.optional(),
+  format: openDataDistributionFormatSchema.optional(),
+  publicationDate: z.string().datetime().nullable().optional(),
+  modificationDate: z.string().datetime().nullable().optional(),
+  provenance: openDataProvenanceSchema.nullable().optional(),
+  allowedProperties: openDataPropertyAllowlistSchema.optional(),
+});
+export type OpenDataDatasetUpdateInput = z.input<
+  typeof openDataDatasetUpdateSchema
+>;
 
 export const openDataDatasetSchema = openDataDatasetInputSchema.extend({
   id: z.string().uuid(),
   tenantId: z.string().uuid(),
-  description: z.string().nullable(),
+  description: z.string().nullable().default(null),
+  format: openDataDistributionFormatSchema.default("geojson"),
   status: openDataPublicationStateSchema,
   version: z.number().int().positive(),
   publishedAt: z.string().datetime().nullable(),
@@ -118,15 +263,26 @@ export type OpenDataDatasetListResponse = z.infer<
   typeof openDataDatasetListResponseSchema
 >;
 
-/** Public metadata deliberately excludes tenant, source and allowlist details. */
+/**
+ * Public metadata is an explicit allowlist of fields. Contact details,
+ * provenance, tenant/source identifiers and the property allowlist stay staff-only.
+ */
 export const openDataPublicDatasetSchema = openDataDatasetSchema.pick({
   id: true,
   slug: true,
   title: true,
   description: true,
+  keywords: true,
+  categories: true,
+  publisher: true,
+  spatialCoverage: true,
+  temporalCoverage: true,
   licence: true,
   updateFrequency: true,
+  formats: true,
   format: true,
+  publicationDate: true,
+  modificationDate: true,
   publishedAt: true,
 });
 export type OpenDataPublicDataset = z.infer<typeof openDataPublicDatasetSchema>;
@@ -138,22 +294,6 @@ export const openDataPublicDatasetListResponseSchema = z.object({
 export type OpenDataPublicDatasetListResponse = z.infer<
   typeof openDataPublicDatasetListResponseSchema
 >;
-
-/** `[minLon, minLat, maxLon, maxLat]` in WGS84. */
-export const openDataBboxSchema = z
-  .tuple([
-    z.number().finite().min(-180).max(180),
-    z.number().finite().min(-90).max(90),
-    z.number().finite().min(-180).max(180),
-    z.number().finite().min(-90).max(90),
-  ])
-  .refine(([minLon, , maxLon]) => minLon <= maxLon, {
-    message: "minLon must be <= maxLon",
-  })
-  .refine(([, minLat, , maxLat]) => minLat <= maxLat, {
-    message: "minLat must be <= maxLat",
-  });
-export type OpenDataBbox = z.infer<typeof openDataBboxSchema>;
 
 export const openDataFeatureQuerySchema = z.object({
   bbox: openDataBboxSchema.optional(),

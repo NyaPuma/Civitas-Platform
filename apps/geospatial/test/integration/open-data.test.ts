@@ -51,9 +51,22 @@ describe.skipIf(!integrationEnabled)("open-data staff datasets", () => {
       title: "Road network",
       description: "Public road geometries",
       layerId,
+      keywords: ["roads", "transport"],
+      categories: ["transport", "reference"],
+      publisher: "Municipal Mapping Office",
+      contact: "open-data@example.pt",
+      spatialCoverage: [-9.6, 41.0, -8.4, 41.3],
+      temporalCoverage: {
+        start: "2024-01-01T00:00:00.000Z",
+        end: "2025-12-31T23:59:59.999Z",
+      },
       licence: "CC-BY-4.0",
       updateFrequency: "weekly",
+      formats: ["geojson"],
       format: "geojson",
+      publicationDate: "2026-01-15T10:00:00.000Z",
+      modificationDate: "2026-02-01T10:00:00.000Z",
+      provenance: { source: "Municipal GIS", method: "Extract" },
       allowedProperties: ["name", "length_m"],
       ...overrides,
     };
@@ -108,6 +121,19 @@ describe.skipIf(!integrationEnabled)("open-data staff datasets", () => {
       version: 1,
       publishedAt: null,
       withdrawnAt: null,
+      keywords: ["roads", "transport"],
+      categories: ["transport", "reference"],
+      publisher: "Municipal Mapping Office",
+      contact: "open-data@example.pt",
+      spatialCoverage: [-9.6, 41.0, -8.4, 41.3],
+      temporalCoverage: {
+        start: "2024-01-01T00:00:00.000Z",
+        end: "2025-12-31T23:59:59.999Z",
+      },
+      formats: ["geojson"],
+      publicationDate: "2026-01-15T10:00:00.000Z",
+      modificationDate: "2026-02-01T10:00:00.000Z",
+      provenance: { source: "Municipal GIS", method: "Extract" },
       allowedProperties: ["name", "length_m"],
     });
 
@@ -129,6 +155,44 @@ describe.skipIf(!integrationEnabled)("open-data staff datasets", () => {
       items: [{ id: created.id }],
       pagination: { total: 1, limit: 1, offset: 0, hasMore: false },
     });
+  });
+
+  it("updates every metadata field with optimistic version checking", async () => {
+    const layerId = await seedLayer(test.built.pool, test.alpha, "roads");
+    const created = await createdDataset(layerId);
+    const id = created.id as string;
+    const changes = {
+      keywords: ["updated", "roads"],
+      categories: ["reference"],
+      publisher: "Updated Publisher",
+      contact: "updated@example.pt",
+      spatialCoverage: [-10, 40, -7, 42],
+      temporalCoverage: {
+        start: null,
+        end: "2026-12-31T23:59:59.999Z",
+      },
+      publicationDate: "2026-03-01T10:00:00.000Z",
+      modificationDate: "2026-03-02T10:00:00.000Z",
+      provenance: "Updated lineage",
+      formats: ["geojson"],
+      format: "geojson",
+    };
+    const updated = await test.built.app.inject({
+      method: "PATCH",
+      url: `${DATASETS}/${id}`,
+      headers: auth(writerToken),
+      payload: { ...changes, expectedVersion: 1 },
+    });
+    expect(updated.statusCode).toBe(200);
+    expect(updated.json()).toMatchObject({ ...changes, version: 2 });
+
+    const stale = await test.built.app.inject({
+      method: "PATCH",
+      url: `${DATASETS}/${id}`,
+      headers: auth(writerToken),
+      payload: { publisher: "Stale Publisher", expectedVersion: 1 },
+    });
+    expect(stale.statusCode).toBe(409);
   });
 
   it("enforces layer ownership and allows the same slug in two tenants", async () => {
@@ -182,6 +246,29 @@ describe.skipIf(!integrationEnabled)("open-data staff datasets", () => {
     });
     expect(invalidSlug.statusCode).toBe(400);
 
+    const invalidMetadata: Array<Record<string, unknown>> = [
+      { keywords: [""] },
+      { categories: [" "] },
+      { publisher: "" },
+      { contact: "" },
+      { spatialCoverage: [2, 0, 1, 1] },
+      {
+        temporalCoverage: {
+          start: "2026-02-01T00:00:00.000Z",
+          end: "2026-01-01T00:00:00.000Z",
+        },
+      },
+      { publicationDate: "not-a-date" },
+      { modificationDate: "not-a-date" },
+      { provenance: { source: { nested: true } } },
+      { formats: [] },
+      { formats: ["csv"] },
+    ];
+    for (const overrides of invalidMetadata) {
+      const response = await createDataset(layerId, writerToken, overrides);
+      expect(response.statusCode).toBe(400);
+    }
+
     const list = await test.built.app.inject({
       method: "GET",
       url: DATASETS,
@@ -228,6 +315,11 @@ describe.skipIf(!integrationEnabled)("open-data staff datasets", () => {
       title: "Updated roads",
       status: "published",
       version: 3,
+      keywords: ["roads", "transport"],
+      categories: ["transport", "reference"],
+      publisher: "Municipal Mapping Office",
+      contact: "open-data@example.pt",
+      provenance: { source: "Municipal GIS", method: "Extract" },
     });
 
     const withdrawn = await transition(id, "withdraw", 3);
@@ -364,6 +456,53 @@ describe.skipIf(!integrationEnabled)("open-data staff datasets", () => {
       });
       expect(response.statusCode).toBe(404);
     }
+  });
+
+  it("enforces metadata and coverage constraints in PostgreSQL", async () => {
+    const layerId = await seedLayer(test.built.pool, test.alpha, "roads");
+    const created = await createdDataset(layerId);
+    const id = created.id as string;
+    const invalidStatements = [
+      "UPDATE open_data_datasets SET bbox_xmin = 2, bbox_xmax = 1 WHERE id = $1",
+      `UPDATE open_data_datasets
+       SET temporal_start = '2026-02-01T00:00:00.000Z',
+           temporal_end = '2026-01-01T00:00:00.000Z'
+       WHERE id = $1`,
+      "UPDATE open_data_datasets SET formats = '[\"csv\"]'::jsonb WHERE id = $1",
+      "UPDATE open_data_datasets SET provenance = '{\"source\":{\"nested\":true}}'::jsonb WHERE id = $1",
+      "UPDATE open_data_datasets SET keywords = '[\"roads\",\"roads\"]'::jsonb WHERE id = $1",
+      "UPDATE open_data_datasets SET publisher = '' WHERE id = $1",
+      "UPDATE open_data_datasets SET publication_date = 'not-a-date' WHERE id = $1",
+    ];
+    for (const statement of invalidStatements) {
+      await expect(
+        withTenantTransaction(
+          test.built.pool,
+          { tenantId: test.alpha.tenantId, actorId: test.alpha.userId },
+          async (client) => {
+            await client.query(statement, [id]);
+          },
+        ),
+      ).rejects.toThrow();
+    }
+
+    const detail = await test.built.app.inject({
+      method: "GET",
+      url: `${DATASETS}/${id}`,
+      headers: auth(writerToken),
+    });
+    expect(detail.statusCode).toBe(200);
+    expect(detail.json()).toMatchObject({
+      keywords: ["roads", "transport"],
+      spatialCoverage: [-9.6, 41.0, -8.4, 41.3],
+      temporalCoverage: {
+        start: "2024-01-01T00:00:00.000Z",
+        end: "2025-12-31T23:59:59.999Z",
+      },
+      formats: ["geojson"],
+      provenance: { source: "Municipal GIS", method: "Extract" },
+      publisher: "Municipal Mapping Office",
+    });
   });
 
   it("enforces RLS without context and rejects cross-tenant relations", async () => {

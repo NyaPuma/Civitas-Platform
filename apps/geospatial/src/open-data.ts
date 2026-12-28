@@ -1,14 +1,18 @@
 import type { Pool, PoolClient } from "@civitas/db";
-import {
-  paginatedQuery,
-  withTenantTransaction,
-} from "@civitas/db";
+import { paginatedQuery, withTenantTransaction } from "@civitas/db";
 import {
   OPEN_DATA_DEFAULT_LIST_LIMIT,
   OPEN_DATA_MAX_LIST_LIMIT,
   OPEN_DATA_PUBLICATION_STATES,
+  openDataBboxSchema,
+  openDataCategoriesSchema,
   openDataDatasetInputSchema,
+  openDataDistributionFormatsSchema,
+  openDataKeywordsSchema,
+  openDataProvenanceSchema,
   openDataPropertyAllowlistSchema,
+  openDataTemporalCoverageSchema,
+  openDataDatasetUpdateSchema,
   type OpenDataDataset,
   type OpenDataDatasetInput,
   type OpenDataDatasetListResponse,
@@ -37,8 +41,12 @@ export interface OpenDataDatasetListQuery {
 }
 
 const DATASET_COLUMNS = `d.id, d.tenant_id, d.slug, d.title, d.description,
-  l.layer_id, d.licence, d.update_frequency, d.format, d.allowed_properties,
-  d.status, d.version, d.published_at, d.withdrawn_at, d.created_at, d.updated_at`;
+  d.keywords, d.categories, d.publisher, d.contact,
+  d.bbox_xmin, d.bbox_ymin, d.bbox_xmax, d.bbox_ymax,
+  d.temporal_start, d.temporal_end, l.layer_id, d.licence,
+  d.update_frequency, d.formats, d.format, d.publication_date,
+  d.modification_date, d.provenance, d.allowed_properties, d.status,
+  d.version, d.published_at, d.withdrawn_at, d.created_at, d.updated_at`;
 
 const DATASET_JOIN = `FROM open_data_datasets d
   JOIN open_data_dataset_layers l
@@ -50,10 +58,24 @@ interface OpenDataDatasetRow {
   slug: string;
   title: string;
   description: string | null;
+  keywords: unknown;
+  categories: unknown;
+  publisher: string | null;
+  contact: string | null;
+  bbox_xmin: number | null;
+  bbox_ymin: number | null;
+  bbox_xmax: number | null;
+  bbox_ymax: number | null;
+  temporal_start: Date | null;
+  temporal_end: Date | null;
   layer_id: string;
   licence: OpenDataDataset["licence"];
   update_frequency: OpenDataDataset["updateFrequency"];
+  formats: unknown;
   format: OpenDataDataset["format"];
+  publication_date: Date | null;
+  modification_date: Date | null;
+  provenance: unknown;
   allowed_properties: unknown;
   status: OpenDataPublicationState;
   version: number;
@@ -71,17 +93,53 @@ function iso(value: Date | null): string | null {
   return value?.toISOString() ?? null;
 }
 
+function jsonParameter(value: unknown): string | null {
+  return value === null || value === undefined ? null : JSON.stringify(value);
+}
+
 function mapDataset(row: OpenDataDatasetRow): OpenDataDataset {
+  const spatialCoverage =
+    row.bbox_xmin !== null &&
+    row.bbox_ymin !== null &&
+    row.bbox_xmax !== null &&
+    row.bbox_ymax !== null
+      ? openDataBboxSchema.parse([
+          row.bbox_xmin,
+          row.bbox_ymin,
+          row.bbox_xmax,
+          row.bbox_ymax,
+        ])
+      : null;
+  const temporalCoverage =
+    row.temporal_start !== null || row.temporal_end !== null
+      ? openDataTemporalCoverageSchema.parse({
+          start: iso(row.temporal_start),
+          end: iso(row.temporal_end),
+        })
+      : null;
   return {
     id: row.id,
     tenantId: row.tenant_id,
     slug: row.slug,
     title: row.title,
     description: row.description,
+    keywords: openDataKeywordsSchema.parse(row.keywords),
+    categories: openDataCategoriesSchema.parse(row.categories),
+    publisher: row.publisher,
+    contact: row.contact,
+    spatialCoverage,
+    temporalCoverage,
     layerId: row.layer_id,
     licence: row.licence,
     updateFrequency: row.update_frequency,
+    formats: openDataDistributionFormatsSchema.parse(row.formats),
     format: row.format,
+    publicationDate: iso(row.publication_date),
+    modificationDate: iso(row.modification_date),
+    provenance:
+      row.provenance === null
+        ? null
+        : openDataProvenanceSchema.parse(row.provenance),
     allowedProperties: openDataPropertyAllowlistSchema.parse(
       row.allowed_properties,
     ),
@@ -98,6 +156,18 @@ function assertExpectedVersion(expectedVersion: number): void {
   if (!Number.isInteger(expectedVersion) || expectedVersion < 1) {
     throw new BadRequestError("expectedVersion must be a positive integer");
   }
+}
+
+function normalizeFormats(input: Pick<OpenDataDatasetInput, "formats" | "format">): {
+  format: OpenDataDataset["format"];
+  formats: OpenDataDataset["formats"];
+} {
+  const formats = input.formats ?? (["geojson"] as OpenDataDataset["formats"]);
+  const format = input.format ?? formats[0]!;
+  if (format !== formats[0]) {
+    throw new BadRequestError("format must match the first formats entry");
+  }
+  return { format, formats };
 }
 
 async function selectDataset(
@@ -177,6 +247,9 @@ function rethrowWriteError(error: unknown): never {
   if (code === "23503") {
     throw new NotFoundError("Layer or dataset not found");
   }
+  if (code === "23514") {
+    throw new BadRequestError("Invalid open data dataset metadata");
+  }
   throw error;
 }
 
@@ -186,6 +259,7 @@ export async function createOpenDataDataset(
   input: OpenDataDatasetInput,
 ): Promise<OpenDataDataset> {
   const parsed = openDataDatasetInputSchema.parse(input);
+  const normalized = normalizeFormats(parsed);
   try {
     return await withTenantTransaction(
       pool,
@@ -195,19 +269,39 @@ export async function createOpenDataDataset(
         await assertLayerAvailable(client, context.tenantId, parsed.layerId);
         const inserted = await client.query<{ id: string }>(
           `INSERT INTO open_data_datasets
-             (tenant_id, slug, title, description, licence, update_frequency,
-              format, allowed_properties, created_by)
-           VALUES ($1, $2, $3, $4, $5, $6, $7, $8::jsonb, $9)
+             (tenant_id, slug, title, description, keywords, categories,
+              publisher, contact, bbox_xmin, bbox_ymin, bbox_xmax, bbox_ymax,
+              temporal_start, temporal_end, licence, update_frequency, formats,
+              format, publication_date, modification_date, provenance,
+              allowed_properties, created_by)
+           VALUES ($1, $2, $3, $4, $5::jsonb, $6::jsonb, $7, $8,
+                   $9, $10, $11, $12, $13, $14, $15, $16, $17::jsonb,
+                   $18, $19, COALESCE($20::timestamptz, now()), $21::jsonb,
+                   $22::jsonb, $23)
            RETURNING id`,
           [
             context.tenantId,
             parsed.slug,
             parsed.title,
             parsed.description ?? null,
+            jsonParameter(parsed.keywords),
+            jsonParameter(parsed.categories),
+            parsed.publisher,
+            parsed.contact,
+            parsed.spatialCoverage?.[0] ?? null,
+            parsed.spatialCoverage?.[1] ?? null,
+            parsed.spatialCoverage?.[2] ?? null,
+            parsed.spatialCoverage?.[3] ?? null,
+            parsed.temporalCoverage?.start ?? null,
+            parsed.temporalCoverage?.end ?? null,
             parsed.licence,
             parsed.updateFrequency,
-            parsed.format,
-            JSON.stringify(parsed.allowedProperties),
+            jsonParameter(normalized.formats),
+            normalized.format,
+            parsed.publicationDate,
+            parsed.modificationDate,
+            jsonParameter(parsed.provenance),
+            jsonParameter(parsed.allowedProperties),
             context.userId,
           ],
         );
@@ -234,9 +328,7 @@ export async function getStaffOpenDataDataset(
   datasetId: string,
 ): Promise<OpenDataDataset> {
   return withTenantTransaction(pool, tenantScope(context), async (client) =>
-    mapDataset(
-      await requireDataset(client, datasetId, context.tenantId),
-    ),
+    mapDataset(await requireDataset(client, datasetId, context.tenantId)),
   );
 }
 
@@ -263,7 +355,17 @@ export async function updateOpenDataDataset(
   expectedVersion: number,
 ): Promise<OpenDataDataset> {
   assertExpectedVersion(expectedVersion);
-  const parsed = openDataDatasetInputSchema.partial().parse(input);
+  const parsed = openDataDatasetUpdateSchema.parse(input);
+  const hasFormats = input.formats !== undefined;
+  const hasFormat = input.format !== undefined;
+  const normalized = hasFormats || hasFormat
+    ? normalizeFormats({
+        formats: hasFormats
+          ? parsed.formats
+          : [input.format!],
+        format: input.format,
+      })
+    : null;
   try {
     return await withTenantTransaction(
       pool,
@@ -280,7 +382,7 @@ export async function updateOpenDataDataset(
             "Open data dataset was modified by another request",
           );
         }
-        if (parsed.slug !== undefined && parsed.slug !== current.slug) {
+        if (input.slug !== undefined && parsed.slug !== current.slug) {
           throw new BadRequestError("Dataset slug is immutable");
         }
 
@@ -297,26 +399,63 @@ export async function updateOpenDataDataset(
 
         const sets: string[] = [];
         const values: unknown[] = [datasetId, context.tenantId, expectedVersion];
-        const fields = [
-          ["title", "title"],
-          ["description", "description"],
-          ["licence", "licence"],
-          ["updateFrequency", "update_frequency"],
-          ["format", "format"],
-        ] as const;
-        for (const [inputKey, column] of fields) {
-          const value = parsed[inputKey];
-          if (value !== undefined) {
-            sets.push(`${column} = $${values.length + 1}`);
-            values.push(value);
-          }
+        let hasChanges = nextLayerId !== current.layer_id;
+        const addValue = (column: string, value: unknown): void => {
+          sets.push(`${column} = $${values.length + 1}`);
+          values.push(value);
+          hasChanges = true;
+        };
+        const addJson = (column: string, value: unknown): void => {
+          sets.push(`${column} = $${values.length + 1}::jsonb`);
+          values.push(jsonParameter(value));
+          hasChanges = true;
+        };
+
+        if (input.title !== undefined) addValue("title", parsed.title);
+        if (input.description !== undefined) {
+          addValue("description", parsed.description ?? null);
         }
-        if (parsed.allowedProperties !== undefined) {
-          sets.push(`allowed_properties = $${values.length + 1}::jsonb`);
-          values.push(JSON.stringify(parsed.allowedProperties));
+        if (input.keywords !== undefined) {
+          addJson("keywords", parsed.keywords);
         }
-        if (sets.length === 0 && nextLayerId === current.layer_id) {
-          throw new ConflictError("No changes provided");
+        if (input.categories !== undefined) {
+          addJson("categories", parsed.categories);
+        }
+        if (input.publisher !== undefined) addValue("publisher", parsed.publisher);
+        if (input.contact !== undefined) addValue("contact", parsed.contact);
+        if (input.spatialCoverage !== undefined) {
+          addValue("bbox_xmin", parsed.spatialCoverage?.[0] ?? null);
+          addValue("bbox_ymin", parsed.spatialCoverage?.[1] ?? null);
+          addValue("bbox_xmax", parsed.spatialCoverage?.[2] ?? null);
+          addValue("bbox_ymax", parsed.spatialCoverage?.[3] ?? null);
+        }
+        if (input.temporalCoverage !== undefined) {
+          addValue("temporal_start", parsed.temporalCoverage?.start ?? null);
+          addValue("temporal_end", parsed.temporalCoverage?.end ?? null);
+        }
+        if (input.licence !== undefined) addValue("licence", parsed.licence);
+        if (input.updateFrequency !== undefined) {
+          addValue("update_frequency", parsed.updateFrequency);
+        }
+        if (normalized) {
+          addJson("formats", normalized.formats);
+          addValue("format", normalized.format);
+        }
+        if (input.publicationDate !== undefined) {
+          addValue("publication_date", parsed.publicationDate);
+        }
+        if (input.modificationDate !== undefined) {
+          addValue("modification_date", parsed.modificationDate);
+        }
+        if (input.provenance !== undefined) {
+          addJson("provenance", parsed.provenance);
+        }
+        if (input.allowedProperties !== undefined) {
+          addJson("allowed_properties", parsed.allowedProperties);
+        }
+        if (!hasChanges) throw new ConflictError("No changes provided");
+        if (input.modificationDate === undefined) {
+          sets.push("modification_date = now()");
         }
         sets.push("version = version + 1", "updated_at = now()");
         const updated = await client.query<{ id: string }>(
@@ -399,13 +538,16 @@ export async function transitionOpenDataDataset(
         const updated = await client.query<{ id: string }>(
           action === "publish"
             ? `UPDATE open_data_datasets
-               SET status = 'published', published_at = now(), withdrawn_at = NULL,
+               SET status = 'published', published_at = now(),
+                   publication_date = COALESCE(publication_date, now()),
+                   withdrawn_at = NULL, modification_date = now(),
                    version = version + 1, updated_at = now()
                WHERE id = $1 AND tenant_id = $2 AND version = $3
                RETURNING id`
             : `UPDATE open_data_datasets
                SET status = 'withdrawn', withdrawn_at = now(),
-                   version = version + 1, updated_at = now()
+                   modification_date = now(), version = version + 1,
+                   updated_at = now()
                WHERE id = $1 AND tenant_id = $2 AND version = $3
                RETURNING id`,
           [datasetId, context.tenantId, expectedVersion],
@@ -461,7 +603,7 @@ export async function listStaffOpenDataDatasets(
     if (query.q) {
       values.push(`%${query.q}%`);
       conditions.push(
-        `(d.title ILIKE $${values.length} OR d.description ILIKE $${values.length} OR d.slug ILIKE $${values.length})`,
+        `(d.title ILIKE $${values.length} OR d.description ILIKE $${values.length} OR d.slug ILIKE $${values.length} OR d.publisher ILIKE $${values.length})`,
       );
     }
     const where = conditions.join(" AND ");

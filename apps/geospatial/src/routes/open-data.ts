@@ -13,6 +13,7 @@ import {
   OPEN_DATA_DEFAULT_LIST_LIMIT,
   OPEN_DATA_MAX_LIST_LIMIT,
   openDataDatasetInputSchema,
+  openDataDatasetUpdateSchema,
   openDataPublicationStateSchema,
 } from "@civitas/contracts";
 import {
@@ -29,8 +30,7 @@ const idParamsSchema = z.object({ id: z.string().uuid() });
 const expectedVersionSchema = z.object({
   expectedVersion: z.number().int().positive(),
 });
-const updateDatasetSchema = openDataDatasetInputSchema
-  .partial()
+const updateDatasetSchema = openDataDatasetUpdateSchema
   .extend({ expectedVersion: z.number().int().positive() })
   .refine(
     (value) =>

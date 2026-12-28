@@ -10,6 +10,7 @@ import {
   openDataDatasetInputSchema,
   openDataDatasetListResponseSchema,
   openDataDatasetSchema,
+  openDataDatasetUpdateSchema,
   openDataExportJobSchema,
   openDataFeatureQuerySchema,
   openDataPublicDatasetSchema,
@@ -31,9 +32,22 @@ const input = {
   title: "Road network",
   description: "Public road geometries",
   layerId,
+  keywords: ["roads", "transport"],
+  categories: ["transport", "reference"],
+  publisher: "Municipal Mapping Office",
+  contact: "open-data@example.pt",
+  spatialCoverage: [-9.6, 41.0, -8.4, 41.3],
+  temporalCoverage: {
+    start: "2024-01-01T00:00:00.000Z",
+    end: "2025-12-31T23:59:59.999Z",
+  },
   licence: "CC-BY-4.0",
   updateFrequency: "weekly",
+  formats: ["geojson"],
   format: "geojson",
+  publicationDate: "2026-01-15T10:00:00.000Z",
+  modificationDate: "2026-02-01T10:00:00.000Z",
+  provenance: { source: "Municipal GIS", method: "Extract" },
   allowedProperties: ["name", "length_m"],
 };
 
@@ -107,6 +121,148 @@ describe("open-data contracts", () => {
     }
   });
 
+  it("validates the complete catalogue metadata and coverage model", () => {
+    const parsed = openDataDatasetInputSchema.parse(input);
+    expect(parsed).toMatchObject({
+      keywords: ["roads", "transport"],
+      categories: ["transport", "reference"],
+      publisher: "Municipal Mapping Office",
+      contact: "open-data@example.pt",
+      spatialCoverage: [-9.6, 41.0, -8.4, 41.3],
+      temporalCoverage: {
+        start: "2024-01-01T00:00:00.000Z",
+        end: "2025-12-31T23:59:59.999Z",
+      },
+      formats: ["geojson"],
+      publicationDate: "2026-01-15T10:00:00.000Z",
+      modificationDate: "2026-02-01T10:00:00.000Z",
+      provenance: { source: "Municipal GIS", method: "Extract" },
+    });
+
+    expect(openDataDatasetUpdateSchema.parse({ title: "Changed" })).toEqual({
+      title: "Changed",
+    });
+
+    for (const keywords of [
+      [""],
+      ["roads", "roads"],
+      ["x".repeat(101)],
+      Array.from({ length: 51 }, (_, index) => `keyword_${index}`),
+      [42],
+    ]) {
+      expect(
+        openDataDatasetInputSchema.safeParse({ ...input, keywords }).success,
+      ).toBe(false);
+    }
+    for (const categories of [
+      [" "],
+      ["x".repeat(101)],
+      Array.from({ length: 51 }, (_, index) => `category_${index}`),
+      [null],
+    ]) {
+      expect(
+        openDataDatasetInputSchema.safeParse({ ...input, categories }).success,
+      ).toBe(false);
+    }
+    for (const publisher of ["", " ", "x".repeat(201), 42]) {
+      expect(
+        openDataDatasetInputSchema.safeParse({ ...input, publisher }).success,
+      ).toBe(false);
+    }
+    for (const contact of ["", " ", "x".repeat(321), false]) {
+      expect(
+        openDataDatasetInputSchema.safeParse({ ...input, contact }).success,
+      ).toBe(false);
+    }
+
+    for (const spatialCoverage of [
+      [-181, 41, -8, 42],
+      [0, -91, 1, 1],
+      [0, 0, 181, 1],
+      [0, 0, 1, 91],
+      [2, 0, 1, 1],
+      [0, 2, 1, 1],
+      [0, 0, 1],
+      [0, 0, Number.NaN, 1],
+      [0, 0, Number.POSITIVE_INFINITY, 1],
+    ]) {
+      expect(
+        openDataDatasetInputSchema.safeParse({ ...input, spatialCoverage })
+          .success,
+      ).toBe(false);
+    }
+    for (const temporalCoverage of [
+      {
+        start: "2026-01-02T00:00:00.000Z",
+        end: "2026-01-01T00:00:00.000Z",
+      },
+      { start: "not-a-date", end: "2026-01-01T00:00:00.000Z" },
+      { start: "2026-01-01T00:00:00.000Z" },
+      { start: 42, end: "2026-01-01T00:00:00.000Z" },
+    ]) {
+      expect(
+        openDataDatasetInputSchema.safeParse({ ...input, temporalCoverage })
+          .success,
+      ).toBe(false);
+    }
+    expect(
+      openDataDatasetInputSchema.safeParse({
+        ...input,
+        temporalCoverage: { start: "2026-01-01T00:00:00.000Z", end: null },
+      }).success,
+    ).toBe(true);
+
+    for (const field of ["publicationDate", "modificationDate"] as const) {
+      expect(
+        openDataDatasetInputSchema.safeParse({
+          ...input,
+          [field]: "not-a-date",
+        }).success,
+      ).toBe(false);
+      expect(
+        openDataDatasetInputSchema.safeParse({ ...input, [field]: null })
+          .success,
+      ).toBe(true);
+    }
+
+    expect(
+      openDataDatasetInputSchema.safeParse({
+        ...input,
+        provenance: "Extracted from the municipal GIS",
+      }).success,
+    ).toBe(true);
+    for (const provenance of [
+      "",
+      {},
+      { source: { nested: true } },
+      { source: "x".repeat(2001) },
+      Object.fromEntries(
+        Array.from({ length: 21 }, (_, index) => [`key_${index}`, "value"]),
+      ),
+    ]) {
+      expect(
+        openDataDatasetInputSchema.safeParse({ ...input, provenance }).success,
+      ).toBe(false);
+    }
+
+    for (const formats of [
+      [],
+      ["csv"],
+      ["geojson", "geojson"],
+      Array.from({ length: 11 }, () => "geojson"),
+    ]) {
+      expect(
+        openDataDatasetInputSchema.safeParse({ ...input, formats }).success,
+      ).toBe(false);
+    }
+    const withoutFormats = Object.fromEntries(
+      Object.entries(input).filter(([key]) => key !== "formats"),
+    );
+    expect(openDataDatasetInputSchema.parse(withoutFormats).formats).toEqual([
+      "geojson",
+    ]);
+  });
+
   it("models tenant ownership, publication state and bounded list metadata", () => {
     expect(openDataDatasetSchema.parse(dataset)).toMatchObject({
       id: datasetId,
@@ -149,7 +305,20 @@ describe("open-data contracts", () => {
       title: "Road network",
       licence: "CC-BY-4.0",
       format: "geojson",
+      formats: ["geojson"],
+      keywords: ["roads", "transport"],
+      categories: ["transport", "reference"],
+      publisher: "Municipal Mapping Office",
+      spatialCoverage: [-9.6, 41.0, -8.4, 41.3],
+      temporalCoverage: {
+        start: "2024-01-01T00:00:00.000Z",
+        end: "2025-12-31T23:59:59.999Z",
+      },
+      publicationDate: "2026-01-15T10:00:00.000Z",
+      modificationDate: "2026-02-01T10:00:00.000Z",
     });
+    expect(publicDataset).not.toHaveProperty("contact");
+    expect(publicDataset).not.toHaveProperty("provenance");
     expect(publicDataset).not.toHaveProperty("tenantId");
     expect(publicDataset).not.toHaveProperty("layerId");
     expect(publicDataset).not.toHaveProperty("allowedProperties");
