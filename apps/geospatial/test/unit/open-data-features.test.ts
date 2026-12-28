@@ -74,7 +74,7 @@ describe("OGC GeoJSON representations", () => {
   it("builds a feature collection with bounded pagination links", () => {
     const page = buildOgcItemsPage({
       features: [feature],
-      total: 5,
+      hasMore: true,
       limit: 2,
       offset: 2,
       selfUrl: "https://alpha.test/public/open-data/ogc/collections/roads/items?limit=2&offset=2",
@@ -85,7 +85,9 @@ describe("OGC GeoJSON representations", () => {
     });
     expect(page.type).toBe("FeatureCollection");
     expect(page.features).toHaveLength(1);
-    expect(page.numberMatched).toBe(5);
+    // numberMatched is omitted: the unbounded COUNT(*) query is removed and
+    // only the bounded numberReturned plus navigation links are retained.
+    expect(page).not.toHaveProperty("numberMatched");
     expect(page.numberReturned).toBe(1);
     expect(page.timeStamp).toBe("2026-02-01T10:00:00.000Z");
     const rels = page.links.map((link) => link.rel);
@@ -104,7 +106,7 @@ describe("OGC GeoJSON representations", () => {
   it("omits next on the last page and prev on the first page", () => {
     const first = buildOgcItemsPage({
       features: [feature],
-      total: 3,
+      hasMore: true,
       limit: 2,
       offset: 0,
       selfUrl: "https://alpha.test/items?limit=2&offset=0",
@@ -117,7 +119,7 @@ describe("OGC GeoJSON representations", () => {
 
     const last = buildOgcItemsPage({
       features: [feature],
-      total: 3,
+      hasMore: false,
       limit: 2,
       offset: 2,
       selfUrl: "https://alpha.test/items?limit=2&offset=2",

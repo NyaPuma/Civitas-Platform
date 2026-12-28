@@ -37,6 +37,8 @@ const links = {
 describe("DCAT-AP 3.0.1 dataset JSON-LD", () => {
   it("maps public metadata to DCAT dataset fields", () => {
     const dcat = buildDcatDataset(dataset, links) as Record<string, unknown>;
+    // The standalone dataset node is processable JSON-LD on its own.
+    expect(dcat["@context"]).toBe(DCAT_AP_3_0_1_CONTEXT);
     expect(dcat["@type"]).toBe("dcat:Dataset");
     expect(dcat["@id"]).toBe(links.datasetUrl);
     expect(dcat["dct:title"]).toBe("Road network");

@@ -313,6 +313,70 @@ describe.skipIf(!integrationEnabled)("public open data catalogue", () => {
       expect(response.statusCode).toBe(200);
       expect((response.json() as { items: unknown[] }).items).toHaveLength(1);
     });
+
+    it("keeps links and cache keys consistent across proxy/direct and http/https", async () => {
+      await publishedDataset(test.alpha, writerToken, "roads");
+      const url = `${PUBLIC}/ogc/collections/road-network`;
+      const linkHrefs = (body: unknown) =>
+        (body as { links: Array<{ href: string }> }).links.map(
+          (link) => link.href,
+        );
+
+      // Proxied https request: the raw Host is the internal proxy, the
+      // resolved host/protocol are alpha.test/https.
+      const proxied = await test.built.app.inject({
+        method: "GET",
+        url,
+        headers: {
+          host: "proxy.internal",
+          "x-forwarded-host": "alpha.test",
+          "x-forwarded-proto": "https",
+        },
+      });
+      expect(proxied.statusCode).toBe(200);
+      for (const href of linkHrefs(proxied.json())) {
+        // Links are built from the resolved host/protocol, never the raw
+        // proxy Host header.
+        expect(href).toMatch(/^https:\/\/alpha\.test\//);
+        expect(href).not.toContain("proxy.internal");
+      }
+
+      // A later direct http request must not receive the proxied cached body:
+      // protocol is part of the cache key and of the links.
+      const direct = await test.built.app.inject({
+        method: "GET",
+        url,
+        headers: { host: "alpha.test" },
+      });
+      expect(direct.statusCode).toBe(200);
+      const directSerialized = JSON.stringify(direct.json());
+      expect(directSerialized).not.toContain("proxy.internal");
+      expect(directSerialized).not.toContain("https://");
+      for (const href of linkHrefs(direct.json())) {
+        expect(href).toMatch(/^http:\/\/alpha\.test\//);
+      }
+
+      // The proxied https representation is still served with https links
+      // from its own protocol-qualified cache entry.
+      const proxiedAgain = await test.built.app.inject({
+        method: "GET",
+        url,
+        headers: {
+          host: "proxy.internal",
+          "x-forwarded-host": "alpha.test",
+          "x-forwarded-proto": "https",
+        },
+      });
+      expect(proxiedAgain.statusCode).toBe(200);
+      for (const href of linkHrefs(proxiedAgain.json())) {
+        expect(href).toMatch(/^https:\/\/alpha\.test\//);
+      }
+
+      // Cache keys are protocol-qualified in Redis.
+      const keys = await redis.keys("odc:*");
+      expect(keys.some((key) => key.includes(":https:"))).toBe(true);
+      expect(keys.some((key) => key.includes(":http:"))).toBe(true);
+    });
   });
 
   describe("published-only dataset discovery", () => {
@@ -584,7 +648,34 @@ describe.skipIf(!integrationEnabled)("public open data catalogue", () => {
       const rels = (landing.json() as { links: Array<{ rel: string }> }).links.map(
         (link) => link.rel,
       );
-      expect(rels).toEqual(expect.arrayContaining(["self", "conformance", "data"]));
+      expect(rels).toEqual(
+        expect.arrayContaining(["self", "conformance", "data", "service-doc"]),
+      );
+      // No OpenAPI service-desc link and no OpenAPI conformance class.
+      expect(rels).not.toContain("service-desc");
+
+      const apiDefinition = await test.built.app.inject({
+        method: "GET",
+        url: `${PUBLIC}/ogc/api`,
+        headers: alphaHost,
+      });
+      expect(apiDefinition.statusCode).toBe(200);
+      expect(apiDefinition.headers["content-type"]).toContain(
+        "application/json",
+      );
+      const definition = apiDefinition.json() as {
+        baseUrl: string;
+        resources: Array<{ path: string; parameters?: string[] }>;
+      };
+      expect(definition.baseUrl).toBe(
+        "http://alpha.test/public/open-data/ogc",
+      );
+      const items = definition.resources.find((resource) =>
+        resource.path.includes("items"),
+      );
+      expect(items?.parameters).toEqual(
+        expect.arrayContaining(["bbox", "datetime", "limit", "offset"]),
+      );
 
       const conformance = await test.built.app.inject({
         method: "GET",
@@ -716,12 +807,12 @@ describe.skipIf(!integrationEnabled)("public open data catalogue", () => {
           properties: Record<string, unknown>;
           geometry: { coordinates: [number, number] };
         }>;
-        numberMatched: number;
         numberReturned: number;
         links: Array<{ rel: string; href: string }>;
       };
       expect(collection.type).toBe("FeatureCollection");
-      expect(collection.numberMatched).toBe(2);
+      // numberMatched is omitted: the unbounded COUNT(*) query is removed.
+      expect(collection).not.toHaveProperty("numberMatched");
       expect(collection.numberReturned).toBe(2);
       const ids = collection.features.map((feature) => feature.id);
       // Historical and running imports never leak; source ids are preferred,
@@ -845,12 +936,11 @@ describe.skipIf(!integrationEnabled)("public open data catalogue", () => {
       expect(page1.statusCode).toBe(200);
       const page1Body = page1.json() as {
         features: unknown[];
-        numberMatched: number;
         numberReturned: number;
         links: Array<{ rel: string; href: string }>;
       };
       expect(page1Body.features).toHaveLength(2);
-      expect(page1Body.numberMatched).toBe(3);
+      expect(page1Body).not.toHaveProperty("numberMatched");
       expect(page1Body.numberReturned).toBe(2);
       expect(page1Body.links.map((link) => link.rel)).toContain("next");
       expect(page1Body.links.map((link) => link.rel)).not.toContain("prev");
@@ -874,7 +964,7 @@ describe.skipIf(!integrationEnabled)("public open data catalogue", () => {
         `${PUBLIC}/ogc/collections/road-network/items?bbox=0,0,1,1`,
       );
       expect((bboxMiss.json() as { features: unknown[] }).features).toHaveLength(0);
-      expect((bboxMiss.json() as { numberMatched: number }).numberMatched).toBe(0);
+      expect((bboxMiss.json() as { numberReturned: number }).numberReturned).toBe(0);
 
       for (const invalid of [
         `${PUBLIC}/ogc/collections/road-network/items?bbox=not-a-bbox`,
@@ -884,6 +974,62 @@ describe.skipIf(!integrationEnabled)("public open data catalogue", () => {
         `${PUBLIC}/ogc/collections/road-network/items?offset=-1`,
       ]) {
         expect((await get(invalid)).statusCode, invalid).toBe(400);
+      }
+    });
+
+    it("validates datetime and applies the Core match-all rule without temporal geometry", async () => {
+      const { layerId } = await publishedDataset(
+        test.alpha,
+        writerToken,
+        "roads",
+      );
+      const importId = await seedImport(test.alpha, layerId);
+      await seedFeature(test.alpha, layerId, importId, [-8.6, 41.1], { name: "A" }, "f1");
+      await seedFeature(test.alpha, layerId, importId, [-8.7, 41.2], { name: "B" }, "f2");
+
+      const get = (query: string) =>
+        test.built.app.inject({
+          method: "GET",
+          url: `${PUBLIC}/ogc/collections/road-network/items?${query}`,
+          headers: alphaHost,
+        });
+
+      // layer_features has no temporal geometry, so every feature matches all
+      // valid datetime expressions (Core match-all rule); imported_at is
+      // deliberately not used as temporal geometry.
+      for (const datetime of [
+        "2024-06-01",
+        "2024-06-01T10:00:00Z",
+        "2024-01-01/2024-12-31",
+        "2024-01-01/",
+        "/2024-12-31",
+      ]) {
+        const response = await get(
+          `datetime=${encodeURIComponent(datetime)}`,
+        );
+        expect(response.statusCode, datetime).toBe(200);
+        const body = response.json() as {
+          features: unknown[];
+          links: Array<{ rel: string; href: string }>;
+        };
+        expect(body.features).toHaveLength(2);
+        // The datetime parameter is preserved in pagination/navigation links.
+        const self = body.links.find((link) => link.rel === "self");
+        expect(self?.href).toContain("datetime=");
+      }
+
+      for (const invalid of [
+        "not-a-date",
+        "2024-13-01",
+        "2024-02-30",
+        "2024-01-01/2023-01-01",
+        "/",
+        "2024-01-01/2024-02-01/2024-03-01",
+      ]) {
+        const response = await get(
+          `datetime=${encodeURIComponent(invalid)}`,
+        );
+        expect(response.statusCode, invalid).toBe(400);
       }
     });
 
@@ -1350,6 +1496,8 @@ describe.skipIf(!integrationEnabled)("public open data catalogue", () => {
       expect(dataset.statusCode).toBe(200);
       expect(dataset.headers["content-type"]).toContain("application/ld+json");
       const datasetBody = dataset.json() as Record<string, unknown>;
+      // The standalone dataset node is processable JSON-LD on its own.
+      expect(datasetBody["@context"]).toContain("DCAT-AP/releases/3.0.1");
       expect(datasetBody["@type"]).toBe("dcat:Dataset");
       expect(datasetBody["dct:license"]).toBe(
         "https://creativecommons.org/licenses/by/4.0/",

@@ -332,12 +332,69 @@ export type OpenDataPublicListQuery = z.infer<
   typeof openDataPublicListQuerySchema
 >;
 
+const RFC3339_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+const RFC3339_DATETIME_PATTERN =
+  /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})$/;
+
+function isValidRfc3339(value: string): boolean {
+  if (RFC3339_DATE_PATTERN.test(value)) {
+    // Reject impossible calendar dates such as 2024-02-30 or 2024-13-01.
+    const parsed = Date.parse(`${value}T00:00:00Z`);
+    return (
+      !Number.isNaN(parsed) &&
+      new Date(parsed).toISOString().slice(0, 10) === value
+    );
+  }
+  if (RFC3339_DATETIME_PATTERN.test(value)) {
+    return !Number.isNaN(Date.parse(value));
+  }
+  return false;
+}
+
+function toInstant(value: string, endOfDay: boolean): number {
+  const iso =
+    value.length === 10 ? `${value}T${endOfDay ? "23:59:59" : "00:00:00"}Z` : value;
+  return Date.parse(iso);
+}
+
+/**
+ * OGC API datetime parameter: an RFC 3339 instant (date or date-time) or an
+ * interval `start/end` where either end may be empty (open interval).
+ */
+export function isValidOgcDatetime(value: string): boolean {
+  if (value.includes("/")) {
+    const parts = value.split("/");
+    if (parts.length !== 2) return false;
+    const [start, end] = parts;
+    if (!start && !end) return false;
+    if (start && !isValidRfc3339(start)) return false;
+    if (end && !isValidRfc3339(end)) return false;
+    if (start && end) {
+      const startMs = toInstant(start, false);
+      const endMs = toInstant(end, true);
+      if (Number.isNaN(startMs) || Number.isNaN(endMs) || startMs > endMs) {
+        return false;
+      }
+    }
+    return true;
+  }
+  return isValidRfc3339(value);
+}
+
+export const openDataDatetimeSchema = z
+  .string()
+  .max(100)
+  .refine(isValidOgcDatetime, { message: "Invalid datetime" });
+export type OpenDataDatetime = z.infer<typeof openDataDatetimeSchema>;
+
 /**
  * OGC API - Features style collection items query. `bbox` uses the CRS84
- * comma-separated form `minLon,minLat,maxLon,maxLat` (WGS84 lon/lat order).
+ * comma-separated form `minLon,minLat,maxLon,maxLat` (WGS84 lon/lat order);
+ * `datetime` follows the OGC Core datetime parameter semantics.
  */
 export const openDataPublicItemsQuerySchema = z.object({
   bbox: bboxSchema.optional(),
+  datetime: openDataDatetimeSchema.optional(),
   limit: z.coerce.number().int().min(1).max(OPEN_DATA_MAX_LIST_LIMIT).default(
     OPEN_DATA_DEFAULT_LIST_LIMIT,
   ),

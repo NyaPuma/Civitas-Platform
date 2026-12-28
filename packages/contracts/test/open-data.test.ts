@@ -16,6 +16,7 @@ import {
   openDataExportJobSchema,
   openDataFeatureQuerySchema,
   openDataPublicDatasetSchema,
+  openDataDatetimeSchema,
   openDataPublicItemsQuerySchema,
   openDataPublicListQuerySchema,
 } from "../src/index.ts";
@@ -474,5 +475,37 @@ describe("public catalogue query contracts", () => {
     expect(openDataPublicItemsQuerySchema.safeParse({ offset: -1 }).success).toBe(
       false,
     );
+  });
+
+  it("validates the OGC datetime parameter", () => {
+    for (const datetime of [
+      "2024-06-01",
+      "2024-06-01T10:00:00Z",
+      "2024-06-01T10:00:00+02:00",
+      "2024-01-01/2024-12-31",
+      "2024-01-01T00:00:00Z/2024-12-31T23:59:59Z",
+      "2024-01-01/",
+      "/2024-12-31",
+    ]) {
+      expect(openDataDatetimeSchema.safeParse(datetime).success).toBe(true);
+      expect(
+        openDataPublicItemsQuerySchema.safeParse({ datetime }).success,
+      ).toBe(true);
+    }
+    for (const datetime of [
+      "not-a-date",
+      "2024-13-01",
+      "2024-02-30",
+      "2024-01-01T25:00:00Z",
+      "2024-01-01/2023-01-01",
+      "/",
+      "2024-01-01/2024-02-01/2024-03-01",
+      "2024-01-01T10:00:00",
+    ]) {
+      expect(openDataDatetimeSchema.safeParse(datetime).success).toBe(false);
+      expect(
+        openDataPublicItemsQuerySchema.safeParse({ datetime }).success,
+      ).toBe(false);
+    }
   });
 });

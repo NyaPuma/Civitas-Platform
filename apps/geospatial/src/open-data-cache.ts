@@ -51,6 +51,11 @@ export interface OpenDataCacheKeyInput {
   tenantId: string;
   /** Normalized request host: responses embed host-based links. */
   host: string;
+  /**
+   * Request protocol used to build response links (http/https). Part of the
+   * key so protocol-specific bodies never share cache entries.
+   */
+  protocol: string;
   resource: string;
   datasetSlug?: string;
   /** Dataset version: changes on publish, update and withdraw. */
@@ -70,6 +75,7 @@ export function openDataCacheKey(input: OpenDataCacheKeyInput): string {
     "odc:http:v1",
     input.tenantId,
     input.host,
+    input.protocol,
     input.resource,
     input.datasetSlug ?? "-",
     input.datasetVersion ?? "-",

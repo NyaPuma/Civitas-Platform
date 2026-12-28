@@ -124,7 +124,56 @@ export function buildOgcLanding(baseUrl: string): { links: OgcLink[] } {
         href: `${baseUrl}/ogc/collections`,
         type: JSON_TYPE,
       },
+      {
+        // Core requires an API definition link. A minimal API definition is
+        // published and linked as service-doc; OpenAPI conformance
+        // (ogcapi-features-1 conf/oas30) is NOT claimed.
+        rel: "service-doc",
+        href: `${baseUrl}/ogc/api`,
+        type: JSON_TYPE,
+        title: "API definition",
+      },
     ],
+  };
+}
+
+/**
+ * Minimal API definition resource linked from the landing page with
+ * rel=service-doc. It intentionally does not claim OpenAPI conformance.
+ */
+export function buildOgcApiDefinition(
+  baseUrl: string,
+): Record<string, unknown> {
+  return {
+    title:
+      "Public open data catalogue OGC API - Features Core-shaped interface",
+    baseUrl: `${baseUrl}/ogc`,
+    resources: [
+      {
+        path: "/conformance",
+        rel: "conformance",
+        description: "Conformance declaration",
+      },
+      {
+        path: "/collections",
+        rel: "data",
+        description: "Published dataset collections",
+      },
+      {
+        path: "/collections/{collectionId}",
+        description: "Collection metadata",
+      },
+      {
+        path: "/collections/{collectionId}/items",
+        description: "GeoJSON features (WGS84 lon/lat)",
+        parameters: ["bbox", "datetime", "limit", "offset"],
+      },
+      {
+        path: "/collections/{collectionId}/items/{featureId}",
+        description: "Individual feature",
+      },
+    ],
+    note: "Minimal API definition linked with rel=service-doc; no OpenAPI conformance class is declared.",
   };
 }
 
@@ -256,8 +305,14 @@ export function registerOpenDataPublicRoutes(
     }
   }
 
-  function publicBaseUrl(request: FastifyRequest): string {
-    const host = request.headers.host ?? "localhost";
+  /**
+   * Base URL for response links, built from the SAME resolved host and
+   * request protocol that are part of every cache key. This prevents
+   * same-tenant cache poisoning: a proxied request (raw Host proxy.internal +
+   * X-Forwarded-Host alpha.test) and a direct request can never share a cache
+   * entry with different link bodies.
+   */
+  function publicBaseUrl(request: FastifyRequest, host: string): string {
     return `${request.protocol}://${host}/public/open-data`;
   }
 
@@ -382,6 +437,7 @@ export function registerOpenDataPublicRoutes(
         cacheKey: openDataCacheKey({
           tenantId: tenant.tenantId,
           host,
+          protocol: request.protocol,
           resource: "datasets",
           datasetVersion: stamp.version,
           query: {
@@ -426,6 +482,7 @@ export function registerOpenDataPublicRoutes(
         cacheKey: openDataCacheKey({
           tenantId: tenant.tenantId,
           host,
+          protocol: request.protocol,
           resource: "dataset",
           datasetSlug: slug,
           datasetVersion: source.datasetVersion,
@@ -445,11 +502,12 @@ export function registerOpenDataPublicRoutes(
     handle(async (request, reply) => {
       const { tenant, host } = await resolveActiveTenant(request);
       await enforcePublicQuota(request, tenant.tenantId);
-      const baseUrl = publicBaseUrl(request);
+      const baseUrl = publicBaseUrl(request, host);
       await serve(request, reply, {
         cacheKey: openDataCacheKey({
           tenantId: tenant.tenantId,
           host,
+          protocol: request.protocol,
           resource: "ogc:landing",
         }),
         load: async () => ({
@@ -470,11 +528,34 @@ export function registerOpenDataPublicRoutes(
         cacheKey: openDataCacheKey({
           tenantId: tenant.tenantId,
           host,
+          protocol: request.protocol,
           resource: "ogc:conformance",
         }),
         load: async () => ({
           contentType: JSON_TYPE,
           body: buildOgcConformance(),
+          lastModified: null,
+        }),
+      });
+    }),
+  );
+
+  app.get(
+    "/public/open-data/ogc/api",
+    handle(async (request, reply) => {
+      const { tenant, host } = await resolveActiveTenant(request);
+      await enforcePublicQuota(request, tenant.tenantId);
+      const baseUrl = publicBaseUrl(request, host);
+      await serve(request, reply, {
+        cacheKey: openDataCacheKey({
+          tenantId: tenant.tenantId,
+          host,
+          protocol: request.protocol,
+          resource: "ogc:api",
+        }),
+        load: async () => ({
+          contentType: JSON_TYPE,
+          body: buildOgcApiDefinition(baseUrl),
           lastModified: null,
         }),
       });
@@ -492,12 +573,13 @@ export function registerOpenDataPublicRoutes(
       // query parameters are not honoured. Tenants above the cap receive a
       // documented bounded error instead of an unbounded representation.
       const stamp = await getPublicCatalogStamp(deps.pool, tenant.tenantId);
-      const baseUrl = publicBaseUrl(request);
+      const baseUrl = publicBaseUrl(request, host);
       const collectionsBase = `${baseUrl}/ogc/collections`;
       await serve(request, reply, {
         cacheKey: openDataCacheKey({
           tenantId: tenant.tenantId,
           host,
+          protocol: request.protocol,
           resource: "ogc:collections",
           datasetVersion: stamp.version,
         }),
@@ -542,11 +624,12 @@ export function registerOpenDataPublicRoutes(
         collectionId,
       );
       if (!source) throw new NotFoundError("Collection not found");
-      const baseUrl = publicBaseUrl(request);
+      const baseUrl = publicBaseUrl(request, host);
       await serve(request, reply, {
         cacheKey: openDataCacheKey({
           tenantId: tenant.tenantId,
           host,
+          protocol: request.protocol,
           resource: "ogc:collection",
           datasetSlug: collectionId,
           datasetVersion: source.datasetVersion,
@@ -579,11 +662,12 @@ export function registerOpenDataPublicRoutes(
         collectionId,
       );
       if (!source) throw new NotFoundError("Collection not found");
-      const baseUrl = publicBaseUrl(request);
+      const baseUrl = publicBaseUrl(request, host);
       const itemsBase = `${baseUrl}/ogc/collections/${collectionId}/items`;
       const pageUrl = (offset: number) => {
         const params = new URLSearchParams();
         if (query.bbox) params.set("bbox", query.bbox.join(","));
+        if (query.datetime) params.set("datetime", query.datetime);
         params.set("limit", String(query.limit));
         params.set("offset", String(offset));
         return `${itemsBase}?${params.toString()}`;
@@ -592,12 +676,14 @@ export function registerOpenDataPublicRoutes(
       const cacheKey = openDataCacheKey({
         tenantId: tenant.tenantId,
         host,
+        protocol: request.protocol,
         resource: "ogc:items",
         datasetSlug: collectionId,
         datasetVersion: source.datasetVersion,
         layerVersion: source.layerVersion,
         query: {
           bbox: query.bbox,
+          datetime: query.datetime,
           limit: query.limit,
           offset: query.offset,
         },
@@ -611,6 +697,11 @@ export function registerOpenDataPublicRoutes(
         etag: etagForBody(cacheKey),
         freshTimeStamp: true,
         load: async () => {
+          // OGC Core datetime semantics: layer_features has no temporal
+          // geometry, so every feature matches all valid datetime expressions
+          // (Core match-all rule). imported_at is deliberately NOT used as
+          // temporal geometry. The datetime parameter is validated by the
+          // query schema, preserved in pagination links and the cache key.
           const result = await listPublicCollectionItems(
             deps.pool,
             tenant.tenantId,
@@ -621,7 +712,7 @@ export function registerOpenDataPublicRoutes(
             contentType: GEOJSON_TYPE,
             body: buildOgcItemsPage({
               features: result.features,
-              total: result.total,
+              hasMore: result.hasMore,
               limit: query.limit,
               offset: query.offset,
               selfUrl: pageUrl(query.offset),
@@ -650,13 +741,14 @@ export function registerOpenDataPublicRoutes(
         collectionId,
       );
       if (!source) throw new NotFoundError("Collection not found");
-      const baseUrl = publicBaseUrl(request);
+      const baseUrl = publicBaseUrl(request, host);
       const itemsBase = `${baseUrl}/ogc/collections/${collectionId}/items`;
       const lastModified = lastModifiedOf(source);
       await serve(request, reply, {
         cacheKey: openDataCacheKey({
           tenantId: tenant.tenantId,
           host,
+          protocol: request.protocol,
           resource: "ogc:feature",
           datasetSlug: collectionId,
           datasetVersion: source.datasetVersion,
@@ -708,12 +800,13 @@ export function registerOpenDataPublicRoutes(
       // parameters are not honoured. Tenants above the cap receive a
       // documented bounded error instead of an unbounded representation.
       const stamp = await getPublicCatalogStamp(deps.pool, tenant.tenantId);
-      const baseUrl = publicBaseUrl(request);
+      const baseUrl = publicBaseUrl(request, host);
       const publisherName = tenant.name ?? tenant.slug ?? "Open data";
       await serve(request, reply, {
         cacheKey: openDataCacheKey({
           tenantId: tenant.tenantId,
           host,
+          protocol: request.protocol,
           resource: "dcat:catalog",
           datasetVersion: stamp.version,
         }),
@@ -753,11 +846,12 @@ export function registerOpenDataPublicRoutes(
         slug,
       );
       if (!source) throw new NotFoundError("Open data dataset not found");
-      const baseUrl = publicBaseUrl(request);
+      const baseUrl = publicBaseUrl(request, host);
       await serve(request, reply, {
         cacheKey: openDataCacheKey({
           tenantId: tenant.tenantId,
           host,
+          protocol: request.protocol,
           resource: "dcat:dataset",
           datasetSlug: slug,
           datasetVersion: source.datasetVersion,

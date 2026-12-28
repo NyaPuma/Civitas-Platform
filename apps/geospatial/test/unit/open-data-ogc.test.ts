@@ -6,6 +6,7 @@ import {
 } from "@civitas/contracts";
 import {
   OGC_CONFORMANCE_CLASSES,
+  buildOgcApiDefinition,
   buildOgcCollectionMetadata,
   buildOgcConformance,
   buildOgcLanding,
@@ -54,13 +55,36 @@ describe("OGC API - Features Core-shaped resources", () => {
     expect(rels).toContain("self");
     expect(rels).toContain("conformance");
     expect(rels).toContain("data");
+    // Core requires an API definition link; a minimal service-doc resource is
+    // published, while OpenAPI conformance (service-desc) is not claimed.
+    expect(rels).toContain("service-doc");
+    expect(rels).not.toContain("service-desc");
     for (const link of landing.links) {
       expect(link.href).toMatch(
         /^https:\/\/alpha\.test\/public\/open-data\/ogc/,
       );
     }
-    // No service-desc/OpenAPI link: no OpenAPI document is published.
-    expect(rels).not.toContain("service-desc");
+  });
+
+  it("builds a minimal API definition without claiming OpenAPI conformance", () => {
+    const definition = buildOgcApiDefinition(
+      "https://alpha.test/public/open-data",
+    ) as Record<string, unknown>;
+    expect(definition.baseUrl).toBe(
+      "https://alpha.test/public/open-data/ogc",
+    );
+    const resources = definition.resources as Array<Record<string, unknown>>;
+    const items = resources.find((resource) =>
+      String(resource.path).includes("items"),
+    );
+    expect(items).toBeDefined();
+    expect(items!.parameters).toEqual(
+      expect.arrayContaining(["bbox", "datetime", "limit", "offset"]),
+    );
+    // The definition is linked as service-doc only; no OpenAPI conformance
+    // class is declared or implied by the document.
+    expect(String(definition.note)).toContain("service-doc");
+    expect(JSON.stringify(definition)).not.toContain("oas30");
   });
 
   it("builds collection metadata with CRS84 extent and live links", () => {

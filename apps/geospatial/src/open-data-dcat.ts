@@ -47,6 +47,10 @@ export function buildDcatDataset(
   links: DcatDatasetLinks,
 ): Record<string, unknown> {
   const node: Record<string, unknown> = {
+    // The standalone dataset node is served as application/ld+json and must
+    // be processable JSON-LD on its own; embedded catalog datasets carry the
+    // same scoped context.
+    "@context": DCAT_AP_3_0_1_CONTEXT,
     "@type": "dcat:Dataset",
     "@id": links.datasetUrl,
     "dct:title": dataset.title,

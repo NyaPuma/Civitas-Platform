@@ -424,7 +424,12 @@ function mapFeature(row: FeatureRow, allowedProperties: readonly string[]) {
 
 export interface PublicCollectionItemsResult {
   features: PublicOpenDataFeature[];
-  total: number;
+  /**
+   * Whether another page exists, derived from a bounded limit + 1 query.
+   * numberMatched is deliberately not computed: the unbounded COUNT(*) query
+   * is removed.
+   */
+  hasMore: boolean;
 }
 
 export interface PublicItemsQuery {
@@ -455,7 +460,7 @@ export async function listPublicCollectionItems(
         tenantId,
         source.layerId,
       );
-      if (!importId) return { features: [], total: 0 };
+      if (!importId) return { features: [], hasMore: false };
 
       const conditions = [
         "f.tenant_id = $1",
@@ -472,26 +477,23 @@ export async function listPublicCollectionItems(
         );
       }
       const where = conditions.join(" AND ");
-      const [dataResult, countResult] = await Promise.all([
-        client.query<FeatureRow>(
-          `SELECT f.id, f.source_feature_id,
-                  ST_AsGeoJSON(f.geometry)::json AS geometry, f.properties
-           FROM layer_features f
-           WHERE ${where}
-           ORDER BY f.id
-           LIMIT $${values.length + 1} OFFSET $${values.length + 2}`,
-          [...values, query.limit, query.offset],
-        ),
-        client.query<{ count: string }>(
-          `SELECT COUNT(*)::text AS count FROM layer_features f WHERE ${where}`,
-          values,
-        ),
-      ]);
+      // Bounded pagination without an unbounded COUNT(*): fetch limit + 1
+      // rows; the extra row only decides whether a next link exists.
+      const dataResult = await client.query<FeatureRow>(
+        `SELECT f.id, f.source_feature_id,
+                ST_AsGeoJSON(f.geometry)::json AS geometry, f.properties
+         FROM layer_features f
+         WHERE ${where}
+         ORDER BY f.id
+         LIMIT $${values.length + 1} OFFSET $${values.length + 2}`,
+        [...values, query.limit + 1, query.offset],
+      );
+      const hasMore = dataResult.rows.length > query.limit;
       return {
-        total: Number(countResult.rows[0]?.count ?? 0),
-        features: dataResult.rows.map((row) =>
-          mapFeature(row, source.allowedProperties),
-        ),
+        hasMore,
+        features: dataResult.rows
+          .slice(0, query.limit)
+          .map((row) => mapFeature(row, source.allowedProperties)),
       };
     },
   );
@@ -568,7 +570,7 @@ export function buildOgcFeature(
 export interface OgcFeatureCollection {
   type: "FeatureCollection";
   features: OgcFeature[];
-  numberMatched: number;
+  /** Bounded page size; numberMatched is omitted (no unbounded COUNT). */
   numberReturned: number;
   links: OgcLink[];
   timeStamp: string;
@@ -576,7 +578,8 @@ export interface OgcFeatureCollection {
 
 export interface OgcItemsPageInput {
   features: PublicOpenDataFeature[];
-  total: number;
+  /** Whether another page exists (from the bounded limit + 1 query). */
+  hasMore: boolean;
   limit: number;
   offset: number;
   selfUrl: string;
@@ -599,7 +602,7 @@ export function buildOgcItemsPage(input: OgcItemsPageInput): OgcFeatureCollectio
       type: "application/geo+json",
     });
   }
-  if (input.offset + input.limit < input.total) {
+  if (input.hasMore) {
     links.push({
       rel: "next",
       href: input.pageUrl(input.offset + input.limit),
@@ -609,7 +612,6 @@ export function buildOgcItemsPage(input: OgcItemsPageInput): OgcFeatureCollectio
   return {
     type: "FeatureCollection",
     features: input.features.map((feature) => buildOgcFeature(feature)),
-    numberMatched: input.total,
     numberReturned: input.features.length,
     links,
     timeStamp: input.timeStamp,

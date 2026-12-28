@@ -61,10 +61,11 @@ describe("public cache keys", () => {
     );
   });
 
-  it("qualifies keys by tenant, host, dataset identity and versions", () => {
+  it("qualifies keys by tenant, host, protocol, dataset identity and versions", () => {
     const base = {
       tenantId: "tenant-a",
       host: "alpha.test",
+      protocol: "http",
       resource: "ogc:items",
       datasetSlug: "road-network",
       datasetVersion: 2,
@@ -74,11 +75,14 @@ describe("public cache keys", () => {
     const key = openDataCacheKey(base);
     expect(key).toContain("tenant-a");
     expect(key).toContain("alpha.test");
+    expect(key).toContain("http");
     expect(key).toContain("road-network");
     expect(key).not.toBe(
       openDataCacheKey({ ...base, tenantId: "tenant-b" }),
     );
     expect(key).not.toBe(openDataCacheKey({ ...base, host: "beta.test" }));
+    // Protocol is part of the key: http and https bodies never share entries.
+    expect(key).not.toBe(openDataCacheKey({ ...base, protocol: "https" }));
     expect(key).not.toBe(
       openDataCacheKey({ ...base, datasetVersion: 3 }),
     );
@@ -98,6 +102,7 @@ describe("public cache keys", () => {
     const key = openDataCacheKey({
       tenantId: "tenant-a",
       host: "alpha.test",
+      protocol: "http",
       resource: "datasets",
       query: { q: "x".repeat(5000) },
     });
