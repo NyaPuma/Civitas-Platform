@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import {
   OPEN_DATA_DISTRIBUTION_FORMATS,
+  OPEN_DATA_EXPORT_STATES,
   OPEN_DATA_LICENCES,
   OPEN_DATA_MAX_PROPERTY_ALLOWLIST_SIZE,
   OPEN_DATA_PUBLICATION_STATES,
@@ -185,32 +186,35 @@ describe("open-data contracts", () => {
   });
 
   it("models export states and builds a valid export request envelope", () => {
-    for (const status of ["queued", "running", "completed", "failed"] as const) {
+    expect(OPEN_DATA_EXPORT_STATES).toEqual([
+      "queued",
+      "running",
+      "completed",
+      "failed",
+    ]);
+    const validJob = {
+      id: exportId,
+      tenantId,
+      datasetId,
+      status: "queued",
+      format: "geojson",
+      featureCount: 10,
+      bytes: 1024,
+      errorSummary: null,
+      storageKey: null,
+      downloadUrl: null,
+      createdAt: timestamp,
+      startedAt: null,
+      completedAt: null,
+    };
+    for (const status of OPEN_DATA_EXPORT_STATES) {
       expect(
-        openDataExportJobSchema.safeParse({
-          id: exportId,
-          tenantId,
-          datasetId,
-          status,
-          format: "geojson",
-          featureCount: 10,
-          bytes: 1024,
-          errorSummary: null,
-          storageKey: null,
-          downloadUrl: null,
-          createdAt: timestamp,
-          startedAt: null,
-          completedAt: null,
-        }).success,
+        openDataExportJobSchema.safeParse({ ...validJob, status }).success,
       ).toBe(true);
     }
     expect(
-      openDataExportJobSchema.safeParse({
-        id: exportId,
-        tenantId,
-        datasetId,
-        status: "cancelled",
-      }).success,
+      openDataExportJobSchema.safeParse({ ...validJob, status: "cancelled" })
+        .success,
     ).toBe(false);
 
     expect(EVENT_TYPES).toContain("geospatial.open-data-export.requested");
