@@ -24,7 +24,7 @@ export async function resetGeospatialTestDatabase(): Promise<void> {
   await client.connect();
   try {
     await client.query(
-      "TRUNCATE TABLE layers, import_jobs, layer_features, outbox, support_points, risks, territorial_assessments, business_listings CASCADE",
+      "TRUNCATE TABLE open_data_export_jobs, open_data_dataset_layers, open_data_datasets, layers, import_jobs, layer_features, outbox, support_points, risks, territorial_assessments, business_listings CASCADE",
     );
   } finally {
     await client.end();

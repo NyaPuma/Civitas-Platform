@@ -11,6 +11,7 @@ import {
 import type { GeospatialConfig } from "./config.ts";
 import { createHostResolver, type TenantResolver } from "@civitas/tenancy";
 import { registerLayerRoutes } from "./routes/layers.ts";
+import { registerOpenDataRoutes } from "./routes/open-data.ts";
 import { registerPublicRoutes } from "./routes/public.ts";
 import { registerSupportPointRoutes } from "./routes/support-points.ts";
 import { registerBusinessListingRoutes } from "./routes/business-listings.ts";
@@ -100,6 +101,7 @@ export async function buildGeospatialApp(
     maxQueuedPerTenant: config.tenantQueueLimit,
   });
   registerLayerRoutes(app, { pool, verifyToken, tileCache, bulkhead });
+  registerOpenDataRoutes(app, { pool, verifyToken });
   registerSupportPointRoutes(app, { pool, verifyToken });
   registerBusinessListingRoutes(app, { pool, verifyToken });
   registerRiskRoutes(app, { pool, verifyToken });
