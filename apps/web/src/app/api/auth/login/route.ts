@@ -13,7 +13,11 @@ async function proxy(
   const headers: Record<string, string> = {
     "content-type": request.headers.get("content-type") ?? "application/json",
     "x-forwarded-host": forwardedHost,
-    "x-forwarded-proto": new URL(request.url).protocol.replace(":", ""),
+    // Prefer the proxy's proto: behind TLS termination request.url is http,
+    // which would strip Secure from the session cookies identity sets.
+    "x-forwarded-proto":
+      request.headers.get("x-forwarded-proto") ??
+      new URL(request.url).protocol.replace(":", ""),
   };
   const origin = request.headers.get("origin");
   if (origin) headers.origin = origin;
@@ -41,7 +45,13 @@ async function proxy(
 
   const response =
     options.redirectStatus !== undefined
-      ? NextResponse.redirect(new URL(options.location ?? "/", request.url), options.redirectStatus)
+      ? NextResponse.redirect(
+          new URL(
+            options.location ?? "/",
+            `${headers["x-forwarded-proto"] ?? new URL(request.url).protocol.replace(":", "")}://${forwardedHost || new URL(request.url).host}`,
+          ),
+          options.redirectStatus,
+        )
       : new NextResponse(await upstream.text(), {
           status: upstream.status,
           headers: {
