@@ -1,0 +1,789 @@
+import { createHash } from "node:crypto";
+import type {
+  FastifyInstance,
+  FastifyReply,
+  FastifyRequest,
+} from "fastify";
+import { ZodError, z } from "zod";
+import type { Pool } from "@civitas/db";
+import {
+  openDataPublicItemsQuerySchema,
+  openDataPublicListQuerySchema,
+  type OpenDataPublicDataset,
+} from "@civitas/contracts";
+import {
+  AppError,
+  NotFoundError,
+  RateLimitError,
+  type QuotaBackend,
+} from "@civitas/service-kit";
+import { requestHost, type HostTenant, type TenantResolver } from "@civitas/tenancy";
+import {
+  buildOgcItemsPage,
+  getPublicCatalogStamp,
+  getPublicCollectionFeature,
+  getPublicDatasetSource,
+  listPublicCollectionItems,
+  listPublicOpenDataDatasets,
+  type OgcLink,
+  type PublicDatasetSource,
+} from "../open-data-features.ts";
+import { buildDcatCatalog, buildDcatDataset } from "../open-data-dcat.ts";
+import {
+  etagForBody,
+  ifModifiedSinceMatches,
+  ifNoneMatchMatches,
+  openDataCacheKey,
+  type OpenDataPublicCache,
+} from "../open-data-cache.ts";
+
+/**
+ * Generic 503 for database/Redis/service failures on public catalogue routes.
+ * Failures are never converted into an empty official catalogue.
+ */
+export class PublicCatalogueUnavailableError extends AppError {
+  constructor(
+    message = "The public open data catalogue is temporarily unavailable",
+  ) {
+    super("service_unavailable", 503, message);
+  }
+}
+
+/**
+ * Only the conformance classes implemented by these Core-shaped resources are
+ * declared, verified against OGC API - Features Part 1 (17-069r3) and OGC API
+ * - Common Part 2. No draft or unimplemented capabilities are claimed.
+ */
+export const OGC_CONFORMANCE_CLASSES = [
+  "http://www.opengis.net/spec/ogcapi-features-1/1.0/conf/core",
+  "http://www.opengis.net/spec/ogcapi-common-2/1.0/conf/collections",
+] as const;
+
+const CRS84 = "http://www.opengis.net/def/crs/OGC/1.3/CRS84";
+const GREGORIAN = "http://www.opengis.net/def/uom/ISO-8601/0/Gregorian";
+const JSON_TYPE = "application/json";
+const GEOJSON_TYPE = "application/geo+json";
+const LD_JSON_TYPE = "application/ld+json";
+
+const SLUG_PATTERN = /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/;
+const slugSchema = z.string().max(80).regex(SLUG_PATTERN);
+const slugParamsSchema = z.object({ slug: slugSchema });
+const collectionParamsSchema = z.object({ collectionId: slugSchema });
+const featureParamsSchema = z.object({
+  collectionId: slugSchema,
+  featureId: z.string().min(1).max(200),
+});
+
+export interface OpenDataPublicRouteDeps {
+  pool: Pool;
+  resolveTenant: TenantResolver;
+  trustProxy: boolean;
+  /** Per-tenant unauthenticated quota (Redis-backed with bounded fallback). */
+  tenantQuota: QuotaBackend;
+  /** Per-client unauthenticated quota, tenant-qualified. */
+  clientQuota: QuotaBackend;
+  cache: OpenDataPublicCache;
+  cacheTtlSeconds?: number;
+}
+
+export function buildOgcConformance(): { conformsTo: string[] } {
+  return { conformsTo: [...OGC_CONFORMANCE_CLASSES] };
+}
+
+/** OGC landing page with links to only the resources that actually exist. */
+export function buildOgcLanding(baseUrl: string): { links: OgcLink[] } {
+  return {
+    links: [
+      {
+        rel: "self",
+        href: `${baseUrl}/ogc`,
+        type: JSON_TYPE,
+        title: "OGC API - Features landing page",
+      },
+      {
+        rel: "conformance",
+        href: `${baseUrl}/ogc/conformance`,
+        type: JSON_TYPE,
+      },
+      {
+        rel: "data",
+        href: `${baseUrl}/ogc/collections`,
+        type: JSON_TYPE,
+      },
+    ],
+  };
+}
+
+export interface OgcCollectionMetadataInput {
+  dataset: OpenDataPublicDataset;
+  selfUrl: string;
+  itemsUrl: string;
+  dcatUrl: string;
+}
+
+/** OGC collection metadata for one published dataset (collection id = slug). */
+export function buildOgcCollectionMetadata(
+  input: OgcCollectionMetadataInput,
+): Record<string, unknown> {
+  const { dataset } = input;
+  const node: Record<string, unknown> = {
+    id: dataset.slug,
+    title: dataset.title,
+    links: [
+      { rel: "self", href: input.selfUrl, type: JSON_TYPE },
+      { rel: "items", href: input.itemsUrl, type: GEOJSON_TYPE },
+      {
+        rel: "alternate",
+        href: input.dcatUrl,
+        type: LD_JSON_TYPE,
+        title: "DCAT-AP dataset description",
+      },
+    ],
+  };
+  if (dataset.description) node.description = dataset.description;
+  if (dataset.keywords.length > 0) node.keywords = dataset.keywords;
+  const extent: Record<string, unknown> = {};
+  if (dataset.spatialCoverage) {
+    extent.spatial = {
+      bbox: [dataset.spatialCoverage],
+      crs: CRS84,
+    };
+  }
+  if (
+    dataset.temporalCoverage &&
+    (dataset.temporalCoverage.start || dataset.temporalCoverage.end)
+  ) {
+    extent.temporal = {
+      interval: [
+        [dataset.temporalCoverage.start, dataset.temporalCoverage.end],
+      ],
+      trs: GREGORIAN,
+    };
+  }
+  if (Object.keys(extent).length > 0) node.extent = extent;
+  return node;
+}
+
+interface LoadedRepresentation {
+  contentType: string;
+  body: unknown;
+  lastModified: Date | null;
+  headers?: Record<string, string>;
+}
+
+function publicClientQuotaKey(
+  tenantId: string,
+  clientAddress: string,
+): string {
+  // Hash the client address so raw IPs are not stored in Redis quota keys.
+  const digest = createHash("sha256")
+    .update(clientAddress)
+    .digest("hex")
+    .slice(0, 32);
+  return `client:${tenantId}:${digest}`;
+}
+
+/**
+ * Anonymous public catalogue routes under /public/open-data. Tenants resolve
+ * exclusively from the trusted host path; staff routes under /open-data and
+ * the future web public routes under /open-data are unaffected.
+ */
+export function registerOpenDataPublicRoutes(
+  app: FastifyInstance,
+  deps: OpenDataPublicRouteDeps,
+): void {
+  const cacheTtlSeconds = deps.cacheTtlSeconds ?? 60;
+
+  async function resolveActiveTenant(
+    request: FastifyRequest,
+  ): Promise<{ tenant: HostTenant; host: string }> {
+    const host = requestHost({
+      host: request.headers.host,
+      forwardedHost: request.headers["x-forwarded-host"] as
+        | string
+        | undefined,
+      trustProxy: deps.trustProxy,
+    });
+    if (!host) throw new NotFoundError("Unknown tenant");
+    let tenant: HostTenant | null;
+    try {
+      tenant = await deps.resolveTenant(host);
+    } catch {
+      // Resolver failures fail closed without revealing service state.
+      throw new NotFoundError("Unknown tenant");
+    }
+    if (!tenant || tenant.status !== "active") {
+      throw new NotFoundError("Unknown tenant");
+    }
+    return { tenant, host };
+  }
+
+  async function enforcePublicQuota(
+    request: FastifyRequest,
+    tenantId: string,
+  ): Promise<void> {
+    try {
+      const tenantResult = await deps.tenantQuota.consume(tenantId);
+      if (!tenantResult.allowed) {
+        throw new RateLimitError(tenantResult.retryAfterSeconds);
+      }
+      const clientResult = await deps.clientQuota.consume(
+        publicClientQuotaKey(tenantId, request.ip),
+      );
+      if (!clientResult.allowed) {
+        throw new RateLimitError(clientResult.retryAfterSeconds);
+      }
+    } catch (error) {
+      if (error instanceof RateLimitError) throw error;
+      // Quota backend failures fail closed rather than allowing unlimited access.
+      throw new PublicCatalogueUnavailableError(
+        "Public rate limiting is temporarily unavailable",
+      );
+    }
+  }
+
+  function publicBaseUrl(request: FastifyRequest): string {
+    const host = request.headers.host ?? "localhost";
+    return `${request.protocol}://${host}/public/open-data`;
+  }
+
+  async function serve(
+    request: FastifyRequest,
+    reply: FastifyReply,
+    options: {
+      cacheKey: string;
+      load: () => Promise<LoadedRepresentation>;
+    },
+  ): Promise<void> {
+    // Cache failures always degrade to the database path, whatever the cache
+    // implementation does.
+    let entry: Awaited<ReturnType<OpenDataPublicCache["get"]>> = null;
+    try {
+      entry = await deps.cache.get(options.cacheKey);
+    } catch {
+      entry = null;
+    }
+    let extraHeaders: Record<string, string> = {};
+    if (!entry) {
+      const loaded = await options.load();
+      extraHeaders = loaded.headers ?? {};
+      entry = {
+        contentType: loaded.contentType,
+        body: JSON.stringify(loaded.body),
+        lastModified: loaded.lastModified?.toISOString() ?? null,
+      };
+      try {
+        await deps.cache.set(options.cacheKey, entry);
+      } catch {
+        // Ignore cache write failures.
+      }
+    }
+    const etag = etagForBody(entry.body);
+    const headers: Record<string, string> = {
+      etag,
+      "cache-control": `public, max-age=${cacheTtlSeconds}`,
+      // Host-aware variation: response bodies embed host-based links.
+      vary: "Host, X-Forwarded-Host",
+      ...extraHeaders,
+      ...(entry.lastModified
+        ? { "last-modified": entry.lastModified }
+        : {}),
+    };
+    if (ifNoneMatchMatches(request.headers["if-none-match"], etag)) {
+      reply.code(304).headers(headers).send();
+      return;
+    }
+    if (
+      entry.lastModified &&
+      ifModifiedSinceMatches(
+        request.headers["if-modified-since"],
+        entry.lastModified,
+      )
+    ) {
+      reply.code(304).headers(headers).send();
+      return;
+    }
+    reply
+      .code(200)
+      .headers(headers)
+      .type(entry.contentType)
+      .send(entry.body);
+  }
+
+  /** Maps unexpected failures to the generic 503; typed errors pass through. */
+  function handle(
+    handler: (request: FastifyRequest, reply: FastifyReply) => Promise<void>,
+  ) {
+    return async (request: FastifyRequest, reply: FastifyReply) => {
+      try {
+        await handler(request, reply);
+      } catch (error) {
+        if (error instanceof AppError || error instanceof ZodError) {
+          throw error;
+        }
+        request.log.error(
+          { err: error },
+          "public open data request failed",
+        );
+        throw new PublicCatalogueUnavailableError();
+      }
+    };
+  }
+
+  function lastModifiedOf(source: PublicDatasetSource): Date {
+    return new Date(
+      Math.max(
+        source.datasetUpdatedAt.getTime(),
+        source.layerUpdatedAt.getTime(),
+      ),
+    );
+  }
+
+  app.get(
+    "/public/open-data/datasets",
+    handle(async (request, reply) => {
+      const { tenant, host } = await resolveActiveTenant(request);
+      await enforcePublicQuota(request, tenant.tenantId);
+      const query = openDataPublicListQuerySchema.parse(request.query);
+      const stamp = await getPublicCatalogStamp(deps.pool, tenant.tenantId);
+      await serve(request, reply, {
+        cacheKey: openDataCacheKey({
+          tenantId: tenant.tenantId,
+          host,
+          resource: "datasets",
+          datasetVersion: stamp.version,
+          query: {
+            q: query.q,
+            category: query.category,
+            keyword: query.keyword,
+            limit: query.limit,
+            offset: query.offset,
+          },
+        }),
+        load: async () => ({
+          contentType: JSON_TYPE,
+          body: await listPublicOpenDataDatasets(
+            deps.pool,
+            tenant.tenantId,
+            {
+              q: query.q,
+              category: query.category,
+              keyword: query.keyword,
+            },
+            { limit: query.limit, offset: query.offset },
+          ),
+          lastModified: stamp.lastModified,
+        }),
+      });
+    }),
+  );
+
+  app.get(
+    "/public/open-data/datasets/:slug",
+    handle(async (request, reply) => {
+      const { tenant, host } = await resolveActiveTenant(request);
+      await enforcePublicQuota(request, tenant.tenantId);
+      const { slug } = slugParamsSchema.parse(request.params);
+      const source = await getPublicDatasetSource(
+        deps.pool,
+        tenant.tenantId,
+        slug,
+      );
+      if (!source) throw new NotFoundError("Open data dataset not found");
+      await serve(request, reply, {
+        cacheKey: openDataCacheKey({
+          tenantId: tenant.tenantId,
+          host,
+          resource: "dataset",
+          datasetSlug: slug,
+          datasetVersion: source.datasetVersion,
+          layerVersion: source.layerVersion,
+        }),
+        load: async () => ({
+          contentType: JSON_TYPE,
+          body: source.dataset,
+          lastModified: source.datasetUpdatedAt,
+        }),
+      });
+    }),
+  );
+
+  app.get(
+    "/public/open-data/ogc",
+    handle(async (request, reply) => {
+      const { tenant, host } = await resolveActiveTenant(request);
+      await enforcePublicQuota(request, tenant.tenantId);
+      const baseUrl = publicBaseUrl(request);
+      await serve(request, reply, {
+        cacheKey: openDataCacheKey({
+          tenantId: tenant.tenantId,
+          host,
+          resource: "ogc:landing",
+        }),
+        load: async () => ({
+          contentType: JSON_TYPE,
+          body: buildOgcLanding(baseUrl),
+          lastModified: null,
+        }),
+      });
+    }),
+  );
+
+  app.get(
+    "/public/open-data/ogc/conformance",
+    handle(async (request, reply) => {
+      const { tenant, host } = await resolveActiveTenant(request);
+      await enforcePublicQuota(request, tenant.tenantId);
+      await serve(request, reply, {
+        cacheKey: openDataCacheKey({
+          tenantId: tenant.tenantId,
+          host,
+          resource: "ogc:conformance",
+        }),
+        load: async () => ({
+          contentType: JSON_TYPE,
+          body: buildOgcConformance(),
+          lastModified: null,
+        }),
+      });
+    }),
+  );
+
+  app.get(
+    "/public/open-data/ogc/collections",
+    handle(async (request, reply) => {
+      const { tenant, host } = await resolveActiveTenant(request);
+      await enforcePublicQuota(request, tenant.tenantId);
+      const query = openDataPublicListQuerySchema.parse(request.query);
+      const stamp = await getPublicCatalogStamp(deps.pool, tenant.tenantId);
+      const baseUrl = publicBaseUrl(request);
+      const collectionsBase = `${baseUrl}/ogc/collections`;
+      const pageUrl = (offset: number) =>
+        `${collectionsBase}?limit=${query.limit}&offset=${offset}`;
+      await serve(request, reply, {
+        cacheKey: openDataCacheKey({
+          tenantId: tenant.tenantId,
+          host,
+          resource: "ogc:collections",
+          datasetVersion: stamp.version,
+          query: {
+            q: query.q,
+            category: query.category,
+            keyword: query.keyword,
+            limit: query.limit,
+            offset: query.offset,
+          },
+        }),
+        load: async () => {
+          const result = await listPublicOpenDataDatasets(
+            deps.pool,
+            tenant.tenantId,
+            {
+              q: query.q,
+              category: query.category,
+              keyword: query.keyword,
+            },
+            { limit: query.limit, offset: query.offset },
+          );
+          const links: OgcLink[] = [
+            { rel: "self", href: pageUrl(query.offset), type: JSON_TYPE },
+          ];
+          if (query.offset > 0) {
+            links.push({
+              rel: "prev",
+              href: pageUrl(Math.max(0, query.offset - query.limit)),
+              type: JSON_TYPE,
+            });
+          }
+          if (result.pagination.hasMore) {
+            links.push({
+              rel: "next",
+              href: pageUrl(query.offset + query.limit),
+              type: JSON_TYPE,
+            });
+          }
+          return {
+            contentType: JSON_TYPE,
+            body: {
+              links,
+              collections: result.items.map((dataset) =>
+                buildOgcCollectionMetadata({
+                  dataset,
+                  selfUrl: `${collectionsBase}/${dataset.slug}`,
+                  itemsUrl: `${collectionsBase}/${dataset.slug}/items`,
+                  dcatUrl: `${baseUrl}/dcat/datasets/${dataset.slug}`,
+                }),
+              ),
+            },
+            lastModified: stamp.lastModified,
+          };
+        },
+      });
+    }),
+  );
+
+  app.get(
+    "/public/open-data/ogc/collections/:collectionId",
+    handle(async (request, reply) => {
+      const { tenant, host } = await resolveActiveTenant(request);
+      await enforcePublicQuota(request, tenant.tenantId);
+      const { collectionId } = collectionParamsSchema.parse(request.params);
+      const source = await getPublicDatasetSource(
+        deps.pool,
+        tenant.tenantId,
+        collectionId,
+      );
+      if (!source) throw new NotFoundError("Collection not found");
+      const baseUrl = publicBaseUrl(request);
+      await serve(request, reply, {
+        cacheKey: openDataCacheKey({
+          tenantId: tenant.tenantId,
+          host,
+          resource: "ogc:collection",
+          datasetSlug: collectionId,
+          datasetVersion: source.datasetVersion,
+          layerVersion: source.layerVersion,
+        }),
+        load: async () => ({
+          contentType: JSON_TYPE,
+          body: buildOgcCollectionMetadata({
+            dataset: source.dataset,
+            selfUrl: `${baseUrl}/ogc/collections/${collectionId}`,
+            itemsUrl: `${baseUrl}/ogc/collections/${collectionId}/items`,
+            dcatUrl: `${baseUrl}/dcat/datasets/${collectionId}`,
+          }),
+          lastModified: source.datasetUpdatedAt,
+        }),
+      });
+    }),
+  );
+
+  app.get(
+    "/public/open-data/ogc/collections/:collectionId/items",
+    handle(async (request, reply) => {
+      const { tenant, host } = await resolveActiveTenant(request);
+      await enforcePublicQuota(request, tenant.tenantId);
+      const { collectionId } = collectionParamsSchema.parse(request.params);
+      const query = openDataPublicItemsQuerySchema.parse(request.query);
+      const source = await getPublicDatasetSource(
+        deps.pool,
+        tenant.tenantId,
+        collectionId,
+      );
+      if (!source) throw new NotFoundError("Collection not found");
+      const baseUrl = publicBaseUrl(request);
+      const itemsBase = `${baseUrl}/ogc/collections/${collectionId}/items`;
+      const pageUrl = (offset: number) => {
+        const params = new URLSearchParams();
+        if (query.bbox) params.set("bbox", query.bbox.join(","));
+        params.set("limit", String(query.limit));
+        params.set("offset", String(offset));
+        return `${itemsBase}?${params.toString()}`;
+      };
+      const lastModified = lastModifiedOf(source);
+      await serve(request, reply, {
+        cacheKey: openDataCacheKey({
+          tenantId: tenant.tenantId,
+          host,
+          resource: "ogc:items",
+          datasetSlug: collectionId,
+          datasetVersion: source.datasetVersion,
+          layerVersion: source.layerVersion,
+          query: {
+            bbox: query.bbox,
+            limit: query.limit,
+            offset: query.offset,
+          },
+        }),
+        load: async () => {
+          const result = await listPublicCollectionItems(
+            deps.pool,
+            tenant.tenantId,
+            collectionId,
+            { bbox: query.bbox, limit: query.limit, offset: query.offset },
+          );
+          return {
+            contentType: GEOJSON_TYPE,
+            body: buildOgcItemsPage({
+              features: result.features,
+              total: result.total,
+              limit: query.limit,
+              offset: query.offset,
+              selfUrl: pageUrl(query.offset),
+              collectionUrl: `${baseUrl}/ogc/collections/${collectionId}`,
+              pageUrl,
+              timeStamp: lastModified.toISOString(),
+            }),
+            lastModified,
+          };
+        },
+      });
+    }),
+  );
+
+  app.get(
+    "/public/open-data/ogc/collections/:collectionId/items/:featureId",
+    handle(async (request, reply) => {
+      const { tenant, host } = await resolveActiveTenant(request);
+      await enforcePublicQuota(request, tenant.tenantId);
+      const { collectionId, featureId } = featureParamsSchema.parse(
+        request.params,
+      );
+      const source = await getPublicDatasetSource(
+        deps.pool,
+        tenant.tenantId,
+        collectionId,
+      );
+      if (!source) throw new NotFoundError("Collection not found");
+      const baseUrl = publicBaseUrl(request);
+      const itemsBase = `${baseUrl}/ogc/collections/${collectionId}/items`;
+      const lastModified = lastModifiedOf(source);
+      await serve(request, reply, {
+        cacheKey: openDataCacheKey({
+          tenantId: tenant.tenantId,
+          host,
+          resource: "ogc:feature",
+          datasetSlug: collectionId,
+          datasetVersion: source.datasetVersion,
+          layerVersion: source.layerVersion,
+          query: { featureId },
+        }),
+        load: async () => {
+          const feature = await getPublicCollectionFeature(
+            deps.pool,
+            tenant.tenantId,
+            collectionId,
+            featureId,
+          );
+          return {
+            contentType: GEOJSON_TYPE,
+            body: {
+              type: "Feature",
+              id: feature.id,
+              geometry: feature.geometry,
+              properties: feature.properties,
+              links: [
+                {
+                  rel: "self",
+                  href: `${itemsBase}/${encodeURIComponent(feature.id)}`,
+                  type: GEOJSON_TYPE,
+                },
+                {
+                  rel: "collection",
+                  href: `${baseUrl}/ogc/collections/${collectionId}`,
+                  type: JSON_TYPE,
+                },
+              ],
+            },
+            lastModified,
+          };
+        },
+      });
+    }),
+  );
+
+  app.get(
+    "/public/open-data/dcat",
+    handle(async (request, reply) => {
+      const { tenant, host } = await resolveActiveTenant(request);
+      await enforcePublicQuota(request, tenant.tenantId);
+      const query = openDataPublicListQuerySchema.parse(request.query);
+      const stamp = await getPublicCatalogStamp(deps.pool, tenant.tenantId);
+      const baseUrl = publicBaseUrl(request);
+      const pageUrl = (offset: number) =>
+        `${baseUrl}/dcat?limit=${query.limit}&offset=${offset}`;
+      const publisherName = tenant.name ?? tenant.slug ?? "Open data";
+      await serve(request, reply, {
+        cacheKey: openDataCacheKey({
+          tenantId: tenant.tenantId,
+          host,
+          resource: "dcat:catalog",
+          datasetVersion: stamp.version,
+          query: {
+            q: query.q,
+            category: query.category,
+            keyword: query.keyword,
+            limit: query.limit,
+            offset: query.offset,
+          },
+        }),
+        load: async () => {
+          const result = await listPublicOpenDataDatasets(
+            deps.pool,
+            tenant.tenantId,
+            {
+              q: query.q,
+              category: query.category,
+              keyword: query.keyword,
+            },
+            { limit: query.limit, offset: query.offset },
+          );
+          const linkHeaders: string[] = [];
+          if (query.offset > 0) {
+            linkHeaders.push(
+              `<${pageUrl(Math.max(0, query.offset - query.limit))}>; rel="prev"`,
+            );
+          }
+          if (result.pagination.hasMore) {
+            linkHeaders.push(
+              `<${pageUrl(query.offset + query.limit)}>; rel="next"`,
+            );
+          }
+          return {
+            contentType: LD_JSON_TYPE,
+            body: buildDcatCatalog({
+              datasets: result.items,
+              baseUrl,
+              title: `${publisherName} open data catalogue`,
+              publisherName,
+              datasetUrl: (slug) => `${baseUrl}/dcat/datasets/${slug}`,
+              itemsUrl: (slug) =>
+                `${baseUrl}/ogc/collections/${slug}/items`,
+              collectionUrl: (slug) =>
+                `${baseUrl}/ogc/collections/${slug}`,
+            }),
+            lastModified: stamp.lastModified,
+            ...(linkHeaders.length > 0
+              ? { headers: { Link: linkHeaders.join(", ") } }
+              : {}),
+          };
+        },
+      });
+    }),
+  );
+
+  app.get(
+    "/public/open-data/dcat/datasets/:slug",
+    handle(async (request, reply) => {
+      const { tenant, host } = await resolveActiveTenant(request);
+      await enforcePublicQuota(request, tenant.tenantId);
+      const { slug } = slugParamsSchema.parse(request.params);
+      const source = await getPublicDatasetSource(
+        deps.pool,
+        tenant.tenantId,
+        slug,
+      );
+      if (!source) throw new NotFoundError("Open data dataset not found");
+      const baseUrl = publicBaseUrl(request);
+      await serve(request, reply, {
+        cacheKey: openDataCacheKey({
+          tenantId: tenant.tenantId,
+          host,
+          resource: "dcat:dataset",
+          datasetSlug: slug,
+          datasetVersion: source.datasetVersion,
+          layerVersion: source.layerVersion,
+        }),
+        load: async () => ({
+          contentType: LD_JSON_TYPE,
+          body: buildDcatDataset(source.dataset, {
+            datasetUrl: `${baseUrl}/dcat/datasets/${slug}`,
+            itemsUrl: `${baseUrl}/ogc/collections/${slug}/items`,
+            collectionUrl: `${baseUrl}/ogc/collections/${slug}`,
+          }),
+          lastModified: source.datasetUpdatedAt,
+        }),
+      });
+    }),
+  );
+}

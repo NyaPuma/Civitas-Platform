@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { bboxSchema } from "./geo.ts";
 
 export const OPEN_DATA_PUBLICATION_STATES = [
   "draft",
@@ -303,6 +304,48 @@ export const openDataFeatureQuerySchema = z.object({
   offset: z.coerce.number().int().nonnegative().default(0),
 });
 export type OpenDataFeatureQuery = z.infer<typeof openDataFeatureQuerySchema>;
+
+/**
+ * Anonymous public catalogue list filters. Pagination is bounded exactly like
+ * the staff listing; `category` and `keyword` match dataset metadata entries.
+ */
+export const openDataPublicListQuerySchema = z.object({
+  q: z.string().trim().max(200).optional(),
+  category: z
+    .string()
+    .trim()
+    .min(1)
+    .max(OPEN_DATA_MAX_METADATA_ITEM_LENGTH)
+    .optional(),
+  keyword: z
+    .string()
+    .trim()
+    .min(1)
+    .max(OPEN_DATA_MAX_METADATA_ITEM_LENGTH)
+    .optional(),
+  limit: z.coerce.number().int().min(1).max(OPEN_DATA_MAX_LIST_LIMIT).default(
+    OPEN_DATA_DEFAULT_LIST_LIMIT,
+  ),
+  offset: z.coerce.number().int().nonnegative().default(0),
+});
+export type OpenDataPublicListQuery = z.infer<
+  typeof openDataPublicListQuerySchema
+>;
+
+/**
+ * OGC API - Features style collection items query. `bbox` uses the CRS84
+ * comma-separated form `minLon,minLat,maxLon,maxLat` (WGS84 lon/lat order).
+ */
+export const openDataPublicItemsQuerySchema = z.object({
+  bbox: bboxSchema.optional(),
+  limit: z.coerce.number().int().min(1).max(OPEN_DATA_MAX_LIST_LIMIT).default(
+    OPEN_DATA_DEFAULT_LIST_LIMIT,
+  ),
+  offset: z.coerce.number().int().nonnegative().default(0),
+});
+export type OpenDataPublicItemsQuery = z.infer<
+  typeof openDataPublicItemsQuerySchema
+>;
 
 export const openDataExportJobSchema = z.object({
   id: z.string().uuid(),

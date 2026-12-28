@@ -2,8 +2,10 @@ import { randomUUID } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import {
   OPEN_DATA_DISTRIBUTION_FORMATS,
+  OPEN_DATA_DEFAULT_LIST_LIMIT,
   OPEN_DATA_EXPORT_STATES,
   OPEN_DATA_LICENCES,
+  OPEN_DATA_MAX_LIST_LIMIT,
   OPEN_DATA_MAX_PROPERTY_ALLOWLIST_SIZE,
   OPEN_DATA_PUBLICATION_STATES,
   OPEN_DATA_UPDATE_FREQUENCIES,
@@ -14,6 +16,8 @@ import {
   openDataExportJobSchema,
   openDataFeatureQuerySchema,
   openDataPublicDatasetSchema,
+  openDataPublicItemsQuerySchema,
+  openDataPublicListQuerySchema,
 } from "../src/index.ts";
 import {
   buildOpenDataExportRequestedEvent,
@@ -397,5 +401,78 @@ describe("open-data contracts", () => {
     expect(event.aggregate).toMatchObject({ id: exportId, version: 1 });
     expect(event.data).toMatchObject({ datasetId, exportId });
     expect(eventEnvelopeSchema.parse(event)).toEqual(event);
+  });
+});
+
+describe("public catalogue query contracts", () => {
+  it("parses public dataset list filters with bounded pagination", () => {
+    expect(openDataPublicListQuerySchema.parse({})).toEqual({
+      limit: OPEN_DATA_DEFAULT_LIST_LIMIT,
+      offset: 0,
+    });
+    expect(
+      openDataPublicListQuerySchema.parse({
+        q: "  roads  ",
+        category: "transport",
+        keyword: "roads",
+        limit: "10",
+        offset: "20",
+      }),
+    ).toEqual({
+      q: "roads",
+      category: "transport",
+      keyword: "roads",
+      limit: 10,
+      offset: 20,
+    });
+    for (const query of [
+      { limit: 0 },
+      { limit: OPEN_DATA_MAX_LIST_LIMIT + 1 },
+      { offset: -1 },
+      { category: "" },
+      { keyword: " " },
+      { q: "x".repeat(201) },
+      { category: "x".repeat(101) },
+    ]) {
+      expect(openDataPublicListQuerySchema.safeParse(query).success).toBe(false);
+    }
+  });
+
+  it("parses OGC items queries with CRS84 bbox strings", () => {
+    expect(openDataPublicItemsQuerySchema.parse({})).toEqual({
+      limit: OPEN_DATA_DEFAULT_LIST_LIMIT,
+      offset: 0,
+    });
+    expect(
+      openDataPublicItemsQuerySchema.parse({
+        bbox: "-9.6,41.0,-8.4,41.3",
+        limit: "5",
+        offset: "10",
+      }),
+    ).toEqual({ bbox: [-9.6, 41.0, -8.4, 41.3], limit: 5, offset: 10 });
+    for (const bbox of [
+      "1,2,3",
+      "a,b,c,d",
+      "2,0,1,1",
+      "0,2,1,1",
+      "181,0,0,1",
+      "0,91,0,1",
+      "-9.6,41.0,-8.4,41.3,extra",
+    ]) {
+      expect(
+        openDataPublicItemsQuerySchema.safeParse({ bbox }).success,
+      ).toBe(false);
+    }
+    expect(openDataPublicItemsQuerySchema.safeParse({ limit: 0 }).success).toBe(
+      false,
+    );
+    expect(
+      openDataPublicItemsQuerySchema.safeParse({
+        limit: OPEN_DATA_MAX_LIST_LIMIT + 1,
+      }).success,
+    ).toBe(false);
+    expect(openDataPublicItemsQuerySchema.safeParse({ offset: -1 }).success).toBe(
+      false,
+    );
   });
 });

@@ -11,6 +11,10 @@ export interface GeospatialConfig {
   maxImportBytes: number;
   trustProxy: boolean;
   rateLimitPerMinute: number;
+  /** Unauthenticated per-tenant quota for the public open data catalogue. */
+  publicRateLimitPerMinute: number;
+  /** Unauthenticated per-client quota for the public open data catalogue. */
+  publicClientRateLimitPerMinute: number;
   tenantConcurrencyLimit: number;
   tenantQueueLimit: number;
   identityUrl: string;
@@ -27,6 +31,11 @@ export function loadGeospatialConfig(): GeospatialConfig {
     maxImportBytes: envInt("MAX_IMPORT_BYTES", 50 * 1024 * 1024),
     trustProxy: envBool("TRUST_PROXY", false),
     rateLimitPerMinute: envInt("RATE_LIMIT_HTTP_PER_MINUTE", 600),
+    publicRateLimitPerMinute: envInt("PUBLIC_RATE_LIMIT_PER_MINUTE", 120),
+    publicClientRateLimitPerMinute: envInt(
+      "PUBLIC_CLIENT_RATE_LIMIT_PER_MINUTE",
+      60,
+    ),
     tenantConcurrencyLimit: envInt("TENANT_CONCURRENCY_LIMIT", 2),
     tenantQueueLimit: envInt("TENANT_QUEUE_LIMIT", 20),
     identityUrl: env("IDENTITY_URL", "http://127.0.0.1:4001"),

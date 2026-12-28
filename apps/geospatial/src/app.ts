@@ -12,6 +12,8 @@ import type { GeospatialConfig } from "./config.ts";
 import { createHostResolver, type TenantResolver } from "@civitas/tenancy";
 import { registerLayerRoutes } from "./routes/layers.ts";
 import { registerOpenDataRoutes } from "./routes/open-data.ts";
+import { registerOpenDataPublicRoutes } from "./routes/open-data-public.ts";
+import { OpenDataPublicCache } from "./open-data-cache.ts";
 import { registerPublicRoutes } from "./routes/public.ts";
 import { registerSupportPointRoutes } from "./routes/support-points.ts";
 import { registerBusinessListingRoutes } from "./routes/business-listings.ts";
@@ -56,6 +58,20 @@ export async function buildGeospatialApp(
     limitPerMinute: config.rateLimitPerMinute,
     scope: "geospatial",
   });
+  // Explicit unauthenticated quotas for the public open data catalogue. They
+  // are separate from the authenticated tenant quota and degrade to bounded
+  // in-process buckets when Redis is unavailable.
+  const publicTenantQuota = createQuotaBackend({
+    redis,
+    limitPerMinute: config.publicRateLimitPerMinute,
+    scope: "open-data-public",
+  });
+  const publicClientQuota = createQuotaBackend({
+    redis,
+    limitPerMinute: config.publicClientRateLimitPerMinute,
+    scope: "open-data-public-client",
+  });
+  const openDataPublicCache = new OpenDataPublicCache(redis);
   const { app, metrics } = await createServiceApp({
     service: "geospatial",
     trustProxy: config.trustProxy,
@@ -102,6 +118,15 @@ export async function buildGeospatialApp(
   });
   registerLayerRoutes(app, { pool, verifyToken, tileCache, bulkhead });
   registerOpenDataRoutes(app, { pool, verifyToken });
+  registerOpenDataPublicRoutes(app, {
+    pool,
+    resolveTenant:
+      options.resolveTenant ?? createHostResolver(config.identityUrl),
+    trustProxy: config.trustProxy,
+    tenantQuota: publicTenantQuota,
+    clientQuota: publicClientQuota,
+    cache: openDataPublicCache,
+  });
   registerSupportPointRoutes(app, { pool, verifyToken });
   registerBusinessListingRoutes(app, { pool, verifyToken });
   registerRiskRoutes(app, { pool, verifyToken });
