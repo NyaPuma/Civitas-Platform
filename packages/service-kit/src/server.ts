@@ -31,6 +31,13 @@ export interface ServiceAppOptions {
   /** Enables per-tenant request quotas on routes carrying a bearer token. */
   tenantQuota?: QuotaBackend;
   verifyToken?: TokenVerifier;
+  /**
+   * Route templates (e.g. "/auth/me") that never consume quota. Session
+   * introspection is called by the web BFF on every page render; counting it
+   * against the tenant API budget turns normal browsing into 429s that look
+   * like sign-outs.
+   */
+  quotaExemptRoutes?: readonly string[];
 }
 
 export interface ServiceApp {
@@ -104,7 +111,9 @@ export async function createServiceApp(
   if (options.tenantQuota && options.verifyToken) {
     const quota = options.tenantQuota;
     const verifyToken = options.verifyToken;
+    const exempt = new Set(options.quotaExemptRoutes ?? []);
     app.addHook("preHandler", async (request) => {
+      if (exempt.has(request.routeOptions.url ?? "")) return;
       const token = bearerToken(request.headers.authorization);
       if (!token) return; // public or unauthenticated route: the handler decides
       try {
