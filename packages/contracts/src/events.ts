@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { z } from "zod";
 
 export const EVENT_TYPES = [
@@ -8,6 +9,7 @@ export const EVENT_TYPES = [
   "operations.incident.resource_assigned",
   "operations.incident.resource_removed",
   "geospatial.layer.import.requested",
+  "geospatial.open-data-export.requested",
   "geospatial.support-point.created",
   "geospatial.support-point.updated",
   "geospatial.territorial-assessment.created",
@@ -51,6 +53,27 @@ export const eventEnvelopeSchema = z.object({
   data: z.record(z.string(), z.unknown()),
 });
 export type EventEnvelope = z.infer<typeof eventEnvelopeSchema>;
+
+const OPEN_DATA_SERVICE_ACTOR_ID = "00000000-0000-4000-8000-000000000000";
+
+/** Builds the identifier-only envelope for a bounded GeoJSON export request. */
+export function buildOpenDataExportRequestedEvent(
+  tenantId: string,
+  datasetId: string,
+  exportId: string,
+): EventEnvelope {
+  return {
+    eventId: randomUUID(),
+    eventType: "geospatial.open-data-export.requested",
+    schemaVersion: 1,
+    tenantId,
+    actor: { type: "service", id: OPEN_DATA_SERVICE_ACTOR_ID },
+    aggregate: { type: "open_data_export", id: exportId, version: 1 },
+    occurredAt: new Date().toISOString(),
+    correlationId: randomUUID(),
+    data: { datasetId, exportId },
+  };
+}
 
 export function eventSubject(eventType: EventType): string {
   return `civitas.events.${eventType}`;
