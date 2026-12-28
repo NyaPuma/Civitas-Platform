@@ -32,6 +32,7 @@ const TERRITORIAL_DURABLE = "territorial-analysis";
 const TERRITORIAL_ANALYSIS_SUBJECT = `${EVENT_SUBJECT_PREFIX}.geospatial.territorial-assessment.analysis.requested`;
 export const OPEN_DATA_EXPORT_DURABLE = "geospatial-open-data-exports";
 export const OPEN_DATA_EXPORT_SUBJECT = `${EVENT_SUBJECT_PREFIX}.geospatial.open-data-export.requested`;
+export const OPEN_DATA_EXPORT_MAX_DELIVERIES = 5;
 const STREAM_MAX_AGE_NS = nanos(7 * 24 * 60 * 60 * 1000);
 
 export async function connectNats(url: string): Promise<NatsConnection> {
@@ -118,7 +119,7 @@ export async function ensureEventInfrastructure(
     filterSubject: OPEN_DATA_EXPORT_SUBJECT,
     ackWaitMs: 300_000,
     maxAckPending: 1,
-    maxDeliver: 5,
+    maxDeliver: OPEN_DATA_EXPORT_MAX_DELIVERIES,
   });
   const js = nc.jetstream();
   const exportConsumer = await js.consumers.get(

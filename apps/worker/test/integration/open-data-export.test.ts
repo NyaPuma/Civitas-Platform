@@ -16,12 +16,13 @@ import {
   type EventEnvelope,
 } from "@civitas/contracts";
 import type { Storage } from "@civitas/object-storage";
-import type { JetStreamClient } from "nats";
+import type { JetStreamClient, JsMsg } from "nats";
 import {
+  OPEN_DATA_EXPORT_MAX_DELIVERIES,
   handleOpenDataExportMessage,
   processOpenDataExportJob,
-  type OpenDataExportMessage,
 } from "../../src/open-data-export.ts";
+import { makeOpenDataExportMessage } from "../open-data-export-message.ts";
 
 const geospatialUrl = process.env.TEST_GEOSPATIAL_DATABASE_URL;
 const geospatialMigrationUrl = process.env.TEST_GEOSPATIAL_MIGRATION_URL;
@@ -178,15 +179,15 @@ describe.skipIf(!enabled)("open data export worker", () => {
   function message(
     event: EventEnvelope,
     deliveryCount: number,
-  ): OpenDataExportMessage {
-    return {
+  ): JsMsg {
+    return makeOpenDataExportMessage({
       subject: `civitas.events.${event.eventType}`,
       data: new TextEncoder().encode(JSON.stringify(event)),
-      info: { deliveryCount },
+      deliveryCount,
       ack: vi.fn(),
       nak: vi.fn(),
       working: vi.fn(),
-    };
+    });
   }
 
   it("streams the latest completed import with an allowlist and an isolated key", async () => {
@@ -345,7 +346,7 @@ describe.skipIf(!enabled)("open data export worker", () => {
     );
     expect(failed.error_summary).not.toContain("secret storage detail");
 
-    const last = message(event, 6);
+    const last = message(event, OPEN_DATA_EXPORT_MAX_DELIVERIES);
     await handleOpenDataExportMessage(options, last);
     expect(publishDeadLetter).toHaveBeenCalledOnce();
     expect(last.ack).toHaveBeenCalled();

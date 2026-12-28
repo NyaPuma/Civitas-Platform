@@ -20,19 +20,20 @@ import {
   uploadObject as uploadStorageObject,
   type Storage,
 } from "@civitas/object-storage";
-import type { Consumer, JetStreamClient } from "nats";
+import type { Consumer, JetStreamClient, JsMsg } from "nats";
 import type { WorkerLogger } from "./outbox-relay.ts";
 import {
+  OPEN_DATA_EXPORT_MAX_DELIVERIES,
   publishDeadLetter,
   type DeadLetterMetadata,
 } from "./nats.ts";
 
 export { openDataExportObjectKey } from "@civitas/contracts";
+export { OPEN_DATA_EXPORT_MAX_DELIVERIES } from "./nats.ts";
 
 export const OPEN_DATA_EXPORT_WORKER_BATCH_SIZE = 100;
 export const OPEN_DATA_EXPORT_WORKER_MAX_FEATURES = 100_000;
 export const OPEN_DATA_EXPORT_WORKER_MAX_BYTES = 100 * 1024 * 1024;
-export const OPEN_DATA_EXPORT_MAX_DELIVERIES = 5;
 
 const EXPORT_EVENT_TYPE = "geospatial.open-data-export.requested";
 const GEOJSON_CONTENT_TYPE = "application/geo+json";
@@ -62,14 +63,8 @@ export type OpenDataExportProcessResult =
   | "failed"
   | "skipped";
 
-export interface OpenDataExportMessage {
-  subject: string;
-  data: Uint8Array;
-  info: { deliveryCount: number };
-  ack(): void;
-  nak(delay?: number): void;
-  working?(): void;
-}
+/** @deprecated Use the nats JsMsg type directly. */
+export type OpenDataExportMessage = JsMsg;
 
 export interface OpenDataExportLoopHandle {
   stop: () => Promise<void>;
@@ -564,9 +559,13 @@ export interface OpenDataExportMessageHandlerOptions {
   ) => Promise<void>;
 }
 
+function atDeliveryBound(message: JsMsg): boolean {
+  return message.info.deliveryCount >= OPEN_DATA_EXPORT_MAX_DELIVERIES;
+}
+
 async function deadLetter(
   options: OpenDataExportMessageHandlerOptions,
-  message: OpenDataExportMessage,
+  message: JsMsg,
   reason: string,
 ): Promise<void> {
   const publish =
@@ -579,23 +578,43 @@ async function deadLetter(
   });
 }
 
+/**
+ * Acknowledge only after a successful dead-letter publish; otherwise retain
+ * the message for bounded redelivery or recovery.
+ */
+async function deadLetterOrRetry(
+  options: OpenDataExportMessageHandlerOptions,
+  message: JsMsg,
+  reason: string,
+): Promise<void> {
+  try {
+    await deadLetter(options, message, reason);
+    message.ack();
+  } catch (error) {
+    options.deps.logger.error(
+      { err: error, subject: message.subject },
+      "open data export dead-letter publish failed; retrying",
+    );
+    // Never acknowledge a message that was not dead-lettered. JetStream's
+    // configured delivery bound controls any subsequent redelivery.
+    message.nak(backoffFor(message.info.deliveryCount));
+  }
+}
+
 /** Handles one delivery without acknowledging work that was not dead-lettered. */
 export async function handleOpenDataExportMessage(
   options: OpenDataExportMessageHandlerOptions,
-  message: OpenDataExportMessage,
+  message: JsMsg,
 ): Promise<void> {
   const decoded = decodeOpenDataExportEvent(message.data);
   if (!decoded.ok) {
-    try {
-      await deadLetter(options, message, decoded.reason);
-      message.ack();
-    } catch (error) {
-      options.deps.logger.error(
-        { err: error, subject: message.subject },
-        "open data export dead-letter publish failed; retrying",
-      );
+    // Malformed events follow the same bounded retry path as processing
+    // failures instead of bypassing the consumer's delivery limit.
+    if (!atDeliveryBound(message)) {
       message.nak(backoffFor(message.info.deliveryCount));
+      return;
     }
+    await deadLetterOrRetry(options, message, decoded.reason);
     return;
   }
 
@@ -604,31 +623,26 @@ export async function handleOpenDataExportMessage(
     exportId: decoded.data.exportId,
     datasetId: decoded.data.datasetId,
   };
-  if (message.info.deliveryCount > OPEN_DATA_EXPORT_MAX_DELIVERIES) {
+  if (atDeliveryBound(message)) {
     await recordFailure(
       options.deps,
       input,
       OPEN_DATA_EXPORT_FAILURE_SUMMARIES.delivery,
     );
-    try {
-      await deadLetter(options, message, "open data export delivery limit exceeded");
-      message.ack();
-    } catch (error) {
-      options.deps.logger.error(
-        { err: error, subject: message.subject },
-        "open data export dead-letter publish failed; retrying",
-      );
-      message.nak(backoffFor(message.info.deliveryCount));
-    }
+    await deadLetterOrRetry(
+      options,
+      message,
+      "open data export delivery limit exceeded",
+    );
     return;
   }
 
   try {
-    message.working?.();
+    message.working();
     const result = await processOpenDataExportJob(
       options.deps,
       input,
-      () => message.working?.(),
+      () => message.working(),
     );
     if (result === "failed") {
       message.nak(backoffFor(message.info.deliveryCount));
