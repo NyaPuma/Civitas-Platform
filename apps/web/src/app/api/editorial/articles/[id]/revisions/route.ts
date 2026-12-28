@@ -1,8 +1,8 @@
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
+import { listEditorialArticleRevisionsResponseSchema } from "@civitas/contracts";
 import { contentUrl } from "@/lib/env";
 import { ACCESS_COOKIE } from "@/lib/session";
-import { upstreamJson } from "@/lib/upstream";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -25,7 +25,38 @@ export async function GET(
       { status: 400 },
     );
   }
-  return upstreamJson(`${contentUrl()}/editorial/articles/${id}/revisions`, {
-    headers: { authorization: `Bearer ${token}` },
+  let upstream: Response;
+  try {
+    upstream = await fetch(
+      `${contentUrl()}/editorial/articles/${id}/revisions`,
+      {
+        headers: { authorization: `Bearer ${token}` },
+        cache: "no-store",
+        signal: AbortSignal.timeout(5_000),
+      },
+    );
+  } catch {
+    return NextResponse.json(
+      { error: { code: "upstream_unavailable", message: "Service unavailable" } },
+      { status: 503 },
+    );
+  }
+  if (!upstream.ok) {
+    return NextResponse.json(
+      { error: { code: "upstream_error", message: "Service unavailable" } },
+      { status: upstream.status },
+    );
+  }
+  const parsed = listEditorialArticleRevisionsResponseSchema.safeParse(
+    await upstream.json().catch(() => null),
+  );
+  if (!parsed.success) {
+    return NextResponse.json(
+      { error: { code: "upstream_invalid", message: "Service unavailable" } },
+      { status: 502 },
+    );
+  }
+  return NextResponse.json(parsed.data, {
+    headers: { "cache-control": "private, no-store" },
   });
 }

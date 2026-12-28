@@ -41,7 +41,10 @@ export function JobBoard({
   const [editingId, setEditingId] = useState<string | null>(null);
 
   const refresh = useCallback(async () => {
-    const response = await fetch("/api/jobs", { cache: "no-store" });
+    const response = await fetch("/api/jobs", {
+      cache: "no-store",
+      signal: AbortSignal.timeout(5_000),
+    });
     if (!response.ok) return;
     const body = (await response.json()) as ListJobPostingsResponse;
     setJobs(body.items);
@@ -93,6 +96,7 @@ export function JobBoard({
             String(data.get("applicationDeadline")),
           ).toISOString(),
         }),
+        signal: AbortSignal.timeout(5_000),
       });
       if (!response.ok) {
         const payload = (await response.json().catch(() => null)) as {
@@ -134,6 +138,7 @@ export function JobBoard({
           ).toISOString(),
           expectedVersion: job.version,
         }),
+        signal: AbortSignal.timeout(5_000),
       });
       if (!response.ok) {
         const payload = (await response.json().catch(() => null)) as {
@@ -160,6 +165,7 @@ export function JobBoard({
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ expectedVersion: job.version }),
+      signal: AbortSignal.timeout(5_000),
     });
     if (!response.ok) {
       const payload = (await response.json().catch(() => null)) as {

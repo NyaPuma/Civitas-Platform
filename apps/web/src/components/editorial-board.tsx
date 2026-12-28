@@ -37,7 +37,10 @@ export function EditorialBoard({
   const [reviewNoteId, setReviewNoteId] = useState<string | null>(null);
 
   const refresh = useCallback(async () => {
-    const response = await fetch("/api/editorial/articles", { cache: "no-store" });
+    const response = await fetch("/api/editorial/articles", {
+      cache: "no-store",
+      signal: AbortSignal.timeout(5_000),
+    });
     if (!response.ok) return;
     const body = (await response.json()) as ListEditorialArticlesResponse;
     setArticles(body.items);
@@ -82,6 +85,7 @@ export function EditorialBoard({
           title: data.get("title"),
           body: data.get("body"),
         }),
+        signal: AbortSignal.timeout(5_000),
       });
       if (!response.ok) {
         const payload = (await response.json().catch(() => null)) as {
@@ -116,6 +120,7 @@ export function EditorialBoard({
           body: data.get("body"),
           expectedVersion: article.version,
         }),
+        signal: AbortSignal.timeout(5_000),
       });
       if (!response.ok) {
         const payload = (await response.json().catch(() => null)) as {
@@ -148,6 +153,7 @@ export function EditorialBoard({
           expectedVersion: article.version,
           ...extra,
         }),
+        signal: AbortSignal.timeout(5_000),
       },
     );
     if (!response.ok) {
