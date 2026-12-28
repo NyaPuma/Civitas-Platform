@@ -68,6 +68,7 @@ export async function createGeospatialTestApp(
       // that exercise rate limiting override these explicitly.
       publicRateLimitPerMinute: 6000,
       publicClientRateLimitPerMinute: 6000,
+      publicCatalogueMaxDatasets: 100,
       ...options.config,
     },
     resolveTenant:

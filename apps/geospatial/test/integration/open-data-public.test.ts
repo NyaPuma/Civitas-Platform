@@ -5,6 +5,10 @@ import { createServiceApp } from "@civitas/service-kit";
 import { createTestKeys } from "@civitas/testing";
 import { buildGeospatialApp } from "../../src/app.ts";
 import { OpenDataPublicCache } from "../../src/open-data-cache.ts";
+import {
+  PublicCatalogueLimitError,
+  listCappedPublicOpenDataDatasets,
+} from "../../src/open-data-features.ts";
 import { registerOpenDataPublicRoutes } from "../../src/routes/open-data-public.ts";
 import {
   createGeospatialTestApp,
@@ -1123,6 +1127,181 @@ describe.skipIf(!integrationEnabled)("public open data catalogue", () => {
     });
   });
 
+  describe("configured catalogue hard cap", () => {
+    let capped: GeospatialTestApp;
+    let cappedToken: string;
+
+    beforeAll(async () => {
+      capped = await createGeospatialTestApp({
+        config: { publicCatalogueMaxDatasets: 2 },
+      });
+      cappedToken = await tokenFor(capped.keys, capped.alpha);
+    });
+
+    afterAll(async () => {
+      await capped?.built.app.close();
+    });
+
+    async function createPublished(slug: string): Promise<void> {
+      const layerId = await seedLayer(
+        capped.built.pool,
+        capped.alpha,
+        `${slug}-layer`,
+      );
+      const created = await capped.built.app.inject({
+        method: "POST",
+        url: STAFF,
+        headers: { authorization: `Bearer ${cappedToken}` },
+        payload: datasetBody(layerId, { slug }),
+      });
+      expect(created.statusCode).toBe(201);
+      const dataset = created.json() as { id: string; version: number };
+      const published = await capped.built.app.inject({
+        method: "POST",
+        url: `${STAFF}/${dataset.id}/publish`,
+        headers: { authorization: `Bearer ${cappedToken}` },
+        payload: { expectedVersion: dataset.version },
+      });
+      expect(published.statusCode).toBe(200);
+    }
+
+    it("returns a documented bounded error when the tenant exceeds the cap", async () => {
+      await createPublished("roads");
+      await createPublished("parks");
+      await createPublished("buildings"); // 3 published > cap of 2
+      for (const url of [`${PUBLIC}/dcat`, `${PUBLIC}/ogc/collections`]) {
+        const response = await capped.built.app.inject({
+          method: "GET",
+          url,
+          headers: alphaHost,
+        });
+        expect(response.statusCode, url).toBe(409);
+        const body = response.json() as {
+          error: { code: string; details?: { limit?: number } };
+        };
+        expect(body.error.code).toBe("catalogue_limit_exceeded");
+        expect(body.error.details?.limit).toBe(2);
+      }
+    });
+
+    it("serves the complete representation at exactly the cap without truncation", async () => {
+      await createPublished("roads");
+      await createPublished("parks");
+      const catalog = await capped.built.app.inject({
+        method: "GET",
+        url: `${PUBLIC}/dcat`,
+        headers: alphaHost,
+      });
+      expect(catalog.statusCode).toBe(200);
+      expect(
+        (catalog.json() as { "dcat:dataset": unknown[] })["dcat:dataset"],
+      ).toHaveLength(2);
+      const collections = await capped.built.app.inject({
+        method: "GET",
+        url: `${PUBLIC}/ogc/collections`,
+        headers: alphaHost,
+      });
+      expect(collections.statusCode).toBe(200);
+      expect(
+        (collections.json() as { collections: unknown[] }).collections,
+      ).toHaveLength(2);
+    });
+
+    it("recovers once the tenant drops below the cap (errors are not cached)", async () => {
+      await createPublished("roads");
+      await createPublished("parks");
+      await createPublished("buildings");
+      const overCap = await capped.built.app.inject({
+        method: "GET",
+        url: `${PUBLIC}/dcat`,
+        headers: alphaHost,
+      });
+      expect(overCap.statusCode).toBe(409);
+      const staffList = await capped.built.app.inject({
+        method: "GET",
+        url: STAFF,
+        headers: { authorization: `Bearer ${cappedToken}` },
+      });
+      const datasets = (
+        staffList.json() as {
+          items: Array<{ id: string; slug: string; version: number }>;
+        }
+      ).items;
+      const target = datasets.find((dataset) => dataset.slug === "buildings");
+      expect(target).toBeDefined();
+      const withdrawn = await capped.built.app.inject({
+        method: "POST",
+        url: `${STAFF}/${target!.id}/withdraw`,
+        headers: { authorization: `Bearer ${cappedToken}` },
+        payload: { expectedVersion: target!.version },
+      });
+      expect(withdrawn.statusCode).toBe(200);
+      const recovered = await capped.built.app.inject({
+        method: "GET",
+        url: `${PUBLIC}/dcat`,
+        headers: alphaHost,
+      });
+      expect(recovered.statusCode).toBe(200);
+      expect(
+        (recovered.json() as { "dcat:dataset": unknown[] })["dcat:dataset"],
+      ).toHaveLength(2);
+    });
+
+    it("keeps the JSON dataset listing and OGC items bounded with limit/offset", async () => {
+      await createPublished("roads");
+      await createPublished("parks");
+      await createPublished("buildings");
+      const list = await capped.built.app.inject({
+        method: "GET",
+        url: `${PUBLIC}/datasets?limit=2&offset=0`,
+        headers: alphaHost,
+      });
+      expect(list.statusCode).toBe(200);
+      const listBody = list.json() as {
+        items: unknown[];
+        pagination: { total: number; limit: number };
+      };
+      expect(listBody.items).toHaveLength(2);
+      expect(listBody.pagination).toMatchObject({ total: 3, limit: 2 });
+      const items = await capped.built.app.inject({
+        method: "GET",
+        url: `${PUBLIC}/ogc/collections/roads/items?limit=1&offset=0`,
+        headers: alphaHost,
+      });
+      expect(items.statusCode).toBe(200);
+    });
+
+    it("bounds the catalogue query at cap + 1 rows and never truncates", async () => {
+      await publishedDataset(test.alpha, writerToken, "roads", {
+        slug: "roads",
+      });
+      await publishedDataset(test.alpha, writerToken, "parks", {
+        slug: "parks",
+      });
+      await publishedDataset(test.alpha, writerToken, "buildings", {
+        slug: "buildings",
+      });
+      await expect(
+        listCappedPublicOpenDataDatasets(
+          test.built.pool,
+          test.alpha.tenantId,
+          2,
+        ),
+      ).rejects.toThrow(PublicCatalogueLimitError);
+      const atCap = await listCappedPublicOpenDataDatasets(
+        test.built.pool,
+        test.alpha.tenantId,
+        3,
+      );
+      expect(atCap).toHaveLength(3);
+      expect(atCap.map((dataset) => dataset.slug).sort()).toEqual([
+        "buildings",
+        "parks",
+        "roads",
+      ]);
+    });
+  });
+
   describe("DCAT-AP 3.0.1 exports", () => {
     it("serves the complete catalog without invented pagination semantics", async () => {
       await publishedDataset(test.alpha, writerToken, "roads", {
@@ -1282,6 +1461,7 @@ describe.skipIf(!integrationEnabled)("public open data service failures", () => 
         identityUrl: "http://127.0.0.1:1",
         publicRateLimitPerMinute: 6000,
         publicClientRateLimitPerMinute: 6000,
+        publicCatalogueMaxDatasets: 100,
       },
       redisUrl: null,
       resolveTenant: async () => ({
@@ -1341,6 +1521,7 @@ describe.skipIf(!integrationEnabled)("public open data service failures", () => 
         tenantQuota: failingQuota,
         clientQuota: workingQuota,
         cache: new OpenDataPublicCache(null),
+        maxCatalogDatasets: 100,
       });
       const quotaFailure = await app.inject({
         method: "GET",
@@ -1368,6 +1549,7 @@ describe.skipIf(!integrationEnabled)("public open data service failures", () => 
         tenantQuota: workingQuota,
         clientQuota: workingQuota,
         cache: brokenCache,
+        maxCatalogDatasets: 100,
       });
       const cacheFailure = await cacheApp.inject({
         method: "GET",

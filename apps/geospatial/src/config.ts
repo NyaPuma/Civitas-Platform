@@ -15,6 +15,13 @@ export interface GeospatialConfig {
   publicRateLimitPerMinute: number;
   /** Unauthenticated per-client quota for the public open data catalogue. */
   publicClientRateLimitPerMinute: number;
+  /**
+   * Hard cap of published datasets for the complete OGC collections and DCAT
+   * catalog representations. Those standards define no pagination semantics,
+   * so exceeding the cap returns a documented bounded error instead of an
+   * unbounded or silently truncated representation.
+   */
+  publicCatalogueMaxDatasets: number;
   tenantConcurrencyLimit: number;
   tenantQueueLimit: number;
   identityUrl: string;
@@ -36,6 +43,7 @@ export function loadGeospatialConfig(): GeospatialConfig {
       "PUBLIC_CLIENT_RATE_LIMIT_PER_MINUTE",
       60,
     ),
+    publicCatalogueMaxDatasets: envInt("PUBLIC_CATALOGUE_MAX_DATASETS", 100),
     tenantConcurrencyLimit: envInt("TENANT_CONCURRENCY_LIMIT", 2),
     tenantQueueLimit: envInt("TENANT_QUEUE_LIMIT", 20),
     identityUrl: env("IDENTITY_URL", "http://127.0.0.1:4001"),

@@ -126,6 +126,7 @@ export async function buildGeospatialApp(
     tenantQuota: publicTenantQuota,
     clientQuota: publicClientQuota,
     cache: openDataPublicCache,
+    maxCatalogDatasets: config.publicCatalogueMaxDatasets,
   });
   registerSupportPointRoutes(app, { pool, verifyToken });
   registerBusinessListingRoutes(app, { pool, verifyToken });

@@ -21,7 +21,11 @@ import {
   type OpenDataPublicDataset,
   type OpenDataUpdateFrequency,
 } from "@civitas/contracts";
-import { BadRequestError, NotFoundError } from "@civitas/service-kit";
+import {
+  AppError,
+  BadRequestError,
+  NotFoundError,
+} from "@civitas/service-kit";
 
 /**
  * Public dataset columns. Contact and provenance are deliberately NOT
@@ -220,15 +224,39 @@ interface PublicDatasetSourceRow extends PublicDatasetRow {
 }
 
 /**
- * Complete published catalogue for standards-shaped list resources (OGC
- * collections, DCAT catalog) whose specifications define no pagination
- * semantics. Municipal catalogues are small; results are ordered
- * deterministically. Published-only filtering is always enforced.
+ * Deterministic bounded error raised when a tenant's published dataset count
+ * exceeds the configured hard cap for the complete OGC collections and DCAT
+ * catalog representations. 409 Conflict is used because the catalogue state
+ * deterministically conflicts with serving a complete representation; it is
+ * deliberately distinct from the generic 503 service-failure behaviour.
  */
-export async function listAllPublicOpenDataDatasets(
+export class PublicCatalogueLimitError extends AppError {
+  constructor(limit: number) {
+    super(
+      "catalogue_limit_exceeded",
+      409,
+      `Published dataset count exceeds the configured public catalogue limit of ${limit}`,
+      { limit },
+    );
+  }
+}
+
+/**
+ * Complete published catalogue for standards-shaped list resources (OGC
+ * collections, DCAT catalog). Those standards define no pagination semantics,
+ * so instead of inventing any we enforce a configured hard cap: the query is
+ * bounded to cap + 1 rows and PublicCatalogueLimitError is raised when the
+ * tenant exceeds the cap. The representation is never silently truncated.
+ * Published-only filtering and tenant scoping are always enforced.
+ */
+export async function listCappedPublicOpenDataDatasets(
   pool: Pool,
   tenantId: string,
+  cap: number,
 ): Promise<OpenDataPublicDataset[]> {
+  if (!Number.isInteger(cap) || cap < 1) {
+    throw new BadRequestError("Invalid public catalogue cap");
+  }
   return withTenantTransaction(
     pool,
     publicTenantScope(tenantId),
@@ -236,9 +264,13 @@ export async function listAllPublicOpenDataDatasets(
       const result = await client.query<PublicDatasetRow>(
         `SELECT ${PUBLIC_DATASET_COLUMNS} ${PUBLIC_DATASET_JOIN}
          WHERE d.tenant_id = $1 AND d.status = 'published'
-         ORDER BY d.published_at DESC NULLS LAST, d.slug`,
-        [tenantId],
+         ORDER BY d.published_at DESC NULLS LAST, d.slug
+         LIMIT $2`,
+        [tenantId, cap + 1],
       );
+      if (result.rows.length > cap) {
+        throw new PublicCatalogueLimitError(cap);
+      }
       return result.rows.map(mapPublicDataset);
     },
   );

@@ -23,7 +23,7 @@ import {
   getPublicCatalogStamp,
   getPublicCollectionFeature,
   getPublicDatasetSource,
-  listAllPublicOpenDataDatasets,
+  listCappedPublicOpenDataDatasets,
   listPublicCollectionItems,
   listPublicOpenDataDatasets,
   type OgcLink,
@@ -91,6 +91,13 @@ export interface OpenDataPublicRouteDeps {
   clientQuota: QuotaBackend;
   cache: OpenDataPublicCache;
   cacheTtlSeconds?: number;
+  /**
+   * Hard cap of published datasets for the complete OGC collections and DCAT
+   * catalog representations (config publicCatalogueMaxDatasets, default 100).
+   * Exceeding it returns a documented bounded error instead of an unbounded
+   * or silently truncated representation.
+   */
+  maxCatalogDatasets: number;
 }
 
 export function buildOgcConformance(): { conformsTo: string[] } {
@@ -481,7 +488,9 @@ export function registerOpenDataPublicRoutes(
       await enforcePublicQuota(request, tenant.tenantId);
       // OGC API - Common Part 2 defines no pagination or filtering semantics
       // for the collections response, so the complete published list is
-      // returned and query parameters are not honoured.
+      // returned within the configured hard cap (deps.maxCatalogDatasets) and
+      // query parameters are not honoured. Tenants above the cap receive a
+      // documented bounded error instead of an unbounded representation.
       const stamp = await getPublicCatalogStamp(deps.pool, tenant.tenantId);
       const baseUrl = publicBaseUrl(request);
       const collectionsBase = `${baseUrl}/ogc/collections`;
@@ -493,9 +502,10 @@ export function registerOpenDataPublicRoutes(
           datasetVersion: stamp.version,
         }),
         load: async () => {
-          const datasets = await listAllPublicOpenDataDatasets(
+          const datasets = await listCappedPublicOpenDataDatasets(
             deps.pool,
             tenant.tenantId,
+            deps.maxCatalogDatasets,
           );
           const links: OgcLink[] = [
             { rel: "self", href: collectionsBase, type: JSON_TYPE },
@@ -693,8 +703,10 @@ export function registerOpenDataPublicRoutes(
       const { tenant, host } = await resolveActiveTenant(request);
       await enforcePublicQuota(request, tenant.tenantId);
       // DCAT-AP 3.0.1 defines no pagination or filtering semantics for
-      // Catalog resources, so the complete published catalog is returned and
-      // query parameters are not honoured.
+      // Catalog resources, so the complete published catalog is returned
+      // within the configured hard cap (deps.maxCatalogDatasets) and query
+      // parameters are not honoured. Tenants above the cap receive a
+      // documented bounded error instead of an unbounded representation.
       const stamp = await getPublicCatalogStamp(deps.pool, tenant.tenantId);
       const baseUrl = publicBaseUrl(request);
       const publisherName = tenant.name ?? tenant.slug ?? "Open data";
@@ -706,9 +718,10 @@ export function registerOpenDataPublicRoutes(
           datasetVersion: stamp.version,
         }),
         load: async () => {
-          const datasets = await listAllPublicOpenDataDatasets(
+          const datasets = await listCappedPublicOpenDataDatasets(
             deps.pool,
             tenant.tenantId,
+            deps.maxCatalogDatasets,
           );
           return {
             contentType: LD_JSON_TYPE,
