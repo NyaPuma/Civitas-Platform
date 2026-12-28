@@ -1,14 +1,7 @@
 import { env, envBool, envInt, requireEnv } from "@civitas/service-kit";
+import type { StorageConfig } from "@civitas/object-storage";
 
-export interface StorageConfig {
-  endpoint: string;
-  publicEndpoint: string;
-  region: string;
-  accessKeyId: string;
-  secretAccessKey: string;
-  bucket: string;
-  forcePathStyle: boolean;
-}
+export type { StorageConfig } from "@civitas/object-storage";
 
 export interface DocumentsConfig {
   port: number;
