@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { randomUUID, timingSafeEqual } from "node:crypto";
 import Fastify, { type FastifyInstance } from "fastify";
 import { ZodError } from "zod";
 import {
@@ -31,6 +31,19 @@ export interface ServiceAppOptions {
   /** Enables per-tenant request quotas on routes carrying a bearer token. */
   tenantQuota?: QuotaBackend;
   verifyToken?: TokenVerifier;
+  /**
+   * Route templates (e.g. "/auth/me") that never consume quota. Session
+   * introspection is called by the web BFF on every page render; counting it
+   * against the tenant API budget turns normal browsing into 429s that look
+   * like sign-outs.
+   */
+  quotaExemptRoutes?: readonly string[];
+  /**
+   * When set (option or METRICS_TOKEN env), /metrics requires this bearer
+   * token. Unset keeps the scrape-friendly open endpoint for private
+   * networks; set it whenever services bind beyond trusted infrastructure.
+   */
+  metricsToken?: string;
 }
 
 export interface ServiceApp {
@@ -104,7 +117,9 @@ export async function createServiceApp(
   if (options.tenantQuota && options.verifyToken) {
     const quota = options.tenantQuota;
     const verifyToken = options.verifyToken;
+    const exempt = new Set(options.quotaExemptRoutes ?? []);
     app.addHook("preHandler", async (request) => {
+      if (exempt.has(request.routeOptions.url ?? "")) return;
       const token = bearerToken(request.headers.authorization);
       if (!token) return; // public or unauthenticated route: the handler decides
       try {
@@ -142,7 +157,20 @@ export async function createServiceApp(
     });
   });
 
-  app.get("/metrics", async (_request, reply) => {
+  app.get("/metrics", async (request, reply) => {
+    const token = options.metricsToken ?? process.env.METRICS_TOKEN;
+    if (token) {
+      const presented = bearerToken(request.headers.authorization) ?? "";
+      const expected = Buffer.from(token);
+      const actual = Buffer.from(presented);
+      const matches =
+        actual.length === expected.length && timingSafeEqual(actual, expected);
+      if (!matches) {
+        return reply
+          .code(401)
+          .send({ error: { code: "unauthorized", message: "Authentication required" } });
+      }
+    }
     return reply
       .code(200)
       .type("text/plain; version=0.0.4")

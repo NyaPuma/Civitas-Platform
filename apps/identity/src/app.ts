@@ -66,6 +66,7 @@ export async function buildIdentityApp(
     logLevel: options.logLevel,
     tenantQuota,
     verifyToken,
+    quotaExemptRoutes: ["/auth/me"],
     readinessChecks: [
       { name: "postgres", check: async () => void (await pool.query("SELECT 1")) },
     ],
