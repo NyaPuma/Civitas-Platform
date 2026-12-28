@@ -15,7 +15,7 @@ const hrefs = (session: SessionUser | null) => navigationFor(session).map((item)
 
 describe("navigationFor", () => {
   it("gives anonymous visitors only public destinations", () => {
-    expect(hrefs(null)).toEqual(["/", "/services", "/alerts", "/roads", "/support-points", "/risks", "/map", "/documents", "/events", "/news", "/careers", "/suppliers", "/participation", "/assemblies", "/suggest", "/login"]);
+    expect(hrefs(null)).toEqual(["/", "/services", "/alerts", "/roads", "/support-points", "/risks", "/map", "/documents", "/open-data", "/events", "/news", "/careers", "/suppliers", "/participation", "/assemblies", "/suggest", "/login"]);
   });
   it("shows assembly management only with assembly:manage", () => {
     expect(hrefs(base)).toContain("/assemblies");
@@ -34,6 +34,15 @@ describe("navigationFor", () => {
     expect(items).not.toContain("/team");
     expect(items).not.toContain("/platform");
   });
+  it("shares the public catalogue and gates staff open data on layers:read", () => {
+    expect(hrefs(null)).toContain("/open-data");
+    expect(hrefs(base)).toContain("/open-data");
+    expect(hrefs(base)).not.toContain("/workspace/open-data");
+    expect(hrefs({ ...base, permissions: ["layers:read"] })).toContain(
+      "/workspace/open-data",
+    );
+  });
+
   it("gates administration on admin:manage and platform on platformAdmin", () => {
     const admin = { ...base, role: "tenant_admin" as const, permissions: ["admin:manage"] };
     expect(hrefs(admin)).toEqual(expect.arrayContaining(["/team", "/audit", "/settings"]));

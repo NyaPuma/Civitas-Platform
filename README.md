@@ -98,6 +98,10 @@ dependency updates, security reporting) is documented in
   yet, EUR formatting).
 - [Participation permissions](docs/architecture/permissions-participation.md):
   the five permissions, the role matrix and the routes each one gates.
+- [Open data catalogue](docs/architecture/open-data.md): tenant-controlled
+  publication of geospatial layers as public datasets, the public catalogue,
+  read-only OGC API - Features Core-shaped and DCAT-AP JSON-LD interfaces
+  (proposed; see [ADR-0015](docs/architecture/adr/ADR-0015-open-data-catalogue.md)).
 
 ## Principles
 

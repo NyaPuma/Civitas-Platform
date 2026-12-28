@@ -30,6 +30,9 @@ const AUDIT_DURABLE = "audit-projection";
 const IMPORT_DURABLE = "geospatial-imports";
 const TERRITORIAL_DURABLE = "territorial-analysis";
 const TERRITORIAL_ANALYSIS_SUBJECT = `${EVENT_SUBJECT_PREFIX}.geospatial.territorial-assessment.analysis.requested`;
+export const OPEN_DATA_EXPORT_DURABLE = "geospatial-open-data-exports";
+export const OPEN_DATA_EXPORT_SUBJECT = `${EVENT_SUBJECT_PREFIX}.geospatial.open-data-export.requested`;
+export const OPEN_DATA_EXPORT_MAX_DELIVERIES = 5;
 const STREAM_MAX_AGE_NS = nanos(7 * 24 * 60 * 60 * 1000);
 
 export async function connectNats(url: string): Promise<NatsConnection> {
@@ -73,6 +76,9 @@ export interface EventInfrastructure {
   auditConsumer: Consumer;
   importConsumer: Consumer;
   territorialConsumer: Consumer;
+  exportConsumer: Consumer;
+  /** Explicit alias for callers that use the resource name. */
+  openDataExportConsumer: Consumer;
 }
 
 export async function ensureEventInfrastructure(
@@ -107,7 +113,19 @@ export async function ensureEventInfrastructure(
     ackWaitMs: 60_000,
     maxAckPending: 1,
   });
+  // Exports have their own durable and exact subject; import, audit and
+  // territorial consumers retain their existing filters and behaviour.
+  await ensureConsumer(jsm, OPEN_DATA_EXPORT_DURABLE, {
+    filterSubject: OPEN_DATA_EXPORT_SUBJECT,
+    ackWaitMs: 300_000,
+    maxAckPending: 1,
+    maxDeliver: OPEN_DATA_EXPORT_MAX_DELIVERIES,
+  });
   const js = nc.jetstream();
+  const exportConsumer = await js.consumers.get(
+    EVENT_STREAM,
+    OPEN_DATA_EXPORT_DURABLE,
+  );
   return {
     js,
     auditConsumer: await js.consumers.get(EVENT_STREAM, AUDIT_DURABLE),
@@ -116,6 +134,8 @@ export async function ensureEventInfrastructure(
       EVENT_STREAM,
       TERRITORIAL_DURABLE,
     ),
+    exportConsumer,
+    openDataExportConsumer: exportConsumer,
   };
 }
 

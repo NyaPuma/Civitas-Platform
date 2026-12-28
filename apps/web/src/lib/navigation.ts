@@ -15,6 +15,7 @@ const anonymousNavigation: NavItem[] = [
   { href: "/risks", labelKey: "nav.risks" },
   { href: "/map", labelKey: "nav.map" },
   { href: "/documents", labelKey: "nav.documents" },
+  { href: "/open-data", labelKey: "openData.navPublic" },
   { href: "/events", labelKey: "nav.events" },
   { href: "/news", labelKey: "nav.news" },
   { href: "/careers", labelKey: "nav.careers" },
@@ -58,6 +59,10 @@ export function navigationFor(session: SessionUser | null): NavItem[] {
   if (!session) return anonymousNavigation;
   const items: NavItem[] = [
     { href: "/workspace", labelKey: "nav.workspace" },
+    ...(session.permissions.includes("layers:read")
+      ? [{ href: "/workspace/open-data", labelKey: "openData.navStaff" }]
+      : []),
+    { href: "/open-data", labelKey: "openData.navPublic" },
     { href: "/services", labelKey: "nav.services" },
     { href: "/territorial", labelKey: "nav.territorial" },
     { href: "/resources", labelKey: "nav.resources" },

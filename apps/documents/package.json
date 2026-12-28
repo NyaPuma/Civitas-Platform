@@ -18,6 +18,7 @@
     "@aws-sdk/s3-request-presigner": "3.1193.0",
     "@civitas/contracts": "0.1.0",
     "@civitas/db": "0.1.0",
+    "@civitas/object-storage": "0.1.0",
     "@civitas/observability": "0.1.0",
     "@civitas/service-kit": "0.1.0",
     "@civitas/tenancy": "0.1.0",
