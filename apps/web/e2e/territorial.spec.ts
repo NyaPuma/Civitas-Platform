@@ -133,6 +133,9 @@ test.describe("territorial analysis lifecycle", () => {
     const map = await openTerritorial(page);
     const canvas = map.locator("canvas");
     await expect(canvas).toBeVisible();
+    // Scroll the canvas into the viewport first: masthead height varies with
+    // navigation contents, and raw mouse coordinates do not scroll.
+    await canvas.scrollIntoViewIfNeeded();
     const box = await canvas.boundingBox();
     if (!box) throw new Error("map canvas has no box");
     const click = (dx: number, dy: number) =>
