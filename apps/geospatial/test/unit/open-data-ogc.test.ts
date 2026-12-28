@@ -35,10 +35,14 @@ const dataset: OpenDataPublicDataset = {
 
 describe("OGC API - Features Core-shaped resources", () => {
   it("declares only the implemented, verifiable conformance classes", () => {
+    // Evidence: 17-069r3 denotes its normative provisions with the URI
+    // http://www.opengis.net/spec/ogcapi-features-1/1.0 (http scheme), while
+    // OGC API - Common Part 2 (20-024) Table 1 lists the Collections
+    // conformance class as https://www.opengis.net/spec/ogcapi-common-2/1.0/conf/collections.
     expect(buildOgcConformance()).toEqual({
       conformsTo: [
         "http://www.opengis.net/spec/ogcapi-features-1/1.0/conf/core",
-        "http://www.opengis.net/spec/ogcapi-common-2/1.0/conf/collections",
+        "https://www.opengis.net/spec/ogcapi-common-2/1.0/conf/collections",
       ],
     });
     expect(OGC_CONFORMANCE_CLASSES).toHaveLength(2);

@@ -34,8 +34,6 @@ export interface DcatDatasetLinks {
   datasetUrl: string;
   /** Live OGC API - Features items endpoint (no export/download execution). */
   itemsUrl: string;
-  /** OGC collection metadata describing the API distribution. */
-  collectionUrl: string;
 }
 
 /**
@@ -54,20 +52,23 @@ export function buildDcatDataset(
     "dct:title": dataset.title,
     "dct:license": LICENCE_URLS[dataset.licence],
     "dct:accrualPeriodicity": { "@id": FREQUENCY_IDS[dataset.updateFrequency] },
+    // Only the standard, verifiable Distribution fields are emitted: the live
+    // API access URL and its media type. No download URL (export execution
+    // belongs to a later task) and no unverified endpoint description fields.
     "dcat:distribution": [
       {
         "@type": "dcat:Distribution",
         "dct:title": "GeoJSON features (OGC API - Features)",
         "dcat:accessURL": { "@id": links.itemsUrl },
-        "dcat:endpointURL": { "@id": links.itemsUrl },
-        "dcat:endpointDescription": { "@id": links.collectionUrl },
         "dcat:mediaType": "application/geo+json",
       },
     ],
   };
   if (dataset.description) node["dct:description"] = dataset.description;
   if (dataset.keywords.length > 0) node["dcat:keyword"] = dataset.keywords;
-  if (dataset.categories.length > 0) node["dcat:theme"] = dataset.categories;
+  // dcat:theme has range skos:Concept in DCAT(-AP); plain category literals
+  // are not emitted as themes. Categories remain available through the JSON
+  // dataset API.
   if (dataset.publisher) {
     node["dct:publisher"] = {
       "@type": "foaf:Agent",
@@ -108,7 +109,6 @@ export interface DcatCatalogInput {
   publisherName: string;
   datasetUrl: (slug: string) => string;
   itemsUrl: (slug: string) => string;
-  collectionUrl: (slug: string) => string;
 }
 
 /** Builds the DCAT-AP 3.0.1 JSON-LD Catalog with embedded dataset descriptions. */
@@ -128,7 +128,6 @@ export function buildDcatCatalog(
       buildDcatDataset(dataset, {
         datasetUrl: input.datasetUrl(dataset.slug),
         itemsUrl: input.itemsUrl(dataset.slug),
-        collectionUrl: input.collectionUrl(dataset.slug),
       }),
     ),
   };

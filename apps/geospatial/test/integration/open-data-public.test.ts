@@ -414,6 +414,59 @@ describe.skipIf(!integrationEnabled)("public open data catalogue", () => {
       ]) {
         expect((await get(invalid)).statusCode).toBe(400);
       }
+
+      const slugs = (response: { json: () => unknown }) =>
+        (
+          response.json() as {
+            items: Array<{ slug: string }>;
+          }
+        ).items.map((item) => item.slug);
+
+      // Actual PostgreSQL full-text semantics: lexeme matching over title,
+      // description, slug, publisher, keywords and categories.
+      expect(slugs(await get(`${PUBLIC}/datasets?q=recreation`))).toEqual([
+        "urban-parks",
+      ]);
+      expect(slugs(await get(`${PUBLIC}/datasets?q=geometries`))).toEqual([
+        "road-network",
+      ]);
+      expect(
+        slugs(
+          await get(
+            `${PUBLIC}/datasets?q=${encodeURIComponent('"urban parks"')}`,
+          ),
+        ),
+      ).toEqual(["urban-parks"]);
+
+      // Substring-only matches are not full-text matches: "roadnetwork" is a
+      // single lexeme and must not match the query lexeme "road".
+      await publishedDataset(test.alpha, writerToken, "atlas", {
+        slug: "roadnetwork-atlas",
+        title: "Roadnetwork atlas",
+        description: "Scans",
+      });
+      expect(slugs(await get(`${PUBLIC}/datasets?q=road`))).toEqual([
+        "road-network",
+      ]);
+      expect(slugs(await get(`${PUBLIC}/datasets?q=roadnetwork`))).toEqual([
+        "roadnetwork-atlas",
+      ]);
+
+      // Hostile input is handled safely by websearch_to_tsquery and never
+      // produces a server error.
+      for (const hostile of [
+        "road OR 1=1",
+        "'; DROP TABLE open_data_datasets;--",
+        "(unbalanced",
+      ]) {
+        const response = await get(
+          `${PUBLIC}/datasets?q=${encodeURIComponent(hostile)}`,
+        );
+        expect(response.statusCode, hostile).toBe(200);
+        expect(
+          Array.isArray((response.json() as { items: unknown[] }).items),
+        ).toBe(true);
+      }
     });
 
     it("isolates tenants with overlapping dataset slugs", async () => {
@@ -538,7 +591,7 @@ describe.skipIf(!integrationEnabled)("public open data catalogue", () => {
       expect(conformance.json()).toEqual({
         conformsTo: [
           "http://www.opengis.net/spec/ogcapi-features-1/1.0/conf/core",
-          "http://www.opengis.net/spec/ogcapi-common-2/1.0/conf/collections",
+          "https://www.opengis.net/spec/ogcapi-common-2/1.0/conf/collections",
         ],
       });
 
@@ -582,6 +635,32 @@ describe.skipIf(!integrationEnabled)("public open data catalogue", () => {
         });
         expect(response.statusCode).toBe(404);
       }
+    });
+
+    it("serves the complete collections list without invented pagination semantics", async () => {
+      await publishedDataset(test.alpha, writerToken, "roads", {
+        slug: "road-network",
+      });
+      await publishedDataset(test.alpha, writerToken, "parks", {
+        slug: "urban-parks",
+      });
+      // OGC API - Common Part 2 defines no pagination for the collections
+      // response, so limit/offset are not honoured: the complete list is
+      // returned instead of an invented paginated page.
+      const response = await test.built.app.inject({
+        method: "GET",
+        url: `${PUBLIC}/ogc/collections?limit=1`,
+        headers: alphaHost,
+      });
+      expect(response.statusCode).toBe(200);
+      const body = response.json() as {
+        collections: unknown[];
+        links: Array<{ rel: string }>;
+      };
+      expect(body.collections).toHaveLength(2);
+      const rels = body.links.map((link) => link.rel);
+      expect(rels).not.toContain("next");
+      expect(rels).not.toContain("prev");
     });
 
     it("returns GeoJSON items from the latest completed import only", async () => {
@@ -666,6 +745,80 @@ describe.skipIf(!integrationEnabled)("public open data catalogue", () => {
         expect(feature.geometry.coordinates[1]).toBeGreaterThanOrEqual(-90);
       }
       expect(collection.links.map((link) => link.rel)).toContain("self");
+    });
+
+    it("uses response generation time for timeStamp while validators track the data version", async () => {
+      const { layerId, dataset } = await publishedDataset(
+        test.alpha,
+        writerToken,
+        "roads",
+      );
+      const importId = await seedImport(
+        test.alpha,
+        layerId,
+        "completed",
+        "2026-01-01T00:00:00.000Z",
+      );
+      await seedFeature(test.alpha, layerId, importId, [-8.6, 41.1], {
+        name: "A",
+      }, "f1");
+      // Force the data-version timestamps into the past so response time is
+      // clearly distinguishable from the data version.
+      await withTenantTransaction(
+        test.built.pool,
+        { tenantId: test.alpha.tenantId, actorId: test.alpha.userId },
+        async (client) => {
+          await client.query(
+            "UPDATE layers SET updated_at = '2026-01-01T00:00:00.000Z' WHERE id = $1",
+            [layerId],
+          );
+          await client.query(
+            "UPDATE open_data_datasets SET updated_at = '2026-01-01T00:00:00.000Z' WHERE id = $1",
+            [dataset.id],
+          );
+        },
+      );
+
+      const url = `${PUBLIC}/ogc/collections/road-network/items`;
+      const first = await test.built.app.inject({
+        method: "GET",
+        url,
+        headers: alphaHost,
+      });
+      expect(first.statusCode).toBe(200);
+      const firstBody = first.json() as { timeStamp: string };
+      const firstTime = Date.parse(firstBody.timeStamp);
+      // timeStamp is the response generation time, not the data version time.
+      expect(firstTime).toBeGreaterThan(Date.parse("2026-01-02T00:00:00.000Z"));
+      expect(Math.abs(Date.now() - firstTime)).toBeLessThan(30_000);
+      // Last-Modified and the ETag still track the data version.
+      const lastModified = first.headers["last-modified"] as string;
+      expect(lastModified).toBeTruthy();
+      expect(Date.parse(lastModified)).toBeLessThan(
+        Date.parse("2026-01-02T00:00:00.000Z"),
+      );
+      const etag = first.headers.etag as string;
+
+      // A second request (possibly served from the Redis cache) carries a
+      // fresh response timeStamp but the same version-bound ETag.
+      await new Promise((resolve) => setTimeout(resolve, 25));
+      const second = await test.built.app.inject({
+        method: "GET",
+        url,
+        headers: alphaHost,
+      });
+      expect(second.statusCode).toBe(200);
+      const secondBody = second.json() as { timeStamp: string };
+      expect(Date.parse(secondBody.timeStamp)).toBeGreaterThan(firstTime);
+      expect(second.headers.etag).toBe(etag);
+
+      // Conditional revalidation still works against the data version.
+      const notModified = await test.built.app.inject({
+        method: "GET",
+        url,
+        headers: { ...alphaHost, "if-none-match": etag },
+      });
+      expect(notModified.statusCode).toBe(304);
     });
 
     it("validates bbox and pagination and paginates with next/prev links", async () => {
@@ -971,6 +1124,26 @@ describe.skipIf(!integrationEnabled)("public open data catalogue", () => {
   });
 
   describe("DCAT-AP 3.0.1 exports", () => {
+    it("serves the complete catalog without invented pagination semantics", async () => {
+      await publishedDataset(test.alpha, writerToken, "roads", {
+        slug: "road-network",
+      });
+      await publishedDataset(test.alpha, writerToken, "parks", {
+        slug: "urban-parks",
+      });
+      // DCAT-AP 3.0.1 defines no pagination for Catalog resources, so
+      // limit/offset are not honoured and no Link pagination headers exist.
+      const catalog = await test.built.app.inject({
+        method: "GET",
+        url: `${PUBLIC}/dcat?limit=1`,
+        headers: alphaHost,
+      });
+      expect(catalog.statusCode).toBe(200);
+      const body = catalog.json() as { "dcat:dataset": unknown[] };
+      expect(body["dcat:dataset"]).toHaveLength(2);
+      expect(catalog.headers.link).toBeUndefined();
+    });
+
     it("serves a JSON-LD catalog and dataset descriptions", async () => {
       await publishedDataset(test.alpha, writerToken, "roads");
       const catalog = await test.built.app.inject({
@@ -1009,6 +1182,11 @@ describe.skipIf(!integrationEnabled)("public open data catalogue", () => {
         "@id":
           "http://alpha.test/public/open-data/ogc/collections/road-network/items",
       });
+      expect(distributions[0]).not.toHaveProperty("dcat:endpointURL");
+      expect(distributions[0]).not.toHaveProperty("dcat:endpointDescription");
+      // dcat:theme requires skos:Concept values; plain category literals are
+      // not emitted as themes.
+      expect(datasetBody).not.toHaveProperty("dcat:theme");
       expect(datasetBody["dct:spatial"]).toEqual({
         "@type": "dct:Location",
         "dcat:bbox": "-9.6 41 -8.4 41.3",

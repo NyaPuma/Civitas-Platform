@@ -32,8 +32,6 @@ const links = {
   datasetUrl: "https://alpha.test/public/open-data/dcat/datasets/road-network",
   itemsUrl:
     "https://alpha.test/public/open-data/ogc/collections/road-network/items",
-  collectionUrl:
-    "https://alpha.test/public/open-data/ogc/collections/road-network",
 };
 
 describe("DCAT-AP 3.0.1 dataset JSON-LD", () => {
@@ -44,7 +42,9 @@ describe("DCAT-AP 3.0.1 dataset JSON-LD", () => {
     expect(dcat["dct:title"]).toBe("Road network");
     expect(dcat["dct:description"]).toBe("Public road geometries");
     expect(dcat["dcat:keyword"]).toEqual(["roads", "transport"]);
-    expect(dcat["dcat:theme"]).toEqual(["transport", "reference"]);
+    // dcat:theme has range skos:Concept in DCAT(-AP); plain category literals
+    // are not emitted as themes.
+    expect(dcat).not.toHaveProperty("dcat:theme");
     expect(dcat["dct:publisher"]).toEqual({
       "@type": "foaf:Agent",
       "foaf:name": "Municipal Mapping Office",
@@ -71,16 +71,16 @@ describe("DCAT-AP 3.0.1 dataset JSON-LD", () => {
     >;
     expect(distributions).toHaveLength(1);
     expect(distributions[0]!["@type"]).toBe("dcat:Distribution");
+    // Only the standard, verifiable Distribution fields are emitted: the live
+    // API access URL and its media type. No download URL (Task 6 owns export
+    // execution) and no unverified endpoint description fields.
     expect(distributions[0]!["dcat:accessURL"]).toEqual({
       "@id": links.itemsUrl,
     });
-    expect(distributions[0]!["dcat:endpointURL"]).toEqual({
-      "@id": links.itemsUrl,
-    });
-    expect(distributions[0]!["dcat:endpointDescription"]).toEqual({
-      "@id": links.collectionUrl,
-    });
     expect(distributions[0]!["dcat:mediaType"]).toBe("application/geo+json");
+    expect(distributions[0]).not.toHaveProperty("dcat:endpointURL");
+    expect(distributions[0]).not.toHaveProperty("dcat:endpointDescription");
+    expect(distributions[0]).not.toHaveProperty("dcat:downloadURL");
   });
 
   it("maps every supported licence and update frequency", () => {
@@ -178,8 +178,6 @@ describe("DCAT-AP 3.0.1 catalog JSON-LD", () => {
         `https://alpha.test/public/open-data/dcat/datasets/${slug}`,
       itemsUrl: (slug) =>
         `https://alpha.test/public/open-data/ogc/collections/${slug}/items`,
-      collectionUrl: (slug) =>
-        `https://alpha.test/public/open-data/ogc/collections/${slug}`,
     }) as Record<string, unknown>;
     expect(catalog["@context"]).toBe(DCAT_AP_3_0_1_CONTEXT);
     expect(DCAT_AP_3_0_1_CONTEXT).toContain("DCAT-AP/releases/3.0.1");

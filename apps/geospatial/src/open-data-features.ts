@@ -162,12 +162,18 @@ export async function listPublicOpenDataDatasets(
       const conditions = ["d.tenant_id = $1", "d.status = 'published'"];
       const values: unknown[] = [tenantId];
       if (filters.q) {
-        values.push(`%${filters.q}%`);
-        const parameter = `$${values.length}`;
+        // Actual PostgreSQL full-text search. websearch_to_tsquery safely
+        // parses arbitrary user input (it never raises a syntax error) and q
+        // is bounded to 200 characters by the public query schema. The GIN
+        // index in migration 009_open_data_public_search.sql matches this
+        // to_tsvector expression exactly.
+        values.push(filters.q);
         conditions.push(
-          `(d.title ILIKE ${parameter} OR d.description ILIKE ${parameter}
-            OR d.slug ILIKE ${parameter} OR d.publisher ILIKE ${parameter}
-            OR d.keywords::text ILIKE ${parameter})`,
+          `to_tsvector('simple',
+             coalesce(d.title, '') || ' ' || coalesce(d.description, '') || ' ' ||
+             coalesce(d.slug, '') || ' ' || coalesce(d.publisher, '') || ' ' ||
+             coalesce(d.keywords::text, '') || ' ' || coalesce(d.categories::text, ''))
+           @@ websearch_to_tsquery('simple', $${values.length})`,
         );
       }
       if (filters.category) {
@@ -211,6 +217,31 @@ export interface PublicDatasetSource {
 interface PublicDatasetSourceRow extends PublicDatasetRow {
   layer_version: number;
   layer_updated_at: Date;
+}
+
+/**
+ * Complete published catalogue for standards-shaped list resources (OGC
+ * collections, DCAT catalog) whose specifications define no pagination
+ * semantics. Municipal catalogues are small; results are ordered
+ * deterministically. Published-only filtering is always enforced.
+ */
+export async function listAllPublicOpenDataDatasets(
+  pool: Pool,
+  tenantId: string,
+): Promise<OpenDataPublicDataset[]> {
+  return withTenantTransaction(
+    pool,
+    publicTenantScope(tenantId),
+    async (client) => {
+      const result = await client.query<PublicDatasetRow>(
+        `SELECT ${PUBLIC_DATASET_COLUMNS} ${PUBLIC_DATASET_JOIN}
+         WHERE d.tenant_id = $1 AND d.status = 'published'
+         ORDER BY d.published_at DESC NULLS LAST, d.slug`,
+        [tenantId],
+      );
+      return result.rows.map(mapPublicDataset);
+    },
+  );
 }
 
 async function selectPublicDatasetSource(
@@ -519,10 +550,7 @@ export interface OgcItemsPageInput {
   selfUrl: string;
   collectionUrl: string;
   pageUrl: (offset: number) => string;
-  /**
-   * Data-version timestamp rather than response generation time, so identical
-   * data produces identical bytes and conditional requests stay effective.
-   */
+  /** Response generation time (OGC FeatureCollection semantics). */
   timeStamp: string;
 }
 

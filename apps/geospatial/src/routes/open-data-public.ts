@@ -23,6 +23,7 @@ import {
   getPublicCatalogStamp,
   getPublicCollectionFeature,
   getPublicDatasetSource,
+  listAllPublicOpenDataDatasets,
   listPublicCollectionItems,
   listPublicOpenDataDatasets,
   type OgcLink,
@@ -51,12 +52,18 @@ export class PublicCatalogueUnavailableError extends AppError {
 
 /**
  * Only the conformance classes implemented by these Core-shaped resources are
- * declared, verified against OGC API - Features Part 1 (17-069r3) and OGC API
- * - Common Part 2. No draft or unimplemented capabilities are claimed.
+ * declared, with the exact URIs from the official references:
+ * - OGC API - Features Part 1 (17-069r3) denotes its normative provisions with
+ *   http://www.opengis.net/spec/ogcapi-features-1/1.0 (http scheme), so the
+ *   Core conformance class uses the http scheme.
+ * - OGC API - Common Part 2 (20-024) Table 1 lists the Collections
+ *   conformance class as https://www.opengis.net/spec/ogcapi-common-2/1.0/conf/collections
+ *   (https scheme).
+ * No draft or unimplemented capabilities are claimed.
  */
 export const OGC_CONFORMANCE_CLASSES = [
   "http://www.opengis.net/spec/ogcapi-features-1/1.0/conf/core",
-  "http://www.opengis.net/spec/ogcapi-common-2/1.0/conf/collections",
+  "https://www.opengis.net/spec/ogcapi-common-2/1.0/conf/collections",
 ] as const;
 
 const CRS84 = "http://www.opengis.net/def/crs/OGC/1.3/CRS84";
@@ -253,6 +260,14 @@ export function registerOpenDataPublicRoutes(
     options: {
       cacheKey: string;
       load: () => Promise<LoadedRepresentation>;
+      /**
+       * Strong validator bound to the data version instead of the response
+       * bytes. Required when the body contains per-request values such as a
+       * response-generation timeStamp.
+       */
+      etag?: string;
+      /** Inject a fresh response-generation timeStamp into a cached JSON body. */
+      freshTimeStamp?: boolean;
     },
   ): Promise<void> {
     // Cache failures always degrade to the database path, whatever the cache
@@ -278,7 +293,17 @@ export function registerOpenDataPublicRoutes(
         // Ignore cache write failures.
       }
     }
-    const etag = etagForBody(entry.body);
+    const etag = options.etag ?? etagForBody(entry.body);
+    let body = entry.body;
+    if (options.freshTimeStamp) {
+      try {
+        const parsed = JSON.parse(entry.body) as Record<string, unknown>;
+        parsed.timeStamp = new Date().toISOString();
+        body = JSON.stringify(parsed);
+      } catch {
+        // Keep the cached body if it cannot be adjusted.
+      }
+    }
     const headers: Record<string, string> = {
       etag,
       "cache-control": `public, max-age=${cacheTtlSeconds}`,
@@ -307,7 +332,7 @@ export function registerOpenDataPublicRoutes(
       .code(200)
       .headers(headers)
       .type(entry.contentType)
-      .send(entry.body);
+      .send(body);
   }
 
   /** Maps unexpected failures to the generic 503; typed errors pass through. */
@@ -454,59 +479,32 @@ export function registerOpenDataPublicRoutes(
     handle(async (request, reply) => {
       const { tenant, host } = await resolveActiveTenant(request);
       await enforcePublicQuota(request, tenant.tenantId);
-      const query = openDataPublicListQuerySchema.parse(request.query);
+      // OGC API - Common Part 2 defines no pagination or filtering semantics
+      // for the collections response, so the complete published list is
+      // returned and query parameters are not honoured.
       const stamp = await getPublicCatalogStamp(deps.pool, tenant.tenantId);
       const baseUrl = publicBaseUrl(request);
       const collectionsBase = `${baseUrl}/ogc/collections`;
-      const pageUrl = (offset: number) =>
-        `${collectionsBase}?limit=${query.limit}&offset=${offset}`;
       await serve(request, reply, {
         cacheKey: openDataCacheKey({
           tenantId: tenant.tenantId,
           host,
           resource: "ogc:collections",
           datasetVersion: stamp.version,
-          query: {
-            q: query.q,
-            category: query.category,
-            keyword: query.keyword,
-            limit: query.limit,
-            offset: query.offset,
-          },
         }),
         load: async () => {
-          const result = await listPublicOpenDataDatasets(
+          const datasets = await listAllPublicOpenDataDatasets(
             deps.pool,
             tenant.tenantId,
-            {
-              q: query.q,
-              category: query.category,
-              keyword: query.keyword,
-            },
-            { limit: query.limit, offset: query.offset },
           );
           const links: OgcLink[] = [
-            { rel: "self", href: pageUrl(query.offset), type: JSON_TYPE },
+            { rel: "self", href: collectionsBase, type: JSON_TYPE },
           ];
-          if (query.offset > 0) {
-            links.push({
-              rel: "prev",
-              href: pageUrl(Math.max(0, query.offset - query.limit)),
-              type: JSON_TYPE,
-            });
-          }
-          if (result.pagination.hasMore) {
-            links.push({
-              rel: "next",
-              href: pageUrl(query.offset + query.limit),
-              type: JSON_TYPE,
-            });
-          }
           return {
             contentType: JSON_TYPE,
             body: {
               links,
-              collections: result.items.map((dataset) =>
+              collections: datasets.map((dataset) =>
                 buildOgcCollectionMetadata({
                   dataset,
                   selfUrl: `${collectionsBase}/${dataset.slug}`,
@@ -581,20 +579,27 @@ export function registerOpenDataPublicRoutes(
         return `${itemsBase}?${params.toString()}`;
       };
       const lastModified = lastModifiedOf(source);
+      const cacheKey = openDataCacheKey({
+        tenantId: tenant.tenantId,
+        host,
+        resource: "ogc:items",
+        datasetSlug: collectionId,
+        datasetVersion: source.datasetVersion,
+        layerVersion: source.layerVersion,
+        query: {
+          bbox: query.bbox,
+          limit: query.limit,
+          offset: query.offset,
+        },
+      });
       await serve(request, reply, {
-        cacheKey: openDataCacheKey({
-          tenantId: tenant.tenantId,
-          host,
-          resource: "ogc:items",
-          datasetSlug: collectionId,
-          datasetVersion: source.datasetVersion,
-          layerVersion: source.layerVersion,
-          query: {
-            bbox: query.bbox,
-            limit: query.limit,
-            offset: query.offset,
-          },
-        }),
+        cacheKey,
+        // The FeatureCollection body carries a per-request response-generation
+        // timeStamp (OGC semantics), so the strong validator is bound to the
+        // data version and normalized query (the cache key) instead of the
+        // response bytes. Last-Modified likewise tracks the data version.
+        etag: etagForBody(cacheKey),
+        freshTimeStamp: true,
         load: async () => {
           const result = await listPublicCollectionItems(
             deps.pool,
@@ -612,7 +617,7 @@ export function registerOpenDataPublicRoutes(
               selfUrl: pageUrl(query.offset),
               collectionUrl: `${baseUrl}/ogc/collections/${collectionId}`,
               pageUrl,
-              timeStamp: lastModified.toISOString(),
+              timeStamp: new Date().toISOString(),
             }),
             lastModified,
           };
@@ -687,11 +692,11 @@ export function registerOpenDataPublicRoutes(
     handle(async (request, reply) => {
       const { tenant, host } = await resolveActiveTenant(request);
       await enforcePublicQuota(request, tenant.tenantId);
-      const query = openDataPublicListQuerySchema.parse(request.query);
+      // DCAT-AP 3.0.1 defines no pagination or filtering semantics for
+      // Catalog resources, so the complete published catalog is returned and
+      // query parameters are not honoured.
       const stamp = await getPublicCatalogStamp(deps.pool, tenant.tenantId);
       const baseUrl = publicBaseUrl(request);
-      const pageUrl = (offset: number) =>
-        `${baseUrl}/dcat?limit=${query.limit}&offset=${offset}`;
       const publisherName = tenant.name ?? tenant.slug ?? "Open data";
       await serve(request, reply, {
         cacheKey: openDataCacheKey({
@@ -699,53 +704,24 @@ export function registerOpenDataPublicRoutes(
           host,
           resource: "dcat:catalog",
           datasetVersion: stamp.version,
-          query: {
-            q: query.q,
-            category: query.category,
-            keyword: query.keyword,
-            limit: query.limit,
-            offset: query.offset,
-          },
         }),
         load: async () => {
-          const result = await listPublicOpenDataDatasets(
+          const datasets = await listAllPublicOpenDataDatasets(
             deps.pool,
             tenant.tenantId,
-            {
-              q: query.q,
-              category: query.category,
-              keyword: query.keyword,
-            },
-            { limit: query.limit, offset: query.offset },
           );
-          const linkHeaders: string[] = [];
-          if (query.offset > 0) {
-            linkHeaders.push(
-              `<${pageUrl(Math.max(0, query.offset - query.limit))}>; rel="prev"`,
-            );
-          }
-          if (result.pagination.hasMore) {
-            linkHeaders.push(
-              `<${pageUrl(query.offset + query.limit)}>; rel="next"`,
-            );
-          }
           return {
             contentType: LD_JSON_TYPE,
             body: buildDcatCatalog({
-              datasets: result.items,
+              datasets,
               baseUrl,
               title: `${publisherName} open data catalogue`,
               publisherName,
               datasetUrl: (slug) => `${baseUrl}/dcat/datasets/${slug}`,
               itemsUrl: (slug) =>
                 `${baseUrl}/ogc/collections/${slug}/items`,
-              collectionUrl: (slug) =>
-                `${baseUrl}/ogc/collections/${slug}`,
             }),
             lastModified: stamp.lastModified,
-            ...(linkHeaders.length > 0
-              ? { headers: { Link: linkHeaders.join(", ") } }
-              : {}),
           };
         },
       });
@@ -779,7 +755,6 @@ export function registerOpenDataPublicRoutes(
           body: buildDcatDataset(source.dataset, {
             datasetUrl: `${baseUrl}/dcat/datasets/${slug}`,
             itemsUrl: `${baseUrl}/ogc/collections/${slug}/items`,
-            collectionUrl: `${baseUrl}/ogc/collections/${slug}`,
           }),
           lastModified: source.datasetUpdatedAt,
         }),
