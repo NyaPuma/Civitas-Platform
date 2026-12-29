@@ -10,6 +10,17 @@ export const tenantProfileSchema = z.object({
   website: z.string().nullable(),
   notes: z.string().nullable(),
   defaultLocale: localeSchema.nullable(),
+  timeZone: z.string().refine(
+  (value) => {
+    try {
+      new Intl.DateTimeFormat("en-GB", { timeZone: value });
+      return true;
+    } catch {
+      return false;
+    }
+  },
+  { message: "invalid IANA time zone" },
+),
   updatedAt: z.string(),
 });
 export type TenantProfile = z.infer<typeof tenantProfileSchema>;
@@ -21,6 +32,17 @@ export const updateTenantProfileRequestSchema = z.object({
   website: z.string().trim().url().max(300).nullable().optional(),
   notes: z.string().trim().max(2_000).nullable().optional(),
   defaultLocale: localeSchema.nullable().optional(),
+  timeZone: z.string().trim().min(1).max(64).refine(
+  (value) => {
+    try {
+      new Intl.DateTimeFormat("en-GB", { timeZone: value });
+      return true;
+    } catch {
+      return false;
+    }
+  },
+  { message: "invalid IANA time zone" },
+).optional(),
 });
 export type UpdateTenantProfileRequest = z.infer<
   typeof updateTenantProfileRequestSchema
@@ -36,6 +58,7 @@ export const publicTenantInfoSchema = z.object({
   address: z.string().nullable(),
   website: z.string().nullable(),
   defaultLocale: localeSchema.nullable(),
+  timeZone: z.string().default("Europe/Lisbon"),
   branding: publicTenantBrandingSchema.nullable(),
 });
 export type PublicTenantInfo = z.infer<typeof publicTenantInfoSchema>;

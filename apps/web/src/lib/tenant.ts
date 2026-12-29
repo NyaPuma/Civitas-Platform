@@ -9,6 +9,7 @@ export interface WebTenant {
   name: string;
   status: string;
   defaultLocale: string | null;
+  timeZone: string;
   branding: PublicTenantBranding;
 }
 

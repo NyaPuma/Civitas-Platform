@@ -167,37 +167,52 @@ export function SuppliersDirectory({
       {listings.length === 0 ? (
         <p className="muted">{t("directory.noResults")}</p>
       ) : (
-        <ul className="notice-list">
+        <ul className="civic-clean-list">
           {listings.map((listing) => (
-            <li key={listing.id} className="notice">
-              <div className="incident-main">
-                <strong>{listing.name}</strong>
-                <span className="badge">
-                  {domainLabel(t, "businessCategory", listing.category)}
-                </span>
-                {listing.parish ? <span className="badge">{listing.parish}</span> : null}
+            <li key={listing.id} className="civic-entry-row">
+              <div className="civic-entry-body">
+                <div className="civic-entry-title-row">
+                  <Link
+                    className="civic-entry-title"
+                    href={`/suppliers/${listing.id}`}
+                  >
+                    {listing.name}
+                  </Link>
+                  <span className="badge">
+                    {domainLabel(t, "businessCategory", listing.category)}
+                  </span>
+                  {listing.parish ? (
+                    <span className="badge">{listing.parish}</span>
+                  ) : null}
+                </div>
+                <p>{listing.description}</p>
+                <div className="incident-meta">
+                  {listing.address ? <span>{listing.address}</span> : null}
+                  {listing.phone ? (
+                    <a href={`tel:${listing.phone}`}>{listing.phone}</a>
+                  ) : null}
+                  {listing.email ? (
+                    <a href={`mailto:${listing.email}`}>{listing.email}</a>
+                  ) : null}
+                  {listing.website ? (
+                    <a
+                      href={listing.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {t("directory.visitWebsite")}
+                    </a>
+                  ) : null}
+                </div>
               </div>
-              <p>{listing.description}</p>
-              <div className="incident-meta">
-                {listing.address ? <span>{listing.address}</span> : null}
-                {listing.phone ? (
-                  <a href={`tel:${listing.phone}`}>{listing.phone}</a>
-                ) : null}
-                {listing.email ? (
-                  <a href={`mailto:${listing.email}`}>{listing.email}</a>
-                ) : null}
-                {listing.website ? (
-                  <a href={listing.website} target="_blank" rel="noopener noreferrer">
-                    {t("directory.visitWebsite")}
-                  </a>
-                ) : null}
+              <div className="civic-entry-actions">
+                <Link
+                  className="button ghost"
+                  href={`/suppliers/${listing.id}`}
+                >
+                  {t("directory.viewDetails")}
+                </Link>
               </div>
-              <Link
-                className="button ghost"
-                href={`/suppliers/${listing.id}`}
-              >
-                {t("directory.viewDetails")}
-              </Link>
             </li>
           ))}
         </ul>

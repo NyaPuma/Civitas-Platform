@@ -10,6 +10,7 @@ export interface ResolvedTenant {
   name: string;
   status: string;
   defaultLocale: string | null;
+  timeZone: string;
   branding: PublicTenantBranding;
 }
 
@@ -45,7 +46,7 @@ export class TenantRegistry {
           // them; treat those as a miss so the database fills in the
           // current shape.
           const tenant = JSON.parse(cached) as Partial<ResolvedTenant>;
-          if (tenant.branding && "defaultLocale" in tenant) {
+          if (tenant.branding && "defaultLocale" in tenant && "timeZone" in tenant) {
             return tenant as ResolvedTenant;
           }
         }
@@ -65,6 +66,7 @@ export class TenantRegistry {
       logo_alt: string | null;
       logo_version: number;
       default_locale: string | null;
+      time_zone: string | null;
     }>(
       `SELECT t.id, t.slug, t.name, t.status,
               COALESCE(b.accent_color, $2) AS accent_color,
@@ -73,12 +75,14 @@ export class TenantRegistry {
               b.logo_bytes IS NOT NULL AS has_logo,
               b.logo_alt,
               COALESCE(b.logo_version, 0) AS logo_version,
-              p.default_locale
+              p.default_locale,
+              COALESCE(p.time_zone, 'Europe/Lisbon') AS time_zone
        FROM tenant_domains d
        JOIN tenants t ON t.id = d.tenant_id
        LEFT JOIN tenant_branding b ON b.tenant_id = t.id
        LEFT JOIN tenant_profiles p ON p.tenant_id = t.id
-       WHERE d.domain = $1`,
+       WHERE d.domain = $1
+         AND (d.is_primary OR d.verified_at IS NOT NULL)`,
       [
         host,
         tenantBrandingDefaults.accentColor,
@@ -94,6 +98,7 @@ export class TenantRegistry {
       name: row.name,
       status: row.status,
       defaultLocale: row.default_locale,
+      timeZone: row.time_zone ?? "Europe/Lisbon",
       branding: {
         accentColor: row.accent_color,
         surfaceTint: row.surface_tint,

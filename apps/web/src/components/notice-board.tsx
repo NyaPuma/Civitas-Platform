@@ -10,6 +10,7 @@ import type {
 } from "@civitas/contracts";
 import { domainLabel } from "@/lib/domain-labels";
 import { formatDateTime } from "@/lib/format";
+import { CivicCollapsibleForm } from "./civic/civic-collapsible-form";
 
 export interface NoticeBoardProps {
   initialNotices: Notice[];
@@ -31,6 +32,7 @@ export function NoticeBoard({
   const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
+  const [statusFilter, setStatusFilter] = useState<string>("all");
 
   const refresh = useCallback(async () => {
     const response = await fetch("/api/notices", {
@@ -82,6 +84,8 @@ export function NoticeBoard({
           body: data.get("body"),
           severity: data.get("severity"),
           visibility: data.get("visibility"),
+          affectedArea: data.get("affectedArea") || undefined,
+          guidance: data.get("guidance") || undefined,
         }),
       });
       if (!response.ok) {
@@ -119,47 +123,85 @@ export function NoticeBoard({
   return (
     <div className="stack">
       {canWrite ? (
-        <form className="form" onSubmit={createNotice}>
-          <div className="row-form">
-            <label className="field grow">
-              <span>{t("fields.title")}</span>
-              <input name="title" required minLength={3} maxLength={200} />
+        <CivicCollapsibleForm
+          openLabel={`+ ${t("notices.createDraft")}`}
+          closeLabel={t("actions.cancel")}
+        >
+          <form className="form" onSubmit={createNotice}>
+            <div className="row-form">
+              <label className="field grow">
+                <span>{t("fields.title")}</span>
+                <input name="title" required minLength={3} maxLength={200} />
+              </label>
+              <label className="field">
+                <span>{t("fields.severity")}</span>
+                <select name="severity" defaultValue="info">
+                  <option value="info">
+                    {domainLabel(t, "noticeSeverity", "info")}
+                  </option>
+                  <option value="warning">
+                    {domainLabel(t, "noticeSeverity", "warning")}
+                  </option>
+                  <option value="danger">
+                    {domainLabel(t, "noticeSeverity", "danger")}
+                  </option>
+                </select>
+              </label>
+              <label className="field">
+                <span>{t("fields.visibility")}</span>
+                <select name="visibility" defaultValue="public">
+                  <option value="public">
+                    {domainLabel(t, "noticeVisibility", "public")}
+                  </option>
+                  <option value="internal">
+                    {domainLabel(t, "noticeVisibility", "internal")}
+                  </option>
+                </select>
+              </label>
+            </div>
+            <label className="field">
+              <span>{t("fields.body")}</span>
+              <textarea name="body" required minLength={3} maxLength={20000} rows={3} />
             </label>
             <label className="field">
-              <span>{t("fields.severity")}</span>
-              <select name="severity" defaultValue="info">
-                <option value="info">
-                  {domainLabel(t, "noticeSeverity", "info")}
-                </option>
-                <option value="warning">
-                  {domainLabel(t, "noticeSeverity", "warning")}
-                </option>
-                <option value="danger">
-                  {domainLabel(t, "noticeSeverity", "danger")}
-                </option>
-              </select>
+              <span>{t("alertBanner.affectedArea")}</span>
+              <input name="affectedArea" maxLength={200} />
             </label>
             <label className="field">
-              <span>{t("fields.visibility")}</span>
-              <select name="visibility" defaultValue="public">
-                <option value="public">
-                  {domainLabel(t, "noticeVisibility", "public")}
-                </option>
-                <option value="internal">
-                  {domainLabel(t, "noticeVisibility", "internal")}
-                </option>
-              </select>
+              <span>{t("alertBanner.guidance")}</span>
+              <textarea name="guidance" maxLength={2000} rows={2} />
             </label>
-          </div>
-          <label className="field">
-            <span>{t("fields.body")}</span>
-            <textarea name="body" required minLength={3} maxLength={20000} rows={3} />
-          </label>
-          <button className="button" type="submit" disabled={pending}>
-            {pending ? t("actions.saving") : t("notices.createDraft")}
-          </button>
-        </form>
+            <div>
+              <button className="button" type="submit" disabled={pending}>
+                {pending ? t("actions.saving") : t("notices.createDraft")}
+              </button>
+            </div>
+          </form>
+        </CivicCollapsibleForm>
       ) : null}
+
+      <div className="civic-filter-bar" role="group" aria-label={t("fields.status")}>
+        <button
+          type="button"
+          className="civic-filter-chip"
+          aria-pressed={statusFilter === "all"}
+          onClick={() => setStatusFilter("all")}
+        >
+          {notices.length}
+        </button>
+        {(["draft", "published", "archived"] as const).map((status) => (
+          <button
+            key={status}
+            type="button"
+            className="civic-filter-chip"
+            aria-pressed={statusFilter === status}
+            onClick={() => setStatusFilter(status)}
+          >
+            {domainLabel(t, "noticeStatus", status)} (
+            {notices.filter((n) => n.status === status).length})
+          </button>
+        ))}
+      </div>
 
       {error ? (
         <p className="alert" role="alert">
@@ -167,11 +209,17 @@ export function NoticeBoard({
         </p>
       ) : null}
 
-      {notices.length === 0 ? (
-        <p className="muted">{t("notices.emptyBoard")}</p>
-      ) : (
-        <ul className="notice-list">
-          {notices.map((notice) => (
+      {(() => {
+        const visible =
+          statusFilter === "all"
+            ? notices
+            : notices.filter((n) => n.status === statusFilter);
+        if (visible.length === 0) {
+          return <p className="muted">{t("notices.emptyBoard")}</p>;
+        }
+        return (
+          <ul className="notice-list">
+            {visible.map((notice) => (
             <li key={notice.id} className="notice">
               <div className="incident-main">
                 <span className={`severity severity-${notice.severity}`}>
@@ -217,9 +265,10 @@ export function NoticeBoard({
                 ) : null}
               </div>
             </li>
-          ))}
-        </ul>
-      )}
+            ))}
+          </ul>
+        );
+      })()}
 
       {pagination?.hasMore ? (
         <div className="masthead-actions">

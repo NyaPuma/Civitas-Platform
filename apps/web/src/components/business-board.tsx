@@ -9,6 +9,8 @@ import type {
 } from "@civitas/contracts";
 import { BUSINESS_CATEGORIES } from "@civitas/contracts";
 import { domainLabel } from "@/lib/domain-labels";
+import { CivicCollapsibleForm } from "./civic/civic-collapsible-form";
+import { CivicPagination } from "./civic/civic-pagination";
 
 export interface BusinessBoardProps {
   initialListings: BusinessListing[];
@@ -30,6 +32,8 @@ export function BusinessBoard({
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [statusFilter, setStatusFilter] = useState<string>("all");
+  const [shown, setShown] = useState(8);
 
   const refresh = useCallback(async () => {
     const response = await fetch("/api/business-listings", {
@@ -285,7 +289,43 @@ export function BusinessBoard({
 
   return (
     <div className="stack">
-      {canWrite ? listingForm(undefined, createListing) : null}
+      {canWrite ? (
+        <CivicCollapsibleForm
+          openLabel={`+ ${t("directory.createDraft")}`}
+          closeLabel={t("actions.cancel")}
+        >
+          {listingForm(undefined, createListing)}
+        </CivicCollapsibleForm>
+      ) : null}
+
+      <div className="civic-filter-bar" role="group" aria-label={t("fields.status")}>
+        <button
+          type="button"
+          className="civic-filter-chip"
+          aria-pressed={statusFilter === "all"}
+          onClick={() => {
+            setStatusFilter("all");
+            setShown(8);
+          }}
+        >
+          {listings.length}
+        </button>
+        {(["draft", "published", "archived"] as const).map((status) => (
+          <button
+            key={status}
+            type="button"
+            className="civic-filter-chip"
+            aria-pressed={statusFilter === status}
+            onClick={() => {
+              setStatusFilter(status);
+              setShown(8);
+            }}
+          >
+            {domainLabel(t, "businessStatus", status)} (
+            {listings.filter((l) => l.status === status).length})
+          </button>
+        ))}
+      </div>
 
       {error ? (
         <p className="alert" role="alert">
@@ -293,11 +333,18 @@ export function BusinessBoard({
         </p>
       ) : null}
 
-      {listings.length === 0 ? (
-        <p className="muted">{t("directory.emptyBoard")}</p>
-      ) : (
-        <ul className="notice-list">
-          {listings.map((listing) => (
+      {(() => {
+        const visible =
+          statusFilter === "all"
+            ? listings
+            : listings.filter((l) => l.status === statusFilter);
+        if (visible.length === 0) {
+          return <p className="muted">{t("directory.emptyBoard")}</p>;
+        }
+        return (
+          <>
+            <ul className="notice-list">
+              {visible.slice(0, shown).map((listing) => (
             <li key={listing.id} className="notice">
               {editingId === listing.id ? (
                 listingForm(listing, (e) => void updateListing(e, listing))
@@ -355,9 +402,19 @@ export function BusinessBoard({
                 </>
               )}
             </li>
-          ))}
-        </ul>
-      )}
+            ))}
+          </ul>
+          <CivicPagination
+            shown={shown}
+            total={visible.length}
+            step={8}
+            moreLabel={t("actions.loadMore")}
+            onShowMore={() => setShown((prev) => prev + 8)}
+            onShowLess={() => setShown(8)}
+          />
+          </>
+        );
+      })()}
 
       {pagination?.hasMore ? (
         <div className="masthead-actions">

@@ -1,12 +1,17 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import type { LocaleCode } from "@civitas/contracts";
+import { AlertSubscriptionForm } from "@/components/alert-subscription-form";
 import { PublicIncidentRecords } from "@/components/public-incident-records";
 import { fetchPublicIncidentPins } from "@/lib/public-incidents";
 import { resolveTenant } from "@/lib/tenant";
 
 export const dynamic = "force-dynamic";
 
-export default async function AlertsPage() {
+export default async function AlertsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ unsub?: string }>;
+}) {
   const t = await getTranslations();
   const locale = (await getLocale()) as LocaleCode;
   const tenant = await resolveTenant();
@@ -21,6 +26,7 @@ export default async function AlertsPage() {
     );
   }
   const pins = await fetchPublicIncidentPins();
+  const { unsub } = await searchParams;
   return (
     <PublicIncidentRecords
       t={t}
@@ -39,6 +45,15 @@ export default async function AlertsPage() {
         issuingAuthority: t("portal.issuingAuthority"),
         updatedAt: (date) => t("liveMap.updatedAt", { date }),
       }}
+      footer={
+        <section className="card edition-block">
+          <h2>{t("subscriptions.title")}</h2>
+          <p className="muted" style={{ marginBlockEnd: "var(--space-4)" }}>
+            {t("subscriptions.body")}
+          </p>
+          <AlertSubscriptionForm initialUnsubscribeToken={unsub} />
+        </section>
+      }
     />
   );
 }

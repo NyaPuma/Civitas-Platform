@@ -19,7 +19,7 @@ export function LanguageSwitcher({ locale }: { locale: LocaleCode }) {
 
   return (
     <label className="locale-switcher">
-      <span>{t("common.language")}</span>
+      <span className="sr-only">{t("common.language")}</span>
       <select
         value={locale}
         onChange={onChange}

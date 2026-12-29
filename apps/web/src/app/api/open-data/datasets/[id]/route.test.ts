@@ -55,7 +55,7 @@ const session: SessionUser = {
   tenantName: "Example",
   role: "operator",
   permissions: ["layers:read", "layers:write"],
-  platformAdmin: false,
+  platformAdmin: false, mfaEnabled: false,
   locale: "en-GB",
 };
 

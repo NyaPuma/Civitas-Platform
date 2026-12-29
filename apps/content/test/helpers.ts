@@ -30,7 +30,7 @@ export async function resetContentTestDatabase(): Promise<void> {
   await client.connect();
   try {
     await client.query(
-      "TRUNCATE TABLE notices, events, editorial_articles, editorial_article_revisions, job_postings CASCADE",
+      "TRUNCATE TABLE notices, events, editorial_articles, editorial_article_revisions, job_postings, faqs, alert_subscriptions, service_status_reports CASCADE",
     );
   } finally {
     await client.end();

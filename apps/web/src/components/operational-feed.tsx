@@ -16,6 +16,8 @@ import { formatDateTime } from "@/lib/format";
 import { useRealtime } from "@/lib/use-realtime";
 import { IncidentTrackingMeta } from "./incident-tracking-meta";
 import { PointPicker, type MapPoint } from "./point-picker";
+import { CivicCollapsibleForm } from "./civic/civic-collapsible-form";
+import { CivicPagination } from "./civic/civic-pagination";
 
 const TYPES: IncidentType[] = [
   "fire",
@@ -47,6 +49,7 @@ export function OperationalFeed({
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const [point, setPoint] = useState<MapPoint | null>(null);
+  const [shown, setShown] = useState(8);
 
   const refresh = useCallback(async () => {
     const response = await fetch("/api/incidents", { cache: "no-store" });
@@ -113,48 +116,53 @@ export function OperationalFeed({
       </div>
 
       {canWrite ? (
-        <form className="form stack" onSubmit={createIncident}>
-          <PointPicker
-            basemap={basemap}
-            value={point}
-            onChange={setPoint}
-            ariaLabel={t("incidents.pointMapLabel")}
-            className="incident-point-picker"
-          />
-          <div className="row-form">
-            <label className="field grow">
-              <span>{t("fields.incidentTitle")}</span>
-              <input name="title" required minLength={3} maxLength={200} />
-            </label>
-            <label className="field">
-              <span>{t("fields.type")}</span>
-              <select name="type" defaultValue="fire">
-                {TYPES.map((type) => (
-                  <option key={type} value={type}>
-                    {domainLabel(t, "incidentType", type)}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="field">
-              <span>{t("fields.severity")}</span>
-              <select name="severity" defaultValue="medium">
-                {SEVERITIES.map((severity) => (
-                  <option key={severity} value={severity}>
-                    {domainLabel(t, "incidentSeverity", severity)}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="field">
-              <span>{t("fields.location")}</span>
-              <input name="location" maxLength={200} />
-            </label>
-            <button className="button" type="submit" disabled={pending}>
-              {pending ? t("incidents.reporting") : t("incidents.report")}
-            </button>
-          </div>
-        </form>
+        <CivicCollapsibleForm
+          openLabel={`+ ${t("incidents.report")}`}
+          closeLabel={t("actions.cancel")}
+        >
+          <form className="form stack" onSubmit={createIncident}>
+            <PointPicker
+              basemap={basemap}
+              value={point}
+              onChange={setPoint}
+              ariaLabel={t("incidents.pointMapLabel")}
+              className="incident-point-picker"
+            />
+            <div className="row-form">
+              <label className="field grow">
+                <span>{t("fields.incidentTitle")}</span>
+                <input name="title" required minLength={3} maxLength={200} />
+              </label>
+              <label className="field">
+                <span>{t("fields.type")}</span>
+                <select name="type" defaultValue="fire">
+                  {TYPES.map((type) => (
+                    <option key={type} value={type}>
+                      {domainLabel(t, "incidentType", type)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="field">
+                <span>{t("fields.severity")}</span>
+                <select name="severity" defaultValue="medium">
+                  {SEVERITIES.map((severity) => (
+                    <option key={severity} value={severity}>
+                      {domainLabel(t, "incidentSeverity", severity)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="field">
+                <span>{t("fields.location")}</span>
+                <input name="location" maxLength={200} />
+              </label>
+              <button className="button" type="submit" disabled={pending}>
+                {pending ? t("incidents.reporting") : t("incidents.report")}
+              </button>
+            </div>
+          </form>
+        </CivicCollapsibleForm>
       ) : null}
 
       {error ? (
@@ -166,51 +174,61 @@ export function OperationalFeed({
       {incidents.length === 0 ? (
         <p className="muted">{t("incidents.empty")}</p>
       ) : (
-        <ul className="incident-list">
-          {incidents.map((incident) => (
-            <li key={incident.id} className="incident">
-              <div className="incident-main">
-                <span className={`severity severity-${incident.severity}`}>
-                  {domainLabel(t, "incidentSeverity", incident.severity)}
-                </span>
-                <Link href={`/incidents/${incident.id}`}>
-                  <strong>{incident.title}</strong>
-                </Link>
-                <span className="muted">
-                  {domainLabel(t, "incidentType", incident.type)}
-                  {incident.reportCategory
-                    ? ` · ${domainLabel(t, "reportCategory", incident.reportCategory)}`
-                    : ""}
-                  {incident.location ? ` · ${incident.location}` : ""}
-                </span>
-              </div>
-              <div className="incident-meta">
-                {incident.source === "public_report" ? (
-                  <span className="badge">
-                    {domainLabel(t, "incidentSource", incident.source)}
+        <>
+          <ul className="incident-list">
+            {incidents.slice(0, shown).map((incident) => (
+              <li key={incident.id} className="incident">
+                <div className="incident-main">
+                  <span className={`severity severity-${incident.severity}`}>
+                    {domainLabel(t, "incidentSeverity", incident.severity)}
                   </span>
-                ) : null}
-                <IncidentTrackingMeta
-                  incident={incident}
-                  locale={locale}
-                  t={t}
-                />
-                <span className={`badge status-${incident.status}`}>
-                  {domainLabel(t, "incidentStatus", incident.status)}
-                </span>
-                <span className="muted">
-                  {t("common.utcDateTime", {
-                    date: formatDateTime(
-                      locale,
-                      new Date(incident.createdAt),
-                      "UTC",
-                    ),
-                  })}
-                </span>
-              </div>
-            </li>
-          ))}
-        </ul>
+                  <Link href={`/incidents/${incident.id}`}>
+                    <strong>{incident.title}</strong>
+                  </Link>
+                  <span className="muted">
+                    {domainLabel(t, "incidentType", incident.type)}
+                    {incident.reportCategory
+                      ? ` · ${domainLabel(t, "reportCategory", incident.reportCategory)}`
+                      : ""}
+                    {incident.location ? ` · ${incident.location}` : ""}
+                  </span>
+                </div>
+                <div className="incident-meta">
+                  {incident.source === "public_report" ? (
+                    <span className="badge">
+                      {domainLabel(t, "incidentSource", incident.source)}
+                    </span>
+                  ) : null}
+                  <IncidentTrackingMeta
+                    incident={incident}
+                    locale={locale}
+                    t={t}
+                  />
+                  <span className={`badge status-${incident.status}`}>
+                    {domainLabel(t, "incidentStatus", incident.status)}
+                  </span>
+                  <span className="muted">
+                    {t("common.utcDateTime", {
+                      date: formatDateTime(
+                        locale,
+                        new Date(incident.createdAt),
+                        "UTC",
+                      ),
+                    })}
+                  </span>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <CivicPagination
+            shown={shown}
+            total={incidents.length}
+            step={8}
+            moreLabel={t("actions.loadMore")}
+            onShowMore={() => setShown((prev) => prev + 8)}
+            onShowLess={() => setShown(8)}
+          />
+        </>
       )}
     </div>
   );

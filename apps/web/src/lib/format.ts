@@ -10,8 +10,12 @@ const numberFormatters = new Map<string, Intl.NumberFormat>();
 const currencyFormatters = new Map<string, Intl.NumberFormat>();
 const percentFormatters = new Map<string, Intl.NumberFormat>();
 
+/** Municipal default zone (Fase 1): dates render in Europe/Lisbon unless a
+ * tenant configured another IANA zone in its profile. */
+export const DEFAULT_TIME_ZONE = "Europe/Lisbon";
+
 function dateCacheKey(locale: LocaleCode, timeZone?: string): string {
-  return timeZone ? `${locale}|${timeZone}` : locale;
+  return `${locale}|${timeZone ?? DEFAULT_TIME_ZONE}`;
 }
 
 function dateFormatter(
@@ -19,13 +23,14 @@ function dateFormatter(
   timeZone?: string,
 ): Intl.DateTimeFormat {
   const key = dateCacheKey(locale, timeZone);
+  const zone = timeZone ?? DEFAULT_TIME_ZONE;
   let formatter = dateFormatters.get(key);
   if (!formatter) {
     formatter = new Intl.DateTimeFormat(intlTag(locale), {
       day: "numeric",
       month: "short",
       year: "numeric",
-      timeZone,
+      timeZone: zone,
     });
     dateFormatters.set(key, formatter);
   }
@@ -37,6 +42,7 @@ function dateTimeFormatter(
   timeZone?: string,
 ): Intl.DateTimeFormat {
   const key = dateCacheKey(locale, timeZone);
+  const zone = timeZone ?? DEFAULT_TIME_ZONE;
   let formatter = dateTimeFormatters.get(key);
   if (!formatter) {
     formatter = new Intl.DateTimeFormat(intlTag(locale), {
@@ -45,7 +51,7 @@ function dateTimeFormatter(
       year: "numeric",
       hour: "2-digit",
       minute: "2-digit",
-      timeZone,
+      timeZone: zone,
     });
     dateTimeFormatters.set(key, formatter);
   }

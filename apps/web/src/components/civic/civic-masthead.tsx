@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { LocaleCode, SessionUser } from "@civitas/contracts";
 import { getTranslations } from "next-intl/server";
 import { LanguageSwitcher } from "@/components/language-switcher";
@@ -70,30 +71,59 @@ export async function CivicMasthead({
   const t = await getTranslations("nav");
   const tCommon = await getTranslations("common");
   const identity = identityModel(tenant);
+  const homeHref = session ? "/workspace" : "/";
   return (
     <header className="civic-masthead">
-      <div className="app-identity">
-        <TenantLogo logoUrl={identity.logoUrl} logoAlt={identity.logoAlt} />
-        {tenant ? (
-          <div className="app-identity-text">
-            <span className="app-tenant-name">{identity.name}</span>
-            <span className="app-civitas-caption">Civitas</span>
-          </div>
-        ) : null}
-      </div>
-      <div className="civic-masthead-nav">
-        <CivicNav session={session} />
-      </div>
-      <details className="civic-menu">
-        <summary>{t("menu")}</summary>
-        <CivicNav session={session} />
-      </details>
-      <div className="locale-bar">
-        <LanguageSwitcher locale={locale} />
-        <MastheadSignOut
-          signedIn={Boolean(session)}
-          label={tCommon("signOut")}
-        />
+      <div className="civic-masthead-inner">
+        <Link className="app-identity" href={homeHref}>
+          {identity.logoUrl || !tenant ? (
+            <TenantLogo logoUrl={identity.logoUrl} logoAlt={identity.logoAlt} />
+          ) : null}
+          {tenant ? (
+            <div className="app-identity-text">
+              <span className="app-tenant-name">{identity.name}</span>
+              <span className="app-civitas-caption">Civitas</span>
+            </div>
+          ) : null}
+        </Link>
+        <div className="civic-masthead-nav">
+          <CivicNav session={session} variant="desktop" />
+        </div>
+        <div className="locale-bar">
+          <Link
+            className="masthead-search-link"
+            href="/search"
+            aria-label={t("search")}
+            title={t("search")}
+          >
+            <svg
+              aria-hidden="true"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+          </Link>
+          <LanguageSwitcher locale={locale} />
+          {session ? (
+            <MastheadSignOut signedIn={true} label={tCommon("signOut")} />
+          ) : (
+            <Link className="masthead-signin" href="/login">
+              {tCommon("signIn")}
+            </Link>
+          )}
+        </div>
+        <details className="civic-menu">
+          <summary>{t("menu")}</summary>
+          <CivicNav session={session} variant="mobile" />
+        </details>
       </div>
     </header>
   );

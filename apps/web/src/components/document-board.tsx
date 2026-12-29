@@ -11,6 +11,7 @@ import type {
 import { formatDateTime } from "@/lib/format";
 import { domainLabel } from "@/lib/domain-labels";
 import { useRealtime } from "@/lib/use-realtime";
+import { CivicCollapsibleForm } from "./civic/civic-collapsible-form";
 
 const CATEGORIES: Document["category"][] = [
   "notice",
@@ -155,29 +156,34 @@ export function DocumentBoard({
   return (
     <div className="stack">
       {canWrite ? (
-        <form className="form row-form" onSubmit={upload}>
-          <label className="field grow">
-            <span>{t("fields.title")}</span>
-            <input name="title" maxLength={200} />
-          </label>
-          <label className="field">
-            <span>{t("fields.category")}</span>
-            <select name="category" defaultValue="other">
-              {CATEGORIES.map((category) => (
-                <option key={category} value={category}>
-                  {domainLabel(t, "documentCategory", category)}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="field grow">
-            <span>{t("documents.fileLabel")}</span>
-            <input name="file" type="file" required />
-          </label>
-          <button className="button" type="submit" disabled={pending}>
-            {pending ? t("documents.uploading") : t("actions.upload")}
-          </button>
-        </form>
+        <CivicCollapsibleForm
+          openLabel={`+ ${t("actions.upload")}`}
+          closeLabel={t("actions.cancel")}
+        >
+          <form className="form row-form" onSubmit={upload}>
+            <label className="field grow">
+              <span>{t("fields.title")}</span>
+              <input name="title" maxLength={200} />
+            </label>
+            <label className="field">
+              <span>{t("fields.category")}</span>
+              <select name="category" defaultValue="other">
+                {CATEGORIES.map((category) => (
+                  <option key={category} value={category}>
+                    {domainLabel(t, "documentCategory", category)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="field grow">
+              <span>{t("documents.fileLabel")}</span>
+              <input name="file" type="file" required />
+            </label>
+            <button className="button" type="submit" disabled={pending}>
+              {pending ? t("documents.uploading") : t("actions.upload")}
+            </button>
+          </form>
+        </CivicCollapsibleForm>
       ) : null}
 
       {error ? (

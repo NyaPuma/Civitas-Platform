@@ -116,7 +116,11 @@
     "jobs": "Jobs",
     "careers": "Careers",
     "directory": "Directory",
-    "suppliers": "Suppliers"
+    "suppliers": "Suppliers",
+    "faq": "FAQ",
+    "serviceStatus": "Service status",
+    "search": "Search",
+    "edicts": "Edict archive"
   },
   "home": {
     "unknownMunicipalityHint": "이 주소는 어떤 지방자치단체와도 연결되어 있지 않습니다. URL을 확인하거나 지자체 관리자에게 문의하세요.",
@@ -133,7 +137,12 @@
     "body": "지방자치단체에서 발급한 계정을 사용하세요.",
     "failed": "로그인에 실패했습니다",
     "signingIn": "로그인 중…",
-    "backToPortal": "공개 포털로 돌아가기"
+    "backToPortal": "공개 포털로 돌아가기",
+    "mfaTitle": "Two-factor verification",
+    "mfaCode": "Authenticator code",
+    "mfaVerify": "Verify and sign in",
+    "mfaEnrollBody": "Enable two-factor authentication: save the secret and confirm with a 6-digit code.",
+    "mfaSecret": "Secret (store it in a password manager)"
   },
   "dashboard": {
     "feedTitle": "운영 피드",
@@ -590,7 +599,41 @@
     "contrastPass": "통과",
     "contrastFail": "실패",
     "contrastSuggest": "{color} 사용",
-    "contrastInvalid": "대비를 확인하려면 두 필드에 전체 16진수 색상을 입력하세요."
+    "contrastInvalid": "대비를 확인하려면 두 필드에 전체 16진수 색상을 입력하세요.",
+    "timeZone": "Time zone (IANA)",
+    "mfaTitle": "Account security (MFA)",
+    "mfaBody": "Two-factor authentication with TOTP codes. Platform administrators must enable it.",
+    "mfaEnabledState": "Enabled",
+    "mfaDisabledState": "Disabled",
+    "mfaSetup": "Generate secret",
+    "mfaEnable": "Enable with code",
+    "mfaDisable": "Disable (password + code)",
+    "mfaSecretLabel": "Setup secret",
+    "sessionsTitle": "Active sessions",
+    "sessionsBody": "Devices signed in to this account. Revoke sessions you do not recognise.",
+    "sessionsRevoke": "Revoke",
+    "sessionsCurrent": "Current",
+    "exportData": "Export my data (GDPR)",
+    "deleteAccount": "Delete my account",
+    "deleteAccountBody": "Erases identifiers and revokes every session. This cannot be undone.",
+    "deletePassword": "Password to confirm",
+    "privacyTitle": "Privacy requests (DPO)",
+    "privacyBody": "Register of this municipality's GDPR requests, with the 30-day legal deadline.",
+    "privacyKind": "Type",
+    "privacySubject": "Data subject email",
+    "privacyCreate": "Register request",
+    "privacyStatus": "Status",
+    "privacyDue": "Deadline",
+    "apiClientsTitle": "API clients (OAuth2)",
+    "apiClientsBody": "client_credentials credentials for external integrations, limited to granted scopes.",
+    "apiClientsName": "Name",
+    "apiClientsScopes": "Scopes (space separated)",
+    "apiClientsCreate": "Create client",
+    "apiClientsSecretOnce": "Save the secret — shown only once.",
+    "apiClientsRotate": "Rotate secret",
+    "apiClientsDisable": "Disable",
+    "apiClientsEnable": "Enable",
+    "apiClientsClientId": "Client ID"
   },
   "platform": {
     "title": "플랫폼 관리",
@@ -606,7 +649,21 @@
     "tenantStatuses": {
       "active": "활성",
       "suspended": "일시 중지"
-    }
+    },
+    "createTenantTitle": "New municipality (wizard)",
+    "createTenant": "Create municipality",
+    "slug": "Slug",
+    "domain": "Domain",
+    "adminEmail": "Administrator email",
+    "adminName": "Administrator name",
+    "adminPassword": "Administrator password",
+    "domainsTitle": "Custom domains",
+    "domainsAdd": "Add domain",
+    "domainsVerify": "Verify DNS",
+    "domainsRemove": "Remove",
+    "domainsVerified": "Verified",
+    "domainsPending": "Pending",
+    "dnsHint": "Publish a TXT record `_civitas-challenge.{domain}` with the token, then verify."
   },
   "audit": {
     "title": "감사 로그",
@@ -758,7 +815,17 @@
         "title": "재정, 세금, 지역 경제",
         "summary": "지방세와 수수료, 공공 조달, 기업 지원 및 지역 상권."
       }
-    }
+    },
+    "requirements": "Requirements",
+    "fees": "Fees",
+    "deadlines": "Deadlines",
+    "hours": "Opening hours",
+    "submit": "Submit a request",
+    "directoryTitle": "Service details (municipality)",
+    "directoryBody": "Requirements, fees, deadlines and opening hours published by this municipality.",
+    "directoryManage": "Manage details (staff)",
+    "directorySave": "Save details",
+    "error": "Could not save."
   },
   "participation": {
     "title": "주민참여예산",
@@ -1182,6 +1249,90 @@
       "draft": "초안",
       "published": "게시됨",
       "withdrawn": "철회됨"
+    }
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "body": "Answers published by this municipality.",
+    "empty": "No FAQs published yet.",
+    "boardTitle": "Manage FAQs",
+    "boardBody": "Published questions are visible on the public portal.",
+    "question": "Question",
+    "answer": "Answer",
+    "category": "Category",
+    "sortOrder": "Order",
+    "published": "Published",
+    "create": "Create question",
+    "save": "Save",
+    "error": "Could not save the question."
+  },
+  "serviceStatus": {
+    "title": "Municipal service status",
+    "body": "Current status published by the municipality (water, collection, facilities and digital systems).",
+    "empty": "No service status published at the moment.",
+    "key": "Service key",
+    "label": "Service",
+    "status": "Status",
+    "note": "Note",
+    "update": "Update status",
+    "ok": "Operational",
+    "degraded": "Degraded",
+    "outage": "Unavailable",
+    "maintenance": "In maintenance",
+    "planned": "Planned",
+    "updatedAt": "Updated on {date}",
+    "error": "Could not save the status."
+  },
+  "alertBanner": {
+    "affectedArea": "Affected area",
+    "guidance": "Official guidance",
+    "publishedAt": "Published on {date}"
+  },
+  "search": {
+    "title": "Portal search",
+    "body": "Search notices, events, news, documents, services, support points, risks and FAQs.",
+    "placeholder": "Search term",
+    "submit": "Search",
+    "empty": "No results for \"{query}\".",
+    "resultsFor": "Results for \"{query}\"",
+    "degradedSome": "Some sources did not respond; results below may be incomplete."
+  },
+  "subscriptions": {
+    "title": "Subscribe to alerts",
+    "body": "Receive notices by email, by parish and/or topic. You can unsubscribe at any time.",
+    "email": "Email",
+    "parish": "Parish (optional)",
+    "topics": "Topics (comma separated)",
+    "submit": "Subscribe",
+    "subscribed": "Subscription recorded. Keep the unsubscribe link.",
+    "unsubscribe": "Unsubscribe",
+    "unsubscribed": "Subscription cancelled.",
+    "view": "Open alerts and subscriptions page"
+  },
+  "edicts": {
+    "title": "Edict archive",
+    "body": "Withdrawn edicts with integrity hash and publication/withdrawal dates.",
+    "empty": "No archived edicts.",
+    "certificate": "Posting certificate",
+    "publishedAt": "Published on {date}",
+    "archivedAt": "Withdrawn on {date}",
+    "hash": "SHA-256 hash",
+    "print": "Print certificate",
+    "frozenNote": "Record frozen in the archive; any later change is detectable from the hash."
+  },
+  "privacy": {
+    "kinds": {
+      "export": "Export",
+      "erasure": "Erasure",
+      "access": "Access",
+      "rectification": "Rectification",
+      "restriction": "Restriction"
+    },
+    "statuses": {
+      "received": "Received",
+      "in_progress": "In progress",
+      "completed": "Completed",
+      "rejected": "Rejected"
     }
   }
 }

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { CivicMarginRail } from "@/components/civic/civic-margin-rail";
 import { CivicSectionHeader } from "@/components/civic/civic-section-header";
+import { CivicTabs } from "@/components/civic/civic-tabs";
 import { TenantBrandingForm } from "@/components/tenant-branding-form";
 import { TenantProfileForm } from "@/components/tenant-profile-form";
 import { fetchTenantBranding, fetchTenantProfile } from "@/lib/identity";
@@ -48,36 +49,53 @@ export default async function SettingsPage() {
     <>
       <main id="main-content" tabIndex={-1} className="shell">
         <header className="edition-head">
-          <p className="eyebrow">{t("common.municipalAdministration")}</p>
-          <h1>{tenant.name}</h1>
+          <p className="eyebrow">{tenant.name}</p>
+          <h1>{t("settings.title")}</h1>
         </header>
-        <div className="stack">
-          <section className="card">
-            <CivicSectionHeader
-              title={t("settings.profileTitle")}
-              description={t("settings.profileBody")}
-              actions={
-                <span className="badge">{domainLabel(t, "role", session.role)}</span>
-              }
-            />
-            <TenantProfileForm initialProfile={profile} canEdit={canEdit} />
-          </section>
-          <section className="card">
-            <CivicSectionHeader
-              title={t("settings.brandingTitle")}
-              description={t("settings.brandingBody")}
-            />
-            {branding ? (
-              <TenantBrandingForm
-                initialBranding={branding}
-                canEdit={canEdit}
-                tenantName={tenant.name}
-              />
-            ) : (
-              <p className="muted">{t("settings.brandingUnavailable")}</p>
-            )}
-          </section>
-        </div>
+        <CivicTabs
+          label={t("settings.title")}
+          tabs={[
+            {
+              id: "profile",
+              label: t("settings.profileTitle"),
+              content: (
+                <section className="card">
+                  <CivicSectionHeader
+                    title={t("settings.profileTitle")}
+                    description={t("settings.profileBody")}
+                    actions={
+                      <span className="badge">
+                        {domainLabel(t, "role", session.role)}
+                      </span>
+                    }
+                  />
+                  <TenantProfileForm initialProfile={profile} canEdit={canEdit} />
+                </section>
+              ),
+            },
+            {
+              id: "branding",
+              label: t("settings.brandingTitle"),
+              content: (
+                <section className="card">
+                  <CivicSectionHeader
+                    title={t("settings.brandingTitle")}
+                    description={t("settings.brandingBody")}
+                  />
+                  {branding ? (
+                    <TenantBrandingForm
+                      initialBranding={branding}
+                      canEdit={canEdit}
+                      tenantName={tenant.name}
+                    />
+                  ) : (
+                    <p className="muted">{t("settings.brandingUnavailable")}</p>
+                  )}
+                </section>
+              ),
+            },
+          ]}
+        />
       </main>
       <CivicMarginRail
         label={t("settings.title")}

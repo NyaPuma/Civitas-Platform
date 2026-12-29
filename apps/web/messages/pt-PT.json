@@ -116,7 +116,11 @@
     "jobs": "Empregos",
     "careers": "Carreiras",
     "directory": "Diretório",
-    "suppliers": "Fornecedores"
+    "suppliers": "Fornecedores",
+    "faq": "Perguntas frequentes",
+    "serviceStatus": "Estado dos serviços",
+    "search": "Pesquisa",
+    "edicts": "Arquivo de editais"
   },
   "home": {
     "unknownMunicipalityHint": "Este endereço não está associado a um município. Verifique o URL ou contacte o administrador municipal.",
@@ -133,7 +137,12 @@
     "body": "Utilize a conta emitida pelo seu município.",
     "failed": "Não foi possível iniciar sessão",
     "signingIn": "A iniciar sessão…",
-    "backToPortal": "Voltar ao portal público"
+    "backToPortal": "Voltar ao portal público",
+    "mfaTitle": "Verificação em dois fatores",
+    "mfaCode": "Código do autenticador",
+    "mfaVerify": "Verificar e entrar",
+    "mfaEnrollBody": "Ative a verificação em dois fatores: guarde o segredo e confirme com um código de 6 dígitos.",
+    "mfaSecret": "Segredo (guarde-o num gestor de passwords)"
   },
   "dashboard": {
     "feedTitle": "Fluxo operacional",
@@ -590,7 +599,41 @@
     "contrastPass": "Passa",
     "contrastFail": "Falha",
     "contrastSuggest": "Usar {color}",
-    "contrastInvalid": "Introduza uma cor hexadecimal completa nos dois campos para verificar o contraste."
+    "contrastInvalid": "Introduza uma cor hexadecimal completa nos dois campos para verificar o contraste.",
+    "timeZone": "Fuso horário (IANA)",
+    "mfaTitle": "Segurança da conta (MFA)",
+    "mfaBody": "Autenticação em dois fatores com códigos TOTP. Administradores de plataforma devem ativá-la.",
+    "mfaEnabledState": "Ativada",
+    "mfaDisabledState": "Desativada",
+    "mfaSetup": "Gerar segredo",
+    "mfaEnable": "Ativar com código",
+    "mfaDisable": "Desativar (palavra-passe + código)",
+    "mfaSecretLabel": "Segredo de configuração",
+    "sessionsTitle": "Sessões ativas",
+    "sessionsBody": "Dispositivos com sessão iniciada nesta conta. Revogue sessões que não reconheça.",
+    "sessionsRevoke": "Revogar",
+    "sessionsCurrent": "Atual",
+    "exportData": "Exportar os meus dados (RGPD)",
+    "deleteAccount": "Eliminar a minha conta",
+    "deleteAccountBody": "Apaga os identificadores e revoga todas as sessões. Esta ação é irreversível.",
+    "deletePassword": "Palavra-passe para confirmar",
+    "privacyTitle": "Pedidos de privacidade (DPO)",
+    "privacyBody": "Registo de pedidos RGPD do município, com prazo legal de 30 dias.",
+    "privacyKind": "Tipo",
+    "privacySubject": "Email do titular",
+    "privacyCreate": "Registar pedido",
+    "privacyStatus": "Estado",
+    "privacyDue": "Prazo",
+    "apiClientsTitle": "Clientes API (OAuth2)",
+    "apiClientsBody": "Credenciais client_credentials para integrações externas, limitadas às scopes concedidas.",
+    "apiClientsName": "Nome",
+    "apiClientsScopes": "Scopes (separadas por espaços)",
+    "apiClientsCreate": "Criar cliente",
+    "apiClientsSecretOnce": "Guarde o segredo — só é mostrado uma vez.",
+    "apiClientsRotate": "Rodar segredo",
+    "apiClientsDisable": "Desativar",
+    "apiClientsEnable": "Ativar",
+    "apiClientsClientId": "Client ID"
   },
   "platform": {
     "title": "Administração da plataforma",
@@ -606,7 +649,21 @@
     "tenantStatuses": {
       "active": "Ativo",
       "suspended": "Suspenso"
-    }
+    },
+    "createTenantTitle": "Novo município (wizard)",
+    "createTenant": "Criar município",
+    "slug": "Slug",
+    "domain": "Domínio",
+    "adminEmail": "Email do administrador",
+    "adminName": "Nome do administrador",
+    "adminPassword": "Palavra-passe do administrador",
+    "domainsTitle": "Domínios personalizados",
+    "domainsAdd": "Adicionar domínio",
+    "domainsVerify": "Verificar DNS",
+    "domainsRemove": "Remover",
+    "domainsVerified": "Verificado",
+    "domainsPending": "Pendente",
+    "dnsHint": "Publique um registo TXT `_civitas-challenge.{domain}` com o token e depois verifique."
   },
   "audit": {
     "title": "Registo de auditoria",
@@ -758,7 +815,17 @@
         "title": "Finanças, Taxas e Economia Local",
         "summary": "Impostos e taxas locais, contratação pública, apoio às empresas e comércio local."
       }
-    }
+    },
+    "requirements": "Requisitos",
+    "fees": "Taxas",
+    "deadlines": "Prazos",
+    "hours": "Horários",
+    "submit": "Submeter pedido",
+    "directoryTitle": "Detalhes do serviço (município)",
+    "directoryBody": "Requisitos, taxas, prazos e horários publicados por este município.",
+    "directoryManage": "Gerir detalhes (staff)",
+    "directorySave": "Guardar detalhes",
+    "error": "Não foi possível guardar."
   },
   "participation": {
     "title": "Orçamento participativo",
@@ -1182,6 +1249,90 @@
       "draft": "Rascunho",
       "published": "Publicado",
       "withdrawn": "Retirado"
+    }
+  },
+  "faq": {
+    "title": "Perguntas frequentes",
+    "body": "Respostas publicadas por este município.",
+    "empty": "Ainda não há perguntas frequentes publicadas.",
+    "boardTitle": "Gestão de perguntas frequentes",
+    "boardBody": "Perguntas publicadas são visíveis no portal público.",
+    "question": "Pergunta",
+    "answer": "Resposta",
+    "category": "Categoria",
+    "sortOrder": "Ordem",
+    "published": "Publicada",
+    "create": "Criar pergunta",
+    "save": "Guardar",
+    "error": "Não foi possível guardar a pergunta."
+  },
+  "serviceStatus": {
+    "title": "Estado dos serviços municipais",
+    "body": "Estado atual publicado pelo município (água, recolha, equipamentos e sistemas digitais).",
+    "empty": "Nenhum estado de serviço publicado de momento.",
+    "key": "Chave do serviço",
+    "label": "Serviço",
+    "status": "Estado",
+    "note": "Nota",
+    "update": "Atualizar estado",
+    "ok": "Operacional",
+    "degraded": "Degradado",
+    "outage": "Indisponível",
+    "maintenance": "Em manutenção",
+    "planned": "Planeado",
+    "updatedAt": "Atualizado em {date}",
+    "error": "Não foi possível guardar o estado."
+  },
+  "alertBanner": {
+    "affectedArea": "Área afetada",
+    "guidance": "Orientações oficiais",
+    "publishedAt": "Publicado em {date}"
+  },
+  "search": {
+    "title": "Pesquisa no portal",
+    "body": "Pesquisa em avisos, eventos, notícias, documentos, serviços, pontos de apoio, riscos e perguntas frequentes.",
+    "placeholder": "Termo de pesquisa",
+    "submit": "Pesquisar",
+    "empty": "Sem resultados para «{query}».",
+    "resultsFor": "Resultados para «{query}»",
+    "degradedSome": "Algumas fontes não responderam; os resultados abaixo podem estar incompletos."
+  },
+  "subscriptions": {
+    "title": "Subscrever alertas",
+    "body": "Receba avisos por email, por freguesia e/ou tema. Pode cancelar a qualquer momento.",
+    "email": "Email",
+    "parish": "Freguesia (opcional)",
+    "topics": "Temas (separados por vírgula)",
+    "submit": "Subscrever",
+    "subscribed": "Subscrição registada. Guarde o link de cancelamento.",
+    "unsubscribe": "Cancelar subscrição",
+    "unsubscribed": "Subscrição cancelada.",
+    "view": "Ver página de alertas e subscrições"
+  },
+  "edicts": {
+    "title": "Arquivo de editais",
+    "body": "Editais retirados, com hash de integridade e datas de publicação e retirada.",
+    "empty": "Nenhum edital arquivado.",
+    "certificate": "Certidão de afixação",
+    "publishedAt": "Publicado em {date}",
+    "archivedAt": "Retirado em {date}",
+    "hash": "Hash SHA-256",
+    "print": "Imprimir certidão",
+    "frozenNote": "Registo congelado no arquivo; qualquer alteração posterior é detetável pelo hash."
+  },
+  "privacy": {
+    "kinds": {
+      "export": "Exportação",
+      "erasure": "Eliminação",
+      "access": "Acesso",
+      "rectification": "Retificação",
+      "restriction": "Restrição"
+    },
+    "statuses": {
+      "received": "Recebido",
+      "in_progress": "Em curso",
+      "completed": "Concluído",
+      "rejected": "Rejeitado"
     }
   }
 }

@@ -7,7 +7,6 @@ import {
   CivicRecordList,
   CivicRecordRow,
 } from "@/components/civic/civic-record-list";
-import { CivicSectionHeader } from "@/components/civic/civic-section-header";
 import { domainLabel } from "@/lib/domain-labels";
 import { formatCurrency, formatDate } from "@/lib/format";
 import { participationManagementEntries } from "@/lib/navigation";
@@ -37,19 +36,33 @@ export default async function ParticipationPage() {
     <>
       <main id="main-content" tabIndex={-1} className="shell">
         <header className="edition-head">
-          <p className="eyebrow">{t("common.publicInformation")}</p>
-          <h1>{tenant.name}</h1>
+          <p className="eyebrow">{tenant.name}</p>
+          <h1>{t("participation.title")}</h1>
+          <p className="edition-subtitle">{t("participation.body")}</p>
         </header>
-        <section className="card">
-          <CivicSectionHeader
-            title={t("participation.title")}
-            description={t("participation.body")}
-          />
+        {management.length > 0 ? (
+          <nav
+            className="staff-entries"
+            aria-label={t("common.municipalAdministration")}
+            style={{ marginBlockStart: 0, marginBlockEnd: "var(--space-5)" }}
+          >
+            {management.map((entry) => (
+              <Link
+                key={entry.href}
+                className="button ghost"
+                href={entry.href}
+              >
+                {t(entry.labelKey)}
+              </Link>
+            ))}
+          </nav>
+        ) : null}
+        <section>
           {items.length === 0 ? (
             <CivicEmptyState title={t("participation.empty")} />
           ) : (
             <CivicRecordList label={t("participation.title")}>
-              {items.map((cycle) => (
+              {items.slice(0, 12).map((cycle) => (
                 <CivicRecordRow
                   key={cycle.id}
                   title={
@@ -71,25 +84,6 @@ export default async function ParticipationPage() {
             </CivicRecordList>
           )}
         </section>
-        {management.length > 0 ? (
-          <section
-            className="card edition-block"
-            aria-label={t("common.municipalAdministration")}
-          >
-            <CivicSectionHeader title={t("common.municipalAdministration")} />
-            <div className="staff-entries">
-              {management.map((entry) => (
-                <Link
-                  key={entry.href}
-                  className="button ghost"
-                  href={entry.href}
-                >
-                  {t(entry.labelKey)}
-                </Link>
-              ))}
-            </div>
-          </section>
-        ) : null}
       </main>
       <CivicMarginRail
         label={t("participation.title")}

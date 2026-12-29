@@ -4,12 +4,11 @@ import { getLocale, getTranslations } from "next-intl/server";
 import type { LocaleCode } from "@civitas/contracts";
 import { CivicEmptyState } from "@/components/civic/civic-empty-state";
 import { CivicMarginRail } from "@/components/civic/civic-margin-rail";
-import { CivicRecordDetail } from "@/components/civic/civic-record-detail";
 import {
   CivicRecordList,
   CivicRecordRow,
 } from "@/components/civic/civic-record-list";
-import { CivicSectionHeader } from "@/components/civic/civic-section-header";
+import { CivicTabs } from "@/components/civic/civic-tabs";
 import { ProposalForm } from "@/components/proposal-form";
 import { VotingSection } from "./voting-section";
 import { domainLabel } from "@/lib/domain-labels";
@@ -54,62 +53,84 @@ export default async function ParticipationCyclePage({
     <>
       <main id="main-content" tabIndex={-1} className="shell">
         <header className="edition-head">
-          <p className="eyebrow">{t("participation.title")}</p>
-          <h1>{tenant.name}</h1>
+          <p className="eyebrow">
+            {t("participation.title")} · {cycle.year}
+          </p>
+          <h1>{cycle.name}</h1>
+          {cycle.description ? (
+            <p className="edition-subtitle">{cycle.description}</p>
+          ) : null}
         </header>
-        <CivicRecordDetail
-          id="cycle"
-          eyebrow={String(cycle.year)}
-          title={cycle.name}
-          stamp={domainLabel(t, "cycleStatus", cycle.status)}
-          metadata={
-            <Link href="/participation">{t("participation.title")}</Link>
-          }
-        >
-          {cycle.description ? <p>{cycle.description}</p> : null}
-        </CivicRecordDetail>
+        <p style={{ marginBlockEnd: "var(--space-4)" }}>
+          <Link href="/participation">← {t("participation.title")}</Link>
+        </p>
 
-        {cycle.status === "submission" ? (
-          <section className="card" aria-label={t("proposals.formTitle")}>
-            <ProposalForm cycleId={cycle.id} basemap={basemapConfig()} />
-          </section>
-        ) : null}
-
-        <section className="card">
-          <CivicSectionHeader title={t("proposals.publishedTitle")} />
-          {proposals.length === 0 ? (
-            <CivicEmptyState title={t("proposals.empty")} />
-          ) : (
-            <CivicRecordList label={t("proposals.publishedTitle")}>
-              {proposals.map((proposal) => (
-                <CivicRecordRow
-                  key={proposal.id}
-                  title={
-                    <Link href={`/proposals/${proposal.id}`}>
-                      {proposal.title}
-                    </Link>
-                  }
-                  stamp={domainLabel(t, "proposalStatus", proposal.status)}
-                  metadata={
-                    <>
-                      {domainLabel(t, "proposalCategory", proposal.category)} ·{" "}
-                      {proposal.reference} ·{" "}
-                      {date(proposal.submittedAt)}
-                    </>
-                  }
-                />
-              ))}
-            </CivicRecordList>
-          )}
-        </section>
-
-        {cycle.status === "voting" ? (
-          <VotingSection
-            cycleId={cycle.id}
-            voting={voting}
-            proposals={proposals}
-          />
-        ) : null}
+        <CivicTabs
+          label={cycle.name}
+          tabs={[
+            {
+              id: "proposals",
+              label: t("proposals.publishedTitle"),
+              count: proposals.length,
+              content: (
+                <section>
+                  {proposals.length === 0 ? (
+                    <CivicEmptyState title={t("proposals.empty")} />
+                  ) : (
+                    <CivicRecordList label={t("proposals.publishedTitle")}>
+                      {proposals.map((proposal) => (
+                        <CivicRecordRow
+                          key={proposal.id}
+                          title={
+                            <Link href={`/proposals/${proposal.id}`}>
+                              {proposal.title}
+                            </Link>
+                          }
+                          stamp={domainLabel(t, "proposalStatus", proposal.status)}
+                          metadata={
+                            <>
+                              {domainLabel(t, "proposalCategory", proposal.category)} ·{" "}
+                              {proposal.reference} ·{" "}
+                              {date(proposal.submittedAt)}
+                            </>
+                          }
+                        />
+                      ))}
+                    </CivicRecordList>
+                  )}
+                </section>
+              ),
+            },
+            ...(cycle.status === "submission"
+              ? [
+                  {
+                    id: "submit",
+                    label: t("proposals.formTitle"),
+                    content: (
+                      <section className="card" aria-label={t("proposals.formTitle")}>
+                        <ProposalForm cycleId={cycle.id} basemap={basemapConfig()} />
+                      </section>
+                    ),
+                  },
+                ]
+              : []),
+            ...(cycle.status === "voting"
+              ? [
+                  {
+                    id: "vote",
+                    label: t("participation.votingWindow"),
+                    content: (
+                      <VotingSection
+                        cycleId={cycle.id}
+                        voting={voting}
+                        proposals={proposals}
+                      />
+                    ),
+                  },
+                ]
+              : []),
+          ]}
+        />
       </main>
       <CivicMarginRail
         label={t("participation.title")}

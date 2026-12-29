@@ -8,14 +8,14 @@ import { permissionsForRole, type SessionUser } from "@civitas/contracts";
 const base: SessionUser = {
   id: "6f9619ff-8b86-4d01-b42d-00cf4fc964ff", email: "a@b.pt", displayName: "A",
   tenantId: "6f9619ff-8b86-4d01-b42d-00cf4fc964ff", tenantSlug: "alpha", tenantName: "Alpha",
-  role: "viewer", permissions: [], platformAdmin: false, locale: null,
+  role: "viewer", permissions: [], platformAdmin: false, mfaEnabled: false, locale: null,
 };
 
 const hrefs = (session: SessionUser | null) => navigationFor(session).map((item) => item.href);
 
 describe("navigationFor", () => {
   it("gives anonymous visitors only public destinations", () => {
-    expect(hrefs(null)).toEqual(["/", "/services", "/alerts", "/roads", "/support-points", "/risks", "/map", "/documents", "/open-data", "/events", "/news", "/careers", "/suppliers", "/participation", "/assemblies", "/suggest", "/login"]);
+    expect(hrefs(null)).toEqual(["/", "/services", "/search", "/faq", "/service-status", "/edicts", "/alerts", "/roads", "/support-points", "/risks", "/map", "/documents", "/open-data", "/events", "/news", "/careers", "/suppliers", "/participation", "/assemblies", "/suggest", "/login"]);
   });
   it("shows assembly management only with assembly:manage", () => {
     expect(hrefs(base)).toContain("/assemblies");

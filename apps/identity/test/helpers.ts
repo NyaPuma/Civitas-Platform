@@ -48,7 +48,8 @@ export async function createIdentityTestApp(
     refreshTtlSeconds: 43_200,
     trustProxy: true,
     webAllowedOrigins: ["http://*.test:3000", "http://localhost:3000"],
-    rateLimitPerMinute: 600,
+    fieldEncryptionKeyBase64: Buffer.alloc(32, 7).toString("base64"),
+      rateLimitPerMinute: 600,
   };
   const built = await buildIdentityApp({
     config,

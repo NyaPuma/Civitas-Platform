@@ -11,6 +11,8 @@ import type {
 import { JOB_EMPLOYMENT_TYPES } from "@civitas/contracts";
 import { domainLabel } from "@/lib/domain-labels";
 import { formatDateTime } from "@/lib/format";
+import { CivicCollapsibleForm } from "./civic/civic-collapsible-form";
+import { CivicPagination } from "./civic/civic-pagination";
 
 export interface JobBoardProps {
   initialJobs: JobPosting[];
@@ -39,6 +41,8 @@ export function JobBoard({
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [statusFilter, setStatusFilter] = useState<string>("all");
+  const [shown, setShown] = useState(8);
 
   const refresh = useCallback(async () => {
     const response = await fetch("/api/jobs", {
@@ -179,57 +183,93 @@ export function JobBoard({
   return (
     <div className="stack">
       {canWrite ? (
-        <form className="form" onSubmit={createJob}>
-          <div className="row-form">
-            <label className="field grow">
-              <span>{t("fields.title")}</span>
-              <input name="title" required minLength={3} maxLength={200} />
+        <CivicCollapsibleForm
+          openLabel={`+ ${t("jobs.createDraft")}`}
+          closeLabel={t("actions.cancel")}
+        >
+          <form className="form" onSubmit={createJob}>
+            <div className="row-form">
+              <label className="field grow">
+                <span>{t("fields.title")}</span>
+                <input name="title" required minLength={3} maxLength={200} />
+              </label>
+              <label className="field">
+                <span>{t("fields.department")}</span>
+                <input name="department" required minLength={2} maxLength={200} />
+              </label>
+            </div>
+            <label className="field">
+              <span>{t("fields.description")}</span>
+              <textarea name="description" required minLength={3} maxLength={20000} rows={4} />
             </label>
             <label className="field">
-              <span>{t("fields.department")}</span>
-              <input name="department" required minLength={2} maxLength={200} />
+              <span>{t("fields.requirements")}</span>
+              <textarea name="requirements" maxLength={10000} rows={3} />
             </label>
-          </div>
-          <label className="field">
-            <span>{t("fields.description")}</span>
-            <textarea name="description" required minLength={3} maxLength={20000} rows={4} />
-          </label>
-          <label className="field">
-            <span>{t("fields.requirements")}</span>
-            <textarea name="requirements" maxLength={10000} rows={3} />
-          </label>
-          <div className="row-form">
-            <label className="field">
-              <span>{t("fields.location")}</span>
-              <input name="location" maxLength={200} />
-            </label>
-            <label className="field">
-              <span>{t("fields.employmentType")}</span>
-              <select name="employmentType" defaultValue="full_time">
-                {JOB_EMPLOYMENT_TYPES.map((type) => (
-                  <option key={type} value={type}>
-                    {domainLabel(t, "jobEmploymentType", type)}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="field">
-              <span>{t("fields.applicationDeadline")}</span>
-              <input
-                name="applicationDeadline"
-                type="datetime-local"
-                required
-                defaultValue={toLocalDateTimeInput(
-                  new Date(Date.now() + 30 * 86_400_000).toISOString(),
-                )}
-              />
-            </label>
-          </div>
-          <button className="button" type="submit" disabled={pending}>
-            {pending ? t("actions.saving") : t("jobs.createDraft")}
-          </button>
-        </form>
+            <div className="row-form">
+              <label className="field">
+                <span>{t("fields.location")}</span>
+                <input name="location" maxLength={200} />
+              </label>
+              <label className="field">
+                <span>{t("fields.employmentType")}</span>
+                <select name="employmentType" defaultValue="full_time">
+                  {JOB_EMPLOYMENT_TYPES.map((type) => (
+                    <option key={type} value={type}>
+                      {domainLabel(t, "jobEmploymentType", type)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="field">
+                <span>{t("fields.applicationDeadline")}</span>
+                <input
+                  name="applicationDeadline"
+                  type="datetime-local"
+                  required
+                  defaultValue={toLocalDateTimeInput(
+                    new Date(Date.now() + 30 * 86_400_000).toISOString(),
+                  )}
+                />
+              </label>
+            </div>
+            <div>
+              <button className="button" type="submit" disabled={pending}>
+                {pending ? t("actions.saving") : t("jobs.createDraft")}
+              </button>
+            </div>
+          </form>
+        </CivicCollapsibleForm>
       ) : null}
+
+      <div className="civic-filter-bar" role="group" aria-label={t("fields.status")}>
+        <button
+          type="button"
+          className="civic-filter-chip"
+          aria-pressed={statusFilter === "all"}
+          onClick={() => {
+            setStatusFilter("all");
+            setShown(8);
+          }}
+        >
+          {jobs.length}
+        </button>
+        {(["draft", "published", "closed"] as const).map((status) => (
+          <button
+            key={status}
+            type="button"
+            className="civic-filter-chip"
+            aria-pressed={statusFilter === status}
+            onClick={() => {
+              setStatusFilter(status);
+              setShown(8);
+            }}
+          >
+            {domainLabel(t, "jobStatus", status)} (
+            {jobs.filter((j) => j.status === status).length})
+          </button>
+        ))}
+      </div>
 
       {error ? (
         <p className="alert" role="alert">
@@ -237,11 +277,18 @@ export function JobBoard({
         </p>
       ) : null}
 
-      {jobs.length === 0 ? (
-        <p className="muted">{t("jobs.emptyBoard")}</p>
-      ) : (
-        <ul className="notice-list">
-          {jobs.map((job) => (
+      {(() => {
+        const visible =
+          statusFilter === "all"
+            ? jobs
+            : jobs.filter((j) => j.status === statusFilter);
+        if (visible.length === 0) {
+          return <p className="muted">{t("jobs.emptyBoard")}</p>;
+        }
+        return (
+          <>
+            <ul className="notice-list">
+              {visible.slice(0, shown).map((job) => (
             <li key={job.id} className="notice">
               {editingId === job.id ? (
                 <form
@@ -403,9 +450,19 @@ export function JobBoard({
                 </>
               )}
             </li>
-          ))}
-        </ul>
-      )}
+            ))}
+          </ul>
+          <CivicPagination
+            shown={shown}
+            total={visible.length}
+            step={8}
+            moreLabel={t("actions.loadMore")}
+            onShowMore={() => setShown((prev) => prev + 8)}
+            onShowLess={() => setShown(8)}
+          />
+          </>
+        );
+      })()}
 
       {pagination?.hasMore ? (
         <div className="masthead-actions">

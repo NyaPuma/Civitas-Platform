@@ -32,6 +32,7 @@ import { CivicRecordDetail } from "./civic/civic-record-detail.tsx";
 import { CivicSectionHeader } from "./civic/civic-section-header.tsx";
 import { CivicStatusStamp } from "./civic/civic-status-stamp.tsx";
 import { CivicTimeline } from "./civic/civic-timeline.tsx";
+import { CivicPagination } from "./civic/civic-pagination.tsx";
 import { statusTone } from "@/lib/civic-status";
 import { domainLabel } from "@/lib/domain-labels";
 
@@ -104,6 +105,7 @@ export function TerritorialWorkspace({
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const [mapReady, setMapReady] = useState(false);
+  const [shownAssessments, setShownAssessments] = useState(6);
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
@@ -516,8 +518,8 @@ export function TerritorialWorkspace({
     <>
       <main id="main-content" tabIndex={-1} className="shell">
         <header className="edition-head">
-          <p className="eyebrow">{t("common.territorialIntelligence")}</p>
-          <h1>{tenantName}</h1>
+          <p className="eyebrow">{tenantName}</p>
+          <h1>{t("territorial.title")}</h1>
         </header>
 
         <section
@@ -677,52 +679,62 @@ export function TerritorialWorkspace({
         {assessments.length === 0 ? (
           <p className="muted">{t("territorial.empty")}</p>
         ) : (
-          <ul className="feature-list">
-            {assessments.map((assessment) => (
-              <li key={assessment.id} className="feature-item">
-                <button
-                  className="button ghost"
-                  type="button"
-                  aria-pressed={selected?.id === assessment.id}
-                  onClick={() => void loadDetail(assessment.id)}
-                >
-                  {assessment.reference}
-                </button>
-                <strong>{assessment.title}</strong>
-                <span className="badge">
-                  {assessment.status
-                    ? domainLabel(
-                        t,
-                        "territorialAssessmentStatus",
-                        assessment.status,
-                      )
-                    : t(
-                        `territorial.analysisStatus.${assessment.analysisStatus}`,
-                      )}
-                </span>
-                <span className="feature-props">
-                  {assessment.analysisStatus === "completed" &&
-                  assessment.areaM2 !== null &&
-                  assessment.layerIntersectionCount !== null &&
-                  assessment.riskIntersectionCount !== null
-                    ? t("territorial.listMetaCompleted", {
-                        area: formatNumber(locale, assessment.areaM2),
-                        ha:
-                          assessment.areaHa !== null
-                            ? formatNumber(locale, assessment.areaHa)
-                            : "–",
-                        layers: assessment.layerIntersectionCount,
-                        risks: assessment.riskIntersectionCount,
-                        date: assessment.createdAt.slice(0, 10),
-                      })
-                    : t("territorial.listMetaPhase", {
-                        phase: assessment.analysisStatus,
-                        date: assessment.createdAt.slice(0, 10),
-                      })}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <>
+            <ul className="feature-list">
+              {assessments.slice(0, shownAssessments).map((assessment) => (
+                <li key={assessment.id} className="feature-item">
+                  <button
+                    className="button ghost"
+                    type="button"
+                    aria-pressed={selected?.id === assessment.id}
+                    onClick={() => void loadDetail(assessment.id)}
+                  >
+                    {assessment.reference}
+                  </button>
+                  <strong>{assessment.title}</strong>
+                  <span className="badge">
+                    {assessment.status
+                      ? domainLabel(
+                          t,
+                          "territorialAssessmentStatus",
+                          assessment.status,
+                        )
+                      : t(
+                          `territorial.analysisStatus.${assessment.analysisStatus}`,
+                        )}
+                  </span>
+                  <span className="feature-props">
+                    {assessment.analysisStatus === "completed" &&
+                    assessment.areaM2 !== null &&
+                    assessment.layerIntersectionCount !== null &&
+                    assessment.riskIntersectionCount !== null
+                      ? t("territorial.listMetaCompleted", {
+                          area: formatNumber(locale, assessment.areaM2),
+                          ha:
+                            assessment.areaHa !== null
+                              ? formatNumber(locale, assessment.areaHa)
+                              : "–",
+                          layers: assessment.layerIntersectionCount,
+                          risks: assessment.riskIntersectionCount,
+                          date: assessment.createdAt.slice(0, 10),
+                        })
+                      : t("territorial.listMetaPhase", {
+                          phase: assessment.analysisStatus,
+                          date: assessment.createdAt.slice(0, 10),
+                        })}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <CivicPagination
+              shown={shownAssessments}
+              total={assessments.length}
+              step={6}
+              moreLabel={t("actions.loadMore")}
+              onShowMore={() => setShownAssessments((prev) => prev + 6)}
+              onShowLess={() => setShownAssessments(6)}
+            />
+          </>
         )}
       </section>
 

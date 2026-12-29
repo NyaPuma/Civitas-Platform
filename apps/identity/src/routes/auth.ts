@@ -2,7 +2,9 @@ import type { FastifyInstance } from "fastify";
 import type { Pool } from "@civitas/db";
 import {
   ForbiddenError,
+  ServiceUnavailableError,
   UnauthorizedError,
+  encryptField,
   serializeCookie,
   clearedCookie,
   cookieValue,
@@ -16,6 +18,7 @@ import {
   type SignedAccessToken,
   type TokenVerifier,
 } from "@civitas/service-kit";
+import { randomBytes } from "node:crypto";
 import {
   loginRequestSchema,
   updateUserLocaleRequestSchema,
@@ -30,6 +33,8 @@ import {
   rotateSession,
 } from "../sessions.ts";
 import { assertOriginAllowed, loadSessionUser } from "../principal.ts";
+import { generateTotpSecret, otpauthUrl } from "../totp.ts";
+import { issueMfaChallenge, mfaRequiredFor } from "./mfa.ts";
 
 export interface AuthRouteDeps {
   pool: Pool;
@@ -99,6 +104,49 @@ export function registerAuthRoutes(
 
     const sessionUser = await loadSessionUser(pool, user.id, tenant.tenantId);
     if (!sessionUser) throw new UnauthorizedError("Invalid credentials");
+
+    // MFA gate: enrolled users verify a TOTP code; platform admins and
+    // tenant admins without MFA must enroll before any cookie is issued.
+    const mfaMode = await mfaRequiredFor(pool, user.id, sessionUser);
+    if (mfaMode) {
+      if (!config.fieldEncryptionKeyBase64) {
+        throw new ServiceUnavailableError(
+          "MFA is not configured on this deployment (FIELD_ENCRYPTION_KEY_BASE64 missing)",
+        );
+      }
+      let enrollmentSecret: string | undefined;
+      if (mfaMode === "enroll") {
+        enrollmentSecret = generateTotpSecret();
+        await pool.query("UPDATE users SET totp_secret_enc = $1 WHERE id = $2", [
+          encryptField(enrollmentSecret, config.fieldEncryptionKeyBase64),
+          user.id,
+        ]);
+      }
+      const session = await createSession(pool, {
+        userId: user.id,
+        tenantId: tenant.tenantId,
+        ttlSeconds: config.refreshTtlSeconds,
+      });
+      const challengeToken = randomBytes(32).toString("base64url");
+      await issueMfaChallenge(pool, {
+        token: challengeToken,
+        userId: user.id,
+        tenantId: tenant.tenantId,
+        sessionId: session.sessionId,
+        mode: mfaMode,
+      });
+      return reply.code(200).header("cache-control", "no-store").send({
+        mfaRequired: true,
+        enrollmentRequired: mfaMode === "enroll",
+        challengeToken,
+        ...(enrollmentSecret
+          ? {
+              enrollmentSecret,
+              otpauthUrl: otpauthUrl(enrollmentSecret, sessionUser.email),
+            }
+          : {}),
+      });
+    }
 
     const session = await createSession(pool, {
       userId: user.id,

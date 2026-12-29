@@ -21,6 +21,7 @@ import {
 } from "@civitas/contracts";
 import { CivicRecordList, CivicRecordRow } from "@/components/civic/civic-record-list";
 import { CivicSectionHeader } from "@/components/civic/civic-section-header";
+import { CivicPagination } from "@/components/civic/civic-pagination";
 import { domainLabel } from "@/lib/domain-labels";
 import { formatDate, formatDateTime } from "@/lib/format";
 
@@ -52,6 +53,7 @@ export function ProposalReviewBoard({
   const [detail, setDetail] = useState<StaffProposalDetail | null>(null);
   const [message, setMessage] = useState<BoardMessage | null>(null);
   const [pending, setPending] = useState(false);
+  const [shown, setShown] = useState(10);
 
   const [feasibility, setFeasibility] =
     useState<AssessmentFeasibility>("feasible");
@@ -253,37 +255,47 @@ export function ProposalReviewBoard({
       {items.length === 0 ? (
         <p className="muted">{t("review.empty")}</p>
       ) : (
-        <CivicRecordList label={t("review.title")}>
-          {items.map((proposal) => (
-            <CivicRecordRow
-              key={proposal.id}
-              title={proposal.title}
-              stamp={
-                <>
-                  {domainLabel(t, "proposalStatus", proposal.status)}
-                  {proposal.revised ? ` · ${t("review.revised")}` : ""}
-                </>
-              }
-              metadata={
-                <>
-                  {proposal.reference} ·{" "}
-                  {domainLabel(t, "proposalCategory", proposal.category)} ·{" "}
-                  {date(proposal.submittedAt)}
-                </>
-              }
-              actions={
-                <button
-                  className="button ghost"
-                  type="button"
-                  aria-expanded={selectedId === proposal.id}
-                  onClick={() => void select(proposal.id)}
-                >
-                  {proposal.reference}
-                </button>
-              }
-            />
-          ))}
-        </CivicRecordList>
+        <>
+          <CivicRecordList label={t("review.title")}>
+            {items.slice(0, shown).map((proposal) => (
+              <CivicRecordRow
+                key={proposal.id}
+                title={proposal.title}
+                stamp={
+                  <>
+                    {domainLabel(t, "proposalStatus", proposal.status)}
+                    {proposal.revised ? ` · ${t("review.revised")}` : ""}
+                  </>
+                }
+                metadata={
+                  <>
+                    {proposal.reference} ·{" "}
+                    {domainLabel(t, "proposalCategory", proposal.category)} ·{" "}
+                    {date(proposal.submittedAt)}
+                  </>
+                }
+                actions={
+                  <button
+                    className="button ghost"
+                    type="button"
+                    aria-expanded={selectedId === proposal.id}
+                    onClick={() => void select(proposal.id)}
+                  >
+                    {proposal.reference}
+                  </button>
+                }
+              />
+            ))}
+          </CivicRecordList>
+          <CivicPagination
+            shown={shown}
+            total={items.length}
+            step={10}
+            moreLabel={t("actions.loadMore")}
+            onShowMore={() => setShown((prev) => prev + 10)}
+            onShowLess={() => setShown(10)}
+          />
+        </>
       )}
 
       {detail ? (

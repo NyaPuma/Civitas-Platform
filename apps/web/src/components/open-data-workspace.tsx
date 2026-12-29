@@ -63,7 +63,8 @@ export function OpenDataWorkspace({
   const [form, setForm] = useState<OpenDataDatasetFormState>(() =>
     datasetToFormState(initialDatasets[0] ?? null, initialLayers[0]?.id ?? ""),
   );
-  const [isNew, setIsNew] = useState(canWrite && initialDatasets.length === 0);
+  const [isNew, setIsNew] = useState(false);
+  const [editorOpen, setEditorOpen] = useState(initialDatasets.length > 0);
   const [preview, setPreview] = useState<OpenDataDataset | null>(null);
   const [pending, setPending] = useState<PendingAction>(null);
   const [error, setError] = useState<string | null>(null);
@@ -141,6 +142,7 @@ export function OpenDataWorkspace({
     const result = await fetchStaffOpenDataDataset(dataset.id);
     if (result.kind === "ok") {
       upsert(result.data);
+      setEditorOpen(true);
       setPreview(null);
       setNotice("");
     } else {
@@ -158,19 +160,17 @@ export function OpenDataWorkspace({
     setSelected(null);
     setForm(datasetToFormState(null, layers[0]?.id ?? ""));
     setIsNew(true);
+    setEditorOpen(true);
     setPreview(null);
     setError(null);
     setNotice("");
   }
 
   function cancelEdit() {
+    setEditorOpen(false);
+    setIsNew(false);
     if (selected) {
       setForm(datasetToFormState(selected));
-      setIsNew(false);
-    } else if (datasets[0]) {
-      upsert(datasets[0]);
-    } else {
-      startNew();
     }
     setPreview(null);
     setError(null);
@@ -380,31 +380,29 @@ export function OpenDataWorkspace({
             ) : null}
           </section>
 
-          <section aria-label={canWrite ? t("editor") : t("recordDetails")}>
-            {canWrite ? (
-              <OpenDataDatasetForm
-                value={form}
-                layers={layers}
-                isNew={isNew}
-                selected={selected}
-                canWrite={canWrite}
-                pending={pending !== null}
-                onChange={setForm}
-                onSubmit={(event) => void save(event)}
-                onCancel={cancelEdit}
-                onPreview={() => void previewDataset()}
-                onPublish={() => void transition("publish")}
-                onWithdraw={() => void transition("withdraw")}
-              />
-            ) : selected ? (
-              <OpenDataStaffMetadata dataset={selected} />
-            ) : (
-              <CivicEmptyState title={t("selectDatasetFirst")}>
-                <p>{t("staffEmptyBody")}</p>
-              </CivicEmptyState>
-            )}
-            {preview ? <OpenDataStaffMetadata dataset={preview} preview /> : null}
-          </section>
+          {editorOpen ? (
+            <section aria-label={canWrite ? t("editor") : t("recordDetails")}>
+              {canWrite ? (
+                <OpenDataDatasetForm
+                  value={form}
+                  layers={layers}
+                  isNew={isNew}
+                  selected={selected}
+                  canWrite={canWrite}
+                  pending={pending !== null}
+                  onChange={setForm}
+                  onSubmit={(event) => void save(event)}
+                  onCancel={cancelEdit}
+                  onPreview={() => void previewDataset()}
+                  onPublish={() => void transition("publish")}
+                  onWithdraw={() => void transition("withdraw")}
+                />
+              ) : selected ? (
+                <OpenDataStaffMetadata dataset={selected} />
+              ) : null}
+              {preview ? <OpenDataStaffMetadata dataset={preview} preview /> : null}
+            </section>
+          ) : null}
         </>
       )}
     </div>

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import type { IncidentSeverity, LocaleCode } from "@civitas/contracts";
 import { CivicEmptyState } from "@/components/civic/civic-empty-state";
@@ -38,6 +39,8 @@ export interface PublicIncidentRecordsProps {
     issuingAuthority: string;
     updatedAt: (date: string) => string;
   };
+  /** Optional supplementary content rendered cleanly inside <main>. */
+  footer?: ReactNode;
 }
 
 /**
@@ -53,6 +56,7 @@ export function PublicIncidentRecords({
   pins,
   showPlace,
   copy,
+  footer,
 }: PublicIncidentRecordsProps) {
   return (
     <>
@@ -114,6 +118,7 @@ export function PublicIncidentRecords({
             </CivicRecordList>
           )}
         </section>
+        {footer}
       </main>
       <CivicMarginRail
         label={copy.railLabel}

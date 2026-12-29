@@ -1,6 +1,6 @@
 # Roadmap Extensivo da Plataforma Municipal Civitas
 
-Versão: 1.1 · Data: 2026-12-26 (verificação de estados contra o código + investigação de capacidades governamentais)  
+Versão: 1.2 · Data: 2026-12-29 (Lote 1 do plano de implementação executado; estados reverificados contra o código)  
 Âmbito: Produto, UX/UI, Operações Municipais, Território, Dados Abertos, Interoperabilidade, Segurança, Infraestrutura e Mobile.
 
 > **Nota de rigor operacional:** as funcionalidades marcadas como **Disponível** correspondem a capacidades já implementadas no repositório Civitas. Todas as restantes estão marcadas como **Parcial** ou **Planeado** e não devem exibir dados fictícios como informação oficial.
@@ -40,17 +40,17 @@ Transformar a Civitas numa **plataforma municipal multi-inquilino completa**, ca
 | Documentos públicos com download assinado | ✅ Disponível | P0 | H1 | Biblioteca categorizada com URLs assinados de curto prazo |
 | Contactos de emergência e morada do município | ✅ Disponível | P0 | H1 | Apresentados publicamente quando configurados pelo administrador |
 | Identidade visual por município (logo, cores, fonte) | ✅ Disponível | P0 | H1 | Com validação de contraste WCAG 2.2 AA |
-| Portal público com pesquisa unificada | 📋 Planeado | P0 | H1 | Pesquisa em avisos, documentos, serviços, pontos de apoio, riscos e FAQ |
-| Banner global de alerta de proteção civil | 🟡 Parcial | P0 | H1 | Faixa destacada com timestamp, área afetada e orientações oficiais |
-| Diretório de Serviços Municipais (A–Z) | 🟡 Parcial | P0 | H2 | Landing por secretaria com ligação aos módulos Civitas existentes e ficha honesta quando não há módulo; requisitos, taxas, prazos, horários e submissão por serviço continuam planeados |
-| Agenda Cultural, Desportiva e Institucional | 📋 Planeado | P1 | H2 | Calendário com filtros por freguesia, tema, acessibilidade e iCal |
-| Notícias, Comunicados e Galeria de Imprensa | 📋 Planeado | P1 | H2 | Fluxo editorial com rascunho, revisão, agendamento e arquivo histórico |
-| Subscrição de alertas por freguesia/tema | 📋 Planeado | P1 | H2 | Email, SMS, WhatsApp Business e Web Push com consentimento RGPD |
-| Guia de Perguntas Frequentes (FAQ) e Assistente | 📋 Planeado | P2 | H3 | Base de conhecimento pesquisável com revisão humana |
+| Portal público com pesquisa unificada | ✅ Disponível | P0 | H1 | Página `/search` (avisos, eventos, notícias, empregos, documentos, serviços, pontos de apoio, riscos e FAQ) com correspondência insensível a acentos |
+| Banner global de alerta de proteção civil | ✅ Disponível | P0 | H1 | Banner global no layout a partir do aviso `danger` mais recente, com área afetada, orientações oficiais e timestamp de publicação |
+| Diretório de Serviços Municipais (A–Z) | 🟡 Parcial | P0 | H2 | Landing por secretaria + detalhes por município (requisitos, taxas, prazos, horários, href de submissão) editáveis por staff no registo do content; submissão transacional chega com o Balcão Único (Fase 2) |
+| Agenda Cultural, Desportiva e Institucional | ✅ Disponível | P1 | H2 | Eventos com freguesia e acessibilidade, filtros públicos por tema/freguesia e exportação iCal (`/api/public/events.ics`) |
+| Notícias, Comunicados e Galeria de Imprensa | 🟡 Parcial | P1 | H2 | Fluxo editorial com rascunho, revisão, agendamento (`publishAt`) e arquivo; galeria/multimédia continua planeada |
+| Subscrição de alertas por freguesia/tema | 🟡 Parcial | P1 | H2 | Registo de subscrição por freguesia/tema com consentimento RGPD e cancelamento por token; envio multicanal chega com o lote de notificações (Domínio 10) |
+| Guia de Perguntas Frequentes (FAQ) e Assistente | 🟡 Parcial | P2 | H3 | FAQ pública pesquisável (incluída na pesquisa unificada) gerida por staff; assistente conversacional continua planeado |
 | Microsites de Juntas de Freguesia | 📋 Planeado | P2 | H3 | Subdomínios ou secções delegadas com isolamento de permissões |
-| Página de estado dos serviços municipais | 📋 Planeado | P1 | H2 | Estado real de abastecimento, recolha, equipamentos e sistemas digitais |
-| Arquivo de editais e certidão de afixação | 📋 Planeado | P1 | H3 | Histórico imutável com hash, datas de publicação/retirada e PDF |
-| Modo de baixo consumo de dados / impressão | 📋 Planeado | P2 | H2 | Folha de estilo otimizada para emergência e conexões lentas |
+| Página de estado dos serviços municipais | ✅ Disponível | P1 | H2 | Página `/service-status` alimentada por registos staff por serviço (ok/degradado/indisponível/manutenção/planeado) |
+| Arquivo de editais e certidão de afixação | ✅ Disponível | P1 | H3 | Editais arquivados ficam congelados (imutáveis) com hash SHA-256 e datas de publicação/retirada; certidão imprimível em `/edicts/[id]` |
+| Modo de baixo consumo de dados / impressão | 🟡 Parcial | P2 | H2 | Folha de impressão (papel-first, sem mapas/imagens nem chrome); modo de dados reduzidos continua planeado |
 
 ---
 

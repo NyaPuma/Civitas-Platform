@@ -4,6 +4,7 @@ import { useCallback, useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import type { ListMembersResponse, Member } from "@civitas/contracts";
 import { domainLabel } from "@/lib/domain-labels";
+import { CivicCollapsibleForm } from "./civic/civic-collapsible-form";
 
 const ROLES: Member["role"][] = ["tenant_admin", "operator", "viewer"];
 
@@ -93,33 +94,38 @@ export function TeamBoard({ initialMembers, currentUserId }: TeamBoardProps) {
 
   return (
     <div className="stack">
-      <form className="form row-form" onSubmit={inviteMember}>
-        <label className="field grow">
-          <span>{t("fields.email")}</span>
-          <input name="email" type="email" required maxLength={320} />
-        </label>
-        <label className="field">
-          <span>{t("fields.displayName")}</span>
-          <input name="displayName" maxLength={120} />
-        </label>
-        <label className="field">
-          <span>{t("fields.role")}</span>
-          <select name="role" defaultValue="viewer">
-            {ROLES.map((role) => (
-              <option key={role} value={role}>
-                {domainLabel(t, "role", role)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="field">
-          <span>{t("team.passwordNewAccounts")}</span>
-          <input name="password" type="password" minLength={12} maxLength={200} autoComplete="new-password" />
-        </label>
-        <button className="button" type="submit" disabled={pending}>
-          {pending ? t("team.inviting") : t("team.invite")}
-        </button>
-      </form>
+      <CivicCollapsibleForm
+        openLabel={`+ ${t("team.invite")}`}
+        closeLabel={t("actions.cancel")}
+      >
+        <form className="form row-form" onSubmit={inviteMember}>
+          <label className="field grow">
+            <span>{t("fields.email")}</span>
+            <input name="email" type="email" required maxLength={320} />
+          </label>
+          <label className="field">
+            <span>{t("fields.displayName")}</span>
+            <input name="displayName" maxLength={120} />
+          </label>
+          <label className="field">
+            <span>{t("fields.role")}</span>
+            <select name="role" defaultValue="viewer">
+              {ROLES.map((role) => (
+                <option key={role} value={role}>
+                  {domainLabel(t, "role", role)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="field">
+            <span>{t("team.passwordNewAccounts")}</span>
+            <input name="password" type="password" minLength={12} maxLength={200} autoComplete="new-password" />
+          </label>
+          <button className="button" type="submit" disabled={pending}>
+            {pending ? t("team.inviting") : t("team.invite")}
+          </button>
+        </form>
+      </CivicCollapsibleForm>
 
       {error ? (
         <p className="alert" role="alert">

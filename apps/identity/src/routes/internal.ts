@@ -37,6 +37,7 @@ export function registerInternalRoutes(
       name: tenant.name,
       status: tenant.status,
       defaultLocale: tenant.defaultLocale,
+      timeZone: tenant.timeZone,
       branding: tenant.branding,
     });
   });
@@ -75,6 +76,7 @@ export function registerInternalRoutes(
         address: row?.address ?? null,
         website: row?.website ?? null,
         defaultLocale: tenant.defaultLocale,
+        timeZone: tenant.timeZone,
         branding: tenant.branding,
       });
   });

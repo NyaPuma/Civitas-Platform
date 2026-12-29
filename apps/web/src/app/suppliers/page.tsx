@@ -35,7 +35,7 @@ export default async function SuppliersPage({
         <h1>{t("suppliers.title")}</h1>
         <p>{t("suppliers.body")}</p>
       </header>
-      <section className="card">
+      <section>
         <SuppliersDirectory
           initialListings={result.items}
           initialPagination={result.pagination}

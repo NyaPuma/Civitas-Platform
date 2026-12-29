@@ -10,6 +10,8 @@ import type {
 } from "@civitas/contracts";
 import { domainLabel } from "@/lib/domain-labels";
 import { formatDateTime } from "@/lib/format";
+import { CivicCollapsibleForm } from "./civic/civic-collapsible-form";
+import { CivicPagination } from "./civic/civic-pagination";
 
 export interface EditorialBoardProps {
   initialArticles: EditorialArticle[];
@@ -35,6 +37,8 @@ export function EditorialBoard({
   const [pending, setPending] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [reviewNoteId, setReviewNoteId] = useState<string | null>(null);
+  const [statusFilter, setStatusFilter] = useState<string>("all");
+  const [shown, setShown] = useState(8);
 
   const refresh = useCallback(async () => {
     const response = await fetch("/api/editorial/articles", {
@@ -175,22 +179,58 @@ export function EditorialBoard({
   return (
     <div className="stack">
       {canWrite ? (
-        <form className="form" onSubmit={createArticle}>
-          <div className="row-form">
-            <label className="field grow">
-              <span>{t("fields.title")}</span>
-              <input name="title" required minLength={3} maxLength={200} />
+        <CivicCollapsibleForm
+          openLabel={`+ ${t("editorial.createDraft")}`}
+          closeLabel={t("actions.cancel")}
+        >
+          <form className="form" onSubmit={createArticle}>
+            <div className="row-form">
+              <label className="field grow">
+                <span>{t("fields.title")}</span>
+                <input name="title" required minLength={3} maxLength={200} />
+              </label>
+            </div>
+            <label className="field">
+              <span>{t("fields.body")}</span>
+              <textarea name="body" required minLength={3} maxLength={20000} rows={4} />
             </label>
-          </div>
-          <label className="field">
-            <span>{t("fields.body")}</span>
-            <textarea name="body" required minLength={3} maxLength={20000} rows={4} />
-          </label>
-          <button className="button" type="submit" disabled={pending}>
-            {pending ? t("actions.saving") : t("editorial.createDraft")}
-          </button>
-        </form>
+            <div>
+              <button className="button" type="submit" disabled={pending}>
+                {pending ? t("actions.saving") : t("editorial.createDraft")}
+              </button>
+            </div>
+          </form>
+        </CivicCollapsibleForm>
       ) : null}
+
+      <div className="civic-filter-bar" role="group" aria-label={t("fields.status")}>
+        <button
+          type="button"
+          className="civic-filter-chip"
+          aria-pressed={statusFilter === "all"}
+          onClick={() => {
+            setStatusFilter("all");
+            setShown(8);
+          }}
+        >
+          {articles.length}
+        </button>
+        {(["draft", "in_review", "approved", "archived"] as const).map((status) => (
+          <button
+            key={status}
+            type="button"
+            className="civic-filter-chip"
+            aria-pressed={statusFilter === status}
+            onClick={() => {
+              setStatusFilter(status);
+              setShown(8);
+            }}
+          >
+            {domainLabel(t, "editorialStatus", status)} (
+            {articles.filter((a) => a.status === status).length})
+          </button>
+        ))}
+      </div>
 
       {error ? (
         <p className="alert" role="alert">
@@ -198,11 +238,18 @@ export function EditorialBoard({
         </p>
       ) : null}
 
-      {articles.length === 0 ? (
-        <p className="muted">{t("editorial.emptyBoard")}</p>
-      ) : (
-        <ul className="notice-list">
-          {articles.map((article) => (
+      {(() => {
+        const visible =
+          statusFilter === "all"
+            ? articles
+            : articles.filter((a) => a.status === statusFilter);
+        if (visible.length === 0) {
+          return <p className="muted">{t("editorial.emptyBoard")}</p>;
+        }
+        return (
+          <>
+            <ul className="notice-list">
+              {visible.slice(0, shown).map((article) => (
             <li key={article.id} className="notice">
               {editingId === article.id ? (
                 <form
@@ -355,9 +402,19 @@ export function EditorialBoard({
                 </>
               )}
             </li>
-          ))}
-        </ul>
-      )}
+            ))}
+          </ul>
+          <CivicPagination
+            shown={shown}
+            total={visible.length}
+            step={8}
+            moreLabel={t("actions.loadMore")}
+            onShowMore={() => setShown((prev) => prev + 8)}
+            onShowLess={() => setShown(8)}
+          />
+          </>
+        );
+      })()}
 
       {pagination?.hasMore ? (
         <div className="masthead-actions">
