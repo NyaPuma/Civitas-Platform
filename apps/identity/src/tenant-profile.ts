@@ -15,6 +15,7 @@ interface ProfileRow {
   website: string | null;
   notes: string | null;
   default_locale: Locale | null;
+  time_zone: string;
   updated_at: Date;
 }
 
@@ -27,12 +28,13 @@ function mapProfile(row: ProfileRow): TenantProfile {
     website: row.website,
     notes: row.notes,
     defaultLocale: row.default_locale,
+    timeZone: row.time_zone,
     updatedAt: row.updated_at.toISOString(),
   };
 }
 
 const COLUMNS = `tenant_id, emergency_phone, email, address, website, notes,
-                 default_locale, updated_at`;
+                 default_locale, time_zone, updated_at`;
 
 export async function getTenantProfile(
   pool: Pool,
@@ -52,6 +54,7 @@ export async function getTenantProfile(
       website: null,
       notes: null,
       defaultLocale: null,
+      timeZone: "Europe/Lisbon",
       updatedAt: new Date(0).toISOString(),
     };
   }
@@ -73,11 +76,12 @@ export async function updateTenantProfile(
     notes: input.notes === undefined ? current.notes : input.notes,
     defaultLocale:
       input.defaultLocale === undefined ? current.defaultLocale : input.defaultLocale,
+    timeZone: input.timeZone === undefined ? current.timeZone : input.timeZone,
   };
   const result = await pool.query<ProfileRow>(
     `INSERT INTO tenant_profiles
-       (tenant_id, emergency_phone, email, address, website, notes, default_locale, updated_by)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+       (tenant_id, emergency_phone, email, address, website, notes, default_locale, time_zone, updated_by)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
      ON CONFLICT (tenant_id) DO UPDATE
      SET emergency_phone = excluded.emergency_phone,
          email = excluded.email,
@@ -85,6 +89,7 @@ export async function updateTenantProfile(
          website = excluded.website,
          notes = excluded.notes,
          default_locale = excluded.default_locale,
+         time_zone = excluded.time_zone,
          updated_at = now(),
          updated_by = excluded.updated_by
      RETURNING ${COLUMNS}`,
@@ -96,6 +101,7 @@ export async function updateTenantProfile(
       next.website,
       next.notes,
       next.defaultLocale,
+      next.timeZone,
       claims.sub,
     ],
   );

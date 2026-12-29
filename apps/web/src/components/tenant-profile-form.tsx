@@ -40,6 +40,7 @@ export function TenantProfileForm({
           website: value("website"),
           notes: value("notes"),
           defaultLocale: value("defaultLocale"),
+          timeZone: value("timeZone") ?? undefined,
         }),
       });
       if (!response.ok) {
@@ -110,6 +111,15 @@ export function TenantProfileForm({
           defaultValue={profile.notes ?? ""}
           maxLength={2000}
           disabled={!canEdit}
+        />
+      </label>
+      <label className="field">
+        <span>{t("settings.timeZone")}</span>
+        <input
+          name="timeZone"
+          defaultValue={profile.timeZone ?? "Europe/Lisbon"}
+          disabled={!canEdit}
+          maxLength={64}
         />
       </label>
       <label className="field">

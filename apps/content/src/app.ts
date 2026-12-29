@@ -13,6 +13,9 @@ import { registerNoticeRoutes } from "./routes/notices.ts";
 import { registerEventRoutes } from "./routes/events.ts";
 import { registerEditorialRoutes } from "./routes/editorial.ts";
 import { registerJobRoutes } from "./routes/jobs.ts";
+import { registerFaqRoutes } from "./routes/faqs.ts";
+import { registerServiceStatusRoutes } from "./routes/service-status.ts";
+import { registerServiceDirectoryRoutes } from "./routes/service-directory.ts";
 import { registerPublicRoutes } from "./routes/public.ts";
 
 export interface ContentAppOptions {
@@ -81,6 +84,9 @@ export async function buildContentApp(
   registerEventRoutes(app, { pool, verifyToken });
   registerEditorialRoutes(app, { pool, verifyToken });
   registerJobRoutes(app, { pool, verifyToken });
+  registerFaqRoutes(app, { pool, verifyToken });
+  registerServiceStatusRoutes(app, { pool, verifyToken });
+  registerServiceDirectoryRoutes(app, { pool, verifyToken });
   registerPublicRoutes(app, {
     pool,
     resolveTenant: options.resolveTenant ?? createHostResolver(config.identityUrl),

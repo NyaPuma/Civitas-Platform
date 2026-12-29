@@ -1631,3 +1631,54 @@ body:has(.login-page) .civic-menu {
     animation: none;
   }
 }
+
+/* Civil-protection banner (active danger notice) */
+.alert-banner {
+  background: var(--color-danger, #b42318);
+  color: #fff;
+  padding: 0.9rem 1.25rem;
+  margin: 0 0 1rem;
+}
+.alert-banner-title {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin: 0 0 0.25rem;
+}
+.alert-banner p { margin: 0.2rem 0; }
+.alert-banner-meta { font-size: 0.85rem; opacity: 0.9; }
+
+/* Explicit degraded state (upstream failure ≠ empty list) */
+.degraded-note {
+  border: 1px solid var(--color-warning, #b54708);
+  padding: 0.6rem 0.9rem;
+  margin: 0.75rem 0;
+}
+
+/* Low-data / emergency print stylesheet: paper-first, no chrome. */
+@media print {
+  header,
+  nav,
+  footer,
+  .no-print,
+  button,
+  form.inline-form {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  main.shell {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  .card,
+  section,
+  article {
+    border: none !important;
+    box-shadow: none !important;
+    background: #fff !important;
+  }
+  a { color: #000 !important; text-decoration: none !important; }
+  img, video, canvas, svg.maplibre-canvas-container { display: none !important; }
+}

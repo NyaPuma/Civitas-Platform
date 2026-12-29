@@ -116,7 +116,11 @@
     "jobs": "Jobs",
     "careers": "Careers",
     "directory": "Directory",
-    "suppliers": "Suppliers"
+    "suppliers": "Suppliers",
+    "faq": "FAQ",
+    "serviceStatus": "Service status",
+    "search": "Search",
+    "edicts": "Edict archive"
   },
   "home": {
     "unknownMunicipalityHint": "Այս հասցեն կապված չէ համայնքի հետ։ Ստուգեք հղումը կամ դիմեք համայնքի ադմինիստրատորին։",
@@ -590,7 +594,8 @@
     "contrastPass": "Անցնում է",
     "contrastFail": "Չի անցնում",
     "contrastSuggest": "Օգտագործել {color}",
-    "contrastInvalid": "Կոնտրաստը ստուգելու համար երկու դաշտերում մուտքագրեք ամբողջական hexadecimal գույն:"
+    "contrastInvalid": "Կոնտրաստը ստուգելու համար երկու դաշտերում մուտքագրեք ամբողջական hexadecimal գույն:",
+    "timeZone": "Time zone (IANA)"
   },
   "platform": {
     "title": "Հարթակի կառավարում",
@@ -758,7 +763,17 @@
         "title": "Ֆինանսներ, հարկեր և տեղական տնտեսություն",
         "summary": "Տեղական հարկեր և տուրքեր, գնումներ, բիզնեսի աջակցություն և տեղական առևտուր։"
       }
-    }
+    },
+    "requirements": "Requirements",
+    "fees": "Fees",
+    "deadlines": "Deadlines",
+    "hours": "Opening hours",
+    "submit": "Submit a request",
+    "directoryTitle": "Service details (municipality)",
+    "directoryBody": "Requirements, fees, deadlines and opening hours published by this municipality.",
+    "directoryManage": "Manage details (staff)",
+    "directorySave": "Save details",
+    "error": "Could not save."
   },
   "participation": {
     "title": "Մասնակցային բյուջե",
@@ -1183,5 +1198,74 @@
       "published": "Հրատարակվել է",
       "withdrawn": "Վերցված"
     }
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "body": "Answers published by this municipality.",
+    "empty": "No FAQs published yet.",
+    "boardTitle": "Manage FAQs",
+    "boardBody": "Published questions are visible on the public portal.",
+    "question": "Question",
+    "answer": "Answer",
+    "category": "Category",
+    "sortOrder": "Order",
+    "published": "Published",
+    "create": "Create question",
+    "save": "Save",
+    "error": "Could not save the question."
+  },
+  "serviceStatus": {
+    "title": "Municipal service status",
+    "body": "Current status published by the municipality (water, collection, facilities and digital systems).",
+    "empty": "No service status published at the moment.",
+    "key": "Service key",
+    "label": "Service",
+    "status": "Status",
+    "note": "Note",
+    "update": "Update status",
+    "ok": "Operational",
+    "degraded": "Degraded",
+    "outage": "Unavailable",
+    "maintenance": "In maintenance",
+    "planned": "Planned",
+    "updatedAt": "Updated on {date}",
+    "error": "Could not save the status."
+  },
+  "alertBanner": {
+    "affectedArea": "Affected area",
+    "guidance": "Official guidance",
+    "publishedAt": "Published on {date}"
+  },
+  "search": {
+    "title": "Portal search",
+    "body": "Search notices, events, news, documents, services, support points, risks and FAQs.",
+    "placeholder": "Search term",
+    "submit": "Search",
+    "empty": "No results for \"{query}\".",
+    "resultsFor": "Results for \"{query}\"",
+    "degradedSome": "Some sources did not respond; results below may be incomplete."
+  },
+  "subscriptions": {
+    "title": "Subscribe to alerts",
+    "body": "Receive notices by email, by parish and/or topic. You can unsubscribe at any time.",
+    "email": "Email",
+    "parish": "Parish (optional)",
+    "topics": "Topics (comma separated)",
+    "submit": "Subscribe",
+    "subscribed": "Subscription recorded. Keep the unsubscribe link.",
+    "unsubscribe": "Unsubscribe",
+    "unsubscribed": "Subscription cancelled.",
+    "view": "Open alerts and subscriptions page"
+  },
+  "edicts": {
+    "title": "Edict archive",
+    "body": "Withdrawn edicts with integrity hash and publication/withdrawal dates.",
+    "empty": "No archived edicts.",
+    "certificate": "Posting certificate",
+    "publishedAt": "Published on {date}",
+    "archivedAt": "Withdrawn on {date}",
+    "hash": "SHA-256 hash",
+    "print": "Print certificate",
+    "frozenNote": "Record frozen in the archive; any later change is detectable from the hash."
   }
 }

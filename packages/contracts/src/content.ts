@@ -33,6 +33,8 @@ export const createNoticeRequestSchema = z
     visibility: z.enum(NOTICE_VISIBILITIES).default("public"),
     startsAt: z.string().datetime().optional(),
     endsAt: z.string().datetime().optional(),
+    affectedArea: z.string().trim().min(1).max(200).optional(),
+    guidance: z.string().trim().min(1).max(2000).optional(),
   })
   .refine(
     (value) =>
@@ -59,6 +61,10 @@ export const noticeSchema = z.object({
   startsAt: z.string(),
   endsAt: z.string().nullable(),
   publishedAt: z.string().nullable(),
+  affectedArea: z.string().nullable(),
+  guidance: z.string().nullable(),
+  archivedAt: z.string().nullable(),
+  archiveHash: z.string().nullable(),
   version: z.number().int().positive(),
   createdAt: z.string(),
   updatedAt: z.string(),
@@ -80,7 +86,16 @@ export const publicNoticeSchema = z.object({
   startsAt: z.string(),
   endsAt: z.string().nullable(),
   publishedAt: z.string().nullable(),
+  affectedArea: z.string().nullable(),
+  guidance: z.string().nullable(),
 });
+
+/** Frozen edict record: publication/withdrawal dates + content hash. */
+export const noticeCertificateSchema = publicNoticeSchema.extend({
+  archivedAt: z.string(),
+  archiveHash: z.string().regex(/^[0-9a-f]{64}$/),
+});
+export type NoticeCertificate = z.infer<typeof noticeCertificateSchema>;
 export type PublicNotice = z.infer<typeof publicNoticeSchema>;
 
 export const listPublicNoticesResponseSchema = z.object({
@@ -120,6 +135,8 @@ export const createEventRequestSchema = z
     startsAt: z.string().datetime(),
     endsAt: z.string().datetime(),
     placeLabel: z.string().trim().max(200).optional(),
+    parish: z.string().trim().min(1).max(120).optional(),
+    accessibility: z.string().trim().min(1).max(500).optional(),
     geometry: eventGeometrySchema.optional(),
   })
   .refine((value) => new Date(value.endsAt) > new Date(value.startsAt), {
@@ -141,6 +158,8 @@ export const eventItemSchema = z.object({
   startsAt: z.string(),
   endsAt: z.string(),
   placeLabel: z.string().nullable(),
+  parish: z.string().nullable(),
+  accessibility: z.string().nullable(),
   geometry: eventGeometrySchema.nullable(),
   status: z.enum(EVENT_STATUSES),
   version: z.number().int().positive(),
@@ -164,6 +183,8 @@ export const publicEventSchema = z.object({
   startsAt: z.string(),
   endsAt: z.string(),
   placeLabel: z.string().nullable(),
+  parish: z.string().nullable(),
+  accessibility: z.string().nullable(),
   geometry: eventGeometrySchema.nullable(),
 });
 export type PublicEvent = z.infer<typeof publicEventSchema>;
@@ -406,4 +427,207 @@ export const listPublicJobPostingsResponseSchema = z.object({
 });
 export type ListPublicJobPostingsResponse = z.infer<
   typeof listPublicJobPostingsResponseSchema
+>;
+
+// ─── FAQ ─────────────────────────────────────────────────────────────────────
+
+export const createFaqRequestSchema = z.object({
+  question: z.string().trim().min(3).max(300),
+  answer: z.string().trim().min(3).max(10_000),
+  category: z.string().trim().min(1).max(60).default("general"),
+  sortOrder: z.number().int().min(0).max(100_000).default(0),
+  published: z.boolean().default(false),
+});
+export type CreateFaqRequest = z.infer<typeof createFaqRequestSchema>;
+
+export const updateFaqRequestSchema = z.object({
+  question: z.string().trim().min(3).max(300).optional(),
+  answer: z.string().trim().min(3).max(10_000).optional(),
+  category: z.string().trim().min(1).max(60).optional(),
+  sortOrder: z.number().int().min(0).max(100_000).optional(),
+  published: z.boolean().optional(),
+  expectedVersion: z.number().int().positive(),
+});
+export type UpdateFaqRequest = z.infer<typeof updateFaqRequestSchema>;
+
+export const faqSchema = z.object({
+  id: z.string().uuid(),
+  question: z.string(),
+  answer: z.string(),
+  category: z.string(),
+  sortOrder: z.number().int(),
+  published: z.boolean(),
+  version: z.number().int().positive(),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+});
+export type Faq = z.infer<typeof faqSchema>;
+
+export const listFaqsResponseSchema = z.object({
+  items: z.array(faqSchema),
+  pagination: paginationSchema.optional(),
+});
+export type ListFaqsResponse = z.infer<typeof listFaqsResponseSchema>;
+
+export const publicFaqSchema = z.object({
+  id: z.string().uuid(),
+  question: z.string(),
+  answer: z.string(),
+  category: z.string(),
+});
+export type PublicFaq = z.infer<typeof publicFaqSchema>;
+
+export const listPublicFaqsResponseSchema = z.object({
+  tenantName: z.string(),
+  items: z.array(publicFaqSchema),
+  pagination: paginationSchema.optional(),
+});
+export type ListPublicFaqsResponse = z.infer<typeof listPublicFaqsResponseSchema>;
+
+// ─── Alert subscriptions ─────────────────────────────────────────────────────
+
+export const createAlertSubscriptionRequestSchema = z.object({
+  email: z.string().trim().email().max(254),
+  parish: z.string().trim().min(1).max(120).optional(),
+  topics: z
+    .array(z.string().trim().min(1).max(60))
+    .max(20)
+    .default([]),
+});
+export type CreateAlertSubscriptionRequest = z.infer<
+  typeof createAlertSubscriptionRequestSchema
+>;
+
+export const unsubscribeAlertRequestSchema = z.object({
+  token: z.string().uuid(),
+});
+export type UnsubscribeAlertRequest = z.infer<
+  typeof unsubscribeAlertRequestSchema
+>;
+
+/** Staff projection: the unsubscribe token is never listed. */
+export const alertSubscriptionSchema = z.object({
+  id: z.string().uuid(),
+  email: z.string(),
+  parish: z.string().nullable(),
+  topics: z.array(z.string()),
+  status: z.enum(["active", "unsubscribed"]),
+  consentAt: z.string(),
+  createdAt: z.string(),
+});
+export type AlertSubscription = z.infer<typeof alertSubscriptionSchema>;
+
+export const listAlertSubscriptionsResponseSchema = z.object({
+  items: z.array(alertSubscriptionSchema),
+  pagination: paginationSchema.optional(),
+});
+export type ListAlertSubscriptionsResponse = z.infer<
+  typeof listAlertSubscriptionsResponseSchema
+>;
+
+// ─── Municipal service status ────────────────────────────────────────────────
+
+export const SERVICE_STATUS_VALUES = [
+  "ok",
+  "degraded",
+  "outage",
+  "maintenance",
+  "planned",
+] as const;
+export type ServiceStatusValue = (typeof SERVICE_STATUS_VALUES)[number];
+
+export const upsertServiceStatusRequestSchema = z.object({
+  serviceKey: z
+    .string()
+    .trim()
+    .regex(/^[a-z0-9][a-z0-9-]{1,58}[a-z0-9]$/, "invalid service key"),
+  label: z.string().trim().min(2).max(120),
+  status: z.enum(SERVICE_STATUS_VALUES),
+  note: z.string().trim().min(1).max(1000).optional(),
+});
+export type UpsertServiceStatusRequest = z.infer<
+  typeof upsertServiceStatusRequestSchema
+>;
+
+export const serviceStatusReportSchema = z.object({
+  id: z.string().uuid(),
+  serviceKey: z.string(),
+  label: z.string(),
+  status: z.enum(SERVICE_STATUS_VALUES),
+  note: z.string().nullable(),
+  version: z.number().int().positive(),
+  updatedAt: z.string(),
+});
+export type ServiceStatusReport = z.infer<typeof serviceStatusReportSchema>;
+
+export const listServiceStatusReportsResponseSchema = z.object({
+  items: z.array(serviceStatusReportSchema),
+  pagination: paginationSchema.optional(),
+});
+export type ListServiceStatusReportsResponse = z.infer<
+  typeof listServiceStatusReportsResponseSchema
+>;
+
+export const publicServiceStatusSchema = z.object({
+  serviceKey: z.string(),
+  label: z.string(),
+  status: z.enum(SERVICE_STATUS_VALUES),
+  note: z.string().nullable(),
+  updatedAt: z.string(),
+});
+export type PublicServiceStatus = z.infer<typeof publicServiceStatusSchema>;
+
+export const listPublicServiceStatusResponseSchema = z.object({
+  tenantName: z.string(),
+  items: z.array(publicServiceStatusSchema),
+  pagination: paginationSchema.optional(),
+});
+export type ListPublicServiceStatusResponse = z.infer<
+  typeof listPublicServiceStatusResponseSchema
+>;
+
+// ─── Service directory details (per tenant) ──────────────────────────────────
+
+export const upsertServiceDirectoryRequestSchema = z.object({
+  serviceKey: z
+    .string()
+    .trim()
+    .regex(/^[a-z0-9][a-z0-9-]{1,58}[a-z0-9]$/, "invalid service key"),
+  requirements: z.string().trim().min(1).max(5000).optional(),
+  feeText: z.string().trim().min(1).max(500).optional(),
+  deadlineText: z.string().trim().min(1).max(500).optional(),
+  hoursText: z.string().trim().min(1).max(500).optional(),
+  submissionHref: z.string().trim().min(1).max(300).optional(),
+});
+export type UpsertServiceDirectoryRequest = z.infer<
+  typeof upsertServiceDirectoryRequestSchema
+>;
+
+export const serviceDirectoryEntrySchema = z.object({
+  serviceKey: z.string(),
+  requirements: z.string().nullable(),
+  feeText: z.string().nullable(),
+  deadlineText: z.string().nullable(),
+  hoursText: z.string().nullable(),
+  submissionHref: z.string().nullable(),
+  version: z.number().int().positive(),
+  updatedAt: z.string(),
+});
+export type ServiceDirectoryEntry = z.infer<typeof serviceDirectoryEntrySchema>;
+
+export const listServiceDirectoryResponseSchema = z.object({
+  items: z.array(serviceDirectoryEntrySchema),
+  pagination: paginationSchema.optional(),
+});
+export type ListServiceDirectoryResponse = z.infer<
+  typeof listServiceDirectoryResponseSchema
+>;
+
+export const listPublicServiceDirectoryResponseSchema = z.object({
+  tenantName: z.string(),
+  items: z.array(serviceDirectoryEntrySchema),
+  pagination: paginationSchema.optional(),
+});
+export type ListPublicServiceDirectoryResponse = z.infer<
+  typeof listPublicServiceDirectoryResponseSchema
 >;

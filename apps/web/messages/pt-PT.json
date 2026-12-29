@@ -116,7 +116,11 @@
     "jobs": "Empregos",
     "careers": "Carreiras",
     "directory": "Diretório",
-    "suppliers": "Fornecedores"
+    "suppliers": "Fornecedores",
+    "faq": "Perguntas frequentes",
+    "serviceStatus": "Estado dos serviços",
+    "search": "Pesquisa",
+    "edicts": "Arquivo de editais"
   },
   "home": {
     "unknownMunicipalityHint": "Este endereço não está associado a um município. Verifique o URL ou contacte o administrador municipal.",
@@ -590,7 +594,8 @@
     "contrastPass": "Passa",
     "contrastFail": "Falha",
     "contrastSuggest": "Usar {color}",
-    "contrastInvalid": "Introduza uma cor hexadecimal completa nos dois campos para verificar o contraste."
+    "contrastInvalid": "Introduza uma cor hexadecimal completa nos dois campos para verificar o contraste.",
+    "timeZone": "Fuso horário (IANA)"
   },
   "platform": {
     "title": "Administração da plataforma",
@@ -758,7 +763,17 @@
         "title": "Finanças, Taxas e Economia Local",
         "summary": "Impostos e taxas locais, contratação pública, apoio às empresas e comércio local."
       }
-    }
+    },
+    "requirements": "Requisitos",
+    "fees": "Taxas",
+    "deadlines": "Prazos",
+    "hours": "Horários",
+    "submit": "Submeter pedido",
+    "directoryTitle": "Detalhes do serviço (município)",
+    "directoryBody": "Requisitos, taxas, prazos e horários publicados por este município.",
+    "directoryManage": "Gerir detalhes (staff)",
+    "directorySave": "Guardar detalhes",
+    "error": "Não foi possível guardar."
   },
   "participation": {
     "title": "Orçamento participativo",
@@ -1183,5 +1198,74 @@
       "published": "Publicado",
       "withdrawn": "Retirado"
     }
+  },
+  "faq": {
+    "title": "Perguntas frequentes",
+    "body": "Respostas publicadas por este município.",
+    "empty": "Ainda não há perguntas frequentes publicadas.",
+    "boardTitle": "Gestão de perguntas frequentes",
+    "boardBody": "Perguntas publicadas são visíveis no portal público.",
+    "question": "Pergunta",
+    "answer": "Resposta",
+    "category": "Categoria",
+    "sortOrder": "Ordem",
+    "published": "Publicada",
+    "create": "Criar pergunta",
+    "save": "Guardar",
+    "error": "Não foi possível guardar a pergunta."
+  },
+  "serviceStatus": {
+    "title": "Estado dos serviços municipais",
+    "body": "Estado atual publicado pelo município (água, recolha, equipamentos e sistemas digitais).",
+    "empty": "Nenhum estado de serviço publicado de momento.",
+    "key": "Chave do serviço",
+    "label": "Serviço",
+    "status": "Estado",
+    "note": "Nota",
+    "update": "Atualizar estado",
+    "ok": "Operacional",
+    "degraded": "Degradado",
+    "outage": "Indisponível",
+    "maintenance": "Em manutenção",
+    "planned": "Planeado",
+    "updatedAt": "Atualizado em {date}",
+    "error": "Não foi possível guardar o estado."
+  },
+  "alertBanner": {
+    "affectedArea": "Área afetada",
+    "guidance": "Orientações oficiais",
+    "publishedAt": "Publicado em {date}"
+  },
+  "search": {
+    "title": "Pesquisa no portal",
+    "body": "Pesquisa em avisos, eventos, notícias, documentos, serviços, pontos de apoio, riscos e perguntas frequentes.",
+    "placeholder": "Termo de pesquisa",
+    "submit": "Pesquisar",
+    "empty": "Sem resultados para «{query}».",
+    "resultsFor": "Resultados para «{query}»",
+    "degradedSome": "Algumas fontes não responderam; os resultados abaixo podem estar incompletos."
+  },
+  "subscriptions": {
+    "title": "Subscrever alertas",
+    "body": "Receba avisos por email, por freguesia e/ou tema. Pode cancelar a qualquer momento.",
+    "email": "Email",
+    "parish": "Freguesia (opcional)",
+    "topics": "Temas (separados por vírgula)",
+    "submit": "Subscrever",
+    "subscribed": "Subscrição registada. Guarde o link de cancelamento.",
+    "unsubscribe": "Cancelar subscrição",
+    "unsubscribed": "Subscrição cancelada.",
+    "view": "Ver página de alertas e subscrições"
+  },
+  "edicts": {
+    "title": "Arquivo de editais",
+    "body": "Editais retirados, com hash de integridade e datas de publicação e retirada.",
+    "empty": "Nenhum edital arquivado.",
+    "certificate": "Certidão de afixação",
+    "publishedAt": "Publicado em {date}",
+    "archivedAt": "Retirado em {date}",
+    "hash": "Hash SHA-256",
+    "print": "Imprimir certidão",
+    "frozenNote": "Registo congelado no arquivo; qualquer alteração posterior é detetável pelo hash."
   }
 }

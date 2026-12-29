@@ -6,6 +6,7 @@ import { identityModel, MastheadSignOut } from "./civic-masthead.tsx";
 const tenant = {
   tenantId: "6f9619ff-8b86-4d01-b42d-00cf4fc964ff",
   slug: "alpha", name: "Alpha", status: "active", defaultLocale: null,
+    timeZone: "Europe/Lisbon",
   branding: { accentColor: "#7a2530", surfaceTint: "#f6f1e6", fontKey: "hyperlegible", hasLogo: false, logoAlt: null, logoVersion: 0 },
 } as const;
 

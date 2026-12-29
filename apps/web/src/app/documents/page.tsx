@@ -4,6 +4,7 @@ import type { LocaleCode } from "@civitas/contracts";
 import { CivicMarginRail } from "@/components/civic/civic-margin-rail";
 import { CivicSectionHeader } from "@/components/civic/civic-section-header";
 import { DocumentBoard } from "@/components/document-board";
+import { DegradedNote } from "@/components/degraded-note";
 import { fetchDocuments } from "@/lib/content";
 import { realtimePort } from "@/lib/env";
 import { formatDateTime } from "@/lib/format";
@@ -45,6 +46,7 @@ export default async function DocumentsPage() {
   }
   const documentsResult = await fetchDocuments(token);
   const documents = documentsResult.items;
+  const documentsDegraded = documentsResult.degraded ?? false;
   // Documents have no updated timestamp; the newest upload is the last change.
   const lastUpdate = documents
     .map((document) => document.createdAt)
@@ -65,6 +67,7 @@ export default async function DocumentsPage() {
               <span className="badge">{domainLabel(t, "role", session.role)}</span>
             }
           />
+          {documentsDegraded ? <DegradedNote /> : null}
           <DocumentBoard
             initialDocuments={documents}
             initialPagination={documentsResult.pagination}

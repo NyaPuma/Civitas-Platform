@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { LocaleCode } from "@civitas/contracts";
 import { CivicEmptyState } from "@/components/civic/civic-empty-state";
+import { DegradedNote } from "@/components/degraded-note";
 import { fetchPublicEditorialArticles } from "@/lib/content";
 import { formatDateTime } from "@/lib/format";
 import { resolveTenant } from "@/lib/tenant";
@@ -29,6 +30,7 @@ export default async function NewsPage() {
       <header className="edition-head">
         <p className="eyebrow">{tenant.name}</p>
         <h1>{t("news.title")}</h1>
+        {result.degraded ? <DegradedNote /> : null}
         <p>{t("news.body")}</p>
       </header>
       <section className="card">

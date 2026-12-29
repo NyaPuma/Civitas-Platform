@@ -8,6 +8,7 @@ import {
 } from "@/components/civic/civic-record-list";
 import { CivicSectionHeader } from "@/components/civic/civic-section-header";
 import { CivicStatusStamp } from "@/components/civic/civic-status-stamp";
+import { DegradedNote } from "@/components/degraded-note";
 import { LiveMap } from "@/components/live-map";
 import type { CivicTone } from "@/lib/civic-status";
 import { fetchPublicDocuments, fetchPublicNotices } from "@/lib/content";
@@ -90,6 +91,7 @@ export default async function HomePage() {
           <h1>{tenant.name}</h1>
         </header>
 
+        {publicNotices.degraded || publicDocuments.degraded ? <DegradedNote /> : null}
         <LiveMap
           basemap={basemapConfig()}
           realtimePort={realtimePort()}
@@ -178,7 +180,7 @@ export default async function HomePage() {
                   <dt>{t("fields.emergencyPhone")}</dt>
                   <dd>
                     <a href={`tel:${tenantInfo.emergencyPhone}`}>
-                      {tenantInfo.emergencyPhone}
+                      <bdi dir="ltr">{tenantInfo.emergencyPhone}</bdi>
                     </a>
                   </dd>
                 </div>
@@ -188,7 +190,7 @@ export default async function HomePage() {
                   <dt>{t("fields.publicEmail")}</dt>
                   <dd>
                     <a href={`mailto:${tenantInfo.email}`}>
-                      {tenantInfo.email}
+                      <bdi dir="ltr">{tenantInfo.email}</bdi>
                     </a>
                   </dd>
                 </div>
@@ -197,7 +199,9 @@ export default async function HomePage() {
                 <div>
                   <dt>{t("fields.website")}</dt>
                   <dd>
-                    <a href={tenantInfo.website}>{tenantInfo.website}</a>
+                    <a href={tenantInfo.website}>
+                      <bdi dir="ltr">{tenantInfo.website}</bdi>
+                    </a>
                   </dd>
                 </div>
               ) : null}

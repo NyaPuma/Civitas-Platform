@@ -82,6 +82,8 @@ export function NoticeBoard({
           body: data.get("body"),
           severity: data.get("severity"),
           visibility: data.get("visibility"),
+          affectedArea: data.get("affectedArea") || undefined,
+          guidance: data.get("guidance") || undefined,
         }),
       });
       if (!response.ok) {
@@ -154,6 +156,14 @@ export function NoticeBoard({
           <label className="field">
             <span>{t("fields.body")}</span>
             <textarea name="body" required minLength={3} maxLength={20000} rows={3} />
+          </label>
+          <label className="field">
+            <span>{t("alertBanner.affectedArea")}</span>
+            <input name="affectedArea" maxLength={200} />
+          </label>
+          <label className="field">
+            <span>{t("alertBanner.guidance")}</span>
+            <textarea name="guidance" maxLength={2000} rows={2} />
           </label>
           <button className="button" type="submit" disabled={pending}>
             {pending ? t("actions.saving") : t("notices.createDraft")}

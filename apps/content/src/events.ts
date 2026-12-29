@@ -16,6 +16,7 @@ import type { TenantContext } from "@civitas/tenancy";
 import { ConflictError, NotFoundError } from "@civitas/service-kit";
 
 const COLUMNS = `id, title, body, category, starts_at, ends_at, place_label,
+                  parish, accessibility,
                   ST_X(geometry) AS geometry_lon, ST_Y(geometry) AS geometry_lat,
                   status, version, created_at, updated_at`;
 
@@ -27,6 +28,8 @@ interface EventRow {
   starts_at: Date;
   ends_at: Date;
   place_label: string | null;
+  parish: string | null;
+  accessibility: string | null;
   geometry_lon: number | null;
   geometry_lat: number | null;
   status: EventItem["status"];
@@ -49,6 +52,8 @@ function mapEvent(row: EventRow): EventItem {
     startsAt: row.starts_at.toISOString(),
     endsAt: row.ends_at.toISOString(),
     placeLabel: row.place_label,
+    parish: row.parish,
+    accessibility: row.accessibility,
     geometry: geometry(row),
     status: row.status,
     version: row.version,
@@ -89,10 +94,11 @@ export async function createEvent(
   return withTenantTransaction(pool, tenantScope(context), async (client) => {
     const result = await client.query<EventRow>(
       `INSERT INTO events
-         (tenant_id, title, body, category, starts_at, ends_at, place_label, geometry, created_by)
-       VALUES ($1, $2, $3, $4, $5::timestamptz, $6::timestamptz, $7,
-               CASE WHEN $8::float8 IS NULL THEN NULL
-                    ELSE ST_SetSRID(ST_MakePoint($8::float8, $9::float8), 4326) END, $10)
+         (tenant_id, title, body, category, starts_at, ends_at, place_label,
+          parish, accessibility, geometry, created_by)
+       VALUES ($1, $2, $3, $4, $5::timestamptz, $6::timestamptz, $7, $8, $9,
+               CASE WHEN $10::float8 IS NULL THEN NULL
+                    ELSE ST_SetSRID(ST_MakePoint($10::float8, $11::float8), 4326) END, $12)
        RETURNING ${COLUMNS}`,
       [
         context.tenantId,
@@ -102,6 +108,8 @@ export async function createEvent(
         input.startsAt,
         input.endsAt,
         input.placeLabel ?? null,
+        input.parish ?? null,
+        input.accessibility ?? null,
         input.geometry?.lon ?? null,
         input.geometry?.lat ?? null,
         context.userId,
@@ -157,11 +165,19 @@ export async function updateEvent(
  * the caller; only published, not-yet-ended events are returned, so drafts
  * never leak and expired events leave the agenda (and the map) at ends_at.
  */
+export interface PublicEventFilters {
+  category?: string;
+  parish?: string;
+}
+
 export async function listPublicEvents(
   pool: Pool,
   tenantId: string,
   params: ListParams = { limit: 50, offset: 0 },
+  filters: PublicEventFilters = {},
 ): Promise<PaginatedResult<PublicEvent>> {
+  const category = filters.category ?? null;
+  const parish = filters.parish ?? null;
   return withTenantTransaction(
     pool,
     { tenantId, actorId: SYSTEM_ACTOR_ID },
@@ -170,14 +186,18 @@ export async function listPublicEvents(
         countSql: `SELECT COUNT(*)::text AS count FROM events
                    WHERE tenant_id = $1
                      AND status = 'published'
-                     AND ends_at > now()`,
-        countParams: [tenantId],
+                     AND ends_at > now()
+                     AND ($2::text IS NULL OR category = $2)
+                     AND ($3::text IS NULL OR parish = $3)`,
+        countParams: [tenantId, category, parish],
         dataSql: `SELECT ${COLUMNS} FROM events
                   WHERE tenant_id = $1
                     AND status = 'published'
                     AND ends_at > now()
+                    AND ($2::text IS NULL OR category = $2)
+                    AND ($3::text IS NULL OR parish = $3)
                   ORDER BY starts_at ASC, id ASC`,
-        dataParams: [tenantId],
+        dataParams: [tenantId, category, parish],
         params,
         mapRow: (row) => ({
           id: row.id,
@@ -187,8 +207,44 @@ export async function listPublicEvents(
           startsAt: row.starts_at.toISOString(),
           endsAt: row.ends_at.toISOString(),
           placeLabel: row.place_label,
+          parish: row.parish,
+          accessibility: row.accessibility,
           geometry: geometry(row),
         }),
       }),
   );
+}
+
+function icsEscape(value: string): string {
+  return value.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+}
+
+function icsDate(iso: string): string {
+  return new Date(iso).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+}
+
+/** RFC 5545 subset: one VEVENT per published public event. */
+export function buildEventsIcs(events: PublicEvent[], calendarName: string): string {
+  const stamp = icsDate(new Date().toISOString());
+  const lines = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Civitas//Municipal Events//PT",
+    `X-WR-CALNAME:${icsEscape(calendarName)}`,
+  ];
+  for (const event of events) {
+    lines.push(
+      "BEGIN:VEVENT",
+      `UID:${event.id}@civitas`,
+      `DTSTAMP:${stamp}`,
+      `DTSTART:${icsDate(event.startsAt)}`,
+      `DTEND:${icsDate(event.endsAt)}`,
+      `SUMMARY:${icsEscape(event.title)}`,
+      `DESCRIPTION:${icsEscape(event.body)}`,
+      ...(event.placeLabel ? [`LOCATION:${icsEscape(event.placeLabel)}`] : []),
+      "END:VEVENT",
+    );
+  }
+  lines.push("END:VCALENDAR");
+  return lines.join("\r\n");
 }
