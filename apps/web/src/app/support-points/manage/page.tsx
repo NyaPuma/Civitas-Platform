@@ -62,8 +62,8 @@ export default async function ManageSupportPointsPage() {
     <>
       <main id="main-content" tabIndex={-1} className="shell">
         <header className="edition-head">
-          <p className="eyebrow">{t("common.municipalAdministration")}</p>
-          <h1>{tenant.name}</h1>
+          <p className="eyebrow">{tenant.name}</p>
+          <h1>{t("supportPoints.title")}</h1>
         </header>
         <section className="card">
           <CivicSectionHeader

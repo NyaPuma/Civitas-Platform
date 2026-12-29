@@ -17,6 +17,8 @@ import {
 } from "@civitas/contracts";
 import { CivicRecordList, CivicRecordRow } from "@/components/civic/civic-record-list";
 import { CivicSectionHeader } from "@/components/civic/civic-section-header";
+import { CivicCollapsibleForm } from "@/components/civic/civic-collapsible-form";
+import { CivicPagination } from "@/components/civic/civic-pagination";
 import { domainLabel } from "@/lib/domain-labels";
 import { formatDate, formatDateTime } from "@/lib/format";
 
@@ -117,6 +119,8 @@ export function AssemblyBoard({ initialMeetings, canManage }: AssemblyBoardProps
   const t = useTranslations();
   const locale = useLocale() as LocaleCode;
   const [meetings, setMeetings] = useState<AssemblyMeeting[]>(initialMeetings);
+  const [statusFilter, setStatusFilter] = useState<string>("all");
+  const [shown, setShown] = useState(10);
 
   const refresh = useCallback(async () => {
     const response = await fetch("/api/assemblies", { cache: "no-store" });
@@ -152,74 +156,128 @@ export function AssemblyBoard({ initialMeetings, canManage }: AssemblyBoardProps
     <div className="stack">
       <Message message={message} />
       {canManage ? (
-        <form
-          className="form stack"
-          aria-label={t("assemblies.createMeetingTitle")}
-          onSubmit={createMeeting}
+        <CivicCollapsibleForm
+          openLabel={`+ ${t("assemblies.createMeeting")}`}
+          closeLabel={t("actions.cancel")}
         >
-          <h3>{t("assemblies.createMeetingTitle")}</h3>
-          <label className="field">
-            <span>{t("fields.title")}</span>
-            <input name="title" required minLength={3} maxLength={200} />
-          </label>
-          <div className="row-form">
+          <form
+            className="form stack"
+            aria-label={t("assemblies.createMeetingTitle")}
+            onSubmit={createMeeting}
+          >
             <label className="field">
-              <span>{t("fields.type")}</span>
-              <select name="type" defaultValue="ordinary">
-                {ASSEMBLY_MEETING_TYPES.map((type) => (
-                  <option key={type} value={type}>
-                    {domainLabel(t, "meetingType", type)}
-                  </option>
-                ))}
-              </select>
+              <span>{t("fields.title")}</span>
+              <input name="title" required minLength={3} maxLength={200} />
+            </label>
+            <div className="row-form">
+              <label className="field">
+                <span>{t("fields.type")}</span>
+                <select name="type" defaultValue="ordinary">
+                  {ASSEMBLY_MEETING_TYPES.map((type) => (
+                    <option key={type} value={type}>
+                      {domainLabel(t, "meetingType", type)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="field">
+                <span>{t("fields.startsAt")}</span>
+                <input name="startsAt" type="datetime-local" required />
+              </label>
+              <label className="field">
+                <span>{t("fields.location")}</span>
+                <input name="location" maxLength={500} />
+              </label>
+            </div>
+            <label className="field">
+              <span>{t("assemblies.description")}</span>
+              <textarea name="description" rows={2} maxLength={20_000} />
             </label>
             <label className="field">
-              <span>{t("fields.startsAt")}</span>
-              <input name="startsAt" type="datetime-local" required />
+              <span>{t("assemblies.minutesDocumentId")}</span>
+              <input name="minutesDocumentId" />
             </label>
-            <label className="field">
-              <span>{t("fields.location")}</span>
-              <input name="location" maxLength={500} />
-            </label>
-          </div>
-          <label className="field">
-            <span>{t("assemblies.description")}</span>
-            <textarea name="description" rows={2} maxLength={20_000} />
-          </label>
-          <label className="field">
-            <span>{t("assemblies.minutesDocumentId")}</span>
-            <input name="minutesDocumentId" />
-          </label>
-          <button className="button" type="submit" disabled={pending}>
-            {t("assemblies.createMeeting")}
-          </button>
-        </form>
+            <div>
+              <button className="button" type="submit" disabled={pending}>
+                {t("assemblies.createMeeting")}
+              </button>
+            </div>
+          </form>
+        </CivicCollapsibleForm>
       ) : null}
 
-      {meetings.length === 0 ? (
-        <p className="muted">{t("assemblies.empty")}</p>
-      ) : (
-        <CivicRecordList label={t("assemblies.manageTitle")}>
-          {meetings.map((meeting) => (
-            <CivicRecordRow
-              key={meeting.id}
-              title={
-                <Link href={`/assemblies/${meeting.id}/manage`}>
-                  {meeting.title}
-                </Link>
-              }
-              stamp={domainLabel(t, "meetingStatus", meeting.status)}
-              metadata={
-                <>
-                  {domainLabel(t, "meetingType", meeting.type)} ·{" "}
-                  {formatDate(locale, new Date(meeting.startsAt))}
-                  {meeting.location ? ` · ${meeting.location}` : ""}
-                </>
-              }
+      <div className="civic-filter-bar" role="group" aria-label={t("fields.status")}>
+        <button
+          type="button"
+          className="civic-filter-chip"
+          aria-pressed={statusFilter === "all"}
+          onClick={() => {
+            setStatusFilter("all");
+            setShown(10);
+          }}
+        >
+          {meetings.length}
+        </button>
+        {(["draft", "scheduled", "published", "completed", "archived"] as const).map(
+          (status) => (
+            <button
+              key={status}
+              type="button"
+              className="civic-filter-chip"
+              aria-pressed={statusFilter === status}
+              onClick={() => {
+                setStatusFilter(status);
+                setShown(10);
+              }}
+            >
+              {domainLabel(t, "meetingStatus", status)} (
+              {meetings.filter((m) => m.status === status).length})
+            </button>
+          ),
+        )}
+      </div>
+
+      {(() => {
+        const visible =
+          statusFilter === "all"
+            ? meetings
+            : meetings.filter((m) => m.status === statusFilter);
+        if (visible.length === 0) {
+          return <p className="muted">{t("assemblies.empty")}</p>;
+        }
+        return (
+          <>
+            <CivicRecordList label={t("assemblies.manageTitle")}>
+              {visible.slice(0, shown).map((meeting) => (
+                <CivicRecordRow
+                  key={meeting.id}
+                  title={
+                    <Link href={`/assemblies/${meeting.id}/manage`}>
+                      {meeting.title}
+                    </Link>
+                  }
+                  stamp={domainLabel(t, "meetingStatus", meeting.status)}
+                  metadata={
+                    <>
+                      {domainLabel(t, "meetingType", meeting.type)} ·{" "}
+                      {formatDate(locale, new Date(meeting.startsAt))}
+                      {meeting.location ? ` · ${meeting.location}` : ""}
+                    </>
+                  }
+                />
+              ))}
+            </CivicRecordList>
+            <CivicPagination
+              shown={shown}
+              total={visible.length}
+              step={10}
+              moreLabel={t("actions.loadMore")}
+              onShowMore={() => setShown((prev) => prev + 10)}
+              onShowLess={() => setShown(10)}
             />
-          ))}
-        </CivicRecordList>
-      )}
+          </>
+        );
+      })()}
     </div>
   );
 }

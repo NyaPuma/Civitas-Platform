@@ -69,30 +69,39 @@ export function AlertSubscriptionForm({
   }
 
   return (
-    <form onSubmit={onSubmit} className="stack">
-      <label>
-        {t("subscriptions.email")}
-        <input name="email" type="email" required autoComplete="email" />
-      </label>
-      <label>
-        {t("subscriptions.parish")}
-        <input name="parish" type="text" />
-      </label>
-      <label>
-        {t("subscriptions.topics")}
-        <input name="topics" type="text" />
-      </label>
-      <button type="submit" className="button" disabled={pending}>
-        {t("subscriptions.submit")}
-      </button>
-      {status === "done" ? <p role="status">{t("subscriptions.subscribed")}</p> : null}
-      {status === "unsubscribed" ? <p role="status">{t("subscriptions.unsubscribed")}</p> : null}
-      {status === "error" ? <p role="alert">{t("errors.networkTryAgain")}</p> : null}
-      {unsubscribeToken ? (
-        <button type="button" className="button-secondary" onClick={onUnsubscribe} disabled={pending}>
-          {t("subscriptions.unsubscribe")}
+    <form onSubmit={onSubmit} className="form">
+      <div className="row-form">
+        <label className="field grow">
+          <span>{t("subscriptions.email")}</span>
+          <input name="email" type="email" required autoComplete="email" />
+        </label>
+        <label className="field grow">
+          <span>{t("subscriptions.parish")}</span>
+          <input name="parish" type="text" />
+        </label>
+        <label className="field grow">
+          <span>{t("subscriptions.topics")}</span>
+          <input name="topics" type="text" />
+        </label>
+      </div>
+      <div className="masthead-actions">
+        <button type="submit" className="button" disabled={pending}>
+          {t("subscriptions.submit")}
         </button>
-      ) : null}
+        {unsubscribeToken ? (
+          <button
+            type="button"
+            className="button ghost"
+            onClick={onUnsubscribe}
+            disabled={pending}
+          >
+            {t("subscriptions.unsubscribe")}
+          </button>
+        ) : null}
+      </div>
+      {status === "done" ? <p className="muted" role="status">{t("subscriptions.subscribed")}</p> : null}
+      {status === "unsubscribed" ? <p className="muted" role="status">{t("subscriptions.unsubscribed")}</p> : null}
+      {status === "error" ? <p className="alert" role="alert">{t("errors.networkTryAgain")}</p> : null}
     </form>
   );
 }

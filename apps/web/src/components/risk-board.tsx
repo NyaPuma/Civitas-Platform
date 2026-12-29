@@ -8,6 +8,7 @@ import type {
   Risk,
 } from "@civitas/contracts";
 import { domainLabel } from "@/lib/domain-labels";
+import { CivicCollapsibleForm } from "./civic/civic-collapsible-form";
 
 const CATEGORIES: Risk["category"][] = [
   "flood",
@@ -134,51 +135,58 @@ export function RiskBoard({
   return (
     <div className="stack">
       {canWrite ? (
-        <form className="form" onSubmit={createRisk}>
-          <div className="row-form">
-            <label className="field grow">
-              <span>{t("risks.nameLabel")}</span>
-              <input name="name" required minLength={3} maxLength={160} />
-            </label>
-            <label className="field">
-              <span>{t("fields.category")}</span>
-              <select name="category" defaultValue="flood">
-                {CATEGORIES.map((category) => (
-                  <option key={category} value={category}>
-                    {domainLabel(t, "riskCategory", category)}
-                  </option>
-                ))}
-              </select>
-            </label>
-            {(["probability", "severity", "exposure"] as const).map((factor) => (
-              <label key={factor} className="field">
-                <span>{t(`risks.factors.${factor}`)}</span>
-                <select name={factor} defaultValue="3">
-                  {FACTORS.map((value) => (
-                    <option key={value} value={value}>
-                      {value}
+        <CivicCollapsibleForm
+          openLabel={`+ ${t("risks.create")}`}
+          closeLabel={t("actions.cancel")}
+        >
+          <form className="form" onSubmit={createRisk}>
+            <div className="row-form">
+              <label className="field grow">
+                <span>{t("risks.nameLabel")}</span>
+                <input name="name" required minLength={3} maxLength={160} />
+              </label>
+              <label className="field">
+                <span>{t("fields.category")}</span>
+                <select name="category" defaultValue="flood">
+                  {CATEGORIES.map((category) => (
+                    <option key={category} value={category}>
+                      {domainLabel(t, "riskCategory", category)}
                     </option>
                   ))}
                 </select>
               </label>
-            ))}
+              {(["probability", "severity", "exposure"] as const).map((factor) => (
+                <label key={factor} className="field">
+                  <span>{t(`risks.factors.${factor}`)}</span>
+                  <select name={factor} defaultValue="3">
+                    {FACTORS.map((value) => (
+                      <option key={value} value={value}>
+                        {value}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              ))}
+              <label className="field">
+                <span>{t("fields.longitude")}</span>
+                <input name="lon" type="number" step="any" required defaultValue={-8.6} />
+              </label>
+              <label className="field">
+                <span>{t("fields.latitude")}</span>
+                <input name="lat" type="number" step="any" required defaultValue={41.2} />
+              </label>
+            </div>
             <label className="field">
-              <span>{t("fields.longitude")}</span>
-              <input name="lon" type="number" step="any" required defaultValue={-8.6} />
+              <span>{t("fields.mitigation")}</span>
+              <input name="mitigation" maxLength={5000} />
             </label>
-            <label className="field">
-              <span>{t("fields.latitude")}</span>
-              <input name="lat" type="number" step="any" required defaultValue={41.2} />
-            </label>
-          </div>
-          <label className="field">
-            <span>{t("fields.mitigation")}</span>
-            <input name="mitigation" maxLength={5000} />
-          </label>
-          <button className="button" type="submit" disabled={pending}>
-            {pending ? t("actions.saving") : t("risks.create")}
-          </button>
-        </form>
+            <div>
+              <button className="button" type="submit" disabled={pending}>
+                {pending ? t("actions.saving") : t("risks.create")}
+              </button>
+            </div>
+          </form>
+        </CivicCollapsibleForm>
       ) : null}
 
       {error ? (

@@ -14,6 +14,7 @@ import {
   CivicRecordRow,
 } from "@/components/civic/civic-record-list";
 import { CivicSectionHeader } from "@/components/civic/civic-section-header";
+import { CivicPagination } from "@/components/civic/civic-pagination";
 import { domainLabel } from "@/lib/domain-labels";
 import { formatCurrency } from "@/lib/format";
 
@@ -45,6 +46,7 @@ export function ResultsBoard({
   const [snapshot, setSnapshot] = useState<ResultSnapshot | null>(null);
   const [message, setMessage] = useState<BoardMessage | null>(null);
   const [pending, setPending] = useState(false);
+  const [shown, setShown] = useState(10);
 
   const selected = cycles.find((cycle) => cycle.id === selectedId) ?? null;
 
@@ -137,32 +139,42 @@ export function ResultsBoard({
       {cycles.length === 0 ? (
         <p className="muted">{t("results.empty")}</p>
       ) : (
-        <CivicRecordList label={t("results.title")}>
-          {cycles.map((cycle) => (
-            <CivicRecordRow
-              key={cycle.id}
-              title={cycle.name}
-              stamp={domainLabel(t, "cycleStatus", cycle.status)}
-              metadata={
-                <>
-                  {cycle.year} · {t("participation.budget")}:{" "}
-                  {formatCurrency(locale, cycle.budgetCents)} ·{" "}
-                  {t("common.version", { version: cycle.version })}
-                </>
-              }
-              actions={
-                <button
-                  className="button ghost"
-                  type="button"
-                  aria-expanded={selectedId === cycle.id}
-                  onClick={() => void select(cycle.id)}
-                >
-                  {cycle.year}
-                </button>
-              }
-            />
-          ))}
-        </CivicRecordList>
+        <>
+          <CivicRecordList label={t("results.title")}>
+            {cycles.slice(0, shown).map((cycle) => (
+              <CivicRecordRow
+                key={cycle.id}
+                title={cycle.name}
+                stamp={domainLabel(t, "cycleStatus", cycle.status)}
+                metadata={
+                  <>
+                    {cycle.year} · {t("participation.budget")}:{" "}
+                    {formatCurrency(locale, cycle.budgetCents)} ·{" "}
+                    {t("common.version", { version: cycle.version })}
+                  </>
+                }
+                actions={
+                  <button
+                    className="button ghost"
+                    type="button"
+                    aria-expanded={selectedId === cycle.id}
+                    onClick={() => void select(cycle.id)}
+                  >
+                    {cycle.year}
+                  </button>
+                }
+              />
+            ))}
+          </CivicRecordList>
+          <CivicPagination
+            shown={shown}
+            total={cycles.length}
+            step={10}
+            moreLabel={t("actions.loadMore")}
+            onShowMore={() => setShown((prev) => prev + 10)}
+            onShowLess={() => setShown(10)}
+          />
+        </>
       )}
 
       {selected ? (

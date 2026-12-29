@@ -112,8 +112,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     >
       <body>
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <CivicShell tenant={tenant} locale={locale}>
-            <AlertBanner />
+          <CivicShell tenant={tenant} locale={locale} banner={<AlertBanner />}>
             {children}
           </CivicShell>
         </NextIntlClientProvider>

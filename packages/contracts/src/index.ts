@@ -1,6 +1,7 @@
 export * from "./roles.ts";
 export * from "./locales.ts";
 export * from "./auth.ts";
+export * from "./platform-security.ts";
 export * from "./members.ts";
 export * from "./incidents.ts";
 export * from "./resources.ts";

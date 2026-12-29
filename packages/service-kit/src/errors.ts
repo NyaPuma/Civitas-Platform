@@ -51,3 +51,9 @@ export class RateLimitError extends AppError {
     super("rate_limited", 429, "Too many requests", { retryAfterSeconds });
   }
 }
+
+export class ServiceUnavailableError extends AppError {
+  constructor(message = "Service unavailable") {
+    super("service_unavailable", 503, message);
+  }
+}

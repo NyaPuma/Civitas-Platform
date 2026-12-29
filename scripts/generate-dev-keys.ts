@@ -1,4 +1,4 @@
-import { generateKeyPairSync } from "node:crypto";
+import { generateKeyPairSync, randomBytes } from "node:crypto";
 import { copyFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
@@ -26,9 +26,10 @@ const lines = readFileSync(envPath, "utf8")
 lines.push(
   `AUTH_PRIVATE_KEY_BASE64=${Buffer.from(privatePem).toString("base64")}`,
   `AUTH_PUBLIC_KEY_BASE64=${Buffer.from(publicPem).toString("base64")}`,
+  `FIELD_ENCRYPTION_KEY_BASE64=${randomBytes(32).toString("base64")}`,
   "",
 );
 writeFileSync(envPath, lines.join("\n"));
 console.log(
-  "Wrote a fresh Ed25519 development key pair to .env (existing sessions become invalid).",
+  "Wrote a fresh Ed25519 key pair + field-encryption key to .env (existing sessions and encrypted fields become invalid).",
 );

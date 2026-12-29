@@ -28,7 +28,6 @@ export default async function AlertsPage({
   const pins = await fetchPublicIncidentPins();
   const { unsub } = await searchParams;
   return (
-    <>
     <PublicIncidentRecords
       t={t}
       locale={locale}
@@ -46,12 +45,15 @@ export default async function AlertsPage({
         issuingAuthority: t("portal.issuingAuthority"),
         updatedAt: (date) => t("liveMap.updatedAt", { date }),
       }}
+      footer={
+        <section className="card edition-block">
+          <h2>{t("subscriptions.title")}</h2>
+          <p className="muted" style={{ marginBlockEnd: "var(--space-4)" }}>
+            {t("subscriptions.body")}
+          </p>
+          <AlertSubscriptionForm initialUnsubscribeToken={unsub} />
+        </section>
+      }
     />
-    <section className="card">
-      <h2>{t("subscriptions.title")}</h2>
-      <p>{t("subscriptions.body")}</p>
-      <AlertSubscriptionForm initialUnsubscribeToken={unsub} />
-    </section>
-    </>
   );
 }

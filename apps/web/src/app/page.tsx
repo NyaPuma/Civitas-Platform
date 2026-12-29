@@ -74,7 +74,9 @@ export default async function HomePage() {
   // Signed-in staff keep their authenticated hint connection on the portal;
   // signed-out visitors use the anonymous host-scoped one.
   const session = await getSession();
-  const [leadNotice, ...otherNotices] = publicNotices.items;
+  const [leadNotice, ...remainingNotices] = publicNotices.items;
+  const otherNotices = remainingNotices.slice(0, 2);
+  const recentDocuments = publicDocuments.items.slice(0, 4);
   const editionDate = new Date();
   const hasContacts = Boolean(
     tenantInfo?.emergencyPhone ||
@@ -99,7 +101,16 @@ export default async function HomePage() {
         />
 
         <section className="edition-block">
-          <CivicSectionHeader title={t("home.publicNotices")} />
+          <CivicSectionHeader
+            title={t("home.publicNotices")}
+            actions={
+              publicNotices.items.length > 3 ? (
+                <Link className="button ghost" href="/alerts">
+                  {t("nav.alerts")} →
+                </Link>
+              ) : undefined
+            }
+          />
           {leadNotice ? (
             <article className="lead-record">
               <div className="record-heading">
@@ -142,12 +153,21 @@ export default async function HomePage() {
         </section>
 
         <section className="edition-block">
-          <CivicSectionHeader title={t("home.publicDocuments")} />
-          {publicDocuments.items.length === 0 ? (
+          <CivicSectionHeader
+            title={t("home.publicDocuments")}
+            actions={
+              publicDocuments.items.length > 4 ? (
+                <Link className="button ghost" href="/documents">
+                  {t("nav.documents")} →
+                </Link>
+              ) : undefined
+            }
+          />
+          {recentDocuments.length === 0 ? (
             <p className="muted">{t("home.noPublicDocuments")}</p>
           ) : (
             <CivicRecordList>
-              {publicDocuments.items.map((document) => (
+              {recentDocuments.map((document) => (
                 <CivicRecordRow
                   key={document.id}
                   title={document.title}

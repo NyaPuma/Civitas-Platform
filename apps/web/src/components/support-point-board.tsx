@@ -11,6 +11,7 @@ import type {
 import { formatNumber } from "@/lib/format";
 import { domainLabel } from "@/lib/domain-labels";
 import { supportPointKindKey } from "@/lib/support-points-map";
+import { CivicCollapsibleForm } from "./civic/civic-collapsible-form";
 
 const KINDS: SupportPoint["kind"][] = [
   "shelter",
@@ -137,49 +138,54 @@ export function SupportPointBoard({
   return (
     <div className="stack">
       {canWrite ? (
-        <form className="form" onSubmit={createPoint}>
-          <div className="row-form">
-            <label className="field grow">
-              <span>{t("fields.name")}</span>
-              <input name="name" required minLength={2} maxLength={160} />
-            </label>
-            <label className="field">
-              <span>{t("fields.kind")}</span>
-              <select name="kind" defaultValue="shelter">
-                {KINDS.map((kind) => (
-                  <option key={kind} value={kind}>
-                    {t(supportPointKindKey(kind))}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="field">
-              <span>{t("fields.capacity")}</span>
-              <input name="capacity" type="number" min={0} max={1000000} />
-            </label>
-          </div>
-          <div className="row-form">
-            <label className="field grow">
-              <span>{t("fields.address")}</span>
-              <input name="address" maxLength={300} />
-            </label>
-            <label className="field">
-              <span>{t("fields.contact")}</span>
-              <input name="contact" maxLength={120} />
-            </label>
-            <label className="field">
-              <span>{t("fields.longitude")}</span>
-              <input name="lon" type="number" step="any" min={-180} max={180} required />
-            </label>
-            <label className="field">
-              <span>{t("fields.latitude")}</span>
-              <input name="lat" type="number" step="any" min={-90} max={90} required />
-            </label>
-            <button className="button" type="submit" disabled={pending}>
-              {pending ? t("actions.adding") : t("supportPoints.add")}
-            </button>
-          </div>
-        </form>
+        <CivicCollapsibleForm
+          openLabel={`+ ${t("supportPoints.add")}`}
+          closeLabel={t("actions.cancel")}
+        >
+          <form className="form" onSubmit={createPoint}>
+            <div className="row-form">
+              <label className="field grow">
+                <span>{t("fields.name")}</span>
+                <input name="name" required minLength={2} maxLength={160} />
+              </label>
+              <label className="field">
+                <span>{t("fields.kind")}</span>
+                <select name="kind" defaultValue="shelter">
+                  {KINDS.map((kind) => (
+                    <option key={kind} value={kind}>
+                      {t(supportPointKindKey(kind))}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="field">
+                <span>{t("fields.capacity")}</span>
+                <input name="capacity" type="number" min={0} max={1000000} />
+              </label>
+            </div>
+            <div className="row-form">
+              <label className="field grow">
+                <span>{t("fields.address")}</span>
+                <input name="address" maxLength={300} />
+              </label>
+              <label className="field">
+                <span>{t("fields.contact")}</span>
+                <input name="contact" maxLength={120} />
+              </label>
+              <label className="field">
+                <span>{t("fields.longitude")}</span>
+                <input name="lon" type="number" step="any" min={-180} max={180} required />
+              </label>
+              <label className="field">
+                <span>{t("fields.latitude")}</span>
+                <input name="lat" type="number" step="any" min={-90} max={90} required />
+              </label>
+              <button className="button" type="submit" disabled={pending}>
+                {pending ? t("actions.adding") : t("supportPoints.add")}
+              </button>
+            </div>
+          </form>
+        </CivicCollapsibleForm>
       ) : null}
 
       {error ? (

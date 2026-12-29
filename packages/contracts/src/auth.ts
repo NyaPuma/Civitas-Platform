@@ -18,6 +18,7 @@ export const sessionUserSchema = z.object({
   role: z.enum(ROLES),
   permissions: z.array(z.string()),
   platformAdmin: z.boolean(),
+  mfaEnabled: z.boolean().default(false),
   locale: z.string().nullable(),
 });
 export type SessionUser = z.infer<typeof sessionUserSchema>;

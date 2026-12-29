@@ -10,6 +10,8 @@ import type {
 import { formatNumber } from "@/lib/format";
 import { domainLabel } from "@/lib/domain-labels";
 import { useRealtime } from "@/lib/use-realtime";
+import { CivicCollapsibleForm } from "./civic/civic-collapsible-form";
+import { CivicPagination } from "./civic/civic-pagination";
 
 const STATUSES: Resource["status"][] = [
   "available",
@@ -35,6 +37,8 @@ export function ResourceBoard({
   const [resources, setResources] = useState<Resource[]>(initialResources);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
+  const [statusFilter, setStatusFilter] = useState<string>("all");
+  const [shown, setShown] = useState(10);
 
   const refresh = useCallback(async () => {
     const response = await fetch("/api/resources", { cache: "no-store" });
@@ -117,34 +121,68 @@ export function ResourceBoard({
       </div>
 
       {canWrite ? (
-        <form className="form row-form" onSubmit={createResource}>
-          <label className="field grow">
-            <span>{t("resources.nameLabel")}</span>
-            <input name="name" required minLength={2} maxLength={120} />
-          </label>
-          <label className="field">
-            <span>{t("fields.kind")}</span>
-            <select name="kind" defaultValue="vehicle">
-              {KINDS.map((kind) => (
-                <option key={kind} value={kind}>
-                  {domainLabel(t, "resourceKind", kind)}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="field">
-            <span>{t("fields.category")}</span>
-            <input name="category" required maxLength={60} defaultValue="general" />
-          </label>
-          <label className="field">
-            <span>{t("fields.quantity")}</span>
-            <input name="quantity" type="number" min={1} max={10000} defaultValue={1} />
-          </label>
-          <button className="button" type="submit" disabled={pending}>
-            {pending ? t("actions.adding") : t("resources.add")}
-          </button>
-        </form>
+        <CivicCollapsibleForm
+          openLabel={`+ ${t("resources.add")}`}
+          closeLabel={t("actions.cancel")}
+        >
+          <form className="form row-form" onSubmit={createResource}>
+            <label className="field grow">
+              <span>{t("resources.nameLabel")}</span>
+              <input name="name" required minLength={2} maxLength={120} />
+            </label>
+            <label className="field">
+              <span>{t("fields.kind")}</span>
+              <select name="kind" defaultValue="vehicle">
+                {KINDS.map((kind) => (
+                  <option key={kind} value={kind}>
+                    {domainLabel(t, "resourceKind", kind)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="field">
+              <span>{t("fields.category")}</span>
+              <input name="category" required maxLength={60} defaultValue="general" />
+            </label>
+            <label className="field">
+              <span>{t("fields.quantity")}</span>
+              <input name="quantity" type="number" min={1} max={10000} defaultValue={1} />
+            </label>
+            <button className="button" type="submit" disabled={pending}>
+              {pending ? t("actions.adding") : t("resources.add")}
+            </button>
+          </form>
+        </CivicCollapsibleForm>
       ) : null}
+
+      <div className="civic-filter-bar" role="group" aria-label={t("fields.status")}>
+        <button
+          type="button"
+          className="civic-filter-chip"
+          aria-pressed={statusFilter === "all"}
+          onClick={() => {
+            setStatusFilter("all");
+            setShown(10);
+          }}
+        >
+          {resources.length}
+        </button>
+        {STATUSES.map((status) => (
+          <button
+            key={status}
+            type="button"
+            className="civic-filter-chip"
+            aria-pressed={statusFilter === status}
+            onClick={() => {
+              setStatusFilter(status);
+              setShown(10);
+            }}
+          >
+            {domainLabel(t, "resourceStatus", status)} (
+            {resources.filter((r) => r.status === status).length})
+          </button>
+        ))}
+      </div>
 
       {error ? (
         <p className="alert" role="alert">
@@ -152,50 +190,67 @@ export function ResourceBoard({
         </p>
       ) : null}
 
-      {resources.length === 0 ? (
-        <p className="muted">{t("resources.emptyBoard")}</p>
-      ) : (
-        <ul className="resource-list">
-          {resources.map((resource) => (
-            <li key={resource.id} className="resource-item">
-              <div className="resource-main">
-                <span className={`badge status-${resource.status}`}>
-                  {domainLabel(t, "resourceStatus", resource.status)}
-                </span>
-                <strong>{resource.name}</strong>
-                <span className="muted">
-                  {t("resources.meta", {
-                    kind: domainLabel(t, "resourceKind", resource.kind),
-                    category: resource.category,
-                    quantity: formatNumber(locale, resource.quantity),
-                  })}
-                </span>
-              </div>
-              <label className="field inline-field">
-                <span className="sr-only">
-                  {t("resources.statusFor", { name: resource.name })}
-                </span>
-                <select
-                  value={resource.status}
-                  disabled={!canWrite}
-                  onChange={(event) =>
-                    void changeStatus(
-                      resource,
-                      event.target.value as Resource["status"],
-                    )
-                  }
-                >
-                  {STATUSES.map((status) => (
-                    <option key={status} value={status}>
-                      {domainLabel(t, "resourceStatus", status)}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            </li>
-          ))}
-        </ul>
-      )}
+      {(() => {
+        const filtered =
+          statusFilter === "all"
+            ? resources
+            : resources.filter((r) => r.status === statusFilter);
+        if (filtered.length === 0) {
+          return <p className="muted">{t("resources.emptyBoard")}</p>;
+        }
+        return (
+          <>
+            <ul className="resource-list">
+              {filtered.slice(0, shown).map((resource) => (
+                <li key={resource.id} className="resource-item">
+                  <div className="resource-main">
+                    <span className={`badge status-${resource.status}`}>
+                      {domainLabel(t, "resourceStatus", resource.status)}
+                    </span>
+                    <strong>{resource.name}</strong>
+                    <span className="muted">
+                      {t("resources.meta", {
+                        kind: domainLabel(t, "resourceKind", resource.kind),
+                        category: resource.category,
+                        quantity: formatNumber(locale, resource.quantity),
+                      })}
+                    </span>
+                  </div>
+                  <label className="field inline-field">
+                    <span className="sr-only">
+                      {t("resources.statusFor", { name: resource.name })}
+                    </span>
+                    <select
+                      value={resource.status}
+                      disabled={!canWrite}
+                      onChange={(event) =>
+                        void changeStatus(
+                          resource,
+                          event.target.value as Resource["status"],
+                        )
+                      }
+                    >
+                      {STATUSES.map((status) => (
+                        <option key={status} value={status}>
+                          {domainLabel(t, "resourceStatus", status)}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </li>
+              ))}
+            </ul>
+            <CivicPagination
+              shown={shown}
+              total={filtered.length}
+              step={10}
+              moreLabel={t("actions.loadMore")}
+              onShowMore={() => setShown((prev) => prev + 10)}
+              onShowLess={() => setShown(10)}
+            />
+          </>
+        );
+      })()}
     </div>
   );
 }

@@ -54,7 +54,7 @@ function session(permissions: string[]): SessionUser {
     tenantName: "Example",
     role: "operator",
     permissions,
-    platformAdmin: false,
+    platformAdmin: false, mfaEnabled: false,
     locale: "en-GB",
   };
 }

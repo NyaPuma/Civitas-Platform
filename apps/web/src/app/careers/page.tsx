@@ -32,42 +32,51 @@ export default async function CareersPage() {
         <h1>{t("careers.title")}</h1>
         <p>{t("careers.body")}</p>
       </header>
-      <section className="card">
+      <section>
         {jobs.length === 0 ? (
           <CivicEmptyState title={t("careers.emptyTitle")}>
             <p>{t("careers.emptyBody")}</p>
           </CivicEmptyState>
         ) : (
-          <ul className="notice-list">
+          <ul className="civic-clean-list">
             {jobs.map((job) => (
-              <li key={job.id} className="notice">
-                <div className="incident-main">
-                  <strong>{job.title}</strong>
-                  <span className="badge">{job.department}</span>
-                  <span className="badge">
-                    {domainLabel(t, "jobEmploymentType", job.employmentType)}
-                  </span>
-                </div>
-                <p>{job.description}</p>
-                <div className="incident-meta">
-                  {job.location ? (
-                    <span className="muted">
-                      {t("careers.location", { location: job.location })}
+              <li key={job.id} className="civic-entry-row">
+                <div className="civic-entry-body">
+                  <div className="civic-entry-title-row">
+                    <Link
+                      className="civic-entry-title"
+                      href={`/careers/${job.id}`}
+                    >
+                      {job.title}
+                    </Link>
+                    <span className="badge">{job.department}</span>
+                    <span className="badge">
+                      {domainLabel(t, "jobEmploymentType", job.employmentType)}
                     </span>
-                  ) : null}
-                  <span className="muted">
-                    {t("careers.deadline", {
-                      date: formatDateTime(
-                        locale,
-                        new Date(job.applicationDeadline),
-                        "UTC",
-                      ),
-                    })}
-                  </span>
+                  </div>
+                  <p>{job.description}</p>
+                  <div className="incident-meta">
+                    {job.location ? (
+                      <span className="muted">
+                        {t("careers.location", { location: job.location })}
+                      </span>
+                    ) : null}
+                    <span className="muted">
+                      {t("careers.deadline", {
+                        date: formatDateTime(
+                          locale,
+                          new Date(job.applicationDeadline),
+                          "UTC",
+                        ),
+                      })}
+                    </span>
+                  </div>
                 </div>
-                <Link className="button ghost" href={`/careers/${job.id}`}>
-                  {t("careers.viewDetails")}
-                </Link>
+                <div className="civic-entry-actions">
+                  <Link className="button ghost" href={`/careers/${job.id}`}>
+                    {t("careers.viewDetails")}
+                  </Link>
+                </div>
               </li>
             ))}
           </ul>

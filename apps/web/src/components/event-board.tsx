@@ -12,6 +12,7 @@ import {
   type PublicEvent,
 } from "@civitas/contracts";
 import { domainLabel } from "@/lib/domain-labels";
+import { CivicCollapsibleForm } from "./civic/civic-collapsible-form";
 import { formatDateTime } from "@/lib/format";
 
 export interface EventBoardProps {
@@ -155,55 +156,62 @@ export function EventBoard({
   return (
     <div className="stack">
       {signedIn && canWrite ? (
-        <form className="form" onSubmit={createEvent}>
-          <div className="row-form">
-            <label className="field grow">
-              <span>{t("fields.title")}</span>
-              <input name="title" required minLength={3} maxLength={200} />
-            </label>
+        <CivicCollapsibleForm
+          openLabel={`+ ${t("events.createDraft")}`}
+          closeLabel={t("actions.cancel")}
+        >
+          <form className="form" onSubmit={createEvent}>
+            <div className="row-form">
+              <label className="field grow">
+                <span>{t("fields.title")}</span>
+                <input name="title" required minLength={3} maxLength={200} />
+              </label>
+              <label className="field">
+                <span>{t("fields.category")}</span>
+                <select name="category" defaultValue="culture">
+                  {EVENT_CATEGORIES.map((category) => (
+                    <option key={category} value={category}>
+                      {domainLabel(t, "eventCategory", category)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
             <label className="field">
-              <span>{t("fields.category")}</span>
-              <select name="category" defaultValue="culture">
-                {EVENT_CATEGORIES.map((category) => (
-                  <option key={category} value={category}>
-                    {domainLabel(t, "eventCategory", category)}
-                  </option>
-                ))}
-              </select>
+              <span>{t("fields.body")}</span>
+              <textarea name="body" required minLength={3} maxLength={20000} rows={3} />
             </label>
-          </div>
-          <label className="field">
-            <span>{t("fields.body")}</span>
-            <textarea name="body" required minLength={3} maxLength={20000} rows={3} />
-          </label>
-          <div className="row-form">
-            <label className="field">
-              <span>{t("fields.startsAt")}</span>
-              <input name="startsAt" type="datetime-local" required />
-            </label>
-            <label className="field">
-              <span>{t("fields.endsAt")}</span>
-              <input name="endsAt" type="datetime-local" required />
-            </label>
-            <label className="field grow">
-              <span>{t("fields.placeLabel")}</span>
-              <input name="placeLabel" maxLength={200} />
-            </label>
-          </div>
-          <div className="row-form">
-            <label className="field">
-              <span>{t("fields.longitude")}</span>
-              <input name="longitude" inputMode="decimal" />
-            </label>
-            <label className="field">
-              <span>{t("fields.latitude")}</span>
-              <input name="latitude" inputMode="decimal" />
-            </label>
-          </div>
-          <button className="button" type="submit" disabled={pending}>
-            {pending ? t("actions.saving") : t("events.createDraft")}
-          </button>
-        </form>
+            <div className="row-form">
+              <label className="field">
+                <span>{t("fields.startsAt")}</span>
+                <input name="startsAt" type="datetime-local" required />
+              </label>
+              <label className="field">
+                <span>{t("fields.endsAt")}</span>
+                <input name="endsAt" type="datetime-local" required />
+              </label>
+              <label className="field grow">
+                <span>{t("fields.placeLabel")}</span>
+                <input name="placeLabel" maxLength={200} />
+              </label>
+            </div>
+            <div className="row-form">
+              <label className="field">
+                <span>{t("fields.longitude")}</span>
+                <input name="longitude" inputMode="decimal" />
+              </label>
+              <label className="field">
+                <span>{t("fields.latitude")}</span>
+                <input name="latitude" inputMode="decimal" />
+              </label>
+            </div>
+            <div>
+              <button className="button" type="submit" disabled={pending}>
+                {pending ? t("actions.saving") : t("events.createDraft")}
+              </button>
+            </div>
+          </form>
+        </CivicCollapsibleForm>
       ) : null}
 
       {error ? (

@@ -9,7 +9,10 @@ import {
   hashPassword,
   type TokenVerifier,
 } from "@civitas/service-kit";
+import { randomBytes } from "node:crypto";
+import { resolveTxt } from "node:dns/promises";
 import {
+  addTenantDomainRequestSchema,
   provisionTenantRequestSchema,
   updateTenantBrandingRequestSchema,
   updateTenantStatusRequestSchema,
@@ -244,4 +247,135 @@ export function registerPlatformRoutes(
       client.release();
     }
   });
+  // ─── Custom domains (platform admin) ────────────────────────────────────
+  const domainParamsSchema = z.object({ id: z.string().uuid() });
+  const domainNameParamsSchema = z.object({
+    id: z.string().uuid(),
+    domain: z.string().trim().toLowerCase().min(3).max(253),
+  });
+
+  interface DomainRow {
+    domain: string;
+    is_primary: boolean;
+    verified_at: Date | null;
+    verification_token: string | null;
+    created_at: Date;
+  }
+
+  function mapDomain(row: DomainRow) {
+    return {
+      domain: row.domain,
+      isPrimary: row.is_primary,
+      verified: Boolean(row.verified_at ?? row.is_primary),
+      verificationToken: row.verification_token,
+      createdAt: row.created_at.toISOString(),
+    };
+  }
+
+  const DOMAIN_COLUMNS =
+    "domain, is_primary, verified_at, verification_token, created_at";
+
+  app.get("/platform/tenants/:id/domains", async (request, reply) => {
+    await requirePlatformAdmin(request);
+    const { id } = domainParamsSchema.parse(request.params);
+    await requireTenant(id);
+    const result = await pool.query<DomainRow>(
+      `SELECT ${DOMAIN_COLUMNS} FROM tenant_domains
+       WHERE tenant_id = $1 ORDER BY is_primary DESC, domain`,
+      [id],
+    );
+    return reply.code(200).send({ items: result.rows.map(mapDomain) });
+  });
+
+  app.post("/platform/tenants/:id/domains", async (request, reply) => {
+    await requirePlatformAdmin(request);
+    const { id } = domainParamsSchema.parse(request.params);
+    const body = addTenantDomainRequestSchema.parse(request.body);
+    await requireTenant(id);
+    const token = `_civitas-challenge=${randomBytes(24).toString("base64url")}`;
+    try {
+      const result = await pool.query<DomainRow>(
+        `INSERT INTO tenant_domains (domain, tenant_id, is_primary, verification_token)
+         VALUES ($1, $2, false, $3) RETURNING ${DOMAIN_COLUMNS}`,
+        [body.domain, id, token],
+      );
+      const row = result.rows[0];
+      if (!row) throw new Error("Domain insert returned no row");
+      return reply.code(201).send(mapDomain(row));
+    } catch (error) {
+      if (
+        typeof error === "object" &&
+        error !== null &&
+        "code" in error &&
+        error.code === "23505"
+      ) {
+        throw new ConflictError("Domain already registered");
+      }
+      throw error;
+    }
+  });
+
+  app.post(
+    "/platform/tenants/:id/domains/:domain/verify",
+    async (request, reply) => {
+      await requirePlatformAdmin(request);
+      const { id, domain } = domainNameParamsSchema.parse(request.params);
+      const found = await pool.query<DomainRow>(
+        `SELECT ${DOMAIN_COLUMNS} FROM tenant_domains
+         WHERE domain = $1 AND tenant_id = $2`,
+        [domain, id],
+      );
+      const row = found.rows[0];
+      if (!row) throw new NotFoundError("Domain not found");
+      if (row.is_primary || row.verified_at) {
+        return reply.code(200).send(mapDomain(row));
+      }
+      if (!row.verification_token) {
+        throw new ConflictError("Domain has no verification token");
+      }
+      let records: string[][] = [];
+      try {
+        records = await resolveTxt(`_civitas-challenge.${domain}`);
+      } catch {
+        records = [];
+      }
+      const expected = row.verification_token.replace("_civitas-challenge=", "");
+      const matched = records.some((parts) =>
+        parts.join("").trim() === expected,
+      );
+      if (!matched) {
+        throw new ConflictError(
+          "DNS TXT verification record not found for _civitas-challenge." + domain,
+        );
+      }
+      const result = await pool.query<DomainRow>(
+        `UPDATE tenant_domains SET verified_at = now()
+         WHERE domain = $1 AND tenant_id = $2 RETURNING ${DOMAIN_COLUMNS}`,
+        [domain, id],
+      );
+      const updated = result.rows[0];
+      if (!updated) throw new NotFoundError("Domain not found");
+      await deps.invalidateHosts?.([domain]);
+      return reply.code(200).send(mapDomain(updated));
+    },
+  );
+
+  app.delete(
+    "/platform/tenants/:id/domains/:domain",
+    async (request, reply) => {
+      await requirePlatformAdmin(request);
+      const { id, domain } = domainNameParamsSchema.parse(request.params);
+      const result = await pool.query(
+        `DELETE FROM tenant_domains
+         WHERE domain = $1 AND tenant_id = $2 AND is_primary = false`,
+        [domain, id],
+      );
+      if (result.rowCount === 0) {
+        throw new NotFoundError("Domain not found or is primary");
+      }
+      await deps.invalidateHosts?.([domain]);
+      return reply.code(204).send();
+    },
+  );
+
 }

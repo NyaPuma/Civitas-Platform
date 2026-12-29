@@ -52,8 +52,8 @@ export default async function ResourcesPage() {
     <>
       <main id="main-content" tabIndex={-1} className="shell">
         <header className="edition-head">
-          <p className="eyebrow">{t("common.municipalOperations")}</p>
-          <h1>{tenant.name}</h1>
+          <p className="eyebrow">{tenant.name}</p>
+          <h1>{t("resources.boardTitle")}</h1>
         </header>
         <section className="card">
           <CivicSectionHeader

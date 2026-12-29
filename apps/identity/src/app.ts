@@ -13,6 +13,10 @@ import type { IdentityConfig } from "./config.ts";
 import { TenantRegistry, type RedisClient } from "./tenant-registry.ts";
 import { registerAuthRoutes } from "./routes/auth.ts";
 import { registerPlatformRoutes } from "./routes/platform.ts";
+import { registerMfaRoutes } from "./routes/mfa.ts";
+import { registerAccountRoutes } from "./routes/account.ts";
+import { registerPrivacyRoutes } from "./routes/privacy.ts";
+import { registerApiClientRoutes } from "./routes/api-clients.ts";
 import { registerInternalRoutes } from "./routes/internal.ts";
 import { registerMemberRoutes } from "./routes/members.ts";
 import { registerTenantProfileRoutes } from "./routes/tenant-profile.ts";
@@ -107,6 +111,10 @@ export async function buildIdentityApp(
   registerMemberRoutes(app, { pool, verifyToken });
   registerTenantProfileRoutes(app, { pool, verifyToken, invalidateHosts });
   registerTenantBrandingRoutes(app, { pool, verifyToken, invalidateHosts });
+  registerMfaRoutes(app, { pool, signAccessToken, verifyToken, config });
+  registerAccountRoutes(app, { pool, verifyToken, config });
+  registerPrivacyRoutes(app, { pool, verifyToken });
+  registerApiClientRoutes(app, { pool, verifyToken, signAccessToken, config });
 
   return {
     app,

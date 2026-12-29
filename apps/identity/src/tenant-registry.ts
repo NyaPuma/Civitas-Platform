@@ -81,7 +81,8 @@ export class TenantRegistry {
        JOIN tenants t ON t.id = d.tenant_id
        LEFT JOIN tenant_branding b ON b.tenant_id = t.id
        LEFT JOIN tenant_profiles p ON p.tenant_id = t.id
-       WHERE d.domain = $1`,
+       WHERE d.domain = $1
+         AND (d.is_primary OR d.verified_at IS NOT NULL)`,
       [
         host,
         tenantBrandingDefaults.accentColor,

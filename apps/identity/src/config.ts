@@ -17,6 +17,7 @@ export interface IdentityConfig {
   trustProxy: boolean;
   webAllowedOrigins: string[];
   rateLimitPerMinute: number;
+  fieldEncryptionKeyBase64: string;
 }
 
 export function loadIdentityConfig(): IdentityConfig {
@@ -30,6 +31,7 @@ export function loadIdentityConfig(): IdentityConfig {
     refreshTtlSeconds: envInt("REFRESH_TOKEN_TTL_SECONDS", 43_200),
     trustProxy: envBool("TRUST_PROXY", false),
     rateLimitPerMinute: envInt("RATE_LIMIT_HTTP_PER_MINUTE", 600),
+    fieldEncryptionKeyBase64: env("FIELD_ENCRYPTION_KEY_BASE64", ""),
     webAllowedOrigins: envList("WEB_ALLOWED_ORIGINS", [
       "http://localhost:3000",
     ]),

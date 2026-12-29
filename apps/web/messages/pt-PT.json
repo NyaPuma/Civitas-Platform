@@ -137,7 +137,12 @@
     "body": "Utilize a conta emitida pelo seu município.",
     "failed": "Não foi possível iniciar sessão",
     "signingIn": "A iniciar sessão…",
-    "backToPortal": "Voltar ao portal público"
+    "backToPortal": "Voltar ao portal público",
+    "mfaTitle": "Verificação em dois fatores",
+    "mfaCode": "Código do autenticador",
+    "mfaVerify": "Verificar e entrar",
+    "mfaEnrollBody": "Ative a verificação em dois fatores: guarde o segredo e confirme com um código de 6 dígitos.",
+    "mfaSecret": "Segredo (guarde-o num gestor de passwords)"
   },
   "dashboard": {
     "feedTitle": "Fluxo operacional",
@@ -595,7 +600,40 @@
     "contrastFail": "Falha",
     "contrastSuggest": "Usar {color}",
     "contrastInvalid": "Introduza uma cor hexadecimal completa nos dois campos para verificar o contraste.",
-    "timeZone": "Fuso horário (IANA)"
+    "timeZone": "Fuso horário (IANA)",
+    "mfaTitle": "Segurança da conta (MFA)",
+    "mfaBody": "Autenticação em dois fatores com códigos TOTP. Administradores de plataforma devem ativá-la.",
+    "mfaEnabledState": "Ativada",
+    "mfaDisabledState": "Desativada",
+    "mfaSetup": "Gerar segredo",
+    "mfaEnable": "Ativar com código",
+    "mfaDisable": "Desativar (palavra-passe + código)",
+    "mfaSecretLabel": "Segredo de configuração",
+    "sessionsTitle": "Sessões ativas",
+    "sessionsBody": "Dispositivos com sessão iniciada nesta conta. Revogue sessões que não reconheça.",
+    "sessionsRevoke": "Revogar",
+    "sessionsCurrent": "Atual",
+    "exportData": "Exportar os meus dados (RGPD)",
+    "deleteAccount": "Eliminar a minha conta",
+    "deleteAccountBody": "Apaga os identificadores e revoga todas as sessões. Esta ação é irreversível.",
+    "deletePassword": "Palavra-passe para confirmar",
+    "privacyTitle": "Pedidos de privacidade (DPO)",
+    "privacyBody": "Registo de pedidos RGPD do município, com prazo legal de 30 dias.",
+    "privacyKind": "Tipo",
+    "privacySubject": "Email do titular",
+    "privacyCreate": "Registar pedido",
+    "privacyStatus": "Estado",
+    "privacyDue": "Prazo",
+    "apiClientsTitle": "Clientes API (OAuth2)",
+    "apiClientsBody": "Credenciais client_credentials para integrações externas, limitadas às scopes concedidas.",
+    "apiClientsName": "Nome",
+    "apiClientsScopes": "Scopes (separadas por espaços)",
+    "apiClientsCreate": "Criar cliente",
+    "apiClientsSecretOnce": "Guarde o segredo — só é mostrado uma vez.",
+    "apiClientsRotate": "Rodar segredo",
+    "apiClientsDisable": "Desativar",
+    "apiClientsEnable": "Ativar",
+    "apiClientsClientId": "Client ID"
   },
   "platform": {
     "title": "Administração da plataforma",
@@ -611,7 +649,21 @@
     "tenantStatuses": {
       "active": "Ativo",
       "suspended": "Suspenso"
-    }
+    },
+    "createTenantTitle": "Novo município (wizard)",
+    "createTenant": "Criar município",
+    "slug": "Slug",
+    "domain": "Domínio",
+    "adminEmail": "Email do administrador",
+    "adminName": "Nome do administrador",
+    "adminPassword": "Palavra-passe do administrador",
+    "domainsTitle": "Domínios personalizados",
+    "domainsAdd": "Adicionar domínio",
+    "domainsVerify": "Verificar DNS",
+    "domainsRemove": "Remover",
+    "domainsVerified": "Verificado",
+    "domainsPending": "Pendente",
+    "dnsHint": "Publique um registo TXT `_civitas-challenge.{domain}` com o token e depois verifique."
   },
   "audit": {
     "title": "Registo de auditoria",
@@ -1267,5 +1319,20 @@
     "hash": "Hash SHA-256",
     "print": "Imprimir certidão",
     "frozenNote": "Registo congelado no arquivo; qualquer alteração posterior é detetável pelo hash."
+  },
+  "privacy": {
+    "kinds": {
+      "export": "Exportação",
+      "erasure": "Eliminação",
+      "access": "Acesso",
+      "rectification": "Retificação",
+      "restriction": "Restrição"
+    },
+    "statuses": {
+      "received": "Recebido",
+      "in_progress": "Em curso",
+      "completed": "Concluído",
+      "rejected": "Rejeitado"
+    }
   }
 }

@@ -18,26 +18,34 @@ export async function AlertBanner() {
   const t = await getTranslations();
   const locale = localeRaw as LocaleCode;
   return (
-    <section className="alert-banner" role="alert">
-      <p className="alert-banner-title">{danger.title}</p>
-      <p>{danger.body}</p>
-      {danger.affectedArea ? (
-        <p>
-          <strong>{t("alertBanner.affectedArea")}:</strong> {danger.affectedArea}
-        </p>
-      ) : null}
-      {danger.guidance ? (
-        <p>
-          <strong>{t("alertBanner.guidance")}:</strong> {danger.guidance}
-        </p>
-      ) : null}
-      {danger.publishedAt ? (
-        <p className="alert-banner-meta">
-          {t("alertBanner.publishedAt", {
-            date: formatDateTime(locale, new Date(danger.publishedAt)),
-          })}
-        </p>
-      ) : null}
-    </section>
+    <div className="alert-banner-wrap">
+      <section className="alert-banner" role="alert">
+        <div className="alert-banner-head">
+          <p className="alert-banner-title">{danger.title}</p>
+          {danger.publishedAt ? (
+            <p className="alert-banner-meta">
+              {t("alertBanner.publishedAt", {
+                date: formatDateTime(locale, new Date(danger.publishedAt)),
+              })}
+            </p>
+          ) : null}
+        </div>
+        <p className="alert-banner-body">{danger.body}</p>
+        {danger.affectedArea || danger.guidance ? (
+          <div className="alert-banner-details">
+            {danger.affectedArea ? (
+              <span>
+                <strong>{t("alertBanner.affectedArea")}:</strong> {danger.affectedArea}
+              </span>
+            ) : null}
+            {danger.guidance ? (
+              <span>
+                <strong>{t("alertBanner.guidance")}:</strong> {danger.guidance}
+              </span>
+            ) : null}
+          </div>
+        ) : null}
+      </section>
+    </div>
   );
 }

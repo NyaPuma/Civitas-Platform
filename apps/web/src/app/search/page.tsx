@@ -134,11 +134,16 @@ export default async function SearchPage({
         <h1>{t("search.title")}</h1>
         <p>{t("search.body")}</p>
       </header>
-      <section className="card">
-        <form method="get" action="/search" className="inline-form">
-          <label>
-            <span className="visually-hidden">{t("search.placeholder")}</span>
-            <input name="q" type="search" defaultValue={query} placeholder={t("search.placeholder")} />
+      <section className="stack">
+        <form method="get" action="/search" className="row-form">
+          <label className="field grow">
+            <span className="sr-only">{t("search.placeholder")}</span>
+            <input
+              name="q"
+              type="search"
+              defaultValue={query}
+              placeholder={t("search.placeholder")}
+            />
           </label>
           <button className="button" type="submit">
             {t("search.submit")}
@@ -146,26 +151,30 @@ export default async function SearchPage({
         </form>
         {degraded ? <DegradedNote /> : null}
         {query ? (
-          <>
+          <div className="stack">
             <h2>{t("search.resultsFor", { query })}</h2>
             {grouped.length === 0 ? (
-              <p>{t("search.empty", { query })}</p>
+              <p className="muted">{t("search.empty", { query })}</p>
             ) : (
               grouped.map(([group, groupHits]) => (
-                <section key={group}>
+                <section key={group} className="edition-block" style={{ marginBlockStart: 0 }}>
                   <h3>{t(`nav.${group}` as "nav.home")}</h3>
-                  <ul className="record-list">
+                  <ul className="civic-clean-list">
                     {groupHits.map((hit) => (
-                      <li key={`${hit.href}-${hit.title}`}>
-                        <Link href={hit.href}>{hit.title}</Link>
-                        <p>{hit.text}</p>
+                      <li key={`${hit.href}-${hit.title}`} className="civic-entry-row">
+                        <div className="civic-entry-body">
+                          <Link className="civic-entry-title" href={hit.href}>
+                            {hit.title}
+                          </Link>
+                          <p className="muted">{hit.text}</p>
+                        </div>
                       </li>
                     ))}
                   </ul>
                 </section>
               ))
             )}
-          </>
+          </div>
         ) : null}
       </section>
     </main>

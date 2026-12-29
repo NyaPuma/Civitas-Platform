@@ -44,3 +44,37 @@ export async function GET(): Promise<NextResponse> {
     headers: { "cache-control": "private, no-store" },
   });
 }
+
+export async function POST(request: Request): Promise<NextResponse> {
+  const token = (await cookies()).get(ACCESS_COOKIE)?.value;
+  if (!token) {
+    return NextResponse.json(
+      { error: { code: "unauthorized", message: "Sign in required" } },
+      { status: 401 },
+    );
+  }
+  let upstream: Response;
+  try {
+    upstream = await fetch(`${identityUrl()}/platform/tenants`, {
+      method: "POST",
+      headers: {
+        authorization: `Bearer ${token}`,
+        "content-type": "application/json",
+      },
+      body: await request.text(),
+      cache: "no-store",
+      signal: AbortSignal.timeout(5_000),
+    });
+  } catch {
+    return NextResponse.json(
+      { error: { code: "upstream_unavailable", message: "Service unavailable" } },
+      { status: 503 },
+    );
+  }
+  return new NextResponse(await upstream.text(), {
+    status: upstream.status,
+    headers: {
+      "content-type": upstream.headers.get("content-type") ?? "application/json",
+    },
+  });
+}
