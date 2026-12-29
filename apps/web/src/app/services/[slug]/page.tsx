@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { CivicMarginRail } from "@/components/civic/civic-margin-rail";
 import {
@@ -32,19 +33,8 @@ export default async function ServicePage({
 
   const service = getMunicipalService(slug);
   if (!service) {
-    return (
-      <main id="main-content" tabIndex={-1} className="shell">
-        <section className="card empty-state">
-          <h1>{t("services.unavailableTitle")}</h1>
-          <p>{t("services.unavailableBody")}</p>
-          <p>
-            <Link className="button" href="/services">
-              {t("services.back")}
-            </Link>
-          </p>
-        </section>
-      </main>
-    );
+    // A slug outside the municipal directory is a real 404, not a soft-200.
+    notFound();
   }
 
   return (

@@ -7,12 +7,17 @@ import { upstreamJson } from "@/lib/upstream";
 
 const ONE_YEAR_SECONDS = 60 * 60 * 24 * 365;
 
-function setLocaleCookie(response: NextResponse, locale: string): NextResponse {
+function setLocaleCookie(
+  response: NextResponse,
+  locale: string,
+  secure: boolean,
+): NextResponse {
   response.cookies.set(LOCALE_COOKIE, locale, {
     maxAge: ONE_YEAR_SECONDS,
     path: "/",
     sameSite: "lax",
     httpOnly: true,
+    secure,
   });
   return response;
 }
@@ -33,10 +38,15 @@ export async function POST(request: Request): Promise<NextResponse> {
     );
   }
   const locale = parsed.data;
+  // Behind a TLS-terminating proxy request.url is http; trust the forwarded
+  // proto (same pattern as the voter login redirect) so Secure is kept.
+  const secure =
+    (request.headers.get("x-forwarded-proto") ??
+      new URL(request.url).protocol.replace(":", "")) === "https";
 
   const token = await getAccessToken();
   if (!token) {
-    return setLocaleCookie(NextResponse.json({ locale }), locale);
+    return setLocaleCookie(NextResponse.json({ locale }), locale, secure);
   }
   const upstream = await upstreamJson(`${identityUrl()}/auth/locale`, {
     method: "PUT",
@@ -46,5 +56,5 @@ export async function POST(request: Request): Promise<NextResponse> {
     },
     body: JSON.stringify({ locale }),
   });
-  return setLocaleCookie(upstream, locale);
+  return setLocaleCookie(upstream, locale, secure);
 }

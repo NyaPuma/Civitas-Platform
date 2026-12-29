@@ -9,6 +9,10 @@ export async function POST(request: Request): Promise<NextResponse> {
       headers: {
         cookie: request.headers.get("cookie") ?? "",
         origin: request.headers.get("origin") ?? "",
+        "x-forwarded-host": request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "",
+        "x-forwarded-proto":
+          request.headers.get("x-forwarded-proto") ??
+          new URL(request.url).protocol.replace(":", ""),
       },
       cache: "no-store",
     });
