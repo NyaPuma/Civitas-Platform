@@ -5,7 +5,13 @@ import { randomUUID } from "node:crypto";
 import pg from "pg";
 import { runMigrations, withTenantTransaction } from "@civitas/db";
 import { createTestKeys, tenantToken, type TestKeys } from "@civitas/testing";
-import { buildGeospatialApp, type GeospatialApp } from "../src/app.ts";
+import type { TenantResolver } from "@civitas/tenancy";
+import {
+  buildGeospatialApp,
+  type GeospatialApp,
+  type GeospatialAppOptions,
+} from "../src/app.ts";
+import type { GeospatialConfig } from "../src/config.ts";
 
 export const databaseUrl = process.env.TEST_GEOSPATIAL_DATABASE_URL;
 export const migrationUrl = process.env.TEST_GEOSPATIAL_MIGRATION_URL;
@@ -24,7 +30,7 @@ export async function resetGeospatialTestDatabase(): Promise<void> {
   await client.connect();
   try {
     await client.query(
-      "TRUNCATE TABLE layers, import_jobs, layer_features, outbox, support_points, risks, territorial_assessments, business_listings CASCADE",
+      "TRUNCATE TABLE open_data_export_jobs, open_data_dataset_layers, open_data_datasets, layers, import_jobs, layer_features, outbox, support_points, risks, territorial_assessments, business_listings CASCADE",
     );
   } finally {
     await client.end();
@@ -38,7 +44,16 @@ export interface GeospatialTestApp {
   alpha: TenantFixture;
 }
 
-export async function createGeospatialTestApp(): Promise<GeospatialTestApp> {
+export interface GeospatialTestAppOptions {
+  resolveTenant?: TenantResolver;
+  config?: Partial<GeospatialConfig>;
+  storage?: GeospatialAppOptions["storage"];
+  presignDownload?: GeospatialAppOptions["presignDownload"];
+}
+
+export async function createGeospatialTestApp(
+  options: GeospatialTestAppOptions = {},
+): Promise<GeospatialTestApp> {
   const keys = await createTestKeys();
   const alpha = newTenantFixture();
   const uploadDir = await mkdtemp(path.join(tmpdir(), "civitas-uploads-"));
@@ -55,12 +70,27 @@ export async function createGeospatialTestApp(): Promise<GeospatialTestApp> {
       tenantConcurrencyLimit: 2,
       tenantQueueLimit: 20,
       identityUrl: "http://127.0.0.1:1",
+      // High defaults keep unrelated tests clear of the public quotas; tests
+      // that exercise rate limiting override these explicitly.
+      publicRateLimitPerMinute: 6000,
+      publicClientRateLimitPerMinute: 6000,
+      publicCatalogueMaxDatasets: 100,
+      ...options.config,
     },
-    resolveTenant: async (host) =>
-      host === "alpha.test"
-        ? { tenantId: alpha.tenantId, status: "active", slug: "alpha", name: "Alpha" }
-        : null,
+    resolveTenant:
+      options.resolveTenant ??
+      (async (host) =>
+        host === "alpha.test"
+          ? {
+              tenantId: alpha.tenantId,
+              status: "active",
+              slug: "alpha",
+              name: "Alpha",
+            }
+          : null),
     logLevel: process.env.TEST_LOG_LEVEL ?? "silent",
+    storage: options.storage,
+    presignDownload: options.presignDownload,
   });
   return { built, keys, uploadDir, alpha };
 }

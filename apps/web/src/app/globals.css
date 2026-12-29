@@ -1414,9 +1414,10 @@ dt {
 .civic-record-actions {
   align-items: center;
   display: flex;
-  flex: none;
+  flex: 0 1 auto;
   flex-wrap: wrap;
   gap: var(--space-2);
+  min-inline-size: 0;
 }
 
 /* Record detail: identity header above the record's tables and history. */
