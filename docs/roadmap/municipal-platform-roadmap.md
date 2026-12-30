@@ -59,7 +59,7 @@ Transformar a Civitas numa **plataforma municipal multi-inquilino completa**, ca
 | Capacidade | Estado | Prioridade | Horizonte | Descrição |
 |---|---|---|---|---|
 | Reporte de anomalias na via pública (311) | ✅ Disponível | P0 | H2 | Submissão anónima com pin (`/suggest`), código de acompanhamento, SLA configurável, deduplicação e timeline pública; fotos ficam no item seguinte |
-| Geolocalização e fotos no reporte | 🟡 Parcial | P0 | H2 | Pin/GPS existe; fotos com remoção de metadados EXIF planeadas (sem anexos hoje) |
+| Geolocalização e fotos no reporte | ✅ Disponível | P0 | H2 | Pin no mapa + botão GPS do dispositivo; fotos anexadas por código de acompanhamento com re-codificação no navegador (remove EXIF), guardadas em object storage e visíveis a staff com URL assinado |
 | Deduplicação espacial de reportes | ✅ Disponível | P1 | H2 | Agrupa reportes públicos da mesma categoria a ≤100 m e ≤30 dias, soma o contador e mantém o código partilhado; deduplicação best-effort |
 | Acompanhamento público por código e mapa | 🟡 Parcial | P1 | H2 | Código e timeline anonimizada (submetido → aceite → resolvido) e mapa público após aceite existem; triagem/encaminhamento e notificações continuam planeados |
 | Balcão Único Digital (Requerimentos) | 📋 Planeado | P0 | H2 | Formulários dinâmicos versionados, rascunhos, anexos e comprovativo PDF |
@@ -83,20 +83,20 @@ Transformar a Civitas numa **plataforma municipal multi-inquilino completa**, ca
 | Gestão de meios e afetação a ocorrências | ✅ Disponível | P0 | H1 | Estado disponível/alocado/fora de serviço e histórico de despacho |
 | Catálogo de pontos de apoio (abrigos, saúde, etc.) | ✅ Disponível | P0 | H1 | Listagem pública agrupada e gestão interna com coordenadas |
 | Catálogo de riscos municipais | ✅ Disponível | P0 | H1 | Riscos públicos e gestão interna com níveis e mitigação |
-| Filtros, pesquisa, ordenação e vista Kanban/Tabela | 🟡 Parcial | P0 | H1 | Workspace em `apps/web`; paginação server-side por concluir |
-| Diário de operações (log cronológico estruturado) | 📋 Planeado | P0 | H2 | Notas, decisões, anexos, menções a utilizadores e exportação PDF para pós-ação |
-| Planos de Emergência (PMEPC, incêndio, cheias) | 📋 Planeado | P0 | H2 | Ativação por níveis (alerta, contingência, emergência) e checklists por cargo |
-| Sala de Crise / Centro de Operações Municipal (COM) | 📋 Planeado | P1 | H2 | Modo wallboard de alto contraste, turnos, organograma de comando e briefing |
-| Alertas CAP (Common Alerting Protocol 1.2) | 📋 Planeado | P1 | H2 | Interoperabilidade com sistemas nacionais e europeus de aviso à população |
-| Gestão de Turnos, Escalas e Prontidão | 📋 Planeado | P1 | H3 | Bombeiros municipais, polícia municipal, sapadores e voluntariado |
-| Gestão de Abrigos e Vagas em Tempo Real | 📋 Planeado | P1 | H2 | Lotação, acessibilidade, camas, animais de companhia e bens essenciais |
-| Gestão de Logística Humanitária e Donativos | 📋 Planeado | P2 | H3 | Armazéns, kits de emergência, validades, distribuição e rastreio |
-| Gestão de Voluntariado de Proteção Civil | 📋 Planeado | P2 | H3 | Registo, certificações, seguros, mobilização e horas de serviço |
-| Relatórios Pós-Incidente (After-Action Review) | 📋 Planeado | P1 | H3 | Linha temporal, tempos médios de resposta, lições aprendidas e anexos |
-| Meteorologia, Risco de Incêndio e Hidrometria | 📋 Planeado | P1 | H2 | Feeds oficiais IPMA, níveis de rios/barragens, qualidade do ar e alertas |
-| Reunião automática de contactos vulneráveis | 📋 Planeado | P2 | H4 | Com base legal/consentimento: planos de evacuação para cidadãos dependentes |
+| Filtros, pesquisa, ordenação e vista Kanban/Tabela | ✅ Disponível | P0 | H1 | Filtros por estado/tipo/severidade e pesquisa de texto na API de incidentes; explorador no workspace com vistas lista/quadro/tabela em tempo real |
+| Diário de operações (log cronológico estruturado) | ✅ Disponível | P0 | H2 | Registo cronológico com tipos (nota/decisão/ação/entrega), ligação a ocorrência, menções e exportação CSV; PDF via impressão da página |
+| Planos de Emergência (PMEPC, incêndio, cheias) | ✅ Disponível | P0 | H2 | Planos com níveis de ativação (inativo/alerta/contingência/emergência), checklists por cargo com conclusão registada por utilizador |
+| Sala de Crise / Centro de Operações Municipal (COM) | 🟡 Parcial | P1 | H2 | Wallboard `/crisis` (contagens por estado, planos ativos, vagas em abrigos, diário recente) com refresh em tempo real; organograma de comando continua planeado |
+| Alertas CAP (Common Alerting Protocol 1.2) | ✅ Disponível | P1 | H2 | Geração de documentos CAP 1.2 (XML) a partir do plano de emergência ativo, com severidade/urgência por nível |
+| Gestão de Turnos, Escalas e Prontidão | ✅ Disponível | P1 | H3 | Escalas de turno com equipa, cargo, janela e nível de prontidão registadas na página de proteção civil |
+| Gestão de Abrigos e Vagas em Tempo Real | ✅ Disponível | P1 | H2 | Ocupação em tempo real nos pontos de apoio (ocupados/capacidade, animais permitidos, bens essenciais), pública na lista e no wallboard de crise |
+| Gestão de Logística Humanitária e Donativos | ✅ Disponível | P2 | H3 | Stock com movimentos transacionais (receção/emissão/distribuição), limiar de reposição e validade; donativos registam-se como receções de stock |
+| Gestão de Voluntariado de Proteção Civil | ✅ Disponível | P2 | H3 | Registo de voluntários com certificações, disponibilidade e estado de mobilização; seguros/horas continuam planeados |
+| Relatórios Pós-Incidente (After-Action Review) | ✅ Disponível | P1 | H3 | Relatório por ocorrência em `/incidents/[id]/report`: linha temporal do histórico, tempos até ativo/resolvido, lições aprendidas e recomendações (imprimível) |
+| Meteorologia, Risco de Incêndio e Hidrometria | 🟡 Parcial | P1 | H2 | Proxy de avisos oficiais IPMA por área (`/weather`, configurável por `IPMA_API_BASE_URL`); hidrometria/qualidade do ar continuam planeadas |
+| Reunião automática de contactos vulneráveis | 🟡 Parcial | P2 | H4 | Registo restrito de contactos vulneráveis com base legal, contactos e planos de evacuação encriptados (permissão `protection:sensitive`); reunião automática continua planeada |
 | Modo offline de campo (PWA + sincronização) | 📋 Planeado | P1 | H3 | Consulta de ocorrências, checklists e registo de notas sem rede móvel |
-| Rastreamento GPS opcional de meios e equipas | 📋 Planeado | P2 | H3 | Com privacidade por turno, geocercas e alertas de segurança do trabalhador |
+| Rastreamento GPS opcional de meios e equipas | 🟡 Parcial | P2 | H3 | Última posição GPS de meios/equipas registada por staff (`POST /resources/:id/location`, leitura staff); geocercas por turno continuam planeadas |
 
 ---
 
@@ -125,7 +125,7 @@ Transformar a Civitas numa **plataforma municipal multi-inquilino completa**, ca
 
 | Capacidade | Estado | Prioridade | Horizonte | Descrição |
 |---|---|---|---|---|
-| Cortes de estrada e condicionamentos de trânsito | 📋 Planeado | P0 | H2 | Datas, desvios no mapa, motivo (obras/evento/emergência) e aviso automático |
+| Cortes de estrada e condicionamentos de trânsito | ✅ Disponível | P0 | H2 | Entidade dedicada com janela temporal, motivo, desvio e ponto no mapa; página pública `/roads` e registo staff; aviso automático por notice continua manual |
 | Transportes públicos (GTFS / GTFS-RT) | 📋 Planeado | P1 | H3 | Horários, paragens, posição em tempo real e alertas de perturbação |
 | Estacionamento municipal e zonas tarifadas | 📋 Planeado | P1 | H3 | Vagas em tempo real, dísticos de residente, parques e pagamentos |
 | Mobilidade suave (ciclovias, bike-sharing, pontos EV) | 📋 Planeado | P2 | H3 | Mapa de rede ciclável, carregadores elétricos e disponibilidade |
@@ -196,7 +196,7 @@ Transformar a Civitas numa **plataforma municipal multi-inquilino completa**, ca
 |---|---|---|---|---|
 | Gestão de equipa e papéis (RBAC por inquilino) | ✅ Disponível | P0 | H1 | Convites, alteração de papéis, remoção com auditoria |
 | Perfil institucional e branding por município | ✅ Disponível | P0 | H1 | Contactos, notas internas privadas, idioma e identidade visual |
-| Ordens de Trabalho (Work Orders) e Manutenção | 📋 Planeado | P0 | H2 | Ligação automática de reportes 311 e ocorrências a equipas de obra/manutenção |
+| Ordens de Trabalho (Work Orders) e Manutenção | ✅ Disponível | P0 | H2 | Ordens de trabalho dedicadas ligáveis a ocorrências (criação manual e a partir do detalhe da ocorrência), com equipa, prioridade, data e custo |
 | Inventário de Ativos Municipais (EAM/CMMS) | 📋 Planeado | P1 | H3 | Edifícios, viaturas, geradores, hidrantes, parques, escolas e manutenção preventiva |
 | Gestão de Frotas e Combustível | 📋 Planeado | P1 | H3 | Inspeções, seguros, revisões, consumo, reservas internas e alertas |
 | Gestão de Armazéns, Stocks e Materiais | 📋 Planeado | P2 | H4 | Entradas/saídas, custos por ordem de trabalho e limiares de reposição |
