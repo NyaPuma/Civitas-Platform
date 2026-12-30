@@ -217,15 +217,15 @@ Transformar a Civitas numa **plataforma municipal multi-inquilino completa**, ca
 | Administração global de municípios (suspender/ativar) | ✅ Disponível | P0 | H1 | Separada explicitamente da administração de inquilino |
 | Escalamento justo de tarefas assíncronas (worker) | ✅ Disponível | P0 | H1 | Quotas e bulkhead por inquilino (ADR-0011) |
 | 53 catálogos de idiomas + RTL em `apps/web` | 🟡 Parcial | P1 | H2 | `en-GB` e `pt-PT` revistos; 51 em revisão nativa pendente |
-| Autenticação forte (MFA/TOTP, WebAuthn/Passkeys, SSO) | 📋 Planeado | P0 | H2 | Obrigatória para administradores de plataforma e proteção civil |
-| Gestão de sessões ativas e revogação seletiva | 📋 Planeado | P1 | H2 | Lista de dispositivos por utilizador e término remoto |
-| Encriptação por campo para dados sensíveis (RGPD) | 📋 Planeado | P0 | H2 | Especialmente ação social, contactos vulneráveis e canal de denúncias |
-| Direitos RGPD automatizados (portabilidade, esquecimento, consentimentos) | 📋 Planeado | P0 | H2 | Painel DPO, prazos legais e registo de atividades de tratamento |
-| Provisionamento self-service / onboarding assistido | 📋 Planeado | P1 | H3 | Wizard de criação de município, domínios TLS, DNS e importação inicial |
-| Domínios personalizados (custom domains) por câmara | 📋 Planeado | P1 | H2 | Gestão automatizada de certificados e verificação de DNS |
+| Autenticação forte (MFA/TOTP, WebAuthn/Passkeys, SSO) | 🟡 Parcial | P0 | H2 | MFA TOTP implementado (segredos encriptados AES-256-GCM): obrigatório para administradores de plataforma no login, ativável pelos restantes utilizadores nas definições; WebAuthn/passkeys e SSO staff continuam planeados |
+| Gestão de sessões ativas e revogação seletiva | ✅ Disponível | P1 | H2 | Lista de sessões do utilizador nas definições com revogação seletiva (inclui a sessão atual) |
+| Encriptação por campo para dados sensíveis (RGPD) | ✅ Disponível | P0 | H2 | Utilitário AES-256-GCM em `@civitas/service-kit` (`FIELD_ENCRYPTION_KEY_B64`, fail-closed) aplicado a segredos TOTP e reutilizado em denúncias/contactos vulneráveis/ação social |
+| Direitos RGPD automatizados (portabilidade, esquecimento, consentimentos) | 🟡 Parcial | P0 | H2 | Auto-serviço nas definições: exportação JSON dos meus dados e eliminação de conta (anonimização + revogação total); registo DPO de pedidos com prazo de 30 dias; consentimentos vivem nas subscrições de alerta |
+| Provisionamento self-service / onboarding assistido | 🟡 Parcial | P1 | H3 | Wizard de criação de município na página de plataforma (slug/domínio/admin); TLS/DNS automatizados continuam planeados |
+| Domínios personalizados (custom domains) por câmara | 🟡 Parcial | P1 | H2 | Domínios adicionais por município com verificação DNS TXT (`_civitas-challenge`); domínios não verificados não resolvem; certificados continuam manuais |
 | Escala intermunicipal (CIM / federação de municípios) | 📋 Planeado | P2 | H4 | Partilha controlada e consentida de meios/camadas entre municípios vizinhos em emergência |
 | Conectores nacionais/europeus | 📋 Planeado | P1 | H3–H4 | Autenticação.gov (CMD), iAP/AMA (once-only), Notificações do Estado, GAP (SMS), PPAP (pagamentos), Portal BASE, IPMA, DGT, ICNF, ANEPC, SNIG/INSPIRE, ERP municipais |
-| Webhooks de saída assinados (HMAC) e API pública OAuth2 | 📋 Planeado | P1 | H3 | Integração com fornecedores externos e parceiros cívicos |
+| Webhooks de saída assinados (HMAC) e API pública OAuth2 | 🟡 Parcial | P1 | H3 | OAuth2 client_credentials implementado (clientes por município geridos nas definições, scopes limitadas às permissões); webhooks de saída chegam no lote de plataforma (Lote 10) |
 | Notificações fiáveis (Email, SMS, Push, WhatsApp) | 📋 Planeado | P0 | H2 | Templates por idioma, throttling, bounce handling e registo de entrega |
 | Retenção, backups testados e recuperação de desastre (DR) | 📋 Planeado | P0 | H1 | Testes trimestrais de restauro por serviço, RPO/RTO definidos |
 | Observabilidade completa (OTel, métricas, alertas SLO) | 🟡 Parcial | P0 | H1 | Dashboards Grafana, alertas de latência/erro/fila DLQ e tracing distribuído |
@@ -247,7 +247,7 @@ Fontes oficiais consultadas: ARTE — Agência para a Reforma Tecnológica do Es
 | Gateway de Pagamentos (PPAP) para taxas e serviços | ARTE | 📋 Planeado (Domínio 2) | Fase 5 |
 | Aceleradores de Processos (componentes reutilizáveis de serviços digitais) | ARTE | 🟡 Parcial (módulos próprios por serviço) | Fase 5 |
 | Interoperabilidade transfronteiriça UE (cidadãos/empresas de outros Estados-Membros) | ARTE / normas europeias | 📋 Planeado | Fase 5 |
-| Identificação/autenticação oficial (Cartão de Cidadão, CMD, MFA) | ARTE / Autenticação.gov | 🟡 Parcial (OIDC genérico para votação; MFA de staff planeado) | Fase 2/5 |
+| Identificação/autenticação oficial (Cartão de Cidadão, CMD, MFA) | 🟡 Parcial (OIDC genérico para votação; MFA TOTP de staff implementado, obrigatório p/ administradores de plataforma) | Fase 2/5 |
 | Assinatura digital qualificada e certificação eletrónica | ARTE | 📋 Planeado (Domínio 9) | Fase 3 |
 | gov.pt / app gov.pt e Loja de Cidadão Virtual (integração no ecossistema nacional) | ARTE | 📋 Planeado | Fase 6 |
 | Sistema de design público Mosaico (avaliação de compatibilidade com o Civic Record) | ARTE (mosaico.gov.pt) | 📋 Avaliação | Fase 6 |

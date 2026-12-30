@@ -3,6 +3,10 @@ import { getTranslations } from "next-intl/server";
 import { CivicMarginRail } from "@/components/civic/civic-margin-rail";
 import { CivicSectionHeader } from "@/components/civic/civic-section-header";
 import { CivicTabs } from "@/components/civic/civic-tabs";
+import { ApiClientsBoard } from "@/components/api-clients-board";
+import { MfaSettings } from "@/components/mfa-settings";
+import { PrivacyBoard } from "@/components/privacy-board";
+import { SessionsBoard } from "@/components/sessions-board";
 import { TenantBrandingForm } from "@/components/tenant-branding-form";
 import { TenantProfileForm } from "@/components/tenant-profile-form";
 import { fetchTenantBranding, fetchTenantProfile } from "@/lib/identity";
@@ -45,6 +49,7 @@ export default async function SettingsPage() {
     );
   }
   const canEdit = session.permissions.includes("admin:manage");
+  const isTenantAdmin = session.role === "tenant_admin";
   return (
     <>
       <main id="main-content" tabIndex={-1} className="shell">
@@ -94,6 +99,46 @@ export default async function SettingsPage() {
                 </section>
               ),
             },
+            {
+              id: "account",
+              label: t("settings.mfaTitle"),
+              content: (
+                <div className="stack">
+                  <section className="card">
+                    <CivicSectionHeader title={t("settings.mfaTitle")} />
+                    <MfaSettings initialEnabled={session.mfaEnabled} />
+                  </section>
+                  <section className="card">
+                    <CivicSectionHeader title={t("settings.sessionsTitle")} />
+                    <SessionsBoard />
+                  </section>
+                </div>
+              ),
+            },
+            ...(isTenantAdmin
+              ? [
+                  {
+                    id: "privacy",
+                    label: t("settings.privacyTitle"),
+                    content: (
+                      <section className="card">
+                        <CivicSectionHeader title={t("settings.privacyTitle")} />
+                        <PrivacyBoard />
+                      </section>
+                    ),
+                  },
+                  {
+                    id: "api-clients",
+                    label: t("settings.apiClientsTitle"),
+                    content: (
+                      <section className="card">
+                        <CivicSectionHeader title={t("settings.apiClientsTitle")} />
+                        <ApiClientsBoard />
+                      </section>
+                    ),
+                  },
+                ]
+              : []),
           ]}
         />
       </main>

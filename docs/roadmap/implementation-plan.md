@@ -21,12 +21,12 @@ teste de integração (isolamento entre inquilinos). Ordem = Fases do roadmap.
 - [x] RTL: `<bdi>` em telefones/emails/coordenadas onde falte
 
 ## Lote 2 — Domínio 10 quick wins (identity)
-- [ ] Encriptação de campo AES-256-GCM (`FIELD_ENCRYPTION_KEY_B64`) em service-kit
-- [ ] MFA TOTP staff (setup/verificação no login) — obrigatório configurável p/ admins
-- [ ] Sessões ativas: listar + revogar seletivamente (settings)
-- [ ] RGPD: exportação + eliminação da própria conta; registo de pedidos (DPO tenant_admin)
-- [ ] Wizard de provisionamento (form criar município na plataforma) + domínios personalizados (adicionar/remover/verificar DNS TXT)
-- [ ] OAuth2 client_credentials para API pública (clientes em identity, JWT assinado com a mesma chave)
+- [x] Encriptação de campo AES-256-GCM (`FIELD_ENCRYPTION_KEY_B64`) em service-kit
+- [x] MFA TOTP staff (setup/verificação no login) — obrigatório configurável p/ admins
+- [x] Sessões ativas: listar + revogar seletivamente (settings)
+- [x] RGPD: exportação + eliminação da própria conta; registo de pedidos (DPO tenant_admin)
+- [x] Wizard de provisionamento (form criar município na plataforma) + domínios personalizados (adicionar/remover/verificar DNS TXT)
+- [x] OAuth2 client_credentials para API pública (clientes em identity, JWT assinado com a mesma chave)
 
 ## Lote 3 — Domínio 3 + 311 (operations/geospatial)
 - [ ] Filtros/pesquisa/ordenação de incidentes (API) + controlos UI + vista Kanban/Tabela
