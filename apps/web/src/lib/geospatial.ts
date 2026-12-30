@@ -12,6 +12,13 @@ import type {
   ListPublicBusinessListingsResponse,
   PublicBusinessListing,
   BusinessCategory,
+  CoverageResponse,
+  LandParcel,
+  ListLandParcelsResponse,
+  ListPublicToponymsResponse,
+  ListToponymsResponse,
+  TerritorialAssessment,
+  Toponym,
 } from "@civitas/contracts";
 import { geospatialUrl } from "./env.ts";
 
@@ -33,7 +40,9 @@ export async function fetchLayers(accessToken: string): Promise<Layer[]> {
  * Public read path: no credential. The tenant is resolved by the geospatial
  * service from the forwarded host; only active points are returned.
  */
-export async function fetchPublicSupportPoints(): Promise<ListPublicSupportPointsResponse> {
+export async function fetchPublicSupportPoints(): Promise<
+  ListPublicSupportPointsResponse & { degraded?: boolean }
+> {
   const requestHeaders = await headers();
   const host =
     requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "";
@@ -43,10 +52,10 @@ export async function fetchPublicSupportPoints(): Promise<ListPublicSupportPoint
       cache: "no-store",
       signal: AbortSignal.timeout(2_000),
     });
-    if (!response.ok) return { tenantName: "", items: [] };
+    if (!response.ok) return { tenantName: "", items: [], degraded: true };
     return (await response.json()) as ListPublicSupportPointsResponse;
   } catch {
-    return { tenantName: "", items: [] };
+    return { tenantName: "", items: [], degraded: true };
   }
 }
 
@@ -72,7 +81,9 @@ export async function fetchSupportPoints(
   }
 }
 
-export async function fetchPublicRisks(): Promise<ListPublicRisksResponse> {
+export async function fetchPublicRisks(): Promise<
+  ListPublicRisksResponse & { degraded?: boolean }
+> {
   const requestHeaders = await headers();
   const host =
     requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "";
@@ -82,10 +93,10 @@ export async function fetchPublicRisks(): Promise<ListPublicRisksResponse> {
       cache: "no-store",
       signal: AbortSignal.timeout(2_000),
     });
-    if (!response.ok) return { tenantName: "", items: [] };
+    if (!response.ok) return { tenantName: "", items: [], degraded: true };
     return (await response.json()) as ListPublicRisksResponse;
   } catch {
-    return { tenantName: "", items: [] };
+    return { tenantName: "", items: [], degraded: true };
   }
 }
 
@@ -201,6 +212,104 @@ export async function fetchPublicBusinessListing(
     );
     if (!response.ok) return null;
     return (await response.json()) as PublicBusinessListing;
+  } catch {
+    return null;
+  }
+}
+
+export type DegradedGeoList<T> = { items: T[]; degraded: boolean };
+
+async function geoPublicHost(): Promise<string> {
+  const requestHeaders = await headers();
+  return (
+    requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? ""
+  );
+}
+
+export async function fetchPublicToponyms(
+  query?: string,
+): Promise<ListPublicToponymsResponse & { degraded?: boolean }> {
+  const qs = query ? `?q=${encodeURIComponent(query)}&limit=100` : "?limit=100";
+  try {
+    const response = await fetch(`${geospatialUrl()}/public/toponyms${qs}`, {
+      headers: { "x-forwarded-host": await geoPublicHost() },
+      cache: "no-store",
+      signal: AbortSignal.timeout(2_000),
+    });
+    if (!response.ok) return { tenantName: "", items: [], degraded: true };
+    return (await response.json()) as ListPublicToponymsResponse;
+  } catch {
+    return { tenantName: "", items: [], degraded: true };
+  }
+}
+
+export async function fetchToponyms(
+  accessToken: string,
+): Promise<DegradedGeoList<Toponym>> {
+  try {
+    const response = await fetch(`${geospatialUrl()}/toponyms?limit=100`, {
+      headers: { authorization: `Bearer ${accessToken}` },
+      cache: "no-store",
+      signal: AbortSignal.timeout(5_000),
+    });
+    if (!response.ok) return { items: [], degraded: true };
+    return { items: ((await response.json()) as ListToponymsResponse).items, degraded: false };
+  } catch {
+    return { items: [], degraded: true };
+  }
+}
+
+export async function fetchLandParcels(
+  accessToken: string,
+): Promise<DegradedGeoList<LandParcel>> {
+  try {
+    const response = await fetch(`${geospatialUrl()}/land-parcels?limit=100`, {
+      headers: { authorization: `Bearer ${accessToken}` },
+      cache: "no-store",
+      signal: AbortSignal.timeout(5_000),
+    });
+    if (!response.ok) return { items: [], degraded: true };
+    return { items: ((await response.json()) as ListLandParcelsResponse).items, degraded: false };
+  } catch {
+    return { items: [], degraded: true };
+  }
+}
+
+export async function fetchTerritorialAssessment(
+  accessToken: string,
+  id: string,
+): Promise<TerritorialAssessment | null> {
+  try {
+    const response = await fetch(
+      `${geospatialUrl()}/territorial-assessments/${id}`,
+      {
+        headers: { authorization: `Bearer ${accessToken}` },
+        cache: "no-store",
+        signal: AbortSignal.timeout(2_000),
+      },
+    );
+    if (!response.ok) return null;
+    return (await response.json()) as TerritorialAssessment;
+  } catch {
+    return null;
+  }
+}
+
+export async function fetchPublicCoverage(point: {
+  lon: number;
+  lat: number;
+}): Promise<CoverageResponse | null> {
+  try {
+    const response = await fetch(
+      `${geospatialUrl()}/public/coverage?lon=${point.lon}&lat=${point.lat}`,
+      {
+        headers: { "x-forwarded-host": await geoPublicHost() },
+        cache: "no-store",
+        signal: AbortSignal.timeout(2_000),
+      },
+    );
+    if (!response.ok) return null;
+    return (await response.json()) as CoverageResponse;
   } catch {
     return null;
   }

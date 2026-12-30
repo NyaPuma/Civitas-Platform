@@ -691,7 +691,10 @@ export function TerritorialWorkspace({
                   >
                     {assessment.reference}
                   </button>
-                  <strong>{assessment.title}</strong>
+                  <strong>{assessment.title}</strong>{" "}
+                  <a href={`/territorial/${assessment.id}/certificate`}>
+                    {t("territory.openCertificate")}
+                  </a>
                   <span className="badge">
                     {assessment.status
                       ? domainLabel(

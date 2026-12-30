@@ -127,7 +127,11 @@
     "stock": "Warehouses & stock",
     "workOrders": "Work orders",
     "vulnerable": "Vulnerable contacts",
-    "weather": "Weather"
+    "weather": "Weather",
+    "parcels": "Municipal cadastre",
+    "coverage": "Coverage",
+    "toponymy": "Toponymy",
+    "import": "Import data"
   },
   "home": {
     "unknownMunicipalityHint": "Этот адрес не привязан к муниципалитету. Проверьте URL или обратитесь к администратору муниципалитета.",
@@ -380,7 +384,15 @@
       "running": "Выполняется",
       "completed": "Завершено",
       "failed": "Ошибка"
-    }
+    },
+    "basemapDefault": "Basemap",
+    "basemapSatellite": "Satellite",
+    "basemapTopo": "Topographic",
+    "compare": "Compare (satellite)",
+    "compareOpacity": "Comparator opacity",
+    "extrude3d": "3D extrusion",
+    "publicTitle": "Public map",
+    "publicBody": "Incidents, events, support points and risks published by this municipality."
   },
   "liveMap": {
     "title": "Живая карта",
@@ -655,7 +667,8 @@
     "apiClientsRotate": "Rotate secret",
     "apiClientsDisable": "Disable",
     "apiClientsEnable": "Enable",
-    "apiClientsClientId": "Client ID"
+    "apiClientsClientId": "Client ID",
+    "basemapTilesUrl": "Basemap URL (XYZ, https)"
   },
   "platform": {
     "title": "Администрирование платформы",
@@ -1472,5 +1485,51 @@
     "woInProgress": "In progress",
     "woCompleted": "Completed",
     "woCancelled": "Cancelled"
+  },
+  "territory": {
+    "certificateTitle": "Location plan",
+    "certificateBody": "Territorial assessment extract: queried polygon, intersecting layers and risks.",
+    "intersections": "Intersecting layers",
+    "riskIntersections": "Intersecting risks",
+    "noIntersections": "No intersections recorded.",
+    "openCertificate": "Location plan",
+    "importTitle": "Import geospatial data",
+    "importBody": "GeoJSON or CSV (lon/lat or latitude/longitude columns). Projected PT-TM06 coordinates (metres) are converted automatically.",
+    "importLayer": "Target layer",
+    "importFile": "GeoJSON or CSV file",
+    "importSubmit": "Import",
+    "importPreview": "Preview",
+    "importFeatures": "{count} feature(s) detected",
+    "importJob": "Import job",
+    "importStatus": "Status",
+    "importedCount": "Imported",
+    "rejectedCount": "Rejected",
+    "coverageTitle": "Coverage analysis",
+    "coverageBody": "Straight-line distance to the nearest support point of each kind (schools, pharmacies, shelters, hydrants, health facilities, fire stations).",
+    "coverageLon": "Longitude",
+    "coverageLat": "Latitude",
+    "coverageKind": "Kind",
+    "coverageNearest": "Nearest",
+    "coverageDistance": "Distance (m)",
+    "coverageEmpty": "No points registered for this kind.",
+    "toponymyTitle": "Street naming & police numbering",
+    "toponymyBody": "Street names and postal codes published by the municipality, with previous-name history.",
+    "toponymySearch": "Search street or parish",
+    "toponymyEmpty": "No records for this search.",
+    "toponymyStreet": "Street",
+    "toponymyParish": "Parish",
+    "toponymyPostal": "Postal code",
+    "toponymyPrevious": "Previous names",
+    "toponymyCreate": "Register toponym",
+    "parcelsTitle": "Municipal land cadastre",
+    "parcelsBody": "Municipal parcels: encumbrances, leases and conservation state.",
+    "parcelsLabel": "Label",
+    "parcelsParish": "Parish",
+    "parcelsOwner": "Ownership",
+    "parcelsArea": "Area (m²)",
+    "parcelsConservation": "Conservation",
+    "parcelsCreate": "Register parcel",
+    "parcelsGeometry": "Geometry (GeoJSON Polygon, WGS84)",
+    "parcelsEmpty": "No parcels registered."
   }
 }

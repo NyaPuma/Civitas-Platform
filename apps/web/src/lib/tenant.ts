@@ -10,6 +10,7 @@ export interface WebTenant {
   status: string;
   defaultLocale: string | null;
   timeZone: string;
+  basemapTilesUrl: string | null;
   branding: PublicTenantBranding;
 }
 

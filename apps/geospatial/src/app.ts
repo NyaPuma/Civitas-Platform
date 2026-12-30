@@ -22,6 +22,7 @@ import { registerBusinessListingRoutes } from "./routes/business-listings.ts";
 import { registerRiskRoutes } from "./routes/risks.ts";
 import { registerImportRoutes } from "./routes/imports.ts";
 import { registerTerritorialRoutes } from "./routes/territorial.ts";
+import { registerTerritoryRoutes } from "./routes/territory.ts";
 import { TileCache } from "./tile-cache.ts";
 
 export interface GeospatialAppOptions {
@@ -154,6 +155,7 @@ export async function buildGeospatialApp(
   registerBusinessListingRoutes(app, { pool, verifyToken });
   registerRiskRoutes(app, { pool, verifyToken });
   registerTerritorialRoutes(app, { pool, verifyToken });
+  registerTerritoryRoutes(app, { pool, verifyToken });
   registerPublicRoutes(app, {
     pool,
     resolveTenant:

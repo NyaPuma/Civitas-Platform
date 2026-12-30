@@ -231,4 +231,56 @@ describe.skipIf(!enabled)("geospatial import worker", () => {
     );
     expect(result).toBe("failed");
   });
+
+  it("converts PT-TM06 (EPSG:3763) coordinates to WGS84 on import", async () => {
+    // Derive PT-TM06 metres for a known lon/lat via PostGIS itself, so the
+    // expectation does not depend on hand-computed projection constants.
+    const projected = await pool.query<{ x: number; y: number }>(
+      `SELECT ST_X(pt) AS x, ST_Y(pt) AS y FROM (
+         SELECT ST_Transform(
+           ST_SetSRID(ST_MakePoint(-8.62, 41.16), 4326), 3763
+         ) AS pt
+       ) s`,
+    );
+    const { x, y } = projected.rows[0]!;
+    expect(Math.abs(x)).toBeGreaterThan(1000);
+
+    const fixture = await setupJob([
+      JSON.stringify({
+        type: "Feature",
+        geometry: { type: "Point", coordinates: [x, y] },
+        properties: { name: "projected-point" },
+      }),
+    ]);
+    const result = await processImportJob(
+      {
+        geospatialPool: pool,
+        publishRealtime: async () => undefined,
+        logger,
+      },
+      { tenantId: fixture.tenantId, importJobId: fixture.importJobId },
+    );
+    expect(result).toBe("completed");
+
+    const stored = await withTenantTransaction(
+      pool,
+      { tenantId: fixture.tenantId, actorId: fixture.userId },
+      async (client) => {
+        const features = await client.query<{
+          lon: number;
+          lat: number;
+          imported: number;
+        }>(
+          `SELECT ST_X(geometry) AS lon, ST_Y(geometry) AS lat,
+                  (SELECT imported_features FROM import_jobs WHERE id = $2) AS imported
+           FROM layer_features WHERE layer_id = $1`,
+          [fixture.layerId, fixture.importJobId],
+        );
+        return features.rows[0];
+      },
+    );
+    expect(stored?.imported).toBe(1);
+    expect(stored?.lon).toBeCloseTo(-8.62, 3);
+    expect(stored?.lat).toBeCloseTo(41.16, 3);
+  });
 });

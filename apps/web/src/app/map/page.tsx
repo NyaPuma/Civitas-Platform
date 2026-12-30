@@ -1,14 +1,31 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { BasemapSwitch } from "@/components/basemap-switch";
+import { DegradedNote } from "@/components/degraded-note";
+import { LiveMap } from "@/components/live-map";
 import { MapExplorer } from "@/components/map-explorer";
-import { basemapConfig, realtimePort } from "@/lib/env";
-import { fetchLayers, fetchSupportPoints } from "@/lib/geospatial";
+import {
+  basemapConfig,
+  basemapStyles,
+  realtimePort,
+  satelliteBasemapConfig,
+} from "@/lib/env";
+import {
+  fetchLayers,
+  fetchPublicRisks,
+  fetchPublicSupportPoints,
+  fetchSupportPoints,
+} from "@/lib/geospatial";
 import { getAccessToken, getSession } from "@/lib/session";
 import { resolveTenant } from "@/lib/tenant";
 
 export const dynamic = "force-dynamic";
 
-export default async function MapPage() {
+export default async function MapPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ basemap?: string }>;
+}) {
   const t = await getTranslations();
   const tenant = await resolveTenant();
   if (!tenant) {
@@ -21,33 +38,69 @@ export default async function MapPage() {
       </main>
     );
   }
+  const { basemap: styleParam } = await searchParams;
+  const styles = basemapStyles(tenant.basemapTilesUrl);
+  const currentStyle =
+    styles.find((style) => style.id === styleParam)?.id ??
+    styles[0]?.id ??
+    "default";
+  const basemap = basemapConfig(currentStyle, tenant.basemapTilesUrl);
+
   const session = await getSession();
   const token = await getAccessToken();
+  const switcher = (
+    <BasemapSwitch
+      styles={styles}
+      currentStyleId={currentStyle}
+      basePath="/map"
+    />
+  );
+
   if (!session || !token) {
+    const [supportPoints, risks] = await Promise.all([
+      fetchPublicSupportPoints(),
+      fetchPublicRisks(),
+    ]);
+    const degraded =
+      (supportPoints as { degraded?: boolean }).degraded ||
+      (risks as { degraded?: boolean }).degraded;
     return (
-      <main id="main-content" tabIndex={-1} className="shell narrow">
-        <section className="card">
+      <main id="main-content" tabIndex={-1} className="shell">
+        <header className="edition-head">
           <p className="eyebrow">{tenant.name}</p>
-          <h1>{t("map.title")}</h1>
-          <p>{t("map.signInToView")}</p>
-          <Link className="button" href="/login">
-            {t("common.signIn")}
-          </Link>
-        </section>
+          <h1>{t("map.publicTitle")}</h1>
+          <p>{t("map.publicBody")}</p>
+        </header>
+        {switcher}
+        {degraded ? <DegradedNote /> : null}
+        <LiveMap
+          basemap={basemap}
+          realtimePort={realtimePort()}
+          anonymous
+          supportPoints={supportPoints.items}
+          risks={risks.items}
+        />
+        <p>
+          <Link href="/coverage">{t("territory.coverageTitle")}</Link>
+        </p>
       </main>
     );
   }
+
   const layers = await fetchLayers(token);
   const supportPointsResult = await fetchSupportPoints(token, { limit: 200 });
-  const supportPoints = supportPointsResult.items;
   return (
-    <MapExplorer
-      initialLayers={layers}
-      supportPoints={supportPoints}
-      basemap={basemapConfig()}
-      realtimePort={realtimePort()}
-      tenantName={tenant.name}
-      role={session.role}
-    />
+    <>
+      <div className="shell">{switcher}</div>
+      <MapExplorer
+        initialLayers={layers}
+        supportPoints={supportPointsResult.items}
+        basemap={basemap}
+        compareBasemap={satelliteBasemapConfig(tenant.basemapTilesUrl)}
+        realtimePort={realtimePort()}
+        tenantName={tenant.name}
+        role={session.role}
+      />
+    </>
   );
 }

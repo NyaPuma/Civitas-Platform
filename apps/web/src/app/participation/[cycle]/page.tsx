@@ -108,7 +108,7 @@ export default async function ParticipationCyclePage({
                     label: t("proposals.formTitle"),
                     content: (
                       <section className="card" aria-label={t("proposals.formTitle")}>
-                        <ProposalForm cycleId={cycle.id} basemap={basemapConfig()} />
+                        <ProposalForm cycleId={cycle.id} basemap={basemapConfig(undefined, tenant.basemapTilesUrl)} />
                       </section>
                     ),
                   },

@@ -95,7 +95,7 @@ export default async function HomePage() {
 
         {publicNotices.degraded || publicDocuments.degraded ? <DegradedNote /> : null}
         <LiveMap
-          basemap={basemapConfig()}
+          basemap={basemapConfig(undefined, tenant.basemapTilesUrl)}
           realtimePort={realtimePort()}
           anonymous={!session}
         />

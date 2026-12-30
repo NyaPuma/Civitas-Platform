@@ -6,6 +6,7 @@ export * from "./members.ts";
 export * from "./incidents.ts";
 export * from "./resources.ts";
 export * from "./civil-protection.ts";
+export * from "./territory.ts";
 export * from "./support-points.ts";
 export * from "./business-directory.ts";
 export * from "./events.ts";

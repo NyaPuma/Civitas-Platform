@@ -8,7 +8,11 @@ import type {
   Marker as MapLibreMarker,
 } from "maplibre-gl";
 import type * as MapLibreGL from "maplibre-gl";
-import type { LocaleCode } from "@civitas/contracts";
+import type {
+  LocaleCode,
+  PublicRisk,
+  PublicSupportPoint,
+} from "@civitas/contracts";
 import { CivicSectionHeader } from "@/components/civic/civic-section-header";
 import { domainLabel } from "@/lib/domain-labels";
 import type { BasemapConfig } from "@/lib/env.ts";
@@ -30,6 +34,9 @@ export interface LiveMapProps {
   realtimePort: string | null;
   /** Signed-out visitors use the anonymous host-scoped hint connection. */
   anonymous?: boolean;
+  /** Optional public layers rendered under the HTML pins. */
+  supportPoints?: PublicSupportPoint[];
+  risks?: PublicRisk[];
 }
 
 type MapLibreModule = typeof MapLibreGL;
@@ -80,7 +87,13 @@ function pinElement(view: PublicPinView, label: string): HTMLDivElement {
  * so every hint (debounced) refetches the authoritative projection; a pin
  * the projection no longer returns simply disappears.
  */
-export function LiveMap({ basemap, realtimePort, anonymous }: LiveMapProps) {
+export function LiveMap({
+  basemap,
+  realtimePort,
+  anonymous,
+  supportPoints,
+  risks,
+}: LiveMapProps) {
   const t = useTranslations();
   const locale = useLocale() as LocaleCode;
   const [pins, setPins] = useState<PublicPinView[]>([]);
@@ -163,16 +176,54 @@ export function LiveMap({ basemap, realtimePort, anonymous }: LiveMapProps) {
         container,
         style: {
           version: 8,
-          sources: basemap
-            ? {
-                basemap: {
-                  type: "raster",
-                  tiles: [basemap.tilesUrl],
-                  tileSize: 256,
-                  attribution: basemap.attribution,
-                },
-              }
-            : {},
+          sources: {
+            ...(basemap
+              ? {
+                  basemap: {
+                    type: "raster" as const,
+                    tiles: [basemap.tilesUrl],
+                    tileSize: 256,
+                    attribution: basemap.attribution,
+                  },
+                }
+              : {}),
+            ...(supportPoints && supportPoints.length > 0
+              ? {
+                  "public-support": {
+                    type: "geojson" as const,
+                    data: {
+                      type: "FeatureCollection" as const,
+                      features: supportPoints.map((point) => ({
+                        type: "Feature" as const,
+                        geometry: {
+                          type: "Point" as const,
+                          coordinates: [point.lon, point.lat],
+                        },
+                        properties: { name: point.name, kind: point.kind },
+                      })),
+                    },
+                  },
+                }
+              : {}),
+            ...(risks && risks.length > 0
+              ? {
+                  "public-risks": {
+                    type: "geojson" as const,
+                    data: {
+                      type: "FeatureCollection" as const,
+                      features: risks.map((risk) => ({
+                        type: "Feature" as const,
+                        geometry: risk.geometry,
+                        properties: {
+                          name: risk.name,
+                          riskLevel: risk.riskLevel,
+                        },
+                      })),
+                    },
+                  },
+                }
+              : {}),
+          },
           layers: [
             {
               id: "background",
@@ -181,6 +232,44 @@ export function LiveMap({ basemap, realtimePort, anonymous }: LiveMapProps) {
             },
             ...(basemap
               ? [{ id: "basemap", type: "raster" as const, source: "basemap" }]
+              : []),
+            ...(risks && risks.length > 0
+              ? [
+                  {
+                    id: "public-risks-fill",
+                    type: "fill" as const,
+                    source: "public-risks",
+                    paint: {
+                      "fill-color": [
+                        "match",
+                        ["get", "riskLevel"],
+                        "critical",
+                        "#b42318",
+                        "high",
+                        "#dc6803",
+                        "medium",
+                        "#b54708",
+                        "#027a48",
+                      ] as never,
+                      "fill-opacity": 0.18,
+                    },
+                  },
+                ]
+              : []),
+            ...(supportPoints && supportPoints.length > 0
+              ? [
+                  {
+                    id: "public-support-circles",
+                    type: "circle" as const,
+                    source: "public-support",
+                    paint: {
+                      "circle-color": "#027a48",
+                      "circle-radius": 6,
+                      "circle-stroke-color": "#ffffff",
+                      "circle-stroke-width": 1.5,
+                    },
+                  },
+                ]
               : []),
           ],
         },
@@ -208,7 +297,7 @@ export function LiveMap({ basemap, realtimePort, anonymous }: LiveMapProps) {
       mapRef.current = null;
       setMapReady(false);
     };
-  }, [basemap]);
+  }, [basemap, supportPoints, risks]);
 
   // Reconcile HTML markers with the current pins: add new, update moved or
   // reclassified pins, remove pins the projection no longer returns.

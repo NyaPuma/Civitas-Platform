@@ -28,6 +28,7 @@ export interface MapExplorerProps {
   initialLayers: Layer[];
   supportPoints: SupportPoint[];
   basemap: BasemapConfig | null;
+  compareBasemap?: BasemapConfig | null;
   realtimePort: string | null;
   tenantName: string;
   role: string;
@@ -37,6 +38,7 @@ export function MapExplorer({
   initialLayers,
   supportPoints,
   basemap,
+  compareBasemap,
   realtimePort,
   tenantName,
   role,
@@ -54,6 +56,9 @@ export function MapExplorer({
   const [truncated, setTruncated] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [compare, setCompare] = useState(false);
+  const [compareOpacity, setCompareOpacity] = useState(0.7);
+  const [extrude, setExtrude] = useState(false);
 
   const selectedLayer = layers.find((layer) => layer.id === selectedLayerId);
 
@@ -189,6 +194,39 @@ export function MapExplorer({
           <button className="button ghost" type="button" onClick={() => void refreshAll()}>
             {t("map.refreshData")}
           </button>
+          {compareBasemap ? (
+            <>
+              <label>
+                <input
+                  type="checkbox"
+                  checked={compare}
+                  onChange={(event) => setCompare(event.target.checked)}
+                />{" "}
+                {t("map.compare")}
+              </label>
+              {compare ? (
+                <label>
+                  {t("map.compareOpacity")}
+                  <input
+                    type="range"
+                    min={0}
+                    max={1}
+                    step={0.05}
+                    value={compareOpacity}
+                    onChange={(event) => setCompareOpacity(Number(event.target.value))}
+                  />
+                </label>
+              ) : null}
+            </>
+          ) : null}
+          <label>
+            <input
+              type="checkbox"
+              checked={extrude}
+              onChange={(event) => setExtrude(event.target.checked)}
+            />{" "}
+            {t("map.extrude3d")}
+          </label>
         </div>
       </div>
 
@@ -197,6 +235,9 @@ export function MapExplorer({
         layer={selectedLayer ?? null}
         supportPoints={supportPointsState}
         basemap={basemap}
+        compareBasemap={compare ? (compareBasemap ?? null) : null}
+        compareOpacity={compareOpacity}
+        extrude={extrude}
         onViewportChange={onViewportChange}
       />
 

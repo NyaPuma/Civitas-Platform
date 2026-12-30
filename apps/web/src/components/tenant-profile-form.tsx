@@ -41,6 +41,7 @@ export function TenantProfileForm({
           notes: value("notes"),
           defaultLocale: value("defaultLocale"),
           timeZone: value("timeZone") ?? undefined,
+          basemapTilesUrl: value("basemapTilesUrl"),
         }),
       });
       if (!response.ok) {
@@ -120,6 +121,17 @@ export function TenantProfileForm({
           defaultValue={profile.timeZone ?? "Europe/Lisbon"}
           disabled={!canEdit}
           maxLength={64}
+        />
+      </label>
+      <label className="field">
+        <span>{t("settings.basemapTilesUrl")}</span>
+        <input
+          name="basemapTilesUrl"
+          type="url"
+          placeholder="https://…/{z}/{x}/{y}.png"
+          defaultValue={profile.basemapTilesUrl ?? ""}
+          disabled={!canEdit}
+          maxLength={500}
         />
       </label>
       <label className="field">

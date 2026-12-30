@@ -127,7 +127,11 @@
     "stock": "Armazéns e stock",
     "workOrders": "Ordens de trabalho",
     "vulnerable": "Contactos vulneráveis",
-    "weather": "Meteoro­logia"
+    "weather": "Meteoro­logia",
+    "parcels": "Cadastro municipal",
+    "coverage": "Cobertura",
+    "toponymy": "Toponímia",
+    "import": "Importar dados"
   },
   "home": {
     "unknownMunicipalityHint": "Este endereço não está associado a um município. Verifique o URL ou contacte o administrador municipal.",
@@ -380,7 +384,15 @@
       "running": "Em curso",
       "completed": "Concluído",
       "failed": "Falhou"
-    }
+    },
+    "basemapDefault": "Mapa base",
+    "basemapSatellite": "Satélite",
+    "basemapTopo": "Topográfico",
+    "compare": "Comparar (satélite)",
+    "compareOpacity": "Opacidade do comparador",
+    "extrude3d": "Extrusão 3D",
+    "publicTitle": "Mapa público",
+    "publicBody": "Ocorrências, eventos, pontos de apoio e riscos publicados por este município."
   },
   "liveMap": {
     "title": "Mapa ao vivo",
@@ -655,7 +667,8 @@
     "apiClientsRotate": "Rodar segredo",
     "apiClientsDisable": "Desativar",
     "apiClientsEnable": "Ativar",
-    "apiClientsClientId": "Client ID"
+    "apiClientsClientId": "Client ID",
+    "basemapTilesUrl": "URL do mapa base (XYZ, https)"
   },
   "platform": {
     "title": "Administração da plataforma",
@@ -1472,5 +1485,51 @@
     "woInProgress": "Em curso",
     "woCompleted": "Concluída",
     "woCancelled": "Cancelada"
+  },
+  "territory": {
+    "certificateTitle": "Planta de localização",
+    "certificateBody": "Extrato da avaliação territorial: polígono consultado, camadas intersetadas e riscos.",
+    "intersections": "Camadas intersetadas",
+    "riskIntersections": "Riscos intersetados",
+    "noIntersections": "Nenhuma interseção registada.",
+    "openCertificate": "Planta de localização",
+    "importTitle": "Importar dados geoespaciais",
+    "importBody": "GeoJSON ou CSV (colunas lon/lat ou latitude/longitude). Coordenadas projetadas PT-TM06 (metros) são convertidas automaticamente.",
+    "importLayer": "Camada de destino",
+    "importFile": "Ficheiro GeoJSON ou CSV",
+    "importSubmit": "Importar",
+    "importPreview": "Pré-visualização",
+    "importFeatures": "{count} feição(ões) detetadas",
+    "importJob": "Trabalho de importação",
+    "importStatus": "Estado",
+    "importedCount": "Importadas",
+    "rejectedCount": "Rejeitadas",
+    "coverageTitle": "Análise de cobertura",
+    "coverageBody": "Distância em linha reta ao ponto de apoio mais próximo de cada tipo (escolas, farmácias, abrigos, marcos de incêndio, saúde, bombeiros).",
+    "coverageLon": "Longitude",
+    "coverageLat": "Latitude",
+    "coverageKind": "Tipo",
+    "coverageNearest": "Mais próximo",
+    "coverageDistance": "Distância (m)",
+    "coverageEmpty": "Sem pontos registados para este tipo.",
+    "toponymyTitle": "Toponímia e números de polícia",
+    "toponymyBody": "Nomes de ruas e códigos postais publicados pelo município, com histórico de designações anteriores.",
+    "toponymySearch": "Pesquisar rua ou freguesia",
+    "toponymyEmpty": "Sem registos para esta pesquisa.",
+    "toponymyStreet": "Rua",
+    "toponymyParish": "Freguesia",
+    "toponymyPostal": "Código postal",
+    "toponymyPrevious": "Designações anteriores",
+    "toponymyCreate": "Registar toponímia",
+    "parcelsTitle": "Cadastro patrimonial municipal",
+    "parcelsBody": "Parcelas municipais: ónus, arrendamentos e estado de conservação.",
+    "parcelsLabel": "Designação",
+    "parcelsParish": "Freguesia",
+    "parcelsOwner": "Titularidade",
+    "parcelsArea": "Área (m²)",
+    "parcelsConservation": "Conservação",
+    "parcelsCreate": "Registar parcela",
+    "parcelsGeometry": "Geometria (GeoJSON Polygon, WGS84)",
+    "parcelsEmpty": "Sem parcelas registadas."
   }
 }

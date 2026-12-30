@@ -9,7 +9,13 @@ import {
   listPublicBusinessListings,
   type PublicListingFilters,
 } from "../business-listings.ts";
-import { BUSINESS_CATEGORIES, listParamsSchema } from "@civitas/contracts";
+import {
+  BUSINESS_CATEGORIES,
+  coverageQuerySchema,
+  listParamsSchema,
+} from "@civitas/contracts";
+import { listPublicToponyms } from "../toponymy.ts";
+import { getCoverage } from "../coverage.ts";
 import { z } from "zod";
 
 export interface PublicRouteDeps {
@@ -96,6 +102,29 @@ export function registerPublicRoutes(
       .code(200)
       .header("cache-control", "public, max-age=30")
       .send({ tenantName: tenant.name ?? tenant.slug ?? "", ...result });
+  });
+
+  app.get("/public/toponyms", async (request, reply) => {
+    const tenant = await resolveActiveTenant(request);
+    const params = listParamsSchema.parse(request.query);
+    const { q } = z
+      .object({ q: z.string().trim().min(1).max(200).optional() })
+      .parse(request.query);
+    const result = await listPublicToponyms(deps.pool, tenant.tenantId, params, q);
+    return reply
+      .code(200)
+      .header("cache-control", "public, max-age=60")
+      .send({ tenantName: tenant.name ?? tenant.slug ?? "", ...result });
+  });
+
+  app.get("/public/coverage", async (request, reply) => {
+    const tenant = await resolveActiveTenant(request);
+    const point = coverageQuerySchema.parse(request.query);
+    const result = await getCoverage(deps.pool, tenant.tenantId, point);
+    return reply
+      .code(200)
+      .header("cache-control", "public, max-age=60")
+      .send(result);
   });
 
   app.get("/public/business-listings/:id", async (request, reply) => {

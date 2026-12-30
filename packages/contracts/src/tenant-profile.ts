@@ -10,6 +10,7 @@ export const tenantProfileSchema = z.object({
   website: z.string().nullable(),
   notes: z.string().nullable(),
   defaultLocale: localeSchema.nullable(),
+  basemapTilesUrl: z.string().max(500).nullable(),
   timeZone: z.string().refine(
   (value) => {
     try {
@@ -32,6 +33,15 @@ export const updateTenantProfileRequestSchema = z.object({
   website: z.string().trim().url().max(300).nullable().optional(),
   notes: z.string().trim().max(2_000).nullable().optional(),
   defaultLocale: localeSchema.nullable().optional(),
+  basemapTilesUrl: z
+    .string()
+    .trim()
+    .max(500)
+    .refine((value) => value.startsWith("https://"), {
+      message: "basemap URL must use https",
+    })
+    .nullable()
+    .optional(),
   timeZone: z.string().trim().min(1).max(64).refine(
   (value) => {
     try {
@@ -58,6 +68,7 @@ export const publicTenantInfoSchema = z.object({
   address: z.string().nullable(),
   website: z.string().nullable(),
   defaultLocale: localeSchema.nullable(),
+  basemapTilesUrl: z.string().max(500).nullable(),
   timeZone: z.string().default("Europe/Lisbon"),
   branding: publicTenantBrandingSchema.nullable(),
 });

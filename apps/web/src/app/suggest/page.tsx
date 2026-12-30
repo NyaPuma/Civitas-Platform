@@ -28,7 +28,7 @@ export default async function SuggestPage() {
           <p className="muted">{t("suggest.body")}</p>
         </header>
         <section className="card" aria-label={t("suggest.title")}>
-          <SuggestionForm basemap={basemapConfig()} />
+          <SuggestionForm basemap={basemapConfig(undefined, tenant.basemapTilesUrl)} />
         </section>
       </main>
       <CivicMarginRail

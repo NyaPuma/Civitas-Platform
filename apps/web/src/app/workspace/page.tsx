@@ -104,7 +104,7 @@ export default async function WorkspacePage() {
           ]}
         />
 
-        <LiveMap basemap={basemapConfig()} realtimePort={realtimePort()} />
+        <LiveMap basemap={basemapConfig(undefined, tenant.basemapTilesUrl)} realtimePort={realtimePort()} />
 
         <section
           className="card"
@@ -138,7 +138,7 @@ export default async function WorkspacePage() {
               initialIncidents={incidents.slice(0, FEED_LIMIT)}
               realtimePort={realtimePort()}
               canWrite={canWrite(session)}
-              basemap={basemapConfig()}
+              basemap={basemapConfig(undefined, tenant.basemapTilesUrl)}
             />
             </>
           ) : (

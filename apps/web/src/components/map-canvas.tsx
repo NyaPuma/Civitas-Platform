@@ -21,6 +21,11 @@ export interface MapCanvasProps {
   supportPoints: SupportPoint[];
   basemap: BasemapConfig | null;
   onViewportChange: (viewport: Viewport) => void;
+  /** Temporal comparator: second raster (usually satellite) over the base. */
+  compareBasemap?: BasemapConfig | null;
+  compareOpacity?: number;
+  /** Extrude polygon features with a numeric `height` property. */
+  extrude?: boolean;
 }
 
 /**
@@ -32,6 +37,9 @@ export function MapCanvas({
   supportPoints,
   basemap,
   onViewportChange,
+  compareBasemap,
+  compareOpacity = 1,
+  extrude = false,
 }: MapCanvasProps) {
   const t = useTranslations();
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -65,6 +73,16 @@ export function MapCanvas({
                   },
                 }
               : {}),
+            ...(compareBasemap
+              ? {
+                  "basemap-compare": {
+                    type: "raster" as const,
+                    tiles: [compareBasemap.tilesUrl],
+                    tileSize: 256,
+                    attribution: compareBasemap.attribution,
+                  },
+                }
+              : {}),
             "layer-data": {
               type: "vector",
               tiles: [
@@ -87,6 +105,16 @@ export function MapCanvas({
             ...(basemap
               ? [{ id: "basemap", type: "raster" as const, source: "basemap" }]
               : []),
+            ...(compareBasemap
+              ? [
+                  {
+                    id: "basemap-compare",
+                    type: "raster" as const,
+                    source: "basemap-compare",
+                    paint: { "raster-opacity": compareOpacity },
+                  },
+                ]
+              : []),
             {
               id: "layer-fill",
               type: "fill",
@@ -99,6 +127,26 @@ export function MapCanvas({
                 "fill-outline-color": color,
               },
             },
+            ...(extrude
+              ? ([
+                  {
+                    id: "layer-extrude",
+                    type: "fill-extrusion",
+                    source: "layer-data",
+                    "source-layer": "layer",
+                    filter: ["==", ["geometry-type"], "Polygon"],
+                    paint: {
+                      "fill-extrusion-color": color,
+                      "fill-extrusion-height": [
+                        "coalesce",
+                        ["to-number", ["get", "height"], 0],
+                        0,
+                      ],
+                      "fill-extrusion-opacity": 0.75,
+                    },
+                  },
+                ] as never[])
+              : []),
             {
               id: "layer-line",
               type: "line",
@@ -165,7 +213,10 @@ export function MapCanvas({
           zoom: Math.round(instance.getZoom()),
         });
       };
-      instance.on("load", report);
+      instance.on("load", () => {
+        report();
+        if (extrude) instance.setPitch(45);
+      });
       instance.on("moveend", report);
     });
 
@@ -175,7 +226,7 @@ export function MapCanvas({
       map = null;
       mapRef.current = null;
     };
-  }, [layer, onViewportChange]);
+  }, [layer, onViewportChange, basemap, compareBasemap, extrude]);
 
   // The map is created once per layer; push new support-point data into the
   // existing GeoJSON source instead of recreating the map.
@@ -185,6 +236,13 @@ export function MapCanvas({
     const source = map.getSource("support-points") as GeoJSONSource | undefined;
     source?.setData(supportPointsToFeatureCollection(supportPoints));
   }, [supportPoints]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (map?.getLayer("basemap-compare")) {
+      map.setPaintProperty("basemap-compare", "raster-opacity", compareOpacity);
+    }
+  }, [compareOpacity]);
 
   if (!layer) {
     return (

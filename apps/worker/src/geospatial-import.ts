@@ -37,6 +37,26 @@ interface ParsedFeature {
   geometry: string;
   properties: string;
   sourceId: string | null;
+  /** True when coordinates are PT-TM06 metres (EPSG:3763), not lon/lat. */
+  projected: boolean;
+}
+
+function firstCoordinatePair(coordinates: unknown): [number, number] | null {
+  if (!Array.isArray(coordinates)) return null;
+  const [first, second] = coordinates as unknown[];
+  if (typeof first === "number" && typeof second === "number") {
+    return [first, second];
+  }
+  return firstCoordinatePair(first);
+}
+
+function looksProjected(coordinates: unknown): boolean {
+  const pair = firstCoordinatePair(coordinates);
+  if (!pair) return false;
+  const [x, y] = pair;
+  // WGS84 lon/lat never exceed ±180/±90; PT-TM06 metres are in the tens to
+  // hundreds of thousands. Anything beyond a million metres is just invalid.
+  return Math.abs(x) > 1000 || Math.abs(y) > 1000;
 }
 
 function parseFeatureLine(
@@ -50,7 +70,9 @@ function parseFeatureLine(
   }
   const parsed = geoJsonFeatureSchema.safeParse(json);
   if (!parsed.success) return { ok: false, reason: "invalid GeoJSON feature" };
+  const projected = looksProjected(parsed.data.geometry.coordinates);
   if (
+    !projected &&
     !coordinatesValid(
       parsed.data.geometry.type,
       parsed.data.geometry.coordinates,
@@ -58,12 +80,19 @@ function parseFeatureLine(
   ) {
     return { ok: false, reason: "coordinates out of range or malformed" };
   }
+  if (projected) {
+    const pair = firstCoordinatePair(parsed.data.geometry.coordinates);
+    if (!pair || Math.abs(pair[0]) > 1_000_000 || Math.abs(pair[1]) > 1_000_000) {
+      return { ok: false, reason: "projected coordinates out of range" };
+    }
+  }
   return {
     ok: true,
     feature: {
       geometry: JSON.stringify(parsed.data.geometry),
       properties: JSON.stringify(parsed.data.properties ?? {}),
       sourceId: parsed.data.id === undefined ? null : String(parsed.data.id),
+      projected,
     },
   };
 }
@@ -83,8 +112,11 @@ async function insertBatch(
   const values: unknown[] = [tenantId, layerId, jobId];
   batch.forEach((feature, index) => {
     const base = 3 + index * 3;
+    const geomExpr = feature.projected
+      ? `ST_Transform(ST_SetSRID(ST_GeomFromGeoJSON($${base + 1}), 3763), 4326)`
+      : `ST_SetSRID(ST_GeomFromGeoJSON($${base + 1}), 4326)`;
     placeholders.push(
-      `($1, $2, $3, ST_SetSRID(ST_GeomFromGeoJSON($${base + 1}), 4326), $${base + 2}::jsonb, $${base + 3})`,
+      `($1, $2, $3, ${geomExpr}, $${base + 2}::jsonb, $${base + 3})`,
     );
     values.push(feature.geometry, feature.properties, feature.sourceId);
   });
@@ -109,7 +141,11 @@ async function insertBatch(
           await client.query(
             `INSERT INTO layer_features
                (tenant_id, layer_id, import_job_id, geometry, properties, source_feature_id)
-             VALUES ($1, $2, $3, ST_SetSRID(ST_GeomFromGeoJSON($4), 4326), $5::jsonb, $6)`,
+             VALUES ($1, $2, $3, ${
+               feature.projected
+                 ? "ST_Transform(ST_SetSRID(ST_GeomFromGeoJSON($4), 3763), 4326)"
+                 : "ST_SetSRID(ST_GeomFromGeoJSON($4), 4326)"
+             }, $5::jsonb, $6)`,
             [
               tenantId,
               layerId,

@@ -45,15 +45,69 @@ export interface BasemapConfig {
   maxZoom?: number;
 }
 
+export type BasemapStyleId = "default" | "satellite" | "topo";
+
+export interface BasemapStyle extends BasemapConfig {
+  id: BasemapStyleId;
+  labelKey: string;
+}
+
+const DEFAULT_SATELLITE_URL =
+  "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
+const DEFAULT_TOPO_URL = "https://{a-c}.tile.opentopomap.org/{z}/{x}/{y}.png";
+
 /**
- * Optional raster basemap. When unset the map renders tenant data on a plain
- * background with no external tile dependency.
+ * Configurable raster basemaps. The default style is the tenant-configured
+ * tile URL (tenant profile) or the deployment BASEMAP_TILES_URL; satellite
+ * and topographic styles come from env overrides with public defaults.
+ * DGT orthophotos are wired by pointing BASEMAP_TILES_URL (or the tenant
+ * profile) at the DGT WMS/WMTS XYZ endpoint — no code change needed.
  */
-export function basemapConfig(): BasemapConfig | null {
-  const tilesUrl = process.env.BASEMAP_TILES_URL;
-  if (!tilesUrl) return null;
+export function basemapStyles(
+  tenantTilesUrl?: string | null,
+): BasemapStyle[] {
+  const styles: BasemapStyle[] = [];
+  const defaultUrl = tenantTilesUrl ?? process.env.BASEMAP_TILES_URL;
+  if (defaultUrl) {
+    styles.push({
+      id: "default",
+      labelKey: "map.basemapDefault",
+      tilesUrl: defaultUrl,
+      attribution: process.env.BASEMAP_ATTRIBUTION ?? "",
+    });
+  }
+  styles.push({
+    id: "satellite",
+    labelKey: "map.basemapSatellite",
+    tilesUrl: process.env.BASEMAP_SATELLITE_URL ?? DEFAULT_SATELLITE_URL,
+    attribution: process.env.BASEMAP_SATELLITE_ATTRIBUTION ?? "Esri World Imagery",
+  });
+  styles.push({
+    id: "topo",
+    labelKey: "map.basemapTopo",
+    tilesUrl: process.env.BASEMAP_TOPO_URL ?? DEFAULT_TOPO_URL,
+    attribution: process.env.BASEMAP_TOPO_ATTRIBUTION ?? "OpenTopoMap",
+  });
+  return styles;
+}
+
+export function basemapConfig(
+  styleId?: string,
+  tenantTilesUrl?: string | null,
+): BasemapConfig | null {
+  const styles = basemapStyles(tenantTilesUrl);
+  const selected =
+    styles.find((style) => style.id === styleId) ?? styles[0];
+  if (!selected) return null;
   return {
-    tilesUrl,
-    attribution: process.env.BASEMAP_ATTRIBUTION ?? "",
+    tilesUrl: selected.tilesUrl,
+    attribution: selected.attribution,
   };
+}
+
+/** Satellite style for the temporal comparator, regardless of selection. */
+export function satelliteBasemapConfig(
+  tenantTilesUrl?: string | null,
+): BasemapConfig | null {
+  return basemapConfig("satellite", tenantTilesUrl);
 }

@@ -54,7 +54,7 @@ export default async function TerritorialPage() {
     <TerritorialWorkspace
       initialAssessments={assessments}
       canWrite={session.permissions.includes("territorial:write")}
-      basemap={basemapConfig()}
+      basemap={basemapConfig(undefined, tenant.basemapTilesUrl)}
       realtimePort={realtimePort()}
       tenantName={tenant.name}
       role={session.role}

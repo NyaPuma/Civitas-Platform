@@ -57,6 +57,7 @@ export const resolvedTenantSchema = z.object({
   status: z.string(),
   defaultLocale: z.string().nullable().default(null),
   timeZone: z.string().default("Europe/Lisbon"),
+  basemapTilesUrl: z.string().max(500).nullable().default(null),
   branding: publicTenantBrandingSchema.default(tenantBrandingDefaults),
 });
 export type ResolvedTenant = z.infer<typeof resolvedTenantSchema>;

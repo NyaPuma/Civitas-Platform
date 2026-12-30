@@ -11,6 +11,7 @@ export interface ResolvedTenant {
   status: string;
   defaultLocale: string | null;
   timeZone: string;
+  basemapTilesUrl: string | null;
   branding: PublicTenantBranding;
 }
 
@@ -67,6 +68,7 @@ export class TenantRegistry {
       logo_version: number;
       default_locale: string | null;
       time_zone: string | null;
+      basemap_tiles_url: string | null;
     }>(
       `SELECT t.id, t.slug, t.name, t.status,
               COALESCE(b.accent_color, $2) AS accent_color,
@@ -76,7 +78,8 @@ export class TenantRegistry {
               b.logo_alt,
               COALESCE(b.logo_version, 0) AS logo_version,
               p.default_locale,
-              COALESCE(p.time_zone, 'Europe/Lisbon') AS time_zone
+              COALESCE(p.time_zone, 'Europe/Lisbon') AS time_zone,
+              p.basemap_tiles_url
        FROM tenant_domains d
        JOIN tenants t ON t.id = d.tenant_id
        LEFT JOIN tenant_branding b ON b.tenant_id = t.id
@@ -99,6 +102,7 @@ export class TenantRegistry {
       status: row.status,
       defaultLocale: row.default_locale,
       timeZone: row.time_zone ?? "Europe/Lisbon",
+      basemapTilesUrl: row.basemap_tiles_url,
       branding: {
         accentColor: row.accent_color,
         surfaceTint: row.surface_tint,
