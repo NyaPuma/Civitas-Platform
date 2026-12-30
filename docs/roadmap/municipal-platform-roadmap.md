@@ -106,18 +106,18 @@ Transformar a Civitas numa **plataforma municipal multi-inquilino completa**, ca
 |---|---|---|---|---|
 | Camadas geoespaciais tenant-scoped e vector tiles MVT | ✅ Disponível | P0 | H1 | PostGIS + endpoint de viewport e tiles vetoriais |
 | Avaliações territoriais assíncronas com desenho de polígono | ✅ Disponível | P0 | H1 | Pipeline durável com worker justo por inquilino e deteção de sobreposições |
-| Mapa público interativo (sem exigir login) | ✅ Disponível | P0 | H1 | Rota pública `/map` em `apps/web` (portal ao vivo) com pontos de apoio, riscos e mapa de ocorrências públicas |
-| UI de importação de GeoJSON / Shapefile / GeoPackage | 📋 Planeado | P0 | H1 | Assistente de validação, CRS/ETRS89 (PT-TM06), pré-visualização e progresso |
-| Mapa de base configurável + ortofotomapas DGT | 📋 Planeado | P0 | H1 | Suporte para OSM/PMTiles offline, WMS/WMTS e alternância claro/satélite/topográfico |
-| Consulta de PDM / Plantas de Ordenamento e Condicionantes | 📋 Planeado | P0 | H2 | Emissão automática de planta de localização e extratos regulamentares em PDF |
+| Mapa público interativo (sem exigir login) | ✅ Disponível | P0 | H1 | Rota pública `/map` anónima com ocorrências/eventos ao vivo, pontos de apoio e riscos; staff mantém as camadas MVT |
+| UI de importação de GeoJSON / Shapefile / GeoPackage | 🟡 Parcial | P0 | H1 | Assistente web de importação GeoJSON/CSV com pré-visualização e estado do job; coordenadas PT-TM06 (EPSG:3763) convertidas pelo worker via PostGIS; Shapefile/GeoPackage continuam planeados |
+| Mapa de base configurável + ortofotomapas DGT | 🟡 Parcial | P0 | H1 | Alternância claro/satélite/topográfico e URL XYZ configurável por município no perfil (apontável a ortofotomapas DGT); PMTiles/offline continua planeado |
+| Consulta de PDM / Plantas de Ordenamento e Condicionantes | 🟡 Parcial | P0 | H2 | Planta de localização imprimível a partir de avaliação territorial (polígono, camadas e riscos intersetados); catálogo PDM e extratos regulamentares continuam planeados |
 | Licenciamento Urbanístico e Obras Particulares | 📋 Planeado | P1 | H3 | RJUE: comunicação prévia, licenciamento, vistorias, prazos e taxas |
 | Fiscalização Municipal e Autos de Contraordenação | 📋 Planeado | P1 | H3 | App móvel com fotos geolocalizadas, prazos, notificações e seguimento jurídico |
-| Gestão de Toponímia e Números de Polícia | 📋 Planeado | P1 | H3 | Atribuição, alteração, histórico de ruas e sincronização com CTT/cadastro |
-| Cadastro Patrimonial e Terrenos Municipais | 📋 Planeado | P1 | H3 | Parcelas, confrontações, ónus, arrendamentos e estado de conservação |
-| Análise de Rede (isócronas, rotas e cobertura) | 📋 Planeado | P2 | H4 | Distância a escolas, farmácias, abrigos, hidrantes e centros de saúde |
-| Comparador temporal de ortofotomapas (swipe) | 📋 Planeado | P2 | H4 | Deteção visual de expansão urbana, alterações florestais e obras ilegais |
-| Publicação WMS / WFS / OGC API Features | 📋 Planeado | P2 | H4 | Conformidade INSPIRE / SNIG para organismos públicos e cidadãos |
-| Modelos 3D / Gémeo Digital Urbano (CityGML / 3D Tiles) | 📋 Planeado | P3 | H5 | Estudos de sombreamento, impacto visual e simulação de cheias |
+| Gestão de Toponímia e Números de Polícia | ✅ Disponível | P1 | H3 | Registo de toponímia com freguesia, código postal e histórico de designações; pesquisa pública em `/toponymy` |
+| Cadastro Patrimonial e Terrenos Municipais | ✅ Disponível | P1 | H3 | Cadastro de parcelas com geometria, área calculada (EPSG:3763), titularidade, ónus, arrendamentos e conservação em `/parcels` |
+| Análise de Rede (isócronas, rotas e cobertura) | 🟡 Parcial | P2 | H4 | Análise de cobertura em `/coverage`: distância geodesica ao ponto mais próximo por tipo (escolas, farmácias, abrigos, marcos, saúde, bombeiros); routing/isócronas continuam planeados |
+| Comparador temporal de ortofotomapas (swipe) | ✅ Disponível | P2 | H4 | Comparador no mapa staff: camada satélite sobreposta com opacidade deslizante sobre o mapa base |
+| Publicação WMS / WFS / OGC API Features | 🟡 Parcial | P2 | H4 | OGC API Features (Core) publicado sobre os conjuntos de dados abertos; WMS/WFS continuam planeados (requer sidecar de rendering) |
+| Modelos 3D / Gémeo Digital Urbano (CityGML / 3D Tiles) | 🟡 Parcial | P3 | H5 | Extrusão 3D no mapa staff de polígonos com propriedade `height`; CityGML/3D Tiles continuam planeados |
 
 ---
 

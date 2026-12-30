@@ -41,14 +41,14 @@ teste de integração (isolamento entre inquilinos). Ordem = Fases do roadmap.
 - [x] Meteorologia IPMA (avisos por distrito, proxy configurável, honesto se desligado)
 
 ## Lote 4 — Domínio 4 (geospatial)
-- [ ] `/map` público anónimo (camadas públicas: apoio, riscos, incidentes, eventos) + staff quando sessão
-- [ ] Mapa base configurável por município + alternância claro/satélite/topográfico + override DGT WMS/XYZ por perfil
-- [ ] UI de importação GeoJSON/CSV (converte no cliente p/ NDJSON existente) + preview; worker converte PT-TM06 (EPSG:3763) via PostGIS
-- [ ] Planta de localização imprimível a partir de avaliação territorial
-- [ ] Toponímia e números de polícia (registo + pesquisa pública + histórico)
-- [ ] Cadastro patrimonial de terrenos municipais
-- [ ] Análise de cobertura (distâncias a escolas/farmácias/UPs/hidrantes — tipos novos nos pontos de apoio)
-- [ ] Comparador temporal (swipe dois mapas base) + extrusão 3D toggles no mapa staff
+- [x] `/map` público anónimo (camadas públicas: apoio, riscos, incidentes, eventos) + staff quando sessão
+- [x] Mapa base configurável por município + alternância claro/satélite/topográfico + override DGT WMS/XYZ por perfil
+- [x] UI de importação GeoJSON/CSV (converte no cliente p/ NDJSON existente) + preview; worker converte PT-TM06 (EPSG:3763) via PostGIS
+- [x] Planta de localização imprimível a partir de avaliação territorial
+- [x] Toponímia e números de polícia (registo + pesquisa pública + histórico)
+- [x] Cadastro patrimonial de terrenos municipais
+- [x] Análise de cobertura (distâncias a escolas/farmácias/UPs/hidrantes — tipos novos nos pontos de apoio)
+- [x] Comparador temporal (swipe dois mapas base) + extrusão 3D toggles no mapa staff
 
 ## Lote 5 — Domínios 5+6 (mobilidade, ambiente)
 - [ ] GTFS estático: importação ZIP (stops/stop_times) + próximos horários públicos `/transport`; GTFS-RT por conector configurável
