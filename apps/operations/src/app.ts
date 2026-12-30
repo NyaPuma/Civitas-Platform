@@ -12,6 +12,8 @@ import type { OperationsConfig } from "./config.ts";
 import { registerIncidentRoutes } from "./routes/incidents.ts";
 import { registerPublicRoutes } from "./routes/public.ts";
 import { registerResourceRoutes } from "./routes/resources.ts";
+import { registerCivilProtectionRoutes } from "./routes/civil-protection.ts";
+import { createStorage, type Storage } from "@civitas/object-storage";
 
 export interface OperationsAppOptions {
   config: OperationsConfig;
@@ -78,8 +80,16 @@ export async function buildOperationsApp(
       },
     ],
   });
-  registerIncidentRoutes(app, { pool, verifyToken });
+  const storage: Storage | undefined = config.storage
+    ? createStorage(config.storage)
+    : undefined;
+  registerIncidentRoutes(app, { pool, verifyToken, storage });
   registerResourceRoutes(app, { pool, verifyToken });
+  registerCivilProtectionRoutes(app, {
+    pool,
+    verifyToken,
+    fieldEncryptionKeyBase64: config.fieldEncryptionKeyBase64 ?? "",
+  });
   registerPublicRoutes(app, {
     pool,
     resolveTenant: options.resolveTenant ?? createHostResolver(config.identityUrl),
@@ -89,6 +99,9 @@ export async function buildOperationsApp(
     publicReportSlaHours: config.publicReportSlaHours,
     publicTrackQuota,
     publicTrackGlobalQuota,
+    storage,
+    ipmaBaseUrl: config.ipmaBaseUrl ?? "",
+    maxPhotoBytes: config.maxPhotoBytes ?? 5_242_880,
   });
   return { app, pool, verifyToken };
 }

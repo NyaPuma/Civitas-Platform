@@ -8,7 +8,11 @@ import {
   type QuotaBackend,
   type QuotaResult,
 } from "@civitas/service-kit";
-import { publicReportRequestSchema } from "@civitas/contracts";
+import {
+  listParamsSchema,
+  publicReportRequestSchema,
+} from "@civitas/contracts";
+import type { Storage } from "@civitas/object-storage";
 import { requestHost, type HostTenant, type TenantResolver } from "@civitas/tenancy";
 import {
   createPublicReport,
@@ -16,6 +20,9 @@ import {
   getPublicTracking,
   listPublicIncidentPins,
 } from "../incidents.ts";
+import { listPublicRoadClosures } from "../civil-protection.ts";
+import { fetchIpmaWarnings } from "../weather.ts";
+import { attachReportPhoto } from "../photos.ts";
 
 export interface PublicRouteDeps {
   pool: Pool;
@@ -32,6 +39,12 @@ export interface PublicRouteDeps {
   publicTrackQuota: QuotaBackend;
   /** Anonymous tracking lookups per tenant across all IPs. */
   publicTrackGlobalQuota: QuotaBackend;
+  /** Object storage for report photos; undefined disables uploads (503). */
+  storage?: Storage;
+  /** IPMA base URL for the weather warnings proxy. */
+  ipmaBaseUrl?: string;
+  /** Max photo bytes accepted from citizens. */
+  maxPhotoBytes?: number;
 }
 
 const trackingQuerySchema = z.object({
@@ -89,6 +102,24 @@ export function registerPublicRoutes(
   app: FastifyInstance,
   deps: PublicRouteDeps,
 ): void {
+  // Citizen photos arrive as raw image bytes (already EXIF-stripped by the
+  // browser canvas). Register a buffer parser for image uploads only.
+  app.addContentTypeParser(
+    "image/jpeg",
+    { parseAs: "buffer", bodyLimit: 6_000_000 },
+    (_request, body, done) => done(null, body),
+  );
+  app.addContentTypeParser(
+    "image/png",
+    { parseAs: "buffer", bodyLimit: 6_000_000 },
+    (_request, body, done) => done(null, body),
+  );
+  app.addContentTypeParser(
+    "image/webp",
+    { parseAs: "buffer", bodyLimit: 6_000_000 },
+    (_request, body, done) => done(null, body),
+  );
+
   app.get("/public-incidents", async (request, reply) => {
     const tenant = await requireTenant(request, deps);
     const items = await listPublicIncidentPins(deps.pool, tenant.tenantId);
@@ -96,6 +127,48 @@ export function registerPublicRoutes(
       .code(200)
       .header("cache-control", "public, max-age=30")
       .send({ items });
+  });
+
+  app.get("/public/road-closures", async (request, reply) => {
+    const tenant = await requireTenant(request, deps);
+    const params = listParamsSchema.parse(request.query);
+    const result = await listPublicRoadClosures(deps.pool, tenant.tenantId, params);
+    return reply
+      .code(200)
+      .header("cache-control", "public, max-age=30")
+      .send({ tenantName: tenant.name ?? tenant.slug ?? "", ...result });
+  });
+
+  app.get("/public/weather/warnings", async (request, reply) => {
+    await requireTenant(request, deps);
+    const area = z
+      .object({ area: z.string().trim().min(1).max(20).optional() })
+      .parse(request.query);
+    const warnings = await fetchIpmaWarnings(deps.ipmaBaseUrl ?? "", area.area);
+    return reply
+      .code(200)
+      .header("cache-control", "public, max-age=300")
+      .send({ items: warnings });
+  });
+
+  app.post("/public/reports/:code/photos", async (request, reply) => {
+    const tenant = await requireTenant(request, deps);
+    const { code } = z
+      .object({ code: z.string().trim().min(1).max(100) })
+      .parse(request.params);
+    const contentType = request.headers["content-type"]?.split(";")[0]?.trim() ?? "";
+    const body = request.body as Buffer;
+    if (!Buffer.isBuffer(body)) throw new NotFoundError("Report not found");
+    const photo = await attachReportPhoto(
+      deps.pool,
+      deps.storage,
+      tenant.tenantId,
+      code,
+      body,
+      contentType,
+      deps.maxPhotoBytes ?? 5_242_880,
+    );
+    return reply.code(201).header("cache-control", "no-store").send(photo);
   });
 
   app.get("/public/incidents/track", async (request, reply) => {

@@ -3,12 +3,14 @@ import { z } from "zod";
 import type { Pool } from "@civitas/db";
 import type { TokenVerifier } from "@civitas/service-kit";
 import { requirePrincipal } from "@civitas/service-kit";
+import type { Storage } from "@civitas/object-storage";
 import {
   assignResourceRequestSchema,
   createIncidentRequestSchema,
   listIncidentsQuerySchema,
   updateIncidentRequestSchema,
 } from "@civitas/contracts";
+import { listIncidentPhotos } from "../photos.ts";
 import {
   assignResource,
   createIncident,
@@ -32,6 +34,7 @@ const removeAssignmentQuerySchema = z.object({
 export interface IncidentRouteDeps {
   pool: Pool;
   verifyToken: TokenVerifier;
+  storage?: Storage;
 }
 
 export function registerIncidentRoutes(
@@ -160,5 +163,16 @@ export function registerIncidentRoutes(
       body,
     );
     return reply.code(200).send(incident);
+  });
+
+  app.get("/incidents/:id/photos", async (request, reply) => {
+    const context = await requirePrincipal(
+      request,
+      deps.verifyToken,
+      "incidents:read",
+    );
+    const { id } = idParamsSchema.parse(request.params);
+    const items = await listIncidentPhotos(deps.pool, deps.storage, context, id);
+    return reply.code(200).header("cache-control", "no-store").send({ items });
   });
 }

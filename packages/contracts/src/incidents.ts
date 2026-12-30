@@ -178,6 +178,10 @@ export const listIncidentsQuerySchema = z.object({
   limit: z.coerce.number().int().min(1).max(100).default(20),
   cursor: z.string().max(300).optional(),
   updatedSince: z.string().datetime().optional(),
+  status: z.enum(INCIDENT_STATUSES).optional(),
+  type: z.enum(INCIDENT_TYPES).optional(),
+  severity: z.enum(INCIDENT_SEVERITIES).optional(),
+  q: z.string().trim().min(1).max(200).optional(),
 });
 export type ListIncidentsQuery = z.infer<typeof listIncidentsQuerySchema>;
 

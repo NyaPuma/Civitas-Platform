@@ -22,6 +22,15 @@ const KIND_ORDER = [
   "health_facility",
   "fire_station",
   "police_station",
+  "eco_point",
+  "parking",
+  "ev_charging",
+  "bike_station",
+  "pharmacy",
+  "school",
+  "hydrant",
+  "climate_refuge",
+  "tourist_poi",
   "other",
 ];
 
@@ -92,8 +101,23 @@ export default async function SupportPointsPage() {
                                   : "none",
                             })}
                           </span>
+                          {point.kind === "shelter" || point.fillLevelPercent !== null ? (
+                            <span>
+                              {t("supportPoints.occupancy", {
+                                occupied: formatNumber(locale, point.occupiedCount),
+                                capacity:
+                                  point.capacity !== null
+                                    ? formatNumber(locale, point.capacity)
+                                    : "—",
+                              })}
+                              {point.allowsAnimals ? ` · ${t("supportPoints.animalsAllowed")}` : ""}
+                              {point.fillLevelPercent !== null
+                                ? ` · ${t("supportPoints.fillLevel", { percent: formatNumber(locale, point.fillLevelPercent) })}`
+                                : ""}
+                            </span>
+                          ) : null}
                           <span>
-                            {point.lat.toFixed(4)}, {point.lon.toFixed(4)}
+                            <bdi dir="ltr">{point.lat.toFixed(4)}, {point.lon.toFixed(4)}</bdi>
                           </span>
                         </>
                       }

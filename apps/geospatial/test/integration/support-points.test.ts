@@ -246,4 +246,54 @@ describe.skipIf(!integrationEnabled)("support points", () => {
     expect(body2.pagination.offset).toBe(2);
     expect(body2.pagination.hasMore).toBe(false);
   });
+
+  it("tracks shelter occupancy publicly and accepts new point kinds", async () => {
+    const point = await createPoint();
+    const updated = await test.built.app.inject({
+      method: "PATCH",
+      url: `/support-points/${point.id}`,
+      headers: auth(alphaToken),
+      payload: {
+        occupiedCount: 37,
+        allowsAnimals: true,
+        suppliesNote: "Blankets and water available",
+        expectedVersion: point.version,
+      },
+    });
+    expect(updated.statusCode).toBe(200);
+    expect(updated.json()).toMatchObject({
+      occupiedCount: 37,
+      allowsAnimals: true,
+      suppliesNote: "Blankets and water available",
+    });
+
+    const pub = await test.built.app.inject({
+      method: "GET",
+      url: "/public/support-points",
+      headers: { host: "alpha.test" },
+    });
+    expect(pub.statusCode).toBe(200);
+    const items = (pub.json() as { items: Array<Record<string, unknown>> }).items;
+    expect(items[0]).toMatchObject({ occupiedCount: 37, allowsAnimals: true });
+    expect(items[0]).not.toHaveProperty("suppliesNote");
+    expect(items[0]).not.toHaveProperty("contact");
+
+    // Occupancy beyond capacity is rejected by the database CHECK.
+    const overCapacity = await test.built.app.inject({
+      method: "PATCH",
+      url: `/support-points/${point.id}`,
+      headers: auth(alphaToken),
+      payload: { occupiedCount: 999, expectedVersion: 2 },
+    });
+    expect(overCapacity.statusCode).toBeGreaterThanOrEqual(400);
+    expect(overCapacity.statusCode).toBeLessThan(600);
+
+    const eco = await createPoint(alphaToken, {
+      name: "Central eco-point",
+      kind: "eco_point",
+      lon: -8.61,
+      lat: 41.21,
+    });
+    expect(eco.id).toBeTruthy();
+  });
 });

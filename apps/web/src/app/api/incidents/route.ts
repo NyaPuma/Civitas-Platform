@@ -16,10 +16,11 @@ function unauthorized(): NextResponse {
   );
 }
 
-export async function GET(): Promise<NextResponse> {
+export async function GET(request: Request): Promise<NextResponse> {
   const token = await accessToken();
   if (!token) return unauthorized();
-  return upstreamJson(`${operationsUrl()}/incidents?limit=50`, {
+  const search = new URL(request.url).search;
+  return upstreamJson(`${operationsUrl()}/incidents${search || "?limit=50"}`, {
     headers: { authorization: `Bearer ${token}` },
   });
 }

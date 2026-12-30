@@ -5,12 +5,14 @@ import { requirePrincipal, type TokenVerifier } from "@civitas/service-kit";
 import {
   createResourceRequestSchema,
   listResourcesQuerySchema,
+  updateResourceLocationRequestSchema,
   updateResourceRequestSchema,
 } from "@civitas/contracts";
 import {
   createResource,
   listResources,
   updateResource,
+  updateResourceLocation,
 } from "../resources.ts";
 
 const idParamsSchema = z.object({ id: z.string().uuid() });
@@ -63,6 +65,18 @@ export function registerResourceRoutes(
       id,
       body,
     );
+    return reply.code(200).send(resource);
+  });
+
+  app.post("/resources/:id/location", async (request, reply) => {
+    const context = await requirePrincipal(
+      request,
+      deps.verifyToken,
+      "resources:write",
+    );
+    const { id } = idParamsSchema.parse(request.params);
+    const body = updateResourceLocationRequestSchema.parse(request.body);
+    const resource = await updateResourceLocation(deps.pool, context, id, body);
     return reply.code(200).send(resource);
   });
 }

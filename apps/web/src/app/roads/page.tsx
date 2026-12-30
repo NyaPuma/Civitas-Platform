@@ -1,7 +1,13 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import type { LocaleCode } from "@civitas/contracts";
-import { PublicIncidentRecords } from "@/components/public-incident-records";
-import { fetchPublicIncidentPins } from "@/lib/public-incidents";
+import { DegradedNote } from "@/components/degraded-note";
+import { RoadClosuresBoard } from "@/components/road-closures-board";
+import { formatDateTime } from "@/lib/format";
+import {
+  fetchPublicRoadClosures,
+  fetchStaffRoadClosures,
+} from "@/lib/operations";
+import { getAccessToken, getSession } from "@/lib/session";
 import { resolveTenant } from "@/lib/tenant";
 
 export const dynamic = "force-dynamic";
@@ -20,25 +26,51 @@ export default async function RoadsPage() {
       </main>
     );
   }
-  const pins = await fetchPublicIncidentPins();
+  const session = await getSession();
+  const token = await getAccessToken();
+  const canWrite = Boolean(session?.permissions.includes("incidents:write"));
+  const [publicClosures, staffClosures] = await Promise.all([
+    fetchPublicRoadClosures(),
+    session && token && canWrite
+      ? fetchStaffRoadClosures(token)
+      : Promise.resolve({ items: [], degraded: false }),
+  ]);
   return (
-    <PublicIncidentRecords
-      t={t}
-      locale={locale}
-      tenantName={tenant.name}
-      pins={pins?.filter((pin) => pin.type === "road_closure") ?? null}
-      showPlace
-      copy={{
-        title: t("roads.title"),
-        body: t("roads.body"),
-        empty: t("roads.empty"),
-        mapLink: t("roads.mapLink"),
-        railLabel: t("roads.railLabel"),
-        listed: t("roads.listed"),
-        loadFailed: t("liveMap.loadFailed"),
-        issuingAuthority: t("portal.issuingAuthority"),
-        updatedAt: (date) => t("liveMap.updatedAt", { date }),
-      }}
-    />
+    <main id="main-content" tabIndex={-1} className="shell">
+      <header className="edition-head">
+        <p className="eyebrow">{tenant.name}</p>
+        <h1>{t("roads.title")}</h1>
+        <p>{t("roads.body")}</p>
+      </header>
+      <section className="card">
+        {publicClosures.degraded ? <DegradedNote /> : null}
+        {publicClosures.items.length === 0 ? (
+          <p>{t("roads.empty")}</p>
+        ) : (
+          <ul className="record-list">
+            {publicClosures.items.map((closure) => (
+              <li key={closure.id}>
+                <strong>{closure.title}</strong> — {closure.streetLabel} ({closure.reason})
+                <p>
+                  {formatDateTime(locale, new Date(closure.startsAt))} →{" "}
+                  {formatDateTime(locale, new Date(closure.endsAt))}
+                </p>
+                {closure.detourText ? <p>{closure.detourText}</p> : null}
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+      {session && token && canWrite ? (
+        <section className="card">
+          <h2>{t("protection.closureTitle")}</h2>
+          {staffClosures.degraded ? <DegradedNote /> : null}
+          <RoadClosuresBoard
+            initialClosures={staffClosures.items}
+            canWrite={canWrite}
+          />
+        </section>
+      ) : null}
+    </main>
   );
 }

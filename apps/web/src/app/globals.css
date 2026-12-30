@@ -2135,3 +2135,20 @@ body:has(.login-page) .masthead-signin {
   a { color: #000 !important; text-decoration: none !important; }
   img, video, canvas, svg.maplibre-canvas-container { display: none !important; }
 }
+
+.kanban {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.data-table th,
+.data-table td {
+  border-bottom: 1px solid var(--border, #ddd);
+  padding: 0.4rem 0.5rem;
+  text-align: left;
+  vertical-align: top;
+}

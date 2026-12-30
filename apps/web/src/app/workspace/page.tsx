@@ -6,6 +6,7 @@ import { CivicMarginRail } from "@/components/civic/civic-margin-rail";
 import { CivicSectionHeader } from "@/components/civic/civic-section-header";
 import { CivicSummaryStrip } from "@/components/civic/civic-summary-strip";
 import { LiveMap } from "@/components/live-map";
+import { IncidentExplorer } from "@/components/incident-explorer";
 import { OperationalFeed } from "@/components/operational-feed";
 import { basemapConfig, realtimePort } from "@/lib/env";
 import { formatNumber } from "@/lib/format";
@@ -122,12 +123,24 @@ export default async function WorkspacePage() {
             }
           />
           {token ? (
+            <>
+            <section className="card">
+              <CivicSectionHeader
+                title={t("protection.explorerTitle")}
+                description={t("protection.body")}
+              />
+              <IncidentExplorer
+                initialIncidents={incidents}
+                realtimePort={realtimePort()}
+              />
+            </section>
             <OperationalFeed
               initialIncidents={incidents.slice(0, FEED_LIMIT)}
               realtimePort={realtimePort()}
               canWrite={canWrite(session)}
               basemap={basemapConfig()}
             />
+            </>
           ) : (
             <p className="alert" role="alert">
               {t("errors.sessionExpired")}

@@ -40,6 +40,13 @@ export const resourceSchema = z.object({
   quantity: z.number().int().positive(),
   location: z.string().nullable(),
   notes: z.string().nullable(),
+  geometry: z
+    .object({
+      lon: z.number().finite().min(-180).max(180),
+      lat: z.number().finite().min(-90).max(90),
+    })
+    .nullable(),
+  locationUpdatedAt: z.string().nullable(),
   version: z.number().int().positive(),
   createdAt: z.string(),
   updatedAt: z.string(),
@@ -59,3 +66,11 @@ export const listResourcesResponseSchema = z.object({
   nextCursor: z.string().nullable(),
 });
 export type ListResourcesResponse = z.infer<typeof listResourcesResponseSchema>;
+
+export const updateResourceLocationRequestSchema = z.object({
+  lon: z.number().finite().min(-180).max(180),
+  lat: z.number().finite().min(-90).max(90),
+});
+export type UpdateResourceLocationRequest = z.infer<
+  typeof updateResourceLocationRequestSchema
+>;

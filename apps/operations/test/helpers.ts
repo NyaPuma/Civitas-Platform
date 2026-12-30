@@ -22,7 +22,9 @@ export async function resetOperationsTestDatabase(): Promise<void> {
   const client = new pg.Client({ connectionString: migrationUrl });
   await client.connect();
   try {
-    await client.query("TRUNCATE TABLE incidents, incident_history, incident_resources, resources, outbox");
+    await client.query(
+      "TRUNCATE TABLE incidents, incident_history, incident_resources, resources, outbox, operation_log_entries, emergency_plans, plan_checklist_items, shifts, stock_items, stock_movements, volunteers, vulnerable_contacts, road_closures, work_orders, incident_reports, incident_photos CASCADE",
+    );
   } finally {
     await client.end();
   }
@@ -41,6 +43,9 @@ export async function createOperationsTestApp(
     publicReportSlaHours?: number;
     publicTrackRateLimitPerMinute?: number;
     resolveTenant?: TenantResolver;
+    fieldEncryptionKeyBase64?: string;
+    ipmaBaseUrl?: string;
+    withStorage?: boolean;
   } = {},
 ): Promise<OperationsTestApp> {
   const keys = await createTestKeys();
@@ -60,6 +65,23 @@ export async function createOperationsTestApp(
       publicTrackRateLimitPerMinute:
         options.publicTrackRateLimitPerMinute ?? 30,
       redisUrl: process.env.REDIS_URL ?? "redis://127.0.0.1:6379",
+      fieldEncryptionKeyBase64:
+        options.fieldEncryptionKeyBase64 ??
+        Buffer.alloc(32, 9).toString("base64"),
+      ipmaBaseUrl: options.ipmaBaseUrl ?? "",
+      ...(options.withStorage && process.env.S3_ENDPOINT
+        ? {
+            storage: {
+              endpoint: process.env.S3_ENDPOINT,
+              publicEndpoint: process.env.S3_PUBLIC_ENDPOINT ?? process.env.S3_ENDPOINT,
+              region: process.env.S3_REGION ?? "us-east-1",
+              accessKeyId: process.env.S3_ACCESS_KEY_ID ?? "civitas",
+              secretAccessKey: process.env.S3_SECRET_ACCESS_KEY ?? "civitas_dev_only",
+              bucket: process.env.S3_BUCKET ?? "civitas-documents",
+              forcePathStyle: true,
+            },
+          }
+        : {}),
     },
     ...(options.resolveTenant ? { resolveTenant: options.resolveTenant } : {}),
     logLevel: "silent",

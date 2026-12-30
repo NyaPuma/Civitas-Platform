@@ -16,7 +16,8 @@ import type { TenantContext } from "@civitas/tenancy";
 import { ConflictError, NotFoundError } from "@civitas/service-kit";
 import { buildSupportPointEvent } from "./events.ts";
 
-const COLUMNS = `id, name, kind, address, contact, capacity, active,
+const COLUMNS = `id, name, kind, address, contact, capacity, occupied_count,
+                 allows_animals, supplies_note, fill_level_percent, active,
                  ST_X(geometry) AS lon, ST_Y(geometry) AS lat, version,
                  created_at, updated_at`;
 
@@ -27,6 +28,10 @@ interface SupportPointRow {
   address: string | null;
   contact: string | null;
   capacity: number | null;
+  occupied_count: number;
+  allows_animals: boolean;
+  supplies_note: string | null;
+  fill_level_percent: number | null;
   active: boolean;
   lon: number;
   lat: number;
@@ -43,6 +48,10 @@ function mapSupportPoint(row: SupportPointRow): SupportPoint {
     address: row.address,
     contact: row.contact,
     capacity: row.capacity,
+    occupiedCount: row.occupied_count,
+    allowsAnimals: row.allows_animals,
+    suppliesNote: row.supplies_note,
+    fillLevelPercent: row.fill_level_percent,
     active: row.active,
     lon: row.lon,
     lat: row.lat,
@@ -141,8 +150,12 @@ export async function updateSupportPoint(
     const result = await client.query<SupportPointRow>(
       `UPDATE support_points
        SET active = coalesce($3, active),
-           capacity = coalesce($4, capacity),
+           capacity = CASE WHEN $8::boolean THEN $4 ELSE capacity END,
            contact = CASE WHEN $5::boolean THEN $6 ELSE contact END,
+           occupied_count = coalesce($9, occupied_count),
+           allows_animals = coalesce($10, allows_animals),
+           supplies_note = CASE WHEN $11::boolean THEN $12 ELSE supplies_note END,
+           fill_level_percent = CASE WHEN $13::boolean THEN $14 ELSE fill_level_percent END,
            version = version + 1,
            updated_at = now()
        WHERE id = $1 AND tenant_id = $2 AND version = $7
@@ -155,6 +168,13 @@ export async function updateSupportPoint(
         input.contact !== undefined,
         input.contact ?? null,
         input.expectedVersion,
+        input.capacity !== undefined,
+        input.occupiedCount ?? null,
+        input.allowsAnimals ?? null,
+        input.suppliesNote !== undefined,
+        input.suppliesNote ?? null,
+        input.fillLevelPercent !== undefined,
+        input.fillLevelPercent ?? null,
       ],
     );
     const row = result.rows[0];
@@ -195,6 +215,9 @@ export async function listPublicSupportPoints(
           kind: PublicSupportPoint["kind"];
           address: string | null;
           capacity: number | null;
+          occupied_count: number;
+          allows_animals: boolean;
+          fill_level_percent: number | null;
           lon: number;
           lat: number;
         },
@@ -203,13 +226,26 @@ export async function listPublicSupportPoints(
         countSql: `SELECT COUNT(*)::text AS count FROM support_points
                    WHERE tenant_id = $1 AND active = true`,
         countParams: [tenantId],
-        dataSql: `SELECT id, name, kind, address, capacity,
+        dataSql: `SELECT id, name, kind, address, capacity, occupied_count,
+                         allows_animals, fill_level_percent,
                          ST_X(geometry) AS lon, ST_Y(geometry) AS lat
                   FROM support_points
                   WHERE tenant_id = $1 AND active = true
                   ORDER BY kind ASC, name ASC, id ASC`,
         dataParams: [tenantId],
         params,
+        mapRow: (row) => ({
+          id: row.id,
+          name: row.name,
+          kind: row.kind,
+          address: row.address,
+          capacity: row.capacity,
+          occupiedCount: row.occupied_count,
+          allowsAnimals: row.allows_animals,
+          fillLevelPercent: row.fill_level_percent,
+          lon: row.lon,
+          lat: row.lat,
+        }),
       }),
   );
 }

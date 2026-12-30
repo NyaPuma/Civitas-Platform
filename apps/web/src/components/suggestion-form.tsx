@@ -31,6 +31,58 @@ export function SuggestionForm({ basemap }: SuggestionFormProps) {
   const [pending, setPending] = useState(false);
   const [receipt, setReceipt] = useState<PublicReportResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [photo, setPhoto] = useState<File | null>(null);
+  const [photoStatus, setPhotoStatus] = useState<string | null>(null);
+  const [gpsError, setGpsError] = useState(false);
+
+  function useGps() {
+    setGpsError(false);
+    if (!navigator.geolocation) {
+      setGpsError(true);
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        setPoint({
+          lon: position.coords.longitude,
+          lat: position.coords.latitude,
+        });
+      },
+      () => setGpsError(true),
+      { enableHighAccuracy: true, timeout: 10_000 },
+    );
+  }
+
+  async function uploadPhoto(trackingCode: string, file: File): Promise<boolean> {
+    try {
+      // Re-encode through a canvas: this strips EXIF/metadata and bounds size.
+      const bitmap = await createImageBitmap(file);
+      const scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+      canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+      const context = canvas.getContext("2d");
+      if (!context) return false;
+      context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      bitmap.close();
+      const blob = await new Promise<Blob | null>((resolve) =>
+        canvas.toBlob(resolve, "image/jpeg", 0.85),
+      );
+      if (!blob) return false;
+      const response = await fetch(
+        `/api/public/reports/${encodeURIComponent(trackingCode)}/photos`,
+        {
+          method: "POST",
+          headers: { "content-type": "image/jpeg" },
+          body: blob,
+          signal: AbortSignal.timeout(15_000),
+        },
+      );
+      return response.ok;
+    } catch {
+      return false;
+    }
+  }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -64,6 +116,11 @@ export function SuggestionForm({ basemap }: SuggestionFormProps) {
         return;
       }
       setReceipt(parsed.data);
+      if (photo) {
+        const ok = await uploadPhoto(parsed.data.trackingCode, photo);
+        setPhotoStatus(ok ? t("suggest.photoDone") : t("suggest.photoFailed"));
+        setPhoto(null);
+      }
       setCategory("");
       setText("");
       setPoint(null);
@@ -83,6 +140,25 @@ export function SuggestionForm({ basemap }: SuggestionFormProps) {
         ariaLabel={t("suggest.mapLabel")}
         className="suggest-map"
       />
+      <div className="inline-form">
+        <button type="button" className="button-secondary" onClick={useGps}>
+          {t("suggest.gps")}
+        </button>
+        {gpsError ? (
+          <span role="alert">{t("suggest.gpsFailed")}</span>
+        ) : null}
+      </div>
+
+      <label className="field">
+        <span>{t("suggest.photo")}</span>
+        <input
+          type="file"
+          accept="image/*"
+          onChange={(event) => setPhoto(event.target.files?.[0] ?? null)}
+        />
+        <span className="muted">{t("suggest.photoHint")}</span>
+      </label>
+      {photoStatus ? <p role="status">{photoStatus}</p> : null}
 
       <label className="field">
         <span>{t("suggest.category")}</span>

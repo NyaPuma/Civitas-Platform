@@ -116,6 +116,37 @@ export function SupportPointBoard({
     }
   }
 
+  async function updateOccupancy(
+    event: React.FormEvent<HTMLFormElement>,
+    point: SupportPoint,
+  ) {
+    event.preventDefault();
+    setError(null);
+    const data = new FormData(event.currentTarget);
+    const response = await fetch(`/api/support-points/${point.id}`, {
+      method: "PATCH",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        occupiedCount: Number(data.get("occupiedCount") ?? point.occupiedCount),
+        allowsAnimals: data.get("allowsAnimals") === "on",
+        suppliesNote: String(data.get("suppliesNote") ?? "") || null,
+        fillLevelPercent:
+          String(data.get("fillLevelPercent") ?? "") === ""
+            ? null
+            : Number(data.get("fillLevelPercent")),
+        expectedVersion: point.version,
+      }),
+    });
+    if (!response.ok) {
+      const body = (await response.json().catch(() => null)) as {
+        error?: { message?: string };
+      } | null;
+      setError(body?.error?.message ?? t("supportPoints.updateFailed"));
+      return;
+    }
+    await refresh();
+  }
+
   async function toggleActive(point: SupportPoint) {
     setError(null);
     const response = await fetch(`/api/support-points/${point.id}`, {
@@ -221,8 +252,31 @@ export function SupportPointBoard({
               </div>
               <div className="resource-main">
                 <span className="muted">
-                  {point.lat.toFixed(4)}, {point.lon.toFixed(4)}
+                  <bdi dir="ltr">{point.lat.toFixed(4)}, {point.lon.toFixed(4)}</bdi>
                 </span>
+                {canWrite ? (
+                  <form onSubmit={(event) => void updateOccupancy(event, point)} className="inline-form">
+                    <label>
+                      {t("supportPoints.occupied")}
+                      <input name="occupiedCount" type="number" min={0} defaultValue={point.occupiedCount} />
+                    </label>
+                    <label>
+                      <input name="allowsAnimals" type="checkbox" defaultChecked={point.allowsAnimals} />
+                      {t("supportPoints.animalsAllowed")}
+                    </label>
+                    <label>
+                      {t("supportPoints.supplies")}
+                      <input name="suppliesNote" defaultValue={point.suppliesNote ?? ""} />
+                    </label>
+                    <label>
+                      {t("supportPoints.fill")}
+                      <input name="fillLevelPercent" type="number" min={0} max={100} defaultValue={point.fillLevelPercent ?? ""} />
+                    </label>
+                    <button type="submit" className="button-secondary">
+                      {t("actions.save")}
+                    </button>
+                  </form>
+                ) : null}
                 {canWrite ? (
                   <button
                     className="button ghost"

@@ -21,6 +21,7 @@ import type {
   IncidentSeverity,
   IncidentSource,
   IncidentStatus,
+  WorkOrderStatus,
   IncidentType,
   LayerCategory,
   Member,
@@ -140,6 +141,15 @@ export const supportPointKindLabels = {
   health_facility: "supportPoints.kindNames.healthFacility",
   fire_station: "supportPoints.kindNames.fireStation",
   police_station: "supportPoints.kindNames.policeStation",
+  eco_point: "supportPoints.kindNames.ecoPoint",
+  parking: "supportPoints.kindNames.parking",
+  ev_charging: "supportPoints.kindNames.evCharging",
+  bike_station: "supportPoints.kindNames.bikeStation",
+  pharmacy: "supportPoints.kindNames.pharmacy",
+  school: "supportPoints.kindNames.school",
+  hydrant: "supportPoints.kindNames.hydrant",
+  climate_refuge: "supportPoints.kindNames.climateRefuge",
+  tourist_poi: "supportPoints.kindNames.touristPoi",
   other: "supportPoints.kindNames.other",
 } as const satisfies Record<SupportPointKind, string>;
 
@@ -369,7 +379,16 @@ export const platformTenantStatusLabels = {
   suspended: "platform.tenantStatuses.suspended",
 } as const satisfies Record<PlatformTenant["status"], string>;
 
+export const workOrderStatusLabels = {
+  open: "protection.woOpen",
+  scheduled: "protection.woScheduled",
+  in_progress: "protection.woInProgress",
+  completed: "protection.woCompleted",
+  cancelled: "protection.woCancelled",
+} as const satisfies Record<WorkOrderStatus, string>;
+
 export const domainLabels = {
+  workOrderStatus: workOrderStatusLabels,
   incidentType: incidentTypeLabels,
   incidentSeverity: incidentSeverityLabels,
   incidentStatus: incidentStatusLabels,

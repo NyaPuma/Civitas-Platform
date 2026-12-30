@@ -1,13 +1,28 @@
+import { headers } from "next/headers";
 import type {
+  EmergencyPlan,
   Incident,
+  IncidentAar,
   IncidentHistoryEntry,
   IncidentHistoryResponse,
+  IncidentPhoto,
   IncidentResourceAssignment,
   ListAssignmentsResponse,
+  ListEmergencyPlansResponse,
   ListIncidentsResponse,
+  ListPublicRoadClosuresResponse,
   ListResourcesResponse,
+  OperationLogEntry,
   Resource,
+  RoadClosure,
+  Shift,
+  StockItem,
+  Volunteer,
+  VulnerableContact,
+  WorkOrder,
 } from "@civitas/contracts";
+
+export type DegradedList<T> = { items: T[]; degraded: boolean };
 import { operationsUrl } from "./env.ts";
 import { collectPages, PAGE_LIMIT } from "./paging.ts";
 
@@ -108,5 +123,177 @@ export async function fetchAssignments(
     return ((await response.json()) as ListAssignmentsResponse).items;
   } catch {
     return [];
+  }
+}
+
+async function staffGet<T>(
+  accessToken: string,
+  path: string,
+): Promise<DegradedList<T>> {
+  try {
+    const response = await fetch(`${operationsUrl()}${path}`, {
+      headers: { authorization: `Bearer ${accessToken}` },
+      cache: "no-store",
+      signal: AbortSignal.timeout(5_000),
+    });
+    if (!response.ok) return { items: [], degraded: true };
+    const body = (await response.json()) as { items: T[] };
+    return { items: body.items ?? [], degraded: false };
+  } catch {
+    return { items: [], degraded: true };
+  }
+}
+
+async function publicHost(): Promise<string> {
+  const requestHeaders = await headers();
+  return (
+    requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? ""
+  );
+}
+
+export function fetchOperationLog(
+  accessToken: string,
+): Promise<DegradedList<OperationLogEntry>> {
+  return staffGet(accessToken, "/protection/log?limit=100");
+}
+
+export async function fetchEmergencyPlans(
+  accessToken: string,
+): Promise<DegradedList<EmergencyPlan>> {
+  try {
+    const response = await fetch(`${operationsUrl()}/protection/plans`, {
+      headers: { authorization: `Bearer ${accessToken}` },
+      cache: "no-store",
+      signal: AbortSignal.timeout(5_000),
+    });
+    if (!response.ok) return { items: [], degraded: true };
+    const body = (await response.json()) as ListEmergencyPlansResponse;
+    return { items: body.items ?? [], degraded: false };
+  } catch {
+    return { items: [], degraded: true };
+  }
+}
+
+export function fetchShifts(
+  accessToken: string,
+): Promise<DegradedList<Shift>> {
+  return staffGet(accessToken, "/protection/shifts?limit=100");
+}
+
+export function fetchVolunteers(
+  accessToken: string,
+): Promise<DegradedList<Volunteer>> {
+  return staffGet(accessToken, "/protection/volunteers?limit=100");
+}
+
+export function fetchStockItems(
+  accessToken: string,
+): Promise<DegradedList<StockItem>> {
+  return staffGet(accessToken, "/protection/stock/items?limit=100");
+}
+
+export function fetchVulnerableContacts(
+  accessToken: string,
+): Promise<DegradedList<VulnerableContact>> {
+  return staffGet(accessToken, "/protection/vulnerable?limit=100");
+}
+
+export function fetchStaffRoadClosures(
+  accessToken: string,
+): Promise<DegradedList<RoadClosure>> {
+  return staffGet(accessToken, "/protection/road-closures?limit=100");
+}
+
+export function fetchWorkOrders(
+  accessToken: string,
+): Promise<DegradedList<WorkOrder>> {
+  return staffGet(accessToken, "/work-orders?limit=100");
+}
+
+export async function fetchPublicRoadClosures(): Promise<
+  ListPublicRoadClosuresResponse & { degraded?: boolean }
+> {
+  try {
+    const response = await fetch(`${operationsUrl()}/public/road-closures`, {
+      headers: { "x-forwarded-host": await publicHost() },
+      cache: "no-store",
+      signal: AbortSignal.timeout(2_000),
+    });
+    if (!response.ok) return { tenantName: "", items: [], degraded: true };
+    return (await response.json()) as ListPublicRoadClosuresResponse;
+  } catch {
+    return { tenantName: "", items: [], degraded: true };
+  }
+}
+
+export async function fetchIncidentAar(
+  accessToken: string,
+  incidentId: string,
+): Promise<IncidentAar | null> {
+  try {
+    const response = await fetch(
+      `${operationsUrl()}/incidents/${incidentId}/aar`,
+      {
+        headers: { authorization: `Bearer ${accessToken}` },
+        cache: "no-store",
+        signal: AbortSignal.timeout(2_000),
+      },
+    );
+    if (!response.ok) return null;
+    return (await response.json()) as IncidentAar;
+  } catch {
+    return null;
+  }
+}
+
+export async function fetchIncidentPhotos(
+  accessToken: string,
+  incidentId: string,
+): Promise<IncidentPhoto[]> {
+  try {
+    const response = await fetch(
+      `${operationsUrl()}/incidents/${incidentId}/photos`,
+      {
+        headers: { authorization: `Bearer ${accessToken}` },
+        cache: "no-store",
+        signal: AbortSignal.timeout(2_000),
+      },
+    );
+    if (!response.ok) return [];
+    return ((await response.json()) as { items: IncidentPhoto[] }).items;
+  } catch {
+    return [];
+  }
+}
+
+export interface WeatherWarning {
+  idAreaAviso: string;
+  idRegiao: number;
+  awarenessTypeName: string;
+  awarenessLevelName: string;
+  startTime: string;
+  endTime: string;
+  text: string;
+}
+
+export async function fetchWeatherWarnings(area?: string): Promise<{
+  items: WeatherWarning[];
+  degraded: boolean;
+}> {
+  try {
+    const qs = area ? `?area=${encodeURIComponent(area)}` : "";
+    const response = await fetch(
+      `${operationsUrl()}/public/weather/warnings${qs}`,
+      {
+        headers: { "x-forwarded-host": await publicHost() },
+        cache: "no-store",
+        signal: AbortSignal.timeout(5_000),
+      },
+    );
+    if (!response.ok) return { items: [], degraded: true };
+    const body = (await response.json()) as { items: WeatherWarning[] };
+    return { items: body.items ?? [], degraded: false };
+  } catch {
+    return { items: [], degraded: true };
   }
 }

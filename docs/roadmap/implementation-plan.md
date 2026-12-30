@@ -29,16 +29,16 @@ teste de integração (isolamento entre inquilinos). Ordem = Fases do roadmap.
 - [x] OAuth2 client_credentials para API pública (clientes em identity, JWT assinado com a mesma chave)
 
 ## Lote 3 — Domínio 3 + 311 (operations/geospatial)
-- [ ] Filtros/pesquisa/ordenação de incidentes (API) + controlos UI + vista Kanban/Tabela
-- [ ] GPS no formulário 311 + fotos (upload assinado, EXIF removido no cliente por re-encode)
-- [ ] Diário de operações + exportação CSV; Planos de Emergência + checklists + ativação
-- [ ] Sala de crise (wallboard) `/crisis`; Alertas CAP 1.2 (XML)
-- [ ] Turnos/escalas; Abrigos: ocupação/vagas em tempo real
-- [ ] Stock/logística humanitária + movimentos; Voluntariado PC
-- [ ] Relatório pós-incidente (linha temporal + tempos médios + lições, imprimível)
-- [ ] Contactos vulneráveis (permissão restrita, notas encriptadas, consentimento)
-- [ ] Localização GPS de meios (staff) + cortes de estrada dedicados (`/roads`)
-- [ ] Meteorologia IPMA (avisos por distrito, proxy configurável, honesto se desligado)
+- [x] Filtros/pesquisa/ordenação de incidentes (API) + controlos UI + vista Kanban/Tabela
+- [x] GPS no formulário 311 + fotos (upload assinado, EXIF removido no cliente por re-encode)
+- [x] Diário de operações + exportação CSV; Planos de Emergência + checklists + ativação
+- [x] Sala de crise (wallboard) `/crisis`; Alertas CAP 1.2 (XML)
+- [x] Turnos/escalas; Abrigos: ocupação/vagas em tempo real
+- [x] Stock/logística humanitária + movimentos; Voluntariado PC
+- [x] Relatório pós-incidente (linha temporal + tempos médios + lições, imprimível)
+- [x] Contactos vulneráveis (permissão restrita, notas encriptadas, consentimento)
+- [x] Localização GPS de meios (staff) + cortes de estrada dedicados (`/roads`)
+- [x] Meteorologia IPMA (avisos por distrito, proxy configurável, honesto se desligado)
 
 ## Lote 4 — Domínio 4 (geospatial)
 - [ ] `/map` público anónimo (camadas públicas: apoio, riscos, incidentes, eventos) + staff quando sessão

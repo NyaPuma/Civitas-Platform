@@ -53,7 +53,7 @@ export function normalizeTrackingCode(input: string): string {
 const NORMALIZED_TRACKING_CODE_PATTERN = /^[0-9A-HJKMNP-TV-Z]{16}$/;
 
 /** Convert a normalized citizen input back to the stored grouped format. */
-function canonicalTrackingCode(input: string): string | null {
+export function canonicalTrackingCodeFor(input: string): string | null {
   const normalized = normalizeTrackingCode(input);
   if (!NORMALIZED_TRACKING_CODE_PATTERN.test(normalized)) return null;
   return normalized.match(/.{4}/g)!.join("-");
@@ -120,22 +120,34 @@ export async function listIncidents(
     pool,
     { tenantId: context.tenantId, actorId: context.userId },
     async (client) => {
+      const filterValues: unknown[] = [
+        context.tenantId,
+        query.status ?? null,
+        query.type ?? null,
+        query.severity ?? null,
+        query.q ? `%${query.q}%` : null,
+      ];
+      const filterClause = `tenant_id = $1
+        AND ($2::text IS NULL OR status = $2)
+        AND ($3::text IS NULL OR type = $3)
+        AND ($4::text IS NULL OR severity = $4)
+        AND ($5::text IS NULL OR title ILIKE $5 OR description ILIKE $5)`;
       if (query.updatedSince) {
         const result = await client.query<IncidentRow>(
           `SELECT ${COLUMNS} FROM incidents
-           WHERE tenant_id = $1 AND updated_at > $2::timestamptz
+           WHERE ${filterClause} AND updated_at > $6::timestamptz
            ORDER BY updated_at ASC, id ASC
-           LIMIT $3`,
-          [context.tenantId, query.updatedSince, query.limit],
+           LIMIT $7`,
+          [...filterValues, query.updatedSince, query.limit],
         );
         return { items: result.rows.map(mapIncident), nextCursor: null };
       }
-      const values: unknown[] = [context.tenantId];
-      let where = "tenant_id = $1";
+      const values: unknown[] = [...filterValues];
+      let where = filterClause;
       if (query.cursor) {
         const cursor = decodeCursor(query.cursor);
         values.push(cursor.createdAt, cursor.id);
-        where += " AND (created_at, id) < ($2::timestamptz, $3::uuid)";
+        where += ` AND (created_at, id) < ($${values.length - 1}::timestamptz, $${values.length}::uuid)`;
       }
       values.push(query.limit + 1);
       const result = await client.query<IncidentRow>(
@@ -516,7 +528,7 @@ export async function getPublicTracking(
   tenantId: string,
   code: string,
 ): Promise<PublicIncidentTracking> {
-  const canonicalCode = canonicalTrackingCode(code);
+  const canonicalCode = canonicalTrackingCodeFor(code);
   if (!canonicalCode) throw new NotFoundError("Incident not found");
 
   return withTenantTransaction(

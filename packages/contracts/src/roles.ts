@@ -28,6 +28,7 @@ export const PERMISSIONS = [
   "risks:write",
   "territorial:read",
   "territorial:write",
+  "protection:sensitive",
   "admin:manage",
   ...PARTICIPATION_PERMISSIONS,
 ] as const;
@@ -53,6 +54,7 @@ const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
     "risks:write",
     "territorial:read",
     "territorial:write",
+    "protection:sensitive",
     "admin:manage",
     ...PARTICIPATION_PERMISSIONS,
   ],

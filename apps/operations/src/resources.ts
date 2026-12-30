@@ -13,7 +13,9 @@ import { decodeCursor, encodeCursor } from "@civitas/service-kit";
 import { buildResourceEvent } from "./events.ts";
 
 const RESOURCE_COLUMNS = `id, name, kind, category, status, quantity, location,
-                           notes, version, created_at, updated_at`;
+                           notes, ST_X(geometry) AS geometry_lon,
+                           ST_Y(geometry) AS geometry_lat, location_updated_at,
+                           version, created_at, updated_at`;
 
 interface ResourceRow {
   id: string;
@@ -24,6 +26,9 @@ interface ResourceRow {
   quantity: number;
   location: string | null;
   notes: string | null;
+  geometry_lon: number | null;
+  geometry_lat: number | null;
+  location_updated_at: Date | null;
   version: number;
   created_at: Date;
   updated_at: Date;
@@ -39,6 +44,11 @@ function mapResource(row: ResourceRow): Resource {
     quantity: row.quantity,
     location: row.location,
     notes: row.notes,
+    geometry:
+      row.geometry_lon !== null && row.geometry_lat !== null
+        ? { lon: row.geometry_lon, lat: row.geometry_lat }
+        : null,
+    locationUpdatedAt: row.location_updated_at?.toISOString() ?? null,
     version: row.version,
     createdAt: row.created_at.toISOString(),
     updatedAt: row.updated_at.toISOString(),
@@ -174,5 +184,26 @@ export async function updateResource(
       [context.tenantId, event.eventType, event],
     );
     return resource;
+  });
+}
+
+export async function updateResourceLocation(
+  pool: Pool,
+  context: TenantContext,
+  id: string,
+  input: { lon: number; lat: number },
+): Promise<Resource> {
+  return withTenantTransaction(pool, tenantScope(context), async (client) => {
+    const result = await client.query<ResourceRow>(
+      `UPDATE resources
+       SET geometry = ST_SetSRID(ST_MakePoint($3::float8, $4::float8), 4326),
+           location_updated_at = now(), version = version + 1, updated_at = now()
+       WHERE id = $1 AND tenant_id = $2
+       RETURNING ${RESOURCE_COLUMNS}`,
+      [id, context.tenantId, input.lon, input.lat],
+    );
+    const row = result.rows[0];
+    if (!row) throw new NotFoundError("Resource not found");
+    return mapResource(row);
   });
 }

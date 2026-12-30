@@ -7,6 +7,15 @@ export const SUPPORT_POINT_KINDS = [
   "health_facility",
   "fire_station",
   "police_station",
+  "eco_point",
+  "parking",
+  "ev_charging",
+  "bike_station",
+  "pharmacy",
+  "school",
+  "hydrant",
+  "climate_refuge",
+  "tourist_poi",
   "other",
 ] as const;
 export type SupportPointKind = (typeof SUPPORT_POINT_KINDS)[number];
@@ -26,8 +35,12 @@ export type CreateSupportPointRequest = z.infer<
 
 export const updateSupportPointRequestSchema = z.object({
   active: z.boolean().optional(),
-  capacity: z.number().int().min(0).max(1_000_000).optional(),
+  capacity: z.number().int().min(0).max(1_000_000).nullable().optional(),
   contact: z.string().trim().max(120).nullable().optional(),
+  occupiedCount: z.number().int().min(0).max(1_000_000).optional(),
+  allowsAnimals: z.boolean().optional(),
+  suppliesNote: z.string().trim().max(1000).nullable().optional(),
+  fillLevelPercent: z.number().int().min(0).max(100).nullable().optional(),
   expectedVersion: z.number().int().positive(),
 });
 export type UpdateSupportPointRequest = z.infer<
@@ -41,6 +54,10 @@ export const supportPointSchema = z.object({
   address: z.string().nullable(),
   contact: z.string().nullable(),
   capacity: z.number().int().nullable(),
+  occupiedCount: z.number().int(),
+  allowsAnimals: z.boolean(),
+  suppliesNote: z.string().nullable(),
+  fillLevelPercent: z.number().int().nullable(),
   active: z.boolean(),
   lon: z.number(),
   lat: z.number(),
@@ -65,6 +82,9 @@ export const publicSupportPointSchema = z.object({
   kind: z.enum(SUPPORT_POINT_KINDS),
   address: z.string().nullable(),
   capacity: z.number().int().nullable(),
+  occupiedCount: z.number().int(),
+  allowsAnimals: z.boolean(),
+  fillLevelPercent: z.number().int().nullable(),
   lon: z.number(),
   lat: z.number(),
 });

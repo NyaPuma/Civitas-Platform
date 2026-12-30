@@ -11,11 +11,14 @@ import { CivicStatusStamp } from "@/components/civic/civic-status-stamp";
 import { CivicTimeline } from "@/components/civic/civic-timeline";
 import { statusTone } from "@/lib/civic-status";
 import { formatDateTime } from "@/lib/format";
+import { WorkOrdersBoard } from "@/components/work-orders-board";
 import {
   fetchAssignments,
   fetchIncident,
   fetchIncidentHistory,
+  fetchIncidentPhotos,
   fetchResources,
+  fetchWorkOrders,
 } from "@/lib/operations";
 import { getAccessToken, getSession } from "@/lib/session";
 import { resolveTenant } from "@/lib/tenant";
@@ -52,6 +55,10 @@ export default async function IncidentPage({
   const history = await fetchIncidentHistory(token, id);
   const assignments = await fetchAssignments(token, id);
   const resources = await fetchResources(token);
+  const [photos, workOrders] = await Promise.all([
+    fetchIncidentPhotos(token, id),
+    fetchWorkOrders(token),
+  ]);
 
   const reference = `INC-${incident.id.slice(0, 8).toUpperCase()}`;
 
@@ -120,6 +127,37 @@ export default async function IncidentPage({
           />
 
           <h3>{t("incidents.history")}</h3>
+          {photos.length > 0 ? (
+            <section>
+              <h3>{t("suggest.photo")}</h3>
+              <ul className="record-list">
+                {photos.map((photo) => (
+                  <li key={photo.id}>
+                    {photo.downloadUrl ? (
+                      <a href={photo.downloadUrl} target="_blank" rel="noreferrer">
+                        {photo.contentType} · {photo.sizeBytes} B
+                      </a>
+                    ) : (
+                      <span>{photo.contentType} · {photo.sizeBytes} B</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+          <p>
+            <Link href={`/incidents/${id}/report`}>
+              {t("protection.aarOpen")}
+            </Link>
+          </p>
+          <section>
+            <h3>{t("protection.woTitle")}</h3>
+            <WorkOrdersBoard
+              initialOrders={workOrders.items}
+              canWrite={session.permissions.includes("incidents:write")}
+              incidentId={id}
+            />
+          </section>
           <CivicTimeline
             label={t("incidents.history")}
             entries={history.map((entry) => ({
