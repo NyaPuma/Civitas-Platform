@@ -82,15 +82,15 @@ Backend/API entregue (operations + geospatial); UI web dedicada por domínio con
 - [ ] Restante: agregados de orçamento/subsídios/RH no portal e formulário de comentários embebido em documentos
 
 ## Lote 7 — Domínio 2 (Balcão do Cidadão) (operations)
-- [ ] Balcão Único: definições de formulário versionadas por serviço, submissão pública, rascunho por código+token, anexos assinados, comprovativo imprimível
-- [ ] Caixa bidirecional: mensagens cidadão↔staff por pedido, pedido de elementos c/ prazo
-- [ ] Procuração/representação (campos + declaração)
-- [ ] Agendamentos: slots por balcão, marcação pública c/ código, check-in staff
-- [ ] Pagamentos: referências MB (entidade+ref c/ check), estado público, callback HMAC (PPAP-style), faturas/taxas
-- [ ] Reclamações/sugestões/elogios: módulo c/ SLA e unidade orgânica + métricas
-- [ ] CSAT pós-fecho (311 e pedidos)
-- [ ] Contas de cidadão OIDC genéricas (identity, sessão separada, honesto se não configurado)
-- [ ] API Open311 v2 standard (discovery + requests)
+- [x] Balcão Único: definições de formulário versionadas por serviço, submissão pública, rascunho por código+token, anexos por referência, comprovativo por código/prazo (PDF dedicado pendente)
+- [x] Caixa bidirecional: mensagens cidadão↔staff por pedido, pedido de elementos c/ prazo
+- [x] Procuração/representação (campos + declaração)
+- [x] Agendamentos: slots por balcão, marcação pública c/ código, check-in staff (lembretes dependem do Lote 10)
+- [x] Pagamentos: referências MB (entidade+ref c/ check), estado público, callback HMAC, faturas/taxas via registo staff
+- [x] Reclamações/sugestões/elogios: módulo c/ SLA e unidade orgânica + métricas
+- [x] CSAT pós-fecho (311 e pedidos)
+- [ ] Contas de cidadão OIDC genéricas (identity): não implementado — tracking atual por código+credencial (email/PIN/token); sessão de cidadão separada fica para lote próprio com IdP real configurado
+- [x] API Open311 v2 standard (discovery + requests)
 
 ## Lote 8 — Domínio 8 (registos verticais)
 - [ ] Ação social: processos restritos encriptados, benefícios, encaminhamento

@@ -42,7 +42,7 @@ Transformar a Civitas numa **plataforma municipal multi-inquilino completa**, ca
 | Identidade visual por município (logo, cores, fonte) | ✅ Disponível | P0 | H1 | Com validação de contraste WCAG 2.2 AA |
 | Portal público com pesquisa unificada | ✅ Disponível | P0 | H1 | Página `/search` (avisos, eventos, notícias, empregos, documentos, serviços, pontos de apoio, riscos e FAQ) com correspondência insensível a acentos |
 | Banner global de alerta de proteção civil | ✅ Disponível | P0 | H1 | Banner global no layout a partir do aviso `danger` mais recente, com área afetada, orientações oficiais e timestamp de publicação |
-| Diretório de Serviços Municipais (A–Z) | 🟡 Parcial | P0 | H2 | Landing por secretaria + detalhes por município (requisitos, taxas, prazos, horários, href de submissão) editáveis por staff no registo do content; submissão transacional chega com o Balcão Único (Fase 2) |
+| Diretório de Serviços Municipais (A–Z) | 🟡 Parcial | P0 | H2 | Landing por secretaria + detalhes editáveis por staff; submissão transacional disponível no Balcão Único (`/balcao`) |
 | Agenda Cultural, Desportiva e Institucional | ✅ Disponível | P1 | H2 | Eventos com freguesia e acessibilidade, filtros públicos por tema/freguesia e exportação iCal (`/api/public/events.ics`) |
 | Notícias, Comunicados e Galeria de Imprensa | 🟡 Parcial | P1 | H2 | Fluxo editorial com rascunho, revisão, agendamento (`publishAt`) e arquivo; galeria/multimédia continua planeada |
 | Subscrição de alertas por freguesia/tema | 🟡 Parcial | P1 | H2 | Registo de subscrição por freguesia/tema com consentimento RGPD e cancelamento por token; envio multicanal chega com o lote de notificações (Domínio 10) |
@@ -58,19 +58,19 @@ Transformar a Civitas numa **plataforma municipal multi-inquilino completa**, ca
 
 | Capacidade | Estado | Prioridade | Horizonte | Descrição |
 |---|---|---|---|---|
-| Reporte de anomalias na via pública (311) | ✅ Disponível | P0 | H2 | Submissão anónima com pin (`/suggest`), código de acompanhamento, SLA configurável, deduplicação e timeline pública; fotos ficam no item seguinte |
-| Geolocalização e fotos no reporte | ✅ Disponível | P0 | H2 | Pin no mapa + botão GPS do dispositivo; fotos anexadas por código de acompanhamento com re-codificação no navegador (remove EXIF), guardadas em object storage e visíveis a staff com URL assinado |
+| Reporte de anomalias na via pública (311) | ✅ Disponível | P0 | H2 | Submissão anónima com pin (`/suggest`), código de acompanhamento, SLA configurável, deduplicação, timeline pública e fotos |
+| Geolocalização e fotos no reporte | ✅ Disponível | P0 | H2 | Pin/GPS no formulário e fotos com remoção de metadados EXIF no cliente (re-encode) |
 | Deduplicação espacial de reportes | ✅ Disponível | P1 | H2 | Agrupa reportes públicos da mesma categoria a ≤100 m e ≤30 dias, soma o contador e mantém o código partilhado; deduplicação best-effort |
 | Acompanhamento público por código e mapa | 🟡 Parcial | P1 | H2 | Código e timeline anonimizada (submetido → aceite → resolvido) e mapa público após aceite existem; triagem/encaminhamento e notificações continuam planeados |
-| Balcão Único Digital (Requerimentos) | 📋 Planeado | P0 | H2 | Formulários dinâmicos versionados, rascunhos, anexos e comprovativo PDF |
+| Balcão Único Digital (Requerimentos) | 🟡 Parcial | P0 | H2 | Formulários dinâmicos versionados por serviço, rascunhos por código+token, anexos por referência a documentos e comprovativo por código/prazo; PDF dedicado planeado |
 | Autenticação de cidadão (Chave Móvel Digital / OIDC) | 🟡 Parcial | P0 | H2 | Provedor OIDC genérico activável (ex.: Autenticação.gov/CMD) já usado para votação verificada; contas/sessões de cidadão planeadas, separadas das de funcionários |
-| Agendamento de atendimento presencial e vídeo | 📋 Planeado | P1 | H2 | Marcações por balcão, fila virtual, check-in por QR e lembretes SMS/email |
-| Pagamentos municipais (MB / MB Way / Ref. / Cartão) | 📋 Planeado | P1 | H3 | Taxas de licenciamento, mercados, cemitérios, desporto e água |
-| Gestão de Reclamações, Sugestões e Elogios | 📋 Planeado | P1 | H2 | SLA legal, encaminhamento por unidade orgânica e métricas de resposta |
-| Sondagens e questionários de satisfação (CSAT) | 📋 Planeado | P2 | H3 | Inquérito automático pós-fecho de pedido ou atendimento |
-| Caixa de notificações e mensagens bidirecionais | 📋 Planeado | P1 | H2 | Pedido de elementos em falta com prazo e registo auditável |
-| Procuração e representação de empresas/entidades | 📋 Planeado | P2 | H3 | Submissão em nome de empresas, associações ou familiares |
-| Integração API Open311 v2 | 📋 Planeado | P2 | H3 | Interoperabilidade com apps móveis e parceiros cívicos |
+| Agendamento de atendimento presencial e vídeo | 🟡 Parcial | P1 | H2 | Marcações por balcão com slots, código de confirmação e check-in por staff; lembretes multicanal chegam com as notificações (Domínio 10) e vídeo não implementado |
+| Pagamentos municipais (MB / MB Way / Ref. / Cartão) | 🟡 Parcial | P1 | H3 | Referências estilo Multibanco com dígito de controlo, estado público e liquidação por callback HMAC; PSP real exige configuração do operador |
+| Gestão de Reclamações, Sugestões e Elogios | ✅ Disponível | P1 | H2 | Módulo com SLA, unidade orgânica, workflow de resposta e métricas por tipo/estado/unidade |
+| Sondagens e questionários de satisfação (CSAT) | ✅ Disponível | P2 | H3 | Avaliação 1–5 pós-fecho ligada a reportes 311 e requerimentos, com média por tipo para staff |
+| Caixa de notificações e mensagens bidirecionais | 🟡 Parcial | P1 | H2 | Mensagens cidadão↔staff por requerimento com pedido de elementos e prazo, acessíveis por código+email; envio por email/SMS depende do lote de notificações |
+| Procuração e representação de empresas/entidades | ✅ Disponível | P2 | H3 | Submissão em representação com representante, representado, relação e declaração aceite registadas no requerimento |
+| Integração API Open311 v2 | ✅ Disponível | P2 | H3 | Discovery `/.well-known/open311/v2`, serviços, criação e consulta de pedidos sobre os reportes 311 |
 
 ---
 
