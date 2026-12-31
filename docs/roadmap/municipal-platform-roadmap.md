@@ -1,6 +1,6 @@
 # Roadmap Extensivo da Plataforma Municipal Civitas
 
-Versão: 1.2 · Data: 2026-12-29 (Lote 1 do plano de implementação executado; estados reverificados contra o código)  
+Versão: 1.3 · Data: 2026-12-31 (Lotes 1–6 executados; estados reverificados contra o código)  
 Âmbito: Produto, UX/UI, Operações Municipais, Território, Dados Abertos, Interoperabilidade, Segurança, Infraestrutura e Mobile.
 
 > **Nota de rigor operacional:** as funcionalidades marcadas como **Disponível** correspondem a capacidades já implementadas no repositório Civitas. Todas as restantes estão marcadas como **Parcial** ou **Planeado** e não devem exibir dados fictícios como informação oficial.
@@ -126,14 +126,14 @@ Transformar a Civitas numa **plataforma municipal multi-inquilino completa**, ca
 | Capacidade | Estado | Prioridade | Horizonte | Descrição |
 |---|---|---|---|---|
 | Cortes de estrada e condicionamentos de trânsito | ✅ Disponível | P0 | H2 | Entidade dedicada com janela temporal, motivo, desvio e ponto no mapa; página pública `/roads` e registo staff; aviso automático por notice continua manual |
-| Transportes públicos (GTFS / GTFS-RT) | 📋 Planeado | P1 | H3 | Horários, paragens, posição em tempo real e alertas de perturbação |
-| Estacionamento municipal e zonas tarifadas | 📋 Planeado | P1 | H3 | Vagas em tempo real, dísticos de residente, parques e pagamentos |
-| Mobilidade suave (ciclovias, bike-sharing, pontos EV) | 📋 Planeado | P2 | H3 | Mapa de rede ciclável, carregadores elétricos e disponibilidade |
-| Transporte escolar e a pedido (zonas rurais) | 📋 Planeado | P2 | H4 | Rotas, reservas telefónicas/app e acessibilidade para mobilidade reduzida |
-| Gestão de obras na via pública (coordenação) | 📋 Planeado | P1 | H3 | Evitar reaberturas repetidas da mesma rua entre água, gás, telecom e câmara |
-| Ocupação de espaço público (esplanadas, feiras, andaimes) | 📋 Planeado | P1 | H3 | Pedidos online, plantas, licenças com QR para fiscalização e renovações |
-| Iluminação pública inteligente e semáforos | 📋 Planeado | P2 | H4 | Inventário de luminárias, reportes de avaria, consumo LED e regulação horária |
-| Acessibilidade urbana (barreiras, rampas, passadeiras) | 📋 Planeado | P1 | H3 | Mapa inclusivo de rotas acessíveis e plano de eliminação de barreiras |
+| Transportes públicos (GTFS / GTFS-RT) | 🟡 Parcial | P1 | H3 | Importação GTFS estático (paragens/horários) + próximos horários por API; GTFS-RT por conector configurável; UI web dedicada planeada |
+| Estacionamento municipal e zonas tarifadas | 🟡 Parcial | P1 | H3 | Pontos com vagas, zonas e vinhetas de residente registadas por staff; pagamentos ainda não ligados |
+| Mobilidade suave (ciclovias, bike-sharing, pontos EV) | 🟡 Parcial | P2 | H3 | Camada de ciclovias, estações e carregadores EV como pontos de apoio com disponibilidade (API) |
+| Transporte escolar e a pedido (zonas rurais) | 🟡 Parcial | P2 | H4 | Rotas registadas por staff; reservas chegam com o Balcão Único (Lote 7) |
+| Gestão de obras na via pública (coordenação) | 🟡 Parcial | P1 | H3 | Calendário de obras com deteção de sobreposição na mesma rua (API) |
+| Ocupação de espaço público (esplanadas, feiras, andaimes) | 🟡 Parcial | P1 | H3 | Licenças com código verificável; submissão online chega com o Balcão Único (Lote 7) |
+| Iluminação pública inteligente e semáforos | 🟡 Parcial | P2 | H4 | Inventário de luminárias/semáforos ligado a avarias 311 (API) |
+| Acessibilidade urbana (barreiras, rampas, passadeiras) | 🟡 Parcial | P1 | H3 | Registo de barreiras com localização e rotas acessíveis (API geospatial) |
 
 ---
 
@@ -141,17 +141,17 @@ Transformar a Civitas numa **plataforma municipal multi-inquilino completa**, ca
 
 | Capacidade | Estado | Prioridade | Horizonte | Descrição |
 |---|---|---|---|---|
-| Calendário de recolha de resíduos por rua/freguesia | 📋 Planeado | P0 | H2 | Indiferenciado, reciclagem, biorresíduos, monstros e alertas de alteração |
-| Mapa de ecopontos, oleões, pilhas e ecocentros | 📋 Planeado | P1 | H2 | Estado de enchimento (quando IoT disponível), morada e tipos aceites |
-| Pedido de recolha de monos / resíduos verdes | 📋 Planeado | P0 | H2 | Agendamento online, seleção de itens, foto opcional e janela horária |
-| Gestão de limpeza urbana e espaços verdes | 📋 Planeado | P1 | H3 | Planos de varredura, rega, podas, manutenção de parques e ordens de trabalho |
-| Bem-estar animal e adoção municipal (CRO) | 📋 Planeado | P1 | H3 | Animais disponíveis, perdidos/achados, esterilizações e marcações |
-| Monitorização de água, saneamento e cortes | 📋 Planeado | P1 | H3 | Avisos de interrupção, qualidade da água, leituras de contador e fugas |
-| Eficiência energética e comunidades de energia | 📋 Planeado | P2 | H4 | Consumos por edifício municipal, painéis solares, autoconsumo e CO₂ evitado |
-| Gestão florestal, faixas de combustível e queimadas | 📋 Planeado | P0 | H2 | Pedidos de queima/queimada, estado ICNF, cadastro de limpeza e alertas |
-| Sensores ambientais e qualidade do ar/ruído | 📋 Planeado | P2 | H4 | Estações IoT, séries temporais, limiares legais e publicação em dados abertos |
-| Biodiversidade, pragas e espécies invasoras | 📋 Planeado | P2 | H4 | Reportes cidadãos (ex.: vespa velutina), campanhas e monitorização costeira/fluvial |
-| Adaptação climática e ilhas de calor | 📋 Planeado | P3 | H5 | Mapas térmicos, refúgios climáticos e planeamento de arborização |
+| Calendário de recolha de resíduos por rua/freguesia | 🟡 Parcial | P0 | H2 | Calendário por zona/freguesia e tipo de resíduo com lista pública (API); UI dedicada planeada |
+| Mapa de ecopontos, oleões, pilhas e ecocentros | 🟡 Parcial | P1 | H2 | Ecopontos como pontos de apoio (`eco_point`) com nível de enchimento registado por staff |
+| Pedido de recolha de monos / resíduos verdes | 🟡 Parcial | P0 | H2 | Agendamento público com código de acompanhamento e janela horária (API); foto chega com anexos do Balcão |
+| Gestão de limpeza urbana e espaços verdes | 🟡 Parcial | P1 | H3 | Registo de planos/ordens de limpeza e espaços verdes por staff (API) |
+| Bem-estar animal e adoção municipal (CRO) | 🟡 Parcial | P1 | H3 | Animais para adoção e perdidos/achados com lista pública (API) |
+| Monitorização de água, saneamento e cortes | 🟡 Parcial | P1 | H3 | Cortes estruturados com área afetada, leituras públicas de qualidade da água; fugas via 311 |
+| Eficiência energética e comunidades de energia | 🟡 Parcial | P2 | H4 | Consumos por edifício e produção solar com CO₂ evitado calculados dos registos (API) |
+| Gestão florestal, faixas de combustível e queimadas | 🟡 Parcial | P0 | H2 | Pedidos de queima/queimada com estado (registo municipal; estado ICNF exige credenciais) |
+| Sensores ambientais e qualidade do ar/ruído | 🟡 Parcial | P2 | H4 | Sensores com ingestão por token, séries de leituras, limiares e resumo público |
+| Biodiversidade, pragas e espécies invasoras | 🟡 Parcial | P2 | H4 | Categoria dedicada de reporte 311 para pragas/invasoras com campanha registada por staff |
+| Adaptação climática e ilhas de calor | 🟡 Parcial | P3 | H5 | Pontos de refúgio climático (`climate_refuge`) nos pontos de apoio e riscos municipais |
 
 ---
 
@@ -160,16 +160,16 @@ Transformar a Civitas numa **plataforma municipal multi-inquilino completa**, ca
 | Capacidade | Estado | Prioridade | Horizonte | Descrição |
 |---|---|---|---|---|
 | Registo de auditoria interno | ✅ Disponível | P0 | H1 | Eventos persistidos e consultáveis por administradores |
-| Portal da Transparência Municipal | 📋 Planeado | P0 | H2 | Orçamento, execução, dívida, contratos públicos, subsídios e RH agregados |
+| Portal da Transparência Municipal | 🟡 Parcial | P0 | H2 | Página `/transparency` com contratos, indicadores e programa; orçamento/subsídios/RH agregados continuam por ligar |
 | Atas, Ordens do Dia e Deliberações (CM / AM) | ✅ Disponível | P0 | H2 | Reuniões, ordem do dia, moções com histórico de versões e registo oficial agregado de votação (sem chamada nominal por membro; vídeo continua planeado) |
 | Orçamento Participativo | ✅ Disponível | P1 | H3 | Ciclos, submissão anónima de propostas, validação técnica, alocação orçamental determinística e resultados publicados; votação activável com provedor OIDC de cidadão configurado pelo operador (+ registo de elegibilidade por NIF) — sem provedor configurado permanece desactivada e nenhuma votação legal é conduzida pelo produto |
-| Consultas Públicas e Debates | 📋 Planeado | P1 | H3 | Comentários associados a documentos/mapas (ex.: revisão do PDM) com moderação |
-| Portal de Dados Abertos (DCAT-AP / CKAN) | 📋 Planeado | P1 | H3 | Conjuntos de dados em CSV/JSON/GeoJSON, licença aberta, API e metadados |
-| Indicadores de Desempenho (KPIs / ODS ONU) | 📋 Planeado | P2 | H3 | Metas anuais, evolução trimestral e alinhamento com ODS / Plano Municipal |
-| Contratação Pública e Fornecedores | 📋 Planeado | P2 | H4 | Ligação ao portal BASE, concursos, adjudicações, prazos e execução contratual |
-| Canal de Denúncias (RGPC / Lei 93/2021) | 📋 Planeado | P1 | H3 | Submissão anónima/confidencial, encriptação ponta-a-ponta e prazos legais |
-| Carta de Compromissos e Execução de Programa | 📋 Planeado | P2 | H4 | Painel público de projetos municipais com georreferenciação e estado financeiro |
-| Integridade e Pedido de Acesso a Informação (LADA) | 📋 Planeado | P2 | H4 | Workflow com prazos legais de resposta e anonimização de dados pessoais |
+| Consultas Públicas e Debates | 🟡 Parcial | P1 | H3 | Comentários sobre documentos/propostas/planos com moderação por staff (API + gestão em `/transparency/manage`); formulário por documento planeado |
+| Portal de Dados Abertos (DCAT-AP / CKAN) | ✅ Disponível | P1 | H3 | Catálogo DCAT-AP com OGC API Features e exportações GeoJSON/JSON/CSV síncronas e assíncronas |
+| Indicadores de Desempenho (KPIs / ODS ONU) | ✅ Disponível | P2 | H3 | Indicadores com meta, objetivo ODS e valores registados por período, publicados no portal da transparência |
+| Contratação Pública e Fornecedores | 🟡 Parcial | P2 | H4 | Registo de contratos com estado/montante e ligação opcional ao BASE; sem colheita automática do portal BASE |
+| Canal de Denúncias (RGPC / Lei 93/2021) | ✅ Disponível | P1 | H3 | Submissão confidencial encriptada (AES-256-GCM) com código + PIN, prazo de resposta de 90 dias e fila restrita a `protection:sensitive` |
+| Carta de Compromissos e Execução de Programa | 🟡 Parcial | P2 | H4 | Projetos do programa com orçamento/executado, freguesia e coordenadas, publicados no portal; mapa público planeado |
+| Integridade e Pedido de Acesso a Informação (LADA) | ✅ Disponível | P2 | H4 | Pedidos com código de acompanhamento, prazo legal e workflow de resposta/extensão/recusa por staff |
 
 ---
 
@@ -254,7 +254,7 @@ Fontes oficiais consultadas: ARTE — Agência para a Reforma Tecnológica do Es
 | Dados abertos DCAT-AP com colheita para dados.gov.pt e data.europa.eu (incl. conjuntos de alto valor) | dados.gov.pt (udata) / Diretiva (UE) 2019/1024 | 📋 Planeado (Domínio 7) | Fase 6 |
 | IA responsável na AP (IA.gov): registo e governação de sistemas de IA municipais | ARTE (ia.gov.pt) | 📋 Planeado (Domínio 10) | Fase 6 |
 | Cibersegurança articulada com o CNCS e resposta a incidentes | ARTE/CNCS | 🟡 Parcial (auditoria interna; sem processo NIS2 documentado) | Fase 6 |
-| Declaração de acessibilidade e mecanismo de feedback (utilizadores com deficiência) | Prática ARTE (declaração pública) / requisitos UE de acessibilidade web | 📋 Planeado | Fase 6 |
+| Declaração de acessibilidade e mecanismo de feedback (utilizadores com deficiência) | Prática ARTE (declaração pública) / requisitos UE de acessibilidade web | ✅ Disponível (página `/accessibility` com formulário de feedback triado por staff) | Fase 6 |
 
 Notas de rigor: endpoints, scopes e credenciais de IdPs/gateways nacionais são sempre confirmados nos metadados oficiais do serviço à data da integração — nunca fixados no código. Nenhuma capacidade acima implica dados fictícios: sem ligação real configurada, a Civitas mostra o estado honesto (indisponível/planeado).
 

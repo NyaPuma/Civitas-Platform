@@ -51,32 +51,35 @@ teste de integração (isolamento entre inquilinos). Ordem = Fases do roadmap.
 - [x] Comparador temporal (swipe dois mapas base) + extrusão 3D toggles no mapa staff
 
 ## Lote 5 — Domínios 5+6 (mobilidade, ambiente)
-- [ ] GTFS estático: importação ZIP (stops/stop_times) + próximos horários públicos `/transport`; GTFS-RT por conector configurável
-- [ ] Estacionamento: vagas (pontos), zonas, vinhetas de residente (registo staff)
-- [ ] Mobilidade suave: ciclovias (camada), estações bike-sharing, carregadores EV (pontos c/ disponibilidade)
-- [ ] Transporte escolar/pedido: rotas registadas + reserva via Balcão
-- [ ] Obras na via pública: calendário multi-utility com deteção de sobreposição mesma rua
-- [ ] Ocupação de espaço público: licenças com código QR verificável publicamente
-- [ ] Iluminação: inventário de luminárias/semáforos ligado a avarias 311
-- [ ] Acessibilidade urbana: mapa de barreiras/rotas acessíveis
-- [ ] Resíduos: calendário por zona/freguesia + pedido de recolha de monos c/ código de acompanhamento
-- [ ] Ecopontos/oleões/ecocentros como pontos c/ tipo e nível de enchimento
-- [ ] Água: cortes estruturados (avisos c/ área), qualidade da água (leituras públicas), fugas = 311
-- [ ] CRO bem-estar animal: animais para adoção, perdidos/achados
-- [ ] Energia: consumos por edifício, solar, CO₂ evitado; sensores ar/ruído c/ ingestão por token e limiares
-- [ ] Floresta: pedidos de queima/queimada c/ estado; pragas/invasoras: categoria 311 dedicada
-- [ ] Adaptação climática: pontos de refúgio climático (tipo novo) + riscos
+Backend/API entregue (operations + geospatial); UI web dedicada por domínio continua pendente.
+- [x] GTFS estático: importação ZIP (stops/stop_times) + próximos horários públicos; GTFS-RT por conector configurável
+- [x] Estacionamento: vagas (pontos), zonas, vinhetas de residente (registo staff)
+- [x] Mobilidade suave: ciclovias (camada), estações bike-sharing, carregadores EV (pontos c/ disponibilidade)
+- [x] Transporte escolar/pedido: rotas registadas (reservas chegam com o Balcão, Lote 7)
+- [x] Obras na via pública: calendário multi-utility com deteção de sobreposição mesma rua
+- [x] Ocupação de espaço público: licenças com código verificável
+- [x] Iluminação: inventário de luminárias/semáforos ligado a avarias 311
+- [x] Acessibilidade urbana: mapa de barreiras/rotas acessíveis
+- [x] Resíduos: calendário por zona/freguesia + pedido de recolha de monos c/ código de acompanhamento
+- [x] Ecopontos/oleões/ecocentros como pontos c/ tipo e nível de enchimento
+- [x] Água: cortes estruturados (avisos c/ área), qualidade da água (leituras públicas), fugas = 311
+- [x] CRO bem-estar animal: animais para adoção, perdidos/achados
+- [x] Energia: consumos por edifício, solar, CO₂ evitado; sensores ar/ruído c/ ingestão por token e limiares
+- [x] Floresta: pedidos de queima/queimada c/ estado; pragas/invasoras: categoria 311 dedicada
+- [x] Adaptação climática: pontos de refúgio climático (tipo novo) + riscos
+- [ ] UI web dedicada (páginas públicas e boards) para os domínios 5+6
 
 ## Lote 6 — Domínio 7 (participation/content/operations)
-- [ ] Portal da Transparência `/transparency` (contratos, subsídios, orçamento/doc., KPIs, atas)
-- [ ] Contratos: registo staff + alertas de renovação + ligação BASE opcional
-- [ ] Consultas públicas: comentários c/ moderação sobre documentos/propostas/planos
-- [ ] KPI/ODS: indicadores + valores trimestrais públicos
-- [ ] Programa municipal: projetos com georreferência e execução financeira
-- [ ] Canal de denúncias RGPC: submissão confidencial encriptada, código + PIN, prazos legais, fila restrita
-- [ ] LADA: pedidos de acesso à informação com prazos e workflow staff
-- [ ] Dados abertos: formatos CSV/JSON nos exports (hoje GeoJSON)
-- [ ] Declaração de acessibilidade pública + formulário de feedback
+- [x] Portal da Transparência `/transparency` (contratos, KPIs, programa municipal)
+- [x] Contratos: registo staff + ligação BASE opcional (sem colheita automática)
+- [x] Consultas públicas: comentários c/ moderação sobre documentos/propostas/planos (API + gestão staff)
+- [x] KPI/ODS: indicadores + valores trimestrais públicos
+- [x] Programa municipal: projetos com georreferência e execução financeira
+- [x] Canal de denúncias RGPC: submissão confidencial encriptada, código + PIN, prazos legais, fila restrita
+- [x] LADA: pedidos de acesso à informação com prazos e workflow staff
+- [x] Dados abertos: formatos CSV/JSON nos exports (além de GeoJSON)
+- [x] Declaração de acessibilidade pública + formulário de feedback
+- [ ] Restante: agregados de orçamento/subsídios/RH no portal e formulário de comentários embebido em documentos
 
 ## Lote 7 — Domínio 2 (Balcão do Cidadão) (operations)
 - [ ] Balcão Único: definições de formulário versionadas por serviço, submissão pública, rascunho por código+token, anexos assinados, comprovativo imprimível
