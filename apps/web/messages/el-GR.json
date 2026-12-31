@@ -221,7 +221,10 @@
       "signage": "Σήμανση",
       "vegetation": "Βλάστηση",
       "obstacle": "Εμπόδιο",
-      "other": "Άλλο"
+      "other": "Άλλο",
+      "water_leak": "Water leak",
+      "invasive_species": "Invasive species",
+      "animal_welfare": "Animal welfare"
     },
     "pointMapLabel": "Χάρτης για την επιλογή της τοποθεσίας του συμβάντος",
     "clearPoint": "Καθαρισμός σημείου",

@@ -221,7 +221,10 @@
       "signage": "Bebording",
       "vegetation": "Begroeiing",
       "obstacle": "Obstakel",
-      "other": "Overig"
+      "other": "Overig",
+      "water_leak": "Water leak",
+      "invasive_species": "Invasive species",
+      "animal_welfare": "Animal welfare"
     },
     "pointMapLabel": "Kaart om de locatie van het incident te kiezen",
     "clearPoint": "Punt wissen",

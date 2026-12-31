@@ -221,7 +221,10 @@
       "signage": "تابلوها",
       "vegetation": "پوشش گیاهی",
       "obstacle": "مانع",
-      "other": "سایر"
+      "other": "سایر",
+      "water_leak": "Water leak",
+      "invasive_species": "Invasive species",
+      "animal_welfare": "Animal welfare"
     },
     "pointMapLabel": "نقشه برای انتخاب محل حادثه",
     "clearPoint": "پاک کردن نقطه",

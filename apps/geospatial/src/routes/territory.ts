@@ -4,6 +4,8 @@ import type { Pool } from "@civitas/db";
 import { requirePrincipal, type TokenVerifier } from "@civitas/service-kit";
 import {
   coverageQuerySchema,
+  createBarrierRequestSchema,
+  updateBarrierRequestSchema,
   createLandParcelRequestSchema,
   createToponymRequestSchema,
   listParamsSchema,
@@ -21,6 +23,11 @@ import {
   updateLandParcel,
 } from "../parcels.ts";
 import { getCoverage } from "../coverage.ts";
+import {
+  createBarrier,
+  listBarriers,
+  updateBarrier,
+} from "../barriers.ts";
 
 const idParamsSchema = z.object({ id: z.string().uuid() });
 const searchQuerySchema = z.object({
@@ -79,6 +86,28 @@ export function registerTerritoryRoutes(
     const { id } = idParamsSchema.parse(request.params);
     const body = updateLandParcelRequestSchema.parse(request.body);
     return reply.code(200).send(await updateLandParcel(deps.pool, context, id, body));
+  });
+
+  app.get("/accessibility-barriers", async (request, reply) => {
+    const context = await requirePrincipal(request, deps.verifyToken, "layers:read");
+    const params = listParamsSchema.parse(request.query);
+    return reply
+      .code(200)
+      .header("cache-control", "no-store")
+      .send(await listBarriers(deps.pool, context, params));
+  });
+
+  app.post("/accessibility-barriers", async (request, reply) => {
+    const context = await requirePrincipal(request, deps.verifyToken, "layers:write");
+    const body = createBarrierRequestSchema.parse(request.body);
+    return reply.code(201).send(await createBarrier(deps.pool, context, body));
+  });
+
+  app.patch("/accessibility-barriers/:id", async (request, reply) => {
+    const context = await requirePrincipal(request, deps.verifyToken, "layers:write");
+    const { id } = idParamsSchema.parse(request.params);
+    const body = updateBarrierRequestSchema.parse(request.body);
+    return reply.code(200).send(await updateBarrier(deps.pool, context, id, body));
   });
 
   app.get("/coverage", async (request, reply) => {

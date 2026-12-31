@@ -221,7 +221,10 @@
       "signage": "标志牌",
       "vegetation": "植被",
       "obstacle": "障碍物",
-      "other": "其他"
+      "other": "其他",
+      "water_leak": "Water leak",
+      "invasive_species": "Invasive species",
+      "animal_welfare": "Animal welfare"
     },
     "pointMapLabel": "用于选择事件位置的地图",
     "clearPoint": "清除点位",

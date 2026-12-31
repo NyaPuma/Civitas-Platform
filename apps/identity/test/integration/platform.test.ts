@@ -2,6 +2,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import {
   cookiesFrom,
   createIdentityTestApp,
+  loginForTest,
   integrationEnabled,
   migrateIdentityTestDatabase,
   resetIdentityTestDatabase,
@@ -41,14 +42,7 @@ describe.skipIf(!integrationEnabled)("tenant provisioning", () => {
   });
 
   async function login(host: string, email: string): Promise<string> {
-    const response = await test.built.app.inject({
-      method: "POST",
-      url: "/auth/login",
-      headers: { host },
-      payload: { email, password: TEST_PASSWORD },
-    });
-    expect(response.statusCode).toBe(200);
-    return cookiesFrom(response).accessToken!;
+    return loginForTest(test, host, email);
   }
 
   async function platformToken(): Promise<string> {

@@ -221,7 +221,10 @@
       "signage": "ნიშნები",
       "vegetation": "მცენარეულობა",
       "obstacle": "დაბრკოლება",
-      "other": "სხვა"
+      "other": "სხვა",
+      "water_leak": "Water leak",
+      "invasive_species": "Invasive species",
+      "animal_welfare": "Animal welfare"
     },
     "pointMapLabel": "რუკა ინციდენტის ადგილის ასარჩევად",
     "clearPoint": "წერტილის გასუფთავება",

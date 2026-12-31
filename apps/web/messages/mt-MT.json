@@ -221,7 +221,10 @@
       "signage": "Sinjali",
       "vegetation": "Veġetazzjoni",
       "obstacle": "Ostaklu",
-      "other": "Oħra"
+      "other": "Oħra",
+      "water_leak": "Water leak",
+      "invasive_species": "Invasive species",
+      "animal_welfare": "Animal welfare"
     },
     "pointMapLabel": "Mappa biex tagħżel il-post tal-inċident",
     "clearPoint": "Neħħi l-punt",

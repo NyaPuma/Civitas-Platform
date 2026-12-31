@@ -49,7 +49,7 @@ export async function resetParticipationTestDatabase(): Promise<void> {
   await client.connect();
   try {
     await client.query(
-      "TRUNCATE TABLE outbox, ballot_receipts, ballots, voter_registry, voter_eligibility, result_snapshots, assembly_voting_records, assembly_motion_versions, assembly_motions, assembly_agenda_items, assembly_meetings, proposal_revisions, proposal_documents, proposal_assessments, proposals, proposal_counters, budget_cycles",
+      "TRUNCATE TABLE outbox, ballot_receipts, ballots, voter_registry, voter_eligibility, result_snapshots, assembly_voting_records, assembly_motion_versions, assembly_motions, assembly_agenda_items, assembly_meetings, proposal_revisions, proposal_documents, proposal_assessments, proposals, proposal_counters, budget_cycles CASCADE",
     );
   } finally {
     await client.end();
@@ -60,14 +60,14 @@ export async function resetWorkerTestDatabases(): Promise<void> {
   const audit = new pg.Client({ connectionString: auditMigrationUrl });
   await audit.connect();
   try {
-    await audit.query("TRUNCATE TABLE audit_events");
+    await audit.query("TRUNCATE TABLE audit_events CASCADE");
   } finally {
     await audit.end();
   }
   const operations = new pg.Client({ connectionString: operationsMigrationUrl });
   await operations.connect();
   try {
-    await operations.query("TRUNCATE TABLE outbox, incidents, incident_history, incident_resources, resources");
+    await operations.query("TRUNCATE TABLE outbox, incidents, incident_history, incident_resources, resources CASCADE");
   } finally {
     await operations.end();
   }

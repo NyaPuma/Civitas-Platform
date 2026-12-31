@@ -221,7 +221,10 @@
       "signage": "Дарожныя знакі",
       "vegetation": "Расліннасць",
       "obstacle": "Перашкода",
-      "other": "Іншае"
+      "other": "Іншае",
+      "water_leak": "Water leak",
+      "invasive_species": "Invasive species",
+      "animal_welfare": "Animal welfare"
     },
     "pointMapLabel": "Карта для выбару месца інцыдэнту",
     "clearPoint": "Ачысціць пункт",

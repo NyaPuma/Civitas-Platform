@@ -221,7 +221,10 @@
       "signage": "Skilti",
       "vegetation": "Gróður",
       "obstacle": "Hindrun",
-      "other": "Annað"
+      "other": "Annað",
+      "water_leak": "Water leak",
+      "invasive_species": "Invasive species",
+      "animal_welfare": "Animal welfare"
     },
     "pointMapLabel": "Kort til að velja staðsetningu atviks",
     "clearPoint": "Hreinsa punkt",

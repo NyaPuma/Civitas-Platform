@@ -221,7 +221,10 @@
       "signage": "Ženklai",
       "vegetation": "Augmenija",
       "obstacle": "Kliūtis",
-      "other": "Kita"
+      "other": "Kita",
+      "water_leak": "Water leak",
+      "invasive_species": "Invasive species",
+      "animal_welfare": "Animal welfare"
     },
     "pointMapLabel": "Žemėlapis incidento vietai pasirinkti",
     "clearPoint": "Išvalyti tašką",

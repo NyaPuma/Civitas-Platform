@@ -221,7 +221,10 @@
       "signage": "Знаци",
       "vegetation": "Растителност",
       "obstacle": "Пречка",
-      "other": "Друго"
+      "other": "Друго",
+      "water_leak": "Water leak",
+      "invasive_species": "Invasive species",
+      "animal_welfare": "Animal welfare"
     },
     "pointMapLabel": "Карта за избор на локацијата на инцидентот",
     "clearPoint": "Исчисти точка",

@@ -221,7 +221,10 @@
       "signage": "표지판",
       "vegetation": "식생",
       "obstacle": "장애물",
-      "other": "기타"
+      "other": "기타",
+      "water_leak": "Water leak",
+      "invasive_species": "Invasive species",
+      "animal_welfare": "Animal welfare"
     },
     "pointMapLabel": "사건 위치를 선택하는 지도",
     "clearPoint": "지점 지우기",

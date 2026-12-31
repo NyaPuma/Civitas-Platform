@@ -221,7 +221,10 @@
       "signage": "اللوحات الإرشادية",
       "vegetation": "النباتات",
       "obstacle": "عائق",
-      "other": "أخرى"
+      "other": "أخرى",
+      "water_leak": "Water leak",
+      "invasive_species": "Invasive species",
+      "animal_welfare": "Animal welfare"
     },
     "pointMapLabel": "خريطة لاختيار موقع الحادث",
     "clearPoint": "مسح النقطة",

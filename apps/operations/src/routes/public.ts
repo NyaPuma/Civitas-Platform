@@ -9,6 +9,8 @@ import {
   type QuotaResult,
 } from "@civitas/service-kit";
 import {
+  createBulkyPickupRequestSchema,
+  createBurningRequestSchema,
   listParamsSchema,
   publicReportRequestSchema,
 } from "@civitas/contracts";
@@ -23,6 +25,20 @@ import {
 import { listPublicRoadClosures } from "../civil-protection.ts";
 import { fetchIpmaWarnings } from "../weather.ts";
 import { attachReportPhoto } from "../photos.ts";
+import {
+  createBulkyPickup,
+  createBurningRequest,
+  getEnergySummary,
+  listPublicAnimals,
+  listPublicWaterQuality,
+  listPublicWasteSchedules,
+  listSensorSummaries,
+} from "../environment.ts";
+import {
+  getPublicSpaceLicence,
+  listPublicWorksPublic,
+  listSchoolRoutesPublic,
+} from "../mobility.ts";
 
 export interface PublicRouteDeps {
   pool: Pool;
@@ -169,6 +185,100 @@ export function registerPublicRoutes(
       deps.maxPhotoBytes ?? 5_242_880,
     );
     return reply.code(201).header("cache-control", "no-store").send(photo);
+  });
+
+  app.get("/public/waste-schedules", async (request, reply) => {
+    const tenant = await requireTenant(request, deps);
+    const params = listParamsSchema.parse(request.query);
+    const result = await listPublicWasteSchedules(deps.pool, tenant.tenantId, params);
+    return reply
+      .code(200)
+      .header("cache-control", "public, max-age=60")
+      .send({ tenantName: tenant.name ?? tenant.slug ?? "", ...result });
+  });
+
+  app.post("/public/bulky-pickups", async (request, reply) => {
+    const tenant = await requireTenant(request, deps);
+    const body = createBulkyPickupRequestSchema.parse(request.body);
+    const result = await createBulkyPickup(deps.pool, tenant.tenantId, body);
+    return reply.code(201).header("cache-control", "no-store").send(result);
+  });
+
+  app.get("/public/water-quality", async (request, reply) => {
+    const tenant = await requireTenant(request, deps);
+    const params = listParamsSchema.parse(request.query);
+    const result = await listPublicWaterQuality(deps.pool, tenant.tenantId, params);
+    return reply
+      .code(200)
+      .header("cache-control", "public, max-age=60")
+      .send({ tenantName: tenant.name ?? tenant.slug ?? "", ...result });
+  });
+
+  app.get("/public/animals", async (request, reply) => {
+    const tenant = await requireTenant(request, deps);
+    const params = listParamsSchema.parse(request.query);
+    const result = await listPublicAnimals(deps.pool, tenant.tenantId, params);
+    return reply
+      .code(200)
+      .header("cache-control", "public, max-age=60")
+      .send({ tenantName: tenant.name ?? tenant.slug ?? "", ...result });
+  });
+
+  app.get("/public/energy-summary", async (request, reply) => {
+    const tenant = await requireTenant(request, deps);
+    const summary = await getEnergySummary(deps.pool, tenant.tenantId);
+    return reply
+      .code(200)
+      .header("cache-control", "public, max-age=300")
+      .send(summary);
+  });
+
+  app.get("/public/sensors", async (request, reply) => {
+    const tenant = await requireTenant(request, deps);
+    const items = await listSensorSummaries(deps.pool, tenant.tenantId);
+    return reply
+      .code(200)
+      .header("cache-control", "public, max-age=60")
+      .send({ tenantName: tenant.name ?? tenant.slug ?? "", items });
+  });
+
+  app.post("/public/burning-requests", async (request, reply) => {
+    const tenant = await requireTenant(request, deps);
+    const body = createBurningRequestSchema.parse(request.body);
+    const result = await createBurningRequest(deps.pool, tenant.tenantId, body);
+    return reply.code(201).header("cache-control", "no-store").send(result);
+  });
+
+  app.get("/public/space-licences/:code", async (request, reply) => {
+    const tenant = await requireTenant(request, deps);
+    const { code } = z
+      .object({ code: z.string().trim().min(1).max(40) })
+      .parse(request.params);
+    const licence = await getPublicSpaceLicence(deps.pool, tenant.tenantId, code);
+    return reply
+      .code(200)
+      .header("cache-control", "public, max-age=60")
+      .send(licence);
+  });
+
+  app.get("/public/public-works", async (request, reply) => {
+    const tenant = await requireTenant(request, deps);
+    const params = listParamsSchema.parse(request.query);
+    const result = await listPublicWorksPublic(deps.pool, tenant.tenantId, params);
+    return reply
+      .code(200)
+      .header("cache-control", "public, max-age=60")
+      .send({ tenantName: tenant.name ?? tenant.slug ?? "", ...result });
+  });
+
+  app.get("/public/school-routes", async (request, reply) => {
+    const tenant = await requireTenant(request, deps);
+    const params = listParamsSchema.parse(request.query);
+    const result = await listSchoolRoutesPublic(deps.pool, tenant.tenantId, params);
+    return reply
+      .code(200)
+      .header("cache-control", "public, max-age=60")
+      .send({ tenantName: tenant.name ?? tenant.slug ?? "", ...result });
   });
 
   app.get("/public/incidents/track", async (request, reply) => {

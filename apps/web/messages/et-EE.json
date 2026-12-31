@@ -221,7 +221,10 @@
       "signage": "Märgistus",
       "vegetation": "Taimestik",
       "obstacle": "Takistus",
-      "other": "Muu"
+      "other": "Muu",
+      "water_leak": "Water leak",
+      "invasive_species": "Invasive species",
+      "animal_welfare": "Animal welfare"
     },
     "pointMapLabel": "Kaart juhtumi asukoha valimiseks",
     "clearPoint": "Tühjenda punkt",

@@ -221,7 +221,10 @@
       "signage": "Skyltning",
       "vegetation": "Vegetation",
       "obstacle": "Hinder",
-      "other": "Övrigt"
+      "other": "Övrigt",
+      "water_leak": "Water leak",
+      "invasive_species": "Invasive species",
+      "animal_welfare": "Animal welfare"
     },
     "pointMapLabel": "Karta för att välja händelsens plats",
     "clearPoint": "Rensa punkt",

@@ -221,7 +221,10 @@
       "signage": "Prometna signalizacija",
       "vegetation": "Rastlinje",
       "obstacle": "Ovira",
-      "other": "Drugo"
+      "other": "Drugo",
+      "water_leak": "Water leak",
+      "invasive_species": "Invasive species",
+      "animal_welfare": "Animal welfare"
     },
     "pointMapLabel": "Zemljevid za izbiro lokacije incidenta",
     "clearPoint": "Počisti točko",

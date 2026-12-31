@@ -221,7 +221,10 @@
       "signage": "Skiltning",
       "vegetation": "Bevoksning",
       "obstacle": "Forhindring",
-      "other": "Andet"
+      "other": "Andet",
+      "water_leak": "Water leak",
+      "invasive_species": "Invasive species",
+      "animal_welfare": "Animal welfare"
     },
     "pointMapLabel": "Kort til at vælge hændelsens placering",
     "clearPoint": "Ryd punkt",

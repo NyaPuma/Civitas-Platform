@@ -221,7 +221,10 @@
       "signage": "Rambu-rambu",
       "vegetation": "Vegetasi",
       "obstacle": "Penghalang",
-      "other": "Lainnya"
+      "other": "Lainnya",
+      "water_leak": "Water leak",
+      "invasive_species": "Invasive species",
+      "animal_welfare": "Animal welfare"
     },
     "pointMapLabel": "Peta untuk memilih lokasi insiden",
     "clearPoint": "Hapus titik",

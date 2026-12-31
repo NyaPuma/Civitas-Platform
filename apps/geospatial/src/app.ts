@@ -23,6 +23,7 @@ import { registerRiskRoutes } from "./routes/risks.ts";
 import { registerImportRoutes } from "./routes/imports.ts";
 import { registerTerritorialRoutes } from "./routes/territorial.ts";
 import { registerTerritoryRoutes } from "./routes/territory.ts";
+import { registerGtfsRoutes } from "./routes/gtfs.ts";
 import { TileCache } from "./tile-cache.ts";
 
 export interface GeospatialAppOptions {
@@ -156,7 +157,9 @@ export async function buildGeospatialApp(
   registerRiskRoutes(app, { pool, verifyToken });
   registerTerritorialRoutes(app, { pool, verifyToken });
   registerTerritoryRoutes(app, { pool, verifyToken });
+  registerGtfsRoutes(app, { pool, verifyToken });
   registerPublicRoutes(app, {
+    gtfsRtUrl: config.gtfsRtUrl ?? "",
     pool,
     resolveTenant:
       options.resolveTenant ?? createHostResolver(config.identityUrl),

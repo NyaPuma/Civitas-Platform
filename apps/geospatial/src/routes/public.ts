@@ -15,6 +15,12 @@ import {
   listParamsSchema,
 } from "@civitas/contracts";
 import { listPublicToponyms } from "../toponymy.ts";
+import {
+  fetchGtfsRealtime,
+  listPublicGtfsDepartures,
+  listPublicGtfsStops,
+} from "../gtfs.ts";
+import { listPublicBarriers } from "../barriers.ts";
 import { getCoverage } from "../coverage.ts";
 import { z } from "zod";
 
@@ -22,6 +28,7 @@ export interface PublicRouteDeps {
   pool: Pool;
   resolveTenant: TenantResolver;
   trustProxy: boolean;
+  gtfsRtUrl?: string;
 }
 
 /**
@@ -125,6 +132,74 @@ export function registerPublicRoutes(
       .code(200)
       .header("cache-control", "public, max-age=60")
       .send(result);
+  });
+
+  app.get("/public/accessibility-barriers", async (request, reply) => {
+    const tenant = await resolveActiveTenant(request);
+    const params = listParamsSchema.parse(request.query);
+    const result = await listPublicBarriers(deps.pool, tenant.tenantId, params);
+    return reply
+      .code(200)
+      .header("cache-control", "public, max-age=60")
+      .send({ tenantName: tenant.name ?? tenant.slug ?? "", ...result });
+  });
+
+  const gtfsStopsQuerySchema = z.object({
+    q: z.string().trim().min(1).max(200).optional(),
+    limit: z.coerce.number().int().min(1).max(200).default(50),
+    offset: z.coerce.number().int().nonnegative().default(0),
+  });
+
+  app.get("/public/gtfs/stops", async (request, reply) => {
+    const tenant = await resolveActiveTenant(request);
+    const query = gtfsStopsQuerySchema.parse(request.query);
+    const result = await listPublicGtfsStops(
+      deps.pool,
+      tenant.tenantId,
+      { limit: query.limit, offset: query.offset },
+      query.q,
+    );
+    return reply
+      .code(200)
+      .header("cache-control", "public, max-age=60")
+      .send({ tenantName: tenant.name ?? tenant.slug ?? "", ...result });
+  });
+
+  app.get("/public/gtfs/stops/:stopId/departures", async (request, reply) => {
+    const tenant = await resolveActiveTenant(request);
+    const { stopId } = z
+      .object({ stopId: z.string().trim().min(1).max(120) })
+      .parse(request.params);
+    const { after } = z
+      .object({
+        after: z
+          .string()
+          .regex(/^\d{1,3}:[0-5]\d:[0-5]\d$/, "after must be HH:MM:SS")
+          .default("00:00:00"),
+      })
+      .parse(request.query);
+    const items = await listPublicGtfsDepartures(
+      deps.pool,
+      tenant.tenantId,
+      stopId,
+      after,
+    );
+    return reply
+      .code(200)
+      .header("cache-control", "public, max-age=60")
+      .send({ stopId, items });
+  });
+
+  app.get("/public/gtfs/realtime", async (request, reply) => {
+    await resolveActiveTenant(request);
+    const { tripId } = z
+      .object({ tripId: z.string().trim().min(1).max(120).optional() })
+      .parse(request.query);
+    const data = await fetchGtfsRealtime(deps.gtfsRtUrl ?? "", tripId);
+    return reply
+      .code(200)
+      .header("cache-control", "public, max-age=15")
+      .send(data);
   });
 
   app.get("/public/business-listings/:id", async (request, reply) => {

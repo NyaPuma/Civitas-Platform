@@ -221,7 +221,10 @@
       "signage": "Opasteet",
       "vegetation": "Kasvillisuus",
       "obstacle": "Este",
-      "other": "Muu"
+      "other": "Muu",
+      "water_leak": "Water leak",
+      "invasive_species": "Invasive species",
+      "animal_welfare": "Animal welfare"
     },
     "pointMapLabel": "Kartta tapahtuman sijainnin valitsemiseen",
     "clearPoint": "Tyhjennä piste",

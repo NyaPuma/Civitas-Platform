@@ -221,7 +221,10 @@
       "signage": "Dopravní značení",
       "vegetation": "Vegetace",
       "obstacle": "Překážka",
-      "other": "Jiné"
+      "other": "Jiné",
+      "water_leak": "Water leak",
+      "invasive_species": "Invasive species",
+      "animal_welfare": "Animal welfare"
     },
     "pointMapLabel": "Mapa pro výběr místa incidentu",
     "clearPoint": "Vymazat bod",

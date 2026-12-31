@@ -221,7 +221,10 @@
       "signage": "Semnalizare",
       "vegetation": "Vegetație",
       "obstacle": "Obstacol",
-      "other": "Altele"
+      "other": "Altele",
+      "water_leak": "Water leak",
+      "invasive_species": "Invasive species",
+      "animal_welfare": "Animal welfare"
     },
     "pointMapLabel": "Hartă pentru alegerea locației incidentului",
     "clearPoint": "Șterge punctul",

@@ -221,7 +221,10 @@
       "signage": "Дорожные знаки",
       "vegetation": "Растительность",
       "obstacle": "Препятствие",
-      "other": "Другое"
+      "other": "Другое",
+      "water_leak": "Water leak",
+      "invasive_species": "Invasive species",
+      "animal_welfare": "Animal welfare"
     },
     "pointMapLabel": "Карта для выбора места инцидента",
     "clearPoint": "Очистить точку",

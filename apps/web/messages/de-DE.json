@@ -221,7 +221,10 @@
       "signage": "Beschilderung",
       "vegetation": "Bewuchs",
       "obstacle": "Hindernis",
-      "other": "Sonstiges"
+      "other": "Sonstiges",
+      "water_leak": "Water leak",
+      "invasive_species": "Invasive species",
+      "animal_welfare": "Animal welfare"
     },
     "pointMapLabel": "Karte zur Auswahl des Vorfallorts",
     "clearPoint": "Punkt entfernen",

@@ -221,7 +221,10 @@
       "signage": "Ցուցանակներ",
       "vegetation": "Բուսականություն",
       "obstacle": "Խոչընդոտ",
-      "other": "Այլ"
+      "other": "Այլ",
+      "water_leak": "Water leak",
+      "invasive_species": "Invasive species",
+      "animal_welfare": "Animal welfare"
     },
     "pointMapLabel": "Քարտեզ՝ միջադեպի վայրը ընտրելու համար",
     "clearPoint": "Մաքրել կետը",

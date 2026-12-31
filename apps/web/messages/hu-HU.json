@@ -221,7 +221,10 @@
       "signage": "Táblák",
       "vegetation": "Növényzet",
       "obstacle": "Akadály",
-      "other": "Egyéb"
+      "other": "Egyéb",
+      "water_leak": "Water leak",
+      "invasive_species": "Invasive species",
+      "animal_welfare": "Animal welfare"
     },
     "pointMapLabel": "Térkép az esemény helyszínének kiválasztásához",
     "clearPoint": "Pont törlése",

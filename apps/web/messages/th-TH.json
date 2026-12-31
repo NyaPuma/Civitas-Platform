@@ -221,7 +221,10 @@
       "signage": "ป้ายและเครื่องหมาย",
       "vegetation": "พืชพรรณ",
       "obstacle": "สิ่งกีดขวาง",
-      "other": "อื่น ๆ"
+      "other": "อื่น ๆ",
+      "water_leak": "Water leak",
+      "invasive_species": "Invasive species",
+      "animal_welfare": "Animal welfare"
     },
     "pointMapLabel": "แผนที่สำหรับเลือกตำแหน่งของเหตุการณ์",
     "clearPoint": "ล้างจุด",

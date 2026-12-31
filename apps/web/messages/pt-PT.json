@@ -221,7 +221,10 @@
       "signage": "Sinalização",
       "vegetation": "Vegetação",
       "obstacle": "Obstáculo",
-      "other": "Outro"
+      "other": "Outro",
+      "water_leak": "Fuga de água",
+      "invasive_species": "Espécie invasora",
+      "animal_welfare": "Bem-estar animal"
     },
     "pointMapLabel": "Mapa para escolher a localização do incidente",
     "clearPoint": "Limpar ponto",

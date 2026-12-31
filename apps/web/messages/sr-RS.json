@@ -221,7 +221,10 @@
       "signage": "Саобраћајна сигнализација",
       "vegetation": "Вегетација",
       "obstacle": "Препрека",
-      "other": "Остало"
+      "other": "Остало",
+      "water_leak": "Water leak",
+      "invasive_species": "Invasive species",
+      "animal_welfare": "Animal welfare"
     },
     "pointMapLabel": "Мапа за избор локације инцидента",
     "clearPoint": "Обриши тачку",

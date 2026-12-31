@@ -221,7 +221,10 @@
       "signage": "Tabelalar",
       "vegetation": "Bitki örtüsü",
       "obstacle": "Engel",
-      "other": "Diğer"
+      "other": "Diğer",
+      "water_leak": "Water leak",
+      "invasive_species": "Invasive species",
+      "animal_welfare": "Animal welfare"
     },
     "pointMapLabel": "Olay yerini seçmek için harita",
     "clearPoint": "Noktayı temizle",

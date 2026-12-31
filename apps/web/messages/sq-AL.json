@@ -221,7 +221,10 @@
       "signage": "Sinjalistikë",
       "vegetation": "Bimësi",
       "obstacle": "Pengesë",
-      "other": "Tjetër"
+      "other": "Tjetër",
+      "water_leak": "Water leak",
+      "invasive_species": "Invasive species",
+      "animal_welfare": "Animal welfare"
     },
     "pointMapLabel": "Hartë për zgjedhjen e vendndodhjes së incidentit",
     "clearPoint": "Pastro pikën",

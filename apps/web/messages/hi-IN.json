@@ -221,7 +221,10 @@
       "signage": "साइनबोर्ड",
       "vegetation": "वनस्पति",
       "obstacle": "बाधा",
-      "other": "अन्य"
+      "other": "अन्य",
+      "water_leak": "Water leak",
+      "invasive_species": "Invasive species",
+      "animal_welfare": "Animal welfare"
     },
     "pointMapLabel": "घटना का स्थान चुनने के लिए मानचित्र",
     "clearPoint": "बिंदु हटाएँ",

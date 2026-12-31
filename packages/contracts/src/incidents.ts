@@ -28,6 +28,9 @@ export const REPORT_CATEGORIES = [
   "signage",
   "vegetation",
   "obstacle",
+  "water_leak",
+  "invasive_species",
+  "animal_welfare",
   "other",
 ] as const;
 export type ReportCategory = (typeof REPORT_CATEGORIES)[number];

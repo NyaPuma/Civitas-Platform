@@ -221,7 +221,10 @@
       "signage": "Senyalització",
       "vegetation": "Vegetació",
       "obstacle": "Entrebanc",
-      "other": "Altres"
+      "other": "Altres",
+      "water_leak": "Water leak",
+      "invasive_species": "Invasive species",
+      "animal_welfare": "Animal welfare"
     },
     "pointMapLabel": "Mapa per triar la ubicació de l'incident",
     "clearPoint": "Esborra el punt",

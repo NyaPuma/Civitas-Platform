@@ -16,6 +16,8 @@ export interface GeospatialConfig {
   publicRateLimitPerMinute: number;
   /** Unauthenticated per-client quota for the public open data catalogue. */
   publicClientRateLimitPerMinute: number;
+  /** GTFS-RT JSON endpoint passthrough; empty disables realtime (503). */
+  gtfsRtUrl?: string;
   /**
    * Hard cap of published datasets for the complete OGC collections and DCAT
    * catalog representations. Those standards define no pagination semantics,
@@ -64,6 +66,7 @@ export function loadGeospatialConfig(): GeospatialConfig {
     maxImportBytes: envInt("MAX_IMPORT_BYTES", 50 * 1024 * 1024),
     trustProxy: envBool("TRUST_PROXY", false),
     rateLimitPerMinute: envInt("RATE_LIMIT_HTTP_PER_MINUTE", 600),
+    gtfsRtUrl: env("GTFS_RT_URL", ""),
     // The per-tenant public budget must cover ordinary catalogue browsing
     // (SSR + search/pagination per visitor) across a whole municipality:
     // 120/min exhausted under a handful of concurrent citizens and surfaced

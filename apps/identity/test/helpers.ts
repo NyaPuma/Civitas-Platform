@@ -3,6 +3,7 @@ import { runMigrations } from "@civitas/db";
 import { hashPassword } from "@civitas/service-kit";
 import { createTestKeys, type TestKeys } from "@civitas/testing";
 import { buildIdentityApp, type IdentityApp } from "../src/app.ts";
+import { totpCode } from "../src/totp.ts";
 import type { IdentityConfig } from "../src/config.ts";
 import pg from "pg";
 
@@ -93,6 +94,49 @@ export async function seedTenantUser(
     [tenantId, userId, options.role ?? "tenant_admin"],
   );
   return { tenantId, userId };
+}
+
+const enrollmentSecrets = new Map<string, string>();
+
+// Logs in and completes the MFA gate (enroll on first login, then verify
+// with the cached enrollment secret) so platform-admin tests get a token.
+export async function loginForTest(
+  test: IdentityTestApp,
+  host: string,
+  email: string,
+): Promise<string> {
+  const login = await test.built.app.inject({
+    method: "POST",
+    url: "/auth/login",
+    headers: { host },
+    payload: { email, password: TEST_PASSWORD },
+  });
+  const direct = cookiesFrom(login).accessToken;
+  if (direct) return direct;
+  const pending = login.json() as {
+    mfaRequired?: boolean;
+    challengeToken?: string;
+    enrollmentSecret?: string;
+  };
+  if (!pending.mfaRequired || !pending.challengeToken) {
+    throw new Error(`login failed for ${email}: status ${login.statusCode}`);
+  }
+  if (pending.enrollmentSecret) {
+    enrollmentSecrets.set(email, pending.enrollmentSecret);
+  }
+  const secret = enrollmentSecrets.get(email);
+  if (!secret) throw new Error(`no enrollment secret cached for ${email}`);
+  const verified = await test.built.app.inject({
+    method: "POST",
+    url: "/auth/mfa/verify",
+    headers: { host, origin: `http://${host}:3000` },
+    payload: { challengeToken: pending.challengeToken, code: totpCode(secret) },
+  });
+  const token = cookiesFrom(verified).accessToken;
+  if (!token) {
+    throw new Error(`mfa verify failed for ${email}: status ${verified.statusCode}`);
+  }
+  return token;
 }
 
 export function cookiesFrom(response: {

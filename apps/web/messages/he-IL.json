@@ -221,7 +221,10 @@
       "signage": "שילוט",
       "vegetation": "צמחייה",
       "obstacle": "מכשול",
-      "other": "אחר"
+      "other": "אחר",
+      "water_leak": "Water leak",
+      "invasive_species": "Invasive species",
+      "animal_welfare": "Animal welfare"
     },
     "pointMapLabel": "מפה לבחירת מיקום האירוע",
     "clearPoint": "ניקוי הנקודה",

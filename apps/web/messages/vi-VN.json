@@ -221,7 +221,10 @@
       "signage": "Biển báo",
       "vegetation": "Cây xanh",
       "obstacle": "Vật cản",
-      "other": "Khác"
+      "other": "Khác",
+      "water_leak": "Water leak",
+      "invasive_species": "Invasive species",
+      "animal_welfare": "Animal welfare"
     },
     "pointMapLabel": "Bản đồ để chọn vị trí sự cố",
     "clearPoint": "Xóa điểm",

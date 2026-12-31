@@ -96,6 +96,9 @@ export const reportCategoryLabels = {
   signage: "incidents.reportCategories.signage",
   vegetation: "incidents.reportCategories.vegetation",
   obstacle: "incidents.reportCategories.obstacle",
+  water_leak: "incidents.reportCategories.water_leak",
+  invasive_species: "incidents.reportCategories.invasive_species",
+  animal_welfare: "incidents.reportCategories.animal_welfare",
   other: "incidents.reportCategories.other",
 } as const satisfies Record<ReportCategory, string>;
 
