@@ -15,6 +15,7 @@ import { registerResourceRoutes } from "./routes/resources.ts";
 import { registerCivilProtectionRoutes } from "./routes/civil-protection.ts";
 import { registerMobilityEnvironmentRoutes } from "./routes/mobility-environment.ts";
 import { registerServicoRoutes } from "./routes/servico.ts";
+import { registerVerticalsRoutes } from "./routes/verticals.ts";
 import { createStorage, type Storage } from "@civitas/object-storage";
 
 export interface OperationsAppOptions {
@@ -119,6 +120,17 @@ export async function buildOperationsApp(
     publicReportSlaHours: config.publicReportSlaHours,
     paymentsCallbackSecret: config.paymentsCallbackSecret ?? "",
     paymentsMbEntity: config.paymentsMbEntity ?? "",
+  });
+  registerVerticalsRoutes(app, {
+    pool,
+    verifyToken,
+    resolveTenant: options.resolveTenant ?? createHostResolver(config.identityUrl),
+    trustProxy: config.trustProxy,
+    fieldEncryptionKeyBase64: config.fieldEncryptionKeyBase64 ?? "",
+    publicReportQuota,
+    publicReportGlobalQuota,
+    publicTrackQuota,
+    publicTrackGlobalQuota,
   });
   registerPublicRoutes(app, {
     pool,

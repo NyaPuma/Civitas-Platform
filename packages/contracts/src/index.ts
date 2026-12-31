@@ -25,4 +25,5 @@ export * from "./territorial.ts";
 export * from "./participation.ts";
 export * from "./transparency.ts";
 export * from "./servico.ts";
+export * from "./verticals.ts";
 export * from "./assembly.ts";

@@ -1,7 +1,14 @@
 import { headers } from "next/headers";
 import type {
   AppointmentService,
+  Association,
+  CommerceListing,
+  CultureSpace,
+  EducationMeal,
   EmergencyPlan,
+  HealthCampaign,
+  HousingProperty,
+  LibraryBook,
   Incident,
   IncidentAar,
   IncidentHistoryEntry,
@@ -15,9 +22,11 @@ import type {
   ListResourcesResponse,
   OperationLogEntry,
   Resource,
+  PharmacyDuty,
   RoadClosure,
   ServiceForm,
   Shift,
+  TourismRoute,
   StockItem,
   Volunteer,
   VulnerableContact,
@@ -311,6 +320,50 @@ export async function fetchPublicAppointmentServices(): Promise<
   } catch {
     return { items: [], degraded: true };
   }
+}
+
+async function fetchPublicList<T>(path: string): Promise<DegradedList<T>> {
+  try {
+    const response = await fetch(`${operationsUrl()}${path}`, {
+      headers: { "x-forwarded-host": await publicHost() },
+      cache: "no-store",
+      signal: AbortSignal.timeout(5_000),
+    });
+    if (!response.ok) return { items: [], degraded: true };
+    const body = (await response.json()) as { items?: T[] };
+    return { items: body.items ?? [], degraded: false };
+  } catch {
+    return { items: [], degraded: true };
+  }
+}
+
+export const fetchHousingProperties = () =>
+  fetchPublicList<HousingProperty>("/public/housing/properties");
+export const fetchCultureSpaces = () =>
+  fetchPublicList<CultureSpace>("/public/culture/spaces");
+export const fetchLibraryBooks = () =>
+  fetchPublicList<LibraryBook>("/public/library/books");
+export const fetchAssociations = () =>
+  fetchPublicList<Association>("/public/associations");
+export const fetchHealthCampaigns = () =>
+  fetchPublicList<HealthCampaign>("/public/health/campaigns");
+export const fetchTourismRoutes = () =>
+  fetchPublicList<TourismRoute>("/public/tourism/routes");
+export const fetchCommerceListings = () =>
+  fetchPublicList<CommerceListing>("/public/commerce/listings");
+export const fetchPharmacyDutyToday = () =>
+  fetchPublicList<PharmacyDuty>(
+    `/public/health/pharmacy-duty?date=${new Date().toISOString().slice(0, 10)}`,
+  );
+
+export async function fetchEducationMealsWeek(): Promise<DegradedList<EducationMeal>> {
+  const from = new Date();
+  from.setDate(from.getDate() - 7);
+  const to = new Date(from);
+  to.setDate(to.getDate() + 14);
+  return fetchPublicList<EducationMeal>(
+    `/public/education/meals?from=${from.toISOString().slice(0, 10)}&to=${to.toISOString().slice(0, 10)}`,
+  );
 }
 
 export async function fetchWeatherWarnings(area?: string): Promise<{
