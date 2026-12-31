@@ -93,16 +93,16 @@ Backend/API entregue (operations + geospatial); UI web dedicada por domínio con
 - [x] API Open311 v2 standard (discovery + requests)
 
 ## Lote 8 — Domínio 8 (registos verticais)
-- [ ] Ação social: processos restritos encriptados, benefícios, encaminhamento
-- [ ] Habitação: candidaturas, lista ordenada, fogos e contratos
-- [ ] Educação: inscrições, refeições, AEC, transporte, alergias, faturas via pagamentos
-- [ ] Cultura/desporto: reservas de espaços, bilheteira por reservas, empréstimos de biblioteca (registo mínimo)
-- [ ] Associativismo: registo de associações, candidaturas a subsídios, prestação de contas
-- [ ] Saúde: farmácias de serviço (escala), campanhas de vacinação/rastreio
-- [ ] Turismo: POIs, rotas GPX (download), guia
-- [ ] Comércio: licenças de bancas (ocupação), lojas vagas
-- [ ] Investidor: licenças económicas (Balcão) + registo staff
-- [ ] Cemitérios: jazigos/covas, concessões, pesquisa pública de localização
+- [x] Ação social: processos restritos encriptados, benefícios, encaminhamento por unidade
+- [x] Habitação: candidaturas, lista ordenada por rendimento, fogos e atribuição
+- [x] Educação: inscrições, refeições (ementa por escola/data), AEC e transporte como opções da inscrição, alergias; faturas via pagamentos do Balcão
+- [x] Cultura/desporto: reservas de espaços anti-sobreposição, empréstimos de biblioteca (bilheteira não ligada a eventos)
+- [x] Associativismo: diretório, candidaturas a subsídios, prestação de contas
+- [x] Saúde: farmácias de serviço (escala por data), campanhas com inscrição
+- [x] Turismo: POIs (pontos de apoio), rotas GPX com download
+- [x] Comércio: licenças de bancas verificáveis, lojas vagas
+- [x] Investidor: registo staff de interesses (licenciamento via Balcão)
+- [x] Cemitérios: jazigos/covas, concessões, pesquisa pública de localização
 
 ## Lote 9 — Domínio 9 (backoffice)
 - [ ] Ordens de trabalho: entidade dedicada, criação manual e a partir de 311/ocorrência, custos

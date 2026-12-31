@@ -177,16 +177,16 @@ Transformar a Civitas numa **plataforma municipal multi-inquilino completa**, ca
 
 | Capacidade | Estado | Prioridade | Horizonte | Descrição |
 |---|---|---|---|---|
-| Apoio Social e Acompanhamento de Processos | 📋 Planeado | P1 | H3 | Acesso altamente restrito, benefícios, banco alimentar, teleassistência e encaminhamento |
-| Habitação Municipal e Renda Apoiada | 📋 Planeado | P1 | H3 | Candidaturas, lista ordenada, fogos, manutenção, contratos e programas jovens |
-| Educação (Inscrições, Refeições, AEC, Transportes) | 📋 Planeado | P1 | H3 | Portal do encarregado de educação, reservas, alergias e faturas |
-| Bibliotecas, Museus, Teatros e Desporto | 📋 Planeado | P1 | H3 | Reservas de espaços/campos, bilheteira, inscrições em aulas e empréstimos |
-| Associativismo e Apoio a Coletividades | 📋 Planeado | P1 | H3 | Diretório de associações, candidaturas a subsídios e prestação de contas |
-| Saúde Local e Rede de Cuidados / Farmácias | 📋 Planeado | P2 | H3 | Centros de saúde, farmácias de serviço, campanhas de vacinação e rastreios |
-| Turismo, Património e Rotas Culturais | 📋 Planeado | P2 | H4 | Pontos de interesse, percursos pedestres GPX, alojamentos e guia multilingue |
-| Comércio Local, Feiras, Mercados e Emprego | 📋 Planeado | P2 | H4 | Licenças de bancas, bolsa de lojas vagas, eventos de mercado e oportunidades |
-| Apoio ao Investidor e Empresas (Balcão do Empreendedor) | 📋 Planeado | P2 | H4 | Zonas industriais, incentivos fiscais, licenciamento económico e estatísticas |
-| Gestão de Cemitérios Municipais | 📋 Planeado | P2 | H4 | Jazigos, inumações, concessões, renovações e localização no mapa |
+| Apoio Social e Acompanhamento de Processos | 🟡 Parcial | P1 | H3 | Processos restritos com descrição encriptada (AES-256-GCM), benefícios e unidade atribuída, apenas para `protection:sensitive`; teleassistência e banco alimentar não integrados |
+| Habitação Municipal e Renda Apoiada | ✅ Disponível | P1 | H3 | Fogos municipais com lista pública, candidaturas ordenadas por rendimento e atribuição/histórico por staff |
+| Educação (Inscrições, Refeições, AEC, Transportes) | 🟡 Parcial | P1 | H3 | Inscrições do encarregado com refeições, transporte escolar e alergias; ementa publicada por escola/data; faturas via referências do Balcão |
+| Bibliotecas, Museus, Teatros e Desporto | 🟡 Parcial | P1 | H3 | Espaços com reservas anti-sobreposição, catálogo de biblioteca com empréstimos e limites de exemplares; bilheteira por reservas de eventos não ligada |
+| Associativismo e Apoio a Coletividades | ✅ Disponível | P1 | H3 | Diretório público de associações, candidaturas a subsídios com workflow e prestação de contas registada por staff |
+| Saúde Local e Rede de Cuidados / Farmácias | 🟡 Parcial | P2 | H3 | Farmácia de serviço do dia e campanhas (vacinação/rastreios) com inscrição pública; centros de saúde são referenciação externa |
+| Turismo, Património e Rotas Culturais | 🟡 Parcial | P2 | H4 | Rotas pedestres com download GPX e POIs turísticos no mapa público; alojamentos e guia comercial não integrados |
+| Comércio Local, Feiras, Mercados e Emprego | 🟡 Parcial | P2 | H4 | Bolsa de lojas vagas pública e licenças de banca verificáveis por código; eventos de mercado usam a agenda existente |
+| Apoio ao Investidor e Empresas (Balcão do Empreendedor) | 🟡 Parcial | P2 | H4 | Registo staff de interesses de investimento por setor/zona; licenciamento económico via formulários do Balcão |
+| Gestão de Cemitérios Municipais | 🟡 Parcial | P2 | H4 | Jazigos/covas com titular e validade de concessão; pesquisa pública de localização por nome/referência; movimentos como registo staff básico |
 
 ---
 
