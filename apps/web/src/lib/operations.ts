@@ -1,5 +1,6 @@
 import { headers } from "next/headers";
 import type {
+  AppointmentService,
   EmergencyPlan,
   Incident,
   IncidentAar,
@@ -15,6 +16,7 @@ import type {
   OperationLogEntry,
   Resource,
   RoadClosure,
+  ServiceForm,
   Shift,
   StockItem,
   Volunteer,
@@ -274,6 +276,41 @@ export interface WeatherWarning {
   startTime: string;
   endTime: string;
   text: string;
+}
+
+export async function fetchPublicServiceForms(): Promise<DegradedList<ServiceForm>> {
+  try {
+    const response = await fetch(`${operationsUrl()}/public/servico/forms`, {
+      headers: { "x-forwarded-host": await publicHost() },
+      cache: "no-store",
+      signal: AbortSignal.timeout(5_000),
+    });
+    if (!response.ok) return { items: [], degraded: true };
+    const body = (await response.json()) as { items?: ServiceForm[] };
+    return { items: body.items ?? [], degraded: false };
+  } catch {
+    return { items: [], degraded: true };
+  }
+}
+
+export async function fetchPublicAppointmentServices(): Promise<
+  DegradedList<AppointmentService>
+> {
+  try {
+    const response = await fetch(
+      `${operationsUrl()}/public/appointments/services`,
+      {
+        headers: { "x-forwarded-host": await publicHost() },
+        cache: "no-store",
+        signal: AbortSignal.timeout(5_000),
+      },
+    );
+    if (!response.ok) return { items: [], degraded: true };
+    const body = (await response.json()) as { items?: AppointmentService[] };
+    return { items: body.items ?? [], degraded: false };
+  } catch {
+    return { items: [], degraded: true };
+  }
 }
 
 export async function fetchWeatherWarnings(area?: string): Promise<{

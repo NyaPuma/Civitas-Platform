@@ -25,6 +25,10 @@ export interface OperationsConfig {
   storage?: StorageConfig;
   /** Max citizen photo upload bytes (after client-side EXIF strip). */
   maxPhotoBytes?: number;
+  /** HMAC secret for payment callbacks; empty disables callbacks (503). */
+  paymentsCallbackSecret?: string;
+  /** Multibanco-style entity (5 digits); empty disables reference creation (503). */
+  paymentsMbEntity?: string;
 }
 
 function loadStorageConfig(): StorageConfig | undefined {
@@ -67,5 +71,7 @@ export function loadOperationsConfig(): OperationsConfig {
     ipmaBaseUrl: env("IPMA_API_BASE_URL", "https://api.ipma.pt"),
     storage: loadStorageConfig(),
     maxPhotoBytes: envInt("MAX_REPORT_PHOTO_BYTES", 5_242_880),
+    paymentsCallbackSecret: env("PAYMENTS_CALLBACK_SECRET", ""),
+    paymentsMbEntity: env("PAYMENTS_MB_ENTITY", ""),
   };
 }

@@ -14,6 +14,7 @@ import { registerPublicRoutes } from "./routes/public.ts";
 import { registerResourceRoutes } from "./routes/resources.ts";
 import { registerCivilProtectionRoutes } from "./routes/civil-protection.ts";
 import { registerMobilityEnvironmentRoutes } from "./routes/mobility-environment.ts";
+import { registerServicoRoutes } from "./routes/servico.ts";
 import { createStorage, type Storage } from "@civitas/object-storage";
 
 export interface OperationsAppOptions {
@@ -105,6 +106,19 @@ export async function buildOperationsApp(
         return null;
       }
     },
+  });
+  registerServicoRoutes(app, {
+    pool,
+    verifyToken,
+    resolveTenant: options.resolveTenant ?? createHostResolver(config.identityUrl),
+    trustProxy: config.trustProxy,
+    publicReportQuota,
+    publicReportGlobalQuota,
+    publicTrackQuota,
+    publicTrackGlobalQuota,
+    publicReportSlaHours: config.publicReportSlaHours,
+    paymentsCallbackSecret: config.paymentsCallbackSecret ?? "",
+    paymentsMbEntity: config.paymentsMbEntity ?? "",
   });
   registerPublicRoutes(app, {
     pool,

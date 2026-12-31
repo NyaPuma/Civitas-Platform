@@ -23,7 +23,7 @@ export async function resetOperationsTestDatabase(): Promise<void> {
   await client.connect();
   try {
     await client.query(
-      "TRUNCATE TABLE incidents, incident_history, incident_resources, resources, outbox, operation_log_entries, emergency_plans, plan_checklist_items, shifts, stock_items, stock_movements, volunteers, vulnerable_contacts, road_closures, work_orders, incident_reports, incident_photos CASCADE",
+      "TRUNCATE TABLE incidents, incident_history, incident_resources, resources, outbox, operation_log_entries, emergency_plans, plan_checklist_items, shifts, stock_items, stock_movements, volunteers, vulnerable_contacts, road_closures, work_orders, incident_reports, incident_photos, service_request_messages, csat_responses, citizen_complaints, payment_references, appointment_bookings, appointment_services, service_requests, service_forms CASCADE",
     );
   } finally {
     await client.end();
@@ -41,6 +41,8 @@ export async function createOperationsTestApp(
     publicReportRateLimitPerMinute?: number;
     publicReportGlobalRateLimitPerMinute?: number;
     publicReportSlaHours?: number;
+    paymentsCallbackSecret?: string;
+    paymentsMbEntity?: string;
     publicTrackRateLimitPerMinute?: number;
     resolveTenant?: TenantResolver;
     fieldEncryptionKeyBase64?: string;
@@ -69,6 +71,9 @@ export async function createOperationsTestApp(
         options.fieldEncryptionKeyBase64 ??
         Buffer.alloc(32, 9).toString("base64"),
       ipmaBaseUrl: options.ipmaBaseUrl ?? "",
+      paymentsCallbackSecret:
+        options.paymentsCallbackSecret ?? "test-payments-secret",
+      paymentsMbEntity: options.paymentsMbEntity ?? "12345",
       ...(options.withStorage && process.env.S3_ENDPOINT
         ? {
             storage: {
