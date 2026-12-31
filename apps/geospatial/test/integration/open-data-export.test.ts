@@ -124,7 +124,7 @@ describe.skipIf(!integrationEnabled)("public open data exports", () => {
         layerId,
         licence: "CC0-1.0",
         updateFrequency: "weekly",
-        formats: ["geojson"],
+        formats: ["geojson", "json", "csv"],
         allowedProperties: ["name"],
       },
     });
@@ -163,6 +163,27 @@ describe.skipIf(!integrationEnabled)("public open data exports", () => {
     expect(body.features).toHaveLength(1);
     expect(body.features[0]?.properties).toEqual({ name: "Allowed" });
     expect(response.body).not.toContain("must-not-leak");
+
+    const csv = await test.built.app.inject({
+      method: "GET",
+      url: `${PUBLIC}/datasets/roads/download?format=csv`,
+      headers: { host: "alpha.test" },
+    });
+    expect(csv.statusCode).toBe(200);
+    expect(csv.headers["content-type"]).toContain("text/csv");
+    expect(csv.headers["content-disposition"]).toContain("roads.csv");
+    expect(csv.body).toContain("id,name,geometry");
+    expect(csv.body).toContain("Allowed");
+    expect(csv.body).not.toContain("must-not-leak");
+
+    const json = await test.built.app.inject({
+      method: "GET",
+      url: `${PUBLIC}/datasets/roads/download?format=json`,
+      headers: { host: "alpha.test" },
+    });
+    expect(json.statusCode).toBe(200);
+    expect(json.headers["content-type"]).toContain("application/json");
+    expect(json.headers["content-disposition"]).toContain("roads.json");
   });
 
   it("falls back to asynchronous export when the bounded byte probe is exceeded", async () => {

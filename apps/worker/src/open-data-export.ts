@@ -10,10 +10,14 @@ import {
   OPEN_DATA_EXPORT_FAILURE_SUMMARIES,
   OPEN_DATA_EXPORT_FAILURE_SUMMARY_VALUES,
   eventEnvelopeSchema,
+  openDataCsvHeader,
+  openDataDistributionFormatSchema,
   openDataExportObjectKey,
+  openDataFeatureToCsvRow,
   openDataPropertyAllowlistSchema,
   projectOpenDataPublicProperties,
   type EventEnvelope,
+  type OpenDataDistributionFormat,
   type OpenDataExportFailureSummary,
 } from "@civitas/contracts";
 import {
@@ -75,6 +79,7 @@ interface ExportJobRow {
   tenant_id: string;
   dataset_id: string;
   status: string;
+  format: string;
 }
 
 interface ExportFeatureRow {
@@ -97,6 +102,7 @@ type ExportClaim =
       layerId: string;
       importId: string;
       allowedProperties: string[];
+      format: OpenDataDistributionFormat;
     };
 
 class OpenDataExportLimitError extends Error {}
@@ -151,7 +157,7 @@ async function claimExport(
     systemScope(input.tenantId),
     async (client) => {
       const jobResult = await client.query<ExportJobRow>(
-        `SELECT id, tenant_id, dataset_id, status
+        `SELECT id, tenant_id, dataset_id, status, format
          FROM open_data_export_jobs
          WHERE id = $1 AND tenant_id = $2
          FOR UPDATE`,
@@ -219,12 +225,21 @@ async function claimExport(
         [input.exportId, input.tenantId, job.dataset_id],
       );
       if ((updated.rowCount ?? 0) !== 1) return { kind: "skip" };
+      const format = openDataDistributionFormatSchema.safeParse(job.format);
+      if (!format.success) {
+        return {
+          kind: "fail",
+          datasetId: job.dataset_id,
+          summary: OPEN_DATA_EXPORT_FAILURE_SUMMARIES.processing,
+        };
+      }
       return {
         kind: "ready",
         datasetId: job.dataset_id,
         layerId: source.layer_id,
         importId,
         allowedProperties,
+        format: format.data,
       };
     },
   );
@@ -378,11 +393,20 @@ export async function processOpenDataExportJob(
     return "failed";
   }
 
-  const key = openDataExportObjectKey(input.tenantId, input.exportId);
+  const key = openDataExportObjectKey(
+    input.tenantId,
+    input.exportId,
+    claim.format,
+  );
+  const isCsv = claim.format === "csv";
+  const csvHeader = isCsv
+    ? `${openDataCsvHeader(claim.allowedProperties)}\r\n`
+    : "";
   let featureCount = 0;
-  let bytes =
-    Buffer.byteLength(GEOJSON_PREFIX, "utf8") +
-    Buffer.byteLength(GEOJSON_SUFFIX, "utf8");
+  let bytes = isCsv
+    ? Buffer.byteLength(csvHeader, "utf8")
+    : Buffer.byteLength(GEOJSON_PREFIX, "utf8") +
+      Buffer.byteLength(GEOJSON_SUFFIX, "utf8");
   let streamError: unknown = null;
   let streamCompleted = false;
 
@@ -390,7 +414,8 @@ export async function processOpenDataExportJob(
     (async function* (): AsyncGenerator<Buffer> {
       try {
         if (bytes > maxBytes) throw new OpenDataExportLimitError();
-        yield Buffer.from(GEOJSON_PREFIX, "utf8");
+        if (!isCsv) yield Buffer.from(GEOJSON_PREFIX, "utf8");
+        else if (csvHeader) yield Buffer.from(csvHeader, "utf8");
         let lastId: string | null = null;
         let first = true;
         while (true) {
@@ -415,21 +440,26 @@ export async function processOpenDataExportJob(
                 claim.allowedProperties,
               ),
             };
-            const serialized = JSON.stringify(feature);
+            const serialized = isCsv
+              ? `${openDataFeatureToCsvRow(feature, claim.allowedProperties)}\r\n`
+              : JSON.stringify(feature);
             const featureBytes = Buffer.byteLength(serialized, "utf8");
-            const nextBytes =
-              bytes + featureBytes + (first ? 0 : 1);
+            const separator = isCsv || first ? 0 : 1;
+            const nextBytes = bytes + featureBytes + separator;
             if (nextBytes > maxBytes) throw new OpenDataExportLimitError();
             featureCount += 1;
             bytes = nextBytes;
             lastId = row.id;
-            yield Buffer.from(`${first ? "" : ","}${serialized}`, "utf8");
+            yield Buffer.from(
+              `${isCsv || first ? "" : ","}${serialized}`,
+              "utf8",
+            );
             first = false;
             onProgress?.();
           }
           if (rows.length < batchSize) break;
         }
-        yield Buffer.from(GEOJSON_SUFFIX, "utf8");
+        if (!isCsv) yield Buffer.from(GEOJSON_SUFFIX, "utf8");
         streamCompleted = true;
       } catch (error) {
         streamError = error;
@@ -443,7 +473,11 @@ export async function processOpenDataExportJob(
       storage,
       key,
       body,
-      GEOJSON_CONTENT_TYPE,
+      claim.format === "csv"
+        ? "text/csv; charset=utf-8"
+        : claim.format === "json"
+          ? "application/json"
+          : GEOJSON_CONTENT_TYPE,
     );
     // A real S3 upload consumes the stream. If an alternate implementation or
     // test double resolves without reading it, drain the same bounded stream so

@@ -3,6 +3,7 @@ import {
   OPEN_DATA_EXPORT_FAILURE_SUMMARIES,
   buildOpenDataExportRequestedEvent,
   openDataExportObjectKey,
+  openDataFeaturesToCsv,
   openDataPublicExportSchema,
 } from "../src/index.ts";
 
@@ -74,6 +75,24 @@ describe("open data export contracts", () => {
         }),
       ).success,
     ).toBe(false);
+  });
+
+  it("derives csv/json keys and serializes features to escaped csv", () => {
+    expect(openDataExportObjectKey(tenantId, exportId, "csv")).toContain(".csv");
+    expect(openDataExportObjectKey(tenantId, exportId, "json")).toContain(".json");
+    const csv = openDataFeaturesToCsv(
+      [
+        {
+          id: "f1",
+          geometry: { type: "Point", coordinates: [0, 1] },
+          properties: { name: 'A, "quoted"', seats: 12 },
+        },
+      ],
+      ["name", "seats"],
+    );
+    expect(csv).toBe(
+      'id,name,seats,geometry\r\nf1,"A, ""quoted""",12,"{""type"":""Point"",""coordinates"":[0,1]}"\r\n',
+    );
   });
 
   it("keeps the export request envelope identifier-only", () => {

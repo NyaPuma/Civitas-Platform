@@ -17,6 +17,7 @@ import { registerVotingRoutes } from "./routes/voting.ts";
 import { registerEligibilityRoutes } from "./routes/eligibility.ts";
 import { registerResultsRoutes } from "./routes/results.ts";
 import { registerAssemblyRoutes } from "./routes/assemblies.ts";
+import { registerTransparencyRoutes } from "./routes/transparency.ts";
 import {
   createPublicMinutesResolver,
   registerPublicAssemblyRoutes,
@@ -220,6 +221,15 @@ export async function buildParticipationApp(
     trustProxy: config.trustProxy,
   });
   registerAssemblyRoutes(app, { pool, verifyToken });
+  registerTransparencyRoutes(app, {
+    pool,
+    verifyToken,
+    resolveTenant,
+    trustProxy: config.trustProxy,
+    fieldEncryptionKeyBase64: config.fieldEncryptionKeyBase64,
+    proposalQuota,
+    proposalGlobalQuota,
+  });
   registerPublicAssemblyRoutes(app, {
     pool,
     resolveTenant,

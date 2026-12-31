@@ -30,6 +30,8 @@ export interface ParticipationConfig {
   voterEligibilityClaim: string;
   /** HMAC pepper for eligibility identifiers; required in OIDC mode. */
   voterHashPepper: string;
+  /** AES-256-GCM key for sensitive fields (whistleblowing); empty = disabled. */
+  fieldEncryptionKeyBase64: string;
 }
 
 export function loadParticipationConfig(): ParticipationConfig {
@@ -68,5 +70,6 @@ export function loadParticipationConfig(): ParticipationConfig {
       "sub",
     ),
     voterHashPepper: env("PARTICIPATION_VOTER_HASH_PEPPER", ""),
+    fieldEncryptionKeyBase64: env("FIELD_ENCRYPTION_KEY_BASE64", ""),
   };
 }

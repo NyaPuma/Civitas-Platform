@@ -8,6 +8,7 @@ import {
   listStaffProposalsResponseSchema,
   publicAssemblyMeetingDetailSchema,
   publicProposalSchema,
+  publicTransparencySchema,
   resultSnapshotSchema,
   staffProposalDetailSchema,
   votingStateSchema,
@@ -19,6 +20,7 @@ import {
   type PublicAssemblyMeetingDetail,
   type PublicBudgetCycle,
   type PublicProposal,
+  type PublicTransparency,
   type ResultSnapshot,
   type StaffProposal,
   type StaffProposalDetail,
@@ -296,6 +298,29 @@ export async function fetchStaffMeeting(
     return parsed.success ? parsed.data : null;
   } catch {
     return null;
+  }
+}
+
+export interface TransparencyResult {
+  data: PublicTransparency | null;
+  degraded: boolean;
+}
+
+/** Public transparency aggregate; failures are explicit (`degraded`), never empty-by-silence. */
+export async function fetchPublicTransparency(): Promise<TransparencyResult> {
+  try {
+    const response = await fetch(`${participationUrl()}/public/transparency`, {
+      headers: { "x-forwarded-host": await forwardedHost() },
+      cache: "no-store",
+      signal: AbortSignal.timeout(5_000),
+    });
+    if (!response.ok) return { data: null, degraded: true };
+    const parsed = publicTransparencySchema.safeParse(await response.json());
+    return parsed.success
+      ? { data: parsed.data, degraded: false }
+      : { data: null, degraded: true };
+  } catch {
+    return { data: null, degraded: true };
   }
 }
 

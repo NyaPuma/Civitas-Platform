@@ -12,7 +12,9 @@ import {
   buildOpenDataExportRequestedEvent,
   openDataExportJobSchema,
   openDataExportObjectKey,
+  openDataFeaturesToCsv,
   openDataPublicExportSchema,
+  type OpenDataDistributionFormat,
   type OpenDataExportJob,
   type OpenDataPublicExport,
 } from "@civitas/contracts";
@@ -52,6 +54,8 @@ export type BoundedPublicOpenDataExport =
   | {
       kind: "sync";
       body: PublicGeoJSONFeatureCollection;
+      format: OpenDataDistributionFormat;
+      text: string;
       featureCount: number;
       bytes: number;
     }
@@ -133,16 +137,24 @@ function mapFeature(
 
 function syncResult(
   features: PublicOpenDataFeature[],
+  format: OpenDataDistributionFormat,
+  propertyNames: readonly string[],
 ): Extract<BoundedPublicOpenDataExport, { kind: "sync" }> {
   const body: PublicGeoJSONFeatureCollection = {
     type: "FeatureCollection",
     features,
   };
+  const text =
+    format === "csv"
+      ? openDataFeaturesToCsv(features, propertyNames)
+      : JSON.stringify(body);
   return {
     kind: "sync",
     body,
+    format,
+    text,
     featureCount: features.length,
-    bytes: Buffer.byteLength(JSON.stringify(body), "utf8"),
+    bytes: Buffer.byteLength(text, "utf8"),
   };
 }
 
@@ -157,6 +169,7 @@ export async function readBoundedPublicOpenDataExport(
   tenantId: string,
   slug: string,
   limits: OpenDataExportLimits,
+  format: OpenDataDistributionFormat = "geojson",
 ): Promise<BoundedPublicOpenDataExport> {
   assertLimits(limits);
   return withTenantTransaction(
@@ -165,6 +178,9 @@ export async function readBoundedPublicOpenDataExport(
     async (client: PoolClient) => {
       const source = await selectExportSource(client, tenantId, slug);
       if (!source) throw new NotFoundError("Open data dataset not found");
+      if (!source.dataset.formats.includes(format)) {
+        throw new NotFoundError("Open data dataset not found");
+      }
       // Lock and recheck publication so a concurrent withdrawal cannot turn
       // this bounded read into a download of a withdrawn dataset.
       const published = await client.query<{ id: string }>(
@@ -181,7 +197,7 @@ export async function readBoundedPublicOpenDataExport(
         tenantId,
         source.layerId,
       );
-      if (!importId) return syncResult([]);
+      if (!importId) return syncResult([], format, source.allowedProperties);
 
       const features: PublicOpenDataFeature[] = [];
       let lastId: string | null = null;
@@ -230,7 +246,7 @@ export async function readBoundedPublicOpenDataExport(
         if (batchResult.rows.length < batchLimit) break;
       }
 
-      const sync = syncResult(features);
+      const sync = syncResult(features, format, source.allowedProperties);
       // The incremental probe and the final serialization must agree. Keep a
       // final guard so a future serializer change cannot bypass the byte cap.
       if (sync.bytes > limits.maxBytes) {
@@ -319,6 +335,7 @@ export async function queuePublicOpenDataExport(
   pool: Pool,
   tenantId: string,
   slug: string,
+  format: OpenDataDistributionFormat = "geojson",
 ): Promise<OpenDataExportJob> {
   const exportId = randomUUID();
   return withTenantTransaction(
@@ -340,9 +357,9 @@ export async function queuePublicOpenDataExport(
       const inserted = await client.query<ExportJobRow>(
         `INSERT INTO open_data_export_jobs
            (id, tenant_id, dataset_id, status, format, created_by)
-         VALUES ($1, $2, $3, 'queued', 'geojson', $4)
+         VALUES ($1, $2, $3, 'queued', $5, $4)
          RETURNING ${EXPORT_JOB_COLUMNS}`,
-        [exportId, tenantId, datasetId, SYSTEM_ACTOR_ID],
+        [exportId, tenantId, datasetId, SYSTEM_ACTOR_ID, format],
       );
       const row = inserted.rows[0];
       if (!row) throw new Error("Export job insert returned no row");
@@ -398,7 +415,7 @@ export async function getPublicOpenDataExportStatus(
   if (job.status === "completed") {
     const storage = options.storage ?? null;
     if (!storage) throw new OpenDataExportUnavailableError();
-    const expectedKey = openDataExportObjectKey(tenantId, job.id);
+    const expectedKey = openDataExportObjectKey(tenantId, job.id, job.format);
     if (job.storageKey !== expectedKey) {
       throw new OpenDataExportUnavailableError();
     }

@@ -262,7 +262,7 @@ describe.skipIf(!integrationEnabled)("open-data staff datasets", () => {
       { modificationDate: "not-a-date" },
       { provenance: { source: { nested: true } } },
       { formats: [] },
-      { formats: ["csv"] },
+      { formats: ["xml"] },
     ];
     for (const overrides of invalidMetadata) {
       const response = await createDataset(layerId, writerToken, overrides);
@@ -468,7 +468,7 @@ describe.skipIf(!integrationEnabled)("open-data staff datasets", () => {
        SET temporal_start = '2026-02-01T00:00:00.000Z',
            temporal_end = '2026-01-01T00:00:00.000Z'
        WHERE id = $1`,
-      "UPDATE open_data_datasets SET formats = '[\"csv\"]'::jsonb WHERE id = $1",
+      "UPDATE open_data_datasets SET formats = '[\"xml\"]'::jsonb WHERE id = $1",
       "UPDATE open_data_datasets SET provenance = '{\"source\":{\"nested\":true}}'::jsonb WHERE id = $1",
       "UPDATE open_data_datasets SET keywords = '[\"roads\",\"roads\"]'::jsonb WHERE id = $1",
       "UPDATE open_data_datasets SET publisher = '' WHERE id = $1",

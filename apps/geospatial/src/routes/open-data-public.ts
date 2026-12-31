@@ -7,9 +7,11 @@ import type {
 import { ZodError, z } from "zod";
 import type { Pool } from "@civitas/db";
 import {
+  openDataDistributionFormatSchema,
   openDataPublicExportStatusResponseSchema,
   openDataPublicItemsQuerySchema,
   openDataPublicListQuerySchema,
+  type OpenDataDistributionFormat,
   type OpenDataPublicDataset,
 } from "@civitas/contracts";
 import {
@@ -81,6 +83,14 @@ const CRS84 = "http://www.opengis.net/def/crs/OGC/1.3/CRS84";
 const GREGORIAN = "http://www.opengis.net/def/uom/ISO-8601/0/Gregorian";
 const JSON_TYPE = "application/json";
 const GEOJSON_TYPE = "application/geo+json";
+const FORMAT_CONTENT_TYPES: Record<OpenDataDistributionFormat, string> = {
+  geojson: GEOJSON_TYPE,
+  json: JSON_TYPE,
+  csv: "text/csv; charset=utf-8",
+};
+const downloadQuerySchema = z.object({
+  format: openDataDistributionFormatSchema.default("geojson"),
+});
 const LD_JSON_TYPE = "application/ld+json";
 
 const SLUG_PATTERN = /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/;
@@ -456,6 +466,7 @@ export function registerOpenDataPublicRoutes(
       const { tenant, host } = await resolveActiveTenant(request);
       await enforcePublicQuota(request, tenant.tenantId);
       const { slug } = slugParamsSchema.parse(request.params);
+      const { format } = downloadQuerySchema.parse(request.query ?? {});
       const result = await readBoundedPublicOpenDataExport(
         deps.pool,
         tenant.tenantId,
@@ -465,17 +476,18 @@ export function registerOpenDataPublicRoutes(
             deps.openDataExportMaxFeatures ?? OPEN_DATA_EXPORT_MAX_FEATURES,
           maxBytes: deps.openDataExportMaxBytes ?? OPEN_DATA_EXPORT_MAX_BYTES,
         },
+        format,
       );
       if (result.kind === "sync") {
-        const body = JSON.stringify(result.body);
+        const body = result.text;
         return reply
           .code(200)
           .headers({
             ...noStoreHeaders,
-            "content-disposition": `attachment; filename="${slug}.geojson"`,
+            "content-disposition": `attachment; filename="${slug}.${format}"`,
             "content-length": String(Buffer.byteLength(body, "utf8")),
           })
-          .type(GEOJSON_TYPE)
+          .type(FORMAT_CONTENT_TYPES[format])
           .send(body);
       }
 
@@ -483,6 +495,7 @@ export function registerOpenDataPublicRoutes(
         deps.pool,
         tenant.tenantId,
         slug,
+        format,
       );
       const statusUrl = `${publicBaseUrl(request, host)}/exports/${job.id}`;
       const parsedResponse =

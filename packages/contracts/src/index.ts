@@ -23,4 +23,5 @@ export * from "./geo.ts";
 export * from "./open-data.ts";
 export * from "./territorial.ts";
 export * from "./participation.ts";
+export * from "./transparency.ts";
 export * from "./assembly.ts";

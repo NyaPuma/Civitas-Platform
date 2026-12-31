@@ -85,7 +85,7 @@ describe("open-data contracts", () => {
       "yearly",
       "irregular",
     ]);
-    expect(OPEN_DATA_DISTRIBUTION_FORMATS).toEqual(["geojson"]);
+    expect(OPEN_DATA_DISTRIBUTION_FORMATS).toEqual(["geojson", "json", "csv"]);
     expect(openDataDatasetInputSchema.safeParse(input).success).toBe(true);
     expect(
       openDataDatasetInputSchema.safeParse({ ...input, licence: " proprietary " })
@@ -96,7 +96,7 @@ describe("open-data contracts", () => {
         .success,
     ).toBe(false);
     expect(
-      openDataDatasetInputSchema.safeParse({ ...input, format: "csv" }).success,
+      openDataDatasetInputSchema.safeParse({ ...input, format: "xml" }).success,
     ).toBe(false);
   });
 
@@ -252,7 +252,7 @@ describe("open-data contracts", () => {
 
     for (const formats of [
       [],
-      ["csv"],
+      ["xml"],
       ["geojson", "geojson"],
       Array.from({ length: 11 }, () => "geojson"),
     ]) {

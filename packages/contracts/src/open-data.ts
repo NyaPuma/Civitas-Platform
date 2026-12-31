@@ -28,7 +28,11 @@ export const OPEN_DATA_UPDATE_FREQUENCIES = [
 export type OpenDataUpdateFrequency =
   (typeof OPEN_DATA_UPDATE_FREQUENCIES)[number];
 
-export const OPEN_DATA_DISTRIBUTION_FORMATS = ["geojson"] as const;
+export const OPEN_DATA_DISTRIBUTION_FORMATS = [
+  "geojson",
+  "json",
+  "csv",
+] as const;
 export type OpenDataDistributionFormat =
   (typeof OPEN_DATA_DISTRIBUTION_FORMATS)[number];
 
@@ -447,8 +451,53 @@ export type OpenDataExportFailureSummary =
 export function openDataExportObjectKey(
   tenantId: string,
   exportId: string,
+  format: OpenDataDistributionFormat = "geojson",
 ): string {
-  return `${tenantId}/open-data/exports/${exportId}.geojson`;
+  return `${tenantId}/open-data/exports/${exportId}.${format}`;
+}
+
+function csvCell(value: unknown): string {
+  if (value === null || value === undefined) return "";
+  const text =
+    typeof value === "object" ? JSON.stringify(value) : String(value);
+  return /[",\r\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
+}
+
+/** CSV header row for an export over the dataset's allowlisted properties. */
+export function openDataCsvHeader(propertyNames: readonly string[]): string {
+  return ["id", ...propertyNames, "geometry"].map(csvCell).join(",");
+}
+
+/** One CSV data row; geometry travels as compact GeoJSON text. */
+export function openDataFeatureToCsvRow(
+  feature: {
+    id: string | number;
+    geometry: unknown;
+    properties: Record<string, unknown>;
+  },
+  propertyNames: readonly string[],
+): string {
+  return [
+    csvCell(feature.id),
+    ...propertyNames.map((name) => csvCell(feature.properties[name])),
+    csvCell(feature.geometry),
+  ].join(",");
+}
+
+/** Serializes already-projected features to CSV over the given columns. */
+export function openDataFeaturesToCsv(
+  features: readonly {
+    id: string | number;
+    geometry: unknown;
+    properties: Record<string, unknown>;
+  }[],
+  propertyNames: readonly string[],
+): string {
+  const lines = [openDataCsvHeader(propertyNames)];
+  for (const feature of features) {
+    lines.push(openDataFeatureToCsvRow(feature, propertyNames));
+  }
+  return `${lines.join("\r\n")}\r\n`;
 }
 
 /**
