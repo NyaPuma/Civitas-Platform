@@ -28,7 +28,9 @@ async function proxy(
   const { path } = await context.params;
   if (
     path.length === 0 ||
-    (path[0] !== "servico" && path[0] !== "verticals") ||
+    (path[0] !== "servico" &&
+      path[0] !== "verticals" &&
+      path[0] !== "backoffice") ||
     path.some((segment) => segment === "." || segment === "..")
   ) {
     return NextResponse.json(

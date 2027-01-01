@@ -176,6 +176,7 @@ export const createStockItemRequestSchema = z.object({
   unit: z.string().trim().min(1).max(40).default("unit"),
   quantity: z.number().int().min(0).max(10_000_000).default(0),
   reorderThreshold: z.number().int().min(0).max(10_000_000).default(0),
+  unitCostCents: z.number().int().min(0).max(Number.MAX_SAFE_INTEGER).default(0),
   expiresOn: z.string().date().optional(),
   locationLabel: z.string().trim().min(1).max(200).optional(),
 });
@@ -188,6 +189,7 @@ export const createStockMovementRequestSchema = z.object({
     message: "delta must be non-zero",
   }),
   reason: z.string().trim().min(1).max(500).optional(),
+  workOrderId: z.string().uuid().optional(),
 });
 export type CreateStockMovementRequest = z.infer<
   typeof createStockMovementRequestSchema
@@ -200,6 +202,7 @@ export const stockItemSchema = z.object({
   unit: z.string(),
   quantity: z.number().int(),
   reorderThreshold: z.number().int(),
+  unitCostCents: z.number().int().optional(),
   belowReorder: z.boolean(),
   expiresOn: z.string().nullable(),
   locationLabel: z.string().nullable(),
@@ -214,6 +217,7 @@ export const stockMovementSchema = z.object({
   itemId: z.string().uuid(),
   kind: z.enum(STOCK_MOVEMENT_KINDS),
   delta: z.number().int(),
+  workOrderId: z.string().uuid().nullable().optional(),
   reason: z.string().nullable(),
   actorUserId: z.string().uuid(),
   createdAt: z.string(),

@@ -37,6 +37,11 @@ export const documentSchema = z.object({
   sizeBytes: z.number().int().nonnegative(),
   checksumSha256: z.string(),
   public: z.boolean(),
+  folderId: z.string().uuid().nullable().optional(),
+  retentionUntil: z.string().nullable().optional(),
+  legalHold: z.boolean().optional(),
+  version: z.number().int().positive().optional(),
+  supersedesDocumentId: z.string().uuid().nullable().optional(),
   createdAt: z.string(),
 });
 export type Document = z.infer<typeof documentSchema>;

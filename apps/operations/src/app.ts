@@ -16,6 +16,7 @@ import { registerCivilProtectionRoutes } from "./routes/civil-protection.ts";
 import { registerMobilityEnvironmentRoutes } from "./routes/mobility-environment.ts";
 import { registerServicoRoutes } from "./routes/servico.ts";
 import { registerVerticalsRoutes } from "./routes/verticals.ts";
+import { registerBackofficeRoutes } from "./routes/backoffice.ts";
 import { createStorage, type Storage } from "@civitas/object-storage";
 
 export interface OperationsAppOptions {
@@ -131,6 +132,11 @@ export async function buildOperationsApp(
     publicReportGlobalQuota,
     publicTrackQuota,
     publicTrackGlobalQuota,
+  });
+  registerBackofficeRoutes(app, {
+    pool,
+    verifyToken,
+    paymentsMbEntity: config.paymentsMbEntity ?? "",
   });
   registerPublicRoutes(app, {
     pool,

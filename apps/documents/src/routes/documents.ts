@@ -12,17 +12,24 @@ import {
 } from "@civitas/service-kit";
 import {
   DOCUMENT_CATEGORIES,
+  createDocumentFolderRequestSchema,
   documentUploadMetadataSchema,
   isAllowedDocumentContentType,
+  linkDocumentVersionRequestSchema,
   listParamsSchema,
+  updateDocumentGedRequestSchema,
   updateDocumentRequestSchema,
 } from "@civitas/contracts";
 import {
+  createDocumentFolder,
   deleteDocumentRecord,
   getDocumentObject,
   insertDocument,
+  linkDocumentVersion,
+  listDocumentFolders,
   listDocuments,
   setDocumentPublic,
+  updateDocumentGed,
 } from "../documents.ts";
 import {
   deleteObject,
@@ -156,9 +163,68 @@ export function registerDocumentRoutes(
       "documents:read",
     );
     const params = listParamsSchema.parse(request.query);
+    const query = (request.query ?? {}) as { folderId?: string };
+    const folderId = query.folderId ? z.string().uuid().parse(query.folderId) : undefined;
     return reply
       .code(200)
-      .send(await listDocuments(deps.pool, context, params));
+      .send(await listDocuments(deps.pool, context, params, folderId));
+  });
+
+  app.get("/documents/folders", async (request, reply) => {
+    const context = await requirePrincipal(
+      request,
+      deps.verifyToken,
+      "documents:read",
+    );
+    return reply
+      .code(200)
+      .send({ items: await listDocumentFolders(deps.pool, context) });
+  });
+
+  app.post("/documents/folders", async (request, reply) => {
+    const context = await requirePrincipal(
+      request,
+      deps.verifyToken,
+      "documents:write",
+    );
+    const body = createDocumentFolderRequestSchema.parse(
+      await readJsonBody(request.body),
+    );
+    return reply
+      .code(201)
+      .send(await createDocumentFolder(deps.pool, context, body));
+  });
+
+  app.patch("/documents/:id/ged", async (request, reply) => {
+    const context = await requirePrincipal(
+      request,
+      deps.verifyToken,
+      "documents:write",
+    );
+    const { id } = idParamsSchema.parse(request.params);
+    const body = updateDocumentGedRequestSchema.parse(
+      await readJsonBody(request.body),
+    );
+    return reply
+      .code(200)
+      .send(await updateDocumentGed(deps.pool, context, id, body));
+  });
+
+  app.post("/documents/:id/link-version", async (request, reply) => {
+    const context = await requirePrincipal(
+      request,
+      deps.verifyToken,
+      "documents:write",
+    );
+    const { id } = idParamsSchema.parse(request.params);
+    const body = linkDocumentVersionRequestSchema.parse(
+      await readJsonBody(request.body),
+    );
+    return reply
+      .code(200)
+      .send(
+        await linkDocumentVersion(deps.pool, context, id, body.previousDocumentId),
+      );
   });
 
   app.get("/documents/:id/download-url", async (request, reply) => {

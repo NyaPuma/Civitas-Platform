@@ -18,7 +18,7 @@ function scope(context: TenantContext) {
   return { tenantId: context.tenantId, actorId: context.userId };
 }
 
-const ITEM_COLUMNS = `id, sku, name, unit, quantity, reorder_threshold, expires_on, location_label, version, created_at, updated_at`;
+const ITEM_COLUMNS = `id, sku, name, unit, quantity, reorder_threshold, unit_cost_cents, expires_on, location_label, version, created_at, updated_at`;
 
 interface ItemRow {
   id: string;
@@ -27,6 +27,7 @@ interface ItemRow {
   unit: string;
   quantity: number;
   reorder_threshold: number;
+  unit_cost_cents: string;
   expires_on: string | null;
   location_label: string | null;
   version: number;
@@ -42,6 +43,7 @@ function mapItem(row: ItemRow): StockItem {
     unit: row.unit,
     quantity: row.quantity,
     reorderThreshold: row.reorder_threshold,
+    unitCostCents: Number(row.unit_cost_cents),
     belowReorder: row.quantity <= row.reorder_threshold,
     expiresOn: row.expires_on,
     locationLabel: row.location_label,
@@ -59,8 +61,8 @@ export async function createStockItem(
   return withTenantTransaction(pool, scope(context), async (client) => {
     const result = await client.query<ItemRow>(
       `INSERT INTO stock_items
-         (tenant_id, sku, name, unit, quantity, reorder_threshold, expires_on, location_label, created_by)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING ${ITEM_COLUMNS}`,
+         (tenant_id, sku, name, unit, quantity, reorder_threshold, unit_cost_cents, expires_on, location_label, created_by)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING ${ITEM_COLUMNS}`,
       [
         context.tenantId,
         input.sku ?? null,
@@ -68,6 +70,7 @@ export async function createStockItem(
         input.unit,
         input.quantity,
         input.reorderThreshold,
+        input.unitCostCents,
         input.expiresOn ?? null,
         input.locationLabel ?? null,
         context.userId,
@@ -97,13 +100,14 @@ export async function listStockItems(
   );
 }
 
-const MOVEMENT_COLUMNS = `id, item_id, kind, delta, reason, created_by, created_at`;
+const MOVEMENT_COLUMNS = `id, item_id, kind, delta, work_order_id, reason, created_by, created_at`;
 
 interface MovementRow {
   id: string;
   item_id: string;
   kind: StockMovement["kind"];
   delta: number;
+  work_order_id: string | null;
   reason: string | null;
   created_by: string;
   created_at: Date;
@@ -115,6 +119,7 @@ function mapMovement(row: MovementRow): StockMovement {
     itemId: row.item_id,
     kind: row.kind,
     delta: row.delta,
+    workOrderId: row.work_order_id,
     reason: row.reason,
     actorUserId: row.created_by,
     createdAt: row.created_at.toISOString(),
@@ -147,14 +152,22 @@ export async function createStockMovement(
        WHERE id = $1 AND tenant_id = $2`,
       [input.itemId, context.tenantId, next],
     );
+    if (input.workOrderId) {
+      const workOrder = await client.query(
+        `SELECT id FROM work_orders WHERE tenant_id = $1 AND id = $2`,
+        [context.tenantId, input.workOrderId],
+      );
+      if (!workOrder.rows[0]) throw new NotFoundError("Work order not found");
+    }
     const result = await client.query<MovementRow>(
-      `INSERT INTO stock_movements (tenant_id, item_id, kind, delta, reason, created_by)
-       VALUES ($1, $2, $3, $4, $5, $6) RETURNING ${MOVEMENT_COLUMNS}`,
+      `INSERT INTO stock_movements (tenant_id, item_id, kind, delta, work_order_id, reason, created_by)
+       VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING ${MOVEMENT_COLUMNS}`,
       [
         context.tenantId,
         input.itemId,
         input.kind,
         input.delta,
+        input.workOrderId ?? null,
         input.reason ?? null,
         context.userId,
       ],
