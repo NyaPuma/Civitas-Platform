@@ -196,16 +196,16 @@ Transformar a Civitas numa **plataforma municipal multi-inquilino completa**, ca
 |---|---|---|---|---|
 | Gestão de equipa e papéis (RBAC por inquilino) | ✅ Disponível | P0 | H1 | Convites, alteração de papéis, remoção com auditoria |
 | Perfil institucional e branding por município | ✅ Disponível | P0 | H1 | Contactos, notas internas privadas, idioma e identidade visual |
-| Ordens de Trabalho (Work Orders) e Manutenção | ✅ Disponível | P0 | H2 | Ordens de trabalho dedicadas ligáveis a ocorrências (criação manual e a partir do detalhe da ocorrência), com equipa, prioridade, data e custo |
-| Inventário de Ativos Municipais (EAM/CMMS) | 📋 Planeado | P1 | H3 | Edifícios, viaturas, geradores, hidrantes, parques, escolas e manutenção preventiva |
-| Gestão de Frotas e Combustível | 📋 Planeado | P1 | H3 | Inspeções, seguros, revisões, consumo, reservas internas e alertas |
-| Gestão de Armazéns, Stocks e Materiais | 📋 Planeado | P2 | H4 | Entradas/saídas, custos por ordem de trabalho e limiares de reposição |
-| Gestão Documental Eletrónica (GED) e Arquivo | 🟡 Parcial | P1 | H2 | Hoje suporta upload e visibilidade; evoluir para pastas, versões, OCR, retenção e assinatura digital |
-| Workflow e Assinatura Digital Qualificada | 📋 Planeado | P1 | H3 | Aprovações internas, despachos, carimbo temporal e assinatura (CMD / eIDAS) |
-| Tesouraria, Taxas e Conciliação Bancária | 📋 Planeado | P2 | H4 | Integração ERP/SNC-AP, faturas, planos prestacionais e cobrança coerciva |
-| Gestão de Contratos e Alertas de Renovação | 📋 Planeado | P2 | H3 | Prazos, garantias, gestores de contrato, faturas associadas e avisos |
-| Portal do Trabalhador Municipal | 📋 Planeado | P2 | H4 | Turnos, férias, formação, comunicados internos e reportes de segurança no trabalho |
-| Business Intelligence e Relatórios Agendados | 📋 Planeado | P1 | H3 | Dashboards exportáveis em PDF/CSV/Excel, KPIs de SLA e envio semanal automático |
+| Ordens de Trabalho (Work Orders) e Manutenção | ✅ Disponível | P0 | H2 | Criação manual e a partir de ocorrências/reportes 311 e requerimentos, com custos imputados de stock valorado por ordem |
+| Inventário de Ativos Municipais (EAM/CMMS) | ✅ Disponível | P1 | H3 | Ativos com planos de manutenção preventiva (alertas de vencimento) e registo de inspeções |
+| Gestão de Frotas e Combustível | ✅ Disponível | P1 | H3 | Viaturas com seguro/inspeção/revisão sob alerta, registos de combustível e reservas internas anti-sobreposição |
+| Gestão de Armazéns, Stocks e Materiais | ✅ Disponível | P2 | H4 | Entradas/saídas ligadas a ordens de trabalho, custo unitário por item, limiares de reposição e alertas de validade |
+| Gestão Documental Eletrónica (GED) e Arquivo | 🟡 Parcial | P1 | H2 | Pastas, versões encadeadas, retenção e legal hold (bloqueia eliminação); OCR não implementado |
+| Workflow e Assinatura Digital Qualificada | 🟡 Parcial | P1 | H3 | Despachos internos com selo SHA-256 e carimbo temporal verificável; assinatura qualificada eIDAS depende de conector do operador |
+| Tesouraria, Taxas e Conciliação Bancária | 🟡 Parcial | P2 | H4 | Faturas com plano de prestações sobre referências Multibanco e estado derivado dos pagamentos; integração ERP/SNC-AP não ligada |
+| Gestão de Contratos e Alertas de Renovação | ✅ Disponível | P2 | H3 | Contratos geridos com prazos, garantia, gestor e alertas de renovação configuráveis por contrato |
+| Portal do Trabalhador Municipal | 🟡 Parcial | P2 | H4 | Pedidos de férias/troca/formação com decisão, comunicados internos e reportes de segurança no trabalho; dados de RH permanecem externos |
+| Business Intelligence e Relatórios Agendados | 🟡 Parcial | P1 | H3 | Painel `/backoffice` com KPIs e SLA (ocorrências, pedidos, reclamações, CSAT, frotas/stock) e exportação CSV a pedido; envio agendado não implementado |
 
 ---
 

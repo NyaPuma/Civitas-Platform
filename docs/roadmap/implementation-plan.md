@@ -105,15 +105,16 @@ Backend/API entregue (operations + geospatial); UI web dedicada por domínio con
 - [x] Cemitérios: jazigos/covas, concessões, pesquisa pública de localização
 
 ## Lote 9 — Domínio 9 (backoffice)
-- [ ] Ordens de trabalho: entidade dedicada, criação manual e a partir de 311/ocorrência, custos
-- [ ] Ativos: manutenção preventiva (planos, vencimentos), inspeções
-- [ ] Frotas: inspeções/seguro/revisões (alertas), combustível (registos), reservas internas
-- [ ] Armazéns/stocks/movimentos (Lote 3) c/ limiar de reposição e custo por OT
-- [ ] GED: pastas, versões, retenção (OCR: honesto parcial — extração de texto quando disponível)
-- [ ] Despachos internos + assinatura com hash/carimbo (qualificada eIDAS via conector)
-- [ ] Tesouraria: faturas de taxas, planos prestacionais, conciliação por callback/manual
-- [ ] Portal do trabalhador: pedidos de férias/troca de turno/formação, comunicações, reportes de segurança
-- [ ] BI: painel de KPIs/SLA + exportação CSV; relatórios agendados via worker→documentos
+- [x] Ordens de trabalho: criação manual e a partir de 311/ocorrência/requerimento, custos de stock por OT
+- [x] Ativos: manutenção preventiva (planos, vencimentos), inspeções
+- [x] Frotas: inspeções/seguro/revisões (alertas), combustível (registos), reservas internas
+- [x] Armazéns/stocks/movimentos c/ limiar de reposição, custo unitário e custo por OT
+- [x] GED: pastas, versões, retenção e legal hold (OCR honestamente não implementado)
+- [x] Despachos internos + assinatura com hash/carimbo (qualificada eIDAS via conector do operador)
+- [x] Tesouraria: faturas de taxas com prestações sobre referências MB; ERP/SNC-AP fora de alcance
+- [x] Contratos geridos com alertas de renovação
+- [x] Portal do trabalhador: pedidos de férias/troca/formação, comunicados, reportes de segurança
+- [x] BI: painel de KPIs/SLA + exportação CSV (relatórios agendados pendentes)
 
 ## Lote 10 — Plataforma/sustentação
 - [ ] Notificações: outbox c/ canais email/SMS/push/WhatsApp via gateway configurável HMAC, templates pt/en, registo de entrega, bounce callback, throttling
