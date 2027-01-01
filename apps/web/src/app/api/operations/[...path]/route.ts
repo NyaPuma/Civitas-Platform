@@ -26,11 +26,10 @@ async function proxy(
     );
   }
   const { path } = await context.params;
+  const allowed = ["servico", "verticals", "backoffice", "urbanismo", "notifications", "webhooks"];
   if (
     path.length === 0 ||
-    (path[0] !== "servico" &&
-      path[0] !== "verticals" &&
-      path[0] !== "backoffice") ||
+    !allowed.includes(path[0]!) ||
     path.some((segment) => segment === "." || segment === "..")
   ) {
     return NextResponse.json(

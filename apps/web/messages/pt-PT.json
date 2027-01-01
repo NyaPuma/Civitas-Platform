@@ -1940,6 +1940,75 @@
     "reportSafety": "Reportar problema de segurança",
     "announcementsTitle": "Comunicados internos",
     "pinned": "Fixado",
-    "publish": "Publicar"
+    "publish": "Publicar",
+    "notificationsTitle": "Notificações",
+    "channel": "Canal",
+    "recipient": "Destinatário",
+    "templateKey": "Chave do template",
+    "message": "Mensagem",
+    "enqueue": "Enfileirar",
+    "webhooksTitle": "Webhooks de saída",
+    "webhookEvents": "Eventos (separados por vírgulas)",
+    "description": "Descrição",
+    "webhookSecretOnce": "Segredo (mostrado uma vez):",
+    "urbanismoTitle": "Licenciamento e fiscalização",
+    "approveLicence": "Aprovar",
+    "createEnforcement": "Registar auto",
+    "fine": "Coima (EUR)",
+    "aiTitle": "Governação de IA",
+    "purpose": "Finalidade",
+    "riskLevel": "Nível de risco",
+    "humanReview": "Revisão humana obrigatória",
+    "ownerName": "Responsável"
+  },
+  "urbanismo": {
+    "title": "Licenciamento urbanístico",
+    "body": "Submeta pedidos de obras, acompanhe vistorias e taxas de licença.",
+    "newTitle": "Novo pedido",
+    "newBody": "Comunicação prévia, licenciamento, alteração ou demolição.",
+    "applicantName": "Nome do requerente",
+    "applicantEmail": "Email do requerente",
+    "kind": "Tipo",
+    "kinds": {
+      "prior_notice": "Comunicação prévia",
+      "licence": "Licenciamento",
+      "alteration": "Alteração",
+      "demolition": "Demolição"
+    },
+    "works": "Descrição da obra",
+    "address": "Morada",
+    "parish": "Freguesia",
+    "estimatedCost": "Custo estimado (EUR)",
+    "submit": "Submeter pedido",
+    "created": "Pedido registado com o código",
+    "keepCode": "Guarde o código e o seu email para acompanhar o processo.",
+    "formError": "O pedido não pôde ser concluído. Verifique os dados e tente novamente.",
+    "trackTitle": "Acompanhar um processo",
+    "code": "Código do processo",
+    "track": "Acompanhar",
+    "statuses": {
+      "submitted": "Submetido",
+      "in_review": "Em análise",
+      "approved": "Aprovado",
+      "rejected": "Rejeitado",
+      "concluded": "Concluído"
+    },
+    "feeReference": "Referência da taxa (Multibanco):"
+  },
+  "freguesia": {
+    "title": "Freguesias",
+    "body": "Microsites por freguesia com eventos locais e alertas.",
+    "empty": "Ainda não há eventos por freguesia publicados.",
+    "unavailable": "Os dados da freguesia estão momentaneamente indisponíveis. Tente novamente mais tarde.",
+    "detailBody": "Eventos locais e alertas desta freguesia.",
+    "eventsTitle": "Próximos eventos",
+    "eventsEmpty": "Sem eventos próximos nesta freguesia.",
+    "alertsTitle": "Alertas desta freguesia",
+    "alertsBody": "Subscreva para receber alertas desta freguesia."
+  },
+  "pwa": {
+    "offlineTitle": "Está offline",
+    "offlineBody": "Esta página precisa de rede. O conteúdo já visitado pode continuar acessível; registos do diário feitos offline ficam em fila e são enviados automaticamente.",
+    "queuedEntries": "Registos offline do diário a sincronizar:"
   }
 }

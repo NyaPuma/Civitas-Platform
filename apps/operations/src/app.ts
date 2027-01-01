@@ -17,6 +17,8 @@ import { registerMobilityEnvironmentRoutes } from "./routes/mobility-environment
 import { registerServicoRoutes } from "./routes/servico.ts";
 import { registerVerticalsRoutes } from "./routes/verticals.ts";
 import { registerBackofficeRoutes } from "./routes/backoffice.ts";
+import { registerNotificationsRoutes } from "./routes/notifications.ts";
+import { registerUrbanismoRoutes } from "./routes/urbanismo.ts";
 import { createStorage, type Storage } from "@civitas/object-storage";
 
 export interface OperationsAppOptions {
@@ -136,6 +138,22 @@ export async function buildOperationsApp(
   registerBackofficeRoutes(app, {
     pool,
     verifyToken,
+    paymentsMbEntity: config.paymentsMbEntity ?? "",
+    identityUrl: config.identityUrl,
+  });
+  registerNotificationsRoutes(app, {
+    pool,
+    verifyToken,
+    fieldEncryptionKeyBase64: config.fieldEncryptionKeyBase64 ?? "",
+    notificationsGatewaySecret: config.notificationsGatewaySecret ?? "",
+  });
+  registerUrbanismoRoutes(app, {
+    pool,
+    verifyToken,
+    resolveTenant: options.resolveTenant ?? createHostResolver(config.identityUrl),
+    trustProxy: config.trustProxy,
+    publicReportQuota,
+    publicReportGlobalQuota,
     paymentsMbEntity: config.paymentsMbEntity ?? "",
   });
   registerPublicRoutes(app, {

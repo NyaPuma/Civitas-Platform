@@ -13,10 +13,16 @@ import { randomBytes } from "node:crypto";
 import { resolveTxt } from "node:dns/promises";
 import {
   addTenantDomainRequestSchema,
+  createFederationAgreementRequestSchema,
+  createPlatformIncidentRequestSchema,
   provisionTenantRequestSchema,
+  updatePlatformIncidentRequestSchema,
   updateTenantBrandingRequestSchema,
   updateTenantStatusRequestSchema,
   uploadTenantLogoRequestSchema,
+  upsertConnectorRequestSchema,
+  CONNECTOR_KINDS,
+  type ConnectorKind,
   type ListPlatformTenantsResponse,
   type ProvisionTenantResponse,
 } from "@civitas/contracts";
@@ -378,4 +384,251 @@ export function registerPlatformRoutes(
     },
   );
 
+  // ─── National connectors registry ───
+
+  app.get("/platform/connectors", async (request, reply) => {
+    await requirePlatformAdmin(request);
+    const result = await pool.query<{
+      id: string;
+      kind: ConnectorKind;
+      enabled: boolean;
+      base_url: string | null;
+      notes: string | null;
+      updated_at: Date;
+    }>(
+      `SELECT id, kind, enabled, base_url, notes, updated_at
+         FROM platform_connectors ORDER BY kind`,
+    );
+    const byKind = new Map(result.rows.map((row) => [row.kind, row]));
+    const items = CONNECTOR_KINDS.map((kind) => {
+      const row = byKind.get(kind);
+      return {
+        id: row?.id ?? "00000000-0000-4000-8000-000000000000",
+        kind,
+        enabled: row?.enabled ?? false,
+        configured: Boolean(row?.base_url),
+        baseUrl: row?.base_url ?? null,
+        notes: row?.notes ?? null,
+        updatedAt: row?.updated_at.toISOString() ?? new Date(0).toISOString(),
+      };
+    });
+    return reply.code(200).send({ items });
+  });
+
+  app.put("/platform/connectors", async (request, reply) => {
+    const claims = await requirePlatformAdmin(request);
+    const body = upsertConnectorRequestSchema.parse(request.body);
+    const result = await pool.query<{
+      id: string;
+      kind: ConnectorKind;
+      enabled: boolean;
+      base_url: string | null;
+      notes: string | null;
+      updated_at: Date;
+    }>(
+      `INSERT INTO platform_connectors (kind, enabled, base_url, notes, updated_by)
+       VALUES ($1,$2,$3,$4,$5)
+       ON CONFLICT (kind) DO UPDATE
+         SET enabled = EXCLUDED.enabled, base_url = EXCLUDED.base_url,
+             notes = EXCLUDED.notes, updated_by = EXCLUDED.updated_by,
+             updated_at = now()
+       RETURNING id, kind, enabled, base_url, notes, updated_at`,
+      [body.kind, body.enabled, body.baseUrl ?? null, body.notes ?? null, claims.sub],
+    );
+    const row = result.rows[0]!;
+    return reply.code(200).send({
+      id: row.id,
+      kind: row.kind,
+      enabled: row.enabled,
+      configured: Boolean(row.base_url),
+      baseUrl: row.base_url,
+      notes: row.notes,
+      updatedAt: row.updated_at.toISOString(),
+    });
+  });
+
+  // ─── CIM federation agreements ───
+
+  app.get("/platform/federation/agreements", async (request, reply) => {
+    await requirePlatformAdmin(request);
+    const result = await pool.query<{
+      id: string;
+      grantor_tenant_id: string;
+      grantee_tenant_id: string;
+      resources: string[];
+      status: "active" | "suspended" | "expired";
+      expires_on: Date | null;
+      created_at: Date;
+    }>(
+      `SELECT id, grantor_tenant_id, grantee_tenant_id, resources, status, expires_on, created_at
+         FROM federation_agreements ORDER BY created_at DESC`,
+    );
+    return reply.code(200).send({
+      items: result.rows.map((row) => ({
+        id: row.id,
+        grantorTenantId: row.grantor_tenant_id,
+        granteeTenantId: row.grantee_tenant_id,
+        resources: row.resources,
+        status: row.status,
+        expiresOn: row.expires_on ? row.expires_on.toISOString().slice(0, 10) : null,
+        createdAt: row.created_at.toISOString(),
+      })),
+    });
+  });
+
+  app.post("/platform/federation/agreements", async (request, reply) => {
+    const claims = await requirePlatformAdmin(request);
+    const body = createFederationAgreementRequestSchema.parse(request.body);
+    if (body.grantorTenantId === body.granteeTenantId) {
+      throw new BadRequestError("Grantor and grantee must differ");
+    }
+    for (const tenantId of [body.grantorTenantId, body.granteeTenantId]) {
+      const found = await pool.query(
+        "SELECT id FROM tenants WHERE id = $1",
+        [tenantId],
+      );
+      if (!found.rows[0]) throw new NotFoundError(`Tenant ${tenantId} not found`);
+    }
+    try {
+      const result = await pool.query<{
+        id: string;
+        grantor_tenant_id: string;
+        grantee_tenant_id: string;
+        resources: string[];
+        status: "active" | "suspended" | "expired";
+        expires_on: Date | null;
+        created_at: Date;
+      }>(
+        `INSERT INTO federation_agreements
+           (grantor_tenant_id, grantee_tenant_id, resources, expires_on, created_by)
+         VALUES ($1,$2,$3,$4,$5)
+         RETURNING id, grantor_tenant_id, grantee_tenant_id, resources, status, expires_on, created_at`,
+        [
+          body.grantorTenantId,
+          body.granteeTenantId,
+          JSON.stringify(body.resources),
+          body.expiresOn ?? null,
+          claims.sub,
+        ],
+      );
+      const row = result.rows[0]!;
+      return reply.code(201).send({
+        id: row.id,
+        grantorTenantId: row.grantor_tenant_id,
+        granteeTenantId: row.grantee_tenant_id,
+        resources: row.resources,
+        status: row.status,
+        expiresOn: row.expires_on ? row.expires_on.toISOString().slice(0, 10) : null,
+        createdAt: row.created_at.toISOString(),
+      });
+    } catch (error) {
+      if ((error as { code?: string }).code === "23505") {
+        throw new ConflictError("An active agreement already exists for this pair");
+      }
+      throw error;
+    }
+  });
+
+  app.patch("/platform/federation/agreements/:id", async (request, reply) => {
+    await requirePlatformAdmin(request);
+    const { id } = z.object({ id: z.string().uuid() }).parse(request.params);
+    const body = z
+      .object({ status: z.enum(["active", "suspended", "expired"]) })
+      .parse(request.body);
+    const result = await pool.query<{ id: string; status: string }>(
+      `UPDATE federation_agreements SET status = $2, updated_at = now()
+        WHERE id = $1 RETURNING id, status`,
+      [id, body.status],
+    );
+    const row = result.rows[0];
+    if (!row) throw new NotFoundError("Agreement not found");
+    return reply.code(200).send({ id: row.id, status: row.status });
+  });
+
+  // ─── NIS2 platform incident register ───
+
+  app.get("/platform/incidents", async (request, reply) => {
+    await requirePlatformAdmin(request);
+    const result = await pool.query<{
+      id: string;
+      title: string;
+      severity: "low" | "medium" | "high" | "critical";
+      status: "detected" | "notified" | "contained" | "resolved";
+      summary: string;
+      detected_at: Date;
+      notified_at: Date | null;
+      created_at: Date;
+    }>(
+      `SELECT id, title, severity, status, summary, detected_at, notified_at, created_at
+         FROM platform_incidents ORDER BY detected_at DESC, id DESC LIMIT 200`,
+    );
+    return reply.code(200).send({
+      items: result.rows.map((row) => ({
+        id: row.id,
+        title: row.title,
+        severity: row.severity,
+        status: row.status,
+        summary: row.summary,
+        detectedAt: row.detected_at.toISOString(),
+        notifiedAt: row.notified_at?.toISOString() ?? null,
+        createdAt: row.created_at.toISOString(),
+      })),
+    });
+  });
+
+  app.post("/platform/incidents", async (request, reply) => {
+    const claims = await requirePlatformAdmin(request);
+    const body = createPlatformIncidentRequestSchema.parse(request.body);
+    const result = await pool.query<{
+      id: string;
+      title: string;
+      severity: "low" | "medium" | "high" | "critical";
+      status: "detected" | "notified" | "contained" | "resolved";
+      summary: string;
+      detected_at: Date;
+      notified_at: Date | null;
+      created_at: Date;
+    }>(
+      `INSERT INTO platform_incidents (title, severity, summary, detected_at, created_by)
+       VALUES ($1,$2,$3,$4,$5)
+       RETURNING id, title, severity, status, summary, detected_at, notified_at, created_at`,
+      [body.title, body.severity, body.summary, body.detectedAt ?? new Date().toISOString(), claims.sub],
+    );
+    const row = result.rows[0]!;
+    return reply.code(201).send({
+      id: row.id,
+      title: row.title,
+      severity: row.severity,
+      status: row.status,
+      summary: row.summary,
+      detectedAt: row.detected_at.toISOString(),
+      notifiedAt: row.notified_at?.toISOString() ?? null,
+      createdAt: row.created_at.toISOString(),
+    });
+  });
+
+  app.patch("/platform/incidents/:id", async (request, reply) => {
+    await requirePlatformAdmin(request);
+    const { id } = z.object({ id: z.string().uuid() }).parse(request.params);
+    const body = updatePlatformIncidentRequestSchema.parse(request.body);
+    const result = await pool.query<{ id: string; status: string }>(
+      `UPDATE platform_incidents
+          SET status = COALESCE($2, status),
+              notified_at = CASE WHEN $4::boolean THEN $3 ELSE notified_at END,
+              summary = COALESCE($5, summary),
+              updated_at = now()
+        WHERE id = $1
+        RETURNING id, status`,
+      [
+        id,
+        body.status ?? null,
+        body.notifiedAt ?? null,
+        body.notifiedAt !== undefined,
+        body.summary ?? null,
+      ],
+    );
+    const row = result.rows[0];
+    if (!row) throw new NotFoundError("Incident not found");
+    return reply.code(200).send({ id: row.id, status: row.status });
+  });
 }

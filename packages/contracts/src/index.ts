@@ -27,4 +27,7 @@ export * from "./transparency.ts";
 export * from "./servico.ts";
 export * from "./verticals.ts";
 export * from "./backoffice.ts";
+export * from "./notifications.ts";
+export * from "./platform-operations.ts";
+export * from "./urbanismo.ts";
 export * from "./assembly.ts";

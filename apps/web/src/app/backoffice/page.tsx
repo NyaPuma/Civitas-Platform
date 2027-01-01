@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { BackofficeBoard } from "@/components/backoffice-board";
+import { BackofficeExtraBoard } from "@/components/backoffice-extra-board";
 import { getSession } from "@/lib/session";
 import { resolveTenant } from "@/lib/tenant";
 
@@ -41,6 +42,9 @@ export default async function BackofficePage() {
       </header>
       <BackofficeBoard
         canTreasury={session.permissions.includes("admin:manage")}
+      />
+      <BackofficeExtraBoard
+        canAdmin={session.permissions.includes("admin:manage")}
       />
     </main>
   );

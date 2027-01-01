@@ -12,6 +12,8 @@ export const EVENT_TYPES = [
   "operations.resource.updated",
   "operations.incident.resource_assigned",
   "operations.incident.resource_removed",
+  "operations.notification.requested",
+  "operations.webhook.requested",
   "geospatial.layer.import.requested",
   "geospatial.open-data-export.requested",
   "geospatial.support-point.created",

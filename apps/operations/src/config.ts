@@ -29,6 +29,8 @@ export interface OperationsConfig {
   paymentsCallbackSecret?: string;
   /** Multibanco-style entity (5 digits); empty disables reference creation (503). */
   paymentsMbEntity?: string;
+  /** HMAC secret shared with the notification gateway; empty disables callbacks. */
+  notificationsGatewaySecret?: string;
 }
 
 function loadStorageConfig(): StorageConfig | undefined {
@@ -73,5 +75,6 @@ export function loadOperationsConfig(): OperationsConfig {
     maxPhotoBytes: envInt("MAX_REPORT_PHOTO_BYTES", 5_242_880),
     paymentsCallbackSecret: env("PAYMENTS_CALLBACK_SECRET", ""),
     paymentsMbEntity: env("PAYMENTS_MB_ENTITY", ""),
+    notificationsGatewaySecret: env("NOTIFICATIONS_GATEWAY_SECRET", ""),
   };
 }

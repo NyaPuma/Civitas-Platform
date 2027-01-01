@@ -5,8 +5,10 @@ import { useTranslations } from "next-intl";
 
 export function AlertSubscriptionForm({
   initialUnsubscribeToken,
+  defaultParish,
 }: {
   initialUnsubscribeToken?: string;
+  defaultParish?: string;
 }) {
   const t = useTranslations();
   const [status, setStatus] = useState<"idle" | "done" | "unsubscribed" | "error">(
@@ -77,7 +79,7 @@ export function AlertSubscriptionForm({
         </label>
         <label className="field grow">
           <span>{t("subscriptions.parish")}</span>
-          <input name="parish" type="text" />
+          <input name="parish" type="text" defaultValue={defaultParish ?? ""} />
         </label>
         <label className="field grow">
           <span>{t("subscriptions.topics")}</span>

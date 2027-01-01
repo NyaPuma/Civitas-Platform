@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import {
   OPERATION_LOG_KINDS,
@@ -38,6 +38,57 @@ export function ProtectionBoard({
   const [shifts, setShifts] = useState(initialShifts);
   const [volunteers, setVolunteers] = useState(initialVolunteers);
   const [error, setError] = useState(false);
+  const [queued, setQueued] = useState(0);
+
+  // Offline field mode: diary entries made without network are queued in
+  // localStorage and replayed on the next online pass.
+  const replayQueue = useCallback(async () => {
+    let items: { kind: string; body: string }[] = [];
+    try {
+      items = JSON.parse(localStorage.getItem("civitas-log-queue") ?? "[]") as {
+        kind: string;
+        body: string;
+      }[];
+    } catch {
+      items = [];
+    }
+    setQueued(items.length);
+    if (items.length === 0) return;
+    const remaining: typeof items = [];
+    for (const item of items) {
+      try {
+        const response = await postJson("/api/protection/log", item);
+        if (!response.ok) remaining.push(item);
+      } catch {
+        remaining.push(item);
+      }
+    }
+    try {
+      localStorage.setItem("civitas-log-queue", JSON.stringify(remaining));
+    } catch {
+      // storage unavailable: queue stays in memory count only
+    }
+    setQueued(remaining.length);
+    if (remaining.length < items.length) {
+      try {
+        const response = await fetch("/api/protection/log?limit=100", {
+          cache: "no-store",
+        });
+        if (response.ok) {
+          setLog(((await response.json()) as { items: OperationLogEntry[] }).items);
+        }
+      } catch {
+        // still offline; queue remains stored
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    void replayQueue();
+    const onOnline = () => void replayQueue();
+    window.addEventListener("online", onOnline);
+    return () => window.removeEventListener("online", onOnline);
+  }, [replayQueue]);
 
   const refreshLog = useCallback(async () => {
     const response = await fetch("/api/protection/log?limit=100", { cache: "no-store" });
@@ -56,13 +107,28 @@ export function ProtectionBoard({
     event.preventDefault();
     setError(false);
     const form = new FormData(event.currentTarget);
-    const response = await postJson("/api/protection/log", {
+    const entry = {
       kind: String(form.get("kind") ?? "note"),
       body: String(form.get("body") ?? ""),
-    });
-    if (!response.ok) return setError(true);
-    event.currentTarget.reset();
-    await refreshLog();
+    };
+    try {
+      const response = await postJson("/api/protection/log", entry);
+      if (!response.ok) throw new Error("log failed");
+      event.currentTarget.reset();
+      await refreshLog();
+    } catch {
+      try {
+        const existing = JSON.parse(
+          localStorage.getItem("civitas-log-queue") ?? "[]",
+        ) as unknown[];
+        existing.push(entry);
+        localStorage.setItem("civitas-log-queue", JSON.stringify(existing));
+        setQueued(existing.length);
+        event.currentTarget.reset();
+      } catch {
+        setError(true);
+      }
+    }
   }
 
   async function onShift(event: FormEvent<HTMLFormElement>) {
@@ -116,6 +182,11 @@ export function ProtectionBoard({
       <section className="card">
         <h2>{t("protection.logTitle")}</h2>
         <p>{t("protection.logBody")}</p>
+        {queued > 0 ? (
+          <p role="status">
+            {t("pwa.queuedEntries")} {queued}
+          </p>
+        ) : null}
         <ul className="record-list">
           {log.map((entry) => (
             <li key={entry.id}>

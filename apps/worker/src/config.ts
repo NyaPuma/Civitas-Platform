@@ -22,6 +22,11 @@ export interface WorkerConfig {
   openDataExportBatchSize?: number;
   openDataExportMaxFeatures?: number;
   openDataExportMaxBytes?: number;
+  /** Operations DB for notification/webhook delivery; empty disables both consumers. */
+  operationsDatabaseUrl?: string;
+  notificationsGatewayUrl?: string;
+  notificationsGatewaySecret?: string;
+  fieldEncryptionKeyBase64?: string;
 }
 
 function optionalStorageConfig(): StorageConfig | null {
@@ -82,5 +87,9 @@ export function loadWorkerConfig(): WorkerConfig {
       "OPEN_DATA_EXPORT_WORKER_MAX_BYTES",
       100 * 1024 * 1024,
     ),
+    operationsDatabaseUrl: env("OPERATIONS_DATABASE_URL", ""),
+    notificationsGatewayUrl: env("NOTIFICATIONS_GATEWAY_URL", ""),
+    notificationsGatewaySecret: env("NOTIFICATIONS_GATEWAY_SECRET", ""),
+    fieldEncryptionKeyBase64: env("FIELD_ENCRYPTION_KEY_BASE64", ""),
   };
 }

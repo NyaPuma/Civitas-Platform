@@ -30,6 +30,10 @@ import {
 } from "./territorial-analysis.ts";
 import { auditQuerySchema, listAuditEvents } from "./audit-read.ts";
 import { startParticipationRetentionLoop } from "./participation-retention.ts";
+import {
+  startNotificationConsumerLoop,
+  startWebhookConsumerLoop,
+} from "./notifications.ts";
 
 export interface WorkerAppOptions {
   config: WorkerConfig;
@@ -41,6 +45,7 @@ export interface WorkerAppOptions {
   documentsRelayDatabaseUrl?: string;
   participationRelayDatabaseUrl?: string;
   participationDatabaseUrl?: string;
+  operationsDatabaseUrl?: string;
   redisUrl?: string;
   natsUrl?: string;
   logLevel?: string;
@@ -125,7 +130,18 @@ export async function buildWorkerApp(
     importConsumer,
     territorialConsumer,
     exportConsumer,
+    notificationConsumer,
+    webhookConsumer,
   } = await ensureEventInfrastructure(nc);
+  const operationsUrl =
+    options.operationsDatabaseUrl ?? config.operationsDatabaseUrl;
+  const operationsPool = operationsUrl
+    ? createPool({
+        connectionString: operationsUrl,
+        applicationName: "civitas-worker-notifications",
+        max: 4,
+      })
+    : null;
 
   const { app, metrics } = await createServiceApp({
     service: "worker",
@@ -238,6 +254,28 @@ export async function buildWorkerApp(
       maxBytes: config.openDataExportMaxBytes,
     },
   });
+  const notificationLoop = operationsPool
+    ? startNotificationConsumerLoop({
+        consumer: notificationConsumer,
+        pool: operationsPool,
+        deps: {
+          gatewayUrl: config.notificationsGatewayUrl || undefined,
+          gatewaySecret: config.notificationsGatewaySecret || undefined,
+          fieldEncryptionKeyBase64: config.fieldEncryptionKeyBase64 || undefined,
+        },
+        logger: app.log,
+      })
+    : null;
+  const webhookLoop = operationsPool
+    ? startWebhookConsumerLoop({
+        consumer: webhookConsumer,
+        pool: operationsPool,
+        deps: {
+          fieldEncryptionKeyBase64: config.fieldEncryptionKeyBase64 || undefined,
+        },
+        logger: app.log,
+      })
+    : null;
   const territorialMetrics = createTerritorialAnalysisMetrics(metrics);
   const territorialScheduler = startTerritorialScheduler({
     schedulerPool,
@@ -271,6 +309,8 @@ export async function buildWorkerApp(
     await importLoop.stop();
     await exportLoop.stop();
     await territorialLoop.stop();
+    await notificationLoop?.stop();
+    await webhookLoop?.stop();
     await territorialScheduler.stop();
     await nc.drain();
     if (redis.isOpen) await redis.quit();
@@ -282,6 +322,7 @@ export async function buildWorkerApp(
     await participationRelayPool.end();
     await participationPool.end();
     await schedulerPool.end();
+    await operationsPool?.end();
     storage?.internal?.destroy?.();
     storage?.signing?.destroy?.();
   });

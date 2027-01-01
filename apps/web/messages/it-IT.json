@@ -1940,6 +1940,75 @@
     "reportSafety": "Report safety issue",
     "announcementsTitle": "Internal announcements",
     "pinned": "Pinned",
-    "publish": "Publish"
+    "publish": "Publish",
+    "notificationsTitle": "Notifications",
+    "channel": "Channel",
+    "recipient": "Recipient",
+    "templateKey": "Template key",
+    "message": "Message",
+    "enqueue": "Enqueue",
+    "webhooksTitle": "Outbound webhooks",
+    "webhookEvents": "Events (comma separated)",
+    "description": "Description",
+    "webhookSecretOnce": "Secret (shown once):",
+    "urbanismoTitle": "Licensing and enforcement",
+    "approveLicence": "Approve",
+    "createEnforcement": "Record enforcement",
+    "fine": "Fine (EUR)",
+    "aiTitle": "AI governance",
+    "purpose": "Purpose",
+    "riskLevel": "Risk level",
+    "humanReview": "Human review required",
+    "ownerName": "Owner"
+  },
+  "urbanismo": {
+    "title": "Urban licensing",
+    "body": "Submit works requests, follow inspections and licence fees.",
+    "newTitle": "New request",
+    "newBody": "Prior notice, licence, alteration or demolition works.",
+    "applicantName": "Applicant name",
+    "applicantEmail": "Applicant email",
+    "kind": "Type",
+    "kinds": {
+      "prior_notice": "Prior notice",
+      "licence": "Licence",
+      "alteration": "Alteration",
+      "demolition": "Demolition"
+    },
+    "works": "Works description",
+    "address": "Address",
+    "parish": "Parish",
+    "estimatedCost": "Estimated cost (EUR)",
+    "submit": "Submit request",
+    "created": "Request registered with code",
+    "keepCode": "Keep the code and your email to follow the process.",
+    "formError": "The request could not be completed. Please check the data and try again.",
+    "trackTitle": "Track a process",
+    "code": "Process code",
+    "track": "Track",
+    "statuses": {
+      "submitted": "Submitted",
+      "in_review": "In review",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "concluded": "Concluded"
+    },
+    "feeReference": "Licence fee reference (Multibanco):"
+  },
+  "freguesia": {
+    "title": "Parishes",
+    "body": "Microsites per parish with local events and alerts.",
+    "empty": "No parish events published yet.",
+    "unavailable": "Parish data is currently unavailable. Please try again later.",
+    "detailBody": "Local events and alerts for this parish.",
+    "eventsTitle": "Upcoming events",
+    "eventsEmpty": "No upcoming events in this parish.",
+    "alertsTitle": "Alerts for this parish",
+    "alertsBody": "Subscribe to receive alerts for this parish."
+  },
+  "pwa": {
+    "offlineTitle": "You are offline",
+    "offlineBody": "This page needs network. Content already visited may still be available; diary entries made offline are queued and sent automatically.",
+    "queuedEntries": "Offline diary entries waiting to sync:"
   }
 }

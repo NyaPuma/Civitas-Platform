@@ -43,6 +43,31 @@ export function registerInternalRoutes(
     });
   });
 
+  app.get("/internal/federation/check", async (request, reply) => {
+    const query = z
+      .object({
+        grantorId: z.string().uuid(),
+        granteeId: z.string().uuid(),
+        resource: z.string().min(1).max(60),
+      })
+      .parse(request.query);
+    const result = await deps.pool.query<{ allowed: boolean }>(
+      `SELECT EXISTS (
+         SELECT 1 FROM federation_agreements
+          WHERE grantor_tenant_id = $1 AND grantee_tenant_id = $2
+            AND status = 'active'
+            AND (expires_on IS NULL OR expires_on >= CURRENT_DATE)
+            AND (resources @> $3::jsonb OR resources @> '["*"]'::jsonb)
+       ) AS allowed`,
+      [
+        query.grantorId,
+        query.granteeId,
+        JSON.stringify([query.resource]),
+      ],
+    );
+    return reply.code(200).send({ allowed: result.rows[0]?.allowed ?? false });
+  });
+
   app.get("/public/tenant-info", async (request, reply) => {
     const host = requestHost({
       host: request.headers.host,

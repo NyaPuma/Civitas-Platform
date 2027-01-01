@@ -1,0 +1,19 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: civitas-services
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - "identity:4001"
+          - "operations:4002"
+          - "realtime:4003"
+          - "worker:4004"
+          - "geospatial:4005"
+          - "content:4006"
+          - "documents:4007"
+          - "participation:4008"
+    # When METRICS_TOKEN is set on the services, mount the same token as
+    # /etc/prometheus/metrics-token and uncomment the line below.
+    # bearer_token_file: /etc/prometheus/metrics-token

@@ -2,7 +2,9 @@ import { createHash, randomBytes } from "node:crypto";
 import type { Pool } from "@civitas/db";
 import { withTenantTransaction } from "@civitas/db";
 import type {
+  AiTriageSuggestionRequest,
   Asset,
+  CreateAiSystemRequest,
   CreateAnnouncementRequest,
   CreateAssetRequest,
   CreateDispatchRequest,
@@ -1117,4 +1119,169 @@ export function backofficeSummaryToCsv(summary: BackofficeSummary): string {
   push("invoices_overdue", summary.invoicesOverdue);
   push("invoices_outstanding_cents", summary.invoicesOutstandingCents);
   return `${lines.join("\n")}\n`;
+}
+
+// ─── AI governance ───────────────────────────────────────────────────────────
+
+export const TRIAGE_RULES: { keywords: string[]; unit: string }[] = [
+  { keywords: ["buraco", "pavimento", "calcada", "calçada", "via publica", "via pública", "sinal"], unit: "Vias e mobilidade" },
+  { keywords: ["luz", "iluminacao", "iluminação", "lampada", "lâmpada"], unit: "Iluminação pública" },
+  { keywords: ["lixo", "residuo", "resíduo", "ecoponto", "limpeza"], unit: "Higiene urbana e resíduos" },
+  { keywords: ["agua", "água", "fuga", "esgoto", "saneamento"], unit: "Águas e saneamento" },
+  { keywords: ["arvore", "árvore", "vegetacao", "vegetação", "parque", "jardim"], unit: "Espaços verdes" },
+  { keywords: ["ruido", "ruído", "barulho"], unit: "Fiscalização municipal" },
+  { keywords: ["animal", "cão", "gato", "cro"], unit: "Bem-estar animal (CRO)" },
+  { keywords: ["incendio", "incêndio", "cheia", "inundacao", "inundação"], unit: "Proteção civil" },
+];
+
+export function suggestTriageUnit(text: string): { unit: string; rationale: string } {
+  const normalized = text.toLowerCase();
+  for (const rule of TRIAGE_RULES) {
+    const hit = rule.keywords.find((keyword) => normalized.includes(keyword));
+    if (hit) {
+      return {
+        unit: rule.unit,
+        rationale: `Keyword "${hit}" matched the ${rule.unit} routing rule`,
+      };
+    }
+  }
+  return {
+    unit: "Atendimento geral",
+    rationale: "No routing rule matched; default triage queue",
+  };
+}
+
+export async function createAiSystem(
+  pool: Pool,
+  context: TenantContext,
+  input: CreateAiSystemRequest,
+): Promise<{ id: string }> {
+  return withTenantTransaction(pool, scope(context), async (client) => {
+    const result = await client.query<{ id: string }>(
+      `INSERT INTO ai_systems (tenant_id, name, purpose, risk_level, human_review_required, owner_name, created_by)
+       VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING id`,
+      [
+        context.tenantId,
+        input.name,
+        input.purpose,
+        input.riskLevel,
+        input.humanReviewRequired,
+        input.ownerName,
+        context.userId,
+      ],
+    );
+    return { id: result.rows[0]!.id };
+  });
+}
+
+export async function listAiSystems(pool: Pool, context: TenantContext) {
+  return withTenantTransaction(pool, scope(context), async (client) => {
+    const result = await client.query<{
+      id: string;
+      name: string;
+      purpose: string;
+      risk_level: string;
+      human_review_required: boolean;
+      owner_name: string;
+      status: string;
+    }>(
+      `SELECT id, name, purpose, risk_level, human_review_required, owner_name, status
+         FROM ai_systems WHERE tenant_id = $1 ORDER BY name`,
+      [context.tenantId],
+    );
+    return result.rows.map((row) => ({
+      id: row.id,
+      name: row.name,
+      purpose: row.purpose,
+      riskLevel: row.risk_level,
+      humanReviewRequired: row.human_review_required,
+      ownerName: row.owner_name,
+      status: row.status,
+    }));
+  });
+}
+
+export async function suggestTriage(
+  pool: Pool,
+  context: TenantContext,
+  input: AiTriageSuggestionRequest,
+) {
+  const suggestion = suggestTriageUnit(input.text);
+  return withTenantTransaction(pool, scope(context), async (client) => {
+    const result = await client.query<{ id: string; created_at: Date }>(
+      `INSERT INTO ai_triage_suggestions
+         (tenant_id, subject_type, subject_id, suggested_unit, rationale, created_by)
+       VALUES ($1,$2,$3,$4,$5,$6)
+       RETURNING id, created_at`,
+      [
+        context.tenantId,
+        input.subjectType,
+        input.subjectId,
+        suggestion.unit,
+        suggestion.rationale,
+        context.userId,
+      ],
+    );
+    const row = result.rows[0]!;
+    return {
+      id: row.id,
+      subjectType: input.subjectType,
+      subjectId: input.subjectId,
+      suggestedUnit: suggestion.unit,
+      rationale: suggestion.rationale,
+      decision: null as string | null,
+      createdAt: row.created_at.toISOString(),
+    };
+  });
+}
+
+export async function decideTriageSuggestion(
+  pool: Pool,
+  context: TenantContext,
+  id: string,
+  decision: "accepted" | "rejected",
+) {
+  return withTenantTransaction(pool, scope(context), async (client) => {
+    const result = await client.query<{ id: string; decision: string }>(
+      `UPDATE ai_triage_suggestions
+          SET decision = $3, decided_by = $4, decided_at = now()
+        WHERE tenant_id = $1 AND id = $2 AND decision IS NULL
+        RETURNING id, decision`,
+      [context.tenantId, id, decision, context.userId],
+    );
+    const row = result.rows[0];
+    if (!row) throw new NotFoundError("Suggestion not found or already decided");
+    return row;
+  });
+}
+
+// ─── CIM federation read (grantor resources) ─────────────────────────────────
+
+export async function listFederatedResources(
+  pool: Pool,
+  context: TenantContext,
+  grantorTenantId: string,
+) {
+  return withTenantTransaction(
+    pool,
+    { tenantId: grantorTenantId, actorId: context.userId },
+    async (client) => {
+      const result = await client.query<{
+        id: string;
+        name: string;
+        kind: string;
+        status: string;
+      }>(
+        `SELECT id, name, kind, status FROM resources
+          WHERE tenant_id = $1 ORDER BY name LIMIT 200`,
+        [grantorTenantId],
+      );
+      return result.rows.map((row) => ({
+        id: row.id,
+        name: row.name,
+        kind: row.kind,
+        status: row.status,
+      }));
+    },
+  );
 }

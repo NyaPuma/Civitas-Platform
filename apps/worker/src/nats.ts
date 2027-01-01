@@ -33,6 +33,10 @@ const TERRITORIAL_ANALYSIS_SUBJECT = `${EVENT_SUBJECT_PREFIX}.geospatial.territo
 export const OPEN_DATA_EXPORT_DURABLE = "geospatial-open-data-exports";
 export const OPEN_DATA_EXPORT_SUBJECT = `${EVENT_SUBJECT_PREFIX}.geospatial.open-data-export.requested`;
 export const OPEN_DATA_EXPORT_MAX_DELIVERIES = 5;
+export const NOTIFICATION_DURABLE = "operations-notifications";
+export const NOTIFICATION_SUBJECT = `${EVENT_SUBJECT_PREFIX}.operations.notification.requested`;
+export const WEBHOOK_DURABLE = "operations-webhooks";
+export const WEBHOOK_SUBJECT = `${EVENT_SUBJECT_PREFIX}.operations.webhook.requested`;
 const STREAM_MAX_AGE_NS = nanos(7 * 24 * 60 * 60 * 1000);
 
 export async function connectNats(url: string): Promise<NatsConnection> {
@@ -77,6 +81,8 @@ export interface EventInfrastructure {
   importConsumer: Consumer;
   territorialConsumer: Consumer;
   exportConsumer: Consumer;
+  notificationConsumer: Consumer;
+  webhookConsumer: Consumer;
   /** Explicit alias for callers that use the resource name. */
   openDataExportConsumer: Consumer;
 }
@@ -121,6 +127,16 @@ export async function ensureEventInfrastructure(
     maxAckPending: 1,
     maxDeliver: OPEN_DATA_EXPORT_MAX_DELIVERIES,
   });
+  await ensureConsumer(jsm, NOTIFICATION_DURABLE, {
+    filterSubject: NOTIFICATION_SUBJECT,
+    ackWaitMs: 60_000,
+    maxDeliver: 5,
+  });
+  await ensureConsumer(jsm, WEBHOOK_DURABLE, {
+    filterSubject: WEBHOOK_SUBJECT,
+    ackWaitMs: 60_000,
+    maxDeliver: 5,
+  });
   const js = nc.jetstream();
   const exportConsumer = await js.consumers.get(
     EVENT_STREAM,
@@ -135,6 +151,8 @@ export async function ensureEventInfrastructure(
       TERRITORIAL_DURABLE,
     ),
     exportConsumer,
+    notificationConsumer: await js.consumers.get(EVENT_STREAM, NOTIFICATION_DURABLE),
+    webhookConsumer: await js.consumers.get(EVENT_STREAM, WEBHOOK_DURABLE),
     openDataExportConsumer: exportConsumer,
   };
 }

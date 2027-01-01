@@ -31,6 +31,10 @@ import {
   NotFoundError,
   ServiceUnavailableError,
 } from "@civitas/service-kit";
+import {
+  enqueueNotificationInClient,
+  enqueueWebhookDeliveriesInClient,
+} from "./notifications.ts";
 
 function scope(context: TenantContext) {
   return { tenantId: context.tenantId, actorId: context.userId };
@@ -533,6 +537,18 @@ export async function transitionServiceRequest(
           context.userId,
         ],
       );
+      await enqueueNotificationInClient(client, context.tenantId, context.userId, {
+        channel: "email",
+        recipient: row.citizen_email,
+        templateKey: "service_request.message",
+        locale: "pt-PT",
+        payload: {
+          code: row.code,
+          subject: row.subject,
+          message: input.message,
+          status: input.status,
+        },
+      });
     }
     const result = await client.query<RequestRow>(
       `UPDATE service_requests
@@ -882,6 +898,20 @@ export async function markPaymentByEntityReference(
     );
     const row = result.rows[0];
     if (!row) throw new NotFoundError("Reference not found");
+    if (status === "paid") {
+      await enqueueWebhookDeliveriesInClient(
+        client,
+        tenantId,
+        SYSTEM_ACTOR_ID,
+        "payment.paid",
+        {
+          reference: row.reference,
+          entity: row.entity,
+          amountCents: Number(row.amount_cents),
+          status: row.status,
+        },
+      );
+    }
     return mapPayment(row);
   });
 }
@@ -1013,6 +1043,15 @@ export async function respondComplaint(
     );
     const row = result.rows[0];
     if (!row) throw new NotFoundError("Complaint not found");
+    if (row.citizen_email && input.answer) {
+      await enqueueNotificationInClient(client, context.tenantId, context.userId, {
+        channel: "email",
+        recipient: row.citizen_email,
+        templateKey: "complaint.answered",
+        locale: "pt-PT",
+        payload: { code: row.code, subject: row.subject, answer: input.answer },
+      });
+    }
     return {
       id: row.id,
       code: row.code,
