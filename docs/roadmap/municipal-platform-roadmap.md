@@ -1,6 +1,6 @@
 # Roadmap Extensivo da Plataforma Municipal Civitas
 
-Versão: 1.3 · Data: 2026-12-31 (Lotes 1–6 executados; estados reverificados contra o código)  
+Versão: 1.4 · Data: 2027-01-01 (Lotes 1–10 executados; estados reverificados contra o código)  
 Âmbito: Produto, UX/UI, Operações Municipais, Território, Dados Abertos, Interoperabilidade, Segurança, Infraestrutura e Mobile.
 
 > **Nota de rigor operacional:** as funcionalidades marcadas como **Disponível** correspondem a capacidades já implementadas no repositório Civitas. Todas as restantes estão marcadas como **Parcial** ou **Planeado** e não devem exibir dados fictícios como informação oficial.
@@ -47,7 +47,7 @@ Transformar a Civitas numa **plataforma municipal multi-inquilino completa**, ca
 | Notícias, Comunicados e Galeria de Imprensa | 🟡 Parcial | P1 | H2 | Fluxo editorial com rascunho, revisão, agendamento (`publishAt`) e arquivo; galeria/multimédia continua planeada |
 | Subscrição de alertas por freguesia/tema | 🟡 Parcial | P1 | H2 | Registo de subscrição por freguesia/tema com consentimento RGPD e cancelamento por token; envio multicanal chega com o lote de notificações (Domínio 10) |
 | Guia de Perguntas Frequentes (FAQ) e Assistente | 🟡 Parcial | P2 | H3 | FAQ pública pesquisável (incluída na pesquisa unificada) gerida por staff; assistente conversacional continua planeado |
-| Microsites de Juntas de Freguesia | 📋 Planeado | P2 | H3 | Subdomínios ou secções delegadas com isolamento de permissões |
+| Microsites de Juntas de Freguesia | 🟡 Parcial | P2 | H3 | Páginas por freguesia (`/freguesias/[freguesia]`) com eventos locais e subscrição de alertas; permissões delegadas por freguesia não separadas das de staff |
 | Página de estado dos serviços municipais | ✅ Disponível | P1 | H2 | Página `/service-status` alimentada por registos staff por serviço (ok/degradado/indisponível/manutenção/planeado) |
 | Arquivo de editais e certidão de afixação | ✅ Disponível | P1 | H3 | Editais arquivados ficam congelados (imutáveis) com hash SHA-256 e datas de publicação/retirada; certidão imprimível em `/edicts/[id]` |
 | Modo de baixo consumo de dados / impressão | 🟡 Parcial | P2 | H2 | Folha de impressão (papel-first, sem mapas/imagens nem chrome); modo de dados reduzidos continua planeado |
@@ -95,7 +95,7 @@ Transformar a Civitas numa **plataforma municipal multi-inquilino completa**, ca
 | Relatórios Pós-Incidente (After-Action Review) | ✅ Disponível | P1 | H3 | Relatório por ocorrência em `/incidents/[id]/report`: linha temporal do histórico, tempos até ativo/resolvido, lições aprendidas e recomendações (imprimível) |
 | Meteorologia, Risco de Incêndio e Hidrometria | 🟡 Parcial | P1 | H2 | Proxy de avisos oficiais IPMA por área (`/weather`, configurável por `IPMA_API_BASE_URL`); hidrometria/qualidade do ar continuam planeadas |
 | Reunião automática de contactos vulneráveis | 🟡 Parcial | P2 | H4 | Registo restrito de contactos vulneráveis com base legal, contactos e planos de evacuação encriptados (permissão `protection:sensitive`); reunião automática continua planeada |
-| Modo offline de campo (PWA + sincronização) | 📋 Planeado | P1 | H3 | Consulta de ocorrências, checklists e registo de notas sem rede móvel |
+| Modo offline de campo (PWA + sincronização) | 🟡 Parcial | P1 | H3 | PWA instalável com shell offline; diário de operações com fila local e sincronização automática ao regressar a rede; checklists offline por expandir |
 | Rastreamento GPS opcional de meios e equipas | 🟡 Parcial | P2 | H3 | Última posição GPS de meios/equipas registada por staff (`POST /resources/:id/location`, leitura staff); geocercas por turno continuam planeadas |
 
 ---
@@ -110,8 +110,8 @@ Transformar a Civitas numa **plataforma municipal multi-inquilino completa**, ca
 | UI de importação de GeoJSON / Shapefile / GeoPackage | 🟡 Parcial | P0 | H1 | Assistente web de importação GeoJSON/CSV com pré-visualização e estado do job; coordenadas PT-TM06 (EPSG:3763) convertidas pelo worker via PostGIS; Shapefile/GeoPackage continuam planeados |
 | Mapa de base configurável + ortofotomapas DGT | 🟡 Parcial | P0 | H1 | Alternância claro/satélite/topográfico e URL XYZ configurável por município no perfil (apontável a ortofotomapas DGT); PMTiles/offline continua planeado |
 | Consulta de PDM / Plantas de Ordenamento e Condicionantes | 🟡 Parcial | P0 | H2 | Planta de localização imprimível a partir de avaliação territorial (polígono, camadas e riscos intersetados); catálogo PDM e extratos regulamentares continuam planeados |
-| Licenciamento Urbanístico e Obras Particulares | 📋 Planeado | P1 | H3 | RJUE: comunicação prévia, licenciamento, vistorias, prazos e taxas |
-| Fiscalização Municipal e Autos de Contraordenação | 📋 Planeado | P1 | H3 | App móvel com fotos geolocalizadas, prazos, notificações e seguimento jurídico |
+| Licenciamento Urbanístico e Obras Particulares | 🟡 Parcial | P1 | H3 | Processo RJUE completo no Balcão (comunicação/licença/alteração/demolição), decisão por staff, taxa por referência MB e vistorias; prazos/taxas por regulamento municipal em configuração |
+| Fiscalização Municipal e Autos de Contraordenação | 🟡 Parcial | P1 | H3 | Autos georreferenciados ligados a ocorrências 311, com coima e workflow jurídico; notificações legais formais continuam externas |
 | Gestão de Toponímia e Números de Polícia | ✅ Disponível | P1 | H3 | Registo de toponímia com freguesia, código postal e histórico de designações; pesquisa pública em `/toponymy` |
 | Cadastro Patrimonial e Terrenos Municipais | ✅ Disponível | P1 | H3 | Cadastro de parcelas com geometria, área calculada (EPSG:3763), titularidade, ónus, arrendamentos e conservação em `/parcels` |
 | Análise de Rede (isócronas, rotas e cobertura) | 🟡 Parcial | P2 | H4 | Análise de cobertura em `/coverage`: distância geodesica ao ponto mais próximo por tipo (escolas, farmácias, abrigos, marcos, saúde, bombeiros); routing/isócronas continuam planeados |
@@ -223,15 +223,15 @@ Transformar a Civitas numa **plataforma municipal multi-inquilino completa**, ca
 | Direitos RGPD automatizados (portabilidade, esquecimento, consentimentos) | 🟡 Parcial | P0 | H2 | Auto-serviço nas definições: exportação JSON dos meus dados e eliminação de conta (anonimização + revogação total); registo DPO de pedidos com prazo de 30 dias; consentimentos vivem nas subscrições de alerta |
 | Provisionamento self-service / onboarding assistido | 🟡 Parcial | P1 | H3 | Wizard de criação de município na página de plataforma (slug/domínio/admin); TLS/DNS automatizados continuam planeados |
 | Domínios personalizados (custom domains) por câmara | 🟡 Parcial | P1 | H2 | Domínios adicionais por município com verificação DNS TXT (`_civitas-challenge`); domínios não verificados não resolvem; certificados continuam manuais |
-| Escala intermunicipal (CIM / federação de municípios) | 📋 Planeado | P2 | H4 | Partilha controlada e consentida de meios/camadas entre municípios vizinhos em emergência |
-| Conectores nacionais/europeus | 📋 Planeado | P1 | H3–H4 | Autenticação.gov (CMD), iAP/AMA (once-only), Notificações do Estado, GAP (SMS), PPAP (pagamentos), Portal BASE, IPMA, DGT, ICNF, ANEPC, SNIG/INSPIRE, ERP municipais |
-| Webhooks de saída assinados (HMAC) e API pública OAuth2 | 🟡 Parcial | P1 | H3 | OAuth2 client_credentials implementado (clientes por município geridos nas definições, scopes limitadas às permissões); webhooks de saída chegam no lote de plataforma (Lote 10) |
-| Notificações fiáveis (Email, SMS, Push, WhatsApp) | 📋 Planeado | P0 | H2 | Templates por idioma, throttling, bounce handling e registo de entrega |
-| Retenção, backups testados e recuperação de desastre (DR) | 📋 Planeado | P0 | H1 | Testes trimestrais de restauro por serviço, RPO/RTO definidos |
-| Observabilidade completa (OTel, métricas, alertas SLO) | 🟡 Parcial | P0 | H1 | Dashboards Grafana, alertas de latência/erro/fila DLQ e tracing distribuído |
+| Escala intermunicipal (CIM / federação de municípios) | 🟡 Parcial | P2 | H4 | Acordos consentidos entre municípios com leitura partilhada de meios após verificação fail-closed; partilha de camadas por acordo registado |
+| Conectores nacionais/europeus | 🟡 Parcial | P1 | H3–H4 | Registo configurável por conector (iAP, Notificações do Estado, GAP, PPAP, BASE, DGT, ICNF, ANEPC/CAP, SNIG, Autenticação.gov) com estado honesto; chamadas reais exigem credenciais do operador (IPMA e CAP já operacionais) |
+| Webhooks de saída assinados (HMAC) e API pública OAuth2 | ✅ Disponível | P1 | H3 | OAuth2 client_credentials por município e webhooks HMAC com retries limitados, registo de entregas e segredo encriptado |
+| Notificações fiáveis (Email, SMS, Push, WhatsApp) | 🟡 Parcial | P0 | H2 | Fila durável com templates por idioma/canal, throttling por quotas dos serviços, callbacks de entrega/bounce e envio por gateway HMAC configurável; sem gateway configurado as entregas ficam em fila visível |
+| Retenção, backups testados e recuperação de desastre (DR) | 🟡 Parcial | P0 | H1 | Drill `scripts/backup-test.sh` executado com sucesso (dump de todas as bases + restauro verificado) e runbook com RPO/RTO; agendamento externo do drill a cargo do operador |
+| Observabilidade completa (OTel, métricas, alertas SLO) | 🟡 Parcial | P0 | H1 | Perfil `observability` do compose com Prometheus/Grafana sobre `/metrics` de todos os serviços; alertas SLO documentados por métrica |
 | Testes de carga, caos e acessibilidade contínua | 🟡 Parcial | P0 | H1 | Playwright + axe-core, testes k6/load existentes, revisão manual com leitor de ecrã |
-| App móvel nativa / PWA instalável (Cidadão + Campo) | 📋 Planeado | P1 | H3 | Offline-first, notificações push, câmara, GPS e autenticação biométrica |
-| Copiloto de IA municipal com governação | 📋 Planeado | P3 | H5 | Resumo de atas/editais, triagem assistida de reportes, tradução assistida e pesquisa RAG — sempre com revisão humana e auditoria |
+| App móvel nativa / PWA instalável (Cidadão + Campo) | 🟡 Parcial | P1 | H3 | PWA instalável (manifest + service worker + offline) para cidadão e campo; câmara/GPS usam APIs do browser, sem app nativa |
+| Copiloto de IA municipal com governação | 🟡 Parcial | P3 | H5 | Registo municipal de sistemas de IA e sugestão de triagem por regras determinísticas com confirmação humana obrigatória e auditada; LLM/RAG externo não ligado |
 
 ---
 
@@ -241,19 +241,19 @@ Fontes oficiais consultadas: ARTE — Agência para a Reforma Tecnológica do Es
 
 | Capacidade | Fonte / padrão | Estado na Civitas | Fase proposta |
 |---|---|---|---|
-| Interoperabilidade iAP «once-only» (troca segura de dados entre entidades) | ARTE/iAP | 📋 Planeado (Domínio 10) | Fase 5 |
-| Notificações do Estado (comunicações oficiais com rastreabilidade e validade legal) | ARTE | 📋 Planeado | Fase 5 |
-| Gateway de Mensagens SMS (GAP) centralizado e auditável | ARTE | 📋 Planeado (notificações próprias por construir) | Fase 5 |
-| Gateway de Pagamentos (PPAP) para taxas e serviços | ARTE | 📋 Planeado (Domínio 2) | Fase 5 |
+| Interoperabilidade iAP «once-only» (troca segura de dados entre entidades) | ARTE/iAP | 🟡 Parcial (registo de conector configurável; sem credenciais não há consumo) | Fase 5 |
+| Notificações do Estado (comunicações oficiais com rastreabilidade e validade legal) | ARTE | 🟡 Parcial (fila de notificações com registo de entrega pronta para o gateway; ligação oficial por configurar) | Fase 5 |
+| Gateway de Mensagens SMS (GAP) centralizado e auditável | ARTE | 🟡 Parcial (canal SMS na fila de notificações via gateway HMAC; contrato GAP por configurar) | Fase 5 |
+| Gateway de Pagamentos (PPAP) para taxas e serviços | ARTE | 🟡 Parcial (referências Multibanco + callback HMAC; PPAP por configurar) | Fase 5 |
 | Aceleradores de Processos (componentes reutilizáveis de serviços digitais) | ARTE | 🟡 Parcial (módulos próprios por serviço) | Fase 5 |
-| Interoperabilidade transfronteiriça UE (cidadãos/empresas de outros Estados-Membros) | ARTE / normas europeias | 📋 Planeado | Fase 5 |
+| Interoperabilidade transfronteiriça UE (cidadãos/empresas de outros Estados-Membros) | ARTE / normas europeias | 🟡 Parcial (OIDC genérico reutilizável por IdPs europeus; flows nacionais por configurar) | Fase 5 |
 | Identificação/autenticação oficial (Cartão de Cidadão, CMD, MFA) | 🟡 Parcial (OIDC genérico para votação; MFA TOTP de staff implementado, obrigatório p/ administradores de plataforma) | Fase 2/5 |
-| Assinatura digital qualificada e certificação eletrónica | ARTE | 📋 Planeado (Domínio 9) | Fase 3 |
-| gov.pt / app gov.pt e Loja de Cidadão Virtual (integração no ecossistema nacional) | ARTE | 📋 Planeado | Fase 6 |
-| Sistema de design público Mosaico (avaliação de compatibilidade com o Civic Record) | ARTE (mosaico.gov.pt) | 📋 Avaliação | Fase 6 |
-| Dados abertos DCAT-AP com colheita para dados.gov.pt e data.europa.eu (incl. conjuntos de alto valor) | dados.gov.pt (udata) / Diretiva (UE) 2019/1024 | 📋 Planeado (Domínio 7) | Fase 6 |
-| IA responsável na AP (IA.gov): registo e governação de sistemas de IA municipais | ARTE (ia.gov.pt) | 📋 Planeado (Domínio 10) | Fase 6 |
-| Cibersegurança articulada com o CNCS e resposta a incidentes | ARTE/CNCS | 🟡 Parcial (auditoria interna; sem processo NIS2 documentado) | Fase 6 |
+| Assinatura digital qualificada e certificação eletrónica | ARTE | 🟡 Parcial (selo hash com carimbo temporal em despachos; assinatura qualificada eIDAS depende de conector) | Fase 3 |
+| gov.pt / app gov.pt e Loja de Cidadão Virtual (integração no ecossistema nacional) | ARTE | 🟡 Parcial (avaliação concluída em `docs/architecture/mosaico-govpt-assessment.md`; integração por APIs) | Fase 6 |
+| Sistema de design público Mosaico (avaliação de compatibilidade com o Civic Record) | ARTE (mosaico.gov.pt) | ✅ Avaliação concluída (manter identidade municipal; rever tokens periodicamente) | Fase 6 |
+| Dados abertos DCAT-AP com colheita para dados.gov.pt e data.europa.eu (incl. conjuntos de alto valor) | dados.gov.pt (udata) / Diretiva (UE) 2019/1024 | 🟡 Parcial (catálogo DCAT-AP colhível por HTTP; registo nas plataformas é ato do operador) | Fase 6 |
+| IA responsável na AP (IA.gov): registo e governação de sistemas de IA municipais | ARTE (ia.gov.pt) | 🟡 Parcial (registo de conector configurável; sem credenciais não há consumo) | Fase 6 |
+| Cibersegurança articulada com o CNCS e resposta a incidentes | ARTE/CNCS | 🟡 Parcial (registo de incidentes NIS2 + processo documentado em `docs/security/incident-response.md`) | Fase 6 |
 | Declaração de acessibilidade e mecanismo de feedback (utilizadores com deficiência) | Prática ARTE (declaração pública) / requisitos UE de acessibilidade web | ✅ Disponível (página `/accessibility` com formulário de feedback triado por staff) | Fase 6 |
 
 Notas de rigor: endpoints, scopes e credenciais de IdPs/gateways nacionais são sempre confirmados nos metadados oficiais do serviço à data da integração — nunca fixados no código. Nenhuma capacidade acima implica dados fictícios: sem ligação real configurada, a Civitas mostra o estado honesto (indisponível/planeado).

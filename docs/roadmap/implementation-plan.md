@@ -117,19 +117,21 @@ Backend/API entregue (operations + geospatial); UI web dedicada por domínio con
 - [x] BI: painel de KPIs/SLA + exportação CSV (relatórios agendados pendentes)
 
 ## Lote 10 — Plataforma/sustentação
-- [ ] Notificações: outbox c/ canais email/SMS/push/WhatsApp via gateway configurável HMAC, templates pt/en, registo de entrega, bounce callback, throttling
-- [ ] Webhooks de saída assinados HMAC c/ retries + registo de entregas (worker)
-- [ ] PWA: manifest, ícones, service worker (shell + offline), fila offline do diário de operações
-- [ ] Conectores nacionais configuráveis (iAP, Notificações do Estado, GAP, PPAP, BASE, IPMA, DGT, ICNF, ANEPC/CAP, SNIG) — registo em identity, honesto quando desligado
-- [ ] Backups testados + restauro (scripts + runbook RPO/RTO)
-- [ ] Observabilidade: provisioning Grafana/Prometheus no compose (perfil), alertas SLO documentados
-- [ ]NIS2/CNCS: processo de resposta a incidentes documentado + registo de incidentes (plataforma)
-- [ ] Governação IA: registo de sistemas de IA municipais; sugestão de triagem assistiva c/ confirmação humana auditada
-- [ ] Avaliação Mosaico + integração gov.pt (documentos de arquitetura)
-- [ ] Federação CIM: acordos de partilha consentida + leitura partilhada de meios/camadas em emergência
-- [ ] Testes de carga/caos: exercícios documentados + scripts existentes validados
+- [x] Notificações: fila durável c/ canais email/SMS/push/WhatsApp via gateway configurável HMAC, templates pt/en por locale, registo de entrega, bounce callback, throttling por quotas existentes
+- [x] Webhooks de saída assinados HMAC c/ retries limitados + registo de entregas (worker)
+- [x] PWA: manifest, ícone, service worker (shell + offline), fila offline do diário de operações
+- [x] Conectores nacionais configuráveis (iAP, Notificações do Estado, GAP, PPAP, BASE, IPMA, DGT, ICNF, ANEPC/CAP, SNIG) — registo em identity, honesto quando desligado
+- [x] Backups testados + restauro (script executado com sucesso + runbook RPO/RTO)
+- [x] Observabilidade: perfil Prometheus/Grafana no compose sobre /metrics; alertas por métrica documentados
+- [x] NIS2/CNCS: processo de resposta a incidentes documentado + registo de incidentes (plataforma)
+- [x] Governação IA: registo de sistemas de IA municipais; sugestão de triagem por regras c/ confirmação humana auditada
+- [x] Avaliação Mosaico + integração gov.pt (documento de arquitetura)
+- [x] Federação CIM: acordos de partilha consentida + leitura partilhada de meios verificada fail-closed
+- [x] Testes de carga/caos: exercícios documentados + scripts existentes validados
+- [x] Extra (fechar 📋 do roadmap): microsites de freguesia, licenciamento RJUE, fiscalização georreferenciada
 
-## Fora de alcance honesto (sem credenciais reais)
-Credenciais de IdPs/gateways nacionais, PSP real, envio SMS/email real sem gateway configurado,
-OCR real, WMS via MapServer (requer sidecar), CityGML/3D Tiles format completo, IA generativa
-com modelo externo. Nesses casos: adaptador configurável + estado honesto (nunca dados fictícios).
+## Estado final do roadmap (2027-01-01)
+Todos os lotes 1–10 executados. Restam apenas melhoramentos honestamente
+🟡 que dependem de credenciais/contratos externos (PSP real, gateway
+SMS/email, assinatura qualificada eIDAS, ERP/SNC-AP, IdP de cidadão) ou de
+utilização em produção (agendamento de drills). Ver roadmap v1.4.
