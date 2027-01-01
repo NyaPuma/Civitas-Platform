@@ -34,6 +34,8 @@ export function VerticalsBoard({ canSensitive }: { canSensitive: boolean }) {
   const [investors, setInvestors] = useState<Item[]>([]);
   const [error, setError] = useState(false);
 
+  const [socialUnavailable, setSocialUnavailable] = useState(false);
+
   const load = useCallback(async () => {
     setError(false);
     try {
@@ -43,12 +45,19 @@ export function VerticalsBoard({ canSensitive }: { canSensitive: boolean }) {
       ]);
       setApplications((apps as { items: Item[] }).items);
       setInvestors((inv as { items: Item[] }).items);
-      if (canSensitive) {
-        const cases = await fetchJson("/api/operations/verticals/social-cases");
-        setSocial((cases as { items: Item[] }).items);
-      }
     } catch {
       setError(true);
+    }
+    if (canSensitive) {
+      // Social cases need FIELD_ENCRYPTION_KEY_BASE64; its absence (503)
+      // must not blank the rest of the board.
+      try {
+        const cases = await fetchJson("/api/operations/verticals/social-cases");
+        setSocial((cases as { items: Item[] }).items);
+        setSocialUnavailable(false);
+      } catch {
+        setSocialUnavailable(true);
+      }
     }
   }, [canSensitive]);
 
@@ -87,6 +96,11 @@ export function VerticalsBoard({ canSensitive }: { canSensitive: boolean }) {
       {canSensitive ? (
         <section className="card" aria-labelledby="vert-social">
           <h2 id="vert-social">{t("verticals.manageSocial")}</h2>
+          {socialUnavailable ? (
+            <p className="degraded-note" role="alert">
+              {t("verticals.unavailable")}
+            </p>
+          ) : null}
           <ul className="record-list">
             {social.map((c) => (
               <li key={c.id}>

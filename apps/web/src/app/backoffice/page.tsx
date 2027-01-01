@@ -37,8 +37,8 @@ export default async function BackofficePage() {
     <main id="main-content" tabIndex={-1} className="shell">
       <header className="edition-head">
         <p className="eyebrow">{tenant.name}</p>
-        <h1>{t("backoffice.title")}</h1>
-        <p>{t("backoffice.body")}</p>
+        <h1>{t("backoffice.pageTitle")}</h1>
+        <p>{t("backoffice.pageBody")}</p>
       </header>
       <BackofficeBoard
         canTreasury={session.permissions.includes("admin:manage")}

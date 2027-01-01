@@ -1959,7 +1959,10 @@
     "purpose": "Finalidade",
     "riskLevel": "Nível de risco",
     "humanReview": "Revisão humana obrigatória",
-    "ownerName": "Responsável"
+    "ownerName": "Responsável",
+    "address": "Morada",
+    "pageTitle": "Backoffice",
+    "pageBody": "Ativos, frota, contratos, despachos, tesouraria e portal do trabalhador."
   },
   "urbanismo": {
     "title": "Licenciamento urbanístico",

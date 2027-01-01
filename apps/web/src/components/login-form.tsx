@@ -94,7 +94,7 @@ export function LoginForm() {
 
   if (challenge) {
     return (
-      <form className="form" onSubmit={onVerify}>
+      <form className="form" method="post" onSubmit={onVerify}>
         <h2>{t("login.mfaTitle")}</h2>
         {challenge.enrollmentRequired && challenge.enrollmentSecret ? (
           <>
@@ -139,7 +139,7 @@ export function LoginForm() {
   }
 
   return (
-    <form className="form" onSubmit={onSubmit}>
+    <form className="form" method="post" onSubmit={onSubmit}>
       <label className="field">
         <span>{t("fields.email")}</span>
         <input

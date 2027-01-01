@@ -1959,7 +1959,10 @@
     "purpose": "Purpose",
     "riskLevel": "Risk level",
     "humanReview": "Human review required",
-    "ownerName": "Owner"
+    "ownerName": "Owner",
+    "address": "Address",
+    "pageTitle": "Backoffice",
+    "pageBody": "Assets, fleet, contracts, dispatches, treasury and employee portal."
   },
   "urbanismo": {
     "title": "Urban licensing",

@@ -30,6 +30,23 @@ const anonymousNavigation: NavItem[] = [
   { href: "/participation", labelKey: "nav.participation" },
   { href: "/assemblies", labelKey: "nav.assemblies" },
   { href: "/suggest", labelKey: "nav.suggest" },
+  { href: "/balcao", labelKey: "servico.title" },
+  { href: "/appointments", labelKey: "servico.appointmentsTitle" },
+  { href: "/complaints", labelKey: "servico.complaintsTitle" },
+  { href: "/payments", labelKey: "servico.paymentsTitle" },
+  { href: "/transparency", labelKey: "transparency.title" },
+  { href: "/licensing", labelKey: "urbanismo.title" },
+  { href: "/housing", labelKey: "verticals.housingTitle" },
+  { href: "/education", labelKey: "verticals.educationTitle" },
+  { href: "/culture", labelKey: "verticals.cultureTitle" },
+  { href: "/associations", labelKey: "verticals.associationsTitle" },
+  { href: "/health", labelKey: "verticals.healthTitle" },
+  { href: "/tourism", labelKey: "verticals.tourismTitle" },
+  { href: "/commerce", labelKey: "verticals.commerceTitle" },
+  { href: "/cemeteries", labelKey: "verticals.cemeteriesTitle" },
+  { href: "/social-support", labelKey: "verticals.socialTitle" },
+  { href: "/freguesias", labelKey: "freguesia.title" },
+  { href: "/accessibility", labelKey: "accessibility.title" },
   { href: "/login", labelKey: "common.signIn" },
 ];
 
@@ -109,6 +126,16 @@ export function navigationFor(session: SessionUser | null): NavItem[] {
       : []),
     { href: "/suggest", labelKey: "nav.suggest" },
     { href: "/documents", labelKey: "nav.documents" },
+    ...(session.permissions.includes("incidents:read")
+      ? [
+          { href: "/backoffice", labelKey: "backoffice.title" },
+          { href: "/balcao/manage", labelKey: "servico.manageTitle" },
+          { href: "/verticals/manage", labelKey: "verticals.manageTitle" },
+        ]
+      : []),
+    ...(session.permissions.includes("participation:manage")
+      ? [{ href: "/transparency/manage", labelKey: "transparency.manageTitle" }]
+      : []),
     { href: "/settings", labelKey: "nav.settings" },
   ];
   if (session.permissions.includes("admin:manage")) {

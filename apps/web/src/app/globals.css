@@ -776,6 +776,34 @@ a:hover {
   color: var(--ink);
 }
 
+/* Secondary action used across boards; was referenced but never defined, so
+   those buttons rendered as unstyled browser defaults. */
+.button-secondary {
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-weight: 700;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.6rem 1.15rem;
+  text-decoration: none;
+}
+
+.button-secondary:hover {
+  background: var(--row-alt);
+  border-color: var(--ink);
+}
+
+.button-secondary:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
 .form {
   display: grid;
   gap: 0.9rem;
@@ -810,6 +838,53 @@ a:hover {
 }
 
 .field textarea {
+  resize: vertical;
+}
+
+/* Boards built on .inline-form wrap bare labels around controls; without
+   these rules the labels and inputs collapse onto one cramped line. */
+form.inline-form {
+  display: grid;
+  gap: 0.9rem;
+  margin-block: 1rem;
+}
+
+.inline-form label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.inline-form input,
+.inline-form select,
+.inline-form textarea {
+  background: #fffdf8;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+  min-height: 44px;
+  padding: 0.6rem 0.7rem;
+  width: 100%;
+}
+
+.inline-form input[type="checkbox"],
+.inline-form input[type="radio"] {
+  min-height: 0;
+  width: auto;
+}
+
+.inline-form input:focus-visible,
+.inline-form select:focus-visible,
+.inline-form textarea:focus-visible {
+  border-color: var(--accent);
+  outline: 3px solid var(--brand-accent);
+  outline-offset: 1px;
+}
+
+.inline-form textarea {
   resize: vertical;
 }
 
