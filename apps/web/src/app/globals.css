@@ -60,8 +60,16 @@
   --tone-warning: var(--severity-warning);
   --tone-critical: var(--severity-critical);
 
-  --radius: 3px;
+  /* Modern fluid layer over the civic palette: softer radii, layered
+     elevation sampled from contemporary product UI (Linear/Vercel class),
+     one easing curve for every interactive transition. */
+  --radius: 12px;
+  --radius-lg: 18px;
+  --shadow-sm: 0 1px 2px rgb(26 23 19 / 0.06), 0 4px 12px -6px rgb(26 23 19 / 0.12);
   --shadow: 0 1px 2px rgb(26 23 19 / 0.05), 0 16px 40px -18px rgb(26 23 19 / 0.28);
+  --shadow-lg: 0 2px 4px rgb(26 23 19 / 0.06), 0 24px 56px -20px rgb(26 23 19 / 0.32);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --surface-translucent: color-mix(in srgb, var(--surface) 84%, transparent);
 
   --brand-accent: #7a2530;
   --brand-surface: #f6f1e6;
@@ -87,6 +95,40 @@
     sans-serif;
   --font-ui: var(--brand-font);
   --font-display: var(--font-brand-source-serif);
+}
+
+/* Dark scheme: the same warm civic palette after dark, derived from the
+   tenant surface so branding hue survives; severity/accent stay tenant-led. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: color-mix(in srgb, var(--brand-surface, #f6f1e6) 16%, #14120e);
+    --surface: #201d17;
+    --surface-sunken: #2a261e;
+    --row-alt: #2b271f;
+    --ink: #f2ecdf;
+    --ink-soft: #ddd5c3;
+    --muted: #a99e86;
+    --line: #413a2c;
+    --line-strong: #5f5540;
+    --annotation: #a9c4e4;
+    --danger: #ff9c8a;
+    --warn: #f0c46c;
+    --ok: #9ed3a5;
+    --severity-high: #f2a65e;
+    --danger-bg: #3d211c;
+    --warn-bg: #3a3114;
+    --ok-bg: #22301f;
+    --surface-translucent: color-mix(in srgb, var(--surface) 82%, transparent);
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.35), 0 4px 12px -6px rgb(0 0 0 / 0.5);
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 16px 40px -18px rgb(0 0 0 / 0.6);
+    --shadow-lg: 0 2px 4px rgb(0 0 0 / 0.45), 0 24px 56px -20px rgb(0 0 0 / 0.65);
+  }
+
+  /* Tenant accent can be too dark to read on the dark surface; tint the
+     eyebrow toward white while buttons keep the saturated accent. */
+  body .eyebrow {
+    color: color-mix(in srgb, var(--brand-accent) 35%, #ffffff);
+  }
 }
 
 * {
@@ -150,13 +192,13 @@ h1 {
 }
 
 h2 {
-  font-size: 1.45rem;
+  font-size: clamp(1.28rem, 2.2vw, 1.5rem);
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.22;
 }
 
 h3 {
-  font-size: 1.08rem;
+  font-size: clamp(1.02rem, 1.6vw, 1.12rem);
   font-weight: 600;
 }
 
@@ -168,6 +210,7 @@ a {
   color: var(--annotation);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
+  transition: color 140ms var(--ease-out);
 }
 
 a:hover {
@@ -380,8 +423,17 @@ a:hover {
   white-space: nowrap;
 }
 
+.civic-nav a,
+.civic-nav-trigger {
+  border-radius: 999px;
+  transition:
+    background-color 160ms var(--ease-out),
+    color 160ms var(--ease-out);
+}
+
 .civic-nav a:hover,
 .civic-nav-trigger:hover {
+  background: var(--row-alt);
   color: var(--ink);
 }
 
@@ -396,11 +448,23 @@ a:hover {
   opacity: 0.7;
 }
 
+@keyframes civic-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .civic-nav-dropdown {
+  animation: civic-menu-in 180ms var(--ease-out);
   background: var(--surface);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow-lg);
   display: grid;
   flex-direction: column;
   gap: 0;
@@ -409,8 +473,9 @@ a:hover {
   list-style: none;
   margin: 0;
   min-inline-size: 13.5rem;
-  padding: 0.35rem;
+  padding: 0.4rem;
   position: absolute;
+  transform-origin: top center;
   z-index: 40;
 }
 
@@ -420,11 +485,12 @@ a:hover {
 
 .civic-nav-dropdown a {
   border-block-end: 0;
-  border-radius: 2px;
+  border-radius: 9px;
   display: flex;
   justify-content: flex-start;
   min-block-size: 38px;
   padding: 0.35rem 0.65rem;
+  transition: background-color 140ms var(--ease-out);
   width: 100%;
 }
 
@@ -528,7 +594,7 @@ a:hover {
 .shell {
   margin: 0 auto;
   max-width: 1160px;
-  padding: 2.25rem 1.25rem 4.5rem;
+  padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1rem, 3.5vw, 1.5rem) 4.5rem;
   width: 100%;
 }
 
@@ -601,12 +667,24 @@ a:hover {
 
 .masthead {
   align-items: center;
+  backdrop-filter: blur(14px) saturate(1.5);
+  background: var(--surface-translucent);
   border-bottom: 4px double var(--ink);
   display: flex;
   gap: 1rem;
   justify-content: space-between;
   margin-bottom: 2rem;
-  padding-bottom: 1rem;
+  margin-inline: calc(-1 * clamp(1rem, 3.5vw, 1.5rem));
+  padding: 0.85rem clamp(1rem, 3.5vw, 1.5rem) 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 60;
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .masthead {
+    background: var(--surface);
+  }
 }
 
 .masthead h1 {
@@ -626,10 +704,15 @@ a:hover {
 
 .card {
   background: var(--surface);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow);
-  padding: 1.75rem;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  transition: box-shadow 200ms var(--ease-out);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-lg);
 }
 
 /* A record inside a record is a ruled section, never another floating box. */
@@ -819,7 +902,7 @@ a:hover {
 .field input,
 .field select,
 .field textarea {
-  background: #fffdf8;
+  background: var(--surface);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   color: var(--ink);
@@ -859,7 +942,7 @@ form.inline-form {
 .inline-form input,
 .inline-form select,
 .inline-form textarea {
-  background: #fffdf8;
+  background: var(--surface);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   color: var(--ink);
@@ -1177,7 +1260,7 @@ form.inline-form {
 }
 
 .inline-field select {
-  background: #fffdf8;
+  background: var(--surface);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   font: inherit;
@@ -1865,14 +1948,37 @@ body:has(.login-page) .civic-menu {
 /* Hover transitions are 140 ms colour/shadow only, but honour the user's
    reduced-motion preference anyway. The pulse ring stops entirely. */
 @media (prefers-reduced-motion: reduce) {
-  .button,
-  .incident {
-    transition: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 
   .live-pin-ring {
     animation: none;
   }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  height: 10px;
+  width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 /* Civil-protection banner (active danger notice) rendered OUTSIDE .civic-grid */

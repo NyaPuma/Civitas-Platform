@@ -51,9 +51,11 @@ centre costume.
   type system: one voice for the record, one for reading.
 - **Stamps, not pills.** States are uppercase, letter-spaced, boxed stamps.
   Severity keeps its own badge vocabulary. Rounded SaaS chips are avoided.
-- **One radius, one shadow.** `--radius` is 3 px and `--shadow` is the only
-  shadow token. Cards are paper; the shadow is a page-level lift, not
-  decoration on every element.
+- **Soft modern surfaces.** `--radius` is 12 px (`--radius-lg` 18 px on cards)
+  with layered soft shadows (`--shadow-sm/md/lg` via `--shadow`). Cards are
+  paper; elevation deepens on hover, never as decoration on every element.
+  A dark scheme derives from the tenant surface under
+  `prefers-color-scheme: dark`, keeping the accent hue.
 - **Ruled registers.** Lists of records are ruled rows (`border-block-end`)
   with a title, a stamp, metadata and actions, not floating tiles.
 
@@ -132,8 +134,9 @@ meaning, never a new hue.
 | Type | `--text-xs` … `--text-3xl` | `0.75rem`, `0.875rem`, `1.02rem`, `1.2rem`, `1.45rem`, `2rem`, `2.9rem` |
 | Measure | `--measure` | `68ch` |
 | Rules | `--rule`, `--rule-strong` | `1px solid var(--line)`, `1.5px solid var(--line-strong)` |
-| Shape | `--radius` | `3px` |
-| Shadow | `--shadow` | `0 1px 2px rgb(26 23 19 / 0.05), 0 16px 40px -18px rgb(26 23 19 / 0.28)` |
+| Shape | `--radius`, `--radius-lg` | `12px`, `18px` |
+| Shadow | `--shadow` (`--shadow-sm`, `--shadow-lg`) | `0 1px 2px rgb(26 23 19 / 0.05), 0 16px 40px -18px rgb(26 23 19 / 0.28)` |
+| Motion | `--ease-out` | `cubic-bezier(0.22, 1, 0.36, 1)` |
 
 ## Typography and script coverage
 
@@ -519,9 +522,9 @@ captures both sizes.
 - **Keyboard.** Native controls, a native disclosure for mobile navigation,
   and a rail that takes focus and hands it on (no trap). The workspace walk is
   asserted in `a11y.spec.ts`.
-- **Motion.** The only transitions (140 ms colour and shadow, plus the
-  button's 1 px hover lift) are removed under `prefers-reduced-motion:
-  reduce`, which also stops the live-map pulse ring.
+- **Motion.** Transitions (140–200 ms colour, shadow and menu entry on
+  `--ease-out`, plus the button's 1 px hover lift) are removed under
+  `prefers-reduced-motion: reduce`, which also stops the live-map pulse ring.
 - **Automated scans.** `apps/web/e2e/a11y.spec.ts` runs axe-core
   (`@axe-core/playwright`) against the real stack on `/`, `/login`, the portal
   in Arabic, `/workspace`, `/settings`, `/territorial` and `/platform`, failing
