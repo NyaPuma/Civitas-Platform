@@ -9,9 +9,9 @@ interface RouteContext {
 }
 
 /**
- * Authenticated proxy to the operations staff servico API. Only the
- * `/servico/*` namespace is reachable here; the service verifies the
- * principal and permission on every request.
+ * Authenticated proxy to the operations staff API. Only allowlisted
+ * namespaces are reachable here; the service verifies the principal and
+ * permission on every request.
  */
 async function proxy(
   request: Request,
@@ -26,7 +26,7 @@ async function proxy(
     );
   }
   const { path } = await context.params;
-  const allowed = ["servico", "verticals", "backoffice", "urbanismo", "notifications", "webhooks"];
+  const allowed = ["servico", "verticals", "backoffice", "urbanismo", "notifications", "webhooks", "mobility"];
   if (
     path.length === 0 ||
     !allowed.includes(path[0]!) ||

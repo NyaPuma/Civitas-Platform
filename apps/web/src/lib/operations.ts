@@ -23,7 +23,9 @@ import type {
   OperationLogEntry,
   Resource,
   PharmacyDuty,
+  PublicWork,
   RoadClosure,
+  SchoolRoute,
   ServiceForm,
   Shift,
   TourismRoute,
@@ -337,6 +339,10 @@ async function fetchPublicList<T>(path: string): Promise<DegradedList<T>> {
   }
 }
 
+export const fetchPublicWorks = () =>
+  fetchPublicList<PublicWork>("/public/public-works?limit=100");
+export const fetchPublicSchoolRoutes = () =>
+  fetchPublicList<SchoolRoute>("/public/school-routes?limit=100");
 export const fetchHousingProperties = () =>
   fetchPublicList<HousingProperty>("/public/housing/properties");
 export const fetchCultureSpaces = () =>

@@ -42,6 +42,15 @@ import type {
   TerritorialAnalysisStatus,
   TerritorialAssessmentStatus,
   VoteOutcome,
+  PublicWorkUtility,
+  SpaceLicenceKind,
+  LightingAssetKind,
+  BarrierKind,
+  ParkingPermit,
+  PublicWork,
+  SpaceLicence,
+  LightingAsset,
+  Barrier,
 } from "@civitas/contracts";
 
 /**
@@ -390,6 +399,71 @@ export const workOrderStatusLabels = {
   cancelled: "protection.woCancelled",
 } as const satisfies Record<WorkOrderStatus, string>;
 
+export const parkingPermitStatusLabels = {
+  active: "mobility.permitStatuses.active",
+  expired: "mobility.permitStatuses.expired",
+  revoked: "mobility.permitStatuses.revoked",
+} as const satisfies Record<ParkingPermit["status"], string>;
+
+export const publicWorkUtilityLabels = {
+  municipal: "mobility.utilities.municipal",
+  water: "mobility.utilities.water",
+  gas: "mobility.utilities.gas",
+  telecom: "mobility.utilities.telecom",
+  electricity: "mobility.utilities.electricity",
+  other: "mobility.utilities.other",
+} as const satisfies Record<PublicWorkUtility, string>;
+
+export const publicWorkStatusLabels = {
+  planned: "mobility.workStatuses.planned",
+  active: "mobility.workStatuses.active",
+  completed: "mobility.workStatuses.completed",
+  cancelled: "mobility.workStatuses.cancelled",
+} as const satisfies Record<PublicWork["status"], string>;
+
+export const spaceLicenceKindLabels = {
+  terrace: "mobility.licenceKinds.terrace",
+  stall: "mobility.licenceKinds.stall",
+  scaffold: "mobility.licenceKinds.scaffold",
+  fair: "mobility.licenceKinds.fair",
+  other: "mobility.licenceKinds.other",
+} as const satisfies Record<SpaceLicenceKind, string>;
+
+export const spaceLicenceStatusLabels = {
+  active: "mobility.licenceStatuses.active",
+  expired: "mobility.licenceStatuses.expired",
+  revoked: "mobility.licenceStatuses.revoked",
+} as const satisfies Record<SpaceLicence["status"], string>;
+
+export const lightingKindLabels = {
+  luminaire: "mobility.lightingKinds.luminaire",
+  signal: "mobility.lightingKinds.signal",
+  bollard: "mobility.lightingKinds.bollard",
+} as const satisfies Record<LightingAssetKind, string>;
+
+export const lightingStatusLabels = {
+  working: "mobility.lightingStatuses.working",
+  faulty: "mobility.lightingStatuses.faulty",
+  out: "mobility.lightingStatuses.out",
+  maintenance: "mobility.lightingStatuses.maintenance",
+} as const satisfies Record<LightingAsset["status"], string>;
+
+export const barrierKindLabels = {
+  missing_ramp: "mobility.barrierKinds.missing_ramp",
+  crossing: "mobility.barrierKinds.crossing",
+  obstacle: "mobility.barrierKinds.obstacle",
+  narrow_path: "mobility.barrierKinds.narrow_path",
+  broken_lift: "mobility.barrierKinds.broken_lift",
+  other: "mobility.barrierKinds.other",
+} as const satisfies Record<BarrierKind, string>;
+
+export const barrierStatusLabels = {
+  reported: "mobility.barrierStatuses.reported",
+  planned: "mobility.barrierStatuses.planned",
+  in_progress: "mobility.barrierStatuses.inProgress",
+  removed: "mobility.barrierStatuses.removed",
+} as const satisfies Record<Barrier["status"], string>;
+
 export const domainLabels = {
   workOrderStatus: workOrderStatusLabels,
   incidentType: incidentTypeLabels,
@@ -434,6 +508,15 @@ export const domainLabels = {
   geometryType: geometryTypeLabels,
   importJobStatus: importJobStatusLabels,
   platformTenantStatus: platformTenantStatusLabels,
+  parkingPermitStatus: parkingPermitStatusLabels,
+  publicWorkUtility: publicWorkUtilityLabels,
+  publicWorkStatus: publicWorkStatusLabels,
+  spaceLicenceKind: spaceLicenceKindLabels,
+  spaceLicenceStatus: spaceLicenceStatusLabels,
+  lightingKind: lightingKindLabels,
+  lightingStatus: lightingStatusLabels,
+  barrierKind: barrierKindLabels,
+  barrierStatus: barrierStatusLabels,
 } as const;
 
 export type DomainVocabulary = keyof typeof domainLabels;

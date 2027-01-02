@@ -126,14 +126,14 @@ Transformar a Civitas numa **plataforma municipal multi-inquilino completa**, ca
 | Capacidade | Estado | Prioridade | Horizonte | Descrição |
 |---|---|---|---|---|
 | Cortes de estrada e condicionamentos de trânsito | ✅ Disponível | P0 | H2 | Entidade dedicada com janela temporal, motivo, desvio e ponto no mapa; página pública `/roads` e registo staff; aviso automático por notice continua manual |
-| Transportes públicos (GTFS / GTFS-RT) | 🟡 Parcial | P1 | H3 | Importação GTFS estático (paragens/horários) + próximos horários por API; GTFS-RT por conector configurável; UI web dedicada planeada |
-| Estacionamento municipal e zonas tarifadas | 🟡 Parcial | P1 | H3 | Pontos com vagas, zonas e vinhetas de residente registadas por staff; pagamentos ainda não ligados |
+| Transportes públicos (GTFS / GTFS-RT) | ✅ Disponível | P1 | H3 | Importação GTFS estático (staff, ZIP), paragens e próximos horários públicos em `/mobility`, GTFS-RT por conector configurável com estado indisponível explícito |
+| Estacionamento municipal e zonas tarifadas | 🟡 Parcial | P1 | H3 | Pontos com vagas, zonas e vinhetas de residente com registo/gestão staff em `/mobility/manage`; pagamentos ainda não ligados |
 | Mobilidade suave (ciclovias, bike-sharing, pontos EV) | 🟡 Parcial | P2 | H3 | Camada de ciclovias, estações e carregadores EV como pontos de apoio com disponibilidade (API) |
-| Transporte escolar e a pedido (zonas rurais) | 🟡 Parcial | P2 | H4 | Rotas registadas por staff; reservas chegam com o Balcão Único (Lote 7) |
-| Gestão de obras na via pública (coordenação) | 🟡 Parcial | P1 | H3 | Calendário de obras com deteção de sobreposição na mesma rua (API) |
-| Ocupação de espaço público (esplanadas, feiras, andaimes) | 🟡 Parcial | P1 | H3 | Licenças com código verificável; submissão online chega com o Balcão Único (Lote 7) |
-| Iluminação pública inteligente e semáforos | 🟡 Parcial | P2 | H4 | Inventário de luminárias/semáforos ligado a avarias 311 (API) |
-| Acessibilidade urbana (barreiras, rampas, passadeiras) | 🟡 Parcial | P1 | H3 | Registo de barreiras com localização e rotas acessíveis (API geospatial) |
+| Transporte escolar e a pedido (zonas rurais) | ✅ Disponível | P2 | H4 | Rotas públicas e gestão staff em `/mobility(+/manage)`; reservas chegam com o Balcão Único (Lote 7) |
+| Gestão de obras na via pública (coordenação) | ✅ Disponível | P1 | H3 | Calendário público filtrável + registo staff com sobreposições na mesma rua reportadas pelo backend |
+| Ocupação de espaço público (esplanadas, feiras, andaimes) | ✅ Disponível | P1 | H3 | Licenças staff com código verificável publicamente em `/mobility#licence-verify` (projeção pública sem titular); submissão online chega com o Balcão Único (Lote 7) |
+| Iluminação pública inteligente e semáforos | ✅ Disponível | P2 | H4 | Inventário de luminárias/semáforos/pilaretes com gestão staff, estados operacionais e mapa; ligação a avarias 311 por categoria |
+| Acessibilidade urbana (barreiras, rampas, passadeiras) | ✅ Disponível | P1 | H3 | Mapa público de barreiras com lista legível alternativa em `/mobility` (API geospatial) |
 
 ---
 
