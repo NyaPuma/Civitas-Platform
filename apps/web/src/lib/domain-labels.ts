@@ -449,11 +449,11 @@ export const lightingStatusLabels = {
 } as const satisfies Record<LightingAsset["status"], string>;
 
 export const barrierKindLabels = {
-  missing_ramp: "mobility.barrierKinds.missingRamp",
+  missing_ramp: "mobility.barrierKinds.missing_ramp",
   crossing: "mobility.barrierKinds.crossing",
   obstacle: "mobility.barrierKinds.obstacle",
-  narrow_path: "mobility.barrierKinds.narrowPath",
-  broken_lift: "mobility.barrierKinds.brokenLift",
+  narrow_path: "mobility.barrierKinds.narrow_path",
+  broken_lift: "mobility.barrierKinds.broken_lift",
   other: "mobility.barrierKinds.other",
 } as const satisfies Record<BarrierKind, string>;
 

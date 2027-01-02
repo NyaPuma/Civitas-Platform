@@ -47,6 +47,7 @@ const anonymousNavigation: NavItem[] = [
   { href: "/social-support", labelKey: "verticals.socialTitle" },
   { href: "/freguesias", labelKey: "freguesia.title" },
   { href: "/accessibility", labelKey: "accessibility.title" },
+  { href: "/mobility", labelKey: "nav.mobility" },
   { href: "/login", labelKey: "common.signIn" },
 ];
 
@@ -109,6 +110,7 @@ export function navigationFor(session: SessionUser | null): NavItem[] {
     { href: "/map", labelKey: "nav.map" },
     { href: "/alerts", labelKey: "nav.alerts" },
     { href: "/roads", labelKey: "nav.roads" },
+    { href: "/mobility", labelKey: "nav.mobility" },
     { href: "/notices", labelKey: "nav.notices" },
     { href: "/events", labelKey: "nav.events" },
     { href: "/editorial", labelKey: "nav.editorial" },
@@ -131,6 +133,7 @@ export function navigationFor(session: SessionUser | null): NavItem[] {
           { href: "/backoffice", labelKey: "backoffice.title" },
           { href: "/balcao/manage", labelKey: "servico.manageTitle" },
           { href: "/verticals/manage", labelKey: "verticals.manageTitle" },
+          { href: "/mobility/manage", labelKey: "mobility.manageTitle" },
         ]
       : []),
     ...(session.permissions.includes("participation:manage")

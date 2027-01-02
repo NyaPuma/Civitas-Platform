@@ -19,6 +19,8 @@ import type {
   ListToponymsResponse,
   TerritorialAssessment,
   Toponym,
+  ListGtfsStopsResponse,
+  ListPublicBarriersResponse,
 } from "@civitas/contracts";
 import { geospatialUrl } from "./env.ts";
 
@@ -238,6 +240,43 @@ export async function fetchPublicToponyms(
     });
     if (!response.ok) return { tenantName: "", items: [], degraded: true };
     return (await response.json()) as ListPublicToponymsResponse;
+  } catch {
+    return { tenantName: "", items: [], degraded: true };
+  }
+}
+
+export async function fetchPublicGtfsStops(
+  query?: string,
+): Promise<ListGtfsStopsResponse & { degraded?: boolean }> {
+  const params = new URLSearchParams({ limit: "100" });
+  if (query) params.set("q", query);
+  try {
+    const response = await fetch(`${geospatialUrl()}/public/gtfs/stops?${params}`, {
+      headers: { "x-forwarded-host": await geoPublicHost() },
+      cache: "no-store",
+      signal: AbortSignal.timeout(2_000),
+    });
+    if (!response.ok) return { tenantName: "", items: [], degraded: true };
+    return (await response.json()) as ListGtfsStopsResponse;
+  } catch {
+    return { tenantName: "", items: [], degraded: true };
+  }
+}
+
+export async function fetchPublicBarriers(): Promise<
+  ListPublicBarriersResponse & { degraded?: boolean }
+> {
+  try {
+    const response = await fetch(
+      `${geospatialUrl()}/public/accessibility-barriers?limit=100`,
+      {
+        headers: { "x-forwarded-host": await geoPublicHost() },
+        cache: "no-store",
+        signal: AbortSignal.timeout(2_000),
+      },
+    );
+    if (!response.ok) return { tenantName: "", items: [], degraded: true };
+    return (await response.json()) as ListPublicBarriersResponse;
   } catch {
     return { tenantName: "", items: [], degraded: true };
   }
