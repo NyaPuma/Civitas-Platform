@@ -5,6 +5,7 @@ import {
   GTFS_MAX_BYTES,
   isValidDateRange,
   mobilityTone,
+  parseApiDate,
 } from "./mobility.ts";
 
 describe("mobilityTone", () => {
@@ -38,9 +39,21 @@ describe("date helpers", () => {
   });
 
   it("counts whole days until a date", () => {
+    expect(daysUntil("2027-01-12T00:00:00.000Z", "2027-01-02")).toBe(10);
     expect(daysUntil("2027-01-12", "2027-01-02")).toBe(10);
     expect(daysUntil("2027-01-02", "2027-01-02")).toBe(0);
     expect(daysUntil("2027-01-01", "2027-01-02")).toBe(-1);
+  });
+});
+
+describe("parseApiDate", () => {
+  it("parses plain dates and ISO datetimes", () => {
+    expect(parseApiDate("2027-01-02").toISOString()).toBe(
+      "2027-01-02T00:00:00.000Z",
+    );
+    expect(parseApiDate("2027-01-02T00:00:00.000Z").toISOString()).toBe(
+      "2027-01-02T00:00:00.000Z",
+    );
   });
 });
 

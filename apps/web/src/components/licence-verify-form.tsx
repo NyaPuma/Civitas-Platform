@@ -6,7 +6,7 @@ import type { LocaleCode, PublicSpaceLicence } from "@civitas/contracts";
 import { CivicStatusStamp } from "@/components/civic/civic-status-stamp";
 import { formatDate } from "@/lib/format";
 import { domainLabel } from "@/lib/domain-labels";
-import { mobilityTone } from "@/lib/mobility.ts";
+import { mobilityTone, parseApiDate } from "@/lib/mobility.ts";
 
 type VerifyState =
   | { kind: "idle" }
@@ -29,7 +29,7 @@ export function LicenceVerifyForm() {
     try {
       const response = await fetch(
         `/api/public/mobility/space-licences/${encodeURIComponent(trimmed)}`,
-        { cache: "no-store", signal: AbortSignal.timeout(8_000) },
+        { cache: "no-store", signal: AbortSignal.timeout(30_000) },
       );
       if (response.status === 404) {
         setState({ kind: "notFound" });
@@ -79,14 +79,8 @@ export function LicenceVerifyForm() {
             })}{" "}
             ·{" "}
             {t("mobility.licenceValid", {
-              from: formatDate(
-                locale,
-                new Date(`${state.licence.validFrom}T00:00:00Z`),
-              ),
-              to: formatDate(
-                locale,
-                new Date(`${state.licence.validTo}T00:00:00Z`),
-              ),
+              from: formatDate(locale, parseApiDate(state.licence.validFrom)),
+              to: formatDate(locale, parseApiDate(state.licence.validTo)),
             })}{" "}
             <CivicStatusStamp tone={mobilityTone(state.licence.status)}>
               {domainLabel(t, "spaceLicenceStatus", state.licence.status)}

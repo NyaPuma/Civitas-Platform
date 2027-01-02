@@ -67,7 +67,8 @@ Backend/API entregue (operations + geospatial); UI web dedicada por domínio con
 - [x] Energia: consumos por edifício, solar, CO₂ evitado; sensores ar/ruído c/ ingestão por token e limiares
 - [x] Floresta: pedidos de queima/queimada c/ estado; pragas/invasoras: categoria 311 dedicada
 - [x] Adaptação climática: pontos de refúgio climático (tipo novo) + riscos
-- [ ] UI web dedicada (páginas públicas e boards) para os domínios 5+6
+- [x] UI web dedicada do Domínio 5 (mobilidade): portal público `/mobility` (GTFS paragens/partidas/tempo real, obras públicas, transporte escolar, mapa+lista de barreiras, verificação de licenças), gestão staff `/mobility/manage` (vinhetas, rotas escolares, obras com sobreposições reportadas pelo backend, licenças, iluminação) e importação GTFS (ZIP, permissão `layers:import`); BFF operations com namespace `mobility` e proxies públicos anónimos sem credenciais staff
+- [ ] UI web dedicada do Domínio 6 (ambiente)
 
 ## Lote 6 — Domínio 7 (participation/content/operations)
 - [x] Portal da Transparência `/transparency` (contratos, KPIs, programa municipal)

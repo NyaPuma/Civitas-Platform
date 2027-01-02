@@ -15,7 +15,7 @@ import {
 import { CivicStatusStamp } from "@/components/civic/civic-status-stamp";
 import { formatDate } from "@/lib/format";
 import { domainLabel } from "@/lib/domain-labels";
-import { mobilityTone } from "@/lib/mobility.ts";
+import { mobilityTone, parseApiDate } from "@/lib/mobility.ts";
 
 const WORK_STATUSES = publicWorkSchema.shape.status.options;
 
@@ -77,8 +77,8 @@ export function MobilityWorksBoard({ works }: { works: PublicWork[] }) {
                     {domainLabel(t, "publicWorkUtility", work.utility)}
                   </span>
                   <span>
-                    {formatDate(locale, new Date(`${work.startsOn}T00:00:00Z`))} →{" "}
-                    {formatDate(locale, new Date(`${work.endsOn}T00:00:00Z`))}
+                    {formatDate(locale, parseApiDate(work.startsOn))} →{" "}
+                    {formatDate(locale, parseApiDate(work.endsOn))}
                   </span>
                   {work.promoter ? (
                     <span>

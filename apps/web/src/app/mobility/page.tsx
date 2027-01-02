@@ -69,15 +69,10 @@ export default async function MobilityPage() {
             title={<span id="mobility-transport">{t("mobility.transportTitle")}</span>}
             description={t("mobility.transportBody")}
           />
-          {stops.degraded ? <DegradedNote /> : null}
-          {!stops.degraded && stops.items.length === 0 ? (
-            <CivicEmptyState title={t("mobility.noTimetable")} />
-          ) : (
-            <MobilityTransportBoard
-              initialStops={stops.items}
-              initialDegraded={Boolean(stops.degraded)}
-            />
-          )}
+          <MobilityTransportBoard
+            initialStops={stops.items}
+            initialDegraded={Boolean(stops.degraded)}
+          />
         </section>
 
         <section className="edition-block" aria-labelledby="mobility-works">

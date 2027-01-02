@@ -29,12 +29,20 @@ export function mobilityTone(status: string): CivicTone {
   return MOBILITY_TONES[status.replaceAll("-", "_")] ?? "neutral";
 }
 
-/** Whole days from `today` until `date` (both YYYY-MM-DD); negative if past. */
+/** Whole days from `today` until `date` (YYYY-MM-DD or ISO); negative if past. */
 export function daysUntil(date: string, today: string): number {
-  const to = Date.parse(`${date}T00:00:00Z`);
-  const from = Date.parse(`${today}T00:00:00Z`);
+  const to = Date.parse(`${date.slice(0, 10)}T00:00:00Z`);
+  const from = Date.parse(`${today.slice(0, 10)}T00:00:00Z`);
   if (Number.isNaN(to) || Number.isNaN(from)) return 0;
   return Math.round((to - from) / 86_400_000);
+}
+
+/**
+ * API date fields arrive either as YYYY-MM-DD or as full ISO datetimes
+ * depending on the column type; parse both without producing Invalid Date.
+ */
+export function parseApiDate(value: string): Date {
+  return new Date(value.includes("T") ? value : `${value}T00:00:00Z`);
 }
 
 export function isValidDateRange(from: string, to: string): boolean {

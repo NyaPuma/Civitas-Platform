@@ -32,12 +32,18 @@ import { PointMap, type MapPoint } from "@/components/point-map";
 import type { BasemapConfig } from "@/lib/env.ts";
 import { formatDate } from "@/lib/format";
 import { domainLabel } from "@/lib/domain-labels";
-import { daysUntil, isValidDateRange, mobilityTone } from "@/lib/mobility.ts";
+import {
+  daysUntil,
+  isValidDateRange,
+  mobilityTone,
+  parseApiDate,
+} from "@/lib/mobility.ts";
 
 async function fetchItems<T>(url: string): Promise<T[]> {
   const response = await fetch(url, {
     cache: "no-store",
-    signal: AbortSignal.timeout(8_000),
+    // Generous: first-hit route compilation in dev can exceed a few seconds.
+    signal: AbortSignal.timeout(30_000),
   });
   if (!response.ok) throw new Error(`request failed: ${response.status}`);
   return ((await response.json()) as { items: T[] }).items ?? [];
@@ -48,7 +54,7 @@ async function postJson(url: string, payload: unknown): Promise<unknown> {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify(payload),
-    signal: AbortSignal.timeout(8_000),
+    signal: AbortSignal.timeout(30_000),
   });
   if (!response.ok) throw new Error(`request failed: ${response.status}`);
   return response.json();
@@ -171,7 +177,10 @@ export function MobilityBoard({
   ) {
     event.preventDefault();
     setFormError(false);
-    const form = new FormData(event.currentTarget);
+    // Capture synchronously: React nulls currentTarget once the synchronous
+    // dispatch ends, which is before the awaited request resolves.
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     if (options?.dateRange) {
       const [fromKey, toKey] = options.dateRange;
       if (!isValidDateRange(str(form, fromKey), str(form, toKey))) {
@@ -182,7 +191,7 @@ export function MobilityBoard({
     try {
       const created = await postJson(url, build(form));
       options?.onCreated?.(created as never);
-      event.currentTarget.reset();
+      formElement.reset();
       await load();
     } catch {
       setFormError(true);
@@ -209,8 +218,7 @@ export function MobilityBoard({
     );
   };
 
-  const dateRange = (value: string) =>
-    formatDate(locale, new Date(`${value}T00:00:00Z`));
+  const dateRange = (value: string) => formatDate(locale, parseApiDate(value));
 
   const lightingPoints: MapPoint[] = lighting.flatMap((asset) =>
     asset.geometry

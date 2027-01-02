@@ -12,7 +12,7 @@ import { CivicStatusStamp } from "@/components/civic/civic-status-stamp";
 async function fetchJson(url: string): Promise<unknown> {
   const response = await fetch(url, {
     cache: "no-store",
-    signal: AbortSignal.timeout(8_000),
+    signal: AbortSignal.timeout(30_000),
   });
   if (!response.ok) throw new Error(`request failed: ${response.status}`);
   return response.json();
@@ -36,6 +36,7 @@ export function MobilityTransportBoard({
 }) {
   const t = useTranslations();
   const [stops, setStops] = useState<GtfsStop[]>(initialStops);
+  const [searched, setSearched] = useState(false);
   const [degraded, setDegraded] = useState(initialDegraded);
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<GtfsStop | null>(null);
@@ -59,6 +60,7 @@ export function MobilityTransportBoard({
 
   const search = useCallback(async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    setSearched(true);
     setDegraded(false);
     try {
       const term = query.trim();
@@ -116,7 +118,7 @@ export function MobilityTransportBoard({
           {t("errors.serviceUnavailable")}
         </p>
       ) : stops.length === 0 ? (
-        <p>{t("mobility.stopsEmpty")}</p>
+        <p>{searched ? t("mobility.stopsEmpty") : t("mobility.noTimetable")}</p>
       ) : (
         <CivicRecordList label={t("mobility.transportTitle")}>
           {stops.map((stop) => (
