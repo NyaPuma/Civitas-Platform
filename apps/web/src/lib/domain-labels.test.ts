@@ -37,6 +37,15 @@ import {
   VOTE_OUTCOMES,
   importJobStatusSchema,
   incidentHistoryEntrySchema,
+  parkingPermitSchema,
+  publicWorkSchema,
+  spaceLicenceSchema,
+  lightingAssetSchema,
+  barrierSchema,
+  PUBLIC_WORK_UTILITIES,
+  SPACE_LICENCE_KINDS,
+  LIGHTING_ASSET_KINDS,
+  BARRIER_KINDS,
   memberSchema,
   platformTenantSchema,
 } from "@civitas/contracts";
@@ -107,6 +116,15 @@ const vocabularyCases: Array<[DomainVocabulary, readonly string[]]> = [
   ["geometryType", GEOMETRY_TYPES],
   ["importJobStatus", importJobStatusSchema.options],
   ["platformTenantStatus", platformTenantSchema.shape.status.options],
+  ["parkingPermitStatus", parkingPermitSchema.shape.status.options],
+  ["publicWorkUtility", PUBLIC_WORK_UTILITIES],
+  ["publicWorkStatus", publicWorkSchema.shape.status.options],
+  ["spaceLicenceKind", SPACE_LICENCE_KINDS],
+  ["spaceLicenceStatus", spaceLicenceSchema.shape.status.options],
+  ["lightingKind", LIGHTING_ASSET_KINDS],
+  ["lightingStatus", lightingAssetSchema.shape.status.options],
+  ["barrierKind", BARRIER_KINDS],
+  ["barrierStatus", barrierSchema.shape.status.options],
 ];
 
 describe("domain labels", () => {
