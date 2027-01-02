@@ -37,6 +37,12 @@ export interface LiveMapProps {
   /** Optional public layers rendered under the HTML pins. */
   supportPoints?: PublicSupportPoint[];
   risks?: PublicRisk[];
+  /**
+   * "embedded" (default): tall map section inside the page flow.
+   * "stage": the map fills the viewport and the header/register float
+   * over it as glass panels (public map page).
+   */
+  variant?: "embedded" | "stage";
 }
 
 type MapLibreModule = typeof MapLibreGL;
@@ -93,6 +99,7 @@ export function LiveMap({
   anonymous,
   supportPoints,
   risks,
+  variant = "embedded",
 }: LiveMapProps) {
   const t = useTranslations();
   const locale = useLocale() as LocaleCode;
@@ -156,6 +163,18 @@ export function LiveMap({
     window.addEventListener("focus", onFocus);
     return () => window.removeEventListener("focus", onFocus);
   }, [refreshEvents]);
+
+  // Keep the GL canvas matched to its container when layout changes
+  // (stage resize, orientation, panel toggles).
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container || !mapReady) return;
+    const observer = new ResizeObserver(() => {
+      mapRef.current?.resize();
+    });
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [mapReady]);
 
   useEffect(() => {
     if (connection === "live") void refreshEvents();
@@ -275,14 +294,25 @@ export function LiveMap({
         },
         center: FALLBACK_CENTER,
         zoom: 6,
-        attributionControl: { compact: true },
+        attributionControl: false,
       });
       map = instance;
       mapRef.current = instance;
+      // Bottom-left keeps the legally required attribution clear of the
+      // floating register panel on the right.
+      instance.addControl(
+        new maplibregl.AttributionControl({ compact: true }),
+        "bottom-left",
+      );
       instance.addControl(new maplibregl.NavigationControl(), "top-left");
       instance.addControl(new maplibregl.ScaleControl(), "bottom-left");
       instance.on("load", () => {
         if (!disposed) setMapReady(true);
+        // The container can still be settling (fonts, stage layout) when
+        // MapLibre first measures it; re-measure on the next frame.
+        requestAnimationFrame(() => {
+          if (!disposed) instance.resize();
+        });
       });
     });
 
@@ -388,7 +418,7 @@ export function LiveMap({
 
   return (
     <section
-      className="edition-block live-map-section"
+      className={`live-map-section live-map-${variant}`}
       aria-labelledby="live-map-heading"
     >
       <CivicSectionHeader

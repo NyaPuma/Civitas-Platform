@@ -66,23 +66,26 @@ export default async function MapPage({
       (risks as { degraded?: boolean }).degraded;
     return (
       <main id="main-content" tabIndex={-1} className="shell">
-        <header className="edition-head">
-          <p className="eyebrow">{tenant.name}</p>
-          <h1>{t("map.publicTitle")}</h1>
-          <p>{t("map.publicBody")}</p>
-        </header>
-        {switcher}
+        <h1 className="sr-only">
+          {t("map.publicTitle")} — {t("map.publicBody")}
+        </h1>
         {degraded ? <DegradedNote /> : null}
-        <LiveMap
-          basemap={basemap}
-          realtimePort={realtimePort()}
-          anonymous
-          supportPoints={supportPoints.items}
-          risks={risks.items}
-        />
-        <p>
-          <Link href="/coverage">{t("territory.coverageTitle")}</Link>
-        </p>
+        <div className="map-fullbleed">
+          <LiveMap
+            basemap={basemap}
+            realtimePort={realtimePort()}
+            anonymous
+            variant="stage"
+            supportPoints={supportPoints.items}
+            risks={risks.items}
+          />
+          <div className="map-stage-controls">
+            {switcher}
+            <Link className="button-secondary" href="/coverage">
+              {t("territory.coverageTitle")}
+            </Link>
+          </div>
+        </div>
       </main>
     );
   }

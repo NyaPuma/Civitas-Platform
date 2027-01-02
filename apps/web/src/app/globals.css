@@ -1815,22 +1815,169 @@ body:has(.login-page) .civic-menu {
   display: grid;
   gap: var(--space-4);
   grid-template-columns: minmax(0, 1fr);
-}
-
-@media (min-width: 1024px) {
-  .live-map-grid {
-    grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
-  }
+  position: relative;
 }
 
 .live-map-canvas {
-  height: 480px;
   min-inline-size: 0;
 }
 
-@media (max-width: 640px) {
-  .live-map-canvas {
-    height: 360px;
+/* Embedded (portal home): the map takes the full record width and most of
+   the viewport height; the register floats over it on wide screens. */
+.live-map-embedded {
+  margin-block-start: var(--space-6);
+}
+
+.live-map-embedded .live-map-canvas {
+  height: clamp(26rem, 58vh, 40rem);
+}
+
+@media (min-width: 1024px) {
+  .live-map-section .live-register {
+    background: var(--surface-translucent);
+    backdrop-filter: blur(14px) saturate(1.5);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    bottom: 1rem;
+    inset-inline-end: 1rem;
+    overflow-y: auto;
+    padding: 1rem 1.1rem;
+    position: absolute;
+    top: 1rem;
+    width: min(21rem, 34vw);
+    z-index: 5;
+  }
+}
+
+/* Stage (public map page): the map is the page — full viewport height,
+   header and register float over it as glass panels. */
+.live-map-stage {
+  height: calc(100dvh - 8.75rem);
+  min-height: 34rem;
+  position: relative;
+}
+
+.live-map-stage .live-map-grid {
+  height: 100%;
+}
+
+.live-map-stage .live-map-canvas {
+  height: 100%;
+}
+
+.live-map-stage .map-canvas-live {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  height: 100%;
+}
+
+.live-map-stage .civic-section-header {
+  background: var(--surface-translucent);
+  backdrop-filter: blur(14px) saturate(1.5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  inset-inline-start: 1rem;
+  max-width: min(24rem, calc(100vw - 2rem));
+  padding: 1rem 1.1rem;
+  position: absolute;
+  top: 1rem;
+  z-index: 6;
+}
+
+@media (max-width: 1023.98px) {
+  .live-map-stage .live-register {
+    background: var(--surface-translucent);
+    backdrop-filter: blur(14px) saturate(1.5);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    bottom: 1rem;
+    box-shadow: var(--shadow-lg);
+    inset-inline: 1rem;
+    max-height: 38dvh;
+    overflow-y: auto;
+    padding: 1rem 1.1rem;
+    position: absolute;
+    z-index: 5;
+  }
+
+  .live-map-stage .civic-section-description {
+    display: none;
+  }
+}
+
+/* Full-bleed page wrapper for the stage map + floating stage controls. */
+.map-fullbleed {
+  margin-inline: calc(50% - 50vw);
+  position: relative;
+  width: 100vw;
+}
+
+.map-stage-controls {
+  align-items: center;
+  bottom: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  inset-inline-start: 1rem;
+  position: absolute;
+  z-index: 6;
+}
+
+.map-stage-controls .inline-form {
+  display: flex;
+  margin: 0;
+}
+
+.map-stage-controls .inline-form label {
+  display: inline-flex;
+}
+
+@media (min-width: 1024px) {
+  .map-stage-controls {
+    inset-inline-start: 1rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Zoom sits left of the floating header card instead of under it. */
+  .live-map-stage .civic-section-header {
+    inset-inline-start: 3.75rem;
+  }
+
+  /* Above the bottom-left attribution pill. */
+  .map-stage-controls {
+    bottom: 2.75rem;
+  }
+}
+
+@media (max-width: 1023.98px) {
+  .map-stage-controls {
+    bottom: auto;
+    flex-wrap: nowrap;
+    inset-inline-start: 1rem;
+    max-width: calc(100vw - 2rem);
+    overflow-x: auto;
+    top: 1rem;
+  }
+
+  .map-stage-controls .button,
+  .map-stage-controls .button-secondary {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  .live-map-stage .civic-section-header {
+    inset-inline-end: 1rem;
+    max-width: none;
+    top: 5rem;
+  }
+
+  /* Below the header card on small screens, clear of the control row. */
+  .live-map-stage .maplibregl-ctrl-top-left {
+    top: 12.5rem;
   }
 }
 
